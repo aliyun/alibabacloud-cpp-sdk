@@ -202,8 +202,11 @@ namespace Models
 
 
         protected:
+          // The list of modules for which security protection is enabled.
           shared_ptr<vector<string>> enabledModules_ {};
+          // The interception policy mapping for security protection.
           shared_ptr<map<string, string>> interceptPolicy_ {};
+          // The service name for security protection.
           shared_ptr<string> serviceName_ {};
         };
 
@@ -240,10 +243,17 @@ namespace Models
 
 
       protected:
-        // The switch for push-empty protection.
+        // Specifies whether empty push protection is enabled.
         shared_ptr<bool> emptyProtect_ {};
+        // Specifies whether Nacos security protection is enabled. Valid values:
+        // - true: Enabled.
+        // - false: Disabled.
         shared_ptr<bool> fenceEnabled_ {};
+        // The Nacos security protection policy.
         shared_ptr<NacosRunningEnv::FencePolicy> fencePolicy_ {};
+        // Specifies whether Nacos canary authentication is enabled. Valid values:
+        // - true: Enabled.
+        // - false: Disabled.
         shared_ptr<string> grayAuth_ {};
       };
 
@@ -496,117 +506,97 @@ namespace Models
 
 
     protected:
-      // The switch for ZooKeeper SASL-based forced identity authentication.
+      // The ZooKeeper SASL forced authentication switch.
       shared_ptr<bool> authEnabled_ {};
-      // A reserved field.
+      // The reserved field.
       shared_ptr<string> autopurgePurgeInterval_ {};
-      // A reserved field.
+      // The reserved field.
       shared_ptr<string> autopurgeSnapRetainCount_ {};
-      // The name of the cluster.
+      // The cluster name.
       shared_ptr<string> clusterName_ {};
-      // The Nacos configuration. This parameter indicates whether RAM authentication is enabled for the configuration center. Valid values:
-      // 
-      // - `true`: enabled
-      // 
-      // - `false`: disabled
+      // The Nacos configuration. Specifies whether RAM authentication is enabled for the configuration center. Valid values:
+      // - true: Enabled.
+      // - false: Disabled.
       shared_ptr<bool> configAuthEnabled_ {};
-      // The Nacos configuration. This parameter indicates whether the configuration center of the current cluster supports RAM authentication. Valid values:
-      // 
-      // - `true`: supported
-      // 
-      // - `false`: not supported
+      // The Nacos configuration. Specifies whether the configuration center of the current cluster supports Resource Access Management (RAM) authentication. Valid values:
+      // - true: Supported.
+      // - false: Not supported.
       shared_ptr<bool> configAuthSupported_ {};
-      // The maximum size of the content of a single configuration. Unit: KB.
+      // The maximum content size for a single configuration, in KB.
       shared_ptr<int64_t> configContentLimit_ {};
-      // The Nacos configuration. This parameter indicates whether configuration encryption is enabled for the cluster. Valid values:
-      // 
-      // - `true`: enabled
-      // 
-      // - `false`: disabled
+      // The Nacos configuration. Specifies whether configuration encryption is enabled in the configuration center of the current cluster. Valid values:
+      // - true: Enabled.
+      // - false: Disabled.
       shared_ptr<bool> configSecretEnabled_ {};
-      // The Nacos configuration. This parameter indicates whether the cluster supports configuration encryption. Valid values:
-      // 
-      // - `true`: supported
-      // 
-      // - `false`: not supported
+      // The Nacos configuration. Specifies whether the current cluster supports configuration encryption in the configuration center. Valid values:
+      // - true: Supported.
+      // - false: Not supported.
       shared_ptr<bool> configSecretSupported_ {};
-      // Specifies whether to enable the Nacos open source console.
+      // Specifies whether the Nacos open source console is enabled.
       shared_ptr<bool> consoleUIEnabled_ {};
-      // Specifies whether to enable the four-letter words command.
+      // Specifies whether four-letter-word commands are enabled.
       shared_ptr<bool> enable4lw_ {};
-      // Specifies whether to enable port 8761 for access to the Eureka protocol. If you disable this port, applications cannot use the Eureka protocol for service registration and discovery.
+      // Specifies whether to open port 8761 for Eureka protocol access. If this port is closed, applications cannot use the Eureka protocol for service registration and discovery.
       shared_ptr<bool> eurekaSupported_ {};
-      // The ZooKeeper parameter that specifies whether to enable the TTL configuration.
+      // The ZooKeeper parameter. Specifies whether TTL configuration is enabled.
       shared_ptr<bool> extendedTypesEnable_ {};
-      // The ZooKeeper configuration. This parameter indicates the maximum connection duration of an instance. Unit: seconds.
+      // The ZooKeeper configuration. The maximum connection time for the instance, in seconds.
       shared_ptr<string> initLimit_ {};
-      // The ZooKeeper configuration. This parameter indicates the maximum data size of each node. Unit: bytes.
+      // The ZooKeeper configuration. The maximum amount of data for each node, in bytes.
       shared_ptr<string> juteMaxbuffer_ {};
-      // A reserved field.
+      // The reserved field.
       shared_ptr<string> jvmFlagsCustom_ {};
-      // The Nacos configuration. This parameter indicates whether Mesh Configuration Protocol (MCP) is enabled. Valid values:
-      // 
-      // - `true`: enabled
-      // 
-      // - `false`: disabled
+      // The Nacos configuration. Specifies whether MCP is enabled. Valid values:
+      // - true: Enabled.
+      // - false: Disabled.
       shared_ptr<bool> MCPEnabled_ {};
-      // The Nacos configuration. This parameter indicates whether MCP is supported. Valid values:
-      // 
-      // - `true`: supported
-      // 
-      // - `false`: not supported
+      // The Nacos configuration. Specifies whether MCP is supported. Valid values:
+      // - true: Supported.
+      // - false: Not supported.
       shared_ptr<bool> MCPSupported_ {};
-      // The ZooKeeper configuration. This parameter indicates the number of connections between a client and a server.<br>
-      // If this parameter is set to 0, no limit is imposed.<br>
+      // The ZooKeeper configuration. The maximum number of connections between a single client and a single server. If this parameter is set to 0, no limit is imposed.
       shared_ptr<string> maxClientCnxns_ {};
-      // The ZooKeeper configuration. This parameter indicates the maximum timeout duration.
+      // The ZooKeeper configuration. The maximum timeout period.
       shared_ptr<string> maxSessionTimeout_ {};
-      // The ZooKeeper configuration. This parameter indicates the minimum timeout duration.
+      // The ZooKeeper configuration. The minimum timeout period.
       shared_ptr<string> minSessionTimeout_ {};
-      // The runtime configuration of Nacos.
+      // The Nacos runtime configuration.
       shared_ptr<Data::NacosRunningEnv> nacosRunningEnv_ {};
-      // The Nacos configuration. This parameter indicates whether RAM authentication is enabled for the service registry. Valid values:
-      // 
-      // - `true`: enabled
-      // 
-      // - `false`: disabled
+      // The Nacos configuration. Specifies whether RAM authentication is enabled for the registry center. Valid values:
+      // - true: Enabled.
+      // - false: Disabled.
       shared_ptr<bool> namingAuthEnabled_ {};
-      // The Nacos configuration. This parameter indicates whether the cluster supports RAM authentication for services. Valid values:
-      // 
-      // - `true`: supported
-      // 
-      // - `false`: not supported
+      // The Nacos configuration. Specifies whether the current cluster supports RAM authentication for services. Valid values:
+      // - true: Supported.
+      // - false: Not supported.
       shared_ptr<bool> namingAuthSupported_ {};
-      // The Nacos configuration. This parameter indicates whether the cluster supports service creation. Valid values:
-      // 
-      // - `true`: supported
-      // 
-      // - `false`: not supported
+      // The Nacos configuration. Specifies whether the current cluster supports service creation. Valid values:
+      // - true: Supported.
+      // - false: Not supported.
       shared_ptr<bool> namingCreateServiceSupported_ {};
-      // The ZooKeeper configuration. This parameter indicates whether the super permission is enabled. Valid values:
-      // 
-      // - `true`: enabled
-      // 
-      // - `false`: disabled
+      // The ZooKeeper configuration. Specifies whether super permissions are enabled. Valid values:
+      // - true: Enabled.
+      // - false: Disabled.
       shared_ptr<bool> openSuperAcl_ {};
-      // The password. This parameter is returned only when OpenSuperAcl is set to true.
+      // The user password. This value is displayed when OpenSuperAcl is set to true.
       shared_ptr<string> passWord_ {};
+      // Specifies whether the Prometheus service discovery protocol is enabled. Valid values:
+      // - true: Enabled.
+      // - false: Disabled.
       shared_ptr<string> prometheusSdProtocolEnabled_ {};
-      // Indicates whether the cluster is restarted and the new configuration is applied. Valid values:
-      // 
-      // - `true`: The cluster is restarted.
-      // 
-      // - `false`: The cluster fails to be restarted.
+      // Specifies whether the current cluster has been restarted and the new configuration is applied. Valid values:
+      // - true: The restart succeeded.
+      // - false: The restart failed.
       shared_ptr<bool> restartFlag_ {};
-      // The ZooKeeper configuration. This parameter indicates the frequency of generating snapshots.
+      // The ZooKeeper configuration. The frequency of generating snapshots.
       shared_ptr<string> snapshotCount_ {};
-      // The ZooKeeper configuration. This parameter indicates the connection timeout duration of an instance. Unit: seconds.
+      // The ZooKeeper configuration. The connection timeout period for the instance, in seconds.
       shared_ptr<string> syncLimit_ {};
-      // MSE Nacos instances of version 2.1.2.1 or later support Transport Layer Security (TLS) encryption. The version of the Nacos client must be 2.2.1 or later. After you enable TLS, the performance may decrease by about 10%. You must evaluate the system capacity. For more information about the operations, see Nacos TLS transport encryption.
+      // MSE Nacos supports TLS encryption in transit starting from version 2.1.2.1. You must upgrade nacos-client to version 2.2.1 or later. After TLS is enabled, performance decreases by about 10%. Evaluate the system capacity properly. For operation guidelines, refer to Nacos TLS encryption in transit.
       shared_ptr<bool> TLSEnabled_ {};
-      // The ZooKeeper configuration. This parameter indicates a unit of time in the engine. The default value is 2000. Unit: milliseconds.
+      // The ZooKeeper configuration. A time unit in the engine. The default value is 2000 milliseconds.
       shared_ptr<string> tickTime_ {};
-      // The username. This parameter is returned only when OpenSuperAcl is set to true.
+      // The username. This value is displayed when OpenSuperAcl is set to true.
       shared_ptr<string> userName_ {};
     };
 
@@ -657,21 +647,19 @@ namespace Models
 
 
   protected:
-    // The result code returned.
+    // The result code.
     shared_ptr<int32_t> code_ {};
     // The data overview.
     shared_ptr<QueryConfigResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The message returned.
+    // The message.
     shared_ptr<string> message_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // - `true`: The request was successful.
-    // 
-    // - `false`: The request failed.
+    // The request result. Valid values:
+    // - true: The request is successful.
+    // - false: The request fails.
     shared_ptr<bool> success_ {};
   };
 

@@ -75,7 +75,9 @@ namespace Models
 
 
   protected:
-    // The language of the response. Valid values: zh (default): Chinese. en: English.
+    // The language in which the response is displayed. Valid values:
+    // - zh: Chinese. This is the default value.
+    // - en: English.
     shared_ptr<string> acceptLanguage_ {};
     // The instance ID.
     shared_ptr<string> instanceId_ {};

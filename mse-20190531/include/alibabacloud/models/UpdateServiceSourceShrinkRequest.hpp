@@ -121,34 +121,33 @@ namespace Models
 
 
   protected:
-    // The language of the response. Valid values:
-    // 
-    // *   zh: Chinese.
-    // *   en: English.
+    // The language of the returned information. Valid values:
+    // - zh: Chinese.
+    // - en: English.
     shared_ptr<string> acceptLanguage_ {};
     // The address.
     shared_ptr<string> address_ {};
-    // The ID of the gateway.
+    // The gateway ID.
     shared_ptr<int64_t> gatewayId_ {};
-    // The unique ID of the gateway.
+    // The unique ID of the gateway. Note: This parameter is actually required.
     shared_ptr<string> gatewayUniqueId_ {};
-    // The ID of the service source.
+    // The service source ID.
     shared_ptr<int64_t> id_ {};
-    // The configurations of Ingress resources.
+    // The Ingress configurations.
     shared_ptr<string> ingressOptionsRequestShrink_ {};
     // The name.
     shared_ptr<string> name_ {};
-    // An array of service root paths.
+    // The array of service root paths.
     shared_ptr<string> pathListShrink_ {};
-    // The service source. Valid values:
-    // 
-    // *   K8s: ACK cluster.
-    // *   MSE: Nacos instance.
+    // The source. Valid values:
+    // - K8s: container service.
+    // - MSE: Nacos.
+    // Note: This parameter is actually required.
     shared_ptr<string> source_ {};
-    // The type of the service source. Valid values:
-    // 
-    // *   K8s: ACK cluster.
-    // *   NACOS: Nacos instance.
+    // The type. Valid values:
+    // - K8s: container service.
+    // - NACOS: Nacos.
+    // Note: This parameter is not used in the current version. Use the Source parameter to specify the service source type.
     shared_ptr<string> type_ {};
   };
 

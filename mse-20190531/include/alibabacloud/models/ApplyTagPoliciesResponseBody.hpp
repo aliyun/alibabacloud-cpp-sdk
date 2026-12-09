@@ -147,9 +147,9 @@ namespace Models
 
 
     protected:
-      // Indicates whether it is a primary key.
+      // Indicates whether the item is a primary key.
       shared_ptr<bool> carryData_ {};
-      // Indicates whether the feature is enabled. Valid values:
+      // Specifies whether the feature is enabled. Valid values:
       // 
       // - `true`: Enabled.
       // - `false`: Disabled.

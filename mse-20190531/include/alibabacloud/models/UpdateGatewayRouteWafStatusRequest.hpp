@@ -68,14 +68,14 @@ namespace Models
   protected:
     // The language of the response. Valid values:
     // 
-    // *   zh: Chinese
-    // *   en: English
+    // - zh: Chinese.
+    // - en: English.
     shared_ptr<string> acceptLanguage_ {};
-    // Specifies whether to activate Web Application Firewall (WAF).
+    // Specifies whether to enable WAF.
     shared_ptr<bool> enableWaf_ {};
     // The unique ID of the gateway.
     shared_ptr<string> gatewayUniqueId_ {};
-    // The ID of the route.
+    // The route entry ID.
     shared_ptr<int64_t> routeId_ {};
   };
 

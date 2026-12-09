@@ -57,9 +57,7 @@ namespace Models
 
 
   protected:
-    // The language of the response. Valid values:
-    // - zh: Chinese. This is the default value.
-    // - en: English.
+    // The language of the response. Valid values: zh (Chinese, default) and en (English).
     shared_ptr<string> acceptLanguage_ {};
     // The unique ID of the gateway.
     shared_ptr<string> gatewayUniqueId_ {};

@@ -130,7 +130,7 @@ namespace Models
 
 
   protected:
-    // The language of the response. Valid values:
+    // The language of the returned information. Valid values:
     // 
     // - zh: Chinese
     // - en: English
@@ -155,7 +155,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // The region where the cluster is located. Only regions supported by Microservices Engine (MSE) are valid.
+    // The region where the cluster is deployed. This region must be supported by Microservices Engine (MSE).
     shared_ptr<string> regionId_ {};
     // The extended request parameters. JSON format is supported.
     shared_ptr<string> requestPars_ {};

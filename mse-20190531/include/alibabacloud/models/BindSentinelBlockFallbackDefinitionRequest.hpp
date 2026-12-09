@@ -101,7 +101,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> namespace_ {};
-    // Interface Name: The resource to which the rule applies. It must match the interface name in the console\\"s interface details.
+    // Interface Name: The resource to which the rule applies. It must match the interface name in the console\"s interface details.
     // 
     // This parameter is required.
     shared_ptr<string> resource_ {};

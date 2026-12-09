@@ -127,6 +127,9 @@
 #include <alibabacloud/models/CreateNacosServiceRequest.hpp>
 #include <alibabacloud/models/CreateNacosServiceResponseBody.hpp>
 #include <alibabacloud/models/CreateNacosServiceResponse.hpp>
+#include <alibabacloud/models/CreateNacosSkillDraftRequest.hpp>
+#include <alibabacloud/models/CreateNacosSkillDraftResponseBody.hpp>
+#include <alibabacloud/models/CreateNacosSkillDraftResponse.hpp>
 #include <alibabacloud/models/CreateNamespaceRequest.hpp>
 #include <alibabacloud/models/CreateNamespaceShrinkRequest.hpp>
 #include <alibabacloud/models/CreateNamespaceResponseBody.hpp>
@@ -230,6 +233,9 @@
 #include <alibabacloud/models/DeleteNacosServiceRequest.hpp>
 #include <alibabacloud/models/DeleteNacosServiceResponseBody.hpp>
 #include <alibabacloud/models/DeleteNacosServiceResponse.hpp>
+#include <alibabacloud/models/DeleteNacosSkillRequest.hpp>
+#include <alibabacloud/models/DeleteNacosSkillResponseBody.hpp>
+#include <alibabacloud/models/DeleteNacosSkillResponse.hpp>
 #include <alibabacloud/models/DeleteNamespaceRequest.hpp>
 #include <alibabacloud/models/DeleteNamespaceResponseBody.hpp>
 #include <alibabacloud/models/DeleteNamespaceResponse.hpp>
@@ -269,6 +275,9 @@
 #include <alibabacloud/models/FetchLosslessRuleListRequest.hpp>
 #include <alibabacloud/models/FetchLosslessRuleListResponseBody.hpp>
 #include <alibabacloud/models/FetchLosslessRuleListResponse.hpp>
+#include <alibabacloud/models/ForcePublishNacosSkillVersionRequest.hpp>
+#include <alibabacloud/models/ForcePublishNacosSkillVersionResponseBody.hpp>
+#include <alibabacloud/models/ForcePublishNacosSkillVersionResponse.hpp>
 #include <alibabacloud/models/GatewayBlackWhiteListRequest.hpp>
 #include <alibabacloud/models/GatewayBlackWhiteListShrinkRequest.hpp>
 #include <alibabacloud/models/GatewayBlackWhiteListResponseBody.hpp>
@@ -346,6 +355,9 @@
 #include <alibabacloud/models/GetNacosMcpServerRequest.hpp>
 #include <alibabacloud/models/GetNacosMcpServerResponseBody.hpp>
 #include <alibabacloud/models/GetNacosMcpServerResponse.hpp>
+#include <alibabacloud/models/GetNacosSkillDetailRequest.hpp>
+#include <alibabacloud/models/GetNacosSkillDetailResponseBody.hpp>
+#include <alibabacloud/models/GetNacosSkillDetailResponse.hpp>
 #include <alibabacloud/models/GetOverviewRequest.hpp>
 #include <alibabacloud/models/GetOverviewResponseBody.hpp>
 #include <alibabacloud/models/GetOverviewResponse.hpp>
@@ -512,6 +524,9 @@
 #include <alibabacloud/models/ListNacosMcpServersRequest.hpp>
 #include <alibabacloud/models/ListNacosMcpServersResponseBody.hpp>
 #include <alibabacloud/models/ListNacosMcpServersResponse.hpp>
+#include <alibabacloud/models/ListNacosSkillsRequest.hpp>
+#include <alibabacloud/models/ListNacosSkillsResponseBody.hpp>
+#include <alibabacloud/models/ListNacosSkillsResponse.hpp>
 #include <alibabacloud/models/ListNamespacesRequest.hpp>
 #include <alibabacloud/models/ListNamespacesShrinkRequest.hpp>
 #include <alibabacloud/models/ListNamespacesResponseBody.hpp>
@@ -560,12 +575,21 @@
 #include <alibabacloud/models/OfflineGatewayRouteRequest.hpp>
 #include <alibabacloud/models/OfflineGatewayRouteResponseBody.hpp>
 #include <alibabacloud/models/OfflineGatewayRouteResponse.hpp>
+#include <alibabacloud/models/OfflineNacosSkillRequest.hpp>
+#include <alibabacloud/models/OfflineNacosSkillResponseBody.hpp>
+#include <alibabacloud/models/OfflineNacosSkillResponse.hpp>
+#include <alibabacloud/models/OnlineNacosSkillRequest.hpp>
+#include <alibabacloud/models/OnlineNacosSkillResponseBody.hpp>
+#include <alibabacloud/models/OnlineNacosSkillResponse.hpp>
 #include <alibabacloud/models/OrderClusterHealthCheckRiskNoticeRequest.hpp>
 #include <alibabacloud/models/OrderClusterHealthCheckRiskNoticeResponseBody.hpp>
 #include <alibabacloud/models/OrderClusterHealthCheckRiskNoticeResponse.hpp>
 #include <alibabacloud/models/PreserveHeaderFormatRequest.hpp>
 #include <alibabacloud/models/PreserveHeaderFormatResponseBody.hpp>
 #include <alibabacloud/models/PreserveHeaderFormatResponse.hpp>
+#include <alibabacloud/models/PublishNacosSkillVersionRequest.hpp>
+#include <alibabacloud/models/PublishNacosSkillVersionResponseBody.hpp>
+#include <alibabacloud/models/PublishNacosSkillVersionResponse.hpp>
 #include <alibabacloud/models/PullServicesRequest.hpp>
 #include <alibabacloud/models/PullServicesResponseBody.hpp>
 #include <alibabacloud/models/PullServicesResponse.hpp>
@@ -626,6 +650,9 @@
 #include <alibabacloud/models/QueryZnodeDetailRequest.hpp>
 #include <alibabacloud/models/QueryZnodeDetailResponseBody.hpp>
 #include <alibabacloud/models/QueryZnodeDetailResponse.hpp>
+#include <alibabacloud/models/RedraftNacosSkillVersionRequest.hpp>
+#include <alibabacloud/models/RedraftNacosSkillVersionResponseBody.hpp>
+#include <alibabacloud/models/RedraftNacosSkillVersionResponse.hpp>
 #include <alibabacloud/models/RemoveApplicationRequest.hpp>
 #include <alibabacloud/models/RemoveApplicationResponseBody.hpp>
 #include <alibabacloud/models/RemoveApplicationResponse.hpp>
@@ -645,6 +672,9 @@
 #include <alibabacloud/models/SelectGatewaySlbRequest.hpp>
 #include <alibabacloud/models/SelectGatewaySlbResponseBody.hpp>
 #include <alibabacloud/models/SelectGatewaySlbResponse.hpp>
+#include <alibabacloud/models/SubmitNacosSkillVersionRequest.hpp>
+#include <alibabacloud/models/SubmitNacosSkillVersionResponseBody.hpp>
+#include <alibabacloud/models/SubmitNacosSkillVersionResponse.hpp>
 #include <alibabacloud/models/TagResourcesRequest.hpp>
 #include <alibabacloud/models/TagResourcesResponseBody.hpp>
 #include <alibabacloud/models/TagResourcesResponse.hpp>
@@ -796,6 +826,18 @@
 #include <alibabacloud/models/UpdateNacosServiceRequest.hpp>
 #include <alibabacloud/models/UpdateNacosServiceResponseBody.hpp>
 #include <alibabacloud/models/UpdateNacosServiceResponse.hpp>
+#include <alibabacloud/models/UpdateNacosSkillBizTagsRequest.hpp>
+#include <alibabacloud/models/UpdateNacosSkillBizTagsResponseBody.hpp>
+#include <alibabacloud/models/UpdateNacosSkillBizTagsResponse.hpp>
+#include <alibabacloud/models/UpdateNacosSkillDraftRequest.hpp>
+#include <alibabacloud/models/UpdateNacosSkillDraftResponseBody.hpp>
+#include <alibabacloud/models/UpdateNacosSkillDraftResponse.hpp>
+#include <alibabacloud/models/UpdateNacosSkillLabelsRequest.hpp>
+#include <alibabacloud/models/UpdateNacosSkillLabelsResponseBody.hpp>
+#include <alibabacloud/models/UpdateNacosSkillLabelsResponse.hpp>
+#include <alibabacloud/models/UpdateNacosSkillScopeRequest.hpp>
+#include <alibabacloud/models/UpdateNacosSkillScopeResponseBody.hpp>
+#include <alibabacloud/models/UpdateNacosSkillScopeResponse.hpp>
 #include <alibabacloud/models/UpdatePluginConfigRequest.hpp>
 #include <alibabacloud/models/UpdatePluginConfigShrinkRequest.hpp>
 #include <alibabacloud/models/UpdatePluginConfigResponseBody.hpp>
@@ -820,5 +862,8 @@
 #include <alibabacloud/models/UpgradeClusterRequest.hpp>
 #include <alibabacloud/models/UpgradeClusterResponseBody.hpp>
 #include <alibabacloud/models/UpgradeClusterResponse.hpp>
+#include <alibabacloud/models/UploadNacosSkillViaOssRequest.hpp>
+#include <alibabacloud/models/UploadNacosSkillViaOssResponseBody.hpp>
+#include <alibabacloud/models/UploadNacosSkillViaOssResponse.hpp>
 
 #endif

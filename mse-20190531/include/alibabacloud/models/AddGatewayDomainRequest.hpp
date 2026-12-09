@@ -190,7 +190,8 @@ namespace Models
 
   protected:
     // The language of the response. Valid values:
-    // - zh: Chinese. This is the default value.
+    // 
+    // - zh: Chinese.
     // - en: English.
     shared_ptr<string> acceptLanguage_ {};
     // The content of the CA certificate.
@@ -199,10 +200,10 @@ namespace Models
     shared_ptr<string> certIdentifier_ {};
     // The unique ID of the gateway.
     shared_ptr<string> gatewayUniqueId_ {};
-    // Specifies whether to enable HTTP/2. Valid values:
-    // - `open`: Enables HTTP/2.
-    // - `close`: Disables HTTP/2.
-    // - `globalConfig`: Uses the global configuration.
+    // Specifies whether to enable `Http2`. Valid values:
+    // - `open`: enables `Http2`.
+    // - `close`: disables `Http2`.
+    // - `globalConfig`: uses the global configuration.
     shared_ptr<string> http2_ {};
     // Specifies whether to enable mTLS.
     shared_ptr<bool> mtlsEnabled_ {};

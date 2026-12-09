@@ -302,9 +302,9 @@ namespace Models
                 shared_ptr<string> name_ {};
                 // The field required for the list operator.
                 shared_ptr<vector<string>> nameList_ {};
-                // The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.
+                // The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates whitelist.
                 shared_ptr<string> operator_ {};
-                // The proportion rule, where 20% of traffic is routed to the node corresponding to this tag.
+                // The percentage rule, where 20% of traffic is routed to the node corresponding to the tag.
                 shared_ptr<int32_t> rate_ {};
                 // The field required for the percentage operation, which is the percentage value.
                 shared_ptr<int32_t> remainder_ {};
@@ -389,7 +389,7 @@ namespace Models
             protected:
               // The ID of the application.
               shared_ptr<string> appId_ {};
-              // The logical relationship among the following items. Valid values: AND and OR.
+              // The logical operation relationship among the following items. Valid values: AND and OR.
               shared_ptr<string> condition_ {};
               // Specifies whether the feature is enabled.
               shared_ptr<bool> enable_ {};
@@ -569,9 +569,9 @@ namespace Models
                 shared_ptr<int32_t> index_ {};
                 // The list of names.
                 shared_ptr<vector<string>> nameList_ {};
-                // The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.
+                // The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates whitelist.
                 shared_ptr<string> operator_ {};
-                // The proportion rule, where 20% of traffic is routed to the node corresponding to this tag.
+                // The percentage rule, where 20% of traffic is routed to the node corresponding to the tag.
                 shared_ptr<int32_t> rate_ {};
                 // The field required for the percentage operation, which is the percentage value.
                 shared_ptr<int32_t> remainder_ {};
@@ -661,9 +661,9 @@ namespace Models
             protected:
               // The ID of the application.
               shared_ptr<string> appId_ {};
-              // The list of parameter arguments.
+              // The list of parameter content.
               shared_ptr<vector<Dubbo::ArgumentItems>> argumentItems_ {};
-              // The logical relationship among the following items. Valid values: AND and OR.
+              // The logical operation relationship among the following items. Valid values: AND and OR.
               shared_ptr<string> condition_ {};
               // The Dubbo service group.
               shared_ptr<string> group_ {};
@@ -702,9 +702,9 @@ namespace Models
 
 
           protected:
-            // The Dubbo rule.
+            // The Dubbo rules.
             shared_ptr<vector<Rules::Dubbo>> dubbo_ {};
-            // The Spring Cloud rule.
+            // The Spring Cloud rules.
             shared_ptr<vector<Rules::Springcloud>> springcloud_ {};
           };
 
@@ -781,9 +781,9 @@ namespace Models
           shared_ptr<int32_t> instanceNum_ {};
           // The rule name.
           shared_ptr<string> name_ {};
-          // The proportion.
+          // The percentage.
           shared_ptr<int32_t> rate_ {};
-          // The applicable routes of the rule.
+          // The applicable routes for the rule.
           shared_ptr<RouteRules::Rules> rules_ {};
           // The status.
           shared_ptr<int32_t> status_ {};
@@ -882,7 +882,7 @@ namespace Models
     protected:
       // The page number.
       shared_ptr<int32_t> pageNumber_ {};
-      // The page size.
+      // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
       // The data structure.
       shared_ptr<vector<Data::Result>> result_ {};
@@ -944,7 +944,7 @@ namespace Models
     // Indicates whether the request is successful. Valid values:
     // 
     // - `true`: The request is successful.
-    // - `false`: The request fails.
+    // - `false`: The request failed.
     shared_ptr<bool> success_ {};
   };
 

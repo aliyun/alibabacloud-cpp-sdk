@@ -114,27 +114,29 @@ namespace Models
   protected:
     // The language of the response. Valid values:
     // 
-    // - zh: Chinese.
-    // - en: English.
+    // - zh: Chinese
+    // - en: English
+    // 
+    // Default value: zh.
     shared_ptr<string> acceptLanguage_ {};
-    // The Function Compute service alias. This parameter is required when the service source is Function Compute.
+    // The alias of the FC service. This parameter is required when the service source is FC.
     shared_ptr<string> fcAlias_ {};
-    // The Function Compute service name. This parameter is required when the service source is Function Compute.
+    // The Function Compute (FC) service name. This parameter is used when the service source is Function Compute.
     shared_ptr<string> fcServiceName_ {};
-    // The Function Compute service version. This parameter is required when the service source is Function Compute.
+    // The version of the FC service. This parameter is required when the service source is FC.
     shared_ptr<string> fcVersion_ {};
     // The unique ID of the gateway.
     shared_ptr<string> gatewayUniqueId_ {};
-    // The service list.
+    // The list of services.
     shared_ptr<string> serviceListShrink_ {};
-    // The service source ID. This parameter is used when you add a service from a specified source.
+    // The ID of the service source. This parameter is used when you add services from a specified source.
     shared_ptr<int64_t> sourceId_ {};
-    // The service source. Valid values:
+    // The source of the service. Valid values:
     // 
-    // - MSE: Microservices Engine (MSE Nacos).
-    // - K8s: Container Service for Kubernetes (ACK).
-    // - VIP: Fixed address.
-    // - DNS: DNS domain name.
+    // - MSE: Microservices Engine (MSE Nacos)
+    // - K8s: Container Service for Kubernetes (ACK)
+    // - VIP: Fixed address
+    // - DNS: DNS domain name
     shared_ptr<string> sourceType_ {};
     // The TLS settings.
     // 

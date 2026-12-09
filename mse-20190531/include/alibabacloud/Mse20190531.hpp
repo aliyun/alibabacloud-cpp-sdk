@@ -123,7 +123,7 @@ namespace Mse20190531
       Models::AddGatewayAuthConsumerResponse addGatewayAuthConsumer(const Models::AddGatewayAuthConsumerRequest &request);
 
       /**
-       * @summary Adds an associated domain to a gateway.
+       * @summary Adds an associated domain name to a gateway.
        *
        * @param tmpReq AddGatewayDomainRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -132,7 +132,7 @@ namespace Mse20190531
       Models::AddGatewayDomainResponse addGatewayDomainWithOptions(const Models::AddGatewayDomainRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds an associated domain to a gateway.
+       * @summary Adds an associated domain name to a gateway.
        *
        * @param request AddGatewayDomainRequest
        * @return AddGatewayDomainResponse
@@ -657,6 +657,27 @@ namespace Mse20190531
       Models::CreateNacosServiceResponse createNacosService(const Models::CreateNacosServiceRequest &request);
 
       /**
+       * @summary Creates a draft version of a skill.
+       *
+       * @description Creates a skill draft in the specified Nacos instance and namespace. You can create the draft based on an existing version. Returns the draft version number.
+       *
+       * @param request CreateNacosSkillDraftRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateNacosSkillDraftResponse
+       */
+      Models::CreateNacosSkillDraftResponse createNacosSkillDraftWithOptions(const Models::CreateNacosSkillDraftRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a draft version of a skill.
+       *
+       * @description Creates a skill draft in the specified Nacos instance and namespace. You can create the draft based on an existing version. Returns the draft version number.
+       *
+       * @param request CreateNacosSkillDraftRequest
+       * @return CreateNacosSkillDraftResponse
+       */
+      Models::CreateNacosSkillDraftResponse createNacosSkillDraft(const Models::CreateNacosSkillDraftRequest &request);
+
+      /**
        * @summary Creates a namespace for Microservices Governance.
        *
        * @param tmpReq CreateNamespaceRequest
@@ -793,7 +814,7 @@ namespace Mse20190531
       Models::DeleteAuthResourceResponse deleteAuthResource(const Models::DeleteAuthResourceRequest &request);
 
       /**
-       * @summary Deletes a blacklists and whitelists entry.
+       * @summary Deletes blacklists and whitelists.
        *
        * @param request DeleteBlackWhiteListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -802,7 +823,7 @@ namespace Mse20190531
       Models::DeleteBlackWhiteListResponse deleteBlackWhiteListWithOptions(const Models::DeleteBlackWhiteListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a blacklists and whitelists entry.
+       * @summary Deletes blacklists and whitelists.
        *
        * @param request DeleteBlackWhiteListRequest
        * @return DeleteBlackWhiteListResponse
@@ -1181,6 +1202,10 @@ namespace Mse20190531
       /**
        * @summary Deletes an MCP Server.
        *
+       * @description 删除 Nacos MCP Server。
+       * ## 前提条件
+       * 所依赖的 Nacos 集群须已初始化完成：通过 QueryClusterDetail 确认 InitStatus=INIT_SUCCESS；若为 INIT_ING 可调用 RetryCluster 加速，并轮询 QueryClusterDetail 直至 INIT_SUCCESS。集群未就绪时本接口返回 500 InternalError。
+       *
        * @param request DeleteNacosMcpServerRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return DeleteNacosMcpServerResponse
@@ -1189,6 +1214,10 @@ namespace Mse20190531
 
       /**
        * @summary Deletes an MCP Server.
+       *
+       * @description 删除 Nacos MCP Server。
+       * ## 前提条件
+       * 所依赖的 Nacos 集群须已初始化完成：通过 QueryClusterDetail 确认 InitStatus=INIT_SUCCESS；若为 INIT_ING 可调用 RetryCluster 加速，并轮询 QueryClusterDetail 直至 INIT_SUCCESS。集群未就绪时本接口返回 500 InternalError。
        *
        * @param request DeleteNacosMcpServerRequest
        * @return DeleteNacosMcpServerResponse
@@ -1217,6 +1246,27 @@ namespace Mse20190531
       Models::DeleteNacosServiceResponse deleteNacosService(const Models::DeleteNacosServiceRequest &request);
 
       /**
+       * @summary Deletes a skill.
+       *
+       * @description Deletes a specified skill in the target Nacos instance and namespace.
+       *
+       * @param request DeleteNacosSkillRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteNacosSkillResponse
+       */
+      Models::DeleteNacosSkillResponse deleteNacosSkillWithOptions(const Models::DeleteNacosSkillRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a skill.
+       *
+       * @description Deletes a specified skill in the target Nacos instance and namespace.
+       *
+       * @param request DeleteNacosSkillRequest
+       * @return DeleteNacosSkillResponse
+       */
+      Models::DeleteNacosSkillResponse deleteNacosSkill(const Models::DeleteNacosSkillRequest &request);
+
+      /**
        * @summary Deletes an MSE namespace.
        *
        * @param request DeleteNamespaceRequest
@@ -1236,6 +1286,10 @@ namespace Mse20190531
       /**
        * @summary Deletes a plug-in configuration.
        *
+       * @description 删除网关插件配置。
+       * ## 适用范围
+       * 仅适用于 mse_pro / mse_premium 传统网关；Serverless 网关（mse_serverless）不支持插件配置操作，调用会返回 IllegalRequest。
+       *
        * @param request DeletePluginConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return DeletePluginConfigResponse
@@ -1244,6 +1298,10 @@ namespace Mse20190531
 
       /**
        * @summary Deletes a plug-in configuration.
+       *
+       * @description 删除网关插件配置。
+       * ## 适用范围
+       * 仅适用于 mse_pro / mse_premium 传统网关；Serverless 网关（mse_serverless）不支持插件配置操作，调用会返回 IllegalRequest。
        *
        * @param request DeletePluginConfigRequest
        * @return DeletePluginConfigResponse
@@ -1321,6 +1379,10 @@ namespace Mse20190531
       /**
        * @summary Deletes hot spot parameter protection rules for HTTP requests.
        *
+       * @description 删除热点参数防护规则（HTTP 请求）。
+       * ## 前提条件
+       * 调用前需先在 MSE 控制台开通 Sentinel 流量防护服务；未开通时接口返回 IllegalRequest（message 含内部术语）。
+       *
        * @param request DeleteWebFlowRulesRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return DeleteWebFlowRulesResponse
@@ -1330,6 +1392,10 @@ namespace Mse20190531
       /**
        * @summary Deletes hot spot parameter protection rules for HTTP requests.
        *
+       * @description 删除热点参数防护规则（HTTP 请求）。
+       * ## 前提条件
+       * 调用前需先在 MSE 控制台开通 Sentinel 流量防护服务；未开通时接口返回 IllegalRequest（message 含内部术语）。
+       *
        * @param request DeleteWebFlowRulesRequest
        * @return DeleteWebFlowRulesResponse
        */
@@ -1337,6 +1403,10 @@ namespace Mse20190531
 
       /**
        * @summary Deletes a ZooKeeper data node.
+       *
+       * @description 释放 ZooKeeper 数据节点。
+       * ## 前提条件
+       * 调用前须先通过 CreateCluster 创建 ZooKeeper 类型集群（ClusterType=ZooKeeper），并等待集群 InitStatus 变为 INIT_SUCCESS；Nacos-Ans / Eureka 类型集群不支持该操作。
        *
        * @param request DeleteZnodeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1347,6 +1417,10 @@ namespace Mse20190531
       /**
        * @summary Deletes a ZooKeeper data node.
        *
+       * @description 释放 ZooKeeper 数据节点。
+       * ## 前提条件
+       * 调用前须先通过 CreateCluster 创建 ZooKeeper 类型集群（ClusterType=ZooKeeper），并等待集群 InitStatus 变为 INIT_SUCCESS；Nacos-Ans / Eureka 类型集群不支持该操作。
+       *
        * @param request DeleteZnodeRequest
        * @return DeleteZnodeResponse
        */
@@ -1354,6 +1428,9 @@ namespace Mse20190531
 
       /**
        * @summary Enables HTTP/2 for negotiation between the server and client. The modification takes effect in one to two minutes.
+       *
+       * @description 开启或关闭 HTTP/2。
+       * **响应说明**：本接口在 HTTP 传输层固定返回状态码 400，不反映业务结果。请解析响应体判断：`Success=true` 表示请求成功，`Data=true` 表示已开启 HTTP/2（`Data=false` 表示已关闭）。不要依赖 HTTP 状态码。
        *
        * @param request EnableHttp2Request
        * @param runtime runtime options for this request RuntimeOptions
@@ -1363,6 +1440,9 @@ namespace Mse20190531
 
       /**
        * @summary Enables HTTP/2 for negotiation between the server and client. The modification takes effect in one to two minutes.
+       *
+       * @description 开启或关闭 HTTP/2。
+       * **响应说明**：本接口在 HTTP 传输层固定返回状态码 400，不反映业务结果。请解析响应体判断：`Success=true` 表示请求成功，`Data=true` 表示已开启 HTTP/2（`Data=false` 表示已关闭）。不要依赖 HTTP 状态码。
        *
        * @param request EnableHttp2Request
        * @return EnableHttp2Response
@@ -1448,6 +1528,27 @@ namespace Mse20190531
        * @return FetchLosslessRuleListResponse
        */
       Models::FetchLosslessRuleListResponse fetchLosslessRuleList(const Models::FetchLosslessRuleListRequest &request);
+
+      /**
+       * @summary Forcibly publishes a version.
+       *
+       * @description Forcibly publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to control whether to update the latest label.
+       *
+       * @param request ForcePublishNacosSkillVersionRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ForcePublishNacosSkillVersionResponse
+       */
+      Models::ForcePublishNacosSkillVersionResponse forcePublishNacosSkillVersionWithOptions(const Models::ForcePublishNacosSkillVersionRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Forcibly publishes a version.
+       *
+       * @description Forcibly publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to control whether to update the latest label.
+       *
+       * @param request ForcePublishNacosSkillVersionRequest
+       * @return ForcePublishNacosSkillVersionResponse
+       */
+      Models::ForcePublishNacosSkillVersionResponse forcePublishNacosSkillVersion(const Models::ForcePublishNacosSkillVersionRequest &request);
 
       /**
        * @summary Retrieves the list of gateway blacklists and whitelists.
@@ -1609,6 +1710,9 @@ namespace Mse20190531
       /**
        * @summary Retrieves the parameter settings of a gateway.
        *
+       * @description 获取网关配置。
+       * **响应说明**：本接口在业务成功时 HTTP 传输层可能返回 400 而不是 200，请以响应体 `Success` 字段和 `ErrorCode`（成功为 `Success`）判断请求结果，不要仅依赖 HTTP 状态码。
+       *
        * @param request GetGatewayConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return GetGatewayConfigResponse
@@ -1617,6 +1721,9 @@ namespace Mse20190531
 
       /**
        * @summary Retrieves the parameter settings of a gateway.
+       *
+       * @description 获取网关配置。
+       * **响应说明**：本接口在业务成功时 HTTP 传输层可能返回 400 而不是 200，请以响应体 `Success` 字段和 `ErrorCode`（成功为 `Success`）判断请求结果，不要仅依赖 HTTP 状态码。
        *
        * @param request GetGatewayConfigRequest
        * @return GetGatewayConfigResponse
@@ -1895,6 +2002,27 @@ namespace Mse20190531
       Models::GetNacosMcpServerResponse getNacosMcpServer(const Models::GetNacosMcpServerRequest &request);
 
       /**
+       * @summary Retrieves the details of a skill.
+       *
+       * @description Queries skill information in a specified Nacos instance and namespace, including version summaries, tags, and enabled status.
+       *
+       * @param request GetNacosSkillDetailRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetNacosSkillDetailResponse
+       */
+      Models::GetNacosSkillDetailResponse getNacosSkillDetailWithOptions(const Models::GetNacosSkillDetailRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the details of a skill.
+       *
+       * @description Queries skill information in a specified Nacos instance and namespace, including version summaries, tags, and enabled status.
+       *
+       * @param request GetNacosSkillDetailRequest
+       * @return GetNacosSkillDetailResponse
+       */
+      Models::GetNacosSkillDetailResponse getNacosSkillDetail(const Models::GetNacosSkillDetailRequest &request);
+
+      /**
        * @summary Queries the Query Governance overview information.
        *
        * @description Queries the service governance overview information.
@@ -2073,7 +2201,7 @@ namespace Mse20190531
       Models::ImportNacosConfigResponse importNacosConfig(const Models::ImportNacosConfigRequest &request);
 
       /**
-       * @summary Subscribes to the services imported to the gateway.
+       * @summary Subscribes to and imports services for a gateway.
        *
        * @param tmpReq ImportServicesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2082,7 +2210,7 @@ namespace Mse20190531
       Models::ImportServicesResponse importServicesWithOptions(const Models::ImportServicesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Subscribes to the services imported to the gateway.
+       * @summary Subscribes to and imports services for a gateway.
        *
        * @param request ImportServicesRequest
        * @return ImportServicesResponse
@@ -2229,7 +2357,7 @@ namespace Mse20190531
       Models::ListAppBySwimmingLaneGroupTagsResponse listAppBySwimmingLaneGroupTags(const Models::ListAppBySwimmingLaneGroupTagsRequest &request);
 
       /**
-       * @summary Queries the routing rules of an application.
+       * @summary Retrieves the routing rules of an application.
        *
        * @param request ListApplicationsWithTagRulesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2238,7 +2366,7 @@ namespace Mse20190531
       Models::ListApplicationsWithTagRulesResponse listApplicationsWithTagRulesWithOptions(const Models::ListApplicationsWithTagRulesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the routing rules of an application.
+       * @summary Retrieves the routing rules of an application.
        *
        * @param request ListApplicationsWithTagRulesRequest
        * @return ListApplicationsWithTagRulesResponse
@@ -2401,6 +2529,10 @@ namespace Mse20190531
       /**
        * @summary Queries Eureka instances.
        *
+       * @description 查询 Eureka 实例列表。
+       * ## 前提条件
+       * 需已存在 Eureka 类型的 MSE 集群；注意 Eureka 引擎已停止新建支持，新集群请使用 Nacos-Ans 或 ZooKeeper。
+       *
        * @param request ListEurekaInstancesRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return ListEurekaInstancesResponse
@@ -2409,6 +2541,10 @@ namespace Mse20190531
 
       /**
        * @summary Queries Eureka instances.
+       *
+       * @description 查询 Eureka 实例列表。
+       * ## 前提条件
+       * 需已存在 Eureka 类型的 MSE 集群；注意 Eureka 引擎已停止新建支持，新集群请使用 Nacos-Ans 或 ZooKeeper。
        *
        * @param request ListEurekaInstancesRequest
        * @return ListEurekaInstancesResponse
@@ -2484,7 +2620,7 @@ namespace Mse20190531
       Models::ListGatewayResponse listGateway(const Models::ListGatewayRequest &request);
 
       /**
-       * @summary Queries the list of gateway authentication rules.
+       * @summary Retrieves the list of gateway authentication rules.
        *
        * @param tmpReq ListGatewayAuthRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2493,7 +2629,7 @@ namespace Mse20190531
       Models::ListGatewayAuthResponse listGatewayAuthWithOptions(const Models::ListGatewayAuthRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of gateway authentication rules.
+       * @summary Retrieves the list of gateway authentication rules.
        *
        * @param request ListGatewayAuthRequest
        * @return ListGatewayAuthResponse
@@ -2707,6 +2843,10 @@ namespace Mse20190531
       /**
        * @summary Query isolation rules.
        *
+       * @description 查询隔离规则列表。
+       * ## 前提条件
+       * 调用前需先在 MSE 控制台开通流量防护（Sentinel）服务，未开通时 API 返回 IllegalRequest。
+       *
        * @param request ListIsolationRulesRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return ListIsolationRulesResponse
@@ -2715,6 +2855,10 @@ namespace Mse20190531
 
       /**
        * @summary Query isolation rules.
+       *
+       * @description 查询隔离规则列表。
+       * ## 前提条件
+       * 调用前需先在 MSE 控制台开通流量防护（Sentinel）服务，未开通时 API 返回 IllegalRequest。
        *
        * @param request ListIsolationRulesRequest
        * @return ListIsolationRulesResponse
@@ -2783,7 +2927,7 @@ namespace Mse20190531
       /**
        * @summary Queries the list of Nacos configurations.
        *
-       * @description > The current OpenAPI is not the Nacos SDK API. For information about the Nacos SDK API, refer to the [official documentation](https://nacos.io/zh-cn/docs/sdk.html).
+       * @description > The current OpenAPI is not the Nacos-SDK API. For information about the Nacos-SDK API, see the [official documentation](https://nacos.io/zh-cn/docs/sdk.html).
        *
        * @param request ListNacosConfigsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2794,7 +2938,7 @@ namespace Mse20190531
       /**
        * @summary Queries the list of Nacos configurations.
        *
-       * @description > The current OpenAPI is not the Nacos SDK API. For information about the Nacos SDK API, refer to the [official documentation](https://nacos.io/zh-cn/docs/sdk.html).
+       * @description > The current OpenAPI is not the Nacos-SDK API. For information about the Nacos-SDK API, see the [official documentation](https://nacos.io/zh-cn/docs/sdk.html).
        *
        * @param request ListNacosConfigsRequest
        * @return ListNacosConfigsResponse
@@ -2825,6 +2969,10 @@ namespace Mse20190531
       /**
        * @summary Retrieves a list of MCP servers.
        *
+       * @description 查询 Nacos MCP Server 列表。
+       * ## 前提条件
+       * 该功能依赖 Nacos 3.x 后端，当前 MSE 托管实例（Nacos 2.x 系列）暂不支持，调用会返回 InternalError。
+       *
        * @param request ListNacosMcpServersRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return ListNacosMcpServersResponse
@@ -2834,10 +2982,35 @@ namespace Mse20190531
       /**
        * @summary Retrieves a list of MCP servers.
        *
+       * @description 查询 Nacos MCP Server 列表。
+       * ## 前提条件
+       * 该功能依赖 Nacos 3.x 后端，当前 MSE 托管实例（Nacos 2.x 系列）暂不支持，调用会返回 InternalError。
+       *
        * @param request ListNacosMcpServersRequest
        * @return ListNacosMcpServersResponse
        */
       Models::ListNacosMcpServersResponse listNacosMcpServers(const Models::ListNacosMcpServersRequest &request);
+
+      /**
+       * @summary Lists skills.
+       *
+       * @description Queries a list of skills in a specified Nacos instance and namespace, with support for filtering by name, owner, and visibility, as well as pagination.
+       *
+       * @param request ListNacosSkillsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListNacosSkillsResponse
+       */
+      Models::ListNacosSkillsResponse listNacosSkillsWithOptions(const Models::ListNacosSkillsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Lists skills.
+       *
+       * @description Queries a list of skills in a specified Nacos instance and namespace, with support for filtering by name, owner, and visibility, as well as pagination.
+       *
+       * @param request ListNacosSkillsRequest
+       * @return ListNacosSkillsResponse
+       */
+      Models::ListNacosSkillsResponse listNacosSkills(const Models::ListNacosSkillsRequest &request);
 
       /**
        * @summary Displays the namespace list, showing the number of online nodes and total applications in each namespace. This interface also supports fuzzy queries based on namespace names.
@@ -2927,6 +3100,10 @@ namespace Mse20190531
       /**
        * @summary Obtains the custom behavior of traffic protection.
        *
+       * @description 查询流量防护行为列表。
+       * ## 前提条件
+       * 调用前需已在账户级开通 AHAS Sentinel（流量防护）服务（可通过 AHAS 控制台或 OpenAhasCommercial/OnAhas 等接口开通）；未开通时返回 IllegalRequest，可通过 QueryAhasUserStatus 查询开通状态。
+       *
        * @param tmpReq ListSentinelBlockFallbackDefinitionsRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return ListSentinelBlockFallbackDefinitionsResponse
@@ -2935,6 +3112,10 @@ namespace Mse20190531
 
       /**
        * @summary Obtains the custom behavior of traffic protection.
+       *
+       * @description 查询流量防护行为列表。
+       * ## 前提条件
+       * 调用前需已在账户级开通 AHAS Sentinel（流量防护）服务（可通过 AHAS 控制台或 OpenAhasCommercial/OnAhas 等接口开通）；未开通时返回 IllegalRequest，可通过 QueryAhasUserStatus 查询开通状态。
        *
        * @param request ListSentinelBlockFallbackDefinitionsRequest
        * @return ListSentinelBlockFallbackDefinitionsResponse
@@ -2978,6 +3159,10 @@ namespace Mse20190531
       /**
        * @summary Queries hot parameter protection rules for HTTP requests.
        *
+       * @description 查询热点参数防护规则（HTTP 请求）。
+       * ## 前提条件
+       * 调用前须先激活 AHAS Sentinel（流量防护）服务：可在 MSE/AHAS 控制台开通或调用 OnAhas 接口；可通过 QueryAhasUserStatus 验证激活状态；未激活时返回 IllegalRequest。
+       *
        * @param request ListWebFlowRulesRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return ListWebFlowRulesResponse
@@ -2986,6 +3171,10 @@ namespace Mse20190531
 
       /**
        * @summary Queries hot parameter protection rules for HTTP requests.
+       *
+       * @description 查询热点参数防护规则（HTTP 请求）。
+       * ## 前提条件
+       * 调用前须先激活 AHAS Sentinel（流量防护）服务：可在 MSE/AHAS 控制台开通或调用 OnAhas 接口；可通过 QueryAhasUserStatus 验证激活状态；未激活时返回 IllegalRequest。
        *
        * @param request ListWebFlowRulesRequest
        * @return ListWebFlowRulesResponse
@@ -3046,6 +3235,10 @@ namespace Mse20190531
       /**
        * @summary Modifies the information about a cluster for which Microservice Governance is enabled.
        *
+       * @description 修改接入 MSE 治理中心的 Kubernetes 集群。
+       * ## 前提条件
+       * 目标集群须已通过 CreateGovernanceKubernetesCluster 注册到 MSE 治理中心，否则调用返回 InvalidParameter。
+       *
        * @param tmpReq ModifyGovernanceKubernetesClusterRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return ModifyGovernanceKubernetesClusterResponse
@@ -3054,6 +3247,10 @@ namespace Mse20190531
 
       /**
        * @summary Modifies the information about a cluster for which Microservice Governance is enabled.
+       *
+       * @description 修改接入 MSE 治理中心的 Kubernetes 集群。
+       * ## 前提条件
+       * 目标集群须已通过 CreateGovernanceKubernetesCluster 注册到 MSE 治理中心，否则调用返回 InvalidParameter。
        *
        * @param request ModifyGovernanceKubernetesClusterRequest
        * @return ModifyGovernanceKubernetesClusterResponse
@@ -3095,6 +3292,48 @@ namespace Mse20190531
       Models::OfflineGatewayRouteResponse offlineGatewayRoute(const Models::OfflineGatewayRouteRequest &request);
 
       /**
+       * @summary Takes a specified version offline.
+       *
+       * @description Disables an entire skill or takes a specified version offline in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.
+       *
+       * @param request OfflineNacosSkillRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return OfflineNacosSkillResponse
+       */
+      Models::OfflineNacosSkillResponse offlineNacosSkillWithOptions(const Models::OfflineNacosSkillRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Takes a specified version offline.
+       *
+       * @description Disables an entire skill or takes a specified version offline in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.
+       *
+       * @param request OfflineNacosSkillRequest
+       * @return OfflineNacosSkillResponse
+       */
+      Models::OfflineNacosSkillResponse offlineNacosSkill(const Models::OfflineNacosSkillRequest &request);
+
+      /**
+       * @summary Publishes a skill.
+       *
+       * @description Enables an entire skill or publishes a specified version in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.
+       *
+       * @param request OnlineNacosSkillRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return OnlineNacosSkillResponse
+       */
+      Models::OnlineNacosSkillResponse onlineNacosSkillWithOptions(const Models::OnlineNacosSkillRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Publishes a skill.
+       *
+       * @description Enables an entire skill or publishes a specified version in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.
+       *
+       * @param request OnlineNacosSkillRequest
+       * @return OnlineNacosSkillResponse
+       */
+      Models::OnlineNacosSkillResponse onlineNacosSkill(const Models::OnlineNacosSkillRequest &request);
+
+      /**
        * @summary Subscribes to the notification feature if a risk is detected during a health check.
        *
        * @param request OrderClusterHealthCheckRiskNoticeRequest
@@ -3127,6 +3366,27 @@ namespace Mse20190531
        * @return PreserveHeaderFormatResponse
        */
       Models::PreserveHeaderFormatResponse preserveHeaderFormat(const Models::PreserveHeaderFormatRequest &request);
+
+      /**
+       * @summary Publishes a skill version.
+       *
+       * @description Publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to specify whether to update the latest label.
+       *
+       * @param request PublishNacosSkillVersionRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return PublishNacosSkillVersionResponse
+       */
+      Models::PublishNacosSkillVersionResponse publishNacosSkillVersionWithOptions(const Models::PublishNacosSkillVersionRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Publishes a skill version.
+       *
+       * @description Publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to specify whether to update the latest label.
+       *
+       * @param request PublishNacosSkillVersionRequest
+       * @return PublishNacosSkillVersionResponse
+       */
+      Models::PublishNacosSkillVersionResponse publishNacosSkillVersion(const Models::PublishNacosSkillVersionRequest &request);
 
       /**
        * @summary Queries the information about importable services from a specified source.
@@ -3180,7 +3440,7 @@ namespace Mse20190531
       Models::QueryAllSwimmingLaneResponse queryAllSwimmingLane(const Models::QueryAllSwimmingLaneRequest &request);
 
       /**
-       * @summary Queries all lane groups.
+       * @summary Queries all swimlane groups.
        *
        * @param request QueryAllSwimmingLaneGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3189,7 +3449,7 @@ namespace Mse20190531
       Models::QueryAllSwimmingLaneGroupResponse queryAllSwimmingLaneGroupWithOptions(const Models::QueryAllSwimmingLaneGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries all lane groups.
+       * @summary Queries all swimlane groups.
        *
        * @param request QueryAllSwimmingLaneGroupRequest
        * @return QueryAllSwimmingLaneGroupResponse
@@ -3282,7 +3542,7 @@ namespace Mse20190531
       Models::QueryClusterSpecificationResponse queryClusterSpecification(const Models::QueryClusterSpecificationRequest &request);
 
       /**
-       * @summary Queries the configuration of a cluster.
+       * @summary Queries the cluster configuration information.
        *
        * @param request QueryConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3291,7 +3551,7 @@ namespace Mse20190531
       Models::QueryConfigResponse queryConfigWithOptions(const Models::QueryConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the configuration of a cluster.
+       * @summary Queries the cluster configuration information.
        *
        * @param request QueryConfigRequest
        * @return QueryConfigResponse
@@ -3384,7 +3644,11 @@ namespace Mse20190531
       Models::QueryMonitorResponse queryMonitor(const Models::QueryMonitorRequest &request);
 
       /**
-       * @summary Queries the grayscale configuration of a Nacos canary release environment.
+       * @summary Queries the Nacos grayscale configuration.
+       *
+       * @description 查询 Nacos 灰度配置。
+       * ## 前提条件
+       * InstanceId 必须指向处于运行中（InitStatus=Running/INIT_SUCCESS）且未过期（VersionLifecycle 非 EXPIRED）的 Nacos 实例，否则查询灰度配置会失败。
        *
        * @param request QueryNacosGrayConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3393,7 +3657,11 @@ namespace Mse20190531
       Models::QueryNacosGrayConfigResponse queryNacosGrayConfigWithOptions(const Models::QueryNacosGrayConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the grayscale configuration of a Nacos canary release environment.
+       * @summary Queries the Nacos grayscale configuration.
+       *
+       * @description 查询 Nacos 灰度配置。
+       * ## 前提条件
+       * InstanceId 必须指向处于运行中（InitStatus=Running/INIT_SUCCESS）且未过期（VersionLifecycle 非 EXPIRED）的 Nacos 实例，否则查询灰度配置会失败。
        *
        * @param request QueryNacosGrayConfigRequest
        * @return QueryNacosGrayConfigResponse
@@ -3469,6 +3737,27 @@ namespace Mse20190531
       Models::QueryZnodeDetailResponse queryZnodeDetail(const Models::QueryZnodeDetailRequest &request);
 
       /**
+       * @summary Re-edits a version.
+       *
+       * @description Restores a specified skill version in the destination Nacos instance and namespace to an editable draft for further modification.
+       *
+       * @param request RedraftNacosSkillVersionRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return RedraftNacosSkillVersionResponse
+       */
+      Models::RedraftNacosSkillVersionResponse redraftNacosSkillVersionWithOptions(const Models::RedraftNacosSkillVersionRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Re-edits a version.
+       *
+       * @description Restores a specified skill version in the destination Nacos instance and namespace to an editable draft for further modification.
+       *
+       * @param request RedraftNacosSkillVersionRequest
+       * @return RedraftNacosSkillVersionResponse
+       */
+      Models::RedraftNacosSkillVersionResponse redraftNacosSkillVersion(const Models::RedraftNacosSkillVersionRequest &request);
+
+      /**
        * @summary Deletes a single application.
        *
        * @param request RemoveApplicationRequest
@@ -3522,6 +3811,9 @@ namespace Mse20190531
       /**
        * @summary Restarts a registry.
        *
+       * @description 重启注册配置中心集群。
+       * **响应说明**：MSE 产品接口（含本接口）在 HTTP 传输层统一返回 400，请以响应体 `Success` 和 `ErrorCode`（成功为 `Success`）判断请求是否成功，不要依赖 HTTP 状态码。
+       *
        * @param request RestartClusterRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return RestartClusterResponse
@@ -3530,6 +3822,9 @@ namespace Mse20190531
 
       /**
        * @summary Restarts a registry.
+       *
+       * @description 重启注册配置中心集群。
+       * **响应说明**：MSE 产品接口（含本接口）在 HTTP 传输层统一返回 400，请以响应体 `Success` 和 `ErrorCode`（成功为 `Success`）判断请求是否成功，不要依赖 HTTP 状态码。
        *
        * @param request RestartClusterRequest
        * @return RestartClusterResponse
@@ -3569,6 +3864,27 @@ namespace Mse20190531
        * @return SelectGatewaySlbResponse
        */
       Models::SelectGatewaySlbResponse selectGatewaySlb(const Models::SelectGatewaySlbRequest &request);
+
+      /**
+       * @summary Submits a skill draft for review.
+       *
+       * @description Submits a draft version of a skill in a specified Nacos instance and namespace for review.
+       *
+       * @param request SubmitNacosSkillVersionRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SubmitNacosSkillVersionResponse
+       */
+      Models::SubmitNacosSkillVersionResponse submitNacosSkillVersionWithOptions(const Models::SubmitNacosSkillVersionRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Submits a skill draft for review.
+       *
+       * @description Submits a draft version of a skill in a specified Nacos instance and namespace for review.
+       *
+       * @param request SubmitNacosSkillVersionRequest
+       * @return SubmitNacosSkillVersionResponse
+       */
+      Models::SubmitNacosSkillVersionResponse submitNacosSkillVersion(const Models::SubmitNacosSkillVersionRequest &request);
 
       /**
        * @summary Adds tags to specified resources.
@@ -3641,6 +3957,9 @@ namespace Mse20190531
       /**
        * @summary Updates the blacklists and whitelists of a gateway.
        *
+       * @description 更新网关黑白名单。
+       * **注意：全量替换语义**。每次调用必须重新提交所有核心字段（ResourceType、Type、Content、Status 等），不支持仅传需变更字段的部分更新；未提交的字段会被覆盖。
+       *
        * @param request UpdateBlackWhiteListRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return UpdateBlackWhiteListResponse
@@ -3649,6 +3968,9 @@ namespace Mse20190531
 
       /**
        * @summary Updates the blacklists and whitelists of a gateway.
+       *
+       * @description 更新网关黑白名单。
+       * **注意：全量替换语义**。每次调用必须重新提交所有核心字段（ResourceType、Type、Content、Status 等），不支持仅传需变更字段的部分更新；未提交的字段会被覆盖。
        *
        * @param request UpdateBlackWhiteListRequest
        * @return UpdateBlackWhiteListResponse
@@ -3713,6 +4035,9 @@ namespace Mse20190531
       /**
        * @summary Updates the configurations of an instance.
        *
+       * @description 更新 Nacos 配置。
+       * **异步生效说明**：配置变更异步应用，引擎应用变更期间不接受新的配置变更请求（会返回 InvalidParameter/400，提示 Engine 正在变更）。建议调用后轮询 QueryConfig（关注 RestartFlag 等状态字段）确认引擎就绪后再发起下一次变更。
+       *
        * @param request UpdateConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return UpdateConfigResponse
@@ -3721,6 +4046,9 @@ namespace Mse20190531
 
       /**
        * @summary Updates the configurations of an instance.
+       *
+       * @description 更新 Nacos 配置。
+       * **异步生效说明**：配置变更异步应用，引擎应用变更期间不接受新的配置变更请求（会返回 InvalidParameter/400，提示 Engine 正在变更）。建议调用后轮询 QueryConfig（关注 RestartFlag 等状态字段）确认引擎就绪后再发起下一次变更。
        *
        * @param request UpdateConfigRequest
        * @return UpdateConfigResponse
@@ -3747,6 +4075,10 @@ namespace Mse20190531
       /**
        * @summary Updates a throttling rule.
        *
+       * @description 更新流控规则。
+       * ## 前提条件
+       * 需先开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest；可通过 QueryAhasUserStatus 查询开通状态（CreateFlowRule、ListFlowRules、DeleteFlowRules 同样适用）。
+       *
        * @param request UpdateFlowRuleRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return UpdateFlowRuleResponse
@@ -3756,13 +4088,17 @@ namespace Mse20190531
       /**
        * @summary Updates a throttling rule.
        *
+       * @description 更新流控规则。
+       * ## 前提条件
+       * 需先开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest；可通过 QueryAhasUserStatus 查询开通状态（CreateFlowRule、ListFlowRules、DeleteFlowRules 同样适用）。
+       *
        * @param request UpdateFlowRuleRequest
        * @return UpdateFlowRuleResponse
        */
       Models::UpdateFlowRuleResponse updateFlowRule(const Models::UpdateFlowRuleRequest &request);
 
       /**
-       * @summary Updates gateway authentication.
+       * @summary Updates the gateway authentication.
        *
        * @param tmpReq UpdateGatewayAuthRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3771,7 +4107,7 @@ namespace Mse20190531
       Models::UpdateGatewayAuthResponse updateGatewayAuthWithOptions(const Models::UpdateGatewayAuthRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates gateway authentication.
+       * @summary Updates the gateway authentication.
        *
        * @param request UpdateGatewayAuthRequest
        * @return UpdateGatewayAuthResponse
@@ -3949,7 +4285,7 @@ namespace Mse20190531
       Models::UpdateGatewayNameResponse updateGatewayName(const Models::UpdateGatewayNameRequest &request);
 
       /**
-       * @summary Updates the configurations of a gateway.
+       * @summary Updates gateway parameters.
        *
        * @param tmpReq UpdateGatewayOptionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3958,7 +4294,7 @@ namespace Mse20190531
       Models::UpdateGatewayOptionResponse updateGatewayOptionWithOptions(const Models::UpdateGatewayOptionRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the configurations of a gateway.
+       * @summary Updates gateway parameters.
        *
        * @param request UpdateGatewayOptionRequest
        * @return UpdateGatewayOptionResponse
@@ -4210,6 +4546,10 @@ namespace Mse20190531
       /**
        * @summary Updates an isolation rule.
        *
+       * @description 更新隔离规则。
+       * ## 前提条件
+       * 调用前需先在 MSE 控制台开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest(400)。
+       *
        * @param request UpdateIsolationRuleRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return UpdateIsolationRuleResponse
@@ -4218,6 +4558,10 @@ namespace Mse20190531
 
       /**
        * @summary Updates an isolation rule.
+       *
+       * @description 更新隔离规则。
+       * ## 前提条件
+       * 调用前需先在 MSE 控制台开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest(400)。
        *
        * @param request UpdateIsolationRuleRequest
        * @return UpdateIsolationRuleResponse
@@ -4373,6 +4717,90 @@ namespace Mse20190531
       Models::UpdateNacosServiceResponse updateNacosService(const Models::UpdateNacosServiceRequest &request);
 
       /**
+       * @summary Updates the business tags.
+       *
+       * @description Updates the business tags of a specified skill in the destination Nacos instance and namespace. The tags are passed as a JSON array string.
+       *
+       * @param request UpdateNacosSkillBizTagsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateNacosSkillBizTagsResponse
+       */
+      Models::UpdateNacosSkillBizTagsResponse updateNacosSkillBizTagsWithOptions(const Models::UpdateNacosSkillBizTagsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates the business tags.
+       *
+       * @description Updates the business tags of a specified skill in the destination Nacos instance and namespace. The tags are passed as a JSON array string.
+       *
+       * @param request UpdateNacosSkillBizTagsRequest
+       * @return UpdateNacosSkillBizTagsResponse
+       */
+      Models::UpdateNacosSkillBizTagsResponse updateNacosSkillBizTags(const Models::UpdateNacosSkillBizTagsRequest &request);
+
+      /**
+       * @summary Updates a draft.
+       *
+       * @description Updates the draft card information of a specified skill in the target Nacos instance and namespace. You can also specify a commit message.
+       *
+       * @param request UpdateNacosSkillDraftRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateNacosSkillDraftResponse
+       */
+      Models::UpdateNacosSkillDraftResponse updateNacosSkillDraftWithOptions(const Models::UpdateNacosSkillDraftRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates a draft.
+       *
+       * @description Updates the draft card information of a specified skill in the target Nacos instance and namespace. You can also specify a commit message.
+       *
+       * @param request UpdateNacosSkillDraftRequest
+       * @return UpdateNacosSkillDraftResponse
+       */
+      Models::UpdateNacosSkillDraftResponse updateNacosSkillDraft(const Models::UpdateNacosSkillDraftRequest &request);
+
+      /**
+       * @summary Updates the version labels.
+       *
+       * @description Updates the version label mapping of a specified Skill in the destination Nacos instance and namespace. The mapping is passed as a JSON string.
+       *
+       * @param request UpdateNacosSkillLabelsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateNacosSkillLabelsResponse
+       */
+      Models::UpdateNacosSkillLabelsResponse updateNacosSkillLabelsWithOptions(const Models::UpdateNacosSkillLabelsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates the version labels.
+       *
+       * @description Updates the version label mapping of a specified Skill in the destination Nacos instance and namespace. The mapping is passed as a JSON string.
+       *
+       * @param request UpdateNacosSkillLabelsRequest
+       * @return UpdateNacosSkillLabelsResponse
+       */
+      Models::UpdateNacosSkillLabelsResponse updateNacosSkillLabels(const Models::UpdateNacosSkillLabelsRequest &request);
+
+      /**
+       * @summary Updates the visibility.
+       *
+       * @description Updates the visibility scope of a specified skill in the destination Nacos instance and namespace.
+       *
+       * @param request UpdateNacosSkillScopeRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateNacosSkillScopeResponse
+       */
+      Models::UpdateNacosSkillScopeResponse updateNacosSkillScopeWithOptions(const Models::UpdateNacosSkillScopeRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates the visibility.
+       *
+       * @description Updates the visibility scope of a specified skill in the destination Nacos instance and namespace.
+       *
+       * @param request UpdateNacosSkillScopeRequest
+       * @return UpdateNacosSkillScopeResponse
+       */
+      Models::UpdateNacosSkillScopeResponse updateNacosSkillScope(const Models::UpdateNacosSkillScopeRequest &request);
+
+      /**
        * @summary Updates the configuration of a plug-in.
        *
        * @param tmpReq UpdatePluginConfigRequest
@@ -4392,6 +4820,10 @@ namespace Mse20190531
       /**
        * @summary Updates a certificate.
        *
+       * @description 更新域名证书。
+       * ## 前提条件
+       * 目标域名必须已通过 AddGatewayDomain 以 HTTPS 协议创建并绑定初始证书（Protocol=HTTPS 且配置 CertIdentifier）；DomainId 即该域名 ID。
+       *
        * @param request UpdateSSLCertRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return UpdateSSLCertResponse
@@ -4401,13 +4833,17 @@ namespace Mse20190531
       /**
        * @summary Updates a certificate.
        *
+       * @description 更新域名证书。
+       * ## 前提条件
+       * 目标域名必须已通过 AddGatewayDomain 以 HTTPS 协议创建并绑定初始证书（Protocol=HTTPS 且配置 CertIdentifier）；DomainId 即该域名 ID。
+       *
        * @param request UpdateSSLCertRequest
        * @return UpdateSSLCertResponse
        */
       Models::UpdateSSLCertResponse updateSSLCert(const Models::UpdateSSLCertRequest &request);
 
       /**
-       * @summary Modifies service sources of a cloud-native gateway. You can modify only Container Service for Kubernetes (ACK) service sources that contain configurations related to Ingress resource monitoring.
+       * @summary Updates the service source of a cloud-native gateway. Currently, this operation supports only ACK container services with Ingress listener configurations.
        *
        * @param tmpReq UpdateServiceSourceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4416,7 +4852,7 @@ namespace Mse20190531
       Models::UpdateServiceSourceResponse updateServiceSourceWithOptions(const Models::UpdateServiceSourceRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies service sources of a cloud-native gateway. You can modify only Container Service for Kubernetes (ACK) service sources that contain configurations related to Ingress resource monitoring.
+       * @summary Updates the service source of a cloud-native gateway. Currently, this operation supports only ACK container services with Ingress listener configurations.
        *
        * @param request UpdateServiceSourceRequest
        * @return UpdateServiceSourceResponse
@@ -4490,6 +4926,27 @@ namespace Mse20190531
        * @return UpgradeClusterResponse
        */
       Models::UpgradeClusterResponse upgradeCluster(const Models::UpgradeClusterRequest &request);
+
+      /**
+       * @summary Uploads a skill (ZIP) to Nacos by pulling the file content from OSS.
+       *
+       * @description Reads a skill ZIP file from a specified OSS object and uploads it to the destination Nacos instance and namespace, and returns the name of the uploaded skill.
+       *
+       * @param request UploadNacosSkillViaOssRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UploadNacosSkillViaOssResponse
+       */
+      Models::UploadNacosSkillViaOssResponse uploadNacosSkillViaOssWithOptions(const Models::UploadNacosSkillViaOssRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Uploads a skill (ZIP) to Nacos by pulling the file content from OSS.
+       *
+       * @description Reads a skill ZIP file from a specified OSS object and uploads it to the destination Nacos instance and namespace, and returns the name of the uploaded skill.
+       *
+       * @param request UploadNacosSkillViaOssRequest
+       * @return UploadNacosSkillViaOssResponse
+       */
+      Models::UploadNacosSkillViaOssResponse uploadNacosSkillViaOss(const Models::UploadNacosSkillViaOssRequest &request);
   };
 } // namespace AlibabaCloud
 } // namespace Mse20190531

@@ -142,11 +142,11 @@ namespace Models
 
 
     protected:
-      // The application name.
+      // The name of the application.
       shared_ptr<string> appName_ {};
-      // The configuration content.
+      // The content of the configuration.
       shared_ptr<string> content_ {};
-      // The DataId of the configuration.
+      // The data ID of the configuration.
       shared_ptr<string> dataId_ {};
       // The canary release rule.
       shared_ptr<string> grayRule_ {};
@@ -154,11 +154,11 @@ namespace Models
       shared_ptr<string> grayRuleName_ {};
       // The priority of the canary release version.
       shared_ptr<string> grayRulePriority_ {};
-      // The canary release type. Valid values: Beta or Tag.
+      // The type of the canary release. Valid values: Beta, Tag.
       shared_ptr<string> grayType_ {};
       // The configuration group.
       shared_ptr<string> group_ {};
-      // The last modification time of the configuration.
+      // The time when the configuration was last modified.
       shared_ptr<string> lastModified_ {};
       // The MD5 hash of the configuration content.
       shared_ptr<string> md5_ {};

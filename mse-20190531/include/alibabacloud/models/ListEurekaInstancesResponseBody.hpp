@@ -198,7 +198,7 @@ namespace Models
     protected:
       // The name of the application.
       shared_ptr<string> app_ {};
-      // The timeout period of the instance.\\
+      // The timeout period of the instance.\
       // After the specified timeout period expires, the service is unavailable by default and is deleted.
       shared_ptr<int32_t> durationInSecs_ {};
       // The URL of the homepage.
@@ -217,7 +217,7 @@ namespace Models
       Darabonba::Json metadata_ {};
       // The service port number.
       shared_ptr<int32_t> port_ {};
-      // The maximum interval between two heartbeat checks after a heartbeat check times out.\\
+      // The maximum interval between two heartbeat checks after a heartbeat check times out.\
       // Default value: 10.
       shared_ptr<int32_t> renewalIntervalInSecs_ {};
       // The security port.

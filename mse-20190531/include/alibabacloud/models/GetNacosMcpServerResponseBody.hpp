@@ -270,7 +270,7 @@ namespace Models
         shared_ptr<string> toolDecryptStatus_ {};
         // The list of tools.
         shared_ptr<vector<ToolSpec::Tools>> tools_ {};
-        // The tool metadata map.
+        // The metadata map of the tool.
         shared_ptr<map<string, DataToolSpecToolsMetaValue>> toolsMeta_ {};
       };
 
@@ -610,13 +610,13 @@ namespace Models
       shared_ptr<vector<string>> capabilities_ {};
       // The description.
       shared_ptr<string> description_ {};
-      // Indicates whether the gateway is enabled.
+      // Specifies whether the gateway is enabled.
       // 
       // - true: Enabled.
       // 
       // - false: Disabled.
       shared_ptr<bool> enabled_ {};
-      // The exposed protocol type.
+      // The externally exposed protocol type.
       shared_ptr<string> frontProtocol_ {};
       // The ID.
       shared_ptr<string> id_ {};
@@ -655,7 +655,7 @@ namespace Models
 
 
   protected:
-    // The response data.
+    // The returned data.
     shared_ptr<GetNacosMcpServerResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

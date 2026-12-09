@@ -124,7 +124,7 @@ namespace Models
     protected:
       // The application name.
       shared_ptr<string> appName_ {};
-      // The tags of the configuration. Multiple tags are separated by commas.
+      // The tags of the configuration. Separate multiple tags with commas (,).
       shared_ptr<string> configTags_ {};
       // The configuration ID.
       shared_ptr<string> dataId_ {};
@@ -228,8 +228,8 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful. Valid values:
-    // - `true`: The request is successful.
+    // The request result. Valid values:
+    // - `true`: The request succeeds.
     // - `false`: The request fails.
     shared_ptr<bool> success_ {};
     // The total number of instances.

@@ -89,13 +89,12 @@ namespace Models
 
 
   protected:
-    // The language of the response information:
+    // The language of the response. Valid values:
     // 
     // - zh: Chinese
     // - en: English
     shared_ptr<string> acceptLanguage_ {};
-    // Specifies whether to delete all tags. This parameter takes effect only when TagKey.N is empty. Valid values: 
-    // 
+    // Specifies whether to delete all tags. This parameter takes effect only when TagKey.N is left empty. Valid values:
     // - true
     // - false
     // 
@@ -111,9 +110,9 @@ namespace Models
     shared_ptr<vector<string>> resourceId_ {};
     // The resource type. Valid values:
     // 
-    // - CLUSTER: registration and configuration center.
+    // - CLUSTER: Registration configuration center.
     // 
-    // - GATEWAY: cloud-native gateway.
+    // - GATEWAY: Cloud-native gateway.
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};

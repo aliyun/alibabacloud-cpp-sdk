@@ -169,27 +169,22 @@ namespace Models
       shared_ptr<string> gmtCreate_ {};
       // The update time.
       shared_ptr<string> gmtModified_ {};
-      // The ID of the blacklists and whitelists entry.
+      // The ID of the blacklists and whitelists.
       shared_ptr<int64_t> id_ {};
-      // Indicates whether the entry is a whitelist.
+      // Indicates whether the list is a whitelist.
       shared_ptr<bool> isWhite_ {};
-      // Deprecated.
+      // **[Deprecated]**
       shared_ptr<int64_t> resourceId_ {};
-      // The granularity at which the blacklist or whitelist takes effect. Valid values:
-      // 
-      // - GATEWAY: gateway-wide
-      // 
-      // - DOMAIN: domain name
-      // 
-      // - ROUTE: route
+      // The effective granularity. Valid values:
+      // - GATEWAY: The gateway level.
+      // - DOMAIN: The domain name level.
+      // - ROUTE: The route level.
       shared_ptr<string> resourceType_ {};
       // The enabling status. Valid values:
-      // 
-      // - 0: disabled
-      // 
-      // - 1: enabled
+      // - 0: Disabled.
+      // - 1: Enabled.
       shared_ptr<bool> status_ {};
-      // Deprecated. A fixed value.
+      // **[Deprecated]** The fixed value.
       shared_ptr<string> type_ {};
     };
 
@@ -240,7 +235,7 @@ namespace Models
 
 
   protected:
-    // The response code, which is used only to indicate whether the request is successful, similar to the Success parameter.
+    // The code used only to synchronize with the success status.
     shared_ptr<int32_t> code_ {};
     // The data structure.
     shared_ptr<DeleteBlackWhiteListResponseBody::Data> data_ {};
@@ -250,9 +245,9 @@ namespace Models
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // - `true`: The request was successful.
-    // - `false`: The request failed.
+    // Indicates whether the request is successful. Valid values:
+    // - true: The request is successful.
+    // - false: The request fails.
     shared_ptr<bool> success_ {};
   };
 

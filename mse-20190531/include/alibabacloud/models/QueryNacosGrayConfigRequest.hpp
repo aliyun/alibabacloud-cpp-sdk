@@ -105,7 +105,7 @@ namespace Models
   protected:
     // The language of the response. Valid values: zh (default): Chinese. en: English.
     shared_ptr<string> acceptLanguage_ {};
-    // The DataId of the configuration.
+    // The data ID of the configuration.
     // 
     // This parameter is required.
     shared_ptr<string> dataId_ {};
@@ -119,9 +119,9 @@ namespace Models
     shared_ptr<string> instanceId_ {};
     // The namespace ID.
     shared_ptr<string> namespaceId_ {};
-    // The region where the cluster resides.
+    // The region where the cluster is located.
     shared_ptr<string> regionId_ {};
-    // This field is deprecated.
+    // **[Deprecated]** This field is deprecated.
     shared_ptr<string> requestPars_ {};
   };
 

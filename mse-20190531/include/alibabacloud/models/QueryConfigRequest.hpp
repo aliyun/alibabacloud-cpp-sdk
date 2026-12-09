@@ -84,21 +84,19 @@ namespace Models
 
 
   protected:
-    // The language of the response. Valid values:
-    // 
-    // - zh: Chinese
-    // 
-    // - en: English
+    // The language of the returned information. Valid values:
+    // - zh: Chinese.
+    // - en: English.
     shared_ptr<string> acceptLanguage_ {};
-    // The ID of the cluster.
+    // The cluster ID.
     shared_ptr<string> clusterId_ {};
-    // A reserved field.
+    // The reserved field.
     shared_ptr<string> configType_ {};
-    // The ID of the instance.
+    // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // Specifies whether to query the runtime configuration.
+    // Specifies whether runtime configuration is required.
     shared_ptr<bool> needRunningConf_ {};
-    // The extended request parameters in the JSON format.
+    // The extended request parameters in JSON format.
     shared_ptr<string> requestPars_ {};
   };
 

@@ -162,7 +162,7 @@ namespace Models
         shared_ptr<string> status_ {};
         // The time unit.
         shared_ptr<string> timeUnit_ {};
-        // The unit number.
+        // The time value.
         shared_ptr<int32_t> unitNum_ {};
       };
 
@@ -259,21 +259,21 @@ namespace Models
 
 
       protected:
-        // The name of the group to which the service belongs.
+        // The service group name.
         shared_ptr<string> groupName_ {};
-        // The name of the service.
+        // The service name.
         shared_ptr<string> name_ {};
         // The namespace.
         shared_ptr<string> namespace_ {};
         // The weight.
         shared_ptr<int32_t> percent_ {};
-        // The ID of the service.
+        // The service ID.
         shared_ptr<int64_t> serviceId_ {};
-        // The name of the service.
+        // The service name.
         shared_ptr<string> serviceName_ {};
-        // The source type of the service.
+        // The service source.
         shared_ptr<string> sourceType_ {};
-        // The version of the service.
+        // The service version.
         shared_ptr<string> version_ {};
       };
 
@@ -349,11 +349,11 @@ namespace Models
 
 
         protected:
-          // The name of the parameter.
+          // The parameter name.
           shared_ptr<string> key_ {};
           // The type.
           shared_ptr<string> type_ {};
-          // The value of the parameter.
+          // The match value.
           shared_ptr<string> value_ {};
         };
 
@@ -404,11 +404,11 @@ namespace Models
 
 
         protected:
-          // Indicates whether case sensitivity is ignored.
+          // Specifies whether to ignore case.
           shared_ptr<bool> ignoreCase_ {};
           // The path.
           shared_ptr<string> path_ {};
-          // The matching type.
+          // The match type.
           shared_ptr<string> type_ {};
         };
 
@@ -459,11 +459,11 @@ namespace Models
 
 
         protected:
-          // The key of the request header.
+          // The request header key.
           shared_ptr<string> key_ {};
-          // The matching type.
+          // The match type.
           shared_ptr<string> type_ {};
-          // The value of the request header.
+          // The value.
           shared_ptr<string> value_ {};
         };
 
@@ -506,11 +506,11 @@ namespace Models
 
 
       protected:
-        // The information about matching based on request headers.
+        // The request header matching rules.
         shared_ptr<vector<RoutePredicates::HeaderPredicates>> headerPredicates_ {};
-        // The information about method matching.
+        // The matching methods.
         shared_ptr<vector<string>> methodPredicates_ {};
-        // The information about route matching.
+        // The route predicates.
         shared_ptr<RoutePredicates::PathPredicates> pathPredicates_ {};
         // The parameter matching rules.
         shared_ptr<vector<RoutePredicates::QueryPredicates>> queryPredicates_ {};
@@ -576,11 +576,11 @@ namespace Models
 
 
       protected:
-        // The number of retries allowed for a request.
+        // The maximum number of retries allowed for a given request.
         shared_ptr<int32_t> attempts_ {};
         // The HTTP status code.
         shared_ptr<vector<string>> httpCodes_ {};
-        // The retry condition.
+        // The retry conditions.
         shared_ptr<vector<string>> retryOn_ {};
         // The retry status.
         shared_ptr<string> status_ {};
@@ -633,9 +633,9 @@ namespace Models
 
 
       protected:
-        // The response code returned.
+        // The response code.
         shared_ptr<int32_t> code_ {};
-        // The hostname.
+        // The host.
         shared_ptr<string> host_ {};
         // The path.
         shared_ptr<string> path_ {};
@@ -718,13 +718,13 @@ namespace Models
 
 
         protected:
-          // The request or response.
+          // The direction type.
           shared_ptr<string> directionType_ {};
           // The header key.
           shared_ptr<string> key_ {};
           // The operation type.
           shared_ptr<string> opType_ {};
-          // The header value.
+          // The configured value.
           shared_ptr<string> value_ {};
         };
 
@@ -747,7 +747,7 @@ namespace Models
 
 
       protected:
-        // The policy.
+        // The operation policies.
         shared_ptr<vector<HeaderOp::HeaderOpItems>> headerOpItems_ {};
         // The status.
         shared_ptr<string> status_ {};
@@ -829,15 +829,15 @@ namespace Models
       protected:
         // The domain name.
         shared_ptr<string> host_ {};
-        // The HTTP request path.
+        // The path of the HTTP request.
         shared_ptr<string> path_ {};
-        // The path type of the HTTP request.
+        // The type of the HTTP request path.
         shared_ptr<string> pathType_ {};
         // The matching pattern.
         shared_ptr<string> pattern_ {};
         // The HTTP status.
         shared_ptr<string> status_ {};
-        // The replacement.
+        // The substitution.
         shared_ptr<string> substitution_ {};
       };
 
@@ -978,21 +978,21 @@ namespace Models
 
 
       protected:
-        // The credentials allowed.
+        // Specifies whether to allow credentials.
         shared_ptr<bool> allowCredentials_ {};
-        // The headers allowed.
+        // The allowed headers.
         shared_ptr<string> allowHeaders_ {};
-        // The methods allowed.
+        // The allowed methods.
         shared_ptr<string> allowMethods_ {};
-        // The origins allowed.
+        // The allowed origins.
         shared_ptr<string> allowOrigins_ {};
-        // The response headers.
+        // The exposed headers.
         shared_ptr<string> exposeHeaders_ {};
         // The status.
         shared_ptr<string> status_ {};
         // The time unit.
         shared_ptr<string> timeUnit_ {};
-        // The unit number.
+        // The time value.
         shared_ptr<int64_t> unitNum_ {};
       };
 
@@ -1215,7 +1215,7 @@ namespace Models
 
 
     protected:
-      // The configuration for cross-origin resource sharing (CORS).
+      // The CORS configuration.
       shared_ptr<Data::Cors> cors_ {};
       // The default service ID.
       shared_ptr<int64_t> defaultServiceId_ {};
@@ -1223,19 +1223,19 @@ namespace Models
       shared_ptr<string> defaultServiceName_ {};
       // The destination service type.
       shared_ptr<string> destinationType_ {};
-      // The information about service mocking.
+      // The mock information.
       shared_ptr<Data::DirectResponse> directResponse_ {};
-      // The domain ID.
+      // The domain name ID.
       shared_ptr<int64_t> domainId_ {};
-      // The list of domain IDs.
+      // The list of domain name IDs.
       shared_ptr<vector<int64_t>> domainIdList_ {};
       // The domain name.
       shared_ptr<string> domainName_ {};
-      // The domain names.
+      // The list of domain names.
       shared_ptr<vector<string>> domainNameList_ {};
-      // Indicates whether WAF is activated.
+      // Specifies whether to enable WAF.
       shared_ptr<bool> enableWaf_ {};
-      // The ID of the gateway.
+      // The gateway ID.
       shared_ptr<int64_t> gatewayId_ {};
       // The unique ID of the gateway.
       shared_ptr<string> gatewayUniqueId_ {};
@@ -1243,29 +1243,29 @@ namespace Models
       shared_ptr<string> gmtCreate_ {};
       // The modification time.
       shared_ptr<string> gmtModified_ {};
-      // The information about the rewrite policy.
+      // The rewrite policy information.
       shared_ptr<Data::HTTPRewrite> HTTPRewrite_ {};
-      // The header settings.
+      // The header operation information.
       shared_ptr<Data::HeaderOp> headerOp_ {};
-      // The ID of the route.
+      // The route ID.
       shared_ptr<int64_t> id_ {};
-      // The name of the route.
+      // The message route name.
       shared_ptr<string> name_ {};
-      // The matching rule.
+      // The matching rules.
       shared_ptr<string> predicates_ {};
-      // The configuration of the redirection.
+      // The redirect configuration.
       shared_ptr<Data::Redirect> redirect_ {};
       // The retry configuration.
       shared_ptr<Data::Retry> retry_ {};
-      // The sequence number of the route.
+      // The route order.
       shared_ptr<int32_t> routeOrder_ {};
-      // The information about route matching.
+      // The route predicates.
       shared_ptr<Data::RoutePredicates> routePredicates_ {};
-      // The information about services.
+      // The services.
       shared_ptr<vector<Data::RouteServices>> routeServices_ {};
-      // The information about services.
+      // The services.
       shared_ptr<string> services_ {};
-      // The status of the route.
+      // The route status.
       shared_ptr<int32_t> status_ {};
       // The timeout configuration.
       shared_ptr<Data::Timeout> timeout_ {};
@@ -1318,20 +1318,19 @@ namespace Models
 
 
   protected:
-    // The status code returned. A value of 200 indicates that the request is successful.
+    // The status code. A value of 200 indicates success.
     shared_ptr<int32_t> code_ {};
     // The returned data.
     shared_ptr<UpdateGatewayRouteWafStatusResponseBody::Data> data_ {};
-    // The HTTP status code returned.
+    // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The message returned.
+    // The response message.
     shared_ptr<string> message_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // *   `true`: The request was successful.
-    // *   `false`: The request failed.
+    // The request result. Valid values:
+    // - `true`: The request is successful.
+    // - `false`: The request failed.
     shared_ptr<bool> success_ {};
   };
 

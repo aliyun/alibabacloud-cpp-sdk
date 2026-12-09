@@ -193,28 +193,27 @@ namespace Models
 
 
     protected:
-      // The allowed request header names.
+      // The names of the allowed request headers.
       shared_ptr<vector<string>> allowRequestHeaders_ {};
-      // The allowed response header names.
+      // The names of the allowed response headers.
       shared_ptr<vector<string>> allowUpstreamHeaders_ {};
-      // The maximum number of bytes for the body.
+      // The maximum number of bytes for the request body.
       shared_ptr<int32_t> bodyMaxBytes_ {};
       // The custom authentication mode. Valid values:
-      // 
-      // - true: strict mode. When the authentication service is unavailable (connection establishment fails or a 5xx response is returned), the gateway rejects client requests.
-      // - false: loose mode. When the authentication service is unavailable (connection establishment fails or a 5xx response is returned), the gateway allows client requests.
+      // - true: strict mode. If the authentication service is unavailable (for example, the connection fails or a 5xx error is returned), the gateway rejects the client request.
+      // - false: loose mode. If the authentication service is unavailable (for example, the connection fails or a 5xx error is returned), the gateway allows the client request.
       shared_ptr<bool> isRestrict_ {};
-      // The path of the authentication API provided by the authentication service. The API path must use prefix matching.
+      // The path of the authentication API provided by the authentication service. The API path must be prefix-matched.
       shared_ptr<string> prefixPath_ {};
-      // The authentication service ID.
+      // The ID of the authentication service.
       shared_ptr<int64_t> serviceId_ {};
       // The timeout period of the authentication service. Unit: seconds.
       shared_ptr<int32_t> timeout_ {};
-      // The header in which the token is located in the request message. Common values include Authorization and Cookie.
+      // The header in the request message that contains the token. Common headers include Authorization and Cookie.
       shared_ptr<string> tokenKey_ {};
-      // Specifies whether to re-match routes after authentication is complete.
+      // Specifies whether to rematch the route after authentication is completed.
       shared_ptr<bool> withRematchRoute_ {};
-      // Specifies whether to allow carrying the body.
+      // Specifies whether to allow the request body.
       shared_ptr<bool> withRequestBody_ {};
     };
 
@@ -294,16 +293,15 @@ namespace Models
 
 
       protected:
-        // The request header name.
+        // The name of the request header.
         shared_ptr<string> headerKey_ {};
         // The matching condition. Valid values:
-        // 
         // - EQUAL: equal to.
         // - NOT_EQUAL: not equal to.
         // - EXIST: exists.
         // - NOT_EXIST: does not exist.
-        // - INCLUDE: contains.
-        // - EXCLUDE: does not contain.
+        // - INCLUDE: includes.
+        // - EXCLUDE: excludes.
         // - PREFIX: prefix.
         // - SUFFIX: suffix.
         // - REGREX: regular expression.
@@ -359,19 +357,17 @@ namespace Models
 
 
     protected:
-      // The request headers of the rule. Currently only used for custom authentication.
+      // The request headers of the rule. This parameter is currently only used for custom authentication.
       shared_ptr<vector<AuthResourceList::AuthResourceHeaderList>> authResourceHeaderList_ {};
       // The ID of the domain name in the rule.
       shared_ptr<int64_t> domainId_ {};
-      // The resource record ID.
+      // The ID of the resource record.
       shared_ptr<int64_t> id_ {};
-      // Specifies whether case sensitivity is enabled for the path. This parameter is used when creating custom authentication. Other authentication types enable case sensitivity by default. Valid values:
-      // 
-      // - true: case sensitivity is enabled.
-      // - false: case sensitivity is disabled.
+      // Specifies whether the path is case-sensitive. This parameter is used when creating custom authentication. For other authentication types, case sensitivity is enabled by default. Valid values:
+      // - true: case-sensitive.
+      // - false: case-insensitive.
       shared_ptr<bool> ignoreCase_ {};
-      // The matching type for the request path. Valid values:
-      // 
+      // The matching type of the request path. Valid values:
       // - EQUAL: exact match.
       // - PRE: prefix match.
       // - ERGULAR: regular expression match.
@@ -570,82 +566,78 @@ namespace Models
 
 
   protected:
-    // The language of the response. Valid values: zh (default): Chinese. en: English.
+    // The language of the returned result. Valid values:
+    // - zh: Chinese. This is the default value.
+    // - en: English.
     shared_ptr<string> acceptLanguage_ {};
-    // The YAML configuration for complex mode.
+    // The YAML configuration for the complex mode.
     shared_ptr<string> authResourceConfig_ {};
-    // The list of authorization rules for authentication. Multiple rule conditions have an OR relationship. Multiple matching items within a rule condition have an AND relationship.
+    // The list of authorization rules for authentication. Multiple rule conditions have an "OR" relationship, and multiple matching items within a rule condition have an "AND" relationship.
     shared_ptr<vector<UpdateGatewayAuthRequest::AuthResourceList>> authResourceList_ {};
     // The authorization resource mode. Valid values:
-    // 
     // - 0: simple mode.
     // - 1: complex mode.
     shared_ptr<int32_t> authResourceMode_ {};
-    // The application ID registered with the service. This parameter is used for OIDC/IDaaS.
+    // The application ID registered in the service. This parameter is used for OIDC or IDaaS.
     shared_ptr<string> clientId_ {};
-    // The application secret registered with the OIDC authentication service.
+    // The application secret registered in the OIDC authentication service.
     shared_ptr<string> clientSecret_ {};
-    // The cookie domain name. After authentication succeeds, the cookie is sent to the specified domain name to maintain the logon state.
+    // The domain name of the cookie. After authentication, the cookie is sent to the specified domain name to maintain the logon state.
     // 
-    // Example: If you set `Cookie-domain=a.example.com`, the cookie is sent to the domain name `a.example.com`. If you set `Cookie-domain=.example.com`, the cookie is sent to all subdomains of `example.com`.
+    // For example, if you set `Cookie-domain=a.example.com`, the cookie is sent to the `a.example.com` domain name. If you set `Cookie-domain=.example.com`, the cookie is sent to all subdomains of `example.com`.
     shared_ptr<string> cookieDomain_ {};
-    // The list of resource record IDs to delete.
+    // The list of IDs of the deleted resource records.
     shared_ptr<vector<int64_t>> deleteResourceIdList_ {};
     // The custom authentication information.
     shared_ptr<UpdateGatewayAuthRequest::ExternalAuthZJSON> externalAuthZJSON_ {};
     // The unique ID of the gateway.
     shared_ptr<string> gatewayUniqueId_ {};
-    // The authentication rule ID.
+    // The ID of the authentication rule.
     shared_ptr<int64_t> id_ {};
-    // The authorization blacklist/whitelist mode. Valid values:
-    // 
-    // - true: whitelist mode. Hosts and paths in the list can be accessed without verification. All others require verification.
-    // - false: blacklist mode. Hosts and paths in the list require verification. All others can be accessed directly.
+    // The authorization blacklist and whitelist mode. Valid values:
+    // - true: whitelist mode. Hosts and paths in the whitelist can be accessed without verification, while all other hosts and paths require verification.
+    // - false: blacklist mode. Hosts and paths in the blacklist require verification, while all other hosts and paths can be accessed directly.
     shared_ptr<bool> isWhite_ {};
-    // Used when the authentication type is JWT or OIDC:
-    // 
-    // - JWT: the iss (issuer) in JWT claims, which specifies the token issuer.
-    // - OIDC: the iss (issuer) in OIDC claims, which specifies the token issuer.
+    // The issuer. This parameter is used when the authentication type is JWT or OIDC.
+    // - JWT: specifies the `iss` (issuer) claim in the JWT.
+    // - OIDC: specifies the `iss` (issuer) claim in the OIDC token.
     shared_ptr<string> issuer_ {};
     // The JWT public key. JSON format is supported.
     shared_ptr<string> jwks_ {};
-    // The user logon page URL of the IDaaS instance. This parameter is used for IDaaS.
+    // The URL of the user logon page for the IDaaS instance. This parameter is used for IDaaS.
     shared_ptr<string> loginUrl_ {};
     // The authentication name.
     shared_ptr<string> name_ {};
-    // The redirect URL after successful authorization. This parameter is used for OIDC/IDaaS and must be consistent with the redirect URL configured in OIDC/IDaaS.
+    // The redirect URL after successful authorization. This parameter is used for OIDC or IDaaS and must be consistent with the redirect URL configured in OIDC or IDaaS.
     shared_ptr<string> redirectUrl_ {};
     // The OIDC authorization scopes. This parameter is used for OIDC.
     shared_ptr<vector<string>> scopesList_ {};
-    // The enabled status. Valid values:
-    // 
+    // The enabling status. Valid values:
     // - false: disabled.
     // - true: enabled.
     shared_ptr<bool> status_ {};
-    // Used when the authentication type is JWT. The sub (subject) in JWT claims, which specifies the principal. Make sure that the value of the sub field in the JWT payload is consistent with the value configured here. If this parameter is not set or is empty, the value defaults to the value of the Issuer parameter.
+    // The subject. This parameter is used when the authentication type is JWT. It specifies the `sub` (subject) claim in the JWT. Make sure that the value of the `sub` field in the JWT payload is consistent with the value configured here. If this parameter is not specified or is empty, the default value is the same as the value of the Issuer parameter.
     shared_ptr<string> sub_ {};
-    // The location where the JWT token is stored.
+    // The name of the JWT token.
     // 
-    // The token parameter information to be verified. By default, the token is placed in the Authorization header with the Bearer prefix. Example: `Authorization: Bearer token`.
+    // The token parameter to be verified. By default, the token is prefixed with `Bearer` and placed in the `Authorization` header, for example, `Authorization: Bearer token`.
     shared_ptr<string> tokenName_ {};
     // The prefix of the JWT token.
     // 
-    // The token parameter information to be verified. By default, the token is placed in the Authorization header with the Bearer prefix. Example: `Authorization: Bearer token`.
+    // The token parameter to be verified. By default, the token is prefixed with `Bearer` and placed in the `Authorization` header, for example, `Authorization: Bearer token`.
     shared_ptr<string> tokenNamePrefix_ {};
     // Specifies whether to pass through the token.
     shared_ptr<bool> tokenPass_ {};
-    // The JWT token type. Valid values:
+    // The JWT token position. Valid values:
+    // - HEADER: transmitted through the HTTP header.
     // 
-    // - HEADER: transmitted through a header.
-    // 
-    // The token parameter information to be verified. By default, the token is placed in the Authorization header with the Bearer prefix. Example: Authorization: Bearer token.
+    // The token parameter to be verified. By default, the token is prefixed with `Bearer` and placed in the `Authorization` header, for example, `Authorization: Bearer token`.
     shared_ptr<string> tokenPosition_ {};
     // The authentication type. Valid values:
-    // 
     // - JWT
     // - OIDC
     // - IDaaS
-    // - ExternalAuthZ: a self-managed authentication service.
+    // - ExternalAuthZ: self-managed authentication service
     shared_ptr<string> type_ {};
   };
 

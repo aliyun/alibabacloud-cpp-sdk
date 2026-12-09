@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The language of the response. Valid values: zh (default): Chinese, en: English.
+    // The language of the returned results. Valid values: zh (default): Chinese. en: English.
     shared_ptr<string> acceptLanguage_ {};
     // The sort order.
     shared_ptr<bool> descSort_ {};
@@ -94,7 +94,7 @@ namespace Models
     shared_ptr<string> orderItem_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of items per page.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
   };
 

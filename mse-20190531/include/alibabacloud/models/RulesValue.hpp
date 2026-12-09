@@ -217,7 +217,7 @@ namespace Models
 
 
         protected:
-          // The operator. A value of rawvalue indicates direct comparison. A value of mode indicates a modulo operation. A value of list indicates a whitelist.
+          // The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.
           shared_ptr<string> operator_ {};
           // The list of names.
           shared_ptr<vector<string>> nameList_ {};
@@ -229,13 +229,13 @@ namespace Models
           shared_ptr<int32_t> divisor_ {};
           // The percentage value field required for the percentage operation.
           shared_ptr<int32_t> remainder_ {};
-          // The proportion rule. For example, 20% indicates that 20% of the traffic is routed to the node corresponding to the tag.
+          // The percentage rule. For example, 20% of the traffic is routed to the node corresponding to this tag.
           shared_ptr<int32_t> rate_ {};
-          // The position of the parameter, starting from 0.
+          // The index of the parameter, starting from 0.
           shared_ptr<int32_t> index_ {};
           // The expression. See other field descriptions for details.
           shared_ptr<string> expr_ {};
-          // The value to compare. The value obtained from the expression is compared with this value. If the operator is a list whitelist, separate values with commas (,), such as 1,2,3.
+          // The comparison value. The value obtained from the expression is compared with this value. If the operator is a list whitelist, separate values with commas (,), such as 1,2,3.
           Darabonba::Json value_ {};
         };
 
@@ -325,7 +325,7 @@ namespace Models
         shared_ptr<vector<string>> tags_ {};
         // The policy type.
         shared_ptr<string> triggerPolicy_ {};
-        // The service name (interface).
+        // The name of the service (interface).
         shared_ptr<string> serviceName_ {};
         // The Dubbo service group.
         shared_ptr<string> group_ {};
@@ -335,9 +335,9 @@ namespace Models
         shared_ptr<string> methodName_ {};
         // The list of parameter types.
         shared_ptr<vector<string>> paramTypes_ {};
-        // The logical operator used between the following items. Valid values: AND and OR.
+        // The logical operator for the items. Valid values: AND and OR.
         shared_ptr<string> condition_ {};
-        // The list of parameter content.
+        // The list of parameter contents.
         shared_ptr<vector<Dubbo::ArgumentItems>> argumentItems_ {};
       };
 
@@ -493,7 +493,7 @@ namespace Models
         protected:
           // The value to be compared for operators such as rawvalue.
           shared_ptr<string> datum_ {};
-          // The operator. A value of rawvalue indicates direct comparison. A value of mode indicates a modulo operation. A value of list indicates a whitelist.
+          // The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.
           shared_ptr<string> operator_ {};
           // The field required for the list operator.
           shared_ptr<vector<string>> nameList_ {};
@@ -503,7 +503,7 @@ namespace Models
           shared_ptr<int32_t> divisor_ {};
           // The percentage value field required for the percentage operation.
           shared_ptr<int32_t> remainder_ {};
-          // The proportion rule. For example, 20% indicates that 20% of the traffic is routed to the node corresponding to the tag.
+          // The percentage rule. For example, 20% of the traffic is routed to the node corresponding to this tag.
           shared_ptr<int32_t> rate_ {};
           // The type.
           shared_ptr<string> type_ {};
@@ -586,9 +586,9 @@ namespace Models
 
 
       protected:
-        // The logical operator used between the following items. Valid values: AND and OR.
+        // The logical operator for the items. Valid values: AND and OR.
         shared_ptr<string> condition_ {};
-        // The list of matching conditions for REST requests.
+        // The list of REST request matching conditions.
         shared_ptr<vector<Springcloud::RestItems>> restItems_ {};
         // The policy type.
         shared_ptr<string> triggerPolicy_ {};

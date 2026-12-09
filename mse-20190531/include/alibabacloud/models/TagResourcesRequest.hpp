@@ -76,7 +76,7 @@ namespace Models
 
 
     protected:
-      // The tag key. The tag key cannot be an empty string. It can be up to 128 characters in length. The tag key cannot start with \\`aliyun\\` or \\`acs:\\`. The tag key cannot contain \\`http\\://\\` or \\`https\\://\\`.
+      // The tag key. The tag key cannot be an empty string. It can be up to 128 characters in length. The tag key cannot start with \`aliyun\` or \`acs:\`. The tag key cannot contain \`http\://\` or \`https\://\`.
       shared_ptr<string> key_ {};
       // The tag value.
       shared_ptr<string> value_ {};

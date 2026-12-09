@@ -658,7 +658,7 @@ namespace Models
     shared_ptr<ListClusterHealthCheckTaskResponseBody::Data> data_ {};
     // The dynamic part in the error message.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic error message used to replace \\*\\*%s\\*\\* in the **ErrMessage** parameter.
+    // The dynamic error message used to replace \*\*%s\*\* in the **ErrMessage** parameter.
     // 
     // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid**, and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
     shared_ptr<string> dynamicMessage_ {};
