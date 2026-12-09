@@ -66,15 +66,15 @@ namespace Models
 
 
   protected:
-    // The filter condition.
+    // The filter conditions.
     shared_ptr<string> filter_ {};
-    // The instance ID of the source instance.
+    // The source instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The current page number, starting from 1.
+    // The current page number. Pages start from 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The page size. The maximum number of results to return per page.
+    // The page size, which specifies the maximum number of entries to return per page.
     shared_ptr<int32_t> pageSize_ {};
   };
 

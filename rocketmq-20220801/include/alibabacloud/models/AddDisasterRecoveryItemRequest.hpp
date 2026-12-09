@@ -104,17 +104,17 @@ namespace Models
 
 
     protected:
-      // The ID of the consumer group. Required for ACTIVE_ACTIVE bidirectional backup.
+      // The ID of the consumer group. Required for active-active bidirectional backup.
       shared_ptr<string> consumerGroupId_ {};
-      // The delivery order of messages to the target instance. Valid values for the parameter:
-      // - Concurrently: concurrent delivery
-      // - Orderly: ordered delivery
+      // The order in which messages are delivered to the target instance. Valid values for the parameter:
+      // - Concurrently: Concurrent delivery.
+      // - Orderly: Ordered delivery.
       shared_ptr<string> deliveryOrderType_ {};
       // The instance ID. If instanceType is set to EXTERNAL_ROCKETMQ, an instance ID is automatically generated. You can obtain this ID by querying the backup plan.
       shared_ptr<string> instanceId_ {};
       // The instance type. Valid values:
-      //   - ALIYUN_ROCKETMQ: Alibaba Cloud instance
-      //   - EXTERNAL_ROCKETMQ: external instance, open-source instance, or open-source cluster
+      // - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
+      // - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
       shared_ptr<string> instanceType_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};

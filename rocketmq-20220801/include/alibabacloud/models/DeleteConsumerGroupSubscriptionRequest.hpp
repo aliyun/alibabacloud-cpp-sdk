@@ -61,9 +61,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> filterExpression_ {};
-    // The type of the filter expression. Valid values:
-    // - SQL: SQL filtering
-    // - TAG: tag filtering
+    // The filter expression type. Valid values:
+    // - SQL: SQL filtering.
+    // - TAG: Tag filtering.
     // 
     // This parameter is required.
     shared_ptr<string> filterType_ {};

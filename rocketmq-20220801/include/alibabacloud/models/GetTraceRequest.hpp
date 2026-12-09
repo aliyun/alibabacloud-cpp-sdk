@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The end time, in YYYY-MM-DD HH:mm:ss format.
+    // The end time. Format: YYYY-MM-DD HH:mm:ss.
     shared_ptr<string> endTime_ {};
-    // The start time, in YYYY-MM-DD HH:mm:ss format.
+    // The start time. Format: YYYY-MM-DD HH:mm:ss.
     shared_ptr<string> startTime_ {};
   };
 

@@ -117,17 +117,17 @@ namespace Models
 
 
     protected:
-      // The last time the consumer group consumed a message from this topic.
+      // The latest time when the current group consumed messages from the topic.
       shared_ptr<int64_t> consumeTimestamp_ {};
       // The ID of the consumer group.
       shared_ptr<string> consumerGroupId_ {};
-      // The ID of the instance.
+      // The instance ID.
       shared_ptr<string> instanceId_ {};
-      // The production time of the latest message in the topic.
+      // The production time of the latest message currently stored in the topic.
       shared_ptr<int64_t> maxTimestamp_ {};
-      // The production time of the earliest message in the topic.
+      // The production time of the earliest message currently stored in the topic.
       shared_ptr<int64_t> minTimestamp_ {};
-      // The topic to which the consumer group subscribes.
+      // The topic to which the specified consumer group subscribes.
       shared_ptr<string> topicName_ {};
     };
 
@@ -195,7 +195,7 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The data returned.
+    // The returned data.
     shared_ptr<GetConsumeTimespanResponseBody::Data> data_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
@@ -205,7 +205,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The error message.
     shared_ptr<string> message_ {};
-    // The unique ID of the request. Use this ID to troubleshoot issues.
+    // The request ID. Each request ID is unique and can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful.
     shared_ptr<bool> success_ {};

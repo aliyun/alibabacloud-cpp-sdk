@@ -116,11 +116,11 @@ namespace Models
 
 
       protected:
-        // Monitoring item tag
+        // The tag of the monitoring metric.
         shared_ptr<string> category_ {};
-        // Monitoring item description
+        // The description of the monitoring metric.
         shared_ptr<string> description_ {};
-        // Monitoring item name
+        // The name of the monitoring metric.
         shared_ptr<string> metricName_ {};
       };
 
@@ -157,13 +157,13 @@ namespace Models
 
 
     protected:
-      // Paged data
+      // The paged data.
       shared_ptr<vector<Data::List>> list_ {};
-      // Current page number
+      // The current page number.
       shared_ptr<int64_t> pageNumber_ {};
-      // Page size
+      // The number of entries per page.
       shared_ptr<int64_t> pageSize_ {};
-      // Total record count
+      // The total number of entries.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -229,21 +229,21 @@ namespace Models
 
 
   protected:
-    // Error code
+    // The error code.
     shared_ptr<string> code_ {};
-    // Return result
+    // The returned data.
     shared_ptr<ListMetricMetaResponseBody::Data> data_ {};
-    // Dynamic error code
+    // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
     // The dynamic error message.
     shared_ptr<string> dynamicMessage_ {};
-    // HTTP status code
+    // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // Error message
+    // The error message.
     shared_ptr<string> message_ {};
-    // Request ID
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Whether the operation was successful
+    // Indicates whether the request was successful.
     shared_ptr<bool> success_ {};
   };
 

@@ -2,14 +2,15 @@
 #include <alibabacloud/RocketMQ20220801.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 #include <darabonba/encode/Encoder.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
-using namespace AlibabaCloud::OpenApi::Models;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
 using namespace AlibabaCloud::OpenApi::Utils::Models;
 using namespace AlibabaCloud::RocketMQ20220801::Models;
@@ -19,6 +20,9 @@ namespace RocketMQ20220801
 {
 
 AlibabaCloud::RocketMQ20220801::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "RocketMQ";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   this->_endpointMap = json({
     {"cn-guangzhou" , "rocketmq.cn-guangzhou.aliyuncs.com	"}
@@ -143,59 +147,6 @@ ChangeResourceGroupResponse Client::changeResourceGroup(const ChangeResourceGrou
 }
 
 /**
- * @summary 创建 Agent 诊断会话
- *
- * @param request CreateAgentConversationRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return CreateAgentConversationResponse
- */
-CreateAgentConversationResponse Client::createAgentConversationWithOptions(const CreateAgentConversationRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json body = {};
-  if (!!request.hasClientToken()) {
-    body["clientToken"] = request.getClientToken();
-  }
-
-  if (!!request.hasInitialMessage()) {
-    body["initialMessage"] = request.getInitialMessage();
-  }
-
-  if (!!request.hasTitle()) {
-    body["title"] = request.getTitle();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers},
-    {"body" , Utils::Utils::parseToMap(body)}
-  }));
-  Params params = Params(json({
-    {"action" , "CreateAgentConversation"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/conversations")},
-    {"method" , "POST"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<CreateAgentConversationResponse>();
-}
-
-/**
- * @summary 创建 Agent 诊断会话
- *
- * @param request CreateAgentConversationRequest
- * @return CreateAgentConversationResponse
- */
-CreateAgentConversationResponse Client::createAgentConversation(const CreateAgentConversationRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return createAgentConversationWithOptions(request, headers, runtime);
-}
-
-/**
  * @summary Creates a consumer group (ConsumerGroup) for ApsaraMQ for RocketMQ. A consumer group is a load balancing group in ApsaraMQ for RocketMQ that contains multiple consumers with consistent consumption behavior. Consumers must subscribe to related topics by specifying a consumer group to implement message subscription.
  *
  * @description >Notice: The OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query Alibaba Cloud service resources. Use these operations only in the management link. Do not use them in the core data link for sending and receiving messages, as this may introduce risks to the link.
@@ -271,6 +222,13 @@ CreateConsumerGroupResponse Client::createConsumerGroup(const string &instanceId
 /**
  * @summary Creates a backup plan.
  *
+ * @description Creates a Global Replicator backup plan to synchronize data between RocketMQ instances involved in the backup.
+ * ## Preparations before invoking
+ * - Activate the EventBridge event bus: Global Replicator relies on EventBridge for data synchronization. Before invoking this operation, you must activate EventBridge for the current account. You can activate it in the EventBridge console. For more information, see https://www.aliyun.com/product/eventbridge. If EventBridge is not activated, the operation returns the EventBridge.NotOpen error.
+ * - Service-linked role: When you create a backup plan for the first time, the system automatically creates the service-linked role AliyunServiceRoleForRMQDisasterRecovery for ApsaraMQ for RocketMQ to associate with and access cloud resources such as EventBridge. Make sure that the current account has the permissions to create service-linked roles.
+ * - Request parameters: planName, planType, and instances are required. For instances, you must specify the instance IDs and roles of the source instance and target instance involved in the backup. A backup plan must contain exactly two instances, and you cannot add the same instance more than once.
+ * After the backup plan is created, the planId is returned. You must use this planId when you invoke operations such as AddDisasterRecoveryItem and ListDisasterRecoveryCheckpoints.
+ *
  * @param request CreateDisasterRecoveryPlanRequest
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -324,6 +282,13 @@ CreateDisasterRecoveryPlanResponse Client::createDisasterRecoveryPlanWithOptions
 /**
  * @summary Creates a backup plan.
  *
+ * @description Creates a Global Replicator backup plan to synchronize data between RocketMQ instances involved in the backup.
+ * ## Preparations before invoking
+ * - Activate the EventBridge event bus: Global Replicator relies on EventBridge for data synchronization. Before invoking this operation, you must activate EventBridge for the current account. You can activate it in the EventBridge console. For more information, see https://www.aliyun.com/product/eventbridge. If EventBridge is not activated, the operation returns the EventBridge.NotOpen error.
+ * - Service-linked role: When you create a backup plan for the first time, the system automatically creates the service-linked role AliyunServiceRoleForRMQDisasterRecovery for ApsaraMQ for RocketMQ to associate with and access cloud resources such as EventBridge. Make sure that the current account has the permissions to create service-linked roles.
+ * - Request parameters: planName, planType, and instances are required. For instances, you must specify the instance IDs and roles of the source instance and target instance involved in the backup. A backup plan must contain exactly two instances, and you cannot add the same instance more than once.
+ * After the backup plan is created, the planId is returned. You must use this planId when you invoke operations such as AddDisasterRecoveryItem and ListDisasterRecoveryCheckpoints.
+ *
  * @param request CreateDisasterRecoveryPlanRequest
  * @return CreateDisasterRecoveryPlanResponse
  */
@@ -336,7 +301,7 @@ CreateDisasterRecoveryPlanResponse Client::createDisasterRecoveryPlan(const Crea
 /**
  * @summary Creates an ApsaraMQ for RocketMQ 5.x series instance.
  *
- * @description >Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query resources of Alibaba Cloud services. Integrate it only into the management and control link. Do not rely on OpenAPI in the core data link for message sending and receiving. Otherwise, risks may occur on the link.
+ * @description >Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Use them only for management workflow integration. Do not rely on OpenAPIs in the core data link for sending and receiving messages. Otherwise, the workflow may be exposed to risks.
  *
  * @param request CreateInstanceRequest
  * @param headers map
@@ -437,7 +402,7 @@ CreateInstanceResponse Client::createInstanceWithOptions(const CreateInstanceReq
 /**
  * @summary Creates an ApsaraMQ for RocketMQ 5.x series instance.
  *
- * @description >Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query resources of Alibaba Cloud services. Integrate it only into the management and control link. Do not rely on OpenAPI in the core data link for message sending and receiving. Otherwise, risks may occur on the link.
+ * @description >Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Use them only for management workflow integration. Do not rely on OpenAPIs in the core data link for sending and receiving messages. Otherwise, the workflow may be exposed to risks.
  *
  * @param request CreateInstanceRequest
  * @return CreateInstanceResponse
@@ -563,69 +528,6 @@ CreateInstanceAclResponse Client::createInstanceAcl(const string &instanceId, co
 }
 
 /**
- * @summary 创建实例巡检配置
- *
- * @param request CreateInstanceInspectionRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return CreateInstanceInspectionResponse
- */
-CreateInstanceInspectionResponse Client::createInstanceInspectionWithOptions(const string &instanceId, const CreateInstanceInspectionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json query = {};
-  if (!!request.hasRegionId()) {
-    query["regionId"] = request.getRegionId();
-  }
-
-  json body = {};
-  if (!!request.hasClientToken()) {
-    body["clientToken"] = request.getClientToken();
-  }
-
-  if (!!request.hasItems()) {
-    body["items"] = request.getItems();
-  }
-
-  if (!!request.hasResourceScope()) {
-    body["resourceScope"] = request.getResourceScope();
-  }
-
-  if (!!request.hasSchedule()) {
-    body["schedule"] = request.getSchedule();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers},
-    {"query" , Utils::Utils::query(query)},
-    {"body" , Utils::Utils::parseToMap(body)}
-  }));
-  Params params = Params(json({
-    {"action" , "CreateInstanceInspection"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/monitoring/instance-inspections/" , Darabonba::Encode::Encoder::percentEncode(instanceId))},
-    {"method" , "POST"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<CreateInstanceInspectionResponse>();
-}
-
-/**
- * @summary 创建实例巡检配置
- *
- * @param request CreateInstanceInspectionRequest
- * @return CreateInstanceInspectionResponse
- */
-CreateInstanceInspectionResponse Client::createInstanceInspection(const string &instanceId, const CreateInstanceInspectionRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return createInstanceInspectionWithOptions(instanceId, request, headers, runtime);
-}
-
-/**
  * @summary Creates an IP address whitelist for access control.
  *
  * @param request CreateInstanceIpWhitelistRequest
@@ -728,45 +630,6 @@ CreateTopicResponse Client::createTopic(const string &instanceId, const string &
 }
 
 /**
- * @summary 删除 Agent 诊断会话
- *
- * @param request DeleteAgentConversationRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return DeleteAgentConversationResponse
- */
-DeleteAgentConversationResponse Client::deleteAgentConversationWithOptions(const string &conversationId, const DeleteAgentConversationRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers}
-  }).get<map<string, map<string, string>>>());
-  Params params = Params(json({
-    {"action" , "DeleteAgentConversation"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/conversations/" , Darabonba::Encode::Encoder::percentEncode(conversationId))},
-    {"method" , "DELETE"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<DeleteAgentConversationResponse>();
-}
-
-/**
- * @summary 删除 Agent 诊断会话
- *
- * @param request DeleteAgentConversationRequest
- * @return DeleteAgentConversationResponse
- */
-DeleteAgentConversationResponse Client::deleteAgentConversation(const string &conversationId, const DeleteAgentConversationRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return deleteAgentConversationWithOptions(conversationId, request, headers, runtime);
-}
-
-/**
  * @summary Deletes a specified consumer group.
  *
  * @description >Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.
@@ -809,7 +672,7 @@ DeleteConsumerGroupResponse Client::deleteConsumerGroup(const string &instanceId
 }
 
 /**
- * @summary Deletes the subscription of a consumer group.
+ * @summary Deletes a consumer group subscription.
  *
  * @param request DeleteConsumerGroupSubscriptionRequest
  * @param headers map
@@ -850,7 +713,7 @@ DeleteConsumerGroupSubscriptionResponse Client::deleteConsumerGroupSubscriptionW
 }
 
 /**
- * @summary Deletes the subscription of a consumer group.
+ * @summary Deletes a consumer group subscription.
  *
  * @param request DeleteConsumerGroupSubscriptionRequest
  * @return DeleteConsumerGroupSubscriptionResponse
@@ -936,9 +799,9 @@ DeleteDisasterRecoveryPlanResponse Client::deleteDisasterRecoveryPlan(const stri
 /**
  * @summary Releases an instance.
  *
- * @description > API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
- * *   After an instance is deleted, the instance cannot be restored. Exercise caution when you call this operation.
- * *   This operation is used to delete a pay-as-you-go instance. A subscription instance is automatically released after it expires. You do not need to manually delete a subscription instance.
+ * @description >Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.
+ * - An instance cannot be recovered after it is deleted. Proceed with caution.
+ * - This operation deletes pay-as-you-go instances. For subscription instances, automatic release occurs after the instance expires, and manual deletion is not required.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -965,9 +828,9 @@ DeleteInstanceResponse Client::deleteInstanceWithOptions(const string &instanceI
 /**
  * @summary Releases an instance.
  *
- * @description > API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
- * *   After an instance is deleted, the instance cannot be restored. Exercise caution when you call this operation.
- * *   This operation is used to delete a pay-as-you-go instance. A subscription instance is automatically released after it expires. You do not need to manually delete a subscription instance.
+ * @description >Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.
+ * - An instance cannot be recovered after it is deleted. Proceed with caution.
+ * - This operation deletes pay-as-you-go instances. For subscription instances, automatic release occurs after the instance expires, and manual deletion is not required.
  *
  * @return DeleteInstanceResponse
  */
@@ -1014,7 +877,7 @@ DeleteInstanceAccountResponse Client::deleteInstanceAccount(const string &instan
 }
 
 /**
- * @summary Deletes the permissions of a specified account for a specified resource in a specified instance.
+ * @summary Revokes the permissions of a specified account for specified resources under a specified instance.
  *
  * @param request DeleteInstanceAclRequest
  * @param headers map
@@ -1051,7 +914,7 @@ DeleteInstanceAclResponse Client::deleteInstanceAclWithOptions(const string &ins
 }
 
 /**
- * @summary Deletes the permissions of a specified account for a specified resource in a specified instance.
+ * @summary Revokes the permissions of a specified account for specified resources under a specified instance.
  *
  * @param request DeleteInstanceAclRequest
  * @return DeleteInstanceAclResponse
@@ -1063,52 +926,7 @@ DeleteInstanceAclResponse Client::deleteInstanceAcl(const string &instanceId, co
 }
 
 /**
- * @summary 关闭实例巡检配置
- *
- * @param request DeleteInstanceInspectionRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return DeleteInstanceInspectionResponse
- */
-DeleteInstanceInspectionResponse Client::deleteInstanceInspectionWithOptions(const string &instanceId, const DeleteInstanceInspectionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json query = {};
-  if (!!request.hasRegionId()) {
-    query["regionId"] = request.getRegionId();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers},
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
-  Params params = Params(json({
-    {"action" , "DeleteInstanceInspection"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/monitoring/instance-inspections/" , Darabonba::Encode::Encoder::percentEncode(instanceId))},
-    {"method" , "DELETE"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<DeleteInstanceInspectionResponse>();
-}
-
-/**
- * @summary 关闭实例巡检配置
- *
- * @param request DeleteInstanceInspectionRequest
- * @return DeleteInstanceInspectionResponse
- */
-DeleteInstanceInspectionResponse Client::deleteInstanceInspection(const string &instanceId, const DeleteInstanceInspectionRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return deleteInstanceInspectionWithOptions(instanceId, request, headers, runtime);
-}
-
-/**
- * @summary Deletes a specified global IP whitelist under a specified instance.
+ * @summary Deletes a specified global IP whitelist for a specified instance.
  *
  * @param tmpReq DeleteInstanceIpWhitelistRequest
  * @param headers map
@@ -1151,7 +969,7 @@ DeleteInstanceIpWhitelistResponse Client::deleteInstanceIpWhitelistWithOptions(c
 }
 
 /**
- * @summary Deletes a specified global IP whitelist under a specified instance.
+ * @summary Deletes a specified global IP whitelist for a specified instance.
  *
  * @param request DeleteInstanceIpWhitelistRequest
  * @return DeleteInstanceIpWhitelistResponse
@@ -1203,7 +1021,16 @@ DeleteTopicResponse Client::deleteTopic(const string &instanceId, const string &
 }
 
 /**
- * @summary Performs a specified operation on a specified migration task.
+ * @summary Executes a specified operation on a specified migration task.
+ *
+ * @description Executes a specified migration operation on a specified migration task.
+ * ## Preparations
+ * - The migration task corresponding to migrationId must exist, and its migrationStatus must be MIGRATING. If the task is completed, canceled, or in an invalid state, MigrationStatus.Error is returned.
+ * - The current migration stage must not be completed (currentStage.stageStatus cannot be DONE). Otherwise, MigrationStage.Completed is returned.
+ * - stageType must match the migration stage to which operationId belongs. Otherwise, MigrationStageType.Error is returned. You can call ListMigrations to view currentStage.stageType.
+ * - operationId must be a migration operation ID generated based on the migrationId and stageType. You can call ListMigrationOperations to query it. If the operation does not exist, MigrationOperation.NotFound is returned.
+ * - Operations such as message migration must be executed in the corresponding stage. You cannot obtain operations for subsequent stages if preceding stages (such as network connection and metadata migration) are not completed.
+ * - instanceId is a required query parameter. You must specify a valid instance ID that exists in your account and matches the migration task. If the parameter does not match the actual migration task or the instance does not exist, Instance.NotFound may be returned.
  *
  * @param request ExecuteMigrationOperationRequest
  * @param headers map
@@ -1242,7 +1069,16 @@ ExecuteMigrationOperationResponse Client::executeMigrationOperationWithOptions(c
 }
 
 /**
- * @summary Performs a specified operation on a specified migration task.
+ * @summary Executes a specified operation on a specified migration task.
+ *
+ * @description Executes a specified migration operation on a specified migration task.
+ * ## Preparations
+ * - The migration task corresponding to migrationId must exist, and its migrationStatus must be MIGRATING. If the task is completed, canceled, or in an invalid state, MigrationStatus.Error is returned.
+ * - The current migration stage must not be completed (currentStage.stageStatus cannot be DONE). Otherwise, MigrationStage.Completed is returned.
+ * - stageType must match the migration stage to which operationId belongs. Otherwise, MigrationStageType.Error is returned. You can call ListMigrations to view currentStage.stageType.
+ * - operationId must be a migration operation ID generated based on the migrationId and stageType. You can call ListMigrationOperations to query it. If the operation does not exist, MigrationOperation.NotFound is returned.
+ * - Operations such as message migration must be executed in the corresponding stage. You cannot obtain operations for subsequent stages if preceding stages (such as network connection and metadata migration) are not completed.
+ * - instanceId is a required query parameter. You must specify a valid instance ID that exists in your account and matches the migration task. If the parameter does not match the actual migration task or the instance does not exist, Instance.NotFound may be returned.
  *
  * @param request ExecuteMigrationOperationRequest
  * @return ExecuteMigrationOperationResponse
@@ -1299,187 +1135,7 @@ FinishMigrationStageResponse Client::finishMigrationStage(const string &migratio
 }
 
 /**
- * @summary 查询 Agent 诊断会话详情
- *
- * @param request GetAgentConversationRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return GetAgentConversationResponse
- */
-GetAgentConversationResponse Client::getAgentConversationWithOptions(const string &conversationId, const GetAgentConversationRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers}
-  }).get<map<string, map<string, string>>>());
-  Params params = Params(json({
-    {"action" , "GetAgentConversation"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/conversations/" , Darabonba::Encode::Encoder::percentEncode(conversationId))},
-    {"method" , "GET"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<GetAgentConversationResponse>();
-}
-
-/**
- * @summary 查询 Agent 诊断会话详情
- *
- * @param request GetAgentConversationRequest
- * @return GetAgentConversationResponse
- */
-GetAgentConversationResponse Client::getAgentConversation(const string &conversationId, const GetAgentConversationRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return getAgentConversationWithOptions(conversationId, request, headers, runtime);
-}
-
-/**
- * @summary 订阅 Agent 诊断会话事件
- *
- * @param request GetAgentConversationEventsRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return GetAgentConversationEventsResponse
- */
-FutureGenerator<GetAgentConversationEventsResponse> Client::getAgentConversationEventsWithSSE(const string &conversationId, const GetAgentConversationEventsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json query = {};
-  if (!!request.hasAfter()) {
-    query["after"] = request.getAfter();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers},
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
-  Params params = Params(json({
-    {"action" , "GetAgentConversationEvents"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/conversations/" , Darabonba::Encode::Encoder::percentEncode(conversationId) , "/events")},
-    {"method" , "GET"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "string"}
-  }).get<map<string, string>>());
-  FutureGenerator<SSEResponse> sseResp = callSSEApi(params, req, runtime);
-  for (SSEResponse resp : sseResp) {
-    if (!!resp.hasEvent() && !!resp.getEvent().hasData()) {
-      string data = resp.getEvent().getData();
-json       __retrun = json(json({
-        {"statusCode" , resp.getStatusCode()},
-        {"headers" , resp.getHeaders()},
-        {"id" , resp.getEvent().getId()},
-        {"event" , resp.getEvent().getEvent()},
-        {"body" , data}
-      })).get<GetAgentConversationEventsResponse>();
-return Darabonba::FutureGenerator<json>(__retrun);
-    }
-
-  }
-}
-
-/**
- * @summary 订阅 Agent 诊断会话事件
- *
- * @param request GetAgentConversationEventsRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return GetAgentConversationEventsResponse
- */
-GetAgentConversationEventsResponse Client::getAgentConversationEventsWithOptions(const string &conversationId, const GetAgentConversationEventsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json query = {};
-  if (!!request.hasAfter()) {
-    query["after"] = request.getAfter();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers},
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
-  Params params = Params(json({
-    {"action" , "GetAgentConversationEvents"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/conversations/" , Darabonba::Encode::Encoder::percentEncode(conversationId) , "/events")},
-    {"method" , "GET"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "string"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<GetAgentConversationEventsResponse>();
-}
-
-/**
- * @summary 订阅 Agent 诊断会话事件
- *
- * @param request GetAgentConversationEventsRequest
- * @return GetAgentConversationEventsResponse
- */
-GetAgentConversationEventsResponse Client::getAgentConversationEvents(const string &conversationId, const GetAgentConversationEventsRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return getAgentConversationEventsWithOptions(conversationId, request, headers, runtime);
-}
-
-/**
- * @summary 查询 Agent 诊断会话时间线
- *
- * @param request GetAgentConversationTimelineRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return GetAgentConversationTimelineResponse
- */
-GetAgentConversationTimelineResponse Client::getAgentConversationTimelineWithOptions(const string &conversationId, const GetAgentConversationTimelineRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json query = {};
-  if (!!request.hasAfter()) {
-    query["after"] = request.getAfter();
-  }
-
-  if (!!request.hasIncludeImageData()) {
-    query["includeImageData"] = request.getIncludeImageData();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers},
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
-  Params params = Params(json({
-    {"action" , "GetAgentConversationTimeline"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/conversations/" , Darabonba::Encode::Encoder::percentEncode(conversationId) , "/timeline")},
-    {"method" , "GET"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<GetAgentConversationTimelineResponse>();
-}
-
-/**
- * @summary 查询 Agent 诊断会话时间线
- *
- * @param request GetAgentConversationTimelineRequest
- * @return GetAgentConversationTimelineResponse
- */
-GetAgentConversationTimelineResponse Client::getAgentConversationTimeline(const string &conversationId, const GetAgentConversationTimelineRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return getAgentConversationTimelineWithOptions(conversationId, request, headers, runtime);
-}
-
-/**
- * @summary Queries the time range in which a consumer offset can be reset for a topic.
+ * @summary Queries the resettable time range for a topic.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -1504,7 +1160,7 @@ GetConsumeTimespanResponse Client::getConsumeTimespanWithOptions(const string &i
 }
 
 /**
- * @summary Queries the time range in which a consumer offset can be reset for a topic.
+ * @summary Queries the resettable time range for a topic.
  *
  * @return GetConsumeTimespanResponse
  */
@@ -1604,7 +1260,7 @@ GetConsumerGroupLagResponse Client::getConsumerGroupLag(const string &instanceId
 }
 
 /**
- * @summary Queries the subscriptions of a consumer group.
+ * @summary Queries the details of the subscription relationship for a consumer group, including information such as client distribution.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -1629,7 +1285,7 @@ GetConsumerGroupSubscriptionResponse Client::getConsumerGroupSubscriptionWithOpt
 }
 
 /**
- * @summary Queries the subscriptions of a consumer group.
+ * @summary Queries the details of the subscription relationship for a consumer group, including information such as client distribution.
  *
  * @return GetConsumerGroupSubscriptionResponse
  */
@@ -1723,7 +1379,7 @@ GetDisasterRecoveryItemResponse Client::getDisasterRecoveryItem(const string &pl
 /**
  * @summary Queries the details of a backup plan.
  *
- * @description Before querying, make sure you have created a Global Replicator backup plan. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to grant authorization for ApsaraMQ for RocketMQ to access the EventBridge event bus. The system typically creates this role automatically the first time you use the associated feature. If automatic creation failed, create the role manually.
+ * @description Before querying, ensure that a Global Replicator backup plan is created. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to authorize ApsaraMQ for RocketMQ to access EventBridge. The system typically creates this role automatically when you use the related feature for the first time. If automatic creation fails, create the role manually.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -1750,7 +1406,7 @@ GetDisasterRecoveryPlanResponse Client::getDisasterRecoveryPlanWithOptions(const
 /**
  * @summary Queries the details of a backup plan.
  *
- * @description Before querying, make sure you have created a Global Replicator backup plan. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to grant authorization for ApsaraMQ for RocketMQ to access the EventBridge event bus. The system typically creates this role automatically the first time you use the associated feature. If automatic creation failed, create the role manually.
+ * @description Before querying, ensure that a Global Replicator backup plan is created. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to authorize ApsaraMQ for RocketMQ to access EventBridge. The system typically creates this role automatically when you use the related feature for the first time. If automatic creation fails, create the role manually.
  *
  * @return GetDisasterRecoveryPlanResponse
  */
@@ -1763,7 +1419,7 @@ GetDisasterRecoveryPlanResponse Client::getDisasterRecoveryPlan(const string &pl
 /**
  * @summary Retrieves the details of a specified instance.
  *
- * @description >Notice: The OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query Alibaba Cloud service resources. Use them only in management and control workflows. Do not rely on OpenAPI in core data link workflows for message sending and receiving, as this may introduce risks to the data link.</notice>
+ * @description >Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management workflows. Do not rely on OpenAPIs in the core data link for message sending and receiving, because this may introduce risks to the link.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -1790,7 +1446,7 @@ GetInstanceResponse Client::getInstanceWithOptions(const string &instanceId, con
 /**
  * @summary Retrieves the details of a specified instance.
  *
- * @description >Notice: The OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query Alibaba Cloud service resources. Use them only in management and control workflows. Do not rely on OpenAPI in core data link workflows for message sending and receiving, as this may introduce risks to the data link.</notice>
+ * @description >Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management workflows. Do not rely on OpenAPIs in the core data link for message sending and receiving, because this may introduce risks to the link.
  *
  * @return GetInstanceResponse
  */
@@ -1892,135 +1548,6 @@ GetInstanceAclResponse Client::getInstanceAcl(const string &instanceId, const st
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return getInstanceAclWithOptions(instanceId, username, request, headers, runtime);
-}
-
-/**
- * @summary 查询实例巡检配置
- *
- * @param request GetInstanceInspectionRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return GetInstanceInspectionResponse
- */
-GetInstanceInspectionResponse Client::getInstanceInspectionWithOptions(const string &instanceId, const GetInstanceInspectionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json query = {};
-  if (!!request.hasRegionId()) {
-    query["regionId"] = request.getRegionId();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers},
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
-  Params params = Params(json({
-    {"action" , "GetInstanceInspection"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/monitoring/instance-inspections/" , Darabonba::Encode::Encoder::percentEncode(instanceId))},
-    {"method" , "GET"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<GetInstanceInspectionResponse>();
-}
-
-/**
- * @summary 查询实例巡检配置
- *
- * @param request GetInstanceInspectionRequest
- * @return GetInstanceInspectionResponse
- */
-GetInstanceInspectionResponse Client::getInstanceInspection(const string &instanceId, const GetInstanceInspectionRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return getInstanceInspectionWithOptions(instanceId, request, headers, runtime);
-}
-
-/**
- * @summary 查询实例风险诊断报告
- *
- * @param request GetInstanceInspectionReportRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return GetInstanceInspectionReportResponse
- */
-GetInstanceInspectionReportResponse Client::getInstanceInspectionReportWithOptions(const string &reportId, const GetInstanceInspectionReportRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers}
-  }).get<map<string, map<string, string>>>());
-  Params params = Params(json({
-    {"action" , "GetInstanceInspectionReport"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/monitoring/instance-inspections/reports/" , Darabonba::Encode::Encoder::percentEncode(reportId))},
-    {"method" , "GET"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<GetInstanceInspectionReportResponse>();
-}
-
-/**
- * @summary 查询实例风险诊断报告
- *
- * @param request GetInstanceInspectionReportRequest
- * @return GetInstanceInspectionReportResponse
- */
-GetInstanceInspectionReportResponse Client::getInstanceInspectionReport(const string &reportId, const GetInstanceInspectionReportRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return getInstanceInspectionReportWithOptions(reportId, request, headers, runtime);
-}
-
-/**
- * @summary 查询实例巡检结果
- *
- * @param request GetInstanceInspectionRunRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return GetInstanceInspectionRunResponse
- */
-GetInstanceInspectionRunResponse Client::getInstanceInspectionRunWithOptions(const string &instanceId, const string &runId, const GetInstanceInspectionRunRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json query = {};
-  if (!!request.hasRegionId()) {
-    query["regionId"] = request.getRegionId();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers},
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
-  Params params = Params(json({
-    {"action" , "GetInstanceInspectionRun"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/monitoring/instance-inspections/" , Darabonba::Encode::Encoder::percentEncode(instanceId) , "/runs/" , Darabonba::Encode::Encoder::percentEncode(runId))},
-    {"method" , "GET"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<GetInstanceInspectionRunResponse>();
-}
-
-/**
- * @summary 查询实例巡检结果
- *
- * @param request GetInstanceInspectionRunRequest
- * @return GetInstanceInspectionRunResponse
- */
-GetInstanceInspectionRunResponse Client::getInstanceInspectionRun(const string &instanceId, const string &runId, const GetInstanceInspectionRunRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return getInstanceInspectionRunWithOptions(instanceId, runId, request, headers, runtime);
 }
 
 /**
@@ -2147,7 +1674,7 @@ GetTopicResponse Client::getTopic(const string &instanceId, const string &topicN
 }
 
 /**
- * @summary Retrieves the message trace for a specified message in a specified topic.
+ * @summary Retrieves the message trace of a specified message in a specified topic.
  *
  * @param request GetTraceRequest
  * @param headers map
@@ -2184,7 +1711,7 @@ GetTraceResponse Client::getTraceWithOptions(const string &instanceId, const str
 }
 
 /**
- * @summary Retrieves the message trace for a specified message in a specified topic.
+ * @summary Retrieves the message trace of a specified message in a specified topic.
  *
  * @param request GetTraceRequest
  * @return GetTraceResponse
@@ -2193,63 +1720,6 @@ GetTraceResponse Client::getTrace(const string &instanceId, const string &topicN
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return getTraceWithOptions(instanceId, topicName, messageId, request, headers, runtime);
-}
-
-/**
- * @summary 查询 Agent 诊断会话列表
- *
- * @param request ListAgentConversationsRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return ListAgentConversationsResponse
- */
-ListAgentConversationsResponse Client::listAgentConversationsWithOptions(const ListAgentConversationsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json query = {};
-  if (!!request.hasMaxResults()) {
-    query["maxResults"] = request.getMaxResults();
-  }
-
-  if (!!request.hasNextToken()) {
-    query["nextToken"] = request.getNextToken();
-  }
-
-  if (!!request.hasPurpose()) {
-    query["purpose"] = request.getPurpose();
-  }
-
-  if (!!request.hasQ()) {
-    query["q"] = request.getQ();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers},
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
-  Params params = Params(json({
-    {"action" , "ListAgentConversations"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/conversations")},
-    {"method" , "GET"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<ListAgentConversationsResponse>();
-}
-
-/**
- * @summary 查询 Agent 诊断会话列表
- *
- * @param request ListAgentConversationsRequest
- * @return ListAgentConversationsResponse
- */
-ListAgentConversationsResponse Client::listAgentConversations(const ListAgentConversationsRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return listAgentConversationsWithOptions(request, headers, runtime);
 }
 
 /**
@@ -2440,9 +1910,10 @@ ListConsumerGroupsResponse Client::listConsumerGroups(const string &instanceId, 
 }
 
 /**
- * @summary Queries the list of consumer offset synchronization checkpoints.
+ * @summary Queries the consumer offset synchronization list.
  *
- * @description Before you call this operation, create a Global Replicator backup plan and add topic mapping items to the plan. Then use the corresponding planId, itemId, and source instance ID to query consumer offset synchronization checkpoints. To use Global Replicator, make sure that your account has the AliyunServiceRoleForRMQDisasterRecovery service-linked role. The system typically performs automatic creation of this role when you first use the associated feature.
+ * @description Before querying, create a global message backup plan and add a topic mapping item to the plan. Then, use the corresponding planId, itemId, and source instance ID to query the consumer offset synchronization checkpoints. To use Global Replicator, ensure that you associate the AliyunServiceRoleForRMQDisasterRecovery service-linked role with your account. The system usually performs automatic creation of this role when you use the related feature for the first time.
+ * The complete invoke chain is: Activate EventBridge → CreateDisasterRecoveryPlan (create a backup plan) → AddDisasterRecoveryItem (add a topic mapping item) → ListDisasterRecoveryCheckpoints (query consumer offset synchronization checkpoints). The planId and itemId are obtained from the responses of the first two steps.
  *
  * @param request ListDisasterRecoveryCheckpointsRequest
  * @param headers map
@@ -2487,9 +1958,10 @@ ListDisasterRecoveryCheckpointsResponse Client::listDisasterRecoveryCheckpointsW
 }
 
 /**
- * @summary Queries the list of consumer offset synchronization checkpoints.
+ * @summary Queries the consumer offset synchronization list.
  *
- * @description Before you call this operation, create a Global Replicator backup plan and add topic mapping items to the plan. Then use the corresponding planId, itemId, and source instance ID to query consumer offset synchronization checkpoints. To use Global Replicator, make sure that your account has the AliyunServiceRoleForRMQDisasterRecovery service-linked role. The system typically performs automatic creation of this role when you first use the associated feature.
+ * @description Before querying, create a global message backup plan and add a topic mapping item to the plan. Then, use the corresponding planId, itemId, and source instance ID to query the consumer offset synchronization checkpoints. To use Global Replicator, ensure that you associate the AliyunServiceRoleForRMQDisasterRecovery service-linked role with your account. The system usually performs automatic creation of this role when you use the related feature for the first time.
+ * The complete invoke chain is: Activate EventBridge → CreateDisasterRecoveryPlan (create a backup plan) → AddDisasterRecoveryItem (add a topic mapping item) → ListDisasterRecoveryCheckpoints (query consumer offset synchronization checkpoints). The planId and itemId are obtained from the responses of the first two steps.
  *
  * @param request ListDisasterRecoveryCheckpointsRequest
  * @return ListDisasterRecoveryCheckpointsResponse
@@ -2615,59 +2087,6 @@ ListDisasterRecoveryPlansResponse Client::listDisasterRecoveryPlans(const ListDi
 }
 
 /**
- * @summary 查询巡检模板列表
- *
- * @param request ListInspectionTemplatesRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return ListInspectionTemplatesResponse
- */
-ListInspectionTemplatesResponse Client::listInspectionTemplatesWithOptions(const ListInspectionTemplatesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json query = {};
-  if (!!request.hasMaxResults()) {
-    query["maxResults"] = request.getMaxResults();
-  }
-
-  if (!!request.hasNextToken()) {
-    query["nextToken"] = request.getNextToken();
-  }
-
-  if (!!request.hasRegionId()) {
-    query["regionId"] = request.getRegionId();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers},
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
-  Params params = Params(json({
-    {"action" , "ListInspectionTemplates"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/monitoring/templates")},
-    {"method" , "GET"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<ListInspectionTemplatesResponse>();
-}
-
-/**
- * @summary 查询巡检模板列表
- *
- * @param request ListInspectionTemplatesRequest
- * @return ListInspectionTemplatesResponse
- */
-ListInspectionTemplatesResponse Client::listInspectionTemplates(const ListInspectionTemplatesRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return listInspectionTemplatesWithOptions(request, headers, runtime);
-}
-
-/**
  * @summary Retrieves the access accounts for a specified instance.
  *
  * @param request ListInstanceAccountRequest
@@ -2779,201 +2198,6 @@ ListInstanceAclResponse Client::listInstanceAcl(const string &instanceId, const 
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return listInstanceAclWithOptions(instanceId, request, headers, runtime);
-}
-
-/**
- * @summary 查询巡检项关联资源
- *
- * @param request ListInstanceInspectionResourcesRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return ListInstanceInspectionResourcesResponse
- */
-ListInstanceInspectionResourcesResponse Client::listInstanceInspectionResourcesWithOptions(const string &instanceId, const ListInstanceInspectionResourcesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json query = {};
-  if (!!request.hasMaxResults()) {
-    query["maxResults"] = request.getMaxResults();
-  }
-
-  if (!!request.hasNextToken()) {
-    query["nextToken"] = request.getNextToken();
-  }
-
-  if (!!request.hasRegionId()) {
-    query["regionId"] = request.getRegionId();
-  }
-
-  if (!!request.hasRunId()) {
-    query["runId"] = request.getRunId();
-  }
-
-  if (!!request.hasTemplateCode()) {
-    query["templateCode"] = request.getTemplateCode();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers},
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
-  Params params = Params(json({
-    {"action" , "ListInstanceInspectionResources"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/monitoring/instance-inspections/" , Darabonba::Encode::Encoder::percentEncode(instanceId) , "/resources")},
-    {"method" , "GET"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<ListInstanceInspectionResourcesResponse>();
-}
-
-/**
- * @summary 查询巡检项关联资源
- *
- * @param request ListInstanceInspectionResourcesRequest
- * @return ListInstanceInspectionResourcesResponse
- */
-ListInstanceInspectionResourcesResponse Client::listInstanceInspectionResources(const string &instanceId, const ListInstanceInspectionResourcesRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return listInstanceInspectionResourcesWithOptions(instanceId, request, headers, runtime);
-}
-
-/**
- * @summary 查询实例巡检历史
- *
- * @param request ListInstanceInspectionRunsRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return ListInstanceInspectionRunsResponse
- */
-ListInstanceInspectionRunsResponse Client::listInstanceInspectionRunsWithOptions(const string &instanceId, const ListInstanceInspectionRunsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json query = {};
-  if (!!request.hasEndTime()) {
-    query["endTime"] = request.getEndTime();
-  }
-
-  if (!!request.hasMaxResults()) {
-    query["maxResults"] = request.getMaxResults();
-  }
-
-  if (!!request.hasNextToken()) {
-    query["nextToken"] = request.getNextToken();
-  }
-
-  if (!!request.hasRegionId()) {
-    query["regionId"] = request.getRegionId();
-  }
-
-  if (!!request.hasReportStatus()) {
-    query["reportStatus"] = request.getReportStatus();
-  }
-
-  if (!!request.hasResult()) {
-    query["result"] = request.getResult();
-  }
-
-  if (!!request.hasSortBy()) {
-    query["sortBy"] = request.getSortBy();
-  }
-
-  if (!!request.hasStartTime()) {
-    query["startTime"] = request.getStartTime();
-  }
-
-  if (!!request.hasStatus()) {
-    query["status"] = request.getStatus();
-  }
-
-  if (!!request.hasTemplateCode()) {
-    query["templateCode"] = request.getTemplateCode();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers},
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
-  Params params = Params(json({
-    {"action" , "ListInstanceInspectionRuns"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/monitoring/instance-inspections/" , Darabonba::Encode::Encoder::percentEncode(instanceId) , "/runs")},
-    {"method" , "GET"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<ListInstanceInspectionRunsResponse>();
-}
-
-/**
- * @summary 查询实例巡检历史
- *
- * @param request ListInstanceInspectionRunsRequest
- * @return ListInstanceInspectionRunsResponse
- */
-ListInstanceInspectionRunsResponse Client::listInstanceInspectionRuns(const string &instanceId, const ListInstanceInspectionRunsRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return listInstanceInspectionRunsWithOptions(instanceId, request, headers, runtime);
-}
-
-/**
- * @summary 分页查询已配置的实例诊断；仅返回配置摘要
- *
- * @param request ListInstanceInspectionsRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return ListInstanceInspectionsResponse
- */
-ListInstanceInspectionsResponse Client::listInstanceInspectionsWithOptions(const ListInstanceInspectionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json query = {};
-  if (!!request.hasMaxResults()) {
-    query["maxResults"] = request.getMaxResults();
-  }
-
-  if (!!request.hasNextToken()) {
-    query["nextToken"] = request.getNextToken();
-  }
-
-  if (!!request.hasRegionId()) {
-    query["regionId"] = request.getRegionId();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers},
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
-  Params params = Params(json({
-    {"action" , "ListInstanceInspections"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/monitoring/instance-inspections")},
-    {"method" , "GET"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<ListInstanceInspectionsResponse>();
-}
-
-/**
- * @summary 分页查询已配置的实例诊断；仅返回配置摘要
- *
- * @param request ListInstanceInspectionsRequest
- * @return ListInstanceInspectionsResponse
- */
-ListInstanceInspectionsResponse Client::listInstanceInspections(const ListInstanceInspectionsRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return listInstanceInspectionsWithOptions(request, headers, runtime);
 }
 
 /**
@@ -3182,7 +2406,7 @@ ListMessagesResponse Client::listMessages(const string &instanceId, const string
 }
 
 /**
- * @summary Query Monitoring Items List
+ * @summary Queries monitoring metrics.
  *
  * @param request ListMetricMetaRequest
  * @param headers map
@@ -3219,7 +2443,7 @@ ListMetricMetaResponse Client::listMetricMetaWithOptions(const ListMetricMetaReq
 }
 
 /**
- * @summary Query Monitoring Items List
+ * @summary Queries monitoring metrics.
  *
  * @param request ListMetricMetaRequest
  * @return ListMetricMetaResponse
@@ -3310,7 +2534,7 @@ ListMigrationOperationsResponse Client::listMigrationOperations(const string &mi
 }
 
 /**
- * @summary Queries the list of migration tasks.
+ * @summary Queries migration tasks.
  *
  * @param request ListMigrationsRequest
  * @param headers map
@@ -3359,7 +2583,7 @@ ListMigrationsResponse Client::listMigrationsWithOptions(const ListMigrationsReq
 }
 
 /**
- * @summary Queries the list of migration tasks.
+ * @summary Queries migration tasks.
  *
  * @param request ListMigrationsRequest
  * @return ListMigrationsResponse
@@ -3693,247 +2917,16 @@ ResetConsumeOffsetResponse Client::resetConsumeOffset(const string &instanceId, 
 }
 
 /**
- * @summary 响应 Agent 诊断交互
- *
- * @param request RespondAgentConversationActionRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return RespondAgentConversationActionResponse
- */
-RespondAgentConversationActionResponse Client::respondAgentConversationActionWithOptions(const string &conversationId, const string &actionId, const RespondAgentConversationActionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json body = {};
-  if (!!request.hasAnswers()) {
-    body["answers"] = request.getAnswers();
-  }
-
-  if (!!request.hasDecision()) {
-    body["decision"] = request.getDecision();
-  }
-
-  if (!!request.hasNote()) {
-    body["note"] = request.getNote();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers},
-    {"body" , Utils::Utils::parseToMap(body)}
-  }));
-  Params params = Params(json({
-    {"action" , "RespondAgentConversationAction"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/conversations/" , Darabonba::Encode::Encoder::percentEncode(conversationId) , "/actions/" , Darabonba::Encode::Encoder::percentEncode(actionId) , "/respond")},
-    {"method" , "POST"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<RespondAgentConversationActionResponse>();
-}
-
-/**
- * @summary 响应 Agent 诊断交互
- *
- * @param request RespondAgentConversationActionRequest
- * @return RespondAgentConversationActionResponse
- */
-RespondAgentConversationActionResponse Client::respondAgentConversationAction(const string &conversationId, const string &actionId, const RespondAgentConversationActionRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return respondAgentConversationActionWithOptions(conversationId, actionId, request, headers, runtime);
-}
-
-/**
- * @summary 立即执行实例巡检
- *
- * @param request RunInstanceInspectionRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return RunInstanceInspectionResponse
- */
-RunInstanceInspectionResponse Client::runInstanceInspectionWithOptions(const string &instanceId, const RunInstanceInspectionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json query = {};
-  if (!!request.hasRegionId()) {
-    query["regionId"] = request.getRegionId();
-  }
-
-  json body = {};
-  if (!!request.hasClientToken()) {
-    body["clientToken"] = request.getClientToken();
-  }
-
-  if (!!request.hasItemOverrides()) {
-    body["itemOverrides"] = request.getItemOverrides();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers},
-    {"query" , Utils::Utils::query(query)},
-    {"body" , Utils::Utils::parseToMap(body)}
-  }));
-  Params params = Params(json({
-    {"action" , "RunInstanceInspection"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/monitoring/instance-inspections/" , Darabonba::Encode::Encoder::percentEncode(instanceId) , "/runs")},
-    {"method" , "POST"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<RunInstanceInspectionResponse>();
-}
-
-/**
- * @summary 立即执行实例巡检
- *
- * @param request RunInstanceInspectionRequest
- * @return RunInstanceInspectionResponse
- */
-RunInstanceInspectionResponse Client::runInstanceInspection(const string &instanceId, const RunInstanceInspectionRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return runInstanceInspectionWithOptions(instanceId, request, headers, runtime);
-}
-
-/**
- * @summary 发送 Agent 诊断消息
- *
- * @param request SendAgentConversationMessageRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return SendAgentConversationMessageResponse
- */
-FutureGenerator<SendAgentConversationMessageResponse> Client::sendAgentConversationMessageWithSSE(const string &conversationId, const SendAgentConversationMessageRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json body = {};
-  if (!!request.hasAttachments()) {
-    body["attachments"] = request.getAttachments();
-  }
-
-  if (!!request.hasClientContext()) {
-    body["clientContext"] = request.getClientContext();
-  }
-
-  if (!!request.hasImages()) {
-    body["images"] = request.getImages();
-  }
-
-  if (!!request.hasMessage()) {
-    body["message"] = request.getMessage();
-  }
-
-  if (!!request.hasMessageType()) {
-    body["messageType"] = request.getMessageType();
-  }
-
-  if (!!request.hasTicketRequestId()) {
-    body["ticketRequestId"] = request.getTicketRequestId();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers},
-    {"body" , Utils::Utils::parseToMap(body)}
-  }));
-  Params params = Params(json({
-    {"action" , "SendAgentConversationMessage"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/conversations/" , Darabonba::Encode::Encoder::percentEncode(conversationId) , "/messages")},
-    {"method" , "POST"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "string"}
-  }).get<map<string, string>>());
-  FutureGenerator<SSEResponse> sseResp = callSSEApi(params, req, runtime);
-  for (SSEResponse resp : sseResp) {
-    if (!!resp.hasEvent() && !!resp.getEvent().hasData()) {
-      string data = resp.getEvent().getData();
-json       __retrun = json(json({
-        {"statusCode" , resp.getStatusCode()},
-        {"headers" , resp.getHeaders()},
-        {"id" , resp.getEvent().getId()},
-        {"event" , resp.getEvent().getEvent()},
-        {"body" , data}
-      })).get<SendAgentConversationMessageResponse>();
-return Darabonba::FutureGenerator<json>(__retrun);
-    }
-
-  }
-}
-
-/**
- * @summary 发送 Agent 诊断消息
- *
- * @param request SendAgentConversationMessageRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return SendAgentConversationMessageResponse
- */
-SendAgentConversationMessageResponse Client::sendAgentConversationMessageWithOptions(const string &conversationId, const SendAgentConversationMessageRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json body = {};
-  if (!!request.hasAttachments()) {
-    body["attachments"] = request.getAttachments();
-  }
-
-  if (!!request.hasClientContext()) {
-    body["clientContext"] = request.getClientContext();
-  }
-
-  if (!!request.hasImages()) {
-    body["images"] = request.getImages();
-  }
-
-  if (!!request.hasMessage()) {
-    body["message"] = request.getMessage();
-  }
-
-  if (!!request.hasMessageType()) {
-    body["messageType"] = request.getMessageType();
-  }
-
-  if (!!request.hasTicketRequestId()) {
-    body["ticketRequestId"] = request.getTicketRequestId();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers},
-    {"body" , Utils::Utils::parseToMap(body)}
-  }));
-  Params params = Params(json({
-    {"action" , "SendAgentConversationMessage"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/conversations/" , Darabonba::Encode::Encoder::percentEncode(conversationId) , "/messages")},
-    {"method" , "POST"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "string"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<SendAgentConversationMessageResponse>();
-}
-
-/**
- * @summary 发送 Agent 诊断消息
- *
- * @param request SendAgentConversationMessageRequest
- * @return SendAgentConversationMessageResponse
- */
-SendAgentConversationMessageResponse Client::sendAgentConversationMessage(const string &conversationId, const SendAgentConversationMessageRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return sendAgentConversationMessageWithOptions(conversationId, request, headers, runtime);
-}
-
-/**
  * @summary Starts a topic mapping of a Global Replicator task.
+ *
+ * @description 启用备份计划中的备份映射任务，开始将源实例的消费进度同步到目标实例。
+ * ## 调用前准备
+ * 调用前需完成以下步骤，并保证资源状态可用：
+ * 1. 开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。
+ * 2. 调用 CreateDisasterRecoveryPlan 创建备份计划，从响应中获取 planId。
+ * 3. 调用 AddDisasterRecoveryItem 为备份计划添加主题映射任务，从响应中获取 itemId。
+ * 4. 备份计划状态不能为 DELETING，映射任务不能为 DELETING；计划不存在返回 DisasterRecoveryPlan.NotFound，映射任务不存在返回 DisasterRecoveryItem.NotFound。
+ * 如需确认 planId、itemId，可分别调用 ListDisasterRecoveryPlans、ListDisasterRecoveryItems 查询。
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -3960,100 +2953,21 @@ StartDisasterRecoveryItemResponse Client::startDisasterRecoveryItemWithOptions(c
 /**
  * @summary Starts a topic mapping of a Global Replicator task.
  *
+ * @description 启用备份计划中的备份映射任务，开始将源实例的消费进度同步到目标实例。
+ * ## 调用前准备
+ * 调用前需完成以下步骤，并保证资源状态可用：
+ * 1. 开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。
+ * 2. 调用 CreateDisasterRecoveryPlan 创建备份计划，从响应中获取 planId。
+ * 3. 调用 AddDisasterRecoveryItem 为备份计划添加主题映射任务，从响应中获取 itemId。
+ * 4. 备份计划状态不能为 DELETING，映射任务不能为 DELETING；计划不存在返回 DisasterRecoveryPlan.NotFound，映射任务不存在返回 DisasterRecoveryItem.NotFound。
+ * 如需确认 planId、itemId，可分别调用 ListDisasterRecoveryPlans、ListDisasterRecoveryItems 查询。
+ *
  * @return StartDisasterRecoveryItemResponse
  */
 StartDisasterRecoveryItemResponse Client::startDisasterRecoveryItem(const string &planId, const string &itemId) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return startDisasterRecoveryItemWithOptions(planId, itemId, headers, runtime);
-}
-
-/**
- * @summary 引导 Agent 诊断会话执行
- *
- * @param request SteerAgentConversationRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return SteerAgentConversationResponse
- */
-SteerAgentConversationResponse Client::steerAgentConversationWithOptions(const string &conversationId, const SteerAgentConversationRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json body = {};
-  if (!!request.hasCommandId()) {
-    body["commandId"] = request.getCommandId();
-  }
-
-  if (!!request.hasMessage()) {
-    body["message"] = request.getMessage();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers},
-    {"body" , Utils::Utils::parseToMap(body)}
-  }));
-  Params params = Params(json({
-    {"action" , "SteerAgentConversation"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/conversations/" , Darabonba::Encode::Encoder::percentEncode(conversationId) , "/actions/steer")},
-    {"method" , "POST"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<SteerAgentConversationResponse>();
-}
-
-/**
- * @summary 引导 Agent 诊断会话执行
- *
- * @param request SteerAgentConversationRequest
- * @return SteerAgentConversationResponse
- */
-SteerAgentConversationResponse Client::steerAgentConversation(const string &conversationId, const SteerAgentConversationRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return steerAgentConversationWithOptions(conversationId, request, headers, runtime);
-}
-
-/**
- * @summary 停止 Agent 诊断会话执行
- *
- * @param request StopAgentConversationRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return StopAgentConversationResponse
- */
-StopAgentConversationResponse Client::stopAgentConversationWithOptions(const string &conversationId, const StopAgentConversationRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers}
-  }).get<map<string, map<string, string>>>());
-  Params params = Params(json({
-    {"action" , "StopAgentConversation"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/conversations/" , Darabonba::Encode::Encoder::percentEncode(conversationId) , "/actions/stop")},
-    {"method" , "POST"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<StopAgentConversationResponse>();
-}
-
-/**
- * @summary 停止 Agent 诊断会话执行
- *
- * @param request StopAgentConversationRequest
- * @return StopAgentConversationResponse
- */
-StopAgentConversationResponse Client::stopAgentConversation(const string &conversationId, const StopAgentConversationRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return stopAgentConversationWithOptions(conversationId, request, headers, runtime);
 }
 
 /**
@@ -4095,6 +3009,15 @@ StopDisasterRecoveryItemResponse Client::stopDisasterRecoveryItem(const string &
 /**
  * @summary Synchronize Disaster Recovery Plan Consumption Progress
  *
+ * @description 将指定消费进度检查点同步到目标实例。
+ * ## 调用前准备
+ * 调用前需完成以下链路，并保证相关资源未被删除：
+ * 1. 开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。
+ * 2. 调用 CreateDisasterRecoveryPlan 创建备份计划，获取 planId。
+ * 3. 调用 AddDisasterRecoveryItem 添加主题映射项，获取 itemId。
+ * 4. 调用 ListDisasterRecoveryCheckpoints 查询消费进度，获取 checkpointId。
+ * 备份计划不存在返回 DisasterRecoveryPlan.NotFound，计划处于删除中返回 DisasterRecoveryPlanStatus.Error，映射任务不存在返回 DisasterRecoveryItem.NotFound，消费进度不存在返回 DisasterRecoveryCheckpoint.NotFound。同步依赖备份计划关联的 EventBridge 事件流，事件流尚未创建完成时返回 DisasterRecoveryEventBridge.Creating。
+ *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
  * @return SyncDisasterRecoveryCheckpointResponse
@@ -4119,6 +3042,15 @@ SyncDisasterRecoveryCheckpointResponse Client::syncDisasterRecoveryCheckpointWit
 
 /**
  * @summary Synchronize Disaster Recovery Plan Consumption Progress
+ *
+ * @description 将指定消费进度检查点同步到目标实例。
+ * ## 调用前准备
+ * 调用前需完成以下链路，并保证相关资源未被删除：
+ * 1. 开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。
+ * 2. 调用 CreateDisasterRecoveryPlan 创建备份计划，获取 planId。
+ * 3. 调用 AddDisasterRecoveryItem 添加主题映射项，获取 itemId。
+ * 4. 调用 ListDisasterRecoveryCheckpoints 查询消费进度，获取 checkpointId。
+ * 备份计划不存在返回 DisasterRecoveryPlan.NotFound，计划处于删除中返回 DisasterRecoveryPlanStatus.Error，映射任务不存在返回 DisasterRecoveryItem.NotFound，消费进度不存在返回 DisasterRecoveryCheckpoint.NotFound。同步依赖备份计划关联的 EventBridge 事件流，事件流尚未创建完成时返回 DisasterRecoveryEventBridge.Creating。
  *
  * @return SyncDisasterRecoveryCheckpointResponse
  */
@@ -4247,100 +3179,6 @@ UntagResourcesResponse Client::untagResources(const UntagResourcesRequest &reque
 }
 
 /**
- * @summary 重命名 Agent 诊断会话
- *
- * @param request UpdateAgentConversationRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return UpdateAgentConversationResponse
- */
-UpdateAgentConversationResponse Client::updateAgentConversationWithOptions(const string &conversationId, const UpdateAgentConversationRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json body = {};
-  if (!!request.hasClientToken()) {
-    body["clientToken"] = request.getClientToken();
-  }
-
-  if (!!request.hasTitle()) {
-    body["title"] = request.getTitle();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers},
-    {"body" , Utils::Utils::parseToMap(body)}
-  }));
-  Params params = Params(json({
-    {"action" , "UpdateAgentConversation"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/conversations/" , Darabonba::Encode::Encoder::percentEncode(conversationId))},
-    {"method" , "PATCH"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<UpdateAgentConversationResponse>();
-}
-
-/**
- * @summary 重命名 Agent 诊断会话
- *
- * @param request UpdateAgentConversationRequest
- * @return UpdateAgentConversationResponse
- */
-UpdateAgentConversationResponse Client::updateAgentConversation(const string &conversationId, const UpdateAgentConversationRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return updateAgentConversationWithOptions(conversationId, request, headers, runtime);
-}
-
-/**
- * @summary 更新 Agent 诊断会话分享范围
- *
- * @param request UpdateAgentConversationShareScopeRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return UpdateAgentConversationShareScopeResponse
- */
-UpdateAgentConversationShareScopeResponse Client::updateAgentConversationShareScopeWithOptions(const string &conversationId, const UpdateAgentConversationShareScopeRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json body = {};
-  if (!!request.hasShareScope()) {
-    body["shareScope"] = request.getShareScope();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers},
-    {"body" , Utils::Utils::parseToMap(body)}
-  }));
-  Params params = Params(json({
-    {"action" , "UpdateAgentConversationShareScope"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/conversations/" , Darabonba::Encode::Encoder::percentEncode(conversationId) , "/share-scope")},
-    {"method" , "PUT"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<UpdateAgentConversationShareScopeResponse>();
-}
-
-/**
- * @summary 更新 Agent 诊断会话分享范围
- *
- * @param request UpdateAgentConversationShareScopeRequest
- * @return UpdateAgentConversationShareScopeResponse
- */
-UpdateAgentConversationShareScopeResponse Client::updateAgentConversationShareScope(const string &conversationId, const UpdateAgentConversationShareScopeRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return updateAgentConversationShareScopeWithOptions(conversationId, request, headers, runtime);
-}
-
-/**
  * @summary Updates the basic information and consumption retry policy of a consumer group.
  *
  * @description >Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query resources of Alibaba Cloud services. It is recommended only for integration in management and control links. Do not use OpenAPI in the core data link for sending and receiving messages. Otherwise, risks may occur on the data link.
@@ -4404,6 +3242,8 @@ UpdateConsumerGroupResponse Client::updateConsumerGroup(const string &instanceId
 /**
  * @summary Updates a topic mapping in a global message backup plan.
  *
+ * @description 更新备份计划中的备份映射任务（例如主题映射列表）。
+ *
  * @param request UpdateDisasterRecoveryItemRequest
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -4436,6 +3276,8 @@ UpdateDisasterRecoveryItemResponse Client::updateDisasterRecoveryItemWithOptions
 
 /**
  * @summary Updates a topic mapping in a global message backup plan.
+ *
+ * @description 更新备份计划中的备份映射任务（例如主题映射列表）。
  *
  * @param request UpdateDisasterRecoveryItemRequest
  * @return UpdateDisasterRecoveryItemResponse
@@ -4691,73 +3533,6 @@ UpdateInstanceAclResponse Client::updateInstanceAcl(const string &instanceId, co
 }
 
 /**
- * @summary 修改实例巡检配置
- *
- * @param request UpdateInstanceInspectionRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return UpdateInstanceInspectionResponse
- */
-UpdateInstanceInspectionResponse Client::updateInstanceInspectionWithOptions(const string &instanceId, const UpdateInstanceInspectionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json query = {};
-  if (!!request.hasRegionId()) {
-    query["regionId"] = request.getRegionId();
-  }
-
-  json body = {};
-  if (!!request.hasClientToken()) {
-    body["clientToken"] = request.getClientToken();
-  }
-
-  if (!!request.hasItems()) {
-    body["items"] = request.getItems();
-  }
-
-  if (!!request.hasResourceScope()) {
-    body["resourceScope"] = request.getResourceScope();
-  }
-
-  if (!!request.hasRevision()) {
-    body["revision"] = request.getRevision();
-  }
-
-  if (!!request.hasSchedule()) {
-    body["schedule"] = request.getSchedule();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers},
-    {"query" , Utils::Utils::query(query)},
-    {"body" , Utils::Utils::parseToMap(body)}
-  }));
-  Params params = Params(json({
-    {"action" , "UpdateInstanceInspection"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/monitoring/instance-inspections/" , Darabonba::Encode::Encoder::percentEncode(instanceId))},
-    {"method" , "PUT"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<UpdateInstanceInspectionResponse>();
-}
-
-/**
- * @summary 修改实例巡检配置
- *
- * @param request UpdateInstanceInspectionRequest
- * @return UpdateInstanceInspectionResponse
- */
-UpdateInstanceInspectionResponse Client::updateInstanceInspection(const string &instanceId, const UpdateInstanceInspectionRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return updateInstanceInspectionWithOptions(instanceId, request, headers, runtime);
-}
-
-/**
  * @summary Updates the remarks for a topic.
  *
  * @param request UpdateTopicRequest
@@ -4811,64 +3586,15 @@ UpdateTopicResponse Client::updateTopic(const string &instanceId, const string &
 }
 
 /**
- * @summary 上传 Agent 会话客户端日志
- *
- * @param request UploadAgentConversationLogRequest
- * @param headers map
- * @param runtime runtime options for this request RuntimeOptions
- * @return UploadAgentConversationLogResponse
- */
-UploadAgentConversationLogResponse Client::uploadAgentConversationLogWithOptions(const string &conversationId, const UploadAgentConversationLogRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
-  json body = {};
-  if (!!request.hasContentGzipB64()) {
-    body["contentGzipB64"] = request.getContentGzipB64();
-  }
-
-  if (!!request.hasFileName()) {
-    body["fileName"] = request.getFileName();
-  }
-
-  if (!!request.hasTimeRangeEnd()) {
-    body["timeRangeEnd"] = request.getTimeRangeEnd();
-  }
-
-  if (!!request.hasTimeRangeStart()) {
-    body["timeRangeStart"] = request.getTimeRangeStart();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"headers" , headers},
-    {"body" , Utils::Utils::parseToMap(body)}
-  }));
-  Params params = Params(json({
-    {"action" , "UploadAgentConversationLog"},
-    {"version" , "2022-08-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , DARA_STRING_TEMPLATE("/api/v1/conversations/" , Darabonba::Encode::Encoder::percentEncode(conversationId) , "/logs")},
-    {"method" , "POST"},
-    {"authType" , "AK"},
-    {"style" , "ROA"},
-    {"reqBodyType" , "json"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<UploadAgentConversationLogResponse>();
-}
-
-/**
- * @summary 上传 Agent 会话客户端日志
- *
- * @param request UploadAgentConversationLogRequest
- * @return UploadAgentConversationLogResponse
- */
-UploadAgentConversationLogResponse Client::uploadAgentConversationLog(const string &conversationId, const UploadAgentConversationLogRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  map<string, string> headers = {};
-  return uploadAgentConversationLogWithOptions(conversationId, request, headers, runtime);
-}
-
-/**
  * @summary Verifies the consumption status of a message in a specific topic on a specific instance.
+ *
+ * @description 验证指定实例下、指定主题中的一条消息是否已被指定的消费者分组消费。
+ * ## 调用前准备
+ * 本接口是运行时消费验证接口，依赖实际在线的消费者客户端，不能脱离客户端单独查询。调用前通常需要确认：
+ * - 消费者分组 consumerGroupId 下存在在线消费者客户端：可调用 ListConsumerConnections 查询，通常要求返回的 connections 列表不为空。
+ * - messageId 对应的消息通常已由该消费者分组消费；消息未被消费或与消费者分组不匹配时，验证可能无法成功。
+ * - clientId 建议取自接收验证结果的在线客户端，可通过 ListConsumerConnections 返回的 connections[].clientId 查询。
+ * 消费者不在线或消息未被消费时，本接口可能无法返回预期的消费验证结果。
  *
  * @param request VerifyConsumeMessageRequest
  * @param headers map
@@ -4906,6 +3632,14 @@ VerifyConsumeMessageResponse Client::verifyConsumeMessageWithOptions(const strin
 
 /**
  * @summary Verifies the consumption status of a message in a specific topic on a specific instance.
+ *
+ * @description 验证指定实例下、指定主题中的一条消息是否已被指定的消费者分组消费。
+ * ## 调用前准备
+ * 本接口是运行时消费验证接口，依赖实际在线的消费者客户端，不能脱离客户端单独查询。调用前通常需要确认：
+ * - 消费者分组 consumerGroupId 下存在在线消费者客户端：可调用 ListConsumerConnections 查询，通常要求返回的 connections 列表不为空。
+ * - messageId 对应的消息通常已由该消费者分组消费；消息未被消费或与消费者分组不匹配时，验证可能无法成功。
+ * - clientId 建议取自接收验证结果的在线客户端，可通过 ListConsumerConnections 返回的 connections[].clientId 查询。
+ * 消费者不在线或消息未被消费时，本接口可能无法返回预期的消费验证结果。
  *
  * @param request VerifyConsumeMessageRequest
  * @return VerifyConsumeMessageResponse

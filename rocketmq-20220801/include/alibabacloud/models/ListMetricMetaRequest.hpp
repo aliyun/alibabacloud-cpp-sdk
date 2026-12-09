@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // Page number, indicating which page of the results to return.
+    // The page number of the returned results.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNumber_ {};
-    // Page size, indicating the maximum number of results per page.
+    // The number of entries to return on each page.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};

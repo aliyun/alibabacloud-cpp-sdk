@@ -112,7 +112,7 @@ namespace Models
 
 
   protected:
-    // The details of the access denial. This field is returned only when access is denied due to insufficient RAM permissions.
+    // The access denial details. This field is returned only when access is denied because the RAM user lacks permissions.
     shared_ptr<string> accessDeniedDetail_ {};
     // The error code.
     shared_ptr<string> code_ {};

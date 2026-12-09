@@ -112,6 +112,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(adaptiveElasticity, adaptiveElasticity_);
         DARABONBA_PTR_TO_JSON(autoScaling, autoScaling_);
         DARABONBA_PTR_TO_JSON(capacityType, capacityType_);
+        DARABONBA_PTR_TO_JSON(chipType, chipType_);
         DARABONBA_PTR_TO_JSON(drReplicationMode, drReplicationMode_);
         DARABONBA_PTR_TO_JSON(messageRetentionTime, messageRetentionTime_);
         DARABONBA_PTR_TO_JSON(msgProcessSpec, msgProcessSpec_);
@@ -125,6 +126,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(adaptiveElasticity, adaptiveElasticity_);
         DARABONBA_PTR_FROM_JSON(autoScaling, autoScaling_);
         DARABONBA_PTR_FROM_JSON(capacityType, capacityType_);
+        DARABONBA_PTR_FROM_JSON(chipType, chipType_);
         DARABONBA_PTR_FROM_JSON(drReplicationMode, drReplicationMode_);
         DARABONBA_PTR_FROM_JSON(messageRetentionTime, messageRetentionTime_);
         DARABONBA_PTR_FROM_JSON(msgProcessSpec, msgProcessSpec_);
@@ -146,8 +148,9 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->adaptiveElasticity_ == nullptr
-        && this->autoScaling_ == nullptr && this->capacityType_ == nullptr && this->drReplicationMode_ == nullptr && this->messageRetentionTime_ == nullptr && this->msgProcessSpec_ == nullptr
-        && this->provisionedCapacity_ == nullptr && this->sendReceiveRatio_ == nullptr && this->storageEncryption_ == nullptr && this->storageSecretKey_ == nullptr && this->traceOn_ == nullptr; };
+        && this->autoScaling_ == nullptr && this->capacityType_ == nullptr && this->chipType_ == nullptr && this->drReplicationMode_ == nullptr && this->messageRetentionTime_ == nullptr
+        && this->msgProcessSpec_ == nullptr && this->provisionedCapacity_ == nullptr && this->sendReceiveRatio_ == nullptr && this->storageEncryption_ == nullptr && this->storageSecretKey_ == nullptr
+        && this->traceOn_ == nullptr; };
       // adaptiveElasticity Field Functions 
       bool hasAdaptiveElasticity() const { return this->adaptiveElasticity_ != nullptr;};
       void deleteAdaptiveElasticity() { this->adaptiveElasticity_ = nullptr;};
@@ -167,6 +170,13 @@ namespace Models
       void deleteCapacityType() { this->capacityType_ = nullptr;};
       inline string getCapacityType() const { DARABONBA_PTR_GET_DEFAULT(capacityType_, "") };
       inline ProductInfo& setCapacityType(string capacityType) { DARABONBA_PTR_SET_VALUE(capacityType_, capacityType) };
+
+
+      // chipType Field Functions 
+      bool hasChipType() const { return this->chipType_ != nullptr;};
+      void deleteChipType() { this->chipType_ = nullptr;};
+      inline string getChipType() const { DARABONBA_PTR_GET_DEFAULT(chipType_, "") };
+      inline ProductInfo& setChipType(string chipType) { DARABONBA_PTR_SET_VALUE(chipType_, chipType) };
 
 
       // drReplicationMode Field Functions 
@@ -226,44 +236,41 @@ namespace Models
 
 
     protected:
-      // Specifies whether to enable adaptive elasticity. A value of true indicates that adaptive elasticity is enabled. A value of false indicates that adaptive elasticity is shutdown.
+      // Specifies whether to enable the adaptive elasticity capability. A value of true indicates that the capability is enabled, and a value of false indicates that the capability is disabled.
       shared_ptr<bool> adaptiveElasticity_ {};
-      // Specifies whether to enable burstable elastic capacity beyond the specification.
+      // Specifies is the burstable elastic capability beyond the base specification enabled.
       // 
-      // After burstable elastic capacity is enabled, MSMQ for RocketMQ allows the instance to exceed the TPS limit of the base specification within a certain range. The portion that exceeds the base specification incurs additional elastic specification fees. For more information about billing, see [Computing fees](https://help.aliyun.com/document_detail/427237.html).
+      // After you enable the burstable elastic capability, ApsaraMQ for RocketMQ allows the instance to exceed the TPS limit of the base specification within a certain range. You are charged additional fees for the burstable specification that exceeds the base specification. For more information about billing, see [Computing capability fees](https://help.aliyun.com/document_detail/427237.html).
       // 
-      // 
-      // > Only instances of certain specifications support burstable elastic capacity. For more information about supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+      // > Only instances of specific specifications support the burstable elastic specification capability. For more information about the supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
       shared_ptr<bool> autoScaling_ {};
-      // The capacity pattern.
+      // The capacity mode.
       shared_ptr<string> capacityType_ {};
-      // The cross-region replication pattern.
+      // The CPU architecture. This parameter is supported only by non-Serverless instances (subscription and pay-as-you-go instances). Among them, only Professional Edition and Platinum Edition instances support Hygon.
+      shared_ptr<string> chipType_ {};
+      // The cross-region replication mode.
       shared_ptr<string> drReplicationMode_ {};
       // The message retention period. Unit: hours.
       // 
-      // For the valid value range, see [Limits](https://help.aliyun.com/document_detail/440347.html) > Resource Quotas > Message Retention Period.
+      // For more information about the valid values, see the limit value for the message retention period in Resource quotas in [Limits](https://help.aliyun.com/document_detail/440347.html).
       // 
-      // The log broker in MSMQ for RocketMQ is fully serverless and elastic. Fees are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
+      // The log broker in ApsaraMQ for RocketMQ is fully serverless and elastic, and you are charged based on the actual storage space used. You can control the storage capacity of messages by adjusting the message retention period. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
       shared_ptr<int32_t> messageRetentionTime_ {};
-      // The message sending and receiving computing specification. For more information about the TPS upper limit for message sending and receiving, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+      // The computing specification for sending and receiving messages. For more information about the maximum TPS for sending and receiving messages, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
       shared_ptr<string> msgProcessSpec_ {};
       // The provisioned capacity.
       shared_ptr<int64_t> provisionedCapacity_ {};
-      // The ratio of message sending TPS to the total message sending and accepting TPS of the instance.
+      // The ratio of the message sending TPS to the total message sending and receiving TPS of the instance.
       // 
-      // For example, if the TPS upper limit for message sending and accepting of the instance is 1000 per second and the message sending ratio is 0.8, the TPS upper limit for message sending is 800 per second and the TPS upper limit for message accepting is 200 per second.
+      // For example, if the maximum message sending and receiving TPS of the instance is 1,000 messages per second and the message sending ratio is 0.8, the maximum message sending TPS is 800 messages per second, and the maximum message receiving TPS is 200 messages per second.
       // 
-      // Valid values: [0.05, 0.95]. Default value: 0.5.
+      // Valid values: 0.05 to 0.95. Default value: 0.5.
       shared_ptr<float> sendReceiveRatio_ {};
-      // Indicates whether storage encryption is enabled.
+      // Specifies whether to enable storage encryption.
       shared_ptr<bool> storageEncryption_ {};
-      // The key for storage encryption.
+      // The storage encryption key.
       shared_ptr<string> storageSecretKey_ {};
-      // Specifies whether to enable the message trace feature.
-      // 
-      // true: Enable the message trace feature.
-      // false: Shutdown the message trace feature.
-      // This parameter takes effect only for Serverless instances. If the message trace feature is enabled, message trace fees are incurred. For more information about billing, see the Serverless billing description. For pay-as-you-go and subscription instances, this parameter does not take effect. The message trace feature is supported by default regardless of whether this parameter is enabled.
+      // Specifies whether to enable the message trace feature. Valid values: true: enables the message trace feature. false: disables the message trace feature. This parameter takes effect only for Serverless instances. If you enable the message trace feature, you are charged for message traces. For more information about billing, see the Serverless billing documentation. For pay-as-you-go and subscription instances, this parameter does not take effect, and the message trace feature is enabled by default regardless of the parameter value.
       shared_ptr<bool> traceOn_ {};
     };
 
@@ -341,7 +348,7 @@ namespace Models
 
 
         protected:
-          // The ID of the vSwitch associated with the instance.
+          // The ID of the vSwitch to which the instance is associated.
           shared_ptr<string> vSwitchId_ {};
         };
 
@@ -378,23 +385,23 @@ namespace Models
 
 
       protected:
-        // The security group ID.
+        // The IDs of the security groups.
         shared_ptr<string> securityGroupIds_ {};
-        // The ID of the vSwitch associated with the instance. If multiple vSwitches exist, separate them with vertical bars (|).
+        // The ID of the vSwitch to which the instance is associated. If multiple vSwitches are specified, separate the IDs with vertical bars (|).
         // 
-        // > After an ApsaraMQ for RocketMQ instance is created, the selected vSwitch cannot be changed. To modify the associated vSwitch, release the existing ApsaraMQ for RocketMQ instance and purchase a new one.
+        // > After an ApsaraMQ for RocketMQ (MSMQ) queue instance is created, the selected vSwitch cannot be changed. To change the associated vSwitch, you must release the purchased ApsaraMQ for RocketMQ (MSMQ) queue instance and purchase a new one.
         // 
-        // <notice>This field is not recommended. Use the vSwitches field instead.</notice>
+        // <notice>This field is deprecated. Use the vSwitches field instead.</notice>
         shared_ptr<string> vSwitchId_ {};
         // The list of vSwitches.
         // 
-        // > After an ApsaraMQ for RocketMQ instance is created, the selected vSwitch cannot be changed. To modify the associated vSwitch, release the existing ApsaraMQ for RocketMQ instance and purchase a new one.
+        // > After an ApsaraMQ for RocketMQ (MSMQ) queue instance is created, the selected vSwitch cannot be changed. To change the associated vSwitch, you must release the purchased ApsaraMQ for RocketMQ (MSMQ) queue instance and purchase a new one.
         // 
-        // <notice>This is a required field. Because the vSwitchId field is no longer recommended, use this field to configure vSwitches.</notice>
+        // <notice>Required field. Because the vSwitchId field is deprecated, use this field to configure the vSwitch Settings.</notice>
         shared_ptr<vector<VpcInfo::VSwitches>> vSwitches_ {};
-        // The ID of the VPC to associate with the instance.
+        // The ID of the VPC to which the instance to be created is associated.
         // 
-        // > After an ApsaraMQ for RocketMQ instance is created, the selected VPC cannot be changed. To modify the associated VPC, release the existing ApsaraMQ for RocketMQ instance and purchase a new one.
+        // > After an ApsaraMQ for RocketMQ (MSMQ) queue instance is created, the selected VPC cannot be changed. To change the associated VPC, you must release the purchased ApsaraMQ for RocketMQ (MSMQ) queue instance and purchase a new one.
         // 
         // This parameter is required.
         shared_ptr<string> vpcId_ {};
@@ -458,26 +465,26 @@ namespace Models
 
 
       protected:
-        // The Internet bandwidth specification. Unit: Mb/s.
+        // The Internet bandwidth. Unit: Mbit/s.
         // 
-        // This parameter is required only when the Internet billing type is set to fixed bandwidth billing.
+        // This parameter is required only when the Internet billing method is pay-by-bandwidth.
         // 
         // Valid values: 1 to 1000.
         shared_ptr<int32_t> flowOutBandwidth_ {};
-        // The Internet billing type.
+        // The Internet billing method.
         // 
         // This parameter is required.
         shared_ptr<string> flowOutType_ {};
         // Specifies whether to enable public network access.
         // 
-        // By default, instances support VPC access. If you enable public network access, ApsaraMQ for RocketMQ charges fees for public network downstream bandwidth. For more information about billing, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
+        // By default, instances support VPC access. If public network access is enabled, ApsaraMQ for RocketMQ (MSMQ) queue charges for public network downstream bandwidth. For billing details, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
         // 
         // This parameter is required.
         shared_ptr<string> internetSpec_ {};
-        // The public network access IP whitelist. Only public endpoints support IP whitelist configuration. VPC endpoints do not support this feature.
+        // The IP address whitelist for public network access. Only public network endpoints support IP address whitelists. VPC endpoints do not support this feature.
         // 
-        // - If no IP whitelist is configured, all IP address ranges are allowed to access the ApsaraMQ for RocketMQ server over the Internet by default.
-        // - If an IP whitelist is configured, only the IP addresses in the whitelist are allowed to access the ApsaraMQ for RocketMQ server over the Internet.
+        // - If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the ApsaraMQ for RocketMQ (MSMQ) queue broker over the public network by default.
+        // - If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the ApsaraMQ for RocketMQ (MSMQ) queue broker over the public network.
         shared_ptr<vector<string>> ipWhitelist_ {};
       };
 
@@ -502,7 +509,7 @@ namespace Models
 
 
     protected:
-      // The Internet configuration information.
+      // The public network configuration information.
       // 
       // This parameter is required.
       shared_ptr<NetworkInfo::InternetInfo> internetInfo_ {};
@@ -540,9 +547,9 @@ namespace Models
 
 
     protected:
-      // Specifies whether to enable authentication-free access for VPC endpoints when the intelligent identity recognition type is used. Valid values:
-      // - true: Enable authentication-free access.
-      // - false: Disable authentication-free access.
+      // Specifies whether to enable password-free access for VPC connections under the intelligent identity recognition type.
+      // - true: Enables password-free access.
+      // - false: Disables password-free access.
       shared_ptr<bool> defaultVpcAuthFree_ {};
     };
 
@@ -683,25 +690,25 @@ namespace Models
     shared_ptr<CreateInstanceRequest::AclInfo> aclInfo_ {};
     // Specifies whether to enable auto-renewal. This parameter takes effect only when the billing method of the instance is set to Subscription.
     shared_ptr<bool> autoRenew_ {};
-    // The Unified Auto Renewal Cycle. This parameter takes effect only when auto-renewal is enabled. Unit: months.
+    // The auto-renewal epoch. This parameter takes effect only when auto-renewal is enabled. Unit: months.
     // 
     // Valid values:
     // 
-    // - Monthly renewal: 1, 2, 3, 6, 12
+    // - By month: 1, 2, 3, 6, and 12.
     shared_ptr<int32_t> autoRenewPeriod_ {};
     // The commodity code.
     // 
-    // <props="china">- ons_rmqsub_public_cn: subscription instance.
+    // <props="china">- ons_rmqsub_public_cn: Subscription instance
     // 
-    // <props="china">- ons_rmqpost_public_cn: pay-as-you-go instance.
+    // <props="china">- ons_rmqpost_public_cn: Pay-as-you-go instance
     // 
-    // <props="china">- ons_rmqsrvlesspost_public_cn: serverless instance.
+    // <props="china">- ons_rmqsrvlesspost_public_cn: Serverless instance
     // 
-    // <props="intl">- ons_rmqpost_public_intl: pay-as-you-go.
+    // <props="intl">- ons_rmqpost_public_intl: Pay-as-you-go
     // 
-    // <props="intl">- ons_rmqsub_public_intl: subscription.
-    // <props="intl">- ons_rmqsrvlesspost_public_intl: serverless instance.
-    // This parameter is required for serverless instances.
+    // <props="intl">- ons_rmqsub_public_intl: Subscription
+    // <props="intl">- ons_rmqsrvlesspost_public_intl: Serverless instance
+    // This parameter is required for Serverless instances.
     shared_ptr<string> commodityCode_ {};
     // The name of the instance to be created.
     // 
@@ -721,36 +728,36 @@ namespace Models
     // 
     // Valid values:
     // 
-    // - Monthly subscription: 1, 2, 3, 4, 5, 6
+    // - By month: 1, 2, 3, 4, 5, and 6.
     // 
-    // - Yearly subscription: 1, 2, 3
+    // - By year: 1, 2, and 3.
     shared_ptr<int32_t> period_ {};
-    // The minimum epoch unit of the subscription duration.
+    // The minimum unit of the subscription duration.
     shared_ptr<string> periodUnit_ {};
-    // The instance specification information.
+    // The specification information of the instance.
     shared_ptr<CreateInstanceRequest::ProductInfo> productInfo_ {};
     // The remarks of the instance.
     shared_ptr<string> remark_ {};
-    // The resource group ID.
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // The primary series encoding of the instance. For more information about the differences between primary series, see [Product selection](https://help.aliyun.com/document_detail/444722.html).
+    // The primary series code of the instance. For more information about the differences between primary series, see [Product selection](https://help.aliyun.com/document_detail/444722.html).
     // 
     // This parameter is required.
     shared_ptr<string> seriesCode_ {};
-    // The service encoding of the instance. The service encoding for MSMQ for RocketMQ is rmq.
+    // The service code of the service to which the instance belongs. The service code for ApsaraMQ for RocketMQ is rmq.
     // 
     // This parameter is required.
     shared_ptr<string> serviceCode_ {};
-    // The sub-series encoding of the instance. For more information about the differences between sub-series, see [Product selection](https://help.aliyun.com/document_detail/444722.html).
+    // The subseries code of the instance. For more information about the differences between subseries, see [Product selection](https://help.aliyun.com/document_detail/444722.html).
     // 
-    // If the primary series is set to ultimate (Platinum Edition), the sub-series can only be set to cluster_ha (Cluster High Availability Edition).
-    // >Notice: After the instance is created, the sub-series cannot be changed.
+    // If the primary series is set to ultimate (Platinum Edition), the subseries can only be set to cluster_ha (Cluster High-availability Edition).
+    // >Notice: After the instance is created, the subseries cannot be changed.
     // 
     // This parameter is required.
     shared_ptr<string> subSeriesCode_ {};
     // The list of resource tags.
     shared_ptr<vector<CreateInstanceRequest::Tags>> tags_ {};
-    // The client token that is used to ensure the idempotence of the request. The client generates the value of this parameter, which must be unique among different requests. The token can be up to 64 ASCII characters in length.
+    // Ensures the idempotence of the request. The value is generated by the client and must be unique across different requests. The value can be up to 64 ASCII characters in length.
     shared_ptr<string> clientToken_ {};
   };
 

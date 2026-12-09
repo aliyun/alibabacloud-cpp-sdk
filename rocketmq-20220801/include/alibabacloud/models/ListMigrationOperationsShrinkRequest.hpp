@@ -94,12 +94,12 @@ namespace Models
 
 
   protected:
-    // The operation business status.
+    // The business status of the operation.
     shared_ptr<string> businessStatusShrink_ {};
-    // The filter condition for the query.
+    // The filter conditions for the query.
     // 
     // >
-    // > - Supports filtering by operationKey, which is the topic name.
+    // > - Supports filtering based on the operationKey, which is the topic name.
     shared_ptr<string> filter_ {};
     // The instance ID.
     shared_ptr<string> instanceId_ {};
@@ -109,11 +109,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> operationType_ {};
-    // The page number of the results to return.
+    // The page number.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNumber_ {};
-    // The page size, which specifies the maximum number of results to return per page.
+    // The number of entries per page.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};

@@ -143,22 +143,19 @@ namespace Models
         shared_ptr<string> consumerGroupId_ {};
         // The filter expression.
         shared_ptr<string> filterExpression_ {};
-        // The type of the filter expression. Valid values:
-        // 
-        // *   SQL: filters messages by using SQL expressions.
-        // *   TAG: filters messages by using tags.
+        // The filter expression type. Valid values:
+        // - SQL: SQL filtering.
+        // - TAG: Tag filtering.
         shared_ptr<string> filterExpressionType_ {};
         // The consumption mode of the consumer group. Valid values:
-        // 
-        // *   BROADCASTING: broadcasting consumption
-        // *   CLUSTERING: clustering consumption
+        // - BROADCASTING: Broadcasting consumption.
+        // - CLUSTERING: Clustering consumption.
         shared_ptr<string> messageModel_ {};
         // The subscription status. Valid values:
-        // 
-        // *   ONLINE: The consumer group is online. If the consumer group contains multiple consumers, this value is returned if at least one of the consumers is online.
-        // *   OFFLINE: The consumer group is offline. If the consumer group contains multiple consumers, this value is returned only if all consumers are offline.
+        // - ONLINE: Online. If the consumer group contains multiple consumers, the subscription status is displayed as online as long as at least one consumer is online.
+        // - OFFLINE: Offline. If the consumer group contains multiple consumers, the subscription status is displayed as offline only when all consumers are offline.
         shared_ptr<string> subscriptionStatus_ {};
-        // The topic to which the consumer group subscribes.
+        // The subscribed topic.
         shared_ptr<string> topicName_ {};
       };
 
@@ -238,16 +235,15 @@ namespace Models
       protected:
         // The client ID.
         shared_ptr<string> clientId_ {};
-        // The public IP address of the host.
+        // The IP address of the host or the Internet egress IP address.
         shared_ptr<string> egressIp_ {};
-        // The host name.
+        // The hostname.
         shared_ptr<string> hostname_ {};
-        // The language used by the client.
+        // The client language.
         shared_ptr<string> language_ {};
         // The consumption mode of the consumer group. Valid values:
-        // 
-        // *   BROADCASTING: broadcasting consumption
-        // *   CLUSTERING: clustering consumption
+        // - BROADCASTING: Broadcasting consumption.
+        // - CLUSTERING: Clustering consumption.
         shared_ptr<string> messageModel_ {};
         // The client version.
         shared_ptr<string> version_ {};
@@ -276,7 +272,7 @@ namespace Models
     protected:
       // The connection details.
       shared_ptr<Data::ConnectionDTO> connectionDTO_ {};
-      // The subscription details.
+      // The subscription information.
       shared_ptr<Data::SubscriptionDTO> subscriptionDTO_ {};
     };
 
@@ -344,13 +340,13 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The data returned.
+    // The response data.
     shared_ptr<vector<GetConsumerGroupSubscriptionResponseBody::Data>> data_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
     // The dynamic error message.
     shared_ptr<string> dynamicMessage_ {};
-    // The response code.
+    // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The error message.
     shared_ptr<string> message_ {};

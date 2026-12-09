@@ -282,29 +282,29 @@ namespace Models
       protected:
         // The authentication method.
         shared_ptr<string> authType_ {};
-        // The consumer group ID used to pull messages from the source instance.
+        // The ID of the consumer group, which is used to pull messages from the source instance.
         shared_ptr<string> consumerGroupId_ {};
-        // The endpoint address.
+        // The endpoint.
         shared_ptr<string> endpointUrl_ {};
         // The instance ID.
         shared_ptr<string> instanceId_ {};
-        // The instance role.
+        // The role of the instance.
         shared_ptr<string> instanceRole_ {};
-        // The instance type.
+        // The type of the instance.
         shared_ptr<string> instanceType_ {};
         // The message filtering property.
         shared_ptr<Instances::MessageProperty> messageProperty_ {};
         // The network type.
         shared_ptr<string> networkType_ {};
-        // The authentication password.
+        // The password for authentication.
         shared_ptr<string> password_ {};
-        // The region where the instance resides.
+        // The region where the instance is deployed.
         shared_ptr<string> regionId_ {};
-        // The security group ID.
+        // The ID of the security group.
         shared_ptr<string> securityGroupId_ {};
-        // The authentication username.
+        // The username for authentication.
         shared_ptr<string> username_ {};
-        // The vSwitch ID.
+        // The ID of the vSwitch.
         shared_ptr<string> vSwitchId_ {};
         // VPC ID
         shared_ptr<string> vpcId_ {};
@@ -395,34 +395,34 @@ namespace Models
 
 
     protected:
-      // Specifies whether automatic consumer automatic synchronization is enabled.
+      // Specifies whether automatic synchronization of consumer offsets is enabled.
       // 
-      // > This field is valid only when consumer automatic synchronization is enabled, that is, when the `syncCheckpointEnabled` field is set to true.
+      // > This parameter takes effect only when consumer offset synchronization is enabled. That is, the `syncCheckpointEnabled` field is set to true.
       shared_ptr<bool> autoSyncCheckpoint_ {};
-      // The creation time, in YYYY-MM-DD HH:mm:ss format.
+      // The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
       shared_ptr<string> createTime_ {};
       // The extended information.
       shared_ptr<map<string, string>> extInfo_ {};
-      // The instances participating in the backup plan.
+      // The instances that participate in the backup plan.
       shared_ptr<vector<Data::Instances>> instances_ {};
-      // The plan description.
+      // The description of the plan.
       shared_ptr<string> planDesc_ {};
-      // The plan ID.
+      // The ID of the plan.
       shared_ptr<int64_t> planId_ {};
-      // The plan name.
+      // The name of the plan.
       shared_ptr<string> planName_ {};
-      // The plan status. Valid values:
-      //   - CREATED: created.
-      //   - RUNNING: running.
-      //   - DELETED: deleted.
+      // The status of the plan. Valid values:
+      // - CREATED: Created.
+      // - RUNNING: Running.
+      // - DELETED: Deleted.
       shared_ptr<string> planStatus_ {};
-      // The plan type. Valid values:
-      //   - ACTIVE_PASSIVE: one-way backup.
-      //   - ACTIVE_ACTIVE: two-way backup.
+      // The type of the plan. Valid values:
+      // - ACTIVE_PASSIVE: One-way backup.
+      // - ACTIVE_ACTIVE: Two-way backup.
       shared_ptr<string> planType_ {};
       // Specifies whether consumer offset synchronization is enabled.
       shared_ptr<bool> syncCheckpointEnabled_ {};
-      // The modification time, in YYYY-MM-DD HH:mm:ss format.
+      // The update time. The time is in the YYYY-MM-DD HH:mm:ss format.
       shared_ptr<string> updateTime_ {};
     };
 
@@ -495,7 +495,7 @@ namespace Models
 
 
   protected:
-    // The access denied details. This field is returned only when the request is denied because the RAM user does not have the required permissions.
+    // The details of the access denial. This parameter is returned only when user access is denied due to lack of RAM permissions.
     shared_ptr<string> accessDeniedDetail_ {};
     // The error code.
     shared_ptr<string> code_ {};
@@ -511,7 +511,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

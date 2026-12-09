@@ -235,10 +235,10 @@ namespace Models
 
     protected:
       // The authentication method. This parameter is not required if instanceType is set to ALIYUN_ROCKETMQ and the instance version is 4.0. Valid values:
-      //   - NO_AUTH: no authentication
-      //   - ACL_AUTH: ACL authentication
+      //   - NO_AUTH: No authentication.
+      //   - ACL_AUTH: ACL authentication.
       shared_ptr<string> authType_ {};
-      // The ID of the consumer group, which is used to pull messages from the source instance.
+      // The ID of the consumer group used to pull messages from the source instance.
       // <notice>This parameter is required for self-managed instances. For Alibaba Cloud instances, this parameter is automatically generated.</notice>
       shared_ptr<string> consumerGroupId_ {};
       // The endpoint URL. This parameter is not required if instanceType is set to ALIYUN_ROCKETMQ. This parameter is required if instanceType is set to EXTERNAL_ROCKETMQ.
@@ -246,18 +246,18 @@ namespace Models
       // The instance ID. This parameter is not required if instanceType is set to EXTERNAL_ROCKETMQ. This parameter is required if instanceType is set to ALIYUN_ROCKETMQ.
       shared_ptr<string> instanceId_ {};
       // The role of the instance. Valid values:
-      //   - ACTIVE: primary
-      //   - PASSIVE: secondary
+      //   - ACTIVE: Primary.
+      //   - PASSIVE: Secondary.
       shared_ptr<string> instanceRole_ {};
       // The type of the instance. Valid values:
-      //   - ALIYUN_ROCKETMQ: Alibaba Cloud instance
-      //   - EXTERNAL_ROCKETMQ: external instance, open-source instance, or open-source cluster
+      //   - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
+      //   - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
       shared_ptr<string> instanceType_ {};
       // The message filtering property. When a message is synchronized to the destination cluster, this property is automatically added to the message for SQL-based filtering during message consumption.
       shared_ptr<Instances::MessageProperty> messageProperty_ {};
       // The network type. This parameter is not required if instanceType is set to ALIYUN_ROCKETMQ. This parameter is required if instanceType is set to EXTERNAL_ROCKETMQ. Valid values:
-      //   - TCP_INTERNET: TCP over the Internet
-      //   - TCP_VPC: TCP over a VPC
+      //   - TCP_INTERNET: TCP over the Internet.
+      //   - TCP_VPC: TCP over a VPC.
       shared_ptr<string> networkType_ {};
       // The password for authentication. This parameter is required if authType is set to ACL_AUTH. This parameter is not required if instanceType is set to ALIYUN_ROCKETMQ.
       shared_ptr<string> password_ {};
@@ -326,13 +326,14 @@ namespace Models
     shared_ptr<bool> autoSyncCheckpoint_ {};
     // The instances involved in the backup plan. This parameter is required.
     shared_ptr<vector<CreateDisasterRecoveryPlanRequest::Instances>> instances_ {};
-    // The description of the plan.
+    // The description of the backup plan.
     shared_ptr<string> planDesc_ {};
-    // The name of the plan. This parameter is required.
+    // The name of the backup plan. This parameter is required.
     shared_ptr<string> planName_ {};
-    // The type of the backup plan. This parameter is required. For more information, see [Global Replicator](https://help.aliyun.com/document_detail/2843187.html). Valid values:
-    //   - ACTIVE_PASSIVE: one-way backup
-    //   - ACTIVE_ACTIVE: two-way backup
+    // The type of the backup plan. This parameter is required. For more information, see [Global Replicator](https://help.aliyun.com/document_detail/2843187.html).
+    // Valid values:
+    //   - ACTIVE_PASSIVE: One-way backup.
+    //   - ACTIVE_ACTIVE: Two-way backup.
     shared_ptr<string> planType_ {};
     // Specifies whether to enable consumer offset synchronization.
     shared_ptr<bool> syncCheckpointEnabled_ {};

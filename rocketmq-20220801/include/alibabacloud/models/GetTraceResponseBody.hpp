@@ -206,23 +206,23 @@ namespace Models
 
 
         protected:
-          // The time when the message arrived, in YYYY-MM-DD HH:mm:ss format.
+          // The arrival time. Format: YYYY-MM-DD HH:mm:ss.
           shared_ptr<string> arriveTime_ {};
           // The hostname.
           shared_ptr<string> clientHost_ {};
-          // The dead-letter queue message ID.
+          // The message ID in the dead-letter queue.
           shared_ptr<string> dlqOriginMessageId_ {};
           // The dead-letter queue topic.
           shared_ptr<string> dlqOriginTopic_ {};
           // The message source.
           shared_ptr<string> messageSource_ {};
-          // The time taken to send the message.
+          // The send duration.
           shared_ptr<int64_t> produceDuration_ {};
           // The send status.
           shared_ptr<string> produceStatus_ {};
-          // The time when the message was sent, in YYYY-MM-DD HH:mm:ss format.
+          // The time when the message was sent. Format: YYYY-MM-DD HH:mm:ss.
           shared_ptr<string> produceTime_ {};
-          // The time when the recall request was initiated. This field is non-empty when messageSource is "recall".
+          // The time when the recall request was initiated. This field is not empty when the messageSource is recall.
           shared_ptr<string> recallTime_ {};
           // The producer name.
           shared_ptr<string> userName_ {};
@@ -239,7 +239,7 @@ namespace Models
 
 
       protected:
-        // The list of producer records.
+        // The list of production records.
         shared_ptr<vector<ProducerInfo::Records>> records_ {};
       };
 
@@ -415,15 +415,15 @@ namespace Models
       protected:
         // The message body.
         shared_ptr<string> body_ {};
-        // The origin of the message.
+        // The host that generated the message.
         shared_ptr<string> bornHost_ {};
-        // The time when the message was generated, in YYYY-MM-DD HH:mm:ss format.
+        // The time when the message was generated. Format: YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> bornTime_ {};
         // The instance ID.
         shared_ptr<string> instanceId_ {};
         // The lite topic name.
         shared_ptr<string> liteTopicName_ {};
-        // The previous sharding key. This field is exclusive to ordered messages.
+        // The message group. This field was previously known as the sharding key and is specific to ordered messages.
         shared_ptr<string> messageGroup_ {};
         // The message ID.
         shared_ptr<string> messageId_ {};
@@ -435,9 +435,9 @@ namespace Models
         shared_ptr<string> messageType_ {};
         // The region ID.
         shared_ptr<string> regionId_ {};
-        // The log broker address where the message is stored.
+        // The log broker where the message is stored.
         shared_ptr<string> storeHost_ {};
-        // The time when the message was stored in the log broker, in YYYY-MM-DD HH:mm:ss format.
+        // The time when the message was stored in the log broker. Format: YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> storeTime_ {};
         // The topic name.
         shared_ptr<string> topicName_ {};
@@ -561,9 +561,9 @@ namespace Models
           protected:
             // Indicates whether the message is a dead-letter message.
             shared_ptr<bool> deadMessage_ {};
-            // The invisible time, in milliseconds.
+            // The invisibility duration in milliseconds.
             shared_ptr<int64_t> invisibleTime_ {};
-            // The operation time, in YYYY-MM-DD HH:mm:ss format.
+            // The operation time. Format: YYYY-MM-DD HH:mm:ss.
             shared_ptr<string> operateTime_ {};
             // The operation type.
             shared_ptr<string> operateType_ {};
@@ -679,7 +679,7 @@ namespace Models
         protected:
           // The message ID.
           shared_ptr<string> messageId_ {};
-          // The time when the message arrived in the dead-letter queue, in YYYY-MM-DD HH:mm:ss format.
+          // The time when the message was sent to the dead-letter queue. Format: YYYY-MM-DD HH:mm:ss.
           shared_ptr<string> toDlqTime_ {};
           // The topic name.
           shared_ptr<string> topicName_ {};
@@ -731,7 +731,7 @@ namespace Models
         shared_ptr<string> consumeStatus_ {};
         // The consumer group ID.
         shared_ptr<string> consumerGroupId_ {};
-        // The dead-letter message information.
+        // The dead-letter information.
         shared_ptr<ConsumerInfos::DeadLetterInfo> deadLetterInfo_ {};
         // Indicates whether the message is a dead-letter message.
         shared_ptr<bool> deadMessage_ {};
@@ -802,7 +802,7 @@ namespace Models
 
 
         protected:
-          // The operation time, in YYYY-MM-DD HH:mm:ss format.
+          // The operation time. Format: YYYY-MM-DD HH:mm:ss.
           shared_ptr<string> operateTime_ {};
           // The operation type.
           shared_ptr<string> operateType_ {};
@@ -841,13 +841,13 @@ namespace Models
 
 
       protected:
-        // The scheduled message status.
+        // The scheduled status.
         shared_ptr<string> delayStatus_ {};
         // The list of operations.
         shared_ptr<vector<BrokerInfo::Operations>> operations_ {};
-        // The preset delivery time, in YYYY-MM-DD HH:mm:ss format.
+        // The preset delivery time. Format: YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> presetDelayTime_ {};
-        // The recall result. This field is non-empty when a recall record exists.
+        // The recall result. This field is not empty when a recall record exists.
         shared_ptr<string> recallResult_ {};
       };
 
@@ -912,15 +912,15 @@ namespace Models
 
 
     protected:
-      // The broker message trace information.
+      // The broker trace information.
       shared_ptr<Data::BrokerInfo> brokerInfo_ {};
-      // The consumer message trace information.
+      // The consumer trace information.
       shared_ptr<vector<Data::ConsumerInfos>> consumerInfos_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
       // The message information.
       shared_ptr<Data::MessageInfo> messageInfo_ {};
-      // The producer message trace information.
+      // The producer trace information.
       shared_ptr<Data::ProducerInfo> producerInfo_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
@@ -992,7 +992,7 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The returned result.
+    // The response data.
     shared_ptr<GetTraceResponseBody::Data> data_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
@@ -1002,9 +1002,9 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The error message.
     shared_ptr<string> message_ {};
-    // The request ID. Each request has a unique ID that you can use to troubleshoot issues.
+    // The request ID. Each request ID is unique and can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

@@ -235,9 +235,9 @@ namespace Models
 
 
     protected:
-      // The operation business status.
+      // The business status of the operation.
       shared_ptr<string> businessStatus_ {};
-      // The creation time, in YYYY-MM-DD HH:mm:ss format.
+      // The creation time. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> createTime_ {};
       // The migration ID.
       shared_ptr<int64_t> migrationId_ {};
@@ -245,7 +245,7 @@ namespace Models
       shared_ptr<int64_t> operationId_ {};
       // The primary key of the operation object.
       shared_ptr<string> operationKey_ {};
-      // The operation parameter.
+      // The operation parameters.
       shared_ptr<Data::OperationParam> operationParam_ {};
       // The operation result.
       shared_ptr<Data::OperationResult> operationResult_ {};
@@ -255,7 +255,7 @@ namespace Models
       shared_ptr<string> operationType_ {};
       // The migration stage type.
       shared_ptr<string> stageType_ {};
-      // The modification time, in YYYY-MM-DD HH:mm:ss format.
+      // The update time. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> updateTime_ {};
     };
 
@@ -323,7 +323,7 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The return result.
+    // The response data.
     shared_ptr<ExecuteMigrationOperationResponseBody::Data> data_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
@@ -335,7 +335,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

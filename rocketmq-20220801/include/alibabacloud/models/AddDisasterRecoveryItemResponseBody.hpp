@@ -112,7 +112,7 @@ namespace Models
 
 
   protected:
-    // The access denial details. This parameter is returned only when user access is denied due to lack of RAM permissions.
+    // The details of the access denial. This parameter is returned only when access is denied due to lack of RAM permissions.
     shared_ptr<string> accessDeniedDetail_ {};
     // The error code.
     shared_ptr<string> code_ {};
@@ -128,7 +128,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID. Each request ID is unique and can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the execution was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

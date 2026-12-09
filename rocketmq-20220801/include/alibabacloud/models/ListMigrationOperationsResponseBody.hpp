@@ -261,9 +261,9 @@ namespace Models
 
 
       protected:
-        // The operation business status.
+        // The business status of the operation.
         shared_ptr<string> businessStatus_ {};
-        // The creation time, in the format of YYYY-MM-DD HH:mm:ss.
+        // The creation time. The format is YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> createTime_ {};
         // The migration ID.
         shared_ptr<int64_t> migrationId_ {};
@@ -273,9 +273,9 @@ namespace Models
         // 
         // 
         // > 
-        // > - During the message migration stage, the operation object is the topic name.
+        // > - In the message migration stage, the operation object is the topic name.
         shared_ptr<string> operationKey_ {};
-        // The operation parameter.
+        // The operation parameters.
         shared_ptr<List::OperationParam> operationParam_ {};
         // The operation result.
         shared_ptr<List::OperationResult> operationResult_ {};
@@ -285,7 +285,7 @@ namespace Models
         shared_ptr<string> operationType_ {};
         // The migration stage type.
         shared_ptr<string> stageType_ {};
-        // The update time, in the format of YYYY-MM-DD HH:mm:ss.
+        // The update time. The format is YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> updateTime_ {};
       };
 
@@ -396,7 +396,7 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The response data.
+    // The returned data.
     shared_ptr<ListMigrationOperationsResponseBody::Data> data_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
@@ -408,7 +408,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

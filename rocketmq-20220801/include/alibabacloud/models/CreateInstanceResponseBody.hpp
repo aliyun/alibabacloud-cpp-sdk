@@ -115,9 +115,9 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The error message.
     shared_ptr<string> message_ {};
-    // The request ID. Each request ID is unique and can be used to troubleshoot issues.
+    // The request ID. Each request ID is unique and can be used to troubleshoot and locate issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation is successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

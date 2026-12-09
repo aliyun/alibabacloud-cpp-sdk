@@ -78,19 +78,19 @@ namespace Models
     // The filter conditions for the query.
     shared_ptr<string> filter_ {};
     // The migration type. Valid values:
-    //  - INSTANCE_MIGRATION: instance migration
+    // - INSTANCE_MIGRATION: instance migration
     // 
     // This parameter is required.
     shared_ptr<string> migrationType_ {};
-    // The page number of the page to return.
+    // The page number.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page.
+    // The number of entries per page.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // The resource group ID.
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
   };
 

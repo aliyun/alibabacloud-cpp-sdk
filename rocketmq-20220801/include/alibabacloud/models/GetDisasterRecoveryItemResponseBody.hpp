@@ -154,9 +154,7 @@ namespace Models
       protected:
         // The consumer group ID.
         shared_ptr<string> consumerGroupId_ {};
-        // The ordering of message delivery to the target instance.
-        // 
-        // The parameter has the following valid values:
+        // The order in which messages are delivered to the target instance. Valid values for this parameter:
         // - Concurrently: Concurrent delivery.
         // - Orderly: Ordered delivery.
         shared_ptr<string> deliveryOrderType_ {};
@@ -227,24 +225,24 @@ namespace Models
 
 
     protected:
-      // The creation time, in the format of YYYY-MM-DD HH:mm:ss.
+      // The creation time. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> createTime_ {};
       // The extended information.
       shared_ptr<map<string, string>> extInfo_ {};
       // The ID of the backup plan.
       shared_ptr<int64_t> itemId_ {};
-      // The status of the backup mapping. Valid values:
-      // - CREATING: Being created.
-      // - CHANGING: Being modified.
-      // - RUNNING: Running.
-      // - MANUAL_STOPPED: Manually stopped.
-      // - OVERDUE_STOPPED: Stopped due to overdue payment.
+      // The backup mapping status. Valid values:
+      // - CREATING: The mapping is being created.
+      // - CHANGING: The mapping is being changed.
+      // - RUNNING: The mapping is running.
+      // - MANUAL_STOPPED: The mapping is manually stopped.
+      // - OVERDUE_STOPPED: The mapping is stopped due to an overdue payment.
       shared_ptr<string> itemStatus_ {};
       // The mapping ID.
       shared_ptr<int64_t> planId_ {};
       // The topics included in the backup mapping.
       shared_ptr<vector<Data::Topics>> topics_ {};
-      // The update time, in the format of YYYY-MM-DD HH:mm:ss.
+      // The update time. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> updateTime_ {};
     };
 
@@ -317,7 +315,7 @@ namespace Models
 
 
   protected:
-    // The details of the access denial. This parameter is returned only when the request is denied because the RAM user does not have the required permissions.
+    // The details of the access denial. This parameter is returned only when the user is denied access due to lack of RAM permissions.
     shared_ptr<string> accessDeniedDetail_ {};
     // The error code.
     shared_ptr<string> code_ {};
@@ -333,7 +331,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

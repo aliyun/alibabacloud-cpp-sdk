@@ -80,11 +80,11 @@ namespace Models
 
 
   protected:
-    // The type of the authorized operation.
+    // The authorized operation types.
     // 
-    // Valid operations vary by resource type:
-    // - Topic: Pub, Sub, and Pub|Sub
-    // - Consumer group: Sub
+    // The following operation types are supported for different resource types:
+    // - Topic: Pub, Sub, and Pub|Sub.
+    // - Consumer group: Sub.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> actions_ {};
@@ -98,7 +98,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> resourceName_ {};
-    // The type of the authorized resource.
+    // The authorized resource type.
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};

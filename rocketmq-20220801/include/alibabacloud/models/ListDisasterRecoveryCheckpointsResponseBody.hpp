@@ -216,13 +216,13 @@ namespace Models
 
 
         protected:
-          // The consumer group ID.
+          // The ID of the consumer group.
           shared_ptr<string> consumerGroupId_ {};
           // The instance ID.
           shared_ptr<string> instanceId_ {};
-          // The instance type. Valid values:
-          // - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
-          // - EXTERNAL_ROCKETMQ: external instance, open source instance, or open source cluster.
+          // The instance type.
+          //   - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
+          //   - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
           shared_ptr<string> instanceType_ {};
           // The latest fetch time. The value is a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> lastFetchTime_ {};
@@ -230,7 +230,7 @@ namespace Models
           shared_ptr<TargetProgress::ProgressData> progressData_ {};
           // The region ID.
           shared_ptr<string> regionId_ {};
-          // The topic name.
+          // The name of the topic.
           shared_ptr<string> topicName_ {};
         };
 
@@ -352,21 +352,21 @@ namespace Models
 
 
         protected:
-          // The consumer group ID.
+          // The ID of the consumer group.
           shared_ptr<string> consumerGroupId_ {};
           // The instance ID.
           shared_ptr<string> instanceId_ {};
-          // The instance type. Valid values:
-          // - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
-          // - EXTERNAL_ROCKETMQ: external instance, open source instance, or open source cluster.
+          // The instance type.
+          //   - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
+          //   - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
           shared_ptr<string> instanceType_ {};
-          // The most recent fetch time. The value is a UNIX timestamp in milliseconds.
+          // The last fetch time. The value is a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> lastFetchTime_ {};
           // The consumer offset data.
           shared_ptr<SourceProgress::ProgressData> progressData_ {};
           // The region ID.
           shared_ptr<string> regionId_ {};
-          // The topic name.
+          // The name of the topic.
           shared_ptr<string> topicName_ {};
         };
 
@@ -419,11 +419,11 @@ namespace Models
 
 
       protected:
-        // The consumer offset checkpoint ID.
+        // The ID of the consumer offset.
         shared_ptr<int64_t> checkpointId_ {};
         // The ID of the backup mapping.
         shared_ptr<int64_t> itemId_ {};
-        // The most recent synchronization time. The value is a UNIX timestamp in milliseconds.
+        // The last synchronization time. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> lastSyncTime_ {};
         // The ID of the backup plan.
         shared_ptr<int64_t> planId_ {};
@@ -540,7 +540,7 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The returned data.
+    // The response data.
     shared_ptr<ListDisasterRecoveryCheckpointsResponseBody::Data> data_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
@@ -550,7 +550,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The error message.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful.
     shared_ptr<bool> success_ {};

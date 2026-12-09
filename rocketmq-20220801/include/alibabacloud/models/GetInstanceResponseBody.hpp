@@ -212,7 +212,7 @@ namespace Models
 
 
       protected:
-        // The upgrade time window, in the format of HH:mm-HH:mm.
+        // The upgrade time window. Format: HH:mm-HH:mm.
         shared_ptr<string> maintainTime_ {};
         // The software version.
         shared_ptr<string> softwareVersion_ {};
@@ -226,6 +226,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(adaptiveElasticity, adaptiveElasticity_);
           DARABONBA_PTR_TO_JSON(autoScaling, autoScaling_);
           DARABONBA_PTR_TO_JSON(capacityType, capacityType_);
+          DARABONBA_PTR_TO_JSON(chipType, chipType_);
           DARABONBA_PTR_TO_JSON(drReplicationMode, drReplicationMode_);
           DARABONBA_PTR_TO_JSON(maxDelayTime, maxDelayTime_);
           DARABONBA_PTR_TO_JSON(messageRetentionTime, messageRetentionTime_);
@@ -241,6 +242,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(adaptiveElasticity, adaptiveElasticity_);
           DARABONBA_PTR_FROM_JSON(autoScaling, autoScaling_);
           DARABONBA_PTR_FROM_JSON(capacityType, capacityType_);
+          DARABONBA_PTR_FROM_JSON(chipType, chipType_);
           DARABONBA_PTR_FROM_JSON(drReplicationMode, drReplicationMode_);
           DARABONBA_PTR_FROM_JSON(maxDelayTime, maxDelayTime_);
           DARABONBA_PTR_FROM_JSON(messageRetentionTime, messageRetentionTime_);
@@ -264,9 +266,9 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->adaptiveElasticity_ == nullptr
-        && this->autoScaling_ == nullptr && this->capacityType_ == nullptr && this->drReplicationMode_ == nullptr && this->maxDelayTime_ == nullptr && this->messageRetentionTime_ == nullptr
-        && this->msgProcessSpec_ == nullptr && this->provisionedCapacity_ == nullptr && this->sendReceiveRatio_ == nullptr && this->storageEncryption_ == nullptr && this->storageSecretKey_ == nullptr
-        && this->supportAutoScaling_ == nullptr && this->traceOn_ == nullptr; };
+        && this->autoScaling_ == nullptr && this->capacityType_ == nullptr && this->chipType_ == nullptr && this->drReplicationMode_ == nullptr && this->maxDelayTime_ == nullptr
+        && this->messageRetentionTime_ == nullptr && this->msgProcessSpec_ == nullptr && this->provisionedCapacity_ == nullptr && this->sendReceiveRatio_ == nullptr && this->storageEncryption_ == nullptr
+        && this->storageSecretKey_ == nullptr && this->supportAutoScaling_ == nullptr && this->traceOn_ == nullptr; };
         // adaptiveElasticity Field Functions 
         bool hasAdaptiveElasticity() const { return this->adaptiveElasticity_ != nullptr;};
         void deleteAdaptiveElasticity() { this->adaptiveElasticity_ = nullptr;};
@@ -286,6 +288,13 @@ namespace Models
         void deleteCapacityType() { this->capacityType_ = nullptr;};
         inline string getCapacityType() const { DARABONBA_PTR_GET_DEFAULT(capacityType_, "") };
         inline ProductInfo& setCapacityType(string capacityType) { DARABONBA_PTR_SET_VALUE(capacityType_, capacityType) };
+
+
+        // chipType Field Functions 
+        bool hasChipType() const { return this->chipType_ != nullptr;};
+        void deleteChipType() { this->chipType_ = nullptr;};
+        inline string getChipType() const { DARABONBA_PTR_GET_DEFAULT(chipType_, "") };
+        inline ProductInfo& setChipType(string chipType) { DARABONBA_PTR_SET_VALUE(chipType_, chipType) };
 
 
         // drReplicationMode Field Functions 
@@ -361,48 +370,48 @@ namespace Models
       protected:
         // The adaptive elasticity.
         shared_ptr<bool> adaptiveElasticity_ {};
-        // Indicates whether burstable elastic capacity beyond the base specification is enabled for seamless scaling.
+        // Specifies whether to enable the lossless burstable elastic capability beyond the instance specifications.
         // 
-        // This parameter takes effect only when the value of supportAutoScaling is enable, which means the instance supports enabling elastic capacity.
+        // This parameter takes effect only when the supportAutoScaling parameter is set to enable, which indicates that the instance supports the elastic capability.
         shared_ptr<bool> autoScaling_ {};
         // The capacity mode.
         shared_ptr<string> capacityType_ {};
+        // The CPU architecture. This parameter is supported only by non-serverless instances, including subscription and pay-as-you-go instances. Among them, only Professional Edition and Platinum Edition instances support Hygon.
+        shared_ptr<string> chipType_ {};
         // The cross-region replication mode.
         shared_ptr<string> drReplicationMode_ {};
         // The maximum interval for scheduled messages. Unit: seconds.
         shared_ptr<int32_t> maxDelayTime_ {};
         // The message retention period. Unit: hours.
         // 
-        // For the value range, see [Limits](https://help.aliyun.com/document_detail/440347.html) > Resource Quotas > Message retention period.
+        // For the valid values, see [Limits](https://help.aliyun.com/document_detail/440347.html) > Resource quotas > Message retention period.
         // 
-        // The message storage of ApsaraMQ for RocketMQ is fully serverless and elastic. You are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
+        // The log broker of the message queue is fully serverless and elastic. You are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
         shared_ptr<int32_t> messageRetentionTime_ {};
-        // The message processing specification. For the TPS upper limit of message sending and receiving, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+        // The message processing specification. For the maximum TPS for sending and receiving messages, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
         shared_ptr<string> msgProcessSpec_ {};
         // The provisioned capacity.
         shared_ptr<int64_t> provisionedCapacity_ {};
-        // The ratio of message sending to message receiving.
+        // The ratio of sent messages to received messages.
         shared_ptr<float> sendReceiveRatio_ {};
-        // Indicates whether storage encryption is enabled.
+        // Specifies whether storage encryption is enabled.
         shared_ptr<bool> storageEncryption_ {};
         // The storage encryption key.
         shared_ptr<string> storageSecretKey_ {};
-        // Indicates whether the burstable elastic capability beyond the base specification is enabled.
+        // Specifies whether burstable elasticity beyond the defined specifications is supported.
         // 
+        // After you enable the burstable elasticity feature, Message Queue for Apache RocketMQ allows the instance to exceed the TPS limit of the basic specifications within a specific range. You are charged extra fees for the elastic specifications that exceed the basic specifications. For more information about billing, see [Computing power fees](https://help.aliyun.com/document_detail/427237.html).
         // 
-        // After the burstable elastic capability is enabled, ApsaraMQ for RocketMQ allows the instance to exceed the TPS limit of the base specification within a certain range. Additional elastic specification fees are charged for the portion that exceeds the base specification. For more information about billing, see [Computing capability fees](https://help.aliyun.com/document_detail/427237.html).
-        // 
-        // 
-        // > Only instances of specific specifications support the burstable elastic capability. For more information about supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+        // > Only instances of specific specifications support the burstable elastic specification feature. For more information about the supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
         shared_ptr<bool> supportAutoScaling_ {};
-        // Indicates whether the message trace feature is enabled.
+        // Specifies whether the message trace feature is enabled. Valid values:
         // - true: The message trace feature is enabled.
         // - false: The message trace feature is disabled.
         // 
-        // <props="intl">This parameter does not take effect. Instances support the message trace feature by default regardless of whether this parameter is enabled.
-        // <props="china">This parameter takes effect only for Serverless instances. If the message trace feature is enabled, message trace fees are incurred. For more information about billing, see [Serverless billing](https://help.aliyun.com/document_detail/2586280.html).
+        // <props="intl">This parameter does not take effect. The instance supports the message trace feature by default regardless of whether this parameter is enabled.
+        // <props="china">This parameter takes effect only for serverless instances. If you enable the message trace feature, you are charged message trace fees. For more information about billing, see [Billing of serverless instances](https://help.aliyun.com/document_detail/2586280.html).
         // 
-        // <props="china">For pay-as-you-go and subscription instances, this parameter does not take effect. The message trace feature is supported by default regardless of whether this parameter is enabled.
+        // <props="china">This parameter does not take effect for pay-as-you-go and subscription instances. The instances support the message trace feature by default regardless of whether this parameter is enabled.
         shared_ptr<bool> traceOn_ {};
       };
 
@@ -531,15 +540,15 @@ namespace Models
 
 
         protected:
-          // The security group ID.
+          // The security group IDs.
           shared_ptr<string> securityGroupIds_ {};
-          // The ID of the vSwitch associated with the instance.
+          // The ID of the vSwitch with which the instance is associated.
           // 
-          // <notice>This field is not recommended. Use the vSwitches field instead. For compatibility, this field currently returns only one vSwitch.</notice>
+          // <notice>This field is deprecated. Use the vSwitches field instead. For compatibility purposes, this field currently returns only one vSwitch.</notice>
           shared_ptr<string> vSwitchId_ {};
           // The list of vSwitches.
           shared_ptr<vector<VpcInfo::VSwitches>> vSwitches_ {};
-          // The ID of the VPC associated with the instance.
+          // The ID of the VPC with which the instance is associated.
           shared_ptr<string> vpcId_ {};
         };
 
@@ -601,18 +610,18 @@ namespace Models
 
 
         protected:
-          // The Internet bandwidth specification. Unit: Mbit/s.
+          // The Internet bandwidth. Unit: Mbit/s.
           shared_ptr<int32_t> flowOutBandwidth_ {};
-          // The billing type for public network usage.
+          // The Internet billing method.
           shared_ptr<string> flowOutType_ {};
-          // Indicates whether public network access is enabled.
+          // Specifies whether public network access is enabled.
           // 
-          // The instance supports VPC access by default. If public network access is enabled, ApsaraMQ for RocketMQ charges fees for public downstream bandwidth. For more information about billing, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
+          // By default, the instance supports VPC access. If public network access is enabled, the message queue charges fees for public network downstream bandwidth. For billing information, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
           shared_ptr<string> internetSpec_ {};
-          // The IP whitelist for public network access.
+          // The IP address whitelist for public network access.
           // 
-          // - If the IP whitelist is not configured, all IP address ranges are allowed to access the ApsaraMQ for RocketMQ broker over the public network by default.
-          // - If the IP whitelist is configured, only the IP addresses in the whitelist are allowed to access the ApsaraMQ for RocketMQ broker over the public network.
+          // - If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the message queue server over the public network by default.
+          // - If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the message queue server over the public network.
           shared_ptr<vector<string>> ipWhitelist_ {};
         };
 
@@ -680,12 +689,12 @@ namespace Models
           shared_ptr<string> endpointType_ {};
           // The endpoint of the instance.
           shared_ptr<string> endpointUrl_ {};
-          // The IP whitelist for public network access. IP whitelists are supported only for Internet endpoints and are not supported for VPC endpoints.
+          // The IP address whitelist for public network access. Only Internet endpoints support IP address whitelists. VPC endpoints do not support this feature.
           // 
-          // - If no IP whitelist is configured, all IP address ranges are allowed to access the MSMQ for RocketMQ queue broker over the Internet by default.
-          // - If an IP whitelist is configured, only IP addresses in the whitelist are allowed to access the MSMQ for RocketMQ queue broker over the Internet.
+          // - If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the MSMQ message queue for RocketMQ server over the Internet by default.
+          // - If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the MSMQ message queue for RocketMQ server over the Internet.
           // 
-          // This field is no longer recommended. Use the internetInfo.ipWhitelist field instead.
+          // This field is deprecated. Use the internetInfo.ipWhitelist field instead.
           shared_ptr<vector<string>> ipWhitelist_ {};
         };
 
@@ -783,13 +792,13 @@ namespace Models
 
 
       protected:
-        // The free quota. Unit: count.
+        // The free quota.
         shared_ptr<double> freeCount_ {};
-        // The quota name of the instance.
+        // The name of the instance quota.
         shared_ptr<string> quotaName_ {};
-        // The total quota. Unit: count.
+        // The total quota.
         shared_ptr<double> totalCount_ {};
-        // The used quota. Unit: count.
+        // The used amount.
         shared_ptr<double> usedCount_ {};
       };
 
@@ -897,33 +906,33 @@ namespace Models
       protected:
         // The authentication type of the instance.
         shared_ptr<string> aclType_ {};
-        // Indicates whether burstable elastic capacity beyond the base specification is enabled.
+        // Specifies whether to enable the burstable elastic capability beyond the instance specifications.
         // 
-        // This parameter takes effect only when the value of supportAutoScaling is enable, which means the instance supports enabling elastic capacity.
+        // This parameter takes effect only when the supportAutoScaling parameter is set to enable, which indicates that the instance supports the elastic capability.
         shared_ptr<bool> autoScaling_ {};
-        // The Internet bandwidth specification. Unit: Mbit/s.
+        // The Internet bandwidth. Unit: Mbit/s.
         shared_ptr<int32_t> flowOutBandwidth_ {};
-        // The billing type for public network usage.
+        // The Internet billing method.
         shared_ptr<string> flowOutType_ {};
-        // Indicates whether public network access is enabled.
+        // Specifies whether public network access is enabled.
         // 
-        // The instance supports VPC access by default. If public network access is enabled, ApsaraMQ for RocketMQ charges fees for public downstream bandwidth. For more information about billing, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
+        // By default, the instance supports VPC access. If public network access is enabled, the message queue charges fees for public network downstream bandwidth. For billing information, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
         shared_ptr<string> internetSpec_ {};
         // The message retention period. Unit: hours.
         // 
-        // For the value range, see [Limits](https://help.aliyun.com/document_detail/440347.html) > Resource Quotas > Message retention period.
+        // For the valid values, see [Limits](https://help.aliyun.com/document_detail/440347.html) > Resource quotas > Message retention period.
         // 
-        // The message storage of ApsaraMQ for RocketMQ is fully serverless and elastic. You are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
+        // The log broker of the message queue is fully serverless and elastic. You are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
         shared_ptr<int32_t> messageRetentionTime_ {};
-        // The message processing specification. For the TPS upper limit of message sending and receiving, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+        // The message processing specification. For the maximum TPS for sending and receiving messages, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
         shared_ptr<string> msgProcessSpec_ {};
-        // The ratio of message sending to message receiving.
+        // The ratio of sent messages to received messages.
         shared_ptr<float> sendReceiveRatio_ {};
-        // Indicates whether the instance supports enabling burstable elastic capacity beyond the base specification.
+        // Indicates whether the instance is capable of enabling the burstable elastic capability beyond the base specifications.
         // 
-        // After burstable elastic capacity is enabled, ApsaraMQ for RocketMQ allows the instance to exceed the TPS limit of the base specification within a certain range. Additional elastic specification fees are charged for the portion that exceeds the base specification. For more information about billing, see [Computing fees](https://help.aliyun.com/document_detail/427237.html).
+        // After you enable the burstable elastic capability, the message queue allows the instance to exceed the base TPS limit within a certain range. You are charged additional fees for the TPS that exceeds the base specifications. For billing information, see [Computing capability fees](https://help.aliyun.com/document_detail/427237.html).
         // 
-        // > Only instances of specific specifications support burstable elastic capacity. For more information about supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+        // > Only instances of specific specifications support the burstable elastic capability. For more information about the supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
         shared_ptr<bool> supportAutoScaling_ {};
       };
 
@@ -976,11 +985,11 @@ namespace Models
 
 
       protected:
-        // The authentication type of the instance. This parameter is deprecated. Use the aclTypes parameter instead.
+        // The authentication type of the instance. **[Deprecated]** We recommend that you use the aclTypes field.
         shared_ptr<string> aclType_ {};
-        // The authentication types of the instance.
+        // The list of authentication types for the instance.
         shared_ptr<vector<string>> aclTypes_ {};
-        // Indicates whether the authentication-free in VPC feature is enabled.
+        // Specifies whether authentication-free access over the internal network is enabled.
         shared_ptr<bool> defaultVpcAuthFree_ {};
       };
 
@@ -1012,7 +1021,7 @@ namespace Models
 
 
       protected:
-        // The username of the instance. When you use public network access, you must configure the username and password of the instance in the SDK code for identity verification.
+        // The username of the instance. When using public network access, you must configure the username and password of the instance in the SDK code to authenticate.
         shared_ptr<string> username_ {};
       };
 
@@ -1254,19 +1263,19 @@ namespace Models
       shared_ptr<Data::AccountInfo> accountInfo_ {};
       // The access control information.
       shared_ptr<Data::AclInfo> aclInfo_ {};
-      // Indicates whether auto-renewal is enabled.
+      // Specifies whether auto-renewal is enabled.
       shared_ptr<bool> autoRenew_ {};
-      // Indicates whether auto-renewal is enabled.
+      // Specifies whether auto-renewal is enabled.
       shared_ptr<int32_t> autoRenewPeriod_ {};
-      // The BID of the sales channel for the commodity.
+      // The business ID (BID) of the sales channel for the commodity.
       shared_ptr<string> bid_ {};
-      // The commodity code of an MSMQ for RocketMQ 5.x series instance, such as ons_rmqsub_public_cn.
+      // The commodity code of the instance. For example, the commodity code of an MSMQ message queue for RocketMQ 5.x series instance is similar to ons_rmqsub_public_cn.
       shared_ptr<string> commodityCode_ {};
-      // The time when the instance was created. The value is in the YYYY-MM-DD HH:mm:ss format.
+      // The time when the instance was created. The time is in the YYYY-MM-DD HH:mm:ss format.
       shared_ptr<string> createTime_ {};
-      // The time when the instance expires. The format is YYYY-MM-DD HH:mm:ss.
+      // The expiration time of the instance. The time is in the YYYY-MM-DD HH:mm:ss format.
       shared_ptr<string> expireTime_ {};
-      // **[Deprecated]** The extended configuration. This field is no longer recommended. Use the productInfo, internetInfo, and aclInfo fields instead.
+      // The extended configuration. This field is deprecated. Use fields such as productInfo, internetInfo, and aclInfo instead.
       shared_ptr<Data::ExtConfig> extConfig_ {};
       // The number of consumer groups.
       shared_ptr<int64_t> groupCount_ {};
@@ -1278,35 +1287,35 @@ namespace Models
       shared_ptr<vector<Data::InstanceQuotas>> instanceQuotas_ {};
       // The network information.
       shared_ptr<Data::NetworkInfo> networkInfo_ {};
-      // The payment type of the instance.
+      // The billing method of the instance.
       shared_ptr<string> paymentType_ {};
       // The extended configuration of the instance.
       shared_ptr<Data::ProductInfo> productInfo_ {};
       // The ID of the region where the instance resides.
       shared_ptr<string> regionId_ {};
-      // The time when the instance was released. The format is YYYY-MM-DD HH:mm:ss.
+      // The release time of the instance. The time is in the YYYY-MM-DD HH:mm:ss format.
       shared_ptr<string> releaseTime_ {};
-      // The remarks for the instance.
+      // The remarks of the instance.
       shared_ptr<string> remark_ {};
-      // The resource group ID.
+      // The ID of the resource group.
       shared_ptr<string> resourceGroupId_ {};
-      // The primary series code of the instance. For differences between primary series, see [Product selection](https://help.aliyun.com/document_detail/444722.html).
+      // The primary series code of the instance. For more information about the differences between primary series, see [Select an edition](https://help.aliyun.com/document_detail/444722.html).
       shared_ptr<string> seriesCode_ {};
-      // The service code of the instance. The service code for MSMQ for RocketMQ is rmq.
+      // The service encoding of the instance. The service encoding of MSMQ message queue for RocketMQ is rmq.
       shared_ptr<string> serviceCode_ {};
       // The instance software information.
       shared_ptr<Data::Software> software_ {};
-      // The time when the instance was started. The format is YYYY-MM-DD HH:mm:ss.
+      // The start time of the instance. The time is in the YYYY-MM-DD HH:mm:ss format.
       shared_ptr<string> startTime_ {};
       // The instance status.
       shared_ptr<string> status_ {};
-      // The sub-series code of the instance. For differences between sub-series, see [Product selection](https://help.aliyun.com/document_detail/444722.html).
+      // The sub-series code of the instance. For more information about the differences between sub-series, see [Select an edition](https://help.aliyun.com/document_detail/444722.html).
       shared_ptr<string> subSeriesCode_ {};
-      // The resource tags.
+      // The list of resource tags.
       shared_ptr<vector<Data::Tags>> tags_ {};
       // The number of topics.
       shared_ptr<int64_t> topicCount_ {};
-      // The time when the instance was last modified. The value is in the YYYY-MM-DD HH:mm:ss format.
+      // The time when the instance was last updated. The time is in the YYYY-MM-DD HH:mm:ss format.
       shared_ptr<string> updateTime_ {};
       // The ID of the user to whom the instance belongs.
       shared_ptr<string> userId_ {};
@@ -1376,7 +1385,7 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The response result.
+    // The response data.
     shared_ptr<GetInstanceResponseBody::Data> data_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
@@ -1386,9 +1395,9 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The error message.
     shared_ptr<string> message_ {};
-    // The request ID. Each request has a unique ID, which you can use to troubleshoot and locate issues.
+    // The request ID. Each request has a unique ID that can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful.
+    // Indicates whether the execution is successful.
     shared_ptr<bool> success_ {};
   };
 
