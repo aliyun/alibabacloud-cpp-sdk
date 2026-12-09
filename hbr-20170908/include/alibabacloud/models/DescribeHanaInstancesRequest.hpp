@@ -131,15 +131,15 @@ namespace Models
 
 
   protected:
-    // The ID of the SAP HANA instance.
+    // The instance ID of the SAP HANA instance.
     shared_ptr<string> clusterId_ {};
-    // The page number. Pages start from page 1. Default value: 1.
+    // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Valid values: 1 to 99. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // The tags of the SAP HANA instance.
+    // The instance tag labels of the SAP HANA instance.
     shared_ptr<vector<DescribeHanaInstancesRequest::Tag>> tag_ {};
     // The ID of the backup vault.
     shared_ptr<string> vaultId_ {};

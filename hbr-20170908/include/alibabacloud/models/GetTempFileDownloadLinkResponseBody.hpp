@@ -75,18 +75,18 @@ namespace Models
 
 
   protected:
-    // The HTTP status code. The status code 200 indicates that the request is successful.
+    // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The message that is returned. If the request is successful, a value of successful is returned. If the request fails, an error message is returned.
+    // The response message. "successful" is returned if the request is successful, and the corresponding error message is returned if an error occurs.
     shared_ptr<string> message_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful.
+    // Indicates whether the request is successful. Valid values:
     // 
-    // *   true: The request is successful.
-    // *   false: The request fails.
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
-    // The download URL of the file.
+    // The download URL.
     shared_ptr<string> url_ {};
   };
 

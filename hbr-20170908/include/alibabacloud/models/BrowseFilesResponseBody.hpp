@@ -219,28 +219,28 @@ namespace Models
 
 
   protected:
-    // The HTTP status code. A value of 200 indicates that the request was successful.
+    // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The maximum number of entries returned per page.
+    // The maximum number of data records returned for the current query.
     shared_ptr<int32_t> maxResults_ {};
-    // The response message. The value `successful` is returned if the request was successful. An error message is returned if the request failed.
+    // The message returned. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
     shared_ptr<string> message_ {};
-    // The pagination token for the next page of results. An empty value indicates that no more pages are available.
+    // The token used to retrieve the next page. If NextToken is empty, no next page exists.
     shared_ptr<string> nextToken_ {};
     shared_ptr<BrowseFilesResponseBody::Nodes> nodes_ {};
-    // The page number. Pages start from 1. Default value: 1.
+    // The page number. The value starts from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Valid values: 1 to 99. Default value: 10.
+    // The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     // 
-    // - true: The request was successful.
-    // 
-    // - false: The request failed.
+    // Valid values:
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
-    // The total number of entries returned.
+    // The total number of records.
     shared_ptr<int32_t> totalCount_ {};
   };
 

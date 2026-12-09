@@ -87,8 +87,11 @@ namespace Models
 
 
     protected:
+      // The name of the RAM role created in the account whose resources need to be backed up.
       shared_ptr<string> crossAccountRoleName_ {};
+      // The account association type, which is used to distinguish between the current account and cross-account scenarios.
       shared_ptr<string> crossAccountType_ {};
+      // The Alibaba Cloud account ID of the account whose resources need to be backed up.
       shared_ptr<int64_t> crossAccountUserId_ {};
     };
 
@@ -139,16 +142,19 @@ namespace Models
 
 
   protected:
+    // The scope of accounts to which the policy applies.
     shared_ptr<string> accountScope_ {};
+    // The list of account information specified when querying policies.
     shared_ptr<vector<DescribePoliciesV2Request::Accounts>> accounts_ {};
-    // The number of results per query.
+    // The maximum number of entries to return for a single request.
     // 
     // Valid values: 10 to 100. Default value: 10.
     shared_ptr<int32_t> maxResults_ {};
-    // The token required to retrieve the next page of policies.
+    // The token used to retrieve the next page of policies.
     shared_ptr<string> nextToken_ {};
-    // The policy ID.
+    // The ID of the policy.
     shared_ptr<string> policyId_ {};
+    // The scope used to filter rules when querying policies.
     shared_ptr<string> ruleScope_ {};
   };
 

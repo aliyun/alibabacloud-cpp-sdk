@@ -137,31 +137,26 @@ namespace Models
 
 
     protected:
-      // The status of the client. Valid values:
-      // 
-      // - **MISS**: The client is disconnected.
-      // 
-      // - **UNKNOWN**: The client is in an unknown state.
-      // 
-      // - **READY**: The client is ready.
+      // The client status. Valid values:
+      // - **MISS**: Disconnected.
+      // - **UNKNOWN**: Unknown.
+      // - **READY**: Ready.
       shared_ptr<string> agentStatus_ {};
-      // The ID of the cluster.
+      // The cluster ID.
       shared_ptr<string> clusterId_ {};
-      // The type of the cluster. Valid value: ACK, which indicates ACK clusters.
+      // The cluster type. Only ACK is supported, which indicates a container cluster in Container Service for Kubernetes.
       shared_ptr<string> clusterType_ {};
       // The description.
       shared_ptr<string> description_ {};
-      // The identifier of the cluster.
+      // The cluster identifier.
       shared_ptr<string> identifier_ {};
       // The cluster name.
       shared_ptr<string> name_ {};
-      // The network type of the cluster. Valid values:
-      // 
-      // - **CLASSIC**: the classic network
-      // 
-      // - **VPC**: virtual private cloud (VPC)
+      // The network type. Valid values:
+      // * **CLASSIC**: Classic network.
+      // * **VPC**: VPC.
       shared_ptr<string> networkType_ {};
-      // The token that is used to register the Hybrid Backup Recovery (HBR) client in the cluster.
+      // The cluster token, which is used to register the Hybrid Backup Recovery (HBR) client in the cluster.
       shared_ptr<string> token_ {};
     };
 
@@ -227,25 +222,23 @@ namespace Models
 
 
   protected:
-    // The information of clusters.
+    // The list of clusters.
     shared_ptr<vector<DescribeContainerClusterResponseBody::Clusters>> clusters_ {};
-    // The HTTP status code. The status code 200 indicates that the call is successful.
+    // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The message that is returned. If the call is successful, "successful" is returned. If the call fails, an error message is returned.
+    // The return message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
     shared_ptr<string> message_ {};
-    // The page number of the returned page. Pages start from page 1. Default value: 1.
+    // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries returned on each page. Valid values: 1 to 99. Default value: 10.
+    // The number of entries per page. Valid values: 1 to 99. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call is successful. Valid values:
-    // 
-    // - true: The call is successful.
-    // 
-    // - false: The call fails.
+    // Indicates whether the request is successful. Valid values:
+    // - true: The request is successful.
+    // - false: The request fails.
     shared_ptr<bool> success_ {};
-    // The total number of returned entries.
+    // The total number of entries.
     shared_ptr<int64_t> totalCount_ {};
   };
 

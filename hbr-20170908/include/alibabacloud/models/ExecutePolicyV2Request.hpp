@@ -13,12 +13,14 @@ namespace Models
   class ExecutePolicyV2Request : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const ExecutePolicyV2Request& obj) { 
+      DARABONBA_PTR_TO_JSON(All, all_);
       DARABONBA_PTR_TO_JSON(DataSourceId, dataSourceId_);
       DARABONBA_PTR_TO_JSON(PolicyId, policyId_);
       DARABONBA_PTR_TO_JSON(RuleId, ruleId_);
       DARABONBA_PTR_TO_JSON(SourceType, sourceType_);
     };
     friend void from_json(const Darabonba::Json& j, ExecutePolicyV2Request& obj) { 
+      DARABONBA_PTR_FROM_JSON(All, all_);
       DARABONBA_PTR_FROM_JSON(DataSourceId, dataSourceId_);
       DARABONBA_PTR_FROM_JSON(PolicyId, policyId_);
       DARABONBA_PTR_FROM_JSON(RuleId, ruleId_);
@@ -35,8 +37,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->dataSourceId_ == nullptr
-        && this->policyId_ == nullptr && this->ruleId_ == nullptr && this->sourceType_ == nullptr; };
+    virtual bool empty() const override { return this->all_ == nullptr
+        && this->dataSourceId_ == nullptr && this->policyId_ == nullptr && this->ruleId_ == nullptr && this->sourceType_ == nullptr; };
+    // all Field Functions 
+    bool hasAll() const { return this->all_ != nullptr;};
+    void deleteAll() { this->all_ = nullptr;};
+    inline bool getAll() const { DARABONBA_PTR_GET_DEFAULT(all_, false) };
+    inline ExecutePolicyV2Request& setAll(bool all) { DARABONBA_PTR_SET_VALUE(all_, all) };
+
+
     // dataSourceId Field Functions 
     bool hasDataSourceId() const { return this->dataSourceId_ != nullptr;};
     void deleteDataSourceId() { this->dataSourceId_ = nullptr;};
@@ -66,19 +75,22 @@ namespace Models
 
 
   protected:
-    // Data source ID.
+    // Specifies whether to execute the backup for all data sources associated with the policy. This parameter is valid only when DataSourceId is empty.
+    shared_ptr<bool> all_ {};
+    // The data source ID.
     shared_ptr<string> dataSourceId_ {};
-    // Policy ID.
+    // The policy ID.
     // 
     // This parameter is required.
     shared_ptr<string> policyId_ {};
-    // Rule ID, limited to executing rules of **RuleType** **BACKUP**.
+    // The rule ID. Only rules with a **RuleType** of **BACKUP** can be executed.
     // 
     // This parameter is required.
     shared_ptr<string> ruleId_ {};
-    // Data source type, with the value range as follows:
+    // The data source type. Valid values:
     // 
-    // - **UDM_ECS**: Represents ECS full machine backup.
+    // - **UDM_ECS**: ECS full backup.
+    // - **CPFS**: CPFS agentless backup.
     shared_ptr<string> sourceType_ {};
   };
 

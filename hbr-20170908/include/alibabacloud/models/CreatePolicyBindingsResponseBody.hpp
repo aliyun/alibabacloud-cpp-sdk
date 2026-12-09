@@ -68,14 +68,14 @@ namespace Models
   protected:
     // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The returned message. "successful" is returned on success. An error message is returned on failure.
+    // The return message. A value of successful is returned for a successful request, and an error message is returned for a failed request.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful. Valid values:
     // 
-    // - true: Successful.
-    // - false: Failed.
+    // - true: The request is successful.
+    // - false: The request fails.
     shared_ptr<bool> success_ {};
   };
 

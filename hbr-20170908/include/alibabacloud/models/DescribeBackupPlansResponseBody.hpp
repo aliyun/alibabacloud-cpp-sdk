@@ -1099,19 +1099,22 @@ namespace Models
 
   protected:
     shared_ptr<DescribeBackupPlansResponseBody::BackupPlans> backupPlans_ {};
-    // The return code. A value of 200 indicates success.
+    // The response code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The returned message. If the request was successful, "successful" is returned. If the request failed, the corresponding error message is returned.
+    // The response message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
     shared_ptr<string> message_ {};
-    // The page number. Pages start from 1. Default value: 1.
+    // The number of the page to return. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+    // The number of entries to return on each page. Minimum value: 1. Maximum value: 99. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful. Valid values:
+    // 
+    // - true: The request is successful.
+    // - false: The request failed.
     shared_ptr<bool> success_ {};
-    // The total number of backup plans that meet the specified conditions.
+    // The total number of backup plans that meet the query conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

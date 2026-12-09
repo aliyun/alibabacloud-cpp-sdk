@@ -990,23 +990,22 @@ namespace Models
 
   protected:
     shared_ptr<DescribeBackupJobs2ResponseBody::BackupJobs> backupJobs_ {};
-    // The return code. A value of 200 indicates that the request was successful.
+    // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The message that is returned. If the request was successful, successful is returned. If the request failed, an error message is returned.
+    // The return message. "successful" is returned for successful requests, and an error message is returned for failed requests.
     shared_ptr<string> message_ {};
-    // The page number. Pages start from page 1. The default value is 1.
+    // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Valid values: 1 to 99. The default value is 10.
+    // The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request was successful. Valid values:
     // 
-    // - true: The request was successful.
-    // 
-    // - false: The request failed.
+    // - true: successful
+    // - false: failed
     shared_ptr<bool> success_ {};
-    // The total number of backup jobs that meet the specified criteria.
+    // The total number of backup jobs that meet the specified conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

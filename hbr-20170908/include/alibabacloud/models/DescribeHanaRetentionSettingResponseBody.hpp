@@ -121,32 +121,32 @@ namespace Models
 
 
   protected:
-    // The ID of the SAP HANA instance.
+    // The SAP HANA instance ID.
     shared_ptr<string> clusterId_ {};
-    // The response code. The status code 200 indicates that the request was successful.
+    // The return code. A value of 200 indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // The database name.
+    // The name of the database.
     shared_ptr<string> databaseName_ {};
-    // Indicates whether the backup is permanently retained. Valid values:
+    // Indicates whether backups are permanently retained. Valid values:
     // 
-    // *   true: The backup is permanently retained.
-    // *   false: The backup is retained for the specified number of days.
+    // - true: Backups are permanently retained.
+    // - false: Backups are not permanently retained and are retained for the number of days specified by RetentionDays.
     shared_ptr<bool> disabled_ {};
-    // The returned message. If the request was successful, "successful" is returned. If the request failed, an error message is returned.
+    // The returned message. If the request is successful, successful is returned. If the request fails, an error message is returned.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The number of days for which the backup is retained. If the value of the Disabled parameter is false, the backup is retained for the number of days specified by this parameter.
+    // The number of days for which backups are retained. If Disabled is set to false, backups are retained for the number of days specified by this parameter.
     shared_ptr<int64_t> retentionDays_ {};
-    // The policy to update the retention period. Format: `I|{startTime}|{interval}`, which indicates that the retention period is updated at an interval of {interval} starting from {startTime}.
+    // The policy for updating the retention period. Valid format: `I|{startTime}|{interval}`, which indicates that the retention period is updated at an interval of {interval} starting from {startTime}.
     // 
-    // *   startTime: the time at which the system starts to run a backup job. The time follows the UNIX time format. Unit: seconds.
-    // *   interval: the interval at which the system runs a backup job. The interval follows the ISO 8601 standard. For example, PT1H indicates an interval of 1 hour. P1D indicates an interval of one day.
+    // - startTime: the start time of the backup. The value is a UNIX timestamp. Unit: seconds.
+    // - interval: the ISO 8601 time interval. For example, PT1H indicates an interval of one hour, and P1D indicates an interval of one day.
     shared_ptr<string> schedule_ {};
-    // Indicates whether the request was successful. Valid values:
+    // Indicates whether the request is successful. Valid values:
     // 
-    // *   true
-    // *   false
+    // - true: The request is successful.
+    // - false: The request fails.
     shared_ptr<bool> success_ {};
     // The ID of the backup vault.
     shared_ptr<string> vaultId_ {};

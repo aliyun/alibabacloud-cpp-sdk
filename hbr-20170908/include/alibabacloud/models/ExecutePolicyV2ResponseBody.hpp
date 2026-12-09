@@ -75,18 +75,18 @@ namespace Models
 
 
   protected:
-    // Return code, 200 indicates success.
+    // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // Backup job ID.
+    // The backup job ID.
     shared_ptr<string> jobId_ {};
-    // Description of the return message, usually returns \\"successful\\" on success, and corresponding error messages on failure.
+    // The return message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful. Valid values:
     // 
-    // - true: Success
-    // - false: Failure
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

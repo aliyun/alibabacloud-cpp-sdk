@@ -112,17 +112,15 @@ namespace Models
 
 
   protected:
-    // The description of the backup vault. The description can be 0 to 255 characters in length.
+    // The description of the backup vault. The description must be 0 to 255 characters in length.
     shared_ptr<string> description_ {};
-    // The encryption type of the source data. This parameter is valid only if you set VaultType to STANDARD or OTS_BACKUP. Valid values:
-    // 
-    // - **HBR_PRIVATE**: The backup vault is encrypted using the built-in encryption method of Cloud Backup.
-    // 
-    // - **KMS**: The backup vault is encrypted using a customer master key (CMK) from Key Management Service (KMS).
+    // The encryption type of the source. This parameter is valid only when VaultType is set to STANDARD or OTS_BACKUP. Valid values:
+    // - **HBR_PRIVATE**: fully managed by HBR, using the built-in encryption method of the backup service
+    // - **KMS**: custom secret key encryption by using Alibaba Cloud KMS
     shared_ptr<string> encryptType_ {};
-    // The ID or alias of the KMS key. This parameter is required only if you set EncryptType to KMS.
+    // The ID or alias of the custom key in Alibaba Cloud KMS. This parameter is required only when EncryptType is set to KMS.
     shared_ptr<string> kmsKeyId_ {};
-    // Specifies whether to create a replication vault.
+    // Specifies whether to create a replication target vault.
     shared_ptr<bool> replication_ {};
     // The name of the backup vault. The name must be 1 to 64 characters in length.
     // 
@@ -132,21 +130,15 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> vaultRegionId_ {};
-    // The storage class of the backup vault.
-    // 
-    // - **STANDARD**: Standard.
-    // 
-    // - **ARCHIVE**: This value is deprecated.
-    // 
-    // - **COLD_ARCHIVE**: This value is deprecated.
-    // 
-    // - **IA**: This value is deprecated.
+    // The storage class of the backup vault. Valid values:
+    // - **STANDARD**: Standard storage
+    // - **ARCHIVE**: deprecated
+    // - **COLD_ARCHIVE**: deprecated
+    // - **IA**: deprecated
     shared_ptr<string> vaultStorageClass_ {};
     // The type of the backup vault. Valid values:
-    // 
-    // - **STANDARD**: a standard backup vault.
-    // 
-    // - **OTS_BACKUP**: a Tablestore backup vault.
+    // - **STANDARD**: general vault
+    // - **OTS_BACKUP**: OTS backup vault
     shared_ptr<string> vaultType_ {};
     // Specifies whether to enable backup locking.
     shared_ptr<bool> wormEnabled_ {};

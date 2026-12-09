@@ -78,9 +78,9 @@ namespace Models
 
 
     protected:
-      // The name of the Tablestore instance that can be restored.
+      // The name of the recoverable Tablestore instance.
       shared_ptr<string> instanceName_ {};
-      // The names of the tables in the Tablestore instance.
+      // The list of recoverable Tablestore tables.
       shared_ptr<vector<string>> tableNames_ {};
     };
 
@@ -124,18 +124,17 @@ namespace Models
 
 
   protected:
-    // The response code. The status code 200 indicates that the request was successful.
+    // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The returned message. If the request was successful, "successful" is returned. If the request failed, an error message is returned.
+    // The return message. A value of successful indicates success, and an error message is returned when an error occurs.
     shared_ptr<string> message_ {};
-    // The list of Tablestore instances that can be restored and the tables in the instances.
+    // The list of recoverable Tablestore instances and tables.
     shared_ptr<vector<DescribeRecoverableOtsInstancesResponseBody::OtsInstances>> otsInstances_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // *   true
-    // *   false
+    // Indicates whether the request is successful. Valid values:
+    // - true: The request is successful.
+    // - false: The request fails.
     shared_ptr<bool> success_ {};
   };
 

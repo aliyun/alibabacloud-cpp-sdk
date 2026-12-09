@@ -57,13 +57,13 @@ namespace Models
 
 
   protected:
-    // The edition. Valid values: BASIC and STANDARD. The default value is STANDARD.
+    // The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.
     shared_ptr<string> edition_ {};
     // The ID of the restore job.
     // 
     // This parameter is required.
     shared_ptr<string> restoreId_ {};
-    // The ID of the backup repository.
+    // The ID of the backup vault.
     shared_ptr<string> vaultId_ {};
   };
 

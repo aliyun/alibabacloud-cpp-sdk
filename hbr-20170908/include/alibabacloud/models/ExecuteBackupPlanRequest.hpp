@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The edition. Valid values: BASIC and STANDARD. Default value: STANDARD.
+    // The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.
     shared_ptr<string> edition_ {};
     // The ID of the backup plan.
     // 
@@ -83,12 +83,10 @@ namespace Models
     shared_ptr<string> planId_ {};
     // The ID of the backup rule.
     shared_ptr<string> ruleId_ {};
-    // The type of the data source. Valid values:
+    // The data source type. Valid values:
     // 
     // - **ECS_FILE**: Backs up ECS files.
-    // 
     // - **OSS**: Backs up Alibaba Cloud OSS.
-    // 
     // - **NAS**: Backs up Alibaba Cloud NAS.
     shared_ptr<string> sourceType_ {};
     // The ID of the backup vault.

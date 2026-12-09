@@ -53,7 +53,7 @@ namespace Models
   protected:
     // The instance ID of the ECS instance.
     shared_ptr<string> ecsInstanceId_ {};
-    // The list of data sources for which the client needs to be uninstalled.
+    // The list of data sources from which to uninstall the client.
     shared_ptr<vector<string>> uninstallClientSourceTypes_ {};
   };
 

@@ -146,9 +146,9 @@ namespace Models
       protected:
         // The tag key.
         shared_ptr<string> key_ {};
-        // The tag matching rule.
-        // - **EQUAL**: Matches both the tag key and tag value.
-        // - **NOT**: Matches the tag key but does not match the tag value.
+        // The tag matching rule. Valid values:
+        // - **EQUAL**: Matches both the tag key and the tag value.
+        // - **NOT**: Matches the tag key but not the tag value.
         shared_ptr<string> operator_ {};
         // The tag value.
         shared_ptr<string> value_ {};
@@ -305,31 +305,30 @@ namespace Models
 
 
         protected:
-          // Specifies whether to create an application-consistent snapshot. Creating an application-consistent snapshot is supported only when all cloud disk types are ESSD.
+          // Specifies whether to enable application consistency. You can enable application consistency for snapshots only when all cloud disks are ESSDs.
           shared_ptr<bool> appConsistent_ {};
-          // The custom KMS key ID in the destination region. If this field is not empty and cross-region replication is enabled, this key is used to encrypt the cross-region replication.
+          // The ID of the custom KMS key in the destination region. If this field is not empty and cross-region replication is enabled, this key is used to encrypt the cross-region replication data.
           shared_ptr<string> destinationKmsKeyId_ {};
-          // The list of cloud disk IDs that need to be protected. This value is empty when all cloud disks are protected.
+          // The list of cloud disk IDs to be protected. This value is empty when all cloud disks are protected.
           shared_ptr<vector<string>> diskIdList_ {};
-          // This parameter is required only when **AppConsistent** is set to **true**. Specifies whether to use the Linux FsFreeze mechanism to ensure the file system is in read consistency before creating an application-consistent snapshot. Default value: true.
+          // Specifies whether to use the Linux FsFreeze mechanism to ensure read consistency of the file system before creating an application-consistent snapshot. This parameter is required only when **AppConsistent** is set to **true**. Default value: true.
           shared_ptr<bool> enableFsFreeze_ {};
-          // This parameter is required only when **AppConsistent** is set to **true**. Specifies whether to create an application-consistent snapshot:
+          // Specifies whether to create an application-consistent snapshot. This parameter is required only when **AppConsistent** is set to **true**. Valid values:
           // - true: Creates an application-consistent snapshot.
           // - false: Creates a file system-consistent snapshot.
-          // 
           // Default value: true.
           shared_ptr<bool> enableWriters_ {};
-          // The list of cloud disk IDs that do not need to be protected. This parameter is ignored when DiskIdList is not empty.
+          // The list of cloud disk IDs that do not need to be protected. This parameter is ignored if DiskIdList is not empty.
           shared_ptr<vector<string>> excludeDiskIdList_ {};
-          // This parameter is required only when **AppConsistent** is set to **true**. The path of the post-thaw script to execute after creating an application-consistent snapshot.
+          // The path of the post-thaw script executed after creating an application-consistent snapshot. This parameter is required only when **AppConsistent** is set to **true**.
           shared_ptr<string> postScriptPath_ {};
-          // This parameter is required only when **AppConsistent** is set to **true**. The path of the pre-freeze script to execute before creating an application-consistent snapshot.
+          // The path of the pre-freeze script executed before creating an application-consistent snapshot. This parameter is required only when **AppConsistent** is set to **true**.
           shared_ptr<string> preScriptPath_ {};
-          // This parameter is required only when **AppConsistent** is set to **true**. The RAM role name required for creating application-consistent snapshots.
+          // The name of the RAM role configured for creating application-consistent snapshots. This parameter is required only when **AppConsistent** is set to **true**.
           shared_ptr<string> ramRoleName_ {};
-          // Specifies whether to create a snapshot-consistent group. Creating a snapshot-consistent group is supported only when all cloud disk types are ESSD.
+          // Specifies whether to create a snapshot-consistent group. You can create a snapshot-consistent group only when all cloud disks are ESSDs.
           shared_ptr<bool> snapshotGroup_ {};
-          // This parameter is required only when **AppConsistent** is set to **true**. The I/O freeze timeout period. Unit: seconds. Default value: 30.
+          // The I/O freeze timeout period. Unit: seconds. This parameter is required only when **AppConsistent** is set to **true**. Default value: 30.
           shared_ptr<int64_t> timeoutInSeconds_ {};
         };
 
@@ -380,16 +379,16 @@ namespace Models
 
 
         protected:
-          // Specifies whether to exclude archive objects from task statistics and failed file lists.
+          // Excludes archive objects from task statistics and failed file lists.
           shared_ptr<bool> ignoreArchiveObject_ {};
-          // Specifies whether to delete inventory files after backup. This parameter is valid only when OSS inventory is used. Valid values:
-          // - **NO_CLEANUP**: Do not delete.
-          // - **DELETE_CURRENT**: Delete the current file.
-          // - **DELETE_CURRENT_AND_PREVIOUS**: Delete all files.
+          // Specifies whether to delete the inventory file after the backup. This parameter is valid only when an OSS inventory is used. Valid values:
+          // - **NO_CLEANUP**: Does not delete the file.
+          // - **DELETE_CURRENT**: Deletes the current file.
+          // - **DELETE_CURRENT_AND_PREVIOUS**: Deletes all files.
           shared_ptr<string> inventoryCleanupPolicy_ {};
-          // The OSS inventory name. If this value is not empty, the OSS inventory is used for performance tuning.
-          // - Using an inventory to improve incremental performance is recommended when backing up more than 100 million OSS objects. Storage fees generated by inventory files are charged separately by OSS.
-          // - OSS inventory files take time to generate. Backup may fail before the OSS inventory file is generated. Wait for the next cycle to execute.
+          // The name of the OSS inventory. If this value is not empty, the OSS inventory is used for performance tuning.
+          // - We recommend that you use an inventory to improve incremental backup performance when backing up more than 100 million OSS objects. Storage fees generated by inventory files are charged separately by OSS.
+          // - It takes time to generate an OSS inventory file. Backups may fail before the inventory file is generated. You can wait for the next backup cycle.
           shared_ptr<string> inventoryId_ {};
         };
 
@@ -431,11 +430,11 @@ namespace Models
 
 
         protected:
-          // Specifies whether to use an advanced policy. Valid values:
+          // Specifies whether to use the advanced policy. Valid values:
           // - **true**: Used.
           // - **false**: Not used.
           shared_ptr<bool> advPolicy_ {};
-          // Specifies whether to enable the Volume Shadow Copy Service (VSS) feature (Windows). Valid values:
+          // Specifies whether to enable the Volume Shadow Copy Service (VSS) feature for Windows. Valid values:
           // - **true**: Enabled.
           // - **false**: Disabled.
           shared_ptr<bool> useVSS_ {};
@@ -605,7 +604,7 @@ namespace Models
       protected:
         // The advanced options for large-scale file system backup.
         shared_ptr<AdvancedOptions::CommonFileSystemDetail> commonFileSystemDetail_ {};
-        // The advanced options for on-premises NAS.
+        // The advanced options for on-premises NAS backup.
         shared_ptr<AdvancedOptions::CommonNasDetail> commonNasDetail_ {};
         // The advanced options for file backup.
         shared_ptr<AdvancedOptions::FileDetail> fileDetail_ {};
@@ -753,29 +752,29 @@ namespace Models
     protected:
       // The advanced options.
       shared_ptr<PolicyBindings::AdvancedOptions> advancedOptions_ {};
-      // Indicates whether the resource is automatically associated through a backup policy resource tag.
+      // Indicates whether the resource is automatically associated through the resource tags of the backup policy.
       shared_ptr<bool> createdByTag_ {};
-      // The creation time. UNIX timestamp, in seconds.
+      // The creation time. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> createdTime_ {};
-      // The RAM role name created in the source account for cross-account backup.
+      // The name of the RAM role created in the source account for cross-account backup.
       shared_ptr<string> crossAccountRoleName_ {};
       // The cross-account backup type. Valid values: 
-      // - SELF_ACCOUNT: backup within the current account.
-      // - CROSS_ACCOUNT: cross-account backup.
+      // - SELF_ACCOUNT: Same-account backup.
+      // - CROSS_ACCOUNT: Cross-account backup.
       shared_ptr<string> crossAccountType_ {};
       // The ID of the source account for cross-account backup.
       shared_ptr<int64_t> crossAccountUserId_ {};
       // The data source ID.
       shared_ptr<string> dataSourceId_ {};
-      // Indicates whether the policy is effective for the data source.
-      // - true: paused.
-      // - false: not paused.
+      // Specifies whether the policy is disabled for the data source. Valid values:
+      // - true: Disabled.
+      // - false: Enabled.
       shared_ptr<bool> disabled_ {};
-      // This parameter is required only when **SourceType** is set to **ECS_FILE** or **File**. Specifies the file types to exclude from backup. All files of these types are not backed up. Maximum of 255 characters.
+      // The file types to exclude from the backup. All files of these types are excluded. This parameter is required only when **SourceType** is set to **ECS_FILE** or **File**. The value can be up to 255 characters in length.
       shared_ptr<string> exclude_ {};
       // The matched tag rules.
       shared_ptr<vector<PolicyBindings::HitTags>> hitTags_ {};
-      // This parameter is required only when **SourceType** is set to **ECS_FILE** or **File**. Specifies the file types to back up. All files of these types are backed up. Maximum of 255 characters.
+      // The file types to include in the backup. All files of these types are backed up. This parameter is required only when **SourceType** is set to **ECS_FILE** or **File**. The value can be up to 255 characters in length.
       shared_ptr<string> include_ {};
       // The description of the policy binding.
       shared_ptr<string> policyBindingDescription_ {};
@@ -783,26 +782,27 @@ namespace Models
       shared_ptr<string> policyBindingId_ {};
       // The policy ID.
       shared_ptr<string> policyId_ {};
-      // - If SourceType is set to **OSS**, this parameter specifies the prefix to back up. If not specified, the entire Bucket root directory is backed up.
-      // - If SourceType is set to **ECS_FILE** or **File**, this parameter specifies the file directory to back up. If not specified, all directories are backed up.
+      // The backup source.
+      // - If **SourceType** is set to **OSS**, this parameter specifies the prefix to back up. If this parameter is not specified, the root directory of the entire bucket is backed up.
+      // - If **SourceType** is set to **ECS_FILE** or **File**, this parameter specifies the file directory to back up. If this parameter is not specified, all directories are backed up.
       shared_ptr<string> source_ {};
       // The data source type. Valid values:
       // - **UDM_ECS**: ECS instance backup.
       // - **OSS**: OSS backup.
       // - **NAS**: Alibaba Cloud NAS backup.
       // - **COMMON_NAS**: On-premises NAS backup.
-      // - **ECS_FILE**: ECS File Backup Essential Edition.
+      // - **ECS_FILE**: ECS File Backup Standard Edition.
       // - **File**: On-premises file backup.
       // - **COMMON_FILE_SYSTEM**: CPFS backup.
       // - **OTS**: Tablestore backup.
+      // - **CPFS**: Agentless CPFS backup.
       shared_ptr<string> sourceType_ {};
-      // This parameter is required only when **SourceType** is set to **ECS_FILE** or **File**. Specifies the backup traffic control. Format: `{start}{end}{bandwidth}`. Multiple traffic control configurations are separated by delimiters, and configuration times cannot overlap.
-      // 
-      // - **start**: start hour.
-      // - **end**: end hour.
-      // - **bandwidth**: rate limit, in KB/s.
+      // The backup traffic throttling. This parameter is required only when **SourceType** is set to **ECS_FILE** or **File**. The format is `{start}{end}{bandwidth}`. Multiple throttling configurations are separated by delimiters, and the configured time ranges cannot overlap.
+      // - **start**: The start hour.
+      // - **end**: The end hour.
+      // - **bandwidth**: The bandwidth limit, in KB/s.
       shared_ptr<string> speedLimit_ {};
-      // The update time. UNIX timestamp, in seconds.
+      // The update time. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> updatedTime_ {};
     };
 
@@ -868,22 +868,19 @@ namespace Models
 
 
   protected:
-    // The response code. 200 indicates success.
+    // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The number of results for each query.
-    // 
-    // Valid values: 10 to 100. Default value: 10.
+    // The number of results returned per query. Valid values: 10 to 100. Default value: 10.
     shared_ptr<int32_t> maxResults_ {};
-    // The returned message. "successful" is returned for success. An error message is returned for failure.
+    // The return message. "successful" is returned for successful requests, and specific error messages are returned for failed requests.
     shared_ptr<string> message_ {};
-    // The token required to obtain the next page of policy-data source bindings.
+    // The token used to retrieve the next page of policy and data source bindings.
     shared_ptr<string> nextToken_ {};
     // The list of policy bindings.
     shared_ptr<vector<DescribePolicyBindingsResponseBody::PolicyBindings>> policyBindings_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
-    // 
+    // Indicates whether the request is successful. Valid values:
     // - true: Successful.
     // - false: Failed.
     shared_ptr<bool> success_ {};

@@ -75,11 +75,11 @@ namespace Models
 
 
   protected:
-    // The ID of the SAP HANA instance.
+    // The SAP HANA instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The page number. Pages start from page 1. Default value: 1.
+    // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Valid values: 1 to 99. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};

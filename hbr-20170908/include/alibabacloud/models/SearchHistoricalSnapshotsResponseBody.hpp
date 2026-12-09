@@ -613,18 +613,18 @@ namespace Models
 
 
   protected:
-    // The response code. A value of 200 indicates success.
+    // The return code. 200 indicates success.
     shared_ptr<string> code_ {};
     // The number of historical snapshots displayed on the current page.
     shared_ptr<int32_t> limit_ {};
-    // The returned message. The value "successful" is returned for successful requests. An error message is returned for failed requests.
+    // The return message. successful is returned for successful requests, and an error message is returned for failed requests.
     shared_ptr<string> message_ {};
-    // The token required to retrieve the next page of snapshots.
+    // The token that is used to retrieve the next page of snapshots.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     shared_ptr<SearchHistoricalSnapshotsResponseBody::Snapshots> snapshots_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request was successful. Valid values:
     // 
     // - true: The request was successful.
     // - false: The request failed.

@@ -112,27 +112,27 @@ namespace Models
 
 
   protected:
-    // The end completion time. A UNIX timestamp, in seconds. Only backup points with a completion time earlier than this value are returned.
+    // The end completion time. The value is a UNIX timestamp in seconds. Only backup points whose completion time is less than this value are returned.
     shared_ptr<int64_t> completeTimeEnd_ {};
-    // The start completion time. A UNIX timestamp, in seconds. Only backup points with a completion time greater than or equal to this value are returned.
+    // The start completion time. The value is a UNIX timestamp in seconds. Only backup points whose completion time is greater than or equal to this value are returned.
     shared_ptr<int64_t> completeTimeStart_ {};
-    // The maximum number of results to return in a paged query. Default value: 10. The value must be greater than 1.
+    // The maximum number of entries to return for a paged query. Default value: 10. The value must be greater than 1.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. You do not need to specify this parameter for the first request. For subsequent pages, pass in the **NextToken** value returned from the previous request. An empty **NextToken** indicates that no more pages are available. This parameter cannot be used together with **Skip**.
+    // The pagination token. You do not need to specify this parameter for the first query. When you query the next page, set this parameter to the **NextToken** value returned from the previous page. If **NextToken** is empty, no more pages exist. This parameter cannot be used together with **Skip**.
     shared_ptr<string> nextToken_ {};
-    // The backup plan ID. This is an optional filter condition. If specified, only backup points under the specified backup plan are returned.
+    // The plan ID. This is an optional filter. If you specify this parameter, only the backup points under the specified backup plan are returned.
     shared_ptr<string> planId_ {};
-    // The ID of the protected resource. The protected resource must exist, and its data source type must match the **SourceType** parameter.
+    // The ID of the protected resource. The protected resource must exist, and its data source type must be the same as the value of the **SourceType** parameter.
     // 
     // This parameter is required.
     shared_ptr<string> protectedResourceId_ {};
     // The number of entries to skip. The value must be a non-negative integer and a multiple of **MaxResults**. This parameter cannot be used together with **NextToken**.
     shared_ptr<int32_t> skip_ {};
-    // The data source type. The value must match the data source type of the protected resource (ProtectedResourceId). The supported data source types are listed in the valid values.
+    // The data source type. The value must be the same as the data source type of the protected resource specified by ProtectedResourceId. The supported data source types are described in the valid values.
     // 
     // This parameter is required.
     shared_ptr<string> sourceType_ {};
-    // The vault ID. This is an optional filter condition. If specified, only backup points in the specified vault are returned.
+    // The vault ID. This is an optional filter. If you specify this parameter, only the backup points in the specified vault are returned.
     shared_ptr<string> vaultId_ {};
   };
 

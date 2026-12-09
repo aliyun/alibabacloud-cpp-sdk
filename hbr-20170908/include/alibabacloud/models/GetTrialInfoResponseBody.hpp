@@ -111,17 +111,17 @@ namespace Models
 
 
     protected:
-      // Indicates whether the service is converted to pay-as-you-go after the free trial expires.
+      // Specifies whether to switch to the pay-as-you-go billing method after the free trial ends.
       shared_ptr<bool> keepAfterTrialExpiration_ {};
-      // The remaining number of free trial backup plans that can be created. The value 1 is returned if the free trial has not expired and no free trial backup plan has been created. Otherwise, the value 0 is returned.
+      // The number of free trial backup plans that can be created. A value of 1 is returned if the free trial has not expired and no free trial backup plan has been created. Otherwise, 0 is returned.
       shared_ptr<int64_t> trialBackupPlanQuota_ {};
-      // The expiration time of the free trial. UNIX timestamp, in seconds.
+      // The expiration time of the free trial. The time is a UNIX timestamp in seconds.
       shared_ptr<int64_t> trialExpireTime_ {};
-      // The start time of the free trial. UNIX timestamp, in seconds.
+      // The start time of the free trial. The time is a UNIX timestamp in seconds.
       shared_ptr<int64_t> trialStartTime_ {};
-      // The remaining number of free trial backup vaults that can be created. The value 1 is returned if the free trial has not expired and no free trial backup vault has been created. Otherwise, the value 0 is returned.
+      // The number of free trial backup vaults that can be created. A value of 1 is returned if the free trial has not expired and no free trial backup vault has been created. Otherwise, 0 is returned.
       shared_ptr<int64_t> trialVaultQuota_ {};
-      // The release time of the free trial backup vault. UNIX timestamp, in seconds.
+      // The release time of the free trial backup vault. The time is a UNIX timestamp in seconds.
       shared_ptr<int64_t> trialVaultReleaseTime_ {};
     };
 
@@ -167,13 +167,13 @@ namespace Models
   protected:
     // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The returned message. The value "successful" is returned on success. An error message is returned on failure.
+    // The return message. successful is returned for a successful request, and an error message is returned for a failed request.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Specifies whether the request is successful.
     // 
-    // - true: The request was successful.
+    // - true: The request is successful.
     // - false: The request failed.
     shared_ptr<bool> success_ {};
     // The free trial properties. This parameter is returned only when a free trial record exists for the data source.

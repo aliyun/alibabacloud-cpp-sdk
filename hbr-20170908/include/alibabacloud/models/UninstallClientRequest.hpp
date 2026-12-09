@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The ID of the HBR client.
+    // The ID of the backup client.
     // 
     // This parameter is required.
     shared_ptr<string> clientId_ {};

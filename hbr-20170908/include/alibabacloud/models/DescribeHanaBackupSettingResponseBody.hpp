@@ -130,30 +130,27 @@ namespace Models
 
 
     protected:
-      // The configuration file for catalog backup.
+      // The configuration file for catalog backups.
       shared_ptr<string> catalogBackupParameterFile_ {};
-      // Indicates whether Backint is used to back up catalogs. Valid values:
-      // 
-      // *   true: Backint is used to back up catalogs.
-      // *   false: Backint is not used to back up catalogs.
+      // Indicates whether Backint is used for catalog backups. Valid values:
+      // - true: Backint is used.
+      // - false: Backint is not used.
       shared_ptr<bool> catalogBackupUsingBackint_ {};
-      // The configuration file for data backup.
+      // The configuration file for data backups.
       shared_ptr<string> dataBackupParameterFile_ {};
       // The name of the database.
       shared_ptr<string> databaseName_ {};
       // Indicates whether automatic log backup is enabled. Valid values:
-      // 
-      // *   **true**: Automatic log backup is enabled.
-      // *   **false**: Automatic log backup is disabled.
+      // - **true**: Automatic log backup is enabled.
+      // - **false**: Automatic log backup is not enabled.
       shared_ptr<bool> enableAutoLogBackup_ {};
-      // The configuration file for log backup.
+      // The configuration file for log backups.
       shared_ptr<string> logBackupParameterFile_ {};
-      // The interval at which logs are backed up. Unit: seconds.
+      // The log backup time interval, in seconds.
       shared_ptr<int64_t> logBackupTimeout_ {};
-      // Indicates whether Backint is used to back up logs. Valid values:
-      // 
-      // *   true: Backint is used to back up logs.
-      // *   false: Backint is not used to back up logs.
+      // Indicates whether log backups are stored in Backint. Valid values:
+      // - true: Log backups are stored in Backint.
+      // - false: Log backups are not stored in Backint.
       shared_ptr<bool> logBackupUsingBackint_ {};
     };
 
@@ -197,18 +194,17 @@ namespace Models
 
 
   protected:
-    // The HTTP status code. The status code 200 indicates that the call is successful.
+    // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
     // The backup settings.
     shared_ptr<DescribeHanaBackupSettingResponseBody::HanaBackupSetting> hanaBackupSetting_ {};
-    // The message that is returned. If the call is successful, "successful" is returned. If the call fails, an error message is returned.
+    // The returned message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
     shared_ptr<string> message_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call is successful. Valid values:
-    // 
-    // *   true: The call is successful.
-    // *   false: The call fails.
+    // Indicates whether the request is successful. Valid values:
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

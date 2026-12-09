@@ -84,17 +84,17 @@ namespace Models
 
 
   protected:
-    // The client group ID used to access the data source.
+    // The ID of the client group used to access the data source.
     shared_ptr<string> clusterId_ {};
-    // The data source ID.
+    // The ID of the data source.
     shared_ptr<string> dataSourceId_ {};
-    // The data source name.
+    // The name of the data source.
     shared_ptr<string> dataSourceName_ {};
-    // The data source type.
+    // The type of the data source.
     shared_ptr<string> dataSourceType_ {};
-    // The page number. Pages start from page 1. Default value: 1.
+    // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of data sources to return on each page.
+    // The number of entries to return on each page.
     shared_ptr<int32_t> pageSize_ {};
   };
 

@@ -161,7 +161,7 @@ namespace Models
     //   }
     // 
     // - Intelligent Computing CPFS data source:
-    //   {"vpcMountTarget":"cpfs-010wn\\*\\*\\*wy-vpc-ta\\*\\*\\*8.cn-shanghai.cpfs.aliyuncs.com","sharePath":"/"}
+    //   {"vpcMountTarget":"cpfs-010wn\*\*\*wy-vpc-ta\*\*\*8.cn-shanghai.cpfs.aliyuncs.com","sharePath":"/"}
     // 
     // - Other large-scale file system data sources:
     //   {"path":"/mnt"}
@@ -170,14 +170,14 @@ namespace Models
     // 
     // - On-premises NAS data source (SMB protocol):
     //   {
-    //   "mountUsername": "\\*\\*\\*\\*\\*",
-    //   "mountPassword": "\\*\\*\\*\\*\\*"
+    //   "mountUsername": "\*\*\*\*\*",
+    //   "mountPassword": "\*\*\*\*\*"
     //   }
     // 
     // - OSS protocol-compatible data source/S3 protocol-compatible data source:
     //   {
-    //   "accessKeyId": "\\*\\*\\*\\*\\*",
-    //   "accessKeySecret": "\\*\\*\\*\\*\\*"
+    //   "accessKeyId": "\*\*\*\*\*",
+    //   "accessKeySecret": "\*\*\*\*\*"
     //   }
     shared_ptr<string> credential_ {};
     // The ID of the data source.

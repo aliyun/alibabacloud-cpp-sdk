@@ -245,19 +245,17 @@ namespace Models
     // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
     shared_ptr<DescribeCrossAccountsResponseBody::CrossAccounts> crossAccounts_ {};
-    // A description of the response. Successful requests return "successful". Failed requests return an error message.
+    // The returned message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
     shared_ptr<string> message_ {};
-    // The page number for paging. Pages start from 1. Default value: 1.
+    // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+    // The number of entries to return on each page. Minimum value: 1. Maximum value: 99. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request succeeded.
-    // 
-    // - true: succeeded
-    // 
-    // - false: failed
+    // Indicates whether the request is successful. Valid values:
+    // - true: The request is successful.
+    // - false: The request failed.
     shared_ptr<bool> success_ {};
     // The total number of records.
     shared_ptr<int64_t> totalCount_ {};

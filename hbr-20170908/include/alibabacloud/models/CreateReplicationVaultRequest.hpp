@@ -112,20 +112,21 @@ namespace Models
 
 
   protected:
-    // The description of the backup vault. The description must be 0 to 255 characters in length.
+    // The description of the backup vault. The description can be 0 to 255 characters in length.
     shared_ptr<string> description_ {};
-    // The encryption type of the replication target vault. This parameter is valid only when VaultType is set to STANDARD. The encryption type must be the same as that of the source backup repository. Valid values:
-    // - **HBR_PRIVATE**: fully managed by Cloud Backup. The built-in secret key encryption method of the backup service is used.
-    // - **KMS**: uses a custom key from Alibaba Cloud Key Management Service (KMS) for encryption.
-    shared_ptr<string> encryptType_ {};
-    // The custom key or alias from Alibaba Cloud KMS. This parameter is required only when EncryptType is set to KMS.
-    shared_ptr<string> kmsKeyId_ {};
-    // The data redundancy storage method of the backup vault. Valid values:
+    // The encryption type of the replication target backup vault. This parameter is valid only when VaultType is set to STANDARD. The encryption type must be the same as that of the source backup vault. Valid values:
     // 
-    // - LRS: locally redundant storage (LRS). The data redundancy storage mechanism is used to store redundant copies of each object on multiple devices across multiple facilities within the same zone, ensuring data durability and availability in the event of hardware failure.
-    // - ZRS: zone-redundant storage (ZRS). The multi-zone mechanism is used to distribute user data across three zones in the same region. If one zone becomes unavailable, the data can still be accessed normally.
+    // - **HBR_PRIVATE**: fully managed by Cloud Backup. The built-in encryption method of Cloud Backup is used.
+    // - **KMS**: uses a custom key from Alibaba Cloud KMS for encryption.
+    shared_ptr<string> encryptType_ {};
+    // The ID or alias of the custom key in Alibaba Cloud KMS. This parameter is required only when EncryptType is set to KMS.
+    shared_ptr<string> kmsKeyId_ {};
+    // The data redundancy type of the backup vault. Valid values:
+    // 
+    // - LRS: locally redundant storage. This mechanism stores multiple replicas of each object across multiple devices in multiple facilities within the same zone to ensure data durability and availability in case of hardware failures.
+    // - ZRS: zone-redundant storage. This mechanism distributes your data across three zones in the same region. If one zone becomes unavailable, your data remains accessible.
     shared_ptr<string> redundancyType_ {};
-    // The region ID of the source vault.
+    // The ID of the region where the source vault resides.
     // 
     // This parameter is required.
     shared_ptr<string> replicationSourceRegionId_ {};
@@ -137,11 +138,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> vaultName_ {};
-    // The region ID of the backup vault.
+    // The ID of the region where the backup vault resides.
     // 
     // This parameter is required.
     shared_ptr<string> vaultRegionId_ {};
-    // The storage class of the backup vault. The value can only be **STANDARD**, which indicates standard storage.
+    // The storage class of the backup vault. Valid value: **STANDARD**, which indicates standard storage.
     shared_ptr<string> vaultStorageClass_ {};
   };
 

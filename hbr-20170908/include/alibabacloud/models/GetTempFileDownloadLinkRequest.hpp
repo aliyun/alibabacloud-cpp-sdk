@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The key that is used to download a file.
+    // The key of the file to download.
     // 
     // This parameter is required.
     shared_ptr<string> tempFileKey_ {};

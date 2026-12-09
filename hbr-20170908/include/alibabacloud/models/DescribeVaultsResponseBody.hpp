@@ -425,6 +425,7 @@ namespace Models
             DARABONBA_PTR_TO_JSON(Archive, archive_);
             DARABONBA_PTR_TO_JSON(CommonFileSystem, commonFileSystem_);
             DARABONBA_PTR_TO_JSON(CommonNas, commonNas_);
+            DARABONBA_PTR_TO_JSON(Cpfs, cpfs_);
             DARABONBA_PTR_TO_JSON(Csg, csg_);
             DARABONBA_PTR_TO_JSON(EcsFile, ecsFile_);
             DARABONBA_PTR_TO_JSON(EcsHana, ecsHana_);
@@ -442,6 +443,7 @@ namespace Models
             DARABONBA_PTR_FROM_JSON(Archive, archive_);
             DARABONBA_PTR_FROM_JSON(CommonFileSystem, commonFileSystem_);
             DARABONBA_PTR_FROM_JSON(CommonNas, commonNas_);
+            DARABONBA_PTR_FROM_JSON(Cpfs, cpfs_);
             DARABONBA_PTR_FROM_JSON(Csg, csg_);
             DARABONBA_PTR_FROM_JSON(EcsFile, ecsFile_);
             DARABONBA_PTR_FROM_JSON(EcsHana, ecsHana_);
@@ -467,9 +469,9 @@ namespace Models
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
           virtual bool empty() const override { return this->archive_ == nullptr
-        && this->commonFileSystem_ == nullptr && this->commonNas_ == nullptr && this->csg_ == nullptr && this->ecsFile_ == nullptr && this->ecsHana_ == nullptr
-        && this->isilon_ == nullptr && this->localFile_ == nullptr && this->localVm_ == nullptr && this->mySql_ == nullptr && this->nas_ == nullptr
-        && this->oracle_ == nullptr && this->oss_ == nullptr && this->ots_ == nullptr && this->sqlServer_ == nullptr; };
+        && this->commonFileSystem_ == nullptr && this->commonNas_ == nullptr && this->cpfs_ == nullptr && this->csg_ == nullptr && this->ecsFile_ == nullptr
+        && this->ecsHana_ == nullptr && this->isilon_ == nullptr && this->localFile_ == nullptr && this->localVm_ == nullptr && this->mySql_ == nullptr
+        && this->nas_ == nullptr && this->oracle_ == nullptr && this->oss_ == nullptr && this->ots_ == nullptr && this->sqlServer_ == nullptr; };
           // archive Field Functions 
           bool hasArchive() const { return this->archive_ != nullptr;};
           void deleteArchive() { this->archive_ = nullptr;};
@@ -489,6 +491,13 @@ namespace Models
           void deleteCommonNas() { this->commonNas_ = nullptr;};
           inline int32_t getCommonNas() const { DARABONBA_PTR_GET_DEFAULT(commonNas_, 0) };
           inline BackupPlanStatistics& setCommonNas(int32_t commonNas) { DARABONBA_PTR_SET_VALUE(commonNas_, commonNas) };
+
+
+          // cpfs Field Functions 
+          bool hasCpfs() const { return this->cpfs_ != nullptr;};
+          void deleteCpfs() { this->cpfs_ = nullptr;};
+          inline int32_t getCpfs() const { DARABONBA_PTR_GET_DEFAULT(cpfs_, 0) };
+          inline BackupPlanStatistics& setCpfs(int32_t cpfs) { DARABONBA_PTR_SET_VALUE(cpfs_, cpfs) };
 
 
           // csg Field Functions 
@@ -579,6 +588,7 @@ namespace Models
           shared_ptr<int32_t> archive_ {};
           shared_ptr<int32_t> commonFileSystem_ {};
           shared_ptr<int32_t> commonNas_ {};
+          shared_ptr<int32_t> cpfs_ {};
           shared_ptr<int32_t> csg_ {};
           shared_ptr<int32_t> ecsFile_ {};
           shared_ptr<int32_t> ecsHana_ {};
@@ -1073,17 +1083,19 @@ namespace Models
   protected:
     // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The returned message. The value "successful" is returned for a successful request. An error message is returned for a failed request.
+    // The response message. "successful" is returned if the request is successful, and the corresponding error message is returned if an error occurs.
     shared_ptr<string> message_ {};
     // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+    // The number of entries per page. Valid values: 1 to 99. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful. Valid values:
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
-    // The total number of backup vaults returned.
+    // The total number of backup vaults.
     shared_ptr<int32_t> totalCount_ {};
     shared_ptr<DescribeVaultsResponseBody::Vaults> vaults_ {};
   };

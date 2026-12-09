@@ -68,11 +68,11 @@ namespace Models
   protected:
     // This parameter is required only when **SourceType** is set to **OSS**. The name of the OSS bucket.
     shared_ptr<string> bucket_ {};
-    // This parameter is required only when **SourceType** is set to **NAS**. The time when the file system was created. UNIX timestamp, in seconds.
+    // This parameter is required only when **SourceType** is set to **NAS**. The creation time of the file system. The time is a UNIX timestamp in seconds.
     shared_ptr<int64_t> createTime_ {};
     // This parameter is required only when **SourceType** is set to **NAS**. The ID of the file system.
     shared_ptr<string> fileSystemId_ {};
-    // The data source type. Only free trial information of OSS backup and NAS backup can be queried.
+    // The data source type. Only free trial information for OSS backups and NAS backups is supported.
     // 
     // This parameter is required.
     shared_ptr<string> sourceType_ {};

@@ -112,30 +112,29 @@ namespace Models
 
 
   protected:
-    // The backup ID.
+    // The ID of the backup.
     shared_ptr<int64_t> backupId_ {};
-    // The ID of the SAP HANA instance.
+    // The instance ID of the SAP HANA instance.
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The database name.
+    // The name of the database.
     shared_ptr<string> databaseName_ {};
-    // The page number. Pages start from page 1. Default value: 1.
+    // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Valid values: 1 to 99. Default value: 10.\\`
+    // The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
     // The ID of the restore job.
     shared_ptr<string> restoreId_ {};
     // The status of the restore job. Valid values:
-    // 
-    // *   **RUNNING**: The job is running.
-    // *   **COMPLETE**: The job is completed.
-    // *   **PARTIAL_COMPLETE**: The job is partially completed.
-    // *   **FAILED**: The job failed.
-    // *   **CANCELED**: The job is canceled.
-    // *   **EXPIRED**: The job timed out.
+    //   - **RUNNING**: The restore job is running.
+    //   - **COMPLETE**: The restore job is successful.
+    //   - **PARTIAL_COMPLETE**: The restore job is partially successful.
+    //   - **FAILED**: The restore job failed.
+    //   - **CANCELED**: The restore job is canceled.
+    //   - **EXPIRED**: The restore job has expired.
     shared_ptr<string> restoreStatus_ {};
     // The ID of the backup vault.
     shared_ptr<string> vaultId_ {};

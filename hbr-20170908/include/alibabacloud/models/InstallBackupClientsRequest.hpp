@@ -68,17 +68,15 @@ namespace Models
 
 
   protected:
-    // The name of the RAM role that is created in the source account for cross-account backup.
+    // The name of the RAM role created in the source account for cross-account backup.
     shared_ptr<string> crossAccountRoleName_ {};
-    // The type of cross-account backup. Valid values:
-    // 
-    // - SELF_ACCOUNT: Backs up data within the current account.
-    // 
-    // - CROSS_ACCOUNT: Backs up data across accounts.
+    // The cross-account backup type. Valid values: 
+    // - SELF_ACCOUNT: backup within the current account 
+    // - CROSS_ACCOUNT: cross-account backup
     shared_ptr<string> crossAccountType_ {};
-    // The ID of the source account that is used for cross-account backup.
+    // The ID of the source account used for cross-account backup.
     shared_ptr<int64_t> crossAccountUserId_ {};
-    // The IDs of the ECS instances. You can specify a maximum of 20 instance IDs.
+    // The IDs of the ECS instances. Up to 20 instance IDs are supported.
     // 
     // This parameter is required.
     Darabonba::Json instanceIds_ {};

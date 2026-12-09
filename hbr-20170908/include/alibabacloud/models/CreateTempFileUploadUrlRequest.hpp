@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The name of the file to be uploaded.
+    // The name of the file to upload.
     // 
     // This parameter is required.
     shared_ptr<string> fileName_ {};

@@ -88,13 +88,13 @@ namespace Models
 
 
     protected:
-      // The tag key of the backup vault. Valid values of N: 1 to 20.
+      // The tag key of the vault. Valid values of N: 1 to 20.
       // 
       // - The tag key cannot start with `aliyun` or `acs:`. 
       // - The tag key cannot contain `http://` or `https://`.
       // - The tag key cannot be an empty string.
       shared_ptr<string> key_ {};
-      // The tag value of the backup vault. Valid values of N: 1 to 20.
+      // The tag value of the vault. Valid values of N: 1 to 20.
       // 
       // - The tag value cannot start with `aliyun` or `acs:`. 
       // - The tag value cannot contain `http://` or `https://`.
@@ -142,7 +142,7 @@ namespace Models
 
 
     protected:
-      // The key of the query filter.
+      // The key in the query filter.
       shared_ptr<string> key_ {};
       // The values to match in the query filter.
       shared_ptr<vector<string>> values_ {};
@@ -237,12 +237,12 @@ namespace Models
 
 
   protected:
-    // The list of backup client IDs.
+    // The IDs of the backup clients.
     shared_ptr<vector<string>> clientIds_ {};
     // The type of the backup client. Valid values:
-    // - **ECS_CLIENT**: ECS File Backup client.
+    // - **ECS_CLIENT**: ECS file backup client.
     // - **CONTAINER_CLIENT**: container backup client.
-    // - **LOCAL_CLIENT**: local NAS backup, CPFS backup, archive, or data synchronization client.
+    // - **LOCAL_CLIENT**: local NAS backup, CPFS backup, archiving, or data synchronization client.
     // 
     // This parameter is required.
     shared_ptr<string> clientType_ {};
@@ -250,21 +250,21 @@ namespace Models
     shared_ptr<string> clusterId_ {};
     // The name of the RAM role created in the source account for cross-account backup.
     shared_ptr<string> crossAccountRoleName_ {};
-    // The type of cross-account backup. Valid values: 
-    // - SELF_ACCOUNT: backup within the current account. 
+    // The cross-account backup type. Valid values: 
+    // - SELF_ACCOUNT: same-account backup. 
     // - CROSS_ACCOUNT: cross-account backup.
     shared_ptr<string> crossAccountType_ {};
     // The ID of the source account used for cross-account backup.
     shared_ptr<int64_t> crossAccountUserId_ {};
     // The query filters.
     shared_ptr<vector<DescribeBackupClientsRequest::Filters>> filters_ {};
-    // The list of ECS instance IDs.
+    // The ECS instance IDs.
     shared_ptr<vector<string>> instanceIds_ {};
     // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+    // The number of entries per page. Valid values: 1 to 99. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The tag information to return.
+    // The tag information.
     shared_ptr<vector<DescribeBackupClientsRequest::Tag>> tag_ {};
   };
 

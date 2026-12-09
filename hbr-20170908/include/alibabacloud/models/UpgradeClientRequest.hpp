@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The ID of the Cloud Backup client.
+    // The ID of the backup client.
     shared_ptr<string> clientId_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};

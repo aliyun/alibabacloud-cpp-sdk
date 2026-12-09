@@ -75,19 +75,18 @@ namespace Models
 
 
   protected:
-    // The return code. A value of 200 indicates that the request was successful.
+    // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The returned message. If the request is successful, `successful` is returned. If the request fails, an error message is returned.
+    // The return message. If the request is successful, successful is returned. If an error occurs, the corresponding error message is returned.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful. Valid values:
     // 
-    // - true: The request was successful.
-    // 
-    // - false: The request failed.
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
-    // The ID of the backup vault initialization task. Use DescribeTask to query the task status.
+    // The ID of the backup vault initialization task. You can call the DescribeTask operation to query the task status.
     shared_ptr<string> taskId_ {};
   };
 

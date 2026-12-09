@@ -371,19 +371,19 @@ namespace Models
     protected:
       // The actual amount of data written, in bytes.
       shared_ptr<int64_t> actualBytes_ {};
-      // The actual number of nodes.
+      // The actual number of items.
       shared_ptr<int64_t> actualItems_ {};
-      // The time when the backup was archived.
+      // The time when the data is archived.
       shared_ptr<int64_t> archiveTime_ {};
-      // The backup type. The value is **COMPLETE**, which indicates a full backup.
+      // The backup type. A value of **COMPLETE** indicates a full backup.
       shared_ptr<string> backupType_ {};
-      // The amount of data that has been backed up, in bytes.
+      // The amount of data backed up, in bytes.
       shared_ptr<int64_t> bytesDone_ {};
       // The total amount of data to back up, in bytes.
       shared_ptr<int64_t> bytesTotal_ {};
-      // When **SourceType** is set to **ECS_FILE** or **File**, this parameter indicates the backup client ID. In other cases, it indicates the ID of the backup data source.
+      // The ID of the backup client when the value of **SourceType** is **ECS_FILE** or **File**. In other cases, this parameter indicates the ID of the backup data source.
       shared_ptr<string> clientId_ {};
-      // The backup completion time. A UNIX timestamp, in seconds.
+      // The backup completion time. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> completeTime_ {};
       // The time when the backup point was created, in seconds.
       shared_ptr<int64_t> createTime_ {};
@@ -393,50 +393,51 @@ namespace Models
       shared_ptr<string> errorFile_ {};
       // The source paths excluded from the backup job.
       shared_ptr<string> exclude_ {};
-      // The backup expiration time.
+      // The expiration time of the backup.
       shared_ptr<int64_t> expireTime_ {};
       // The source paths included in the backup job.
       shared_ptr<string> include_ {};
       // The instance ID of the backup data source.
       shared_ptr<string> instanceId_ {};
-      // The Tablestore instance name.
+      // The name of the Tablestore instance.
       shared_ptr<string> instanceName_ {};
-      // The number of nodes that have been backed up.
+      // The number of items backed up.
       shared_ptr<int64_t> itemsDone_ {};
-      // The total number of nodes to back up.
+      // The total number of items to back up.
       shared_ptr<int64_t> itemsTotal_ {};
-      // The backup job ID.
+      // The ID of the backup job.
       shared_ptr<string> jobId_ {};
-      // The source path.
+      // The backup path.
       shared_ptr<string> path_ {};
-      // The list of source paths.
+      // The list of backup paths.
       shared_ptr<vector<string>> paths_ {};
-      // The backup plan ID.
+      // The ID of the backup plan.
       shared_ptr<string> planId_ {};
-      // The protected source data size, in bytes. When SourceType is set to ECS_FILE, this indicates the protected cloud disk capacity.
+      // The size of the protected source data, in bytes. When SourceType is set to ECS_FILE, this parameter indicates the capacity of the protected cloud disk.
       shared_ptr<int64_t> protectedDataSize_ {};
-      // The end time of the Tablestore backup job execution. A UNIX timestamp, in milliseconds.
+      // The end time of the Tablestore backup job. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> rangeEnd_ {};
-      // The start time of the Tablestore backup job execution. A UNIX timestamp, in milliseconds.
+      // The start time of the Tablestore backup job. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> rangeStart_ {};
       // The retention period of the backup, in days.
       shared_ptr<int64_t> retention_ {};
       // The hash value of the backup point.
       shared_ptr<string> snapshotHash_ {};
-      // The backup point ID.
+      // The ID of the backup point.
       shared_ptr<string> snapshotId_ {};
       // The data source type. Valid values:
       // 
-      // - **ECS_FILE**: ECS file backup
-      // - **File**: On-premises file backup
-      // - **OSS**: OSS backup
-      // - **NAS**: Alibaba Cloud NAS backup
-      // - **COMMON_NAS**: On-premises NAS backup
-      // - **CONTAINER**: Container backup
-      // - **OTS_TABLE**: Tablestore backup
-      // - **COMMON_FILE_SYSTEM**: CPFS backup
+      // - **ECS_FILE**: ECS file backup.
+      // - **File**: On-premises file backup.
+      // - **OSS**: OSS backup.
+      // - **NAS**: Alibaba Cloud NAS backup.
+      // - **COMMON_NAS**: On-premises NAS backup.
+      // - **CONTAINER**: Container backup.
+      // - **OTS_TABLE**: Tablestore backup.
+      // - **COMMON_FILE_SYSTEM**: Agent-based CPFS backup.
+      // - **CPFS**: Agentless CPFS backup.
       shared_ptr<string> sourceType_ {};
-      // The backup point status.
+      // The status of the backup point.
       shared_ptr<string> status_ {};
       // The storage class.
       shared_ptr<string> storageClass_ {};
@@ -510,20 +511,20 @@ namespace Models
   protected:
     // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The maximum number of results returned.
+    // The maximum number of returned results.
     shared_ptr<int32_t> maxResults_ {};
-    // The return message. The value "successful" is returned for successful requests. An error message is returned for failed requests.
+    // The returned message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
     shared_ptr<string> message_ {};
-    // The token for the next page. An empty NextToken indicates that no more pages are available.
+    // The token for the next page. If NextToken is empty, no more pages exist.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The list of backup points.
     shared_ptr<vector<ListSnapshotsResponseBody::Snapshots>> snapshots_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful. Valid values:
     // 
-    // - true: The request was successful.
-    // - false: The request failed.
+    // - true: The request is successful.
+    // - false: The request fails.
     shared_ptr<bool> success_ {};
     // The total number of records.
     shared_ptr<int32_t> totalCount_ {};

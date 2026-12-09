@@ -167,36 +167,36 @@ namespace Models
 
 
   protected:
-    // The alert settings. Valid value: INHERITED, which indicates that the Cloud Backup client sends alert notifications by using the same method configured for the backup vault.
+    // The alert settings. Valid values:
+    // - INHERITED: Uses the same alert method as the backup vault.
     shared_ptr<string> alertSetting_ {};
-    // The name of the Resource Access Management (RAM) role that is created within the source Alibaba Cloud account and assigned to the current Alibaba Cloud account to authorize the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.
+    // The name of the RAM role created in the source account for cross-account backup managed by the current account.
     shared_ptr<string> crossAccountRoleName_ {};
-    // The backup type. Valid values:
-    // 
-    // - **SELF_ACCOUNT**: Data is backed up within the same Alibaba Cloud account.
-    // - **CROSS_ACCOUNT**: Data is backed up across Alibaba Cloud accounts.
+    // The cross-account backup type. Valid values:
+    // - **SELF_ACCOUNT**: Backs up resources within the current account.
+    // - **CROSS_ACCOUNT**: Backs up resources across accounts.
     shared_ptr<string> crossAccountType_ {};
-    // The ID of the source Alibaba Cloud account that authorizes the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.
+    // The ID of the source account for cross-account backup managed by the current account.
     shared_ptr<int64_t> crossAccountUserId_ {};
-    // The IDs of the ECS instances that host the SAP HANA instance to be registered. Cloud Backup installs backup clients on the specified ECS instances.
+    // The instance IDs of all nodes of the HANA system to be registered. Cloud Backup installs backup clients on these nodes.
     shared_ptr<string> ecsInstanceId_ {};
     // The name of the SAP HANA instance.
     shared_ptr<string> hanaName_ {};
-    // The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
+    // The private or internal IP address of the primary node of the SAP HANA instance.
     shared_ptr<string> host_ {};
-    // The instance number of the SAP HANA system.
+    // The instance number specified when SAP HANA is installed.
     shared_ptr<int32_t> instanceNumber_ {};
-    // The password that is used to connect with the SAP HANA database.
+    // The password used to connect to the SAP HANA instance.
     shared_ptr<string> password_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // The security identifier (SID) of the SAP HANA database. For more information, see [How to find sid user and instance number of HANA db?](https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?spm=a2c4g.11186623.0.0.55c34b4ftZeXNK).
+    // The system ID (SID) of the SAP HANA database. For more information, see [How to find SID](https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?spm=a2c4g.11186623.0.0.55c34b4ftZeXNK).
     shared_ptr<string> sid_ {};
-    // Specifies whether to connect with the SAP HANA database over Secure Sockets Layer (SSL).
+    // Specifies whether to enable SSL connections to securely connect to the database.
     shared_ptr<bool> useSsl_ {};
     // The username of the SYSTEMDB database.
     shared_ptr<string> userName_ {};
-    // Specifies whether to verify the SSL certificate of the SAP HANA database.
+    // Specifies whether to validate the SSL certificate of the database server.
     shared_ptr<bool> validateCertificate_ {};
     // The ID of the backup vault.
     // 

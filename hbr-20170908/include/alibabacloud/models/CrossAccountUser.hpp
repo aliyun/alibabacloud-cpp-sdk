@@ -57,8 +57,11 @@ namespace Models
 
 
   protected:
+    // The name of the RAM role created in the resource account to be backed up.
     shared_ptr<string> crossAccountRoleName_ {};
+    // The account association type used to distinguish between the current account and the cross-account.
     shared_ptr<string> crossAccountType_ {};
+    // The Alibaba Cloud account ID of the resource account to be backed up.
     shared_ptr<int64_t> crossAccountUserId_ {};
   };
 

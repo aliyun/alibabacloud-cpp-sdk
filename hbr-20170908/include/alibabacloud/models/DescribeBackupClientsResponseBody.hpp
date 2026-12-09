@@ -137,13 +137,13 @@ namespace Models
 
 
       protected:
-        // The tag key of the backup vault. Valid values of N: 1 to 20.
+        // The tag key of the vault. Valid values of N: 1 to 20.
         // 
         // - The tag key cannot start with `aliyun` or `acs:`. 
         // - The tag key cannot contain `http://` or `https://`.
         // - The tag key cannot be an empty string.
         shared_ptr<string> key_ {};
-        // The tag value of the backup vault. Valid values of N: 1 to 20.
+        // The tag value of the vault. Valid values of N: 1 to 20.
         // 
         // - The tag value cannot start with `aliyun` or `acs:`. 
         // - The tag value cannot contain `http://` or `https://`.
@@ -271,23 +271,23 @@ namespace Models
 
 
       protected:
-        // Specifies whether to send alerts for partially completed jobs. This setting applies only to File Backup and ECS File Backup Essential Edition.
+        // Indicates whether to trigger an alert for partially completed jobs. This parameter takes effect only for local file backup and ECS File Backup Standard Edition.
         shared_ptr<bool> alertOnPartialComplete_ {};
-        // The type of the data plane endpoint. Valid values:
+        // The type of the data plane access point. Valid values:
         // 
-        // - **PUBLIC**: public network.
-        // - **VPC**: VPC network.
-        // - **CLASSIC**: classic network.
+        // - **PUBLIC**: public network
+        // - **VPC**: VPC
+        // - **CLASSIC**: classic network
         shared_ptr<string> dataNetworkType_ {};
-        // The data plane proxy setting. Valid values:
+        // The data plane proxy settings. Valid values:
         // 
-        // - **DISABLE**: No proxy is used.
-        // - **USE_CONTROL_PROXY** (default): The same configuration as the control plane is used.
-        // - **CUSTOM**: A custom configuration is used (HTTP protocol).
+        // - **DISABLE**: no proxy
+        // - **USE_CONTROL_PROXY** (default): same as the control plane configuration
+        // - **CUSTOM**: custom configuration (HTTP protocol)
         shared_ptr<string> dataProxySetting_ {};
         // The number of CPU cores used by a single backup job. A value of 0 indicates no limit.
         shared_ptr<string> maxCpuCore_ {};
-        // The maximum memory that the client can use. Unit: bytes. Only versions 2.13.0 and later are supported.
+        // The maximum memory that the client can use. Unit: bytes. This parameter is supported only in version 2.13.0 and later.
         shared_ptr<int64_t> maxMemory_ {};
         // The number of concurrent workers for a single backup job. A value of 0 indicates no limit.
         shared_ptr<string> maxWorker_ {};
@@ -299,10 +299,9 @@ namespace Models
         shared_ptr<int32_t> proxyPort_ {};
         // The username of the custom data plane proxy server.
         shared_ptr<string> proxyUser_ {};
-        // Indicates whether HTTPS is used to transmit data plane data.
-        // 
-        // - true: HTTPS is used for transmission.
-        // - false: HTTP is used for transmission.
+        // Indicates whether to use HTTPS to transmit data plane data. Valid values:
+        // - true: HTTPS is used.
+        // - false: HTTP is used.
         shared_ptr<string> useHttps_ {};
       };
 
@@ -449,67 +448,66 @@ namespace Models
 
 
     protected:
-      // Indicates whether the client is a hardware monitoring appliance client.
-      // 
-      // - true: The client is a hardware monitoring appliance client.
-      // - false: The client is not a hardware monitoring appliance client.
+      // Indicates whether the client is a hardware monitoring all-in-one client. Valid values:
+      // - true: The client is a hardware monitoring all-in-one client.
+      // - false: The client is not a hardware monitoring all-in-one client.
       shared_ptr<bool> appliance_ {};
-      // This parameter is valid only when **ClientType** is set to **ECS_CLIENT**. The system architecture of the backup client. Valid values:
+      // The system architecture of the backup client. This parameter is valid only when **ClientType** is set to **ECS_CLIENT**. Valid values:
       // * **amd64**
       // * **386**
       shared_ptr<string> archType_ {};
       // The protection status of the backup client. Valid values:
-      // * **UNPROTECTED**: The server is not protected.
-      // * **PROTECTED**: The server is protected.
+      // * **UNPROTECTED**: unprotected
+      // * **PROTECTED**: protected
       shared_ptr<string> backupStatus_ {};
       // The ID of the backup client.
       shared_ptr<string> clientId_ {};
-      // The type of the backup client. The value **ECS_CLIENT** indicates an ECS File Backup client.
+      // The type of the backup client. A value of **ECS_CLIENT** indicates an ECS file backup client.
       shared_ptr<string> clientType_ {};
       // The version number of the backup client.
       shared_ptr<string> clientVersion_ {};
-      // The time when the backup client was created. This value is a UNIX timestamp. Unit: seconds.
+      // The time when the backup client was created. The time is a UNIX timestamp. Unit: seconds.
       shared_ptr<int64_t> createdTime_ {};
-      // The hostname of the backup client.
+      // The hostname of the host where the backup client resides.
       shared_ptr<string> hostname_ {};
       // The instance ID.
       // 
-      // - If the client type is ECS File Backup client, this parameter indicates the ECS instance ID.
+      // - If the client type is ECS file backup client, this parameter indicates the ECS instance ID.
       // - If the client type is local file backup client, this parameter indicates the hardware fingerprint generated based on system information.
       shared_ptr<string> instanceId_ {};
-      // This parameter is valid only when **ClientType** is set to **ECS_CLIENT**. The name of the ECS instance.
+      // The name of the ECS instance. This parameter is valid only when **ClientType** is set to **ECS_CLIENT**.
       shared_ptr<string> instanceName_ {};
-      // The time of the last heartbeat of the backup client. This value is a UNIX timestamp. Unit: seconds.
+      // The last heartbeat time of the backup client. The time is a UNIX timestamp. Unit: seconds.
       shared_ptr<int64_t> lastHeartBeatTime_ {};
       // The latest version number of the backup client.
       shared_ptr<string> maxClientVersion_ {};
-      // This parameter is valid only when **ClientType** is set to **ECS_CLIENT**. The operating system type of the client. Valid values:
+      // The operating system type of the client. This parameter is valid only when **ClientType** is set to **ECS_CLIENT**. Valid values:
       // * **windows**
       // * **linux**
       shared_ptr<string> osType_ {};
-      // This parameter is valid only when **ClientType** is set to **ECS_CLIENT**. The internal IP address of the ECS instance.
+      // The internal IP address of the ECS instance. This parameter is valid only when **ClientType** is set to **ECS_CLIENT**.
       shared_ptr<string> privateIpV4_ {};
       // The configuration information of the backup client.
       shared_ptr<Clients::Settings> settings_ {};
       // The status of the backup client. Valid values:
-      // * **REGISTERED**: The client is registered.
-      // * **ACTIVATED**: The client is activated.
-      // * **DEACTIVATED**: The client activation has expired.
-      // * **INSTALLING**: The client is being installed.
-      // * **INSTALL_FAILED**: The client installation failed.
-      // * **NOT_INSTALLED**: The client is not installed.
-      // * **UPGRADING**: The client is being upgraded.
-      // * **UPGRADE_FAILED**: The client upgrade failed.
-      // * **UNINSTALLING**: The client is being uninstalled.
-      // * **UNINSTALL_FAILED**: The client uninstallation failed.
-      // * **STOPPED**: The client service is stopped.
-      // * **UNKNOWN**: The client is disconnected.
+      // * **REGISTERED**: registered
+      // * **ACTIVATED**: activated
+      // * **DEACTIVATED**: deactivated
+      // * **INSTALLING**: installing
+      // * **INSTALL_FAILED**: installation failed
+      // * **NOT_INSTALLED**: not installed
+      // * **UPGRADING**: upgrading
+      // * **UPGRADE_FAILED**: upgrade failed
+      // * **UNINSTALLING**: uninstalling
+      // * **UNINSTALL_FAILED**: uninstallation failed
+      // * **STOPPED**: client service stopped
+      // * **UNKNOWN**: client disconnected
       shared_ptr<string> status_ {};
       // The tag information.
       shared_ptr<vector<Clients::Tags>> tags_ {};
-      // The time when the backup client was last updated. This value is a UNIX timestamp. Unit: seconds.
+      // The time when the backup client was updated. The time is a UNIX timestamp. Unit: seconds.
       shared_ptr<int64_t> updatedTime_ {};
-      // This parameter is valid only when **ClientType** is set to **ECS_CLIENT**. The zone ID.
+      // The region. This parameter is valid only when **ClientType** is set to **ECS_CLIENT**.
       shared_ptr<string> zoneId_ {};
     };
 
@@ -575,24 +573,23 @@ namespace Models
 
 
   protected:
-    // The list of backup clients.
+    // The backup clients.
     shared_ptr<vector<DescribeBackupClientsResponseBody::Clients>> clients_ {};
-    // The response code. 200 indicates success.
+    // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The returned message. The value "successful" is returned for successful requests. An error message is returned for failed requests.
+    // The return message. If the request is successful, "successful" is returned. If the request fails, an error message is returned.
     shared_ptr<string> message_ {};
     // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+    // The number of entries per page. Valid values: 1 to 99. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
-    // 
-    // - true: The request was successful.
-    // - false: The request failed.
+    // Indicates whether the request is successful. Valid values:
+    // - true: The request is successful.
+    // - false: The request fails.
     shared_ptr<bool> success_ {};
-    // The total number of backup clients that meet the specified conditions.
+    // The total number of backup clients that meet the query conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

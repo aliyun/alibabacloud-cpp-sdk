@@ -68,7 +68,7 @@ namespace Models
   protected:
     // The response code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The response message. If the call is successful, \\`successful\\` is returned. If the call fails, an error message is returned.
+    // The response message. If the call is successful, \`successful\` is returned. If the call fails, an error message is returned.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

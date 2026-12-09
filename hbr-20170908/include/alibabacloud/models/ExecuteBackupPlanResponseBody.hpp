@@ -79,14 +79,13 @@ namespace Models
     shared_ptr<string> code_ {};
     // The ID of the backup job.
     shared_ptr<string> jobId_ {};
-    // The returned message. If the request is successful, \\`successful\\` is returned. If the request fails, an error message is returned.
+    // The returned message. successful is returned for successful requests, and the corresponding error message is returned for failed requests.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful. Valid values:
     // 
     // - true: successful
-    // 
     // - false: failed
     shared_ptr<bool> success_ {};
   };

@@ -59,7 +59,7 @@ namespace Models
   protected:
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // The token.
+    // The token content.
     shared_ptr<string> token_ {};
     // The ID of the backup vault.
     shared_ptr<string> vaultId_ {};

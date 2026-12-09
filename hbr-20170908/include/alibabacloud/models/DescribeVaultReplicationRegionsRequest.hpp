@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // This parameter is deprecated.
+    // **[Deprecated]**
     shared_ptr<string> token_ {};
-    // This parameter is deprecated.
+    // **[Deprecated]**
     shared_ptr<string> vaultId_ {};
   };
 

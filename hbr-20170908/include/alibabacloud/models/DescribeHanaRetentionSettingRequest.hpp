@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The ID of the SAP HANA instance.
+    // The SAP HANA instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The database name.
+    // The name of the database.
     shared_ptr<string> databaseName_ {};
     // The ID of the backup vault.
     // 

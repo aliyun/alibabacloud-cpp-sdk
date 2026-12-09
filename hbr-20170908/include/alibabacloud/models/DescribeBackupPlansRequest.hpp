@@ -79,6 +79,14 @@ namespace Models
 
     protected:
       // The key of the query filter. Valid values:
+      // 
+      // - **regionId**: The region ID.
+      // - **planId**: The plan ID.
+      // - **sourceType**: The backup source type.
+      // - **vaultId**: The vault ID.
+      // - **instanceName**: The instance name.
+      // - **instanceId**: The instance ID.
+      // - **planName**: The plan name.
       shared_ptr<string> key_ {};
       // The values to match in the query filter.
       shared_ptr<vector<string>> values_ {};
@@ -128,11 +136,18 @@ namespace Models
     shared_ptr<string> edition_ {};
     // The query filters.
     shared_ptr<vector<DescribeBackupPlansRequest::Filters>> filters_ {};
-    // The page number. Pages start from 1. Default value: 1.
+    // The number of the page to return. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+    // The number of entries to return on each page. Minimum value: 1. Maximum value: 99. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The type of the data source. Valid values:
+    // The data source type. Valid values:
+    // 
+    // - **ECS_FILE**: ECS files.
+    // - **OSS**: Alibaba Cloud OSS.
+    // - **NAS**: Alibaba Cloud NAS.
+    // - **OTS**: Alibaba Cloud Tablestore.
+    // - **UDM_ECS**: Alibaba Cloud ECS instances.
+    // - **SYNC**: Data synchronization.
     shared_ptr<string> sourceType_ {};
   };
 

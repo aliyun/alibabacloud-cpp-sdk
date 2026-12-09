@@ -57,19 +57,19 @@ namespace Models
 
 
   protected:
-    // The ID of the new resource group. You can view the available resource groups in the Resource Management console.
+    // The ID of the new resource group. You can view available resource groups in the Resource Group console.
     // 
     // This parameter is required.
     shared_ptr<string> newResourceGroupId_ {};
-    // The ID of the resource. The value of this parameter varies with the resource type. For example, if the ResourceType parameter is set to vault, the ResourceId parameter specifies the ID of the backup vault.
+    // The ID of the resource. For example, if ResourceType is set to vault, ResourceId refers to the ID of the backup vault.
     // 
     // This parameter is required.
     shared_ptr<string> resourceId_ {};
     // The resource type. Valid values:
     // 
-    // *   **vault**: backup vault
-    // *   **client**: backup client
-    // *   **hanainstance**: SAP HANA instance
+    // - **vault**: backup vault
+    // - **client**: backup client
+    // - **hanainstance**: SAP HANA instance
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};

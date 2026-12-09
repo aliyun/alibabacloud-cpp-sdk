@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The list of policy bindings.
+    // The policy binding list.
     shared_ptr<string> policyBindingListShrink_ {};
     // The policy ID.
     shared_ptr<string> policyId_ {};

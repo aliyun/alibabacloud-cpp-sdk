@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the Cloud Backup client.
+    // The client ID.
     // 
     // This parameter is required.
     shared_ptr<string> clientId_ {};

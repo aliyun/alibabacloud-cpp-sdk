@@ -111,17 +111,16 @@ namespace Models
 
 
   protected:
-    // The HTTP status code. The status code 200 indicates that the call is successful.
+    // The return code. 200 indicates success.
     shared_ptr<string> code_ {};
-    // The message that is returned. If the call is successful, "successful" is returned. If the call fails, an error message is returned.
+    // The return message. successful is returned if the request is successful, and a specific error message is returned if an error occurs.
     shared_ptr<string> message_ {};
     shared_ptr<DescribeVaultReplicationRegionsResponseBody::Regions> regions_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call is successful.
-    // 
-    // *   true: The call is successful.
-    // *   false: The call fails.
+    // Indicates whether the request is successful. Valid values:
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

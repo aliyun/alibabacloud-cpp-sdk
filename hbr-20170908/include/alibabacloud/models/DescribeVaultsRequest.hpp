@@ -88,9 +88,9 @@ namespace Models
 
 
     protected:
-      // The key of the tag.
+      // The tag key.
       shared_ptr<string> key_ {};
-      // The value of the tag.
+      // The tag value.
       shared_ptr<string> value_ {};
     };
 
@@ -179,30 +179,31 @@ namespace Models
   protected:
     // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+    // The number of entries per page. Valid values: 1 to 99. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
     // Specifies whether to query replication target vaults.
     shared_ptr<bool> replication_ {};
-    // The resource group ID.
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
     // The status of the backup vault. Valid values:
-    // 
-    // - **UNKNOWN**: unknown
-    // - **INITIALIZING**: initializing
-    // - **CREATED**: created
-    // - **ERROR**: error
+    // - **UNKNOWN**: Unknown.
+    // - **INITIALIZING**: Initializing.
+    // - **CREATED**: Created.
+    // - **ERROR**: Error.
     shared_ptr<string> status_ {};
-    // The tag information. A maximum of 20 tags are supported.
+    // The tags. You can specify up to 20 tags.
     shared_ptr<vector<DescribeVaultsRequest::Tag>> tag_ {};
-    // The backup vault ID.
+    // The ID of the backup vault.
     shared_ptr<string> vaultId_ {};
     // The name of the backup vault. The name must be 1 to 64 characters in length.
     shared_ptr<string> vaultName_ {};
-    // The ID of the account to which the backup vault belongs.
+    // The ID of the Alibaba Cloud account to which the backup vault belongs.
     shared_ptr<int64_t> vaultOwnerId_ {};
-    // The region ID of the backup vault.
+    // The ID of the region where the backup vault resides.
     shared_ptr<string> vaultRegionId_ {};
-    // The type of the backup vault. Valid values.
+    // The type of the backup vault. Valid values:
+    // - **STANDARD**: standard vault, which can be used for ECS File Backup Standard Edition, OSS backup, and NAS backup.
+    // - **OTS_BACKUP**: Tablestore vault, which can only be used for Tablestore backup. Tablestore requires this type of vault.
     shared_ptr<string> vaultType_ {};
   };
 

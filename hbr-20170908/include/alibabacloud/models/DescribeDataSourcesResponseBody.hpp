@@ -231,47 +231,45 @@ namespace Models
 
 
     protected:
-      // The client group ID used to access the data source.
+      // The ID of the client group used to access the data source.
       shared_ptr<string> clusterId_ {};
       // The connection information of the data source, which describes how to access the data source.
       shared_ptr<string> connectionInfo_ {};
-      // The time when the data source was created. UNIX timestamp in seconds.
+      // The creation time.
       shared_ptr<int64_t> createdTime_ {};
-      // The data source ID.
+      // The ID of the data source.
       shared_ptr<string> dataSourceId_ {};
-      // The data source name.
+      // The name of the data source.
       shared_ptr<string> dataSourceName_ {};
-      // The data source type.
+      // The type of the data source.
       shared_ptr<string> dataSourceType_ {};
-      // The paths excluded from analysis. Archiving feature only.
+      // The filter that specifies the files to exclude. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
       shared_ptr<string> exclude_ {};
-      // The paths included in the analysis. Archiving feature only.
+      // The filter that specifies the files to include. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
       shared_ptr<string> include_ {};
-      // Whether the index is available. Archiving feature only.
+      // Indicates whether the index is available. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
       shared_ptr<bool> indexAvailable_ {};
       // The index level. Valid values:
       // 
       // - OFF: No index is created.
-      // 
-      // - META: A metadata index is created.
-      // 
-      // - ALL: A full-text index is created. This value is deprecated.
+      // - META: Metadata index.
+      // - ALL: Full-text index. **[Deprecated]**
       shared_ptr<string> indexLevel_ {};
-      // The time when the index was last updated. UNIX timestamp in seconds. Archiving feature only.
+      // The index update time. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
       shared_ptr<bool> indexUpdateTime_ {};
-      // Whether an index is being built. Archiving feature only.
+      // Indicates whether an index is being created. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
       shared_ptr<bool> indexing_ {};
-      // The analysis options. Archiving feature only.
+      // The data source analysis options. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
       shared_ptr<string> options_ {};
-      // The analysis paths. Archiving feature only.
+      // The list of paths for data source analysis. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
       shared_ptr<vector<string>> paths_ {};
-      // The analysis plan ID. Archiving feature only.
+      // The ID of the analysis plan. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
       shared_ptr<string> planId_ {};
-      // The analysis schedule. Archiving feature only. Format: `I|{startTime}|{interval}`. `{startTime}` is the start time as a UNIX timestamp in seconds. `{interval}` is the execution interval in ISO 8601 format. Example: PT1H for one hour, P1D for one day.
+      // The execution cycle. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios. Format: I{startTime}{interval}. This indicates that a task is executed every {interval} starting from {startTime}. startTime: the start time, which is a UNIX timestamp in seconds. interval: an ISO 8601 time interval. For example, PT1H indicates an interval of one hour, and P1D indicates an interval of one day.
       shared_ptr<string> schedule_ {};
-      // The rate limit configuration. Archiving feature only.
+      // The throttling limit. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
       shared_ptr<string> speedLimit_ {};
-      // The time when the data source was last updated. UNIX timestamp in seconds.
+      // The update time.
       shared_ptr<int64_t> updatedTime_ {};
     };
 
@@ -337,25 +335,24 @@ namespace Models
 
 
   protected:
-    // The HTTP status code. A value of 200 indicates success.
+    // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The data sources.
+    // The list of data sources.
     shared_ptr<vector<DescribeDataSourcesResponseBody::DataSources>> dataSources_ {};
-    // The response message. The value is "successful" if the request was successful, or an error message if the request failed.
+    // The message returned. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
     shared_ptr<string> message_ {};
-    // The page number. Pages start from page 1. Default value: 1.
+    // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The page size. Valid values: 1 to 99. Default value: 10.
+    // The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
+    // Indicates whether the request is successful. Valid values:
     // 
-    // - true: The request was successful.
-    // 
-    // - false: The request failed.
+    // - true: The request is successful.
+    // - false: The request fails.
     shared_ptr<bool> success_ {};
-    // The total number of returned data sources.
+    // The total number of data sources.
     shared_ptr<int64_t> totalCount_ {};
   };
 

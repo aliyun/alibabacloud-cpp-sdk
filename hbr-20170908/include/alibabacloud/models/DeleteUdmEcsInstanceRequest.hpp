@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the ECS instance.
+    // The ECS instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};

@@ -172,8 +172,8 @@ namespace Models
           // The tag key.
           shared_ptr<string> key_ {};
           // The tag matching rule. Valid values:
-          // - **EQUAL**: matches both the tag key and the tag value.
-          // - **NOT**: matches the tag key but not the tag value.
+          // - **EQUAL**: matches both the tag key and the tag value
+          // - **NOT**: matches the tag key but not the tag value
           shared_ptr<string> operator_ {};
           // The tag value. An empty value indicates any value.
           shared_ptr<string> value_ {};
@@ -227,13 +227,13 @@ namespace Models
 
         protected:
           // The type of the special retention rule. Valid values:
-          // - **WEEKLY**: weekly backup.
-          // - **MONTHLY**: monthly backup.
-          // - **YEARLY**: yearly backup.
+          // - **WEEKLY**: weekly backup
+          // - **MONTHLY**: monthly backup
+          // - **YEARLY**: yearly backup
           shared_ptr<string> advancedRetentionType_ {};
-          // The special retention period of the backup. Minimum value: 1. Unit: days.
+          // The special retention period for the backup. The minimum value is 1, in days.
           shared_ptr<int64_t> retention_ {};
-          // The backup to which the rule applies. Currently, only the first backup is supported. The value is 1.
+          // The sequence number of the backup to which the rule applies. Currently, only the first backup is supported. Set the value to 1.
           shared_ptr<int64_t> whichSnapshot_ {};
         };
 
@@ -309,8 +309,11 @@ namespace Models
 
 
           protected:
+            // The name of the RAM role created in the account whose resources need to be backed up.
             shared_ptr<string> crossAccountRoleName_ {};
+            // The account association type, which is used to distinguish between the current account and cross-account scenarios.
             shared_ptr<string> crossAccountType_ {};
+            // The Alibaba Cloud account ID of the account whose resources need to be backed up.
             shared_ptr<int64_t> crossAccountUserId_ {};
           };
 
@@ -349,16 +352,19 @@ namespace Models
 
 
         protected:
+          // The scope of accounts to which the policy applies.
           shared_ptr<string> accountScope_ {};
+          // The list of account information in the data source filtering conditions.
           shared_ptr<vector<DataSourceFilters::Accounts>> accounts_ {};
-          // Deprecated.
+          // **[Deprecated]**
           shared_ptr<vector<string>> dataSourceIds_ {};
           // The data source type. Valid values:
-          // - **UDM_ECS**: ECS instance backup.
-          // - **OSS**: OSS backup.
-          // - **NAS**: Alibaba Cloud NAS backup.
-          // - **ECS_FILE**: ECS File Backup Essential Edition.
-          // - **OTS**: Tablestore backup.
+          // - **UDM_ECS**: ECS instance backup
+          // - **OSS**: OSS backup
+          // - **NAS**: NAS backup
+          // - **ECS_FILE**: ECS File Backup Standard Edition
+          // - **OTS**: Tablestore backup
+          // - **CPFS**: agentless CPFS backup
           shared_ptr<string> sourceType_ {};
         };
 
@@ -464,41 +470,41 @@ namespace Models
 
 
       protected:
-        // This parameter is required only when **RuleType** is set to **TRANSITION**. The number of days after which the backup is converted to archive storage. Unit: days.
+        // The period after which backups are archived. This parameter is required only when **RuleType** is set to **TRANSITION**. Unit: days.
         shared_ptr<int64_t> archiveDays_ {};
-        // This parameter is required only when **RuleType** is set to **BACKUP**. The backup type. The value is **COMPLETE**, which indicates a full backup.
+        // The backup type. This parameter is required only when **RuleType** is set to **BACKUP**. Set the value to **COMPLETE**, which indicates full backup.
         shared_ptr<string> backupType_ {};
-        // This parameter is required only when **RuleType** is set to **TAG**. The data source filter rules.
+        // The data source filtering rules. This parameter is required only when **RuleType** is set to **TAG**.
         shared_ptr<vector<Rules::DataSourceFilters>> dataSourceFilters_ {};
-        // This parameter is valid only when **PolicyType** is set to **UDM_ECS_ONLY**. Specifies whether to enable backup locking.
+        // Specifies whether to enable backup locking. This field is valid only when **PolicyType** is set to **UDM_ECS_ONLY**.
         shared_ptr<bool> immutable_ {};
         // Specifies whether to retain at least one backup version. Valid values:
-        // - **0**: Do not retain.
-        // - **1**: Retain.
+        // - **0**: no
+        // - **1**: yes
         shared_ptr<int64_t> keepLatestSnapshots_ {};
-        // This parameter is required only when **RuleType** is set to **REPLICATION**. The destination region ID for replication.
+        // The ID of the destination region for replication. This parameter is required only when **RuleType** is set to **REPLICATION**.
         shared_ptr<string> replicationRegionId_ {};
-        // This parameter is required only when **RuleType** is set to **TRANSITION** or **REPLICATION**.
-        // - **RuleType** is set to **TRANSITION**: the retention period of the backup. Minimum value: 1. Unit: days.
-        // - **RuleType** is set to **REPLICATION**: the retention period of the geo-redundancy backup. Minimum value: 1. Unit: days.
+        // The retention period. This parameter is required only when **RuleType** is set to **TRANSITION** or **REPLICATION**.
+        // - If **RuleType** is set to **TRANSITION**, this parameter specifies the backup retention period. The minimum value is 1, in days.
+        // - If **RuleType** is set to **REPLICATION**, this parameter specifies the geo-redundancy retention period. The minimum value is 1, in days.
         shared_ptr<int64_t> retention_ {};
-        // This parameter is required only when **RuleType** is set to **TRANSITION**. The list of special retention rules.
+        // The list of special retention rules. This parameter is required only when **RuleType** is set to **TRANSITION**.
         shared_ptr<vector<Rules::RetentionRules>> retentionRules_ {};
-        // The rule ID.
+        // The ID of the rule.
         shared_ptr<string> ruleId_ {};
-        // The rule type. Each policy must have at least one **BACKUP** rule and exactly one **TRANSITION** rule. Valid values:
-        // - **BACKUP**: backup rule.
-        // - **TRANSITION**: lifecycle rule.
-        // - **REPLICATION**: replication rule.
+        // The type of the rule. Each policy must have at least one **BACKUP** rule and exactly one **TRANSITION** rule. Valid values:
+        // - **BACKUP**: backup rule
+        // - **TRANSITION**: lifecycle rule
+        // - **REPLICATION**: replication rule
         shared_ptr<string> ruleType_ {};
-        // This parameter is required only when **RuleType** is set to **BACKUP**. The backup schedule. Optional format: `I|{startTime}|{interval}`. This indicates that a backup job is executed at every {interval} starting from {startTime}. Backup jobs for past time periods are not compensated. If the previous backup job is not completed, the next backup job is not triggered. For example, `I|1631685600|P1D` indicates that a backup is performed once a day starting from 2021-09-15 14:00:00.
+        // The backup schedule. This parameter is required only when **RuleType** is set to **BACKUP**. Format: `I|{startTime}|{interval}`. This indicates that a backup job is executed at an interval of {interval} starting from {startTime}. Missed backup jobs are not compensated. If the previous backup job is not completed, the next backup job is not triggered. For example, `I|1631685600|P1D` indicates that a backup is performed every day starting from 14:00:00 on September 15, 2021.
         // 
-        // * startTime: the start time of the backup. UNIX timestamp, in seconds.
-        // * interval: the ISO 8601 time interval. For example, PT1H indicates an interval of one hour. P1D indicates an interval of one day.
+        // * startTime: the start time of the backup. The value is a UNIX timestamp in seconds.
+        // * interval: the ISO 8601 time interval. For example, PT1H indicates an interval of one hour, and P1D indicates an interval of one day.
         shared_ptr<string> schedule_ {};
-        // This parameter is required only when **RuleType** is set to **TAG**. The resource tag filter rules.
+        // The resource tag filtering rules. This parameter is required only when **RuleType** is set to **TAG**.
         shared_ptr<vector<Rules::TagFilters>> tagFilters_ {};
-        // This parameter is required only when RuleType is set to BACKUP. The backup vault ID.
+        // The ID of the backup vault. This parameter is required only when RuleType is set to BACKUP.
         shared_ptr<string> vaultId_ {};
       };
 
@@ -573,23 +579,23 @@ namespace Models
     protected:
       // The user business status.
       shared_ptr<string> businessStatus_ {};
-      // The creation time. UNIX timestamp, in seconds.
+      // The creation time. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> createdTime_ {};
       // The number of data sources bound to the policy.
       shared_ptr<int64_t> policyBindingCount_ {};
-      // The policy description.
+      // The description of the policy.
       shared_ptr<string> policyDescription_ {};
-      // The policy ID.
+      // The ID of the policy.
       shared_ptr<string> policyId_ {};
-      // The policy name.
+      // The Policy Name.
       shared_ptr<string> policyName_ {};
       // The policy type. Valid values:
-      // - **STANDARD**: general backup policy. Supports backing up data sources other than ECS instance backup.
-      // - **UDM_ECS_ONLY**: ECS instance backup policy. Supports backing up only ECS instances.
+      // - **STANDARD**: general backup policy, which supports backing up data sources other than ECS instances
+      // - **UDM_ECS_ONLY**: ECS instance backup policy, which supports backing up only ECS instances
       shared_ptr<string> policyType_ {};
       // The list of policy rules.
       shared_ptr<vector<Policies::Rules>> rules_ {};
-      // The update time. UNIX timestamp, in seconds.
+      // The update time. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> updatedTime_ {};
     };
 
@@ -655,26 +661,26 @@ namespace Models
 
 
   protected:
-    // The response code. 200 indicates success.
+    // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The number of results per query.
+    // The maximum number of entries to return for a single request.
     // 
     // Valid values: 10 to 100. Default value: 10.
     shared_ptr<int32_t> maxResults_ {};
-    // The returned message. The value "successful" is returned for a successful request. An error message is returned for a failed request.
+    // The return message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
     shared_ptr<string> message_ {};
-    // The token required to retrieve the next page of policies.
+    // The token used to retrieve the next page of policies.
     shared_ptr<string> nextToken_ {};
     // The list of policies.
     shared_ptr<vector<DescribePoliciesV2ResponseBody::Policies>> policies_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
+    // Indicates whether the request is successful. Valid values:
     // 
-    // - true: Successful.
-    // - false: Failed.
+    // - true: successful
+    // - false: failed
     shared_ptr<bool> success_ {};
-    // The total number of records.
+    // The total number of entries.
     shared_ptr<int64_t> totalCount_ {};
   };
 

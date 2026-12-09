@@ -89,15 +89,13 @@ namespace Models
 
 
     protected:
-      // The backed-up data size, in bytes.
-      // 
-      // - When `SourceType` is set to `ECS_FILE`, this parameter represents the total capacity of backed-up Cloud Disks.
+      // The size of backed-up data. Unit: bytes.
+      // - If SourceType is set to ECS_FILE, this parameter indicates the capacity of backed-up cloud disks.
       shared_ptr<int64_t> protectedDataSize_ {};
-      // The number of backed-up resources.
-      // 
-      // - When `SourceType` is set to `ECS_FILE`, this parameter represents the number of backed-up ECS instances.
+      // The backup resource count.
+      // - If SourceType is set to ECS_FILE, this parameter indicates the number of backup ECS instances.
       shared_ptr<int32_t> protectedResourceCount_ {};
-      // The Region ID.
+      // The region ID.
       shared_ptr<string> regionId_ {};
     };
 
@@ -139,13 +137,11 @@ namespace Models
 
 
     protected:
-      // The backed-up data size, in bytes.
-      // 
-      // - When `SourceType` is set to `ECS_FILE`, this parameter represents the total capacity of backed-up Cloud Disks.
+      // The size of backed-up data. Unit: bytes.
+      // - If SourceType is set to ECS_FILE, this parameter indicates the capacity of backed-up cloud disks.
       shared_ptr<int64_t> protectedDataSize_ {};
-      // The number of backed-up resources.
-      // 
-      // - When `SourceType` is set to `ECS_FILE`, this parameter represents the number of backed-up ECS instances.
+      // The backup resource count.
+      // - If SourceType is set to ECS_FILE, this parameter indicates the number of backup ECS instances.
       shared_ptr<int32_t> protectedResourceCount_ {};
     };
 
@@ -206,24 +202,22 @@ namespace Models
 
 
   protected:
-    // The HTTP status code. A value of 200 indicates that the request was successful.
+    // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The Backup statistics for all regions.
+    // The backup statistics across all regions.
     shared_ptr<GetBasicStatisticsResponseBody::GlobalStatistics> globalStatistics_ {};
-    // The response message. If the request is successful, `successful` is returned. If the request fails, an error message is returned.
+    // The return message. successful is returned if the request is successful. If an error occurs, the corresponding error message is returned.
     shared_ptr<string> message_ {};
-    // The Backup statistics for each region.
+    // The backup statistics for each region.
     shared_ptr<vector<GetBasicStatisticsResponseBody::RegionStatistics>> regionStatistics_ {};
-    // The Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The data source type. The valid value is:
-    // 
-    // - **ECS_FILE**: ECS File Backup.
+    // The backup type. Valid values:
+    // * **ECS_FILE**: ECS file backup.
     shared_ptr<string> sourceType_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     // 
-    // - true: The request was successful.
-    // 
+    // - true: The request is successful.
     // - false: The request failed.
     shared_ptr<bool> success_ {};
   };

@@ -94,26 +94,25 @@ namespace Models
 
 
   protected:
-    // The client ID. When deleting a backup snapshot of ECS File Backup Essential Edition, you must specify either this parameter or **InstanceId**.
+    // The client ID. When you delete a snapshot of ECS File Backup Standard Edition, you must specify either this parameter or **InstanceId**.
     shared_ptr<string> clientId_ {};
     // Deprecated.
     shared_ptr<bool> force_ {};
-    // The ECS instance ID. When deleting a backup snapshot of ECS File Backup Essential Edition, you must specify either this parameter or **ClientId**.
+    // The ECS instance ID. When you delete a snapshot of ECS File Backup Standard Edition, you must specify either this parameter or **ClientId**.
     shared_ptr<string> instanceId_ {};
-    // The backup snapshot ID.
+    // The ID of the backup snapshot.
     // 
     // This parameter is required.
     shared_ptr<string> snapshotId_ {};
     // The backup source type. Valid values:
-    // 
-    // * **ECS_FILE**: backup snapshot of ECS File Backup Essential Edition.
-    // * **OSS**: backup snapshot of Alibaba Cloud OSS.
-    // * **NAS**: backup snapshot of Alibaba Cloud NAS.
-    // * **UDM_ECS**: backup snapshot of an entire ECS instance.
+    // * **ECS_FILE**: backup snapshots of ECS File Backup Standard Edition.
+    // * **OSS**: backup snapshots of Alibaba Cloud OSS.
+    // * **NAS**: backup snapshots of Alibaba Cloud NAS.
+    // * **UDM_ECS**: backup snapshots of entire ECS instances.
     shared_ptr<string> sourceType_ {};
-    // The token for the deletion.
+    // The deletion token.
     shared_ptr<string> token_ {};
-    // The backup vault ID.
+    // The ID of the backup vault.
     shared_ptr<string> vaultId_ {};
   };
 

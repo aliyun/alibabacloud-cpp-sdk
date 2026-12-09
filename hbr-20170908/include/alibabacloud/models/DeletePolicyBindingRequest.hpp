@@ -60,22 +60,22 @@ namespace Models
 
 
   protected:
-    // The list of data source IDs to dissociate from the policy.
+    // The IDs of the data sources to dissociate from the policy.
     shared_ptr<vector<string>> dataSourceIds_ {};
     // The policy ID.
     // 
     // This parameter is required.
     shared_ptr<string> policyId_ {};
     // The data source type. Valid values:
-    // 
     // - **UDM_ECS**: ECS instance backup.
     // - **OSS**: OSS backup.
     // - **NAS**: Alibaba Cloud NAS backup.
     // - **COMMON_NAS**: On-premises NAS backup.
-    // - **ECS_FILE**: ECS File Backup Essential Edition.
+    // - **ECS_FILE**: ECS File Backup Standard Edition.
     // - **File**: On-premises file backup.
-    // - **COMMON_FILE_SYSTEM**: CPFS backup.
+    // - **COMMON_FILE_SYSTEM**: CPFS agent-based backup.
     // - **OTS**: Tablestore backup.
+    // - **CPFS**: CPFS agentless backup.
     shared_ptr<string> sourceType_ {};
   };
 

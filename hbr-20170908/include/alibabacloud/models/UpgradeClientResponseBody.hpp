@@ -75,19 +75,18 @@ namespace Models
 
 
   protected:
-    // The response code. The status code 200 indicates that the request was successful.
+    // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The returned message. If the request was successful, "successful" is returned. If the request failed, an error message is returned.
+    // The return message. A value of successful indicates a successful request. If an error occurs, the corresponding error message is returned.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
+    // Indicates whether the request is successful. Valid values:
     // 
-    // - true
-    // 
-    // - false
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
-    // The ID of the asynchronous job. You can call the DescribeTask operation to query the execution result of an asynchronous job.
+    // The ID of the asynchronous task. You can call the DescribeTask operation to obtain the task result.
     shared_ptr<string> taskId_ {};
   };
 

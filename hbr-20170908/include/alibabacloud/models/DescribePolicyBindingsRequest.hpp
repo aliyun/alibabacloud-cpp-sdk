@@ -90,23 +90,21 @@ namespace Models
 
     protected:
       // The key in the query filter. Valid values:
-      // 
-      // - **PolicyId**: backup policy ID
-      // - **DataSourceId**: ECS instance ID
-      // - **DataSourceType**: data source type
+      // - **PolicyId**: The backup policy ID.
+      // - **DataSourceId**: The ECS instance ID.
+      // - **DataSourceType**: The data source type.
       shared_ptr<string> key_ {};
-      // The matching method. Default value: IN. The matching operation (Operator) supported by the Key and Value in the filter. Valid values:
-      // 
-      // - **EQUAL**: equal to
-      // - **NOT_EQUAL**: not equal to
-      // - **GREATER_THAN**: greater than
-      // - **GREATER_THAN_OR_EQUAL**: greater than or equal to
-      // - **LESS_THAN**: less than
-      // - **LESS_THAN_OR_EQUAL**: less than or equal to
-      // - **BETWEEN**: range. The value is a JSON array `[lower bound, upper bound]`.
-      // - **IN**: in a set. The value is an array.
+      // The matching method. Default value: IN. This parameter specifies the matching operator for the key and value in the filter. Valid values:
+      // - **EQUAL**: Equal to.
+      // - **NOT_EQUAL**: Not equal to.
+      // - **GREATER_THAN**: Greater than.
+      // - **GREATER_THAN_OR_EQUAL**: Greater than or equal to.
+      // - **LESS_THAN**: Less than.
+      // - **LESS_THAN_OR_EQUAL**: Less than or equal to.
+      // - **BETWEEN**: Within a range. The value is a JSON array in the `[lower_bound,upper_bound]` format.
+      // - **IN**: In a set. The value is an array.
       shared_ptr<string> operator_ {};
-      // The values to match in the query filter.
+      // The values to be matched in the query filter.
       shared_ptr<vector<string>> values_ {};
     };
 
@@ -163,11 +161,9 @@ namespace Models
     shared_ptr<vector<string>> dataSourceIds_ {};
     // The query filters.
     shared_ptr<vector<DescribePolicyBindingsRequest::Filters>> filters_ {};
-    // The number of results for each query.
-    // 
-    // Valid values: 10 to 100. Default value: 10.
+    // The number of results returned per query. Valid values: 10 to 100. Default value: 10.
     shared_ptr<int32_t> maxResults_ {};
-    // The token required to obtain the next page of policy-data source associations.
+    // The token used to retrieve the next page of policy and data source bindings.
     shared_ptr<string> nextToken_ {};
     // The policy ID.
     shared_ptr<string> policyId_ {};
@@ -176,10 +172,11 @@ namespace Models
     // - **OSS**: OSS backup.
     // - **NAS**: Alibaba Cloud NAS backup.
     // - **COMMON_NAS**: On-premises NAS backup.
-    // - **ECS_FILE**: ECS File Backup Essential Edition.
+    // - **ECS_FILE**: ECS File Backup Standard Edition.
     // - **File**: On-premises file backup.
     // - **COMMON_FILE_SYSTEM**: CPFS backup.
     // - **OTS**: Tablestore backup.
+    // - **CPFS**: Agentless CPFS backup.
     shared_ptr<string> sourceType_ {};
   };
 

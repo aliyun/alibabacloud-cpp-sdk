@@ -75,11 +75,11 @@ namespace Models
 
 
   protected:
-    // The HTTP status code.
+    // The error code.
     shared_ptr<string> code_ {};
-    // The data source ID.
+    // The ID of the data source.
     shared_ptr<string> dataSourceId_ {};
-    // The response message.
+    // The message returned when the data source is added.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

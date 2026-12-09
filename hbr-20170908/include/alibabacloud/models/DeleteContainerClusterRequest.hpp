@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The cluster ID.
+    // The ID of the cluster.
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // Specifies whether to forcibly delete active container backup clients.
+    // Specifies whether active container backup clients are forcibly deleted.
     shared_ptr<bool> force_ {};
   };
 

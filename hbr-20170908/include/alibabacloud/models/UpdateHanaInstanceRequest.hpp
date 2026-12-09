@@ -130,35 +130,33 @@ namespace Models
 
 
   protected:
-    // The alert settings. Valid value: INHERITED, which indicates that the Cloud Backup client sends alert notifications by using the same method configured for the backup vault.
+    // The alert settings. Set the value to INHERITED to use the same alert method as the backup vault.
     shared_ptr<string> alertSetting_ {};
-    // The ID of the SAP HANA instance.
+    // The SAP HANA instance ID.
     shared_ptr<string> clusterId_ {};
     // The name of the SAP HANA instance.
     shared_ptr<string> hanaName_ {};
-    // The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
+    // The private or internal IP address of the primary node of the SAP HANA instance.
     shared_ptr<string> host_ {};
-    // The instance number of the SAP HANA system.
+    // The instance number specified when SAP HANA is installed.
     // 
     // This parameter is required.
     shared_ptr<int32_t> instanceNumber_ {};
-    // The password that is used to connect with the SAP HANA database.
+    // The password used to connect to the SAP HANA instance.
     shared_ptr<string> password_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // Specifies whether to connect with the SAP HANA database over Secure Sockets Layer (SSL). Valid values:
-    // 
-    // *   true: The SAP HANA database is connected over SSL.
-    // *   false: The SAP HANA database is not connected over SSL.
+    // Specifies whether to enable SSL connections. Valid values:
+    // - true: Enables SSL connections and uses SSL to connect to the database.
+    // - false: Disables SSL connections and uses a standard connection to the database.
     // 
     // This parameter is required.
     shared_ptr<bool> useSsl_ {};
     // The username of the SYSTEMDB database.
     shared_ptr<string> userName_ {};
-    // Specifies whether to verify the SSL certificate of the SAP HANA database. Valid values:
-    // 
-    // *   true: The SSL certificate of the SAP HANA database is verified.
-    // *   false: The SSL certificate of the SAP HANA database is not verified.
+    // Specifies whether to verify the SSL certificate of the database server. Valid values:
+    // - true: Verifies the certificate.
+    // - false: Does not verify the certificate.
     // 
     // This parameter is required.
     shared_ptr<bool> validateCertificate_ {};

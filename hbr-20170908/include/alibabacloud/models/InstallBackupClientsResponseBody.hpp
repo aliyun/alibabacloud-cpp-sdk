@@ -87,22 +87,16 @@ namespace Models
 
 
     protected:
-      // The error code. Valid values:
-      // 
-      // - An empty value indicates that the operation is successful.
-      // 
+      // The error code returned. Valid values:
+      // - Empty: The request is successful.
       // - **InstanceNotExists**: The ECS instance does not exist.
-      // 
       // - **InstanceNotRunning**: The ECS instance is not in the Running state.
-      // 
-      // - **CloudAssistNotRunningOnInstance**: Cloud Assistant is not available.
+      // - **CloudAssistNotRunningOnInstance**: Cloud Assistant is unavailable.
       shared_ptr<string> errorCode_ {};
-      // The ID of the ECS instance.
+      // The ECS instance ID.
       shared_ptr<string> instanceId_ {};
-      // Indicates whether a backup client can be installed on the ECS instance.
-      // 
+      // Indicates whether the backup client can be installed on the ECS instance. Valid values:
       // - true: The backup client can be installed.
-      // 
       // - false: The backup client cannot be installed.
       shared_ptr<bool> validInstance_ {};
     };
@@ -154,21 +148,19 @@ namespace Models
 
 
   protected:
-    // The return code. A value of 200 indicates that the operation is successful.
+    // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The status of the ECS instances.
+    // The ECS instance status.
     shared_ptr<vector<InstallBackupClientsResponseBody::InstanceStatuses>> instanceStatuses_ {};
-    // The message that is returned. If the request is successful, successful is returned. If the request fails, an error message is returned.
+    // The return message. Generally, successful is returned when the request is successful, and a specific error message is returned when an error occurs.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful.
-    // 
+    // Indicates whether the request is successful. Valid values:
     // - true: The request is successful.
-    // 
-    // - false: The request failed.
+    // - false: The request fails.
     shared_ptr<bool> success_ {};
-    // The ID of the asynchronous task. Call the DescribeTask operation to query the task result.
+    // The ID of the asynchronous task. You can call DescribeTask to obtain the task result.
     shared_ptr<string> taskId_ {};
   };
 

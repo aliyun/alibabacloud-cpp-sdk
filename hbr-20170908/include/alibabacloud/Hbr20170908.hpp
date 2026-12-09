@@ -21,7 +21,7 @@ namespace Hbr20170908
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Registers a Container Service for Kubernetes (ACK) cluster.
+       * @summary Registers a container cluster.
        *
        * @param request AddContainerClusterRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -30,7 +30,7 @@ namespace Hbr20170908
       Models::AddContainerClusterResponse addContainerClusterWithOptions(const Models::AddContainerClusterRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Registers a Container Service for Kubernetes (ACK) cluster.
+       * @summary Registers a container cluster.
        *
        * @param request AddContainerClusterRequest
        * @return AddContainerClusterResponse
@@ -38,7 +38,7 @@ namespace Hbr20170908
       Models::AddContainerClusterResponse addContainerCluster(const Models::AddContainerClusterRequest &request);
 
       /**
-       * @summary Create a cross-account management relationship.
+       * @summary Adds a cross-account management relationship.
        *
        * @param request AddCrossAccountRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -47,7 +47,7 @@ namespace Hbr20170908
       Models::AddCrossAccountResponse addCrossAccountWithOptions(const Models::AddCrossAccountRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Create a cross-account management relationship.
+       * @summary Adds a cross-account management relationship.
        *
        * @param request AddCrossAccountRequest
        * @return AddCrossAccountResponse
@@ -57,9 +57,9 @@ namespace Hbr20170908
       /**
        * @summary Creates a data source.
        *
-       * @description - The local NAS backup feature supports the local NAS (`COMMON_NAS`) data source type.
-       * - The CPFS backup feature supports the following data source types: CPFS (`CPFS`), CPFS AI-Computing Edition (`BMCPFS`), and other large-scale file system (`COMMON_FILE_SYSTEM`).
-       * - The archive feature supports the following data source types: local NAS (`COMMON_NAS`), HDFS (`HDFS`), and S3 (`S3`).
+       * @description - For the on-premises NAS backup feature, the supported data source type is on-premises NAS (COMMON_NAS).
+       * - For the CPFS backup feature, the supported data source types are Cloud Parallel File Storage (CPFS), CPFS for AI (BMCPFS), and other large-scale file systems (COMMON_FILE_SYSTEM).
+       * - For the archiving feature, the supported data source types are on-premises NAS (COMMON_NAS), HDFS (HDFS), and S3 (S3).
        *
        * @param request AddDataSourceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -70,9 +70,9 @@ namespace Hbr20170908
       /**
        * @summary Creates a data source.
        *
-       * @description - The local NAS backup feature supports the local NAS (`COMMON_NAS`) data source type.
-       * - The CPFS backup feature supports the following data source types: CPFS (`CPFS`), CPFS AI-Computing Edition (`BMCPFS`), and other large-scale file system (`COMMON_FILE_SYSTEM`).
-       * - The archive feature supports the following data source types: local NAS (`COMMON_NAS`), HDFS (`HDFS`), and S3 (`S3`).
+       * @description - For the on-premises NAS backup feature, the supported data source type is on-premises NAS (COMMON_NAS).
+       * - For the CPFS backup feature, the supported data source types are Cloud Parallel File Storage (CPFS), CPFS for AI (BMCPFS), and other large-scale file systems (COMMON_FILE_SYSTEM).
+       * - For the archiving feature, the supported data source types are on-premises NAS (COMMON_NAS), HDFS (HDFS), and S3 (S3).
        *
        * @param request AddDataSourceRequest
        * @return AddDataSourceResponse
@@ -80,7 +80,7 @@ namespace Hbr20170908
       Models::AddDataSourceResponse addDataSource(const Models::AddDataSourceRequest &request);
 
       /**
-       * @summary Browses the list of backup files in a specified backup snapshot.
+       * @summary Browses the backup file list.
        *
        * @param request BrowseFilesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -89,7 +89,7 @@ namespace Hbr20170908
       Models::BrowseFilesResponse browseFilesWithOptions(const Models::BrowseFilesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Browses the list of backup files in a specified backup snapshot.
+       * @summary Browses the backup file list.
        *
        * @param request BrowseFilesRequest
        * @return BrowseFilesResponse
@@ -131,11 +131,11 @@ namespace Hbr20170908
       Models::CancelRestoreJobResponse cancelRestoreJob(const Models::CancelRestoreJobRequest &request);
 
       /**
-       * @summary Changes the resource group to which an instance belongs.
+       * @summary Modifies the resource group of an instance.
        *
-       * @description *   In the Cloud Backup console, you can use resource groups to manage resources such as backup vaults, Cloud Backup clients, and SAP HANA instances.
-       * *   A resource is a cloud service entity that you create on Alibaba Cloud, such as an Elastic Compute Service (ECS) instance, a backup vault, or an SAP HANA instance.
-       * *   You can sort resources owned by your Alibaba Cloud account into various resource groups. Resource groups facilitate resource management among multiple projects or applications within your Alibaba Cloud account and simplify permission management.
+       * @description - In Cloud Backup, you can use resource groups to conveniently manage resources such as backup vaults, backup clients, and SAP HANA instances.
+       * - A resource is a cloud service entity that you create in Alibaba Cloud, such as an ECS instance, a backup vault, or an SAP HANA instance.
+       * - A resource group is a mechanism for grouping and managing resources within an Alibaba Cloud account. Resource groups help you resolve the complexities of grouping resources for multiple projects or applications and managing user authorizations within a single cloud account.
        *
        * @param request ChangeResourceGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -144,11 +144,11 @@ namespace Hbr20170908
       Models::ChangeResourceGroupResponse changeResourceGroupWithOptions(const Models::ChangeResourceGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Changes the resource group to which an instance belongs.
+       * @summary Modifies the resource group of an instance.
        *
-       * @description *   In the Cloud Backup console, you can use resource groups to manage resources such as backup vaults, Cloud Backup clients, and SAP HANA instances.
-       * *   A resource is a cloud service entity that you create on Alibaba Cloud, such as an Elastic Compute Service (ECS) instance, a backup vault, or an SAP HANA instance.
-       * *   You can sort resources owned by your Alibaba Cloud account into various resource groups. Resource groups facilitate resource management among multiple projects or applications within your Alibaba Cloud account and simplify permission management.
+       * @description - In Cloud Backup, you can use resource groups to conveniently manage resources such as backup vaults, backup clients, and SAP HANA instances.
+       * - A resource is a cloud service entity that you create in Alibaba Cloud, such as an ECS instance, a backup vault, or an SAP HANA instance.
+       * - A resource group is a mechanism for grouping and managing resources within an Alibaba Cloud account. Resource groups help you resolve the complexities of grouping resources for multiple projects or applications and managing user authorizations within a single cloud account.
        *
        * @param request ChangeResourceGroupRequest
        * @return ChangeResourceGroupResponse
@@ -156,7 +156,7 @@ namespace Hbr20170908
       Models::ChangeResourceGroupResponse changeResourceGroup(const Models::ChangeResourceGroupRequest &request);
 
       /**
-       * @summary Checks whether the current user has permissions to access a specific resource or page.
+       * @summary Checks whether the user has permissions to access the current resource or page.
        *
        * @param request CheckRoleRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -165,7 +165,7 @@ namespace Hbr20170908
       Models::CheckRoleResponse checkRoleWithOptions(const Models::CheckRoleRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Checks whether the current user has permissions to access a specific resource or page.
+       * @summary Checks whether the user has permissions to access the current resource or page.
        *
        * @param request CheckRoleRequest
        * @return CheckRoleResponse
@@ -173,7 +173,7 @@ namespace Hbr20170908
       Models::CheckRoleResponse checkRole(const Models::CheckRoleRequest &request);
 
       /**
-       * @summary Creates a backup job.
+       * @summary Creates a manual backup job.
        *
        * @param tmpReq CreateBackupJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -182,7 +182,7 @@ namespace Hbr20170908
       Models::CreateBackupJobResponse createBackupJobWithOptions(const Models::CreateBackupJobRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a backup job.
+       * @summary Creates a manual backup job.
        *
        * @param request CreateBackupJobRequest
        * @return CreateBackupJobResponse
@@ -225,9 +225,9 @@ namespace Hbr20170908
       Models::CreateBackupPlanResponse createBackupPlan(const Models::CreateBackupPlanRequest &request);
 
       /**
-       * @summary Installs one or more Cloud Backup clients on specified instances.
+       * @summary Installs one or more Cloud Backup clients on a specified instance.
        *
-       * @description Before you call this operation, make sure that you fully understand the billing methods and pricing of Cloud Backup. For more information, see [Billing methods and billable items](https://help.aliyun.com/document_detail/89062.html).
+       * @description Before calling this operation, make sure that you fully understand the Billable methods and pricing of Cloud Backup. For more information, see [Billable methods and billable items](https://help.aliyun.com/document_detail/89062.html).
        *
        * @param request CreateClientsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -236,9 +236,9 @@ namespace Hbr20170908
       Models::CreateClientsResponse createClientsWithOptions(const Models::CreateClientsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Installs one or more Cloud Backup clients on specified instances.
+       * @summary Installs one or more Cloud Backup clients on a specified instance.
        *
-       * @description Before you call this operation, make sure that you fully understand the billing methods and pricing of Cloud Backup. For more information, see [Billing methods and billable items](https://help.aliyun.com/document_detail/89062.html).
+       * @description Before calling this operation, make sure that you fully understand the Billable methods and pricing of Cloud Backup. For more information, see [Billable methods and billable items](https://help.aliyun.com/document_detail/89062.html).
        *
        * @param request CreateClientsRequest
        * @return CreateClientsResponse
@@ -246,12 +246,12 @@ namespace Hbr20170908
       Models::CreateClientsResponse createClients(const Models::CreateClientsRequest &request);
 
       /**
-       * @summary Creates a backup plan for an SAP HANA instance.
+       * @summary Creates an SAP HANA backup plan.
        *
-       * @description *   A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.
-       * *   You can specify only one type of data source in a backup plan.
-       * *   You can specify only one interval as a backup cycle in a backup plan.
-       * *   Each backup plan allows you to back up data to only one backup vault.
+       * @description - A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.
+       * - A backup plan supports only one data source.
+       * - A backup plan supports only a single backup cycle policy with a fixed time interval.
+       * - A backup plan can back up data to only one backup vault.
        *
        * @param request CreateHanaBackupPlanRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -260,12 +260,12 @@ namespace Hbr20170908
       Models::CreateHanaBackupPlanResponse createHanaBackupPlanWithOptions(const Models::CreateHanaBackupPlanRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a backup plan for an SAP HANA instance.
+       * @summary Creates an SAP HANA backup plan.
        *
-       * @description *   A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.
-       * *   You can specify only one type of data source in a backup plan.
-       * *   You can specify only one interval as a backup cycle in a backup plan.
-       * *   Each backup plan allows you to back up data to only one backup vault.
+       * @description - A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.
+       * - A backup plan supports only one data source.
+       * - A backup plan supports only a single backup cycle policy with a fixed time interval.
+       * - A backup plan can back up data to only one backup vault.
        *
        * @param request CreateHanaBackupPlanRequest
        * @return CreateHanaBackupPlanResponse
@@ -275,7 +275,7 @@ namespace Hbr20170908
       /**
        * @summary Registers an SAP HANA instance.
        *
-       * @description To register an SAP HANA instance, you must configure the SAP HANA connection information. After the SAP HANA instance is registered, Cloud Backup installs a backup client on the node of the SAP HANA instance.
+       * @description Registering an SAP HANA instance requires configuring the SAP HANA connection information. After the instance is registered, Cloud Backup installs a backup client on the nodes of the SAP HANA instance.
        *
        * @param request CreateHanaInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -286,7 +286,7 @@ namespace Hbr20170908
       /**
        * @summary Registers an SAP HANA instance.
        *
-       * @description To register an SAP HANA instance, you must configure the SAP HANA connection information. After the SAP HANA instance is registered, Cloud Backup installs a backup client on the node of the SAP HANA instance.
+       * @description Registering an SAP HANA instance requires configuring the SAP HANA connection information. After the instance is registered, Cloud Backup installs a backup client on the nodes of the SAP HANA instance.
        *
        * @param request CreateHanaInstanceRequest
        * @return CreateHanaInstanceResponse
@@ -296,7 +296,7 @@ namespace Hbr20170908
       /**
        * @summary Creates a restore job for an SAP HANA database.
        *
-       * @description If you call this operation to restore a database, the database is restored to a specified state. Proceed with caution. For more information, see [Restore databases to an SAP HANA instance](https://help.aliyun.com/document_detail/101178.html).
+       * @description Calls CreateHanaRestore to restore a specified database to a specified state. Proceed with caution. For more information, see [Restore SAP HANA](https://help.aliyun.com/document_detail/101178.html).
        *
        * @param request CreateHanaRestoreRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -307,7 +307,7 @@ namespace Hbr20170908
       /**
        * @summary Creates a restore job for an SAP HANA database.
        *
-       * @description If you call this operation to restore a database, the database is restored to a specified state. Proceed with caution. For more information, see [Restore databases to an SAP HANA instance](https://help.aliyun.com/document_detail/101178.html).
+       * @description Calls CreateHanaRestore to restore a specified database to a specified state. Proceed with caution. For more information, see [Restore SAP HANA](https://help.aliyun.com/document_detail/101178.html).
        *
        * @param request CreateHanaRestoreRequest
        * @return CreateHanaRestoreResponse
@@ -317,8 +317,8 @@ namespace Hbr20170908
       /**
        * @summary Binds one or more data sources to a policy.
        *
-       * @description - Each call supports binding only data sources of the same type to a single policy.
-       * - ECS instances (full server backup) can be bound to only one policy.
+       * @description - Each call supports binding only data sources of the same type to the same policy.
+       * - An ECS instance can be bound to only one policy.
        *
        * @param tmpReq CreatePolicyBindingsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -329,8 +329,8 @@ namespace Hbr20170908
       /**
        * @summary Binds one or more data sources to a policy.
        *
-       * @description - Each call supports binding only data sources of the same type to a single policy.
-       * - ECS instances (full server backup) can be bound to only one policy.
+       * @description - Each call supports binding only data sources of the same type to the same policy.
+       * - An ECS instance can be bound to only one policy.
        *
        * @param request CreatePolicyBindingsRequest
        * @return CreatePolicyBindingsResponse
@@ -340,8 +340,8 @@ namespace Hbr20170908
       /**
        * @summary Creates a policy.
        *
-       * @description A backup policy records the information required for backup. After a backup policy is executed, a backup job is generated to record the backup progress and result. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.
-       * - A backup policy supports multiple data source types, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Essential Edition, local file backup, Tablestore backup, and CPFS backup.
+       * @description A backup policy records the information required for backups. After a backup policy is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.
+       * - A backup policy supports multiple data sources, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Standard Edition, local file backup, Tablestore backup, and CPFS backup.
        * - A backup policy supports only a single backup cycle policy with a fixed interval.
        * - A backup policy can back up data to only one backup vault.
        *
@@ -354,8 +354,8 @@ namespace Hbr20170908
       /**
        * @summary Creates a policy.
        *
-       * @description A backup policy records the information required for backup. After a backup policy is executed, a backup job is generated to record the backup progress and result. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.
-       * - A backup policy supports multiple data source types, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Essential Edition, local file backup, Tablestore backup, and CPFS backup.
+       * @description A backup policy records the information required for backups. After a backup policy is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.
+       * - A backup policy supports multiple data sources, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Standard Edition, local file backup, Tablestore backup, and CPFS backup.
        * - A backup policy supports only a single backup cycle policy with a fixed interval.
        * - A backup policy can back up data to only one backup vault.
        *
@@ -365,10 +365,10 @@ namespace Hbr20170908
       Models::CreatePolicyV2Response createPolicyV2(const Models::CreatePolicyV2Request &request);
 
       /**
-       * @summary **[Deprecated]** Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication instead for full capabilities.
+       * @summary **[Deprecated]** Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication to access full capabilities.
        *
        * @description After the backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the vault status changes to CREATED.
-       * Call this operation in the region where the replication target vault resides (VaultRegionId).
+       * Call this operation in the region where the replication target vault is located (VaultRegionId).
        *
        * @param request CreateReplicationVaultRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -377,10 +377,10 @@ namespace Hbr20170908
       Models::CreateReplicationVaultResponse createReplicationVaultWithOptions(const Models::CreateReplicationVaultRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary **[Deprecated]** Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication instead for full capabilities.
+       * @summary **[Deprecated]** Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication to access full capabilities.
        *
        * @description After the backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the vault status changes to CREATED.
-       * Call this operation in the region where the replication target vault resides (VaultRegionId).
+       * Call this operation in the region where the replication target vault is located (VaultRegionId).
        *
        * @param request CreateReplicationVaultRequest
        * @return CreateReplicationVaultResponse
@@ -391,7 +391,7 @@ namespace Hbr20170908
        * @summary Creates a restore job.
        *
        * @description - Creates a restore job based on the selected snapshot and restore destination.
-       * - The data source type and the restore destination data source type must be the same.
+       * - The data source type must match the data source type of the restore destination.
        *
        * @param tmpReq CreateRestoreJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -403,7 +403,7 @@ namespace Hbr20170908
        * @summary Creates a restore job.
        *
        * @description - Creates a restore job based on the selected snapshot and restore destination.
-       * - The data source type and the restore destination data source type must be the same.
+       * - The data source type must match the data source type of the restore destination.
        *
        * @param request CreateRestoreJobRequest
        * @return CreateRestoreJobResponse
@@ -413,9 +413,9 @@ namespace Hbr20170908
       /**
        * @summary Generates the parameters and signature required for a file upload URL.
        *
-       * @description 1.  You can directly upload a file to Object Storage Service (OSS) by using a form based on the returned value of this operation.
-       * 2.  For more information about how to upload a file to OSS by using a form, see OSS documentation.
-       * 3.  The system periodically deletes files that are uploaded to OSS.
+       * @description 1. You can use the return values of this operation to upload files directly to the Object Storage Service (OSS) bucket of the service by using a form. 
+       * 2. For more information about how to upload files to OSS by using a form, refer to the OSS documentation.
+       * 3. The service periodically purges files uploaded to OSS.
        *
        * @param request CreateTempFileUploadUrlRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -426,9 +426,9 @@ namespace Hbr20170908
       /**
        * @summary Generates the parameters and signature required for a file upload URL.
        *
-       * @description 1.  You can directly upload a file to Object Storage Service (OSS) by using a form based on the returned value of this operation.
-       * 2.  For more information about how to upload a file to OSS by using a form, see OSS documentation.
-       * 3.  The system periodically deletes files that are uploaded to OSS.
+       * @description 1. You can use the return values of this operation to upload files directly to the Object Storage Service (OSS) bucket of the service by using a form. 
+       * 2. For more information about how to upload files to OSS by using a form, refer to the OSS documentation.
+       * 3. The service periodically purges files uploaded to OSS.
        *
        * @param request CreateTempFileUploadUrlRequest
        * @return CreateTempFileUploadUrlResponse
@@ -438,10 +438,9 @@ namespace Hbr20170908
       /**
        * @summary Creates a backup vault.
        *
-       * @description - Each Alibaba Cloud account can create a maximum of 100 backup vaults.
-       * - After a backup vault is created, its status is INITIALIZING and an initialization task automatically starts. After the task is successfully completed, the status changes to CREATED. The backup vault can be used for backup jobs only when its status is CREATED.
-       *   >Notice: 
-       *   Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/detail/hbr?) of Cloud Backup.
+       * @description - Each Alibaba Cloud account can create up to 100 backup vaults.
+       * - After a backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the status of the backup vault changes to CREATED. Only then can the vault be used for backup jobs.
+       * >Notice: Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/detail/hbr?)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybrid-backup-recovery/pricing?) of Cloud Backup.</notice>
        *
        * @param request CreateVaultRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -452,10 +451,9 @@ namespace Hbr20170908
       /**
        * @summary Creates a backup vault.
        *
-       * @description - Each Alibaba Cloud account can create a maximum of 100 backup vaults.
-       * - After a backup vault is created, its status is INITIALIZING and an initialization task automatically starts. After the task is successfully completed, the status changes to CREATED. The backup vault can be used for backup jobs only when its status is CREATED.
-       *   >Notice: 
-       *   Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/detail/hbr?) of Cloud Backup.
+       * @description - Each Alibaba Cloud account can create up to 100 backup vaults.
+       * - After a backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the status of the backup vault changes to CREATED. Only then can the vault be used for backup jobs.
+       * >Notice: Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/detail/hbr?)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybrid-backup-recovery/pricing?) of Cloud Backup.</notice>
        *
        * @param request CreateVaultRequest
        * @return CreateVaultResponse
@@ -465,7 +463,8 @@ namespace Hbr20170908
       /**
        * @summary Configures backup vault replication.
        *
-       * @description Call this method in the region where the destination backup vault is located. Before you use this API, review the billing methods and pricing of Cloud Backup.
+       * @description Call this operation in the region where the replication target vault is located.
+       * Make sure that you fully understand the billing methods and pricing of Cloud Backup before you call this operation.
        *
        * @param request CreateVaultReplicationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -476,7 +475,8 @@ namespace Hbr20170908
       /**
        * @summary Configures backup vault replication.
        *
-       * @description Call this method in the region where the destination backup vault is located. Before you use this API, review the billing methods and pricing of Cloud Backup.
+       * @description Call this operation in the region where the replication target vault is located.
+       * Make sure that you fully understand the billing methods and pricing of Cloud Backup before you call this operation.
        *
        * @param request CreateVaultReplicationRequest
        * @return CreateVaultReplicationResponse
@@ -505,13 +505,13 @@ namespace Hbr20170908
       Models::DeleteAirEcsInstanceResponse deleteAirEcsInstance(const Models::DeleteAirEcsInstanceRequest &request);
 
       /**
-       * @summary Deletes a Cloud Backup client.
+       * @summary Deletes a backup client.
        *
-       * @description - You cannot delete the active Cloud Backup clients that receive heartbeat packets within 1 hour. You can call the UninstallBackupClients operation to uninstall a Cloud Backup client. Then, the client becomes inactive.
-       * - When you perform this operation, resources that are associated with the client are also deleted, including:
-       *   - Backup plans
-       *   - Backup jobs
-       *   - Snapshots
+       * @description - You cannot delete an active client that has received a heartbeat within the past hour. Use UninstallBackupClients to uninstall the client and change its state to inactive.
+       * - This operation cascade deletes resources associated with the client, including:
+       *     - Backup plans
+       *     - Backup jobs
+       *     - Snapshots
        *
        * @param request DeleteBackupClientRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -520,13 +520,13 @@ namespace Hbr20170908
       Models::DeleteBackupClientResponse deleteBackupClientWithOptions(const Models::DeleteBackupClientRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a Cloud Backup client.
+       * @summary Deletes a backup client.
        *
-       * @description - You cannot delete the active Cloud Backup clients that receive heartbeat packets within 1 hour. You can call the UninstallBackupClients operation to uninstall a Cloud Backup client. Then, the client becomes inactive.
-       * - When you perform this operation, resources that are associated with the client are also deleted, including:
-       *   - Backup plans
-       *   - Backup jobs
-       *   - Snapshots
+       * @description - You cannot delete an active client that has received a heartbeat within the past hour. Use UninstallBackupClients to uninstall the client and change its state to inactive.
+       * - This operation cascade deletes resources associated with the client, including:
+       *     - Backup plans
+       *     - Backup jobs
+       *     - Snapshots
        *
        * @param request DeleteBackupClientRequest
        * @return DeleteBackupClientResponse
@@ -534,9 +534,9 @@ namespace Hbr20170908
       Models::DeleteBackupClientResponse deleteBackupClient(const Models::DeleteBackupClientRequest &request);
 
       /**
-       * @summary Deletes the resources of a backup client.
+       * @summary Deletes the resources associated with a backup client.
        *
-       * @description This operation does not delete the backup client. It only deletes the resources of the backup client, such as backup plans, backup jobs, and snapshots.
+       * @description Deletes only the resources associated with a backup client, including backup plans, backup jobs, and snapshots, without deleting the backup client itself.
        *
        * @param tmpReq DeleteBackupClientResourceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -545,9 +545,9 @@ namespace Hbr20170908
       Models::DeleteBackupClientResourceResponse deleteBackupClientResourceWithOptions(const Models::DeleteBackupClientResourceRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes the resources of a backup client.
+       * @summary Deletes the resources associated with a backup client.
        *
-       * @description This operation does not delete the backup client. It only deletes the resources of the backup client, such as backup plans, backup jobs, and snapshots.
+       * @description Deletes only the resources associated with a backup client, including backup plans, backup jobs, and snapshots, without deleting the backup client itself.
        *
        * @param request DeleteBackupClientResourceRequest
        * @return DeleteBackupClientResourceResponse
@@ -557,8 +557,8 @@ namespace Hbr20170908
       /**
        * @summary Deletes a backup plan.
        *
-       * @description - Deleting a backup plan also deletes the associated backup jobs.
-       * - Deleting a backup plan does not delete existing snapshots.
+       * @description - Deleting a backup plan performs a cascade delete on the associated backup jobs.
+       * - Deleting a backup plan does not delete existing snapshot files.
        *
        * @param request DeleteBackupPlanRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -569,8 +569,8 @@ namespace Hbr20170908
       /**
        * @summary Deletes a backup plan.
        *
-       * @description - Deleting a backup plan also deletes the associated backup jobs.
-       * - Deleting a backup plan does not delete existing snapshots.
+       * @description - Deleting a backup plan performs a cascade delete on the associated backup jobs.
+       * - Deleting a backup plan does not delete existing snapshot files.
        *
        * @param request DeleteBackupPlanRequest
        * @return DeleteBackupPlanResponse
@@ -595,7 +595,7 @@ namespace Hbr20170908
       Models::DeleteClientResponse deleteClient(const Models::DeleteClientRequest &request);
 
       /**
-       * @summary Unregisters a container cluster record in Cloud Backup. After you unregister the cluster, you cannot recover backups of the cluster.
+       * @summary Unregisters a container cluster record in Cloud Backup container backup. After the cluster is unregistered, backups under this container cluster cannot be restored.
        *
        * @param request DeleteContainerClusterRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -604,7 +604,7 @@ namespace Hbr20170908
       Models::DeleteContainerClusterResponse deleteContainerClusterWithOptions(const Models::DeleteContainerClusterRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Unregisters a container cluster record in Cloud Backup. After you unregister the cluster, you cannot recover backups of the cluster.
+       * @summary Unregisters a container cluster record in Cloud Backup container backup. After the cluster is unregistered, backups under this container cluster cannot be restored.
        *
        * @param request DeleteContainerClusterRequest
        * @return DeleteContainerClusterResponse
@@ -631,6 +631,8 @@ namespace Hbr20170908
       /**
        * @summary Deletes an SAP HANA backup plan.
        *
+       * @description 备份计划关联了数据源与备份策略以及其他备份所需的信息。备份计划执行后会产生备份任务，记载备份进度与备份结果。如果备份任务成功，会产生一个备份快照。可以使用备份快照创建恢复任务。 一个备份计划仅支持一种数据源。 一个备份计划仅支持单个固定时间间隔的备份周期策略。 一个备份计划仅能向一个备份仓库进行备份。
+       *
        * @param request DeleteHanaBackupPlanRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return DeleteHanaBackupPlanResponse
@@ -640,6 +642,8 @@ namespace Hbr20170908
       /**
        * @summary Deletes an SAP HANA backup plan.
        *
+       * @description 备份计划关联了数据源与备份策略以及其他备份所需的信息。备份计划执行后会产生备份任务，记载备份进度与备份结果。如果备份任务成功，会产生一个备份快照。可以使用备份快照创建恢复任务。 一个备份计划仅支持一种数据源。 一个备份计划仅支持单个固定时间间隔的备份周期策略。 一个备份计划仅能向一个备份仓库进行备份。
+       *
        * @param request DeleteHanaBackupPlanRequest
        * @return DeleteHanaBackupPlanResponse
        */
@@ -648,7 +652,7 @@ namespace Hbr20170908
       /**
        * @summary Deletes an SAP HANA instance.
        *
-       * @description If you delete an SAP HANA instance, the existing backup data is also deleted and the running backup and restore jobs fail to be completed. Before you delete the SAP HANA instance, make sure that you no longer need the backup data of the instance and no backup or restore jobs are running for the instance. To delete an SAP HANA instance, you must specify the security identifier (SID) of the instance. The SID is three characters in length and starts with a letter. For more information, see [How to find sid user and instance number of HANA db?](https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?)
+       * @description Deleting an instance deletes existing backup data and causes running backup and restore jobs to fail. Before you delete an instance, make sure that you no longer need the backup data of the instance and that no backup or restore jobs are running on the instance. In addition, you must enter the SID to confirm the deletion. The SID must match the HANA instance, start with a letter, and be exactly 3 characters in length. For more information, see [How to find SID](https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?).
        *
        * @param request DeleteHanaInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -659,7 +663,7 @@ namespace Hbr20170908
       /**
        * @summary Deletes an SAP HANA instance.
        *
-       * @description If you delete an SAP HANA instance, the existing backup data is also deleted and the running backup and restore jobs fail to be completed. Before you delete the SAP HANA instance, make sure that you no longer need the backup data of the instance and no backup or restore jobs are running for the instance. To delete an SAP HANA instance, you must specify the security identifier (SID) of the instance. The SID is three characters in length and starts with a letter. For more information, see [How to find sid user and instance number of HANA db?](https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?)
+       * @description Deleting an instance deletes existing backup data and causes running backup and restore jobs to fail. Before you delete an instance, make sure that you no longer need the backup data of the instance and that no backup or restore jobs are running on the instance. In addition, you must enter the SID to confirm the deletion. The SID must match the HANA instance, start with a letter, and be exactly 3 characters in length. For more information, see [How to find SID](https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?).
        *
        * @param request DeleteHanaInstanceRequest
        * @return DeleteHanaInstanceResponse
@@ -686,7 +690,7 @@ namespace Hbr20170908
       /**
        * @summary Deletes a policy.
        *
-       * @description When you delete a policy, it is detached from all associated data sources. Proceed with caution.
+       * @description Deletes a policy and disassociates it from all data sources bound to the policy. Proceed with caution.
        *
        * @param request DeletePolicyV2Request
        * @param runtime runtime options for this request RuntimeOptions
@@ -697,7 +701,7 @@ namespace Hbr20170908
       /**
        * @summary Deletes a policy.
        *
-       * @description When you delete a policy, it is detached from all associated data sources. Proceed with caution.
+       * @description Deletes a policy and disassociates it from all data sources bound to the policy. Proceed with caution.
        *
        * @param request DeletePolicyV2Request
        * @return DeletePolicyV2Response
@@ -739,7 +743,7 @@ namespace Hbr20170908
       Models::DeleteUdmDiskResponse deleteUdmDisk(const Models::DeleteUdmDiskRequest &request);
 
       /**
-       * @summary Stops protection for Elastic Compute Service (ECS) instance backup.
+       * @summary Cancels protection for an ECS instance backup.
        *
        * @param request DeleteUdmEcsInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -748,7 +752,7 @@ namespace Hbr20170908
       Models::DeleteUdmEcsInstanceResponse deleteUdmEcsInstanceWithOptions(const Models::DeleteUdmEcsInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Stops protection for Elastic Compute Service (ECS) instance backup.
+       * @summary Cancels protection for an ECS instance backup.
        *
        * @param request DeleteUdmEcsInstanceRequest
        * @return DeleteUdmEcsInstanceResponse
@@ -758,8 +762,8 @@ namespace Hbr20170908
       /**
        * @summary Deletes a backup vault.
        *
-       * @description *   You cannot delete a backup vault within 2 hours after the backup vault is created or a backup vault that is in the INITIALIZING state.
-       * *   After you delete a backup vault, all resources that are associated with the backup vault are deleted. The resources include the Cloud Backup client of the old version, backup plans, backup jobs, snapshots, and restore jobs.
+       * @description - You cannot delete a vault that was created within the last 2 hours and is in the INITIALIZING state.
+       * - Resources associated with the backup vault are also deleted, including legacy file clients, backup plans, backup jobs, snapshots, and restore jobs.
        *
        * @param request DeleteVaultRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -770,8 +774,8 @@ namespace Hbr20170908
       /**
        * @summary Deletes a backup vault.
        *
-       * @description *   You cannot delete a backup vault within 2 hours after the backup vault is created or a backup vault that is in the INITIALIZING state.
-       * *   After you delete a backup vault, all resources that are associated with the backup vault are deleted. The resources include the Cloud Backup client of the old version, backup plans, backup jobs, snapshots, and restore jobs.
+       * @description - You cannot delete a vault that was created within the last 2 hours and is in the INITIALIZING state.
+       * - Resources associated with the backup vault are also deleted, including legacy file clients, backup plans, backup jobs, snapshots, and restore jobs.
        *
        * @param request DeleteVaultRequest
        * @return DeleteVaultResponse
@@ -781,7 +785,7 @@ namespace Hbr20170908
       /**
        * @summary Stops backup vault replication.
        *
-       * @description You can call this method in the region of the destination backup vault.
+       * @description Call this operation in the region where the replication target vault is located.
        *
        * @param request DeleteVaultReplicationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -792,7 +796,7 @@ namespace Hbr20170908
       /**
        * @summary Stops backup vault replication.
        *
-       * @description You can call this method in the region of the destination backup vault.
+       * @description Call this operation in the region where the replication target vault is located.
        *
        * @param request DeleteVaultReplicationRequest
        * @return DeleteVaultReplicationResponse
@@ -800,7 +804,7 @@ namespace Hbr20170908
       Models::DeleteVaultReplicationResponse deleteVaultReplication(const Models::DeleteVaultReplicationRequest &request);
 
       /**
-       * @summary Retrieves information about one or more backup clients that meet the specified conditions.
+       * @summary Queries the details of one or more backup clients that meet the specified conditions.
        *
        * @param tmpReq DescribeBackupClientsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -809,7 +813,7 @@ namespace Hbr20170908
       Models::DescribeBackupClientsResponse describeBackupClientsWithOptions(const Models::DescribeBackupClientsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves information about one or more backup clients that meet the specified conditions.
+       * @summary Queries the details of one or more backup clients that meet the specified conditions.
        *
        * @param request DescribeBackupClientsRequest
        * @return DescribeBackupClientsResponse
@@ -817,7 +821,7 @@ namespace Hbr20170908
       Models::DescribeBackupClientsResponse describeBackupClients(const Models::DescribeBackupClientsRequest &request);
 
       /**
-       * @summary Queries backup jobs that meet the specified criteria.
+       * @summary Queries one or more backup jobs that meet the specified conditions.
        *
        * @param request DescribeBackupJobs2Request
        * @param runtime runtime options for this request RuntimeOptions
@@ -826,7 +830,7 @@ namespace Hbr20170908
       Models::DescribeBackupJobs2Response describeBackupJobs2WithOptions(const Models::DescribeBackupJobs2Request &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries backup jobs that meet the specified criteria.
+       * @summary Queries one or more backup jobs that meet the specified conditions.
        *
        * @param request DescribeBackupJobs2Request
        * @return DescribeBackupJobs2Response
@@ -834,7 +838,7 @@ namespace Hbr20170908
       Models::DescribeBackupJobs2Response describeBackupJobs2(const Models::DescribeBackupJobs2Request &request);
 
       /**
-       * @summary Retrieves one or more backup plans that meet the specified conditions.
+       * @summary Queries one or more backup plans that meet the specified conditions.
        *
        * @param request DescribeBackupPlansRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -843,7 +847,7 @@ namespace Hbr20170908
       Models::DescribeBackupPlansResponse describeBackupPlansWithOptions(const Models::DescribeBackupPlansRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves one or more backup plans that meet the specified conditions.
+       * @summary Queries one or more backup plans that meet the specified conditions.
        *
        * @param request DescribeBackupPlansRequest
        * @return DescribeBackupPlansResponse
@@ -874,7 +878,7 @@ namespace Hbr20170908
       /**
        * @summary Queries one or more container clusters that meet the specified conditions.
        *
-       * @description Supported only for Container Service for Kubernetes (ACK) integration.
+       * @description Used only for integration with Container Service for Kubernetes (ACK).
        *
        * @param request DescribeContainerClusterRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -885,7 +889,7 @@ namespace Hbr20170908
       /**
        * @summary Queries one or more container clusters that meet the specified conditions.
        *
-       * @description Supported only for Container Service for Kubernetes (ACK) integration.
+       * @description Used only for integration with Container Service for Kubernetes (ACK).
        *
        * @param request DescribeContainerClusterRequest
        * @return DescribeContainerClusterResponse
@@ -893,7 +897,7 @@ namespace Hbr20170908
       Models::DescribeContainerClusterResponse describeContainerCluster(const Models::DescribeContainerClusterRequest &request);
 
       /**
-       * @summary Queries the list of container cluster resources.
+       * @summary Queries the resources in a container cluster.
        *
        * @param request DescribeContainerResourceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -902,7 +906,7 @@ namespace Hbr20170908
       Models::DescribeContainerResourceResponse describeContainerResourceWithOptions(const Models::DescribeContainerResourceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of container cluster resources.
+       * @summary Queries the resources in a container cluster.
        *
        * @param request DescribeContainerResourceRequest
        * @return DescribeContainerResourceResponse
@@ -927,7 +931,7 @@ namespace Hbr20170908
       Models::DescribeCrossAccountsResponse describeCrossAccounts(const Models::DescribeCrossAccountsRequest &request);
 
       /**
-       * @summary Queries a list of data sources. Filter results by data source type, data source ID, data source name, or client group ID.
+       * @summary Queries the list of data sources.
        *
        * @param request DescribeDataSourcesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -936,7 +940,7 @@ namespace Hbr20170908
       Models::DescribeDataSourcesResponse describeDataSourcesWithOptions(const Models::DescribeDataSourcesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of data sources. Filter results by data source type, data source ID, data source name, or client group ID.
+       * @summary Queries the list of data sources.
        *
        * @param request DescribeDataSourcesRequest
        * @return DescribeDataSourcesResponse
@@ -944,7 +948,7 @@ namespace Hbr20170908
       Models::DescribeDataSourcesResponse describeDataSources(const Models::DescribeDataSourcesRequest &request);
 
       /**
-       * @summary Queries the free trial activation status and expiration time of a specified feature. Currently, only the free trial information of Tablestore backup can be queried.
+       * @summary Queries the free trial activation status and expiration time of a specified feature. Currently, only free trial information for Tablestore backup is supported.
        *
        * @param request DescribeFeatureTrialInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -953,7 +957,7 @@ namespace Hbr20170908
       Models::DescribeFeatureTrialInfoResponse describeFeatureTrialInfoWithOptions(const Models::DescribeFeatureTrialInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the free trial activation status and expiration time of a specified feature. Currently, only the free trial information of Tablestore backup can be queried.
+       * @summary Queries the free trial activation status and expiration time of a specified feature. Currently, only free trial information for Tablestore backup is supported.
        *
        * @param request DescribeFeatureTrialInfoRequest
        * @return DescribeFeatureTrialInfoResponse
@@ -980,7 +984,7 @@ namespace Hbr20170908
       /**
        * @summary Queries the backup parameters of an SAP HANA database.
        *
-       * @description If you want to query the backup retention period of a database, you can call the DescribeHanaRetentionSetting operation.
+       * @description To query the backup retention period of a database, call DescribeHanaRetentionSetting.
        *
        * @param request DescribeHanaBackupSettingRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -991,7 +995,7 @@ namespace Hbr20170908
       /**
        * @summary Queries the backup parameters of an SAP HANA database.
        *
-       * @description If you want to query the backup retention period of a database, you can call the DescribeHanaRetentionSetting operation.
+       * @description To query the backup retention period of a database, call DescribeHanaRetentionSetting.
        *
        * @param request DescribeHanaBackupSettingRequest
        * @return DescribeHanaBackupSettingResponse
@@ -1001,7 +1005,7 @@ namespace Hbr20170908
       /**
        * @summary Queries one or more SAP HANA backups that meet the specified conditions.
        *
-       * @description After you call the DescribeHanaBackupsAsync operation to query the SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.
+       * @description After you call DescribeHanaBackupsAsync to query SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.
        *
        * @param request DescribeHanaBackupsAsyncRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1012,7 +1016,7 @@ namespace Hbr20170908
       /**
        * @summary Queries one or more SAP HANA backups that meet the specified conditions.
        *
-       * @description After you call the DescribeHanaBackupsAsync operation to query the SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.
+       * @description After you call DescribeHanaBackupsAsync to query SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.
        *
        * @param request DescribeHanaBackupsAsyncRequest
        * @return DescribeHanaBackupsAsyncResponse
@@ -1020,9 +1024,9 @@ namespace Hbr20170908
       Models::DescribeHanaBackupsAsyncResponse describeHanaBackupsAsync(const Models::DescribeHanaBackupsAsyncRequest &request);
 
       /**
-       * @summary Queries the information about SAP HANA databases.
+       * @summary Queries SAP HANA database information.
        *
-       * @description After you register an SAP HANA instance and install a Cloud Backup client on the instance, you can call this operation to query the information about SAP HANA databases. You can call the StartHanaDatabaseAsync operation to start a database and call the StopHanaDatabaseAsync operation to stop a database.
+       * @description After you register an SAP HANA instance and install a backup client, you can call this operation to query SAP HANA database information. To start or stop a database, call the StartHanaDatabaseAsync or StopHanaDatabaseAsync operation.
        *
        * @param request DescribeHanaDatabasesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1031,9 +1035,9 @@ namespace Hbr20170908
       Models::DescribeHanaDatabasesResponse describeHanaDatabasesWithOptions(const Models::DescribeHanaDatabasesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about SAP HANA databases.
+       * @summary Queries SAP HANA database information.
        *
-       * @description After you register an SAP HANA instance and install a Cloud Backup client on the instance, you can call this operation to query the information about SAP HANA databases. You can call the StartHanaDatabaseAsync operation to start a database and call the StopHanaDatabaseAsync operation to stop a database.
+       * @description After you register an SAP HANA instance and install a backup client, you can call this operation to query SAP HANA database information. To start or stop a database, call the StartHanaDatabaseAsync or StopHanaDatabaseAsync operation.
        *
        * @param request DescribeHanaDatabasesRequest
        * @return DescribeHanaDatabasesResponse
@@ -1058,7 +1062,7 @@ namespace Hbr20170908
       Models::DescribeHanaInstancesResponse describeHanaInstances(const Models::DescribeHanaInstancesRequest &request);
 
       /**
-       * @summary Queries one or more SAP HANA restore jobs that meet the specified conditions.
+       * @summary Queries SAP HANA restore jobs that meet the specified conditions.
        *
        * @param request DescribeHanaRestoresRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1067,7 +1071,7 @@ namespace Hbr20170908
       Models::DescribeHanaRestoresResponse describeHanaRestoresWithOptions(const Models::DescribeHanaRestoresRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries one or more SAP HANA restore jobs that meet the specified conditions.
+       * @summary Queries SAP HANA restore jobs that meet the specified conditions.
        *
        * @param request DescribeHanaRestoresRequest
        * @return DescribeHanaRestoresResponse
@@ -1075,10 +1079,10 @@ namespace Hbr20170908
       Models::DescribeHanaRestoresResponse describeHanaRestores(const Models::DescribeHanaRestoresRequest &request);
 
       /**
-       * @summary Queries the backup retention period of an SAP HANA database.
+       * @summary Queries the retention period of a database.
        *
-       * @description *   If you want to query the backup parameters of a database, you can call the DescribeHanaBackupSetting operation.
-       * *   Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.
+       * @description - To query the backup parameters of a database, call DescribeHanaBackupSetting.
+       * - After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Configure the backup retention period based on your business requirements.
        *
        * @param request DescribeHanaRetentionSettingRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1087,10 +1091,10 @@ namespace Hbr20170908
       Models::DescribeHanaRetentionSettingResponse describeHanaRetentionSettingWithOptions(const Models::DescribeHanaRetentionSettingRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the backup retention period of an SAP HANA database.
+       * @summary Queries the retention period of a database.
        *
-       * @description *   If you want to query the backup parameters of a database, you can call the DescribeHanaBackupSetting operation.
-       * *   Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.
+       * @description - To query the backup parameters of a database, call DescribeHanaBackupSetting.
+       * - After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Configure the backup retention period based on your business requirements.
        *
        * @param request DescribeHanaRetentionSettingRequest
        * @return DescribeHanaRetentionSettingResponse
@@ -1149,7 +1153,7 @@ namespace Hbr20170908
       Models::DescribePolicyBindingsResponse describePolicyBindings(const Models::DescribePolicyBindingsRequest &request);
 
       /**
-       * @summary Queries the tables of a restorable Tablestore instance.
+       * @summary Queries the tables of recoverable Tablestore instances.
        *
        * @param request DescribeRecoverableOtsInstancesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1158,7 +1162,7 @@ namespace Hbr20170908
       Models::DescribeRecoverableOtsInstancesResponse describeRecoverableOtsInstancesWithOptions(const Models::DescribeRecoverableOtsInstancesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the tables of a restorable Tablestore instance.
+       * @summary Queries the tables of recoverable Tablestore instances.
        *
        * @param request DescribeRecoverableOtsInstancesRequest
        * @return DescribeRecoverableOtsInstancesResponse
@@ -1166,7 +1170,7 @@ namespace Hbr20170908
       Models::DescribeRecoverableOtsInstancesResponse describeRecoverableOtsInstances(const Models::DescribeRecoverableOtsInstancesRequest &request);
 
       /**
-       * @summary Queries available regions.
+       * @summary Queries the available regions.
        *
        * @param runtime runtime options for this request RuntimeOptions
        * @return DescribeRegionsResponse
@@ -1174,14 +1178,14 @@ namespace Hbr20170908
       Models::DescribeRegionsResponse describeRegionsWithOptions(const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries available regions.
+       * @summary Queries the available regions.
        *
        * @return DescribeRegionsResponse
        */
       Models::DescribeRegionsResponse describeRegions();
 
       /**
-       * @summary Queries restore jobs that match specified criteria.
+       * @summary Queries one or more restore jobs that match the specified conditions.
        *
        * @param request DescribeRestoreJobs2Request
        * @param runtime runtime options for this request RuntimeOptions
@@ -1190,7 +1194,7 @@ namespace Hbr20170908
       Models::DescribeRestoreJobs2Response describeRestoreJobs2WithOptions(const Models::DescribeRestoreJobs2Request &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries restore jobs that match specified criteria.
+       * @summary Queries one or more restore jobs that match the specified conditions.
        *
        * @param request DescribeRestoreJobs2Request
        * @return DescribeRestoreJobs2Response
@@ -1232,7 +1236,7 @@ namespace Hbr20170908
       Models::DescribeUdmSnapshotsResponse describeUdmSnapshots(const Models::DescribeUdmSnapshotsRequest &request);
 
       /**
-       * @summary Queries the regions that support cross-region replication.
+       * @summary Queries the regions available for cross-region replication of a backup vault.
        *
        * @param request DescribeVaultReplicationRegionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1241,7 +1245,7 @@ namespace Hbr20170908
       Models::DescribeVaultReplicationRegionsResponse describeVaultReplicationRegionsWithOptions(const Models::DescribeVaultReplicationRegionsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the regions that support cross-region replication.
+       * @summary Queries the regions available for cross-region replication of a backup vault.
        *
        * @param request DescribeVaultReplicationRegionsRequest
        * @return DescribeVaultReplicationRegionsResponse
@@ -1249,7 +1253,7 @@ namespace Hbr20170908
       Models::DescribeVaultReplicationRegionsResponse describeVaultReplicationRegions(const Models::DescribeVaultReplicationRegionsRequest &request);
 
       /**
-       * @summary Retrieves information about one or more backup vaults that meet the specified conditions.
+       * @summary Queries the details of one or more backup vaults that meet specific conditions.
        *
        * @param request DescribeVaultsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1258,7 +1262,7 @@ namespace Hbr20170908
       Models::DescribeVaultsResponse describeVaultsWithOptions(const Models::DescribeVaultsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves information about one or more backup vaults that meet the specified conditions.
+       * @summary Queries the details of one or more backup vaults that meet specific conditions.
        *
        * @param request DescribeVaultsRequest
        * @return DescribeVaultsResponse
@@ -1266,10 +1270,12 @@ namespace Hbr20170908
       Models::DescribeVaultsResponse describeVaults(const Models::DescribeVaultsRequest &request);
 
       /**
-       * @summary Deletes an internal mount target created by Cloud Backup.
+       * @deprecated OpenAPI DetachNasFileSystem is deprecated
        *
-       * @description - If the request is successful, the mount target is deleted.
-       * - After you create a backup plan for an Apsara File Storage NAS file system, HBR automatically creates a mount target for the file system. Call this operation to delete the mount target. In the **Status** column of the mount target of the NAS file system, the following information is displayed: **This mount target is created by an Alibaba Cloud internal service and cannot be operated. Service name: HBR**.
+       * @summary Deletes an internal mount target of an Apsara File Storage NAS file system created by Cloud Backup.
+       *
+       * @description - A successful response indicates that the internal mount point has been deleted.
+       * - After you create a backup plan for an Alibaba Cloud NAS file system, Cloud Backup automatically creates an internal mount point for the file system. You must call this operation to delete the mount point. In the NAS file system, the **Status** of this mount point is displayed as **This mount point is created by an internal Alibaba Cloud service and cannot be managed at this time. Service name: Cloud Backup**.
        *
        * @param request DetachNasFileSystemRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1278,10 +1284,12 @@ namespace Hbr20170908
       Models::DetachNasFileSystemResponse detachNasFileSystemWithOptions(const Models::DetachNasFileSystemRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes an internal mount target created by Cloud Backup.
+       * @deprecated OpenAPI DetachNasFileSystem is deprecated
        *
-       * @description - If the request is successful, the mount target is deleted.
-       * - After you create a backup plan for an Apsara File Storage NAS file system, HBR automatically creates a mount target for the file system. Call this operation to delete the mount target. In the **Status** column of the mount target of the NAS file system, the following information is displayed: **This mount target is created by an Alibaba Cloud internal service and cannot be operated. Service name: HBR**.
+       * @summary Deletes an internal mount target of an Apsara File Storage NAS file system created by Cloud Backup.
+       *
+       * @description - A successful response indicates that the internal mount point has been deleted.
+       * - After you create a backup plan for an Alibaba Cloud NAS file system, Cloud Backup automatically creates an internal mount point for the file system. You must call this operation to delete the mount point. In the NAS file system, the **Status** of this mount point is displayed as **This mount point is created by an internal Alibaba Cloud service and cannot be managed at this time. Service name: Cloud Backup**.
        *
        * @param request DetachNasFileSystemRequest
        * @return DetachNasFileSystemResponse
@@ -1352,9 +1360,9 @@ namespace Hbr20170908
       Models::EnableBackupPlanResponse enableBackupPlan(const Models::EnableBackupPlanRequest &request);
 
       /**
-       * @summary Enables an SAP HANA backup plan.
+       * @summary Starts the specified SAP HANA backup plan.
        *
-       * @description To disable the backup plan again, call the DisableHanaBackupPlan operation.
+       * @description To pause a backup plan, call DisableHanaBackupPlan.
        *
        * @param request EnableHanaBackupPlanRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1363,9 +1371,9 @@ namespace Hbr20170908
       Models::EnableHanaBackupPlanResponse enableHanaBackupPlanWithOptions(const Models::EnableHanaBackupPlanRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Enables an SAP HANA backup plan.
+       * @summary Starts the specified SAP HANA backup plan.
        *
-       * @description To disable the backup plan again, call the DisableHanaBackupPlan operation.
+       * @description To pause a backup plan, call DisableHanaBackupPlan.
        *
        * @param request EnableHanaBackupPlanRequest
        * @return EnableHanaBackupPlanResponse
@@ -1390,7 +1398,7 @@ namespace Hbr20170908
       Models::ExecuteBackupPlanResponse executeBackupPlan(const Models::ExecuteBackupPlanRequest &request);
 
       /**
-       * @summary Execute a policy for one or all bound data sources.
+       * @summary Executes a policy for one or all associated data sources.
        *
        * @param request ExecutePolicyV2Request
        * @param runtime runtime options for this request RuntimeOptions
@@ -1399,7 +1407,7 @@ namespace Hbr20170908
       Models::ExecutePolicyV2Response executePolicyV2WithOptions(const Models::ExecutePolicyV2Request &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Execute a policy for one or all bound data sources.
+       * @summary Executes a policy for one or all associated data sources.
        *
        * @param request ExecutePolicyV2Request
        * @return ExecutePolicyV2Response
@@ -1407,7 +1415,7 @@ namespace Hbr20170908
       Models::ExecutePolicyV2Response executePolicyV2(const Models::ExecutePolicyV2Request &request);
 
       /**
-       * @summary Generates a Resource Access Management (RAM) policy.
+       * @summary Generates a RAM policy.
        *
        * @param request GenerateRamPolicyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1416,7 +1424,7 @@ namespace Hbr20170908
       Models::GenerateRamPolicyResponse generateRamPolicyWithOptions(const Models::GenerateRamPolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Generates a Resource Access Management (RAM) policy.
+       * @summary Generates a RAM policy.
        *
        * @param request GenerateRamPolicyRequest
        * @return GenerateRamPolicyResponse
@@ -1424,7 +1432,7 @@ namespace Hbr20170908
       Models::GenerateRamPolicyResponse generateRamPolicy(const Models::GenerateRamPolicyRequest &request);
 
       /**
-       * @summary Retrieves basic statistics for Backup.
+       * @summary Retrieves statistics for Backup Essential Edition.
        *
        * @param request GetBasicStatisticsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1433,7 +1441,7 @@ namespace Hbr20170908
       Models::GetBasicStatisticsResponse getBasicStatisticsWithOptions(const Models::GetBasicStatisticsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves basic statistics for Backup.
+       * @summary Retrieves statistics for Backup Essential Edition.
        *
        * @param request GetBasicStatisticsRequest
        * @return GetBasicStatisticsResponse
@@ -1441,7 +1449,7 @@ namespace Hbr20170908
       Models::GetBasicStatisticsResponse getBasicStatistics(const Models::GetBasicStatisticsRequest &request);
 
       /**
-       * @summary Obtains download links of files such as job reports.
+       * @summary Retrieves the download links for files such as task reports.
        *
        * @param request GetTempFileDownloadLinkRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1450,7 +1458,7 @@ namespace Hbr20170908
       Models::GetTempFileDownloadLinkResponse getTempFileDownloadLinkWithOptions(const Models::GetTempFileDownloadLinkRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains download links of files such as job reports.
+       * @summary Retrieves the download links for files such as task reports.
        *
        * @param request GetTempFileDownloadLinkRequest
        * @return GetTempFileDownloadLinkResponse
@@ -1475,11 +1483,11 @@ namespace Hbr20170908
       Models::GetTrialInfoResponse getTrialInfo(const Models::GetTrialInfoRequest &request);
 
       /**
-       * @summary Installs backup clients on one or more ECS instances.
+       * @summary Installs the backup client on one or more ECS instances.
        *
-       * @description - This operation creates a background asynchronous task. The task uses Cloud Assistant to install backup clients on ECS instances.
-       * - Call the [DescribeTask](https://help.aliyun.com/document_detail/431265.html) operation to get the task result.
-       * - The task timeout is 15 minutes. After the task is created, wait 60 seconds before making the first query. Then, query the result every 30 seconds.
+       * @description - This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.
+       * - You can call [DescribeTask](https://help.aliyun.com/document_detail/431265.html) to obtain the task result.
+       * - The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.
        *
        * @param tmpReq InstallBackupClientsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1488,11 +1496,11 @@ namespace Hbr20170908
       Models::InstallBackupClientsResponse installBackupClientsWithOptions(const Models::InstallBackupClientsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Installs backup clients on one or more ECS instances.
+       * @summary Installs the backup client on one or more ECS instances.
        *
-       * @description - This operation creates a background asynchronous task. The task uses Cloud Assistant to install backup clients on ECS instances.
-       * - Call the [DescribeTask](https://help.aliyun.com/document_detail/431265.html) operation to get the task result.
-       * - The task timeout is 15 minutes. After the task is created, wait 60 seconds before making the first query. Then, query the result every 30 seconds.
+       * @description - This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.
+       * - You can call [DescribeTask](https://help.aliyun.com/document_detail/431265.html) to obtain the task result.
+       * - The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.
        *
        * @param request InstallBackupClientsRequest
        * @return InstallBackupClientsResponse
@@ -1517,7 +1525,7 @@ namespace Hbr20170908
       Models::ListProtectedResourcesResponse listProtectedResources(const Models::ListProtectedResourcesRequest &request);
 
       /**
-       * @summary Queries a list of backup points.
+       * @summary Queries backup points.
        *
        * @param request ListSnapshotsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1526,7 +1534,7 @@ namespace Hbr20170908
       Models::ListSnapshotsResponse listSnapshotsWithOptions(const Models::ListSnapshotsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of backup points.
+       * @summary Queries backup points.
        *
        * @param request ListSnapshotsRequest
        * @return ListSnapshotsResponse
@@ -1551,8 +1559,7 @@ namespace Hbr20170908
       /**
        * @summary Deletes a data source.
        *
-       * @description >Warning: 
-       * Deleting a data source can cause data loss or render related data unqueryable. Before you delete the data source, ensure that you have removed all associated backup data and backup plans.
+       * @description >Warning: Deleting a data source may result in data loss or make the data unqueryable. Make sure that all backup data and backup plans associated with the data source are completely cleaned up before you delete the data source.
        *
        * @param request RemoveDataSourceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1563,8 +1570,7 @@ namespace Hbr20170908
       /**
        * @summary Deletes a data source.
        *
-       * @description >Warning: 
-       * Deleting a data source can cause data loss or render related data unqueryable. Before you delete the data source, ensure that you have removed all associated backup data and backup plans.
+       * @description >Warning: Deleting a data source may result in data loss or make the data unqueryable. Make sure that all backup data and backup plans associated with the data source are completely cleaned up before you delete the data source.
        *
        * @param request RemoveDataSourceRequest
        * @return RemoveDataSourceResponse
@@ -1589,9 +1595,9 @@ namespace Hbr20170908
       Models::SearchHistoricalSnapshotsResponse searchHistoricalSnapshots(const Models::SearchHistoricalSnapshotsRequest &request);
 
       /**
-       * @summary Starts an SAP HANA database.
+       * @summary Starts the database.
        *
-       * @description To stop the database again, call the StopHanaDatabaseAsync operation.
+       * @description To stop the database, call StopHanaDatabaseAsync.
        *
        * @param request StartHanaDatabaseAsyncRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1600,9 +1606,9 @@ namespace Hbr20170908
       Models::StartHanaDatabaseAsyncResponse startHanaDatabaseAsyncWithOptions(const Models::StartHanaDatabaseAsyncRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Starts an SAP HANA database.
+       * @summary Starts the database.
        *
-       * @description To stop the database again, call the StopHanaDatabaseAsync operation.
+       * @description To stop the database, call StopHanaDatabaseAsync.
        *
        * @param request StartHanaDatabaseAsyncRequest
        * @return StartHanaDatabaseAsyncResponse
@@ -1612,7 +1618,7 @@ namespace Hbr20170908
       /**
        * @summary Stops an SAP HANA database.
        *
-       * @description To start the database again, call the StartHanaDatabaseAsync operation.
+       * @description To start the database, call StartHanaDatabaseAsync.
        *
        * @param request StopHanaDatabaseAsyncRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1623,7 +1629,7 @@ namespace Hbr20170908
       /**
        * @summary Stops an SAP HANA database.
        *
-       * @description To start the database again, call the StartHanaDatabaseAsync operation.
+       * @description To start the database, call StartHanaDatabaseAsync.
        *
        * @param request StopHanaDatabaseAsyncRequest
        * @return StopHanaDatabaseAsyncResponse
@@ -1631,11 +1637,11 @@ namespace Hbr20170908
       Models::StopHanaDatabaseAsyncResponse stopHanaDatabaseAsync(const Models::StopHanaDatabaseAsyncRequest &request);
 
       /**
-       * @summary Uninstalls a Cloud Backup client from one or more Elastic Compute Service (ECS) instance.
+       * @summary Uninstalls the backup client from one or more ECS instances.
        *
-       * @description *   This operation creates an asynchronous job at the backend and calls Cloud Assistant to uninstall a backup client from an ECS instance.
-       * *   You can call the DescribeTask operation to query the execution result of an asynchronous job.
-       * *   The timeout period of an asynchronous job is 15 minutes. We recommend that you call the DescribeTask operation to run the first query 30 seconds after you call the UninstallBackupClients operation to uninstall backup clients. Then, run the next queries at an interval of 30 seconds.
+       * @description - This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.
+       * - You can call the DescribeTask operation to obtain the task result.
+       * - The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.
        *
        * @param tmpReq UninstallBackupClientsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1644,11 +1650,11 @@ namespace Hbr20170908
       Models::UninstallBackupClientsResponse uninstallBackupClientsWithOptions(const Models::UninstallBackupClientsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Uninstalls a Cloud Backup client from one or more Elastic Compute Service (ECS) instance.
+       * @summary Uninstalls the backup client from one or more ECS instances.
        *
-       * @description *   This operation creates an asynchronous job at the backend and calls Cloud Assistant to uninstall a backup client from an ECS instance.
-       * *   You can call the DescribeTask operation to query the execution result of an asynchronous job.
-       * *   The timeout period of an asynchronous job is 15 minutes. We recommend that you call the DescribeTask operation to run the first query 30 seconds after you call the UninstallBackupClients operation to uninstall backup clients. Then, run the next queries at an interval of 30 seconds.
+       * @description - This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.
+       * - You can call the DescribeTask operation to obtain the task result.
+       * - The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.
        *
        * @param request UninstallBackupClientsRequest
        * @return UninstallBackupClientsResponse
@@ -1656,9 +1662,9 @@ namespace Hbr20170908
       Models::UninstallBackupClientsResponse uninstallBackupClients(const Models::UninstallBackupClientsRequest &request);
 
       /**
-       * @summary Uninstalls an HBR client.
+       * @summary Uninstalls an HBR backup client.
        *
-       * @description If you call this operation, the specified HBR client is uninstalled. To reinstall the HBR client, call the CreateClients operation.
+       * @description Uninstalls a specified HBR backup client. To reinstall the client, call the CreateClients operation.
        *
        * @param request UninstallClientRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1667,9 +1673,9 @@ namespace Hbr20170908
       Models::UninstallClientResponse uninstallClientWithOptions(const Models::UninstallClientRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Uninstalls an HBR client.
+       * @summary Uninstalls an HBR backup client.
        *
-       * @description If you call this operation, the specified HBR client is uninstalled. To reinstall the HBR client, call the CreateClients operation.
+       * @description Uninstalls a specified HBR backup client. To reinstall the client, call the CreateClients operation.
        *
        * @param request UninstallClientRequest
        * @return UninstallClientResponse
@@ -1696,7 +1702,7 @@ namespace Hbr20170908
       /**
        * @summary Updates the configuration of a backup client.
        *
-       * @description Applies to updating both legacy and new clients.
+       * @description Applies to both legacy and new clients.
        *
        * @param request UpdateClientSettingsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1707,7 +1713,7 @@ namespace Hbr20170908
       /**
        * @summary Updates the configuration of a backup client.
        *
-       * @description Applies to updating both legacy and new clients.
+       * @description Applies to both legacy and new clients.
        *
        * @param request UpdateClientSettingsRequest
        * @return UpdateClientSettingsResponse
@@ -1751,10 +1757,10 @@ namespace Hbr20170908
       /**
        * @summary Updates an SAP HANA backup plan.
        *
-       * @description *   A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.
-       * *   You can specify only one type of data source in a backup plan.
-       * *   You can specify only one interval as a backup cycle in a backup plan.
-       * *   Each backup plan allows you to back up data to only one backup vault.
+       * @description - A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job. 
+       * - A backup plan supports only one data source. 
+       * - A backup plan supports only a single backup cycle policy with a fixed interval.
+       * - A backup plan can back up data to only one backup vault.
        *
        * @param request UpdateHanaBackupPlanRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1765,10 +1771,10 @@ namespace Hbr20170908
       /**
        * @summary Updates an SAP HANA backup plan.
        *
-       * @description *   A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.
-       * *   You can specify only one type of data source in a backup plan.
-       * *   You can specify only one interval as a backup cycle in a backup plan.
-       * *   Each backup plan allows you to back up data to only one backup vault.
+       * @description - A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job. 
+       * - A backup plan supports only one data source. 
+       * - A backup plan supports only a single backup cycle policy with a fixed interval.
+       * - A backup plan can back up data to only one backup vault.
        *
        * @param request UpdateHanaBackupPlanRequest
        * @return UpdateHanaBackupPlanResponse
@@ -1778,7 +1784,7 @@ namespace Hbr20170908
       /**
        * @summary Updates the backup parameters of an SAP HANA database.
        *
-       * @description You can call the UpdateHanaRetentionSetting operation to update the backup retention period of a database.
+       * @description To update the retention period for database backups, call UpdateHanaRetentionSetting.
        *
        * @param request UpdateHanaBackupSettingRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1789,7 +1795,7 @@ namespace Hbr20170908
       /**
        * @summary Updates the backup parameters of an SAP HANA database.
        *
-       * @description You can call the UpdateHanaRetentionSetting operation to update the backup retention period of a database.
+       * @description To update the retention period for database backups, call UpdateHanaRetentionSetting.
        *
        * @param request UpdateHanaBackupSettingRequest
        * @return UpdateHanaBackupSettingResponse
@@ -1816,8 +1822,8 @@ namespace Hbr20170908
       /**
        * @summary Updates the backup retention period of an SAP HANA database.
        *
-       * @description *   If you want to update the backup parameters of a database, you can call the UpdateHanaBackupSetting operation.
-       * *   Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.
+       * @description - To update the backup parameters of a database, call UpdateHanaBackupSetting.
+       * - After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Carefully configure the backup retention period based on your business requirements.
        *
        * @param request UpdateHanaRetentionSettingRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1828,8 +1834,8 @@ namespace Hbr20170908
       /**
        * @summary Updates the backup retention period of an SAP HANA database.
        *
-       * @description *   If you want to update the backup parameters of a database, you can call the UpdateHanaBackupSetting operation.
-       * *   Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.
+       * @description - To update the backup parameters of a database, call UpdateHanaBackupSetting.
+       * - After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Carefully configure the backup retention period based on your business requirements.
        *
        * @param request UpdateHanaRetentionSettingRequest
        * @return UpdateHanaRetentionSettingResponse
@@ -1875,7 +1881,7 @@ namespace Hbr20170908
       Models::UpdatePolicyV2Response updatePolicyV2(const Models::UpdatePolicyV2Request &request);
 
       /**
-       * @summary Updates the configuration information about the backup vault.
+       * @summary Updates the configurations of a backup vault.
        *
        * @param request UpdateVaultRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1884,7 +1890,7 @@ namespace Hbr20170908
       Models::UpdateVaultResponse updateVaultWithOptions(const Models::UpdateVaultRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the configuration information about the backup vault.
+       * @summary Updates the configurations of a backup vault.
        *
        * @param request UpdateVaultRequest
        * @return UpdateVaultResponse
@@ -1892,11 +1898,11 @@ namespace Hbr20170908
       Models::UpdateVaultResponse updateVault(const Models::UpdateVaultRequest &request);
 
       /**
-       * @summary Upgrades an HBR client on one or more Elastic Compute Service (ECS) instances.
+       * @summary Upgrades the backup client for one or more ECS instances.
        *
-       * @description *   This operation creates an asynchronous job at the backend and calls Cloud Assistant to upgrade an HBR client that is installed on an ECS instance.
-       * *   You can call the DescribeTask operation to query the execution result of an asynchronous job.
-       * *   The timeout period of an asynchronous job is 15 minutes.
+       * @description - This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.
+       * - You can call DescribeTask to obtain the task result.
+       * - The task timeout period is 15 minutes.
        *
        * @param tmpReq UpgradeBackupClientsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1905,11 +1911,11 @@ namespace Hbr20170908
       Models::UpgradeBackupClientsResponse upgradeBackupClientsWithOptions(const Models::UpgradeBackupClientsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Upgrades an HBR client on one or more Elastic Compute Service (ECS) instances.
+       * @summary Upgrades the backup client for one or more ECS instances.
        *
-       * @description *   This operation creates an asynchronous job at the backend and calls Cloud Assistant to upgrade an HBR client that is installed on an ECS instance.
-       * *   You can call the DescribeTask operation to query the execution result of an asynchronous job.
-       * *   The timeout period of an asynchronous job is 15 minutes.
+       * @description - This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.
+       * - You can call DescribeTask to obtain the task result.
+       * - The task timeout period is 15 minutes.
        *
        * @param request UpgradeBackupClientsRequest
        * @return UpgradeBackupClientsResponse
@@ -1917,9 +1923,9 @@ namespace Hbr20170908
       Models::UpgradeBackupClientsResponse upgradeBackupClients(const Models::UpgradeBackupClientsRequest &request);
 
       /**
-       * @summary Upgrades the Cloud Backup client.
+       * @summary Upgrades an HBR backup client.
        *
-       * @description Upgrades a Cloud Backup client to the latest version. After the upgrade succeeds, the client version cannot be rolled back.
+       * @description This operation upgrades the backup client to the latest version. Once the upgrade succeeds, you cannot roll back the version of the backup client.
        *
        * @param request UpgradeClientRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1928,9 +1934,9 @@ namespace Hbr20170908
       Models::UpgradeClientResponse upgradeClientWithOptions(const Models::UpgradeClientRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Upgrades the Cloud Backup client.
+       * @summary Upgrades an HBR backup client.
        *
-       * @description Upgrades a Cloud Backup client to the latest version. After the upgrade succeeds, the client version cannot be rolled back.
+       * @description This operation upgrades the backup client to the latest version. Once the upgrade succeeds, you cannot roll back the version of the backup client.
        *
        * @param request UpgradeClientRequest
        * @return UpgradeClientResponse

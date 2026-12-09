@@ -121,40 +121,39 @@ namespace Models
 
 
   protected:
-    // The configuration file for catalog backup.
+    // The catalog backup configuration file.
     shared_ptr<string> catalogBackupParameterFile_ {};
-    // Specifies whether to use Backint to back up catalogs. Valid values:
+    // Specifies whether to use Backint for catalog backup.
     // 
-    // *   true: Backint is used to back up catalogs.
-    // *   false: Backint is not used to back up catalogs.
+    // - true: uses Backint for catalog backup.
+    // - false: does not use Backint for catalog backup.
     // 
     // This parameter is required.
     shared_ptr<bool> catalogBackupUsingBackint_ {};
-    // The ID of the SAP HANA instance.
+    // The SAP HANA instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The configuration file for data backup.
+    // The data backup configuration file.
     shared_ptr<string> dataBackupParameterFile_ {};
     // The name of the database.
     // 
     // This parameter is required.
     shared_ptr<string> databaseName_ {};
-    // Specifies whether to enable automatic log backup. Valid values:
-    // 
-    // *   **true**: enables automatic log backup.
-    // *   **false**: disables automatic log backup.
+    // Specifies whether to enable automatic log backup.
+    // - **true**: enables automatic log backup.
+    // - **false**: disables automatic log backup.
     // 
     // This parameter is required.
     shared_ptr<bool> enableAutoLogBackup_ {};
-    // The configuration file for log backup.
+    // The log backup configuration file.
     shared_ptr<string> logBackupParameterFile_ {};
-    // The interval at which logs are backed up. Unit: seconds.
+    // The log backup interval, in seconds.
     shared_ptr<int64_t> logBackupTimeout_ {};
-    // Specifies whether to use Backint to back up logs. Valid values:
+    // Specifies whether to back up logs to Backint.
     // 
-    // *   true: Backint is used to back up logs.
-    // *   false: Backint is not used to back up logs.
+    // - true: backs up logs to Backint.
+    // - false: does not back up logs to Backint.
     // 
     // This parameter is required.
     shared_ptr<bool> logBackupUsingBackint_ {};

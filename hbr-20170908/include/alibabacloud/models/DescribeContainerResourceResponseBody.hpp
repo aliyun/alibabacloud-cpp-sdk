@@ -115,7 +115,7 @@ namespace Models
       shared_ptr<string> clusterIdentifier_ {};
       // The resource ID.
       shared_ptr<string> resourceId_ {};
-      // Resource details.
+      // The resource details.
       shared_ptr<string> resourceInfo_ {};
       // The resource type.
       shared_ptr<string> resourceType_ {};
@@ -185,23 +185,22 @@ namespace Models
   protected:
     // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The response message. Returns "successful" on success or an error message on failure.
+    // The returned message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
     shared_ptr<string> message_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page in a paged query.
+    // The number of entries per page in the paging Settings for a paged query.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The list of resources.
     shared_ptr<vector<DescribeContainerResourceResponseBody::Resources>> resources_ {};
-    // Indicates whether the request succeeded.
+    // Indicates whether the request is successful. Valid values:
     // 
-    // - true: succeeded
-    // 
-    // - false: failed
+    // - true: The request is successful.
+    // - false: The request failed.
     shared_ptr<bool> success_ {};
-    // The total number of records.
+    // The total number of entries.
     shared_ptr<int64_t> totalCount_ {};
   };
 

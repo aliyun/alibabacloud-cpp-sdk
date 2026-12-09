@@ -75,22 +75,21 @@ namespace Models
 
 
   protected:
-    // The type of the cluster. Only Container Service for Kubernetes (ACK) clusters are supported.
+    // The cluster type. Only ACK is supported, which indicates Container Service for Kubernetes.
     // 
     // This parameter is required.
     shared_ptr<string> clusterType_ {};
-    // The description of the cluster.
+    // The description.
     shared_ptr<string> description_ {};
-    // The ID of the cluster that you want to register.
+    // The cluster ID.
     // 
     // This parameter is required.
     shared_ptr<string> identifier_ {};
-    // The name of the cluster.
+    // The cluster name.
     shared_ptr<string> name_ {};
-    // The network type of the cluster. Valid values:
-    // 
-    // *   **CLASSIC**: the classic network
-    // *   **VPC**: a virtual private cloud (VPC)
+    // The network type. Valid values:
+    // * **CLASSIC**: classic network.
+    // * **VPC**: VPC.
     // 
     // This parameter is required.
     shared_ptr<string> networkType_ {};

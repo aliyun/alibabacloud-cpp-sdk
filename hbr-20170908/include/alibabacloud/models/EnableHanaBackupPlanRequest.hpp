@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The ID of the SAP HANA instance.
+    // The SAP HANA instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};

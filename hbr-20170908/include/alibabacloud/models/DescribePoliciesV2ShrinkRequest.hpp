@@ -84,16 +84,19 @@ namespace Models
 
 
   protected:
+    // The scope of accounts to which the policy applies.
     shared_ptr<string> accountScope_ {};
+    // The list of account information specified when querying policies.
     shared_ptr<string> accountsShrink_ {};
-    // The number of results per query.
+    // The maximum number of entries to return for a single request.
     // 
     // Valid values: 10 to 100. Default value: 10.
     shared_ptr<int32_t> maxResults_ {};
-    // The token required to retrieve the next page of policies.
+    // The token used to retrieve the next page of policies.
     shared_ptr<string> nextToken_ {};
-    // The policy ID.
+    // The ID of the policy.
     shared_ptr<string> policyId_ {};
+    // The scope used to filter rules when querying policies.
     shared_ptr<string> ruleScope_ {};
   };
 
