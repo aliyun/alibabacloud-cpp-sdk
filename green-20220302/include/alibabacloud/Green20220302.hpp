@@ -653,7 +653,7 @@ namespace Green20220302
       Models::VoiceModerationCancelResponse voiceModerationCancel(const Models::VoiceModerationCancelRequest &request);
 
       /**
-       * @summary Retrieves the detection results of the enhanced audio moderation.
+       * @summary Retrieves the detection results of the enhanced audio moderation service.
        *
        * @param request VoiceModerationResultRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -662,7 +662,7 @@ namespace Green20220302
       Models::VoiceModerationResultResponse voiceModerationResultWithOptions(const Models::VoiceModerationResultRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the detection results of the enhanced audio moderation.
+       * @summary Retrieves the detection results of the enhanced audio moderation service.
        *
        * @param request VoiceModerationResultRequest
        * @return VoiceModerationResultResponse

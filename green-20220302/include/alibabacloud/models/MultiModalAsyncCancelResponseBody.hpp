@@ -59,7 +59,7 @@ namespace Models
   protected:
     // The return code. A value of 200 indicates success.
     shared_ptr<int32_t> code_ {};
-    // The response message for the request.
+    // The response message for the current request.
     shared_ptr<string> msg_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

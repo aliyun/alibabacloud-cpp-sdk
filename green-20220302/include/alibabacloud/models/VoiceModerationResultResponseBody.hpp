@@ -39,6 +39,7 @@ namespace Models
     class Data : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
+        DARABONBA_PTR_TO_JSON(AudioSummarys, audioSummarys_);
         DARABONBA_PTR_TO_JSON(DataId, dataId_);
         DARABONBA_PTR_TO_JSON(LiveId, liveId_);
         DARABONBA_PTR_TO_JSON(ManualTaskId, manualTaskId_);
@@ -48,6 +49,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Url, url_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
+        DARABONBA_PTR_FROM_JSON(AudioSummarys, audioSummarys_);
         DARABONBA_PTR_FROM_JSON(DataId, dataId_);
         DARABONBA_PTR_FROM_JSON(LiveId, liveId_);
         DARABONBA_PTR_FROM_JSON(ManualTaskId, manualTaskId_);
@@ -455,7 +457,7 @@ namespace Models
         // 
         // - none: No risk detected.
         shared_ptr<string> riskLevel_ {};
-        // The matched risk details.
+        // The details of the matched risk.
         shared_ptr<string> riskTips_ {};
         // The matched risk keywords.
         shared_ptr<string> riskWords_ {};
@@ -471,9 +473,73 @@ namespace Models
         shared_ptr<string> url_ {};
       };
 
-      virtual bool empty() const override { return this->dataId_ == nullptr
-        && this->liveId_ == nullptr && this->manualTaskId_ == nullptr && this->riskLevel_ == nullptr && this->sliceDetails_ == nullptr && this->taskId_ == nullptr
-        && this->url_ == nullptr; };
+      class AudioSummarys : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const AudioSummarys& obj) { 
+          DARABONBA_PTR_TO_JSON(Description, description_);
+          DARABONBA_PTR_TO_JSON(Label, label_);
+          DARABONBA_PTR_TO_JSON(LabelSum, labelSum_);
+        };
+        friend void from_json(const Darabonba::Json& j, AudioSummarys& obj) { 
+          DARABONBA_PTR_FROM_JSON(Description, description_);
+          DARABONBA_PTR_FROM_JSON(Label, label_);
+          DARABONBA_PTR_FROM_JSON(LabelSum, labelSum_);
+        };
+        AudioSummarys() = default ;
+        AudioSummarys(const AudioSummarys &) = default ;
+        AudioSummarys(AudioSummarys &&) = default ;
+        AudioSummarys(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~AudioSummarys() = default ;
+        AudioSummarys& operator=(const AudioSummarys &) = default ;
+        AudioSummarys& operator=(AudioSummarys &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->description_ == nullptr
+        && this->label_ == nullptr && this->labelSum_ == nullptr; };
+        // description Field Functions 
+        bool hasDescription() const { return this->description_ != nullptr;};
+        void deleteDescription() { this->description_ = nullptr;};
+        inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
+        inline AudioSummarys& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
+        // label Field Functions 
+        bool hasLabel() const { return this->label_ != nullptr;};
+        void deleteLabel() { this->label_ = nullptr;};
+        inline string getLabel() const { DARABONBA_PTR_GET_DEFAULT(label_, "") };
+        inline AudioSummarys& setLabel(string label) { DARABONBA_PTR_SET_VALUE(label_, label) };
+
+
+        // labelSum Field Functions 
+        bool hasLabelSum() const { return this->labelSum_ != nullptr;};
+        void deleteLabelSum() { this->labelSum_ = nullptr;};
+        inline int32_t getLabelSum() const { DARABONBA_PTR_GET_DEFAULT(labelSum_, 0) };
+        inline AudioSummarys& setLabelSum(int32_t labelSum) { DARABONBA_PTR_SET_VALUE(labelSum_, labelSum) };
+
+
+      protected:
+        // The description.
+        shared_ptr<string> description_ {};
+        // The label.
+        shared_ptr<string> label_ {};
+        // The count.
+        shared_ptr<int32_t> labelSum_ {};
+      };
+
+      virtual bool empty() const override { return this->audioSummarys_ == nullptr
+        && this->dataId_ == nullptr && this->liveId_ == nullptr && this->manualTaskId_ == nullptr && this->riskLevel_ == nullptr && this->sliceDetails_ == nullptr
+        && this->taskId_ == nullptr && this->url_ == nullptr; };
+      // audioSummarys Field Functions 
+      bool hasAudioSummarys() const { return this->audioSummarys_ != nullptr;};
+      void deleteAudioSummarys() { this->audioSummarys_ = nullptr;};
+      inline const vector<Data::AudioSummarys> & getAudioSummarys() const { DARABONBA_PTR_GET_CONST(audioSummarys_, vector<Data::AudioSummarys>) };
+      inline vector<Data::AudioSummarys> getAudioSummarys() { DARABONBA_PTR_GET(audioSummarys_, vector<Data::AudioSummarys>) };
+      inline Data& setAudioSummarys(const vector<Data::AudioSummarys> & audioSummarys) { DARABONBA_PTR_SET_VALUE(audioSummarys_, audioSummarys) };
+      inline Data& setAudioSummarys(vector<Data::AudioSummarys> && audioSummarys) { DARABONBA_PTR_SET_RVALUE(audioSummarys_, audioSummarys) };
+
+
       // dataId Field Functions 
       bool hasDataId() const { return this->dataId_ != nullptr;};
       void deleteDataId() { this->dataId_ = nullptr;};
@@ -526,7 +592,9 @@ namespace Models
 
 
     protected:
-      // The value of dataId passed in the API request. If it is not passed in the request, this field is not returned.
+      // The summary of audio results.
+      shared_ptr<vector<Data::AudioSummarys>> audioSummarys_ {};
+      // The value of the dataId parameter passed in the API request. If this parameter is not specified in the request, this field is not returned.
       shared_ptr<string> dataId_ {};
       // The unique ID of the live stream.
       shared_ptr<string> liveId_ {};
@@ -589,7 +657,7 @@ namespace Models
     shared_ptr<VoiceModerationResultResponseBody::Data> data_ {};
     // The response message of the request.
     shared_ptr<string> message_ {};
-    // The ID of the request. This is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
+    // The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

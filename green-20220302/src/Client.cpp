@@ -1645,7 +1645,7 @@ VoiceModerationCancelResponse Client::voiceModerationCancel(const VoiceModeratio
 }
 
 /**
- * @summary Retrieves the detection results of the enhanced audio moderation.
+ * @summary Retrieves the detection results of the enhanced audio moderation service.
  *
  * @param request VoiceModerationResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1680,7 +1680,7 @@ VoiceModerationResultResponse Client::voiceModerationResultWithOptions(const Voi
 }
 
 /**
- * @summary Retrieves the detection results of the enhanced audio moderation.
+ * @summary Retrieves the detection results of the enhanced audio moderation service.
  *
  * @param request VoiceModerationResultRequest
  * @return VoiceModerationResultResponse
