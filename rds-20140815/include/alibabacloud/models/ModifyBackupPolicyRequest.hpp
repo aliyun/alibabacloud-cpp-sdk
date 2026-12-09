@@ -28,13 +28,16 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Category, category_);
       DARABONBA_PTR_TO_JSON(CompressType, compressType_);
       DARABONBA_PTR_TO_JSON(DBInstanceId, DBInstanceId_);
+      DARABONBA_PTR_TO_JSON(DisablePublicAccess, disablePublicAccess_);
       DARABONBA_PTR_TO_JSON(EnableAdvancedBackupPolicy, enableAdvancedBackupPolicy_);
       DARABONBA_PTR_TO_JSON(EnableBackupLog, enableBackupLog_);
       DARABONBA_PTR_TO_JSON(EnableImmutableBackup, enableImmutableBackup_);
       DARABONBA_PTR_TO_JSON(EnableIncrementDataBackup, enableIncrementDataBackup_);
       DARABONBA_PTR_TO_JSON(EnablePitrProtection, enablePitrProtection_);
+      DARABONBA_PTR_TO_JSON(HighFrequencyBackupRetentionPeriod, highFrequencyBackupRetentionPeriod_);
       DARABONBA_PTR_TO_JSON(HighSpaceUsageProtection, highSpaceUsageProtection_);
       DARABONBA_PTR_TO_JSON(IncBackupInterval, incBackupInterval_);
+      DARABONBA_PTR_TO_JSON(IncrementBackupRetentionPeriod, incrementBackupRetentionPeriod_);
       DARABONBA_PTR_TO_JSON(LocalLogRetentionHours, localLogRetentionHours_);
       DARABONBA_PTR_TO_JSON(LocalLogRetentionSpace, localLogRetentionSpace_);
       DARABONBA_PTR_TO_JSON(LogBackupFrequency, logBackupFrequency_);
@@ -63,13 +66,16 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Category, category_);
       DARABONBA_PTR_FROM_JSON(CompressType, compressType_);
       DARABONBA_PTR_FROM_JSON(DBInstanceId, DBInstanceId_);
+      DARABONBA_PTR_FROM_JSON(DisablePublicAccess, disablePublicAccess_);
       DARABONBA_PTR_FROM_JSON(EnableAdvancedBackupPolicy, enableAdvancedBackupPolicy_);
       DARABONBA_PTR_FROM_JSON(EnableBackupLog, enableBackupLog_);
       DARABONBA_PTR_FROM_JSON(EnableImmutableBackup, enableImmutableBackup_);
       DARABONBA_PTR_FROM_JSON(EnableIncrementDataBackup, enableIncrementDataBackup_);
       DARABONBA_PTR_FROM_JSON(EnablePitrProtection, enablePitrProtection_);
+      DARABONBA_PTR_FROM_JSON(HighFrequencyBackupRetentionPeriod, highFrequencyBackupRetentionPeriod_);
       DARABONBA_PTR_FROM_JSON(HighSpaceUsageProtection, highSpaceUsageProtection_);
       DARABONBA_PTR_FROM_JSON(IncBackupInterval, incBackupInterval_);
+      DARABONBA_PTR_FROM_JSON(IncrementBackupRetentionPeriod, incrementBackupRetentionPeriod_);
       DARABONBA_PTR_FROM_JSON(LocalLogRetentionHours, localLogRetentionHours_);
       DARABONBA_PTR_FROM_JSON(LocalLogRetentionSpace, localLogRetentionSpace_);
       DARABONBA_PTR_FROM_JSON(LogBackupFrequency, logBackupFrequency_);
@@ -214,7 +220,7 @@ namespace Models
 
 
     protected:
-      // The operation on the sub-policy. Valid values:
+      // The operation on this sub-policy. Valid values:
       // 
       // - CREATE: creates a sub-policy.
       // - UPDATE: updates a sub-policy.
@@ -226,7 +232,7 @@ namespace Models
       // 
       // - level1: level-1 storage.
       // - level2Cross: cross-region backup.
-      // - level2: intra-region backup.
+      // - level2: same-region backup.
       shared_ptr<string> destType_ {};
       // The flag that indicates whether log backup is enabled. Pass an integer.
       shared_ptr<int32_t> enableLogBackup_ {};
@@ -235,10 +241,10 @@ namespace Models
       // - backupInterval: fixed interval.
       // - dayOfWeek: fixed day of the week.
       shared_ptr<string> filterKey_ {};
-      // The filter value for log backup. If the filter option is crontab, enter a cron expression.
+      // The filter condition value for log backup. If the filter option is crontab, enter a cron expression.
       // 
-      // - When FilterKey is set to backupInterval, this parameter specifies the backup interval in minutes.
-      // - When FilterKey is set to dayOfWeek, this parameter specifies the day of the week for backup.
+      // - If FilterKey is set to backupInterval, this value specifies the backup interval in minutes.
+      // - If FilterKey is set to dayOfWeek, this value specifies the day of the week for backup.
       shared_ptr<string> filterValue_ {};
       // The log retention type. Valid values:
       // 
@@ -403,7 +409,7 @@ namespace Models
 
 
     protected:
-      // The operation on the sub-policy. Valid values:
+      // The operation on this sub-policy. Valid values:
       // 
       // - CREATE: creates a sub-policy.
       // - UPDATE: updates a sub-policy.
@@ -412,7 +418,7 @@ namespace Models
       // The backup type. Valid values:
       // 
       // - F: full backup.
-      // - L: log backup. This value takes effect only when Engine is set to SQL Server.
+      // - L: log backup. This value takes effect only for ApsaraDB RDS for SQL Server.
       shared_ptr<string> bakType_ {};
       // The region ID of the destination region for data backup.
       shared_ptr<string> destRegion_ {};
@@ -420,7 +426,7 @@ namespace Models
       // 
       // - level1: level-1 storage.
       // - level2Cross: cross-region backup.
-      // - level2: intra-region backup.
+      // - level2: same-region backup.
       shared_ptr<string> destType_ {};
       // The filter option. Valid values:
       // 
@@ -429,10 +435,10 @@ namespace Models
       shared_ptr<string> filterKey_ {};
       // The filter type. Valid value: crontab, which indicates periodic backup.
       shared_ptr<string> filterType_ {};
-      // The filter value for data backup. If the filter option is crontab, enter a cron expression.
+      // The filter condition value for data backup. If the filter option is crontab, enter a cron expression.
       // 
-      // - When FilterKey is set to backupInterval, this parameter specifies the backup interval in minutes.
-      // - When FilterKey is set to dayOfWeek, this parameter specifies the day of the week for backup.
+      // - If FilterKey is set to backupInterval, this value specifies the backup interval in minutes.
+      // - If FilterKey is set to dayOfWeek, this value specifies the day of the week for backup.
       shared_ptr<string> filterValue_ {};
       // Specifies whether to retain only one data backup per day.
       shared_ptr<bool> onlyPreserveOneEachDay_ {};
@@ -456,11 +462,11 @@ namespace Models
     virtual bool empty() const override { return this->advancedDataPolicies_ == nullptr
         && this->advancedLogPolicies_ == nullptr && this->archiveBackupKeepCount_ == nullptr && this->archiveBackupKeepPolicy_ == nullptr && this->archiveBackupRetentionPeriod_ == nullptr && this->backupInterval_ == nullptr
         && this->backupLog_ == nullptr && this->backupMethod_ == nullptr && this->backupPolicyMode_ == nullptr && this->backupPriority_ == nullptr && this->backupRetentionPeriod_ == nullptr
-        && this->category_ == nullptr && this->compressType_ == nullptr && this->DBInstanceId_ == nullptr && this->enableAdvancedBackupPolicy_ == nullptr && this->enableBackupLog_ == nullptr
-        && this->enableImmutableBackup_ == nullptr && this->enableIncrementDataBackup_ == nullptr && this->enablePitrProtection_ == nullptr && this->highSpaceUsageProtection_ == nullptr && this->incBackupInterval_ == nullptr
-        && this->localLogRetentionHours_ == nullptr && this->localLogRetentionSpace_ == nullptr && this->logBackupFrequency_ == nullptr && this->logBackupLocalRetentionNumber_ == nullptr && this->logBackupRetentionPeriod_ == nullptr
-        && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->preferredBackupPeriod_ == nullptr && this->preferredBackupTime_ == nullptr && this->releasedKeepPolicy_ == nullptr
-        && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr; };
+        && this->category_ == nullptr && this->compressType_ == nullptr && this->DBInstanceId_ == nullptr && this->disablePublicAccess_ == nullptr && this->enableAdvancedBackupPolicy_ == nullptr
+        && this->enableBackupLog_ == nullptr && this->enableImmutableBackup_ == nullptr && this->enableIncrementDataBackup_ == nullptr && this->enablePitrProtection_ == nullptr && this->highFrequencyBackupRetentionPeriod_ == nullptr
+        && this->highSpaceUsageProtection_ == nullptr && this->incBackupInterval_ == nullptr && this->incrementBackupRetentionPeriod_ == nullptr && this->localLogRetentionHours_ == nullptr && this->localLogRetentionSpace_ == nullptr
+        && this->logBackupFrequency_ == nullptr && this->logBackupLocalRetentionNumber_ == nullptr && this->logBackupRetentionPeriod_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr
+        && this->preferredBackupPeriod_ == nullptr && this->preferredBackupTime_ == nullptr && this->releasedKeepPolicy_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr; };
     // advancedDataPolicies Field Functions 
     bool hasAdvancedDataPolicies() const { return this->advancedDataPolicies_ != nullptr;};
     void deleteAdvancedDataPolicies() { this->advancedDataPolicies_ = nullptr;};
@@ -563,6 +569,13 @@ namespace Models
     inline ModifyBackupPolicyRequest& setDBInstanceId(string DBInstanceId) { DARABONBA_PTR_SET_VALUE(DBInstanceId_, DBInstanceId) };
 
 
+    // disablePublicAccess Field Functions 
+    bool hasDisablePublicAccess() const { return this->disablePublicAccess_ != nullptr;};
+    void deleteDisablePublicAccess() { this->disablePublicAccess_ = nullptr;};
+    inline bool getDisablePublicAccess() const { DARABONBA_PTR_GET_DEFAULT(disablePublicAccess_, false) };
+    inline ModifyBackupPolicyRequest& setDisablePublicAccess(bool disablePublicAccess) { DARABONBA_PTR_SET_VALUE(disablePublicAccess_, disablePublicAccess) };
+
+
     // enableAdvancedBackupPolicy Field Functions 
     bool hasEnableAdvancedBackupPolicy() const { return this->enableAdvancedBackupPolicy_ != nullptr;};
     void deleteEnableAdvancedBackupPolicy() { this->enableAdvancedBackupPolicy_ = nullptr;};
@@ -598,6 +611,13 @@ namespace Models
     inline ModifyBackupPolicyRequest& setEnablePitrProtection(bool enablePitrProtection) { DARABONBA_PTR_SET_VALUE(enablePitrProtection_, enablePitrProtection) };
 
 
+    // highFrequencyBackupRetentionPeriod Field Functions 
+    bool hasHighFrequencyBackupRetentionPeriod() const { return this->highFrequencyBackupRetentionPeriod_ != nullptr;};
+    void deleteHighFrequencyBackupRetentionPeriod() { this->highFrequencyBackupRetentionPeriod_ = nullptr;};
+    inline int32_t getHighFrequencyBackupRetentionPeriod() const { DARABONBA_PTR_GET_DEFAULT(highFrequencyBackupRetentionPeriod_, 0) };
+    inline ModifyBackupPolicyRequest& setHighFrequencyBackupRetentionPeriod(int32_t highFrequencyBackupRetentionPeriod) { DARABONBA_PTR_SET_VALUE(highFrequencyBackupRetentionPeriod_, highFrequencyBackupRetentionPeriod) };
+
+
     // highSpaceUsageProtection Field Functions 
     bool hasHighSpaceUsageProtection() const { return this->highSpaceUsageProtection_ != nullptr;};
     void deleteHighSpaceUsageProtection() { this->highSpaceUsageProtection_ = nullptr;};
@@ -610,6 +630,13 @@ namespace Models
     void deleteIncBackupInterval() { this->incBackupInterval_ = nullptr;};
     inline int32_t getIncBackupInterval() const { DARABONBA_PTR_GET_DEFAULT(incBackupInterval_, 0) };
     inline ModifyBackupPolicyRequest& setIncBackupInterval(int32_t incBackupInterval) { DARABONBA_PTR_SET_VALUE(incBackupInterval_, incBackupInterval) };
+
+
+    // incrementBackupRetentionPeriod Field Functions 
+    bool hasIncrementBackupRetentionPeriod() const { return this->incrementBackupRetentionPeriod_ != nullptr;};
+    void deleteIncrementBackupRetentionPeriod() { this->incrementBackupRetentionPeriod_ = nullptr;};
+    inline int32_t getIncrementBackupRetentionPeriod() const { DARABONBA_PTR_GET_DEFAULT(incrementBackupRetentionPeriod_, 0) };
+    inline ModifyBackupPolicyRequest& setIncrementBackupRetentionPeriod(int32_t incrementBackupRetentionPeriod) { DARABONBA_PTR_SET_VALUE(incrementBackupRetentionPeriod_, incrementBackupRetentionPeriod) };
 
 
     // localLogRetentionHours Field Functions 
@@ -701,25 +728,28 @@ namespace Models
     shared_ptr<vector<ModifyBackupPolicyRequest::AdvancedDataPolicies>> advancedDataPolicies_ {};
     // The list of advanced log backup policies.
     shared_ptr<vector<ModifyBackupPolicyRequest::AdvancedLogPolicies>> advancedLogPolicies_ {};
-    // The number of archived backups to retain. Default value: **1**. Valid values:
-    // * When **ArchiveBackupKeepPolicy** is set to **ByMonth**, valid values are **1** to **31**.
-    // * When **ArchiveBackupKeepPolicy** is set to **ByWeek**, valid values are **1** to **7**.
+    // The number of archive backups to retain. Default value: **1**. Valid values:
     // 
-    // > * When **ArchiveBackupKeepPolicy** is set to **KeepAll**, you do not need to specify this parameter.
+    // * If **ArchiveBackupKeepPolicy** is set to **ByMonth**, valid values are **1** to **31**.
+    // * If **ArchiveBackupKeepPolicy** is set to **ByWeek**, valid values are **1** to **7**.
+    // 
+    // > * If **ArchiveBackupKeepPolicy** is set to **KeepAll**, you do not need to specify this parameter.
     // > * This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy**.
     shared_ptr<int32_t> archiveBackupKeepCount_ {};
-    // The retention period of archived backups. The number of backups that can be retained within this period is determined by **ArchiveBackupKeepCount**. Default value: **0**. Valid values:
-    // * **ByMonth**: by month.
-    // * **ByWeek**: by week.
-    // * **KeepAll**: all backups are retained.
+    // The retention period of archive backups. The number of backups that can be retained within this period is determined by **ArchiveBackupKeepCount**. Default value: **0**. Valid values:
+    // 
+    // * **ByMonth**: month
+    // * **ByWeek**: week
+    // * **KeepAll**: all
     // 
     // > This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy**.
     shared_ptr<string> archiveBackupKeepPolicy_ {};
-    // The number of days for which archived backups are retained. Default value: **0**, which indicates that archive backup is disabled. Valid values: **30** to **1095**.
+    // The number of days for which archive backups are retained. Default value: **0**, which indicates that archive backup is disabled. Valid values: **30** to **1095**.
     // 
     // > This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy**.
     shared_ptr<string> archiveBackupRetentionPeriod_ {};
     // The snapshot backup frequency. Valid values:
+    // 
     // * **15**: 15 minutes.
     // * **30**: 30 minutes.
     // * **60**: 60 minutes.
@@ -731,7 +761,7 @@ namespace Models
     // * **720**: 720 minutes.
     // 
     // > * This parameter and the **PreferredBackupPeriod** parameter determine the backup policy together.
-    // > * The ApsaraDB RDS for MySQL instance must run MySQL 5.7 or 8.0 and use cloud disks. The instance must be a high availability series or Cluster Edition instance.
+    // > * The ApsaraDB RDS for MySQL instance must be a cloud disk instance of the High-availability Edition or Cluster Edition running MySQL 5.7 or 8.0.
     // > * The ApsaraDB RDS for PostgreSQL instance must be a cloud disk instance.
     // > * [Snapshot backup](https://help.aliyun.com/document_detail/211143.html) must be **enabled** for the ApsaraDB RDS for SQL Server instance.
     // > * This parameter does not take effect when **Category** is set to **Flash**.
@@ -744,13 +774,14 @@ namespace Models
     // 
     // **For ApsaraDB RDS for SQL Server instances**, log backup is enabled by default and cannot be disabled. However, you can modify the log backup frequency as follows:
     // 
-    // - **Every 5 minutes**: Set BackupLog to Enable and leave LogBackupFrequency empty. For more information, see [5-minute log backup](https://help.aliyun.com/document_detail/2861729.html). **This configuration is not supported when the secondary instance is preferred for backup (BackupPriority is set to 1). Otherwise, an error is reported.**
+    // - **Every 5 minutes**: Set BackupLog to Enable and leave LogBackupFrequency empty. For more information, see [5-minute log backup](https://help.aliyun.com/document_detail/2861729.html). **This configuration is not supported when the secondary instance is prioritized for backup (BackupPriority is set to 1). Otherwise, an error is reported.**
     // - **Every 30 minutes**: Leave BackupLog empty and set LogBackupFrequency to LogInterval.
-    // - **Same as data backup**: Leave both BackupLog and LogBackupFrequency empty.
+    // - **Consistent with data backup**: Leave both BackupLog and LogBackupFrequency empty.
     // 
     // > This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy**. It is used to enable or disable log backup.
     shared_ptr<string> backupLog_ {};
-    // The backup method for **ApsaraDB RDS for SQL Server instances with cloud disks**. Valid values:
+    // The backup method for **ApsaraDB RDS for SQL Server instances that use cloud disks**. Valid values:
+    // 
     // * **Physical** (default): physical backup.
     // * **Snapshot**: snapshot backup.
     // 
@@ -758,15 +789,16 @@ namespace Models
     shared_ptr<string> backupMethod_ {};
     // The backup type. Valid values:
     // 
-    // * **DataBackupPolicy**: data backup.
-    // * **LogBackupPolicy**: log backup.
+    // * **DataBackupPolicy**: data backup
+    // * **LogBackupPolicy**: log backup
     shared_ptr<string> backupPolicyMode_ {};
     // The setting for [secondary instance backup](https://help.aliyun.com/document_detail/95717.html) of **ApsaraDB RDS for SQL Server Cluster Edition** instances. Valid values:
-    // - **1**: prefers the secondary instance.
+    // 
+    // - **1**: prioritizes the secondary instance.
     // - **2**: forces the primary instance.
     //  
     // > - This parameter takes effect only when **BackupMethod** is set to **Physical**. If **BackupMethod** is set to **Snapshot**, ApsaraDB RDS for SQL Server Cluster Edition instances forcibly perform backups on the primary instance.
-    // > - After you set **BackupPriority** to **1** (prefers the secondary instance), the **5-minute log backup** policy (BackupLog is set to Enable and LogBackupFrequency is empty) is not supported. Otherwise, an error is reported. Set the log backup frequency to every 30 minutes or the same as the data backup frequency.
+    // > - After you set **BackupPriority** to **1** to prioritize the secondary instance, the **5-minute log backup** policy (BackupLog is set to Enable and LogBackupFrequency is left empty) is not supported. Otherwise, an error is reported. Set the log backup frequency to every 30 minutes or consistent with data backup.
     shared_ptr<int32_t> backupPriority_ {};
     // The number of days for which data backups are retained. Valid values: **7** to **730**.
     // 
@@ -774,16 +806,18 @@ namespace Models
     // > * This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy**.
     shared_ptr<string> backupRetentionPeriod_ {};
     // Specifies whether to enable backup within seconds. Valid values:
+    // 
     // * **Flash**: enables backup within seconds.
     // * **Standard**: disables backup within seconds.
     // 
     // > This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy**.
     shared_ptr<string> category_ {};
     // The backup compression method. Valid values:
+    // 
     // * **0**: no compression.
     // * **1**: zlib compression. The format is tar.gz.
     // * **2**: parallel zlib compression.
-    // * **4**: QuickLZ compression. The format is xb.gz. This method is supported only for ApsaraDB RDS for MySQL 5.6 and 5.7 and ApsaraDB RDS for PostgreSQL. You can use this compression method to [restore individual databases and tables](https://help.aliyun.com/document_detail/103175.html).
+    // * **4**: QuickLZ compression. The format is xb.gz. This method is supported only for ApsaraDB RDS for MySQL 5.6 and 5.7, and ApsaraDB RDS for PostgreSQL. You can use this compression method for [restoration of individual databases and tables](https://help.aliyun.com/document_detail/103175.html).
     // * **8**: QuickLZ compression. The format is xb.gz. This method is supported only for ApsaraDB RDS for MySQL 8.0. Restoration of individual databases and tables is not supported.
     // 
     // > This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy**.
@@ -792,37 +826,48 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
+    // Specifies whether to disable the public download URL for backups. Valid values:
+    // 
+    // - True: yes.
+    // - False: no.
+    shared_ptr<bool> disablePublicAccess_ {};
     // Specifies whether to enable the advanced backup policy. If you set this parameter to 1, both the advanced data backup policy and the advanced log backup policy are configured.
     shared_ptr<int32_t> enableAdvancedBackupPolicy_ {};
     // Specifies whether to enable instance log backup for **ApsaraDB RDS for MySQL**, **ApsaraDB RDS for PostgreSQL**, and **ApsaraDB RDS for MariaDB** instances. Valid values:
-    // * **True** or **1**: enables instance log backup.
-    // * **False** or **0**: disables instance log backup.
     // 
-    // > - Log backup is enabled by default and cannot be disabled for **ApsaraDB RDS for SQL Server** instances. Therefore, you do not need to configure this parameter for ApsaraDB RDS for SQL Server instances.
+    // * **True** or **1**: enables instance log backup.
+    // * **False** or **0**: shutdown.
+    // 
+    // > - Instance log backup is enabled by default and cannot be shut down for **ApsaraDB RDS for SQL Server** instances. Therefore, you do not need to configure this parameter for ApsaraDB RDS for SQL Server instances.
     // > - This parameter takes effect only when **BackupPolicyMode** is set to **LogBackupPolicy**. It is used to enable or disable instance log backup.
     shared_ptr<string> enableBackupLog_ {};
     // - **Specifies whether to enable the immutable backup feature**
     //   - **Valid values**: Only `true` is supported. If you pass other values, an error is reported. **If you do not pass this parameter, the feature remains disabled**.
-    //   - **Limits**: This feature is supported only for ApsaraDB RDS for PostgreSQL and takes effect only when `EnableAdvancedBackupPolicy` is set to 1.
-    //   - **⚠️ Important**: After this feature is enabled, **it cannot be disabled**. Evaluate the impact on your business before you enable this feature.
+    //   - **Limits**: This parameter is supported only for ApsaraDB RDS for PostgreSQL and takes effect only when `EnableAdvancedBackupPolicy` is set to 1.
+    //   - **⚠️ Important**: After this feature is enabled, it **cannot be disabled**. Carefully evaluate the impact on your business before you proceed.
     shared_ptr<bool> enableImmutableBackup_ {};
-    // Specifies whether to enable incremental backup for **ApsaraDB RDS for SQL Server instances with cloud disks** and **ApsaraDB RDS for MySQL instances with local SSDs**. Valid values:
+    // Specifies whether to enable incremental backup for **ApsaraDB RDS for SQL Server instances that use cloud disks** and **ApsaraDB RDS for MySQL instances that use local SSDs**. Valid values:
+    // 
     // * **False** (default): disables incremental backup.
     // * **True**: enables incremental backup.
     // 
     // > This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy**.
     shared_ptr<bool> enableIncrementDataBackup_ {};
     // Specifies whether to enable point-in-time recovery (PITR) for **ApsaraDB RDS for MySQL** instances. Valid values:
+    // 
     // - **True**: enables PITR.
     // - **False**: disables PITR.
     // 
     // > This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy** and **BackupLog** is set to **Enable**. For more information, see [Configure a point-in-time recovery policy](https://help.aliyun.com/document_detail/2666046.html).
     shared_ptr<bool> enablePitrProtection_ {};
-    // Specifies whether to unconditionally delete binary log files when the storage usage of the **ApsaraDB RDS for MySQL** instance exceeds 80% or the remaining storage space is less than 5 GB. Valid values: **Enable** and **Disable**. By default, this parameter is not modified.
+    // The retention period of high-frequency backups. This parameter takes effect only when the sparse retention policy is enabled for ApsaraDB RDS for MySQL instances that use cloud disks.
+    shared_ptr<int32_t> highFrequencyBackupRetentionPeriod_ {};
+    // Specifies whether to unconditionally delete binary log files when the storage usage of an **ApsaraDB RDS for MySQL** instance exceeds 80% or the remaining storage is less than 5 GB. Valid values: **Enable** and **Disable**. By default, this parameter is not modified.
     // 
     // > This parameter takes effect only when **BackupPolicyMode** is set to **LogBackupPolicy**. In this case, this parameter is required.
     shared_ptr<string> highSpaceUsageProtection_ {};
-    // The high-frequency incremental backup frequency for **ApsaraDB RDS for MySQL instances with local SSDs**. Valid values:
+    // The high-frequency incremental backup frequency for **ApsaraDB RDS for MySQL instances that use local SSDs**. Valid values:
+    // 
     // * **60**: 60 minutes.
     // * **120**: 120 minutes.
     // * **240**: 240 minutes.
@@ -831,26 +876,29 @@ namespace Models
     // 
     // > This parameter takes effect only when **EnableIncrementDataBackup** is set to **True**.
     shared_ptr<int32_t> incBackupInterval_ {};
-    // The number of hours for which instance log backups are retained locally on the **ApsaraDB RDS for MySQL** instance. Valid values: **0** to **7 × 24**. A value of 0 indicates that instance log backups are not retained.
+    // The retention period of incremental backups. This parameter takes effect only when the sparse retention policy is enabled for ApsaraDB RDS for MySQL instances that use local SSDs.
+    shared_ptr<int32_t> incrementBackupRetentionPeriod_ {};
+    // The number of hours for which instance log backups are retained for **ApsaraDB RDS for MySQL** instances. Valid values: **0** to **168** (7 × 24). A value of 0 indicates that instance log backups are not retained.
     // 
     // > This parameter takes effect only when **BackupPolicyMode** is set to **LogBackupPolicy**. In this case, this parameter is required.
     shared_ptr<string> localLogRetentionHours_ {};
-    // The maximum usage of the local log storage space on the **ApsaraDB RDS for MySQL** instance. If the usage exceeds this value, the earliest binary log files are deleted until the usage drops below this value. Valid values: **0** to **50**. By default, this parameter is not modified.
+    // The maximum usage of the local log circular space for **ApsaraDB RDS for MySQL** instances. If the usage exceeds this value, the earliest binary log files are deleted until the usage drops below this value. Valid values: **0** to **50**. By default, this parameter is not modified.
     // 
     // > This parameter takes effect only when **BackupPolicyMode** is set to **LogBackupPolicy**. In this case, this parameter is required.
     shared_ptr<string> localLogRetentionSpace_ {};
     // The log backup frequency for **ApsaraDB RDS for SQL Server** instances. Valid values:
+    // 
     // * **LogInterval**: every 30 minutes.
-    // * **Empty** (no value required): every 5 minutes or the same as the data backup frequency.
+    // * **Empty** (no value required): every 5 minutes or consistent with data backup.
     // 
     // > This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy**.
     shared_ptr<string> logBackupFrequency_ {};
     // The number of local binary log files to retain. Default value: **60**. Valid values: **6** to **100**.
     // 
     // > * This parameter takes effect only when **BackupPolicyMode** is set to **LogBackupPolicy**.
-    // > * If the instance runs ApsaraDB RDS for MySQL, you can set this parameter to -1, which indicates that the number of local binary log files to retain is not limited.
+    // > * If the instance is an ApsaraDB RDS for MySQL instance, you can set this parameter to -1, which indicates that the number of local binary log files to retain is not limited.
     shared_ptr<int32_t> logBackupLocalRetentionNumber_ {};
-    // The number of days for which log backups are retained. Valid values: **7** to **730**. The value cannot be greater than the data backup retention period.
+    // The number of days for which log backups are retained. Valid values: **7** to **730**. The value cannot be greater than the number of days for which data backups are retained.
     // 
     // > * When log backup is enabled, you can specify the number of days for which log backup files are retained. This parameter is supported only for ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances.
     // > * This parameter takes effect when **BackupPolicyMode** is set to **DataBackupPolicy** or **LogBackupPolicy**.
@@ -858,30 +906,32 @@ namespace Models
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The backup cycle. You must specify at least two days. Separate multiple values with commas (,). Valid values:
-    // * **Monday**: Monday.
-    // * **Tuesday**: Tuesday.
-    // * **Wednesday**: Wednesday.
-    // * **Thursday**: Thursday.
-    // * **Friday**: Friday.
-    // * **Saturday**: Saturday.
-    // * **Sunday**: Sunday.
     // 
-    // > * This parameter and the **BackupInterval** parameter determine the backup policy together. For example, if this parameter is set to Saturday and Sunday, and the **BackupInterval** parameter is set to 30 minutes, a backup is performed every 30 minutes on Saturdays and Sundays.
+    // * **Monday**: Monday
+    // * **Tuesday**: Tuesday
+    // * **Wednesday**: Wednesday
+    // * **Thursday**: Thursday
+    // * **Friday**: Friday
+    // * **Saturday**: Saturday
+    // * **Sunday**: Sunday
+    // 
+    // > * This parameter and the **BackupInterval** parameter determine the backup policy together. For example, if this parameter is set to Saturday and Sunday, and the **BackupInterval** parameter is set to 30 minutes, a backup is executed every 30 minutes on Saturdays and Sundays.
     // > * This parameter is required when **BackupPolicyMode** is set to **DataBackupPolicy**.
     // > * This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy**.
     shared_ptr<string> preferredBackupPeriod_ {};
-    // The time period during which the backup task is performed. Format: <i>HH:mm</i>Z-<i>HH:mm</i>Z (UTC time).
+    // The time when the backup task is executed. Format: <i>HH:mm</i>Z-<i>HH:mm</i>Z (UTC time).
     // 
     // > * This parameter is required when **BackupPolicyMode** is set to **DataBackupPolicy**.
     // > * This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy**.
     shared_ptr<string> preferredBackupTime_ {};
-    // The data retention policy for archived backups of deleted **ApsaraDB RDS for MySQL** instances. Valid values:
+    // The archive backup data retention policy for deleted **ApsaraDB RDS for MySQL** instances. Valid values:
+    // 
     // * **None**: does not retain backups.
     // * **Lastest**: retains the last backup.
     // * **All**: retains all backups.
     // 
     // > - This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy**.
-    // > - For ApsaraDB RDS for MySQL cloud disk instances purchased on or after February 1, 2024, the default value of ReleasedKeepPolicy is **Lastest**. For an instance with Premium Local SSDs, the default value is **None**. For feature details, see [Backups of deleted instances](https://help.aliyun.com/document_detail/2836955.html).
+    // > - For an RDS MySQL cloud disk instance purchased on or after February 1, 2024, the default value of ReleasedKeepPolicy is **Lastest**. For an instance with Premium Local SSDs, the default value is **None**. For feature details, see [Backups of deleted instances](https://help.aliyun.com/document_detail/2836955.html).
     shared_ptr<string> releasedKeepPolicy_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};

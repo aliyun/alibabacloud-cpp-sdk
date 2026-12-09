@@ -94,9 +94,9 @@ namespace Models
 
 
   protected:
-    // A reserved parameter. You do not need to configure this parameter.
+    // The reserved parameter. No configuration is required.
     shared_ptr<string> clientToken_ {};
-    // The instance ID. You can call DescribeDBInstances to obtain the instance ID.
+    // The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};

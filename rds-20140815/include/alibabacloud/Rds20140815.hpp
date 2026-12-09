@@ -2109,7 +2109,7 @@ namespace Rds20140815
        * - ApsaraDB RDS for SQL Server
        * - ApsaraDB RDS for MariaDB
        * ### Related documentation
-       * >Notice: Before calling this operation, read the documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.
+       * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.
        * - [Release an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96057.html)
        * - [Release an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96749.html)
        * - [Release an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95662.html)
@@ -2130,7 +2130,7 @@ namespace Rds20140815
        * - ApsaraDB RDS for SQL Server
        * - ApsaraDB RDS for MariaDB
        * ### Related documentation
-       * >Notice: Before calling this operation, read the documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.
+       * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.
        * - [Release an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96057.html)
        * - [Release an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96749.html)
        * - [Release an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95662.html)
@@ -3205,7 +3205,7 @@ namespace Rds20140815
       /**
        * @summary Queries the backup settings of an ApsaraDB RDS instance.
        *
-       * @description ### Applicable engines
+       * @description ### Supported engines
        * - ApsaraDB RDS for MySQL
        * - ApsaraDB RDS for PostgreSQL
        * - ApsaraDB RDS for SQL Server
@@ -3220,7 +3220,7 @@ namespace Rds20140815
       /**
        * @summary Queries the backup settings of an ApsaraDB RDS instance.
        *
-       * @description ### Applicable engines
+       * @description ### Supported engines
        * - ApsaraDB RDS for MySQL
        * - ApsaraDB RDS for PostgreSQL
        * - ApsaraDB RDS for SQL Server
@@ -5450,7 +5450,7 @@ namespace Rds20140815
       /**
        * @summary Queries the configuration of the pg_hba.conf file for an ApsaraDB RDS for PostgreSQL instance.
        *
-       * @description ### Applicable engines
+       * @description ### Applicable engine
        * ApsaraDB RDS for PostgreSQL.
        *
        * @param request DescribePGHbaConfigRequest
@@ -5462,7 +5462,7 @@ namespace Rds20140815
       /**
        * @summary Queries the configuration of the pg_hba.conf file for an ApsaraDB RDS for PostgreSQL instance.
        *
-       * @description ### Applicable engines
+       * @description ### Applicable engine
        * ApsaraDB RDS for PostgreSQL.
        *
        * @param request DescribePGHbaConfigRequest
@@ -7792,7 +7792,7 @@ namespace Rds20140815
        * - ApsaraDB RDS for SQL Server
        * - ApsaraDB RDS for MariaDB
        * ### Related feature documentation
-       * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
+       * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
        * - [Automatic backup policy settings for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/98818.html)
        * - [Automatic backup policy settings for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96772.html)
        * - [Automatic backup policy settings for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95717.html)
@@ -7813,7 +7813,7 @@ namespace Rds20140815
        * - ApsaraDB RDS for SQL Server
        * - ApsaraDB RDS for MariaDB
        * ### Related feature documentation
-       * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
+       * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
        * - [Automatic backup policy settings for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/98818.html)
        * - [Automatic backup policy settings for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96772.html)
        * - [Automatic backup policy settings for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95717.html)
@@ -9235,12 +9235,12 @@ namespace Rds20140815
       /**
        * @summary Modifies the pg_hba.conf file configuration of an ApsaraDB RDS for PostgreSQL instance.
        *
-       * @description ### Applicable engines
+       * @description ### Supported engines
        * ApsaraDB RDS for PostgreSQL
-       * ### Related feature documentation
-       * >Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts of the operation.
-       * - [Connect ApsaraDB RDS for PostgreSQL to a self-managed AD domain](https://help.aliyun.com/document_detail/349288.html)
-       * - [PostgreSQL pg_hba.conf introduction](https://www.postgresql.org/docs/11/auth-pg-hba-conf.html)
+       * ### Related documentation
+       * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+       * - [Connect an ApsaraDB RDS for PostgreSQL instance to a self-managed domain](https://help.aliyun.com/document_detail/349288.html)
+       * - [Introduction to PostgreSQL pg_hba.conf](https://www.postgresql.org/docs/11/auth-pg-hba-conf.html)
        *
        * @param request ModifyPGHbaConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -9251,12 +9251,12 @@ namespace Rds20140815
       /**
        * @summary Modifies the pg_hba.conf file configuration of an ApsaraDB RDS for PostgreSQL instance.
        *
-       * @description ### Applicable engines
+       * @description ### Supported engines
        * ApsaraDB RDS for PostgreSQL
-       * ### Related feature documentation
-       * >Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts of the operation.
-       * - [Connect ApsaraDB RDS for PostgreSQL to a self-managed AD domain](https://help.aliyun.com/document_detail/349288.html)
-       * - [PostgreSQL pg_hba.conf introduction](https://www.postgresql.org/docs/11/auth-pg-hba-conf.html)
+       * ### Related documentation
+       * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+       * - [Connect an ApsaraDB RDS for PostgreSQL instance to a self-managed domain](https://help.aliyun.com/document_detail/349288.html)
+       * - [Introduction to PostgreSQL pg_hba.conf](https://www.postgresql.org/docs/11/auth-pg-hba-conf.html)
        *
        * @param request ModifyPGHbaConfigRequest
        * @return ModifyPGHbaConfigResponse

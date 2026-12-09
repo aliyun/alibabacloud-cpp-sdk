@@ -27,12 +27,15 @@ namespace Models
       DARABONBA_PTR_TO_JSON(BackupRetentionPeriod, backupRetentionPeriod_);
       DARABONBA_PTR_TO_JSON(Category, category_);
       DARABONBA_PTR_TO_JSON(CompressType, compressType_);
+      DARABONBA_PTR_TO_JSON(DisablePublicAccess, disablePublicAccess_);
       DARABONBA_PTR_TO_JSON(EnableBackupLog, enableBackupLog_);
       DARABONBA_PTR_TO_JSON(EnableImmutableBackup, enableImmutableBackup_);
       DARABONBA_PTR_TO_JSON(EnableIncrementDataBackup, enableIncrementDataBackup_);
       DARABONBA_PTR_TO_JSON(EnablePitrProtection, enablePitrProtection_);
+      DARABONBA_PTR_TO_JSON(HighFrequencyBackupRetentionPeriod, highFrequencyBackupRetentionPeriod_);
       DARABONBA_PTR_TO_JSON(HighSpaceUsageProtection, highSpaceUsageProtection_);
       DARABONBA_PTR_TO_JSON(IncBackupInterval, incBackupInterval_);
+      DARABONBA_PTR_TO_JSON(IncrementBackupRetentionPeriod, incrementBackupRetentionPeriod_);
       DARABONBA_PTR_TO_JSON(LocalLogRetentionHours, localLogRetentionHours_);
       DARABONBA_PTR_TO_JSON(LocalLogRetentionSpace, localLogRetentionSpace_);
       DARABONBA_PTR_TO_JSON(LogBackupFrequency, logBackupFrequency_);
@@ -63,12 +66,15 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(BackupRetentionPeriod, backupRetentionPeriod_);
       DARABONBA_PTR_FROM_JSON(Category, category_);
       DARABONBA_PTR_FROM_JSON(CompressType, compressType_);
+      DARABONBA_PTR_FROM_JSON(DisablePublicAccess, disablePublicAccess_);
       DARABONBA_PTR_FROM_JSON(EnableBackupLog, enableBackupLog_);
       DARABONBA_PTR_FROM_JSON(EnableImmutableBackup, enableImmutableBackup_);
       DARABONBA_PTR_FROM_JSON(EnableIncrementDataBackup, enableIncrementDataBackup_);
       DARABONBA_PTR_FROM_JSON(EnablePitrProtection, enablePitrProtection_);
+      DARABONBA_PTR_FROM_JSON(HighFrequencyBackupRetentionPeriod, highFrequencyBackupRetentionPeriod_);
       DARABONBA_PTR_FROM_JSON(HighSpaceUsageProtection, highSpaceUsageProtection_);
       DARABONBA_PTR_FROM_JSON(IncBackupInterval, incBackupInterval_);
+      DARABONBA_PTR_FROM_JSON(IncrementBackupRetentionPeriod, incrementBackupRetentionPeriod_);
       DARABONBA_PTR_FROM_JSON(LocalLogRetentionHours, localLogRetentionHours_);
       DARABONBA_PTR_FROM_JSON(LocalLogRetentionSpace, localLogRetentionSpace_);
       DARABONBA_PTR_FROM_JSON(LogBackupFrequency, logBackupFrequency_);
@@ -462,11 +468,12 @@ namespace Models
     virtual bool empty() const override { return this->advancedBackupPolicyEnabled_ == nullptr
         && this->advancedDataPolicies_ == nullptr && this->advancedLogPolicies_ == nullptr && this->archiveBackupKeepCount_ == nullptr && this->archiveBackupKeepPolicy_ == nullptr && this->archiveBackupRetentionPeriod_ == nullptr
         && this->backupInterval_ == nullptr && this->backupLog_ == nullptr && this->backupMethod_ == nullptr && this->backupPriority_ == nullptr && this->backupRetentionPeriod_ == nullptr
-        && this->category_ == nullptr && this->compressType_ == nullptr && this->enableBackupLog_ == nullptr && this->enableImmutableBackup_ == nullptr && this->enableIncrementDataBackup_ == nullptr
-        && this->enablePitrProtection_ == nullptr && this->highSpaceUsageProtection_ == nullptr && this->incBackupInterval_ == nullptr && this->localLogRetentionHours_ == nullptr && this->localLogRetentionSpace_ == nullptr
-        && this->logBackupFrequency_ == nullptr && this->logBackupLocalRetentionNumber_ == nullptr && this->logBackupRetentionPeriod_ == nullptr && this->pitrRetentionPeriod_ == nullptr && this->preferredBackupPeriod_ == nullptr
-        && this->preferredBackupTime_ == nullptr && this->preferredNextBackupTime_ == nullptr && this->releasedKeepPolicy_ == nullptr && this->requestId_ == nullptr && this->supportModifyBackupPriority_ == nullptr
-        && this->supportReleasedKeep_ == nullptr && this->supportVolumeShadowCopy_ == nullptr && this->supportsHighFrequencyBackup_ == nullptr; };
+        && this->category_ == nullptr && this->compressType_ == nullptr && this->disablePublicAccess_ == nullptr && this->enableBackupLog_ == nullptr && this->enableImmutableBackup_ == nullptr
+        && this->enableIncrementDataBackup_ == nullptr && this->enablePitrProtection_ == nullptr && this->highFrequencyBackupRetentionPeriod_ == nullptr && this->highSpaceUsageProtection_ == nullptr && this->incBackupInterval_ == nullptr
+        && this->incrementBackupRetentionPeriod_ == nullptr && this->localLogRetentionHours_ == nullptr && this->localLogRetentionSpace_ == nullptr && this->logBackupFrequency_ == nullptr && this->logBackupLocalRetentionNumber_ == nullptr
+        && this->logBackupRetentionPeriod_ == nullptr && this->pitrRetentionPeriod_ == nullptr && this->preferredBackupPeriod_ == nullptr && this->preferredBackupTime_ == nullptr && this->preferredNextBackupTime_ == nullptr
+        && this->releasedKeepPolicy_ == nullptr && this->requestId_ == nullptr && this->supportModifyBackupPriority_ == nullptr && this->supportReleasedKeep_ == nullptr && this->supportVolumeShadowCopy_ == nullptr
+        && this->supportsHighFrequencyBackup_ == nullptr; };
     // advancedBackupPolicyEnabled Field Functions 
     bool hasAdvancedBackupPolicyEnabled() const { return this->advancedBackupPolicyEnabled_ != nullptr;};
     void deleteAdvancedBackupPolicyEnabled() { this->advancedBackupPolicyEnabled_ = nullptr;};
@@ -562,6 +569,13 @@ namespace Models
     inline DescribeBackupPolicyResponseBody& setCompressType(string compressType) { DARABONBA_PTR_SET_VALUE(compressType_, compressType) };
 
 
+    // disablePublicAccess Field Functions 
+    bool hasDisablePublicAccess() const { return this->disablePublicAccess_ != nullptr;};
+    void deleteDisablePublicAccess() { this->disablePublicAccess_ = nullptr;};
+    inline bool getDisablePublicAccess() const { DARABONBA_PTR_GET_DEFAULT(disablePublicAccess_, false) };
+    inline DescribeBackupPolicyResponseBody& setDisablePublicAccess(bool disablePublicAccess) { DARABONBA_PTR_SET_VALUE(disablePublicAccess_, disablePublicAccess) };
+
+
     // enableBackupLog Field Functions 
     bool hasEnableBackupLog() const { return this->enableBackupLog_ != nullptr;};
     void deleteEnableBackupLog() { this->enableBackupLog_ = nullptr;};
@@ -590,6 +604,13 @@ namespace Models
     inline DescribeBackupPolicyResponseBody& setEnablePitrProtection(bool enablePitrProtection) { DARABONBA_PTR_SET_VALUE(enablePitrProtection_, enablePitrProtection) };
 
 
+    // highFrequencyBackupRetentionPeriod Field Functions 
+    bool hasHighFrequencyBackupRetentionPeriod() const { return this->highFrequencyBackupRetentionPeriod_ != nullptr;};
+    void deleteHighFrequencyBackupRetentionPeriod() { this->highFrequencyBackupRetentionPeriod_ = nullptr;};
+    inline int32_t getHighFrequencyBackupRetentionPeriod() const { DARABONBA_PTR_GET_DEFAULT(highFrequencyBackupRetentionPeriod_, 0) };
+    inline DescribeBackupPolicyResponseBody& setHighFrequencyBackupRetentionPeriod(int32_t highFrequencyBackupRetentionPeriod) { DARABONBA_PTR_SET_VALUE(highFrequencyBackupRetentionPeriod_, highFrequencyBackupRetentionPeriod) };
+
+
     // highSpaceUsageProtection Field Functions 
     bool hasHighSpaceUsageProtection() const { return this->highSpaceUsageProtection_ != nullptr;};
     void deleteHighSpaceUsageProtection() { this->highSpaceUsageProtection_ = nullptr;};
@@ -602,6 +623,13 @@ namespace Models
     void deleteIncBackupInterval() { this->incBackupInterval_ = nullptr;};
     inline int32_t getIncBackupInterval() const { DARABONBA_PTR_GET_DEFAULT(incBackupInterval_, 0) };
     inline DescribeBackupPolicyResponseBody& setIncBackupInterval(int32_t incBackupInterval) { DARABONBA_PTR_SET_VALUE(incBackupInterval_, incBackupInterval) };
+
+
+    // incrementBackupRetentionPeriod Field Functions 
+    bool hasIncrementBackupRetentionPeriod() const { return this->incrementBackupRetentionPeriod_ != nullptr;};
+    void deleteIncrementBackupRetentionPeriod() { this->incrementBackupRetentionPeriod_ = nullptr;};
+    inline int32_t getIncrementBackupRetentionPeriod() const { DARABONBA_PTR_GET_DEFAULT(incrementBackupRetentionPeriod_, 0) };
+    inline DescribeBackupPolicyResponseBody& setIncrementBackupRetentionPeriod(int32_t incrementBackupRetentionPeriod) { DARABONBA_PTR_SET_VALUE(incrementBackupRetentionPeriod_, incrementBackupRetentionPeriod) };
 
 
     // localLogRetentionHours Field Functions 
@@ -714,128 +742,138 @@ namespace Models
     shared_ptr<bool> advancedBackupPolicyEnabled_ {};
     shared_ptr<DescribeBackupPolicyResponseBody::AdvancedDataPolicies> advancedDataPolicies_ {};
     shared_ptr<DescribeBackupPolicyResponseBody::AdvancedLogPolicies> advancedLogPolicies_ {};
-    // The number of archive backups retained for the **ApsaraDB RDS for MySQL** instance.
+    // The number of archived backups retained for a **MySQL** instance.
     shared_ptr<string> archiveBackupKeepCount_ {};
-    // The retention period of archive backups for the **ApsaraDB RDS for MySQL** instance.
+    // The retention period of archived backups for a **MySQL** instance.
     shared_ptr<string> archiveBackupKeepPolicy_ {};
-    // The number of days for which archive backups are retained for the **ApsaraDB RDS for MySQL** instance.
+    // The number of days for which archived backups are retained for a **MySQL** instance.
     shared_ptr<string> archiveBackupRetentionPeriod_ {};
     // The backup interval. Unit: minutes.
-    // * For ApsaraDB RDS for MySQL instances: the [snapshot backup frequency](https://help.aliyun.com/document_detail/98818.html), not the snapshot backup cycle.
-    // * For ApsaraDB RDS for SQL Server instances: the log backup frequency.
+    // * For a MySQL instance: the [snapshot backup frequency](https://help.aliyun.com/document_detail/98818.html), not the snapshot backup cycle.
+    // * For an SQL Server instance: the log backup frequency.
     shared_ptr<string> backupInterval_ {};
     // Indicates whether log backup is enabled. Valid values:
-    // * **Enable**: yes.
-    // * **Disabled**: no.
+    // * **Enable**: yes
+    // * **Disabled**: no
     // 
-    // **For ApsaraDB RDS for SQL Server instances:**
+    // **For an SQL Server instance:**
     // 
     // - **Enable** is returned only when instance log backup frequency is **every 5 minutes**.
-    // - **Disabled** is returned when instance log backup frequency is **every 30 minutes** or **the same as the data backup frequency**. **Refer to the value of BackupInterval**.
+    // - **Disabled** is returned when instance log backup frequency is **every 30 minutes** or **the same as the data backup frequency**. **Refer to the BackupInterval value for accurate information**.
     shared_ptr<string> backupLog_ {};
-    // The backup method for **ApsaraDB RDS for SQL Server instances with cloud disks**. Valid values:
-    // * **Physical**: physical backup.
-    // * **Snapshot**: snapshot backup.
+    // The backup method for an **SQL Server instance with cloud disks**. Valid values:
+    // * **Physical**: physical backup
+    // * **Snapshot**: snapshot backup
     shared_ptr<string> backupMethod_ {};
-    // The secondary node backup setting for **ApsaraDB RDS for SQL Server Cluster Edition** instances. Valid values:
-    // - **1**: prefer secondary node.
-    // - **2**: force primary node.
+    // The secondary instance backup setting for an **SQL Server Enterprise Edition** instance. Valid values:
+    // - **1**: prefer secondary instance
+    // - **2**: force primary instance
     // 
-    // > This parameter is returned only when SupportModifyBackupPriority is set to True.
+    // > This parameter is returned only when SupportModifyBackupPriority is True.
     shared_ptr<int32_t> backupPriority_ {};
     // The number of days for which data backups are retained.
     shared_ptr<int32_t> backupRetentionPeriod_ {};
-    // Indicates whether backup within seconds is enabled for **ApsaraDB RDS for MySQL** and **ApsaraDB RDS for PostgreSQL** instances. Valid values:
+    // Indicates whether backup within seconds is enabled for **MySQL** and **PostgreSQL** instances. Valid values:
     // 
-    // - **Flash**: enabled.
-    // - **Standard**: disabled.
+    // - **Flash**: enabled
+    // - **Standard**: disabled
     // 
-    // > This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy**.
+    // > This parameter takes effect only when the **BackupPolicyMode** parameter is set to **DataBackupPolicy**.
     shared_ptr<string> category_ {};
     // The backup compression method. Valid values:
-    // * **0**: no compression.
-    // * **1**: zlib compression.
-    // * **2**: parallel zlib compression.
-    // * **4**: quicklz compression with database and table restoration enabled.
-    // * **8**: quicklz compression without database and table restoration supported.
+    // * **0**: no compression
+    // * **1**: zlib compression
+    // * **2**: parallel zlib compression
+    // * **4**: quicklz compression with database and table restoration enabled
+    // * **8**: quicklz compression without database and table restoration supported
     shared_ptr<string> compressType_ {};
-    // Indicates whether log backup is enabled. Valid values:
-    // * **1**: enabled.
-    // * **0**: disabled.
+    // Indicates whether the public download URL for backups is disabled. Valid values:
     // 
-    // **For ApsaraDB RDS for SQL Server instances:**
+    // - True: yes
+    // 
+    // - False: no
+    shared_ptr<bool> disablePublicAccess_ {};
+    // Indicates whether log backup is enabled. Valid values:
+    // * **1**: enabled
+    // * **0**: disabled
+    // 
+    // **For an SQL Server instance:**
     // - **1** is returned only when instance log backup frequency is **every 5 minutes**.
-    // - **0** is returned when instance log backup frequency is **every 30 minutes** or **the same as the data backup frequency**. **Refer to the value of BackupInterval**.
+    // - **0** is returned when instance log backup frequency is **every 30 minutes** or **the same as the data backup frequency**. **Refer to the BackupInterval value for accurate information**.
     shared_ptr<string> enableBackupLog_ {};
     // Indicates whether immutable backup is enabled. This parameter takes effect only when Engine is set to PostgreSQL.
     shared_ptr<bool> enableImmutableBackup_ {};
-    // Indicates whether incremental backup is enabled for the **ApsaraDB RDS for SQL Server** instance. Valid values:
-    // * **True**: yes.
-    // * **False**: no.
+    // Indicates whether incremental backup is enabled for an **SQL Server** instance. Valid values:
+    // * **True**: yes
+    // * **False**: no
     shared_ptr<bool> enableIncrementDataBackup_ {};
-    // Indicates whether point-in-time recovery (PITR) is enabled for the **ApsaraDB RDS for MySQL** instance. PITR is an upgraded version of log backup. Valid values:
-    // - **True**: yes.
-    // - **False**: no.
+    // Indicates whether point-in-time recovery (PITR) is enabled for a **MySQL** instance. PITR is an upgraded version of log backup. Valid values:
+    // - **True**: yes
+    // - **False**: no
     // 
     // > For more information, see [Configure a point-in-time recovery policy](https://help.aliyun.com/document_detail/2666046.html).
     shared_ptr<bool> enablePitrProtection_ {};
-    // Indicates whether binary logs are forcibly deleted when the storage usage of the **ApsaraDB RDS for MySQL** instance exceeds 80% or the remaining storage is less than 5 GB. Valid values:
+    // The retention period for high-frequency backups. This parameter takes effect only when the Engine is MySQL and the sparse retention policy is enabled for a MySQL instance with cloud disks.
+    shared_ptr<int32_t> highFrequencyBackupRetentionPeriod_ {};
+    // Indicates whether binary logs are forcibly deleted when the storage usage of a **MySQL** instance exceeds 80% or the remaining storage is less than 5 GB. Valid values:
     // 
-    // * **Disable**: no.
-    // * **Enable**: yes.
+    // * **Disable**: do not delete
+    // * **Enable**: delete
     shared_ptr<string> highSpaceUsageProtection_ {};
-    // The high-frequency incremental backup interval. Unit: minutes. Valid values: 60, 120, 240, 360, and 720.
+    // The interval for high-frequency incremental backups. Unit: minutes. Valid values: 60, 120, 240, 360, and 720.
     shared_ptr<int32_t> incBackupInterval_ {};
-    // The number of hours for which binary log backups are retained for the **ApsaraDB RDS for MySQL** instance.
+    // The retention period for incremental backups. This parameter takes effect only when the Engine is MySQL and the sparse retention policy is enabled for a MySQL instance with local disks.
+    shared_ptr<int32_t> incrementBackupRetentionPeriod_ {};
+    // The number of hours for which local log backups are retained for a **MySQL** instance.
     shared_ptr<int32_t> localLogRetentionHours_ {};
-    // The maximum storage usage of binary logs for the **ApsaraDB RDS for MySQL** instance.
+    // The maximum storage usage of local binary logs for a **MySQL** instance.
     shared_ptr<string> localLogRetentionSpace_ {};
-    // The log backup frequency for the **ApsaraDB RDS for SQL Server** instance. Valid values:
+    // The log backup frequency for an **SQL Server** instance. Valid values:
     // 
-    // * **LogInterval**: every 30 minutes.
-    // * Default value: the same as the data backup cycle specified by **PreferredBackupPeriod**.
+    // * **LogInterval**: every 30 minutes
+    // * Default: the same as the data backup cycle specified by **PreferredBackupPeriod**
     shared_ptr<string> logBackupFrequency_ {};
-    // The number of local binary logs retained for the **ApsaraDB RDS for MySQL** instance.
+    // The number of local binary logs retained for a **MySQL** instance.
     shared_ptr<int32_t> logBackupLocalRetentionNumber_ {};
     // The number of days for which log backups are retained.
     shared_ptr<int32_t> logBackupRetentionPeriod_ {};
-    // The number of days for which point-in-time recovery is supported for the **ApsaraDB RDS for MySQL** instance.
+    // The number of days for which point-in-time recovery is available for a **MySQL** instance.
     shared_ptr<int32_t> pitrRetentionPeriod_ {};
     // The data backup cycle. Separate multiple values with commas (,). Valid values:
-    // * **Monday**: Monday.
-    // * **Tuesday**: Tuesday.
-    // * **Wednesday**: Wednesday.
-    // * **Thursday**: Thursday.
-    // * **Friday**: Friday.
-    // * **Saturday**: Saturday.
-    // * **Sunday**: Sunday.
+    // * **Monday**: Monday
+    // * **Tuesday**: Tuesday
+    // * **Wednesday**: Wednesday
+    // * **Thursday**: Thursday
+    // * **Friday**: Friday
+    // * **Saturday**: Saturday
+    // * **Sunday**: Sunday
     shared_ptr<string> preferredBackupPeriod_ {};
     // The data backup time. Format: <i>HH:mm</i>Z-<i>HH:mm</i>Z (UTC).
     shared_ptr<string> preferredBackupTime_ {};
     // The next backup time. Format: <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z (UTC).
     shared_ptr<string> preferredNextBackupTime_ {};
-    // The data retention policy for archive backups of deleted **ApsaraDB RDS for MySQL** instances. Valid values:
-    // * **None**: do not retain.
-    // * **Lastest**: retain the last one.
-    // * **All**: retain all.
+    // The data retention policy for archived backups of a deleted **MySQL** instance. Valid values:
+    // * **None**: do not retain
+    // * **Lastest**: retain the last one
+    // * **All**: retain all
     shared_ptr<string> releasedKeepPolicy_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the secondary node backup option can be modified for the **ApsaraDB RDS for SQL Server** instance. Valid values:
+    // Indicates whether the secondary instance backup option can be modified for an **SQL Server** instance. Valid values:
     // 
-    // - **True**: yes.
-    // - **False**: no.
+    // - **True**: yes
+    // - **False**: no
     shared_ptr<bool> supportModifyBackupPriority_ {};
     // The reserved parameter.
     shared_ptr<int32_t> supportReleasedKeep_ {};
-    // Indicates whether snapshot backup is supported for the **ApsaraDB RDS for SQL Server** instance. Valid values:
+    // Indicates whether snapshot backup is supported for an **SQL Server** instance. Valid values:
     // 
-    // - **1**: yes.
-    // - **0**: no.
+    // - **1**: yes
+    // - **0**: no
     shared_ptr<int32_t> supportVolumeShadowCopy_ {};
-    // Indicates whether the [5-minute log backup feature](https://help.aliyun.com/document_detail/95717.html) is supported for the **ApsaraDB RDS for SQL Server** instance. Valid values:
-    // - **0**: not supported.
-    // - **1**: supported.
+    // Indicates whether the [5-minute log backup feature](https://help.aliyun.com/document_detail/95717.html) is supported for an **SQL Server** instance. Valid values:
+    // - **0**: not supported
+    // - **1**: supported
     shared_ptr<int64_t> supportsHighFrequencyBackup_ {};
   };
 
