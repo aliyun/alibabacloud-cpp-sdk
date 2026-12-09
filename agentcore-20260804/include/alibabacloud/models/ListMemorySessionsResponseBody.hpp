@@ -133,19 +133,19 @@ namespace Models
 
 
     protected:
-      // The agent ID. This field is not returned if the session is not associated with an agent ID.
+      // The agent ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.
       shared_ptr<string> agentId_ {};
       // The creation time in RFC 3339 format with time zone.
       shared_ptr<string> createdAt_ {};
       // The string key-value tags set by the caller. A maximum of 16 tags are supported. A key can be up to 64 Unicode characters in length, and a value can be up to 1,024 Unicode characters in length. Empty strings are allowed. Nested objects or arrays are not supported.
       shared_ptr<map<string, string>> metadata_ {};
-      // The session ID.
+      // The session ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.
       shared_ptr<string> sessionId_ {};
-      // The business team ID defined by the caller. If specified, the value cannot be empty and can be up to 128 UTF-8 bytes in length.
+      // The business team ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.
       shared_ptr<string> teamId_ {};
-      // The session title.
+      // The title of the session.
       shared_ptr<string> title_ {};
-      // The user ID. This field is not returned if the session is not associated with a user ID.
+      // The business user ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.
       shared_ptr<string> userId_ {};
     };
 
@@ -218,23 +218,23 @@ namespace Models
 
 
   protected:
-    // The business status code.
+    // The code of the request processing result.
     shared_ptr<string> code_ {};
-    // The HTTP status code.
+    // The HTTP status code corresponding to the request processing result.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The list of sessions.
+    // A record on the current page.
     shared_ptr<vector<ListMemorySessionsResponseBody::Items>> items_ {};
-    // The maximum number of records per page.
+    // The maximum number of records to return per page. Default value: 100. Valid values: 1 to 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The response message.
+    // The description of the request processing result.
     shared_ptr<string> message_ {};
-    // The pagination token for the next page.
+    // The token for the next page. If this parameter is not returned, no more results are available.
     shared_ptr<string> nextToken_ {};
-    // The request ID.
+    // The unique ID of the request. You can provide this value when troubleshooting call issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
-    // The total number of records.
+    // The total number of records that meet the filter conditions. This field may be empty if statistics are not provided.
     shared_ptr<int64_t> totalCount_ {};
   };
 

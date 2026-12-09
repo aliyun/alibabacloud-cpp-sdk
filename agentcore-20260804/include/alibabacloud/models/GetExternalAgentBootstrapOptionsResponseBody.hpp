@@ -68,10 +68,12 @@ namespace Models
         friend void to_json(Darabonba::Json& j, const NetworkOptions& obj) { 
           DARABONBA_PTR_TO_JSON(available, available_);
           DARABONBA_PTR_TO_JSON(networkType, networkType_);
+          DARABONBA_PTR_TO_JSON(unavailableReasonCode, unavailableReasonCode_);
         };
         friend void from_json(const Darabonba::Json& j, NetworkOptions& obj) { 
           DARABONBA_PTR_FROM_JSON(available, available_);
           DARABONBA_PTR_FROM_JSON(networkType, networkType_);
+          DARABONBA_PTR_FROM_JSON(unavailableReasonCode, unavailableReasonCode_);
         };
         NetworkOptions() = default ;
         NetworkOptions(const NetworkOptions &) = default ;
@@ -85,7 +87,7 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->available_ == nullptr
-        && this->networkType_ == nullptr; };
+        && this->networkType_ == nullptr && this->unavailableReasonCode_ == nullptr; };
         // available Field Functions 
         bool hasAvailable() const { return this->available_ != nullptr;};
         void deleteAvailable() { this->available_ = nullptr;};
@@ -100,11 +102,20 @@ namespace Models
         inline NetworkOptions& setNetworkType(string networkType) { DARABONBA_PTR_SET_VALUE(networkType_, networkType) };
 
 
+        // unavailableReasonCode Field Functions 
+        bool hasUnavailableReasonCode() const { return this->unavailableReasonCode_ != nullptr;};
+        void deleteUnavailableReasonCode() { this->unavailableReasonCode_ = nullptr;};
+        inline string getUnavailableReasonCode() const { DARABONBA_PTR_GET_DEFAULT(unavailableReasonCode_, "") };
+        inline NetworkOptions& setUnavailableReasonCode(string unavailableReasonCode) { DARABONBA_PTR_SET_VALUE(unavailableReasonCode_, unavailableReasonCode) };
+
+
       protected:
         // Indicates whether the access network is available.
         shared_ptr<bool> available_ {};
-        // The access network type. Valid values: INTRANET (internal network) and INTERNET (public network).
+        // The access network type. Valid values: INTRANET (internal network) and INTERNET (Internet)
         shared_ptr<string> networkType_ {};
+        // The CMS reason code when the network is unavailable.
+        shared_ptr<string> unavailableReasonCode_ {};
       };
 
       virtual bool empty() const override { return this->agentId_ == nullptr
@@ -188,13 +199,13 @@ namespace Models
 
 
   protected:
-    // The business status code. The value is SUCCESS for a successful request.
+    // The business status code. The value is SUCCESS if the request is successful.
     shared_ptr<string> code_ {};
     // The available access network information for the managed agent.
     shared_ptr<GetExternalAgentBootstrapOptionsResponseBody::Data> data_ {};
-    // The HTTP status code. The value is 200 for a successful request.
+    // The HTTP status code. The value is 200 if the request is successful.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The request processing result message.
+    // The message about the request result.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -217,7 +217,7 @@ namespace Models
         shared_ptr<string> status_ {};
         // The update time. It is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> updateTime_ {};
-        // The version number. A value of HEAD indicates a persistent draft, which should be displayed as a draft in the user interface.
+        // The version number.
         shared_ptr<string> version_ {};
       };
 
@@ -372,13 +372,13 @@ namespace Models
       shared_ptr<string> description_ {};
       // The total number of downloads.
       shared_ptr<int64_t> downloadCount_ {};
-      // The draft pattern. HEAD indicates that the skill has a persistent draft, and VERSIONED indicates that a draft with a version number is created for each edit. This is determined by the server, and clients invoke What to do next by routing based on this value.
+      // The draft pattern. HEAD indicates that the skill has a persistent draft, and VERSIONED indicates that each edit creates a draft with a version number. This is determined by the server, and the invoker determines the routing for What to do next based on this value.
       shared_ptr<string> draftMode_ {};
-      // Indicates whether the root data is editable.
+      // Specifies whether the root data is editable.
       shared_ptr<bool> editable_ {};
-      // The version being edited. The value is HEAD in HEAD draft mode.
+      // The version being edited.
       shared_ptr<string> editingVersion_ {};
-      // Indicates whether the skill is enabled.
+      // Specifies whether the skill is enabled.
       shared_ptr<bool> enable_ {};
       // The source tag.
       shared_ptr<string> from_ {};
@@ -392,7 +392,7 @@ namespace Models
       shared_ptr<int32_t> onlineCnt_ {};
       // The resource owner.
       shared_ptr<string> owner_ {};
-      // The version under review. The value is HEAD in HEAD draft mode.
+      // The version under review.
       shared_ptr<string> reviewingVersion_ {};
       // The visibility scope.
       shared_ptr<string> scope_ {};
@@ -402,7 +402,7 @@ namespace Models
       shared_ptr<vector<Data::Versions>> versions_ {};
       // The workspace ID.
       shared_ptr<string> workspaceId_ {};
-      // Indicates whether the current user has write permissions.
+      // Specifies whether the current user has write permissions.
       shared_ptr<bool> writeable_ {};
     };
 

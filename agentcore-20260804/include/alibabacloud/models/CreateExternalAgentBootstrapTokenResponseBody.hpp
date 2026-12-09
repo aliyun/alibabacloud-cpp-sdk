@@ -172,11 +172,11 @@ namespace Models
     protected:
       // The managed agent ID.
       shared_ptr<string> agentId_ {};
-      // The bootstrap token used for the managed agent onboarding.
+      // The bootstrap token used for the managed agent to access the service.
       shared_ptr<string> bootstrapToken_ {};
-      // The CMS configuration used for the managed agent onboarding.
+      // The CMS configuration used for the managed agent to access the service.
       shared_ptr<Data::Cms> cms_ {};
-      // The network type for access. Valid values: INTRANET (internal network) and INTERNET (Internet).
+      // The access network type. Valid values: INTRANET (internal network) and INTERNET (Internet).
       shared_ptr<string> networkType_ {};
       // The fingerprint of the bootstrap token.
       shared_ptr<string> tokenFingerprint_ {};
@@ -231,11 +231,11 @@ namespace Models
 
 
   protected:
-    // The business status code. A value of SUCCESS indicates success.
+    // The business status code. The value is SUCCESS if the request is successful.
     shared_ptr<string> code_ {};
-    // The bootstrap token and CMS configuration required for the managed agent onboarding.
+    // The bootstrap token and CMS configuration required for the managed agent to access the service.
     shared_ptr<CreateExternalAgentBootstrapTokenResponseBody::Data> data_ {};
-    // The HTTP status code. A value of 200 indicates success.
+    // The HTTP status code. The value is 200 if the request is successful.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The message about the request processing result.
     shared_ptr<string> message_ {};

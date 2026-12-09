@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The agent ID. If you do not specify this parameter, all agents are matched. The value must be 1 to 128 UTF-8 bytes in length and cannot contain a forward slash (/) or an asterisk (*).
+    // The agent ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.
     shared_ptr<string> agentId_ {};
-    // The maximum number of records per page. Default value: 100. Valid values: 1 to 100.
+    // The maximum number of records to return per page. Default value: 100. Valid values: 1 to 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next page.
+    // The token for the next page. Omit this parameter for the first query. To query the next page, use the value returned in the previous response and keep other filter conditions unchanged.
     shared_ptr<string> nextToken_ {};
-    // The business team ID defined by the caller.
+    // The business team ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.
     shared_ptr<string> teamId_ {};
-    // The user ID. If you do not specify this parameter, all users are matched. The value must be 1 to 128 UTF-8 bytes in length and cannot contain a forward slash (/) or an asterisk (*).
+    // The business user ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.
     shared_ptr<string> userId_ {};
   };
 

@@ -35,23 +35,29 @@ namespace Models
     class Body : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Body& obj) { 
+        DARABONBA_PTR_TO_JSON(adoptRuntime, adoptRuntime_);
+        DARABONBA_PTR_TO_JSON(adoptionMode, adoptionMode_);
         DARABONBA_PTR_TO_JSON(description, description_);
         DARABONBA_PTR_TO_JSON(environment, environment_);
         DARABONBA_PTR_TO_JSON(instruction, instruction_);
         DARABONBA_PTR_TO_JSON(model, model_);
         DARABONBA_PTR_TO_JSON(modelSource, modelSource_);
         DARABONBA_PTR_TO_JSON(name, name_);
+        DARABONBA_PTR_TO_JSON(operatingSystem, operatingSystem_);
         DARABONBA_PTR_TO_JSON(skills, skills_);
         DARABONBA_PTR_TO_JSON(template, template_);
         DARABONBA_PTR_TO_JSON(tools, tools_);
       };
       friend void from_json(const Darabonba::Json& j, Body& obj) { 
+        DARABONBA_PTR_FROM_JSON(adoptRuntime, adoptRuntime_);
+        DARABONBA_PTR_FROM_JSON(adoptionMode, adoptionMode_);
         DARABONBA_PTR_FROM_JSON(description, description_);
         DARABONBA_PTR_FROM_JSON(environment, environment_);
         DARABONBA_PTR_FROM_JSON(instruction, instruction_);
         DARABONBA_PTR_FROM_JSON(model, model_);
         DARABONBA_PTR_FROM_JSON(modelSource, modelSource_);
         DARABONBA_PTR_FROM_JSON(name, name_);
+        DARABONBA_PTR_FROM_JSON(operatingSystem, operatingSystem_);
         DARABONBA_PTR_FROM_JSON(skills, skills_);
         DARABONBA_PTR_FROM_JSON(template, template_);
         DARABONBA_PTR_FROM_JSON(tools, tools_);
@@ -172,11 +178,11 @@ namespace Models
 
 
         protected:
-          // The name of the template in the AI Registry.
+          // The name of the template in the AI registry.
           // 
           // This parameter is required.
           shared_ptr<string> name_ {};
-          // The version of the template in the AI Registry.
+          // The version of the template in the AI registry.
           // 
           // This parameter is required.
           shared_ptr<string> version_ {};
@@ -193,7 +199,7 @@ namespace Models
 
 
       protected:
-        // The AI Registry template configuration.
+        // The AI registry template configuration.
         shared_ptr<Template::AiRegistry> aiRegistry_ {};
       };
 
@@ -262,7 +268,7 @@ namespace Models
         protected:
           // The version selector type. LABEL selects by tag. VERSION selects by specific version.
           shared_ptr<string> type_ {};
-          // The selector value. For LABEL, it is the tag name (such as latest). For VERSION, it is the specific version number.
+          // The selector value. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.
           shared_ptr<string> value_ {};
         };
 
@@ -303,11 +309,11 @@ namespace Models
         // 
         // This parameter is required.
         shared_ptr<string> name_ {};
-        // The skill source type. REFERENCE references the AI Registry. STATIC is statically provided with the deployment package.
+        // The skill source type. REFERENCE references the AI registry. STATIC is statically provided with the deployment artifact.
         shared_ptr<string> sourceType_ {};
-        // The skill version field for compatibility with legacy requests. Use sourceType and versionSelector for new requests. Do not submit it in combination with sourceType.
+        // The skill version field compatible with legacy requests. New requests use sourceType and versionSelector, and this parameter is not submitted in combination with sourceType.
         shared_ptr<string> version_ {};
-        // The skill reference version selector. Supports LABEL tags and VERSION specific versions. Defaults to LABEL/latest if omitted. Selectors are not provided for STATIC sources.
+        // The skill reference version selector, which supports the LABEL tag and the specific VERSION. If omitted, LABEL/latest is used. STATIC sources do not provide a selector.
         shared_ptr<Skills::VersionSelector> versionSelector_ {};
       };
 
@@ -390,13 +396,13 @@ namespace Models
 
 
         protected:
-          // Specifies whether to enable the token quota. Defaults to true if not specified. Passing false disables and deletes existing quota rules.
+          // Specifies whether to enable the token quota. If this parameter is not specified, the default value is true. If you set this parameter to false, the quota is disabled and existing quota rules are deleted.
           shared_ptr<bool> enabled_ {};
-          // The quota limit type. Required and validated by the backend when the quota is enabled. Fixed value: token.
+          // The quota limit type. This parameter is required and verified by the backend when the quota is enabled. Fixed value: token.
           shared_ptr<string> limitType_ {};
-          // The quota statistical period. Required and validated by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).
+          // The quota statistical period. This parameter is required and verified by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).
           shared_ptr<string> periodType_ {};
-          // The maximum number of tokens allowed to be consumed in a single period. Required and validated by the backend when the quota is enabled, and must be greater than 0.
+          // The maximum number of tokens allowed to be consumed in a single period. This parameter is required and verified by the backend when the quota is enabled. The value must be greater than 0.
           shared_ptr<int64_t> usageLimit_ {};
         };
 
@@ -434,7 +440,7 @@ namespace Models
         // 
         // This parameter is required.
         shared_ptr<string> modelName_ {};
-        // The model token quota configuration. If not passed, no quota is configured.
+        // The model token quota configuration. If this parameter is not passed, no quota is configured.
         shared_ptr<Model::Quota> quota_ {};
       };
 
@@ -485,7 +491,7 @@ namespace Models
 
 
         protected:
-          // Required when a credential reference item is passed. Validated by the backend.
+          // Required when a credential reference item is passed. Verified by the backend.
           shared_ptr<string> credentialId_ {};
         };
 
@@ -500,13 +506,28 @@ namespace Models
 
 
       protected:
-        // This list must be explicitly provided and cannot be null when the environment object is passed. The list is replaced as a whole. If environment is not passed during an update, the original binding is retained. If an empty list is passed or environment is null, the binding is cleared. Only the credential ID is passed, not the actual secret key.
+        // This list must be explicitly provided and cannot be null when the environment object is passed. The list is replaced as a whole. If environment is not passed during an update, the original binding is retained. If an empty list is passed or environment is null, the binding is cleared. Only the credential ID is passed, not the actual key.
         shared_ptr<vector<Environment::CredentialReferences>> credentialReferences_ {};
       };
 
-      virtual bool empty() const override { return this->description_ == nullptr
-        && this->environment_ == nullptr && this->instruction_ == nullptr && this->model_ == nullptr && this->modelSource_ == nullptr && this->name_ == nullptr
-        && this->skills_ == nullptr && this->template_ == nullptr && this->tools_ == nullptr; };
+      virtual bool empty() const override { return this->adoptRuntime_ == nullptr
+        && this->adoptionMode_ == nullptr && this->description_ == nullptr && this->environment_ == nullptr && this->instruction_ == nullptr && this->model_ == nullptr
+        && this->modelSource_ == nullptr && this->name_ == nullptr && this->operatingSystem_ == nullptr && this->skills_ == nullptr && this->template_ == nullptr
+        && this->tools_ == nullptr; };
+      // adoptRuntime Field Functions 
+      bool hasAdoptRuntime() const { return this->adoptRuntime_ != nullptr;};
+      void deleteAdoptRuntime() { this->adoptRuntime_ = nullptr;};
+      inline string getAdoptRuntime() const { DARABONBA_PTR_GET_DEFAULT(adoptRuntime_, "") };
+      inline Body& setAdoptRuntime(string adoptRuntime) { DARABONBA_PTR_SET_VALUE(adoptRuntime_, adoptRuntime) };
+
+
+      // adoptionMode Field Functions 
+      bool hasAdoptionMode() const { return this->adoptionMode_ != nullptr;};
+      void deleteAdoptionMode() { this->adoptionMode_ = nullptr;};
+      inline string getAdoptionMode() const { DARABONBA_PTR_GET_DEFAULT(adoptionMode_, "") };
+      inline Body& setAdoptionMode(string adoptionMode) { DARABONBA_PTR_SET_VALUE(adoptionMode_, adoptionMode) };
+
+
       // description Field Functions 
       bool hasDescription() const { return this->description_ != nullptr;};
       void deleteDescription() { this->description_ = nullptr;};
@@ -553,6 +574,13 @@ namespace Models
       inline Body& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
 
 
+      // operatingSystem Field Functions 
+      bool hasOperatingSystem() const { return this->operatingSystem_ != nullptr;};
+      void deleteOperatingSystem() { this->operatingSystem_ = nullptr;};
+      inline string getOperatingSystem() const { DARABONBA_PTR_GET_DEFAULT(operatingSystem_, "") };
+      inline Body& setOperatingSystem(string operatingSystem) { DARABONBA_PTR_SET_VALUE(operatingSystem_, operatingSystem) };
+
+
       // skills Field Functions 
       bool hasSkills() const { return this->skills_ != nullptr;};
       void deleteSkills() { this->skills_ = nullptr;};
@@ -581,20 +609,26 @@ namespace Models
 
 
     protected:
+      // The managed runtime. workbuddy and qwen-work-cn use the collection-only mode. claude-code, openclaw, qodercli, codex, pi, dsh, hermes, and opencode use standard management. Null or empty strings are not accepted.
+      shared_ptr<string> adoptRuntime_ {};
+      // The legacy client compatibility field. If omitted, it is derived from adoptRuntime. The explicit value must match the derived result. Null or empty strings are not accepted.
+      shared_ptr<string> adoptionMode_ {};
       // The description of the managed agent.
       shared_ptr<string> description_ {};
-      // Optional. Credentials can be bound to both PLATFORM and RUNTIME model sources. When passing the object, you must explicitly provide a non-null credentialReferences list. Common environment variables are not supported.
+      // Optional. Credentials can be bound to both PLATFORM and RUNTIME model sources. When passing this object, you must explicitly provide a non-null credentialReferences list. Common environment variables are not supported.
       shared_ptr<Body::Environment> environment_ {};
-      // The agent instruction, used to guide the behavior of the agent.
+      // The agent instruction, which is used to guide the behavior of the agent.
       shared_ptr<string> instruction_ {};
-      // The model configuration. Available only when modelSource is PLATFORM.
+      // The model configuration. This parameter is available only when modelSource is set to PLATFORM.
       shared_ptr<Body::Model> model_ {};
-      // The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model itself, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
+      // The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model independently, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
       shared_ptr<string> modelSource_ {};
       // The name of the managed agent.
       // 
       // This parameter is required.
       shared_ptr<string> name_ {};
+      // The managed operating system, such as linux-macos or windows. It must be provided or omitted together with adoptRuntime. Null or empty strings are not accepted.
+      shared_ptr<string> operatingSystem_ {};
       // The list of skill configurations.
       shared_ptr<vector<Body::Skills>> skills_ {};
       // The agent template configuration.
@@ -624,7 +658,7 @@ namespace Models
   protected:
     // The request body.
     shared_ptr<CreateExternalAgentRequest::Body> body_ {};
-    // The reserved query parameter. The backend does not provide idempotency guarantees for deduplication or restoring the original acceptance result based on this identifier at this time.
+    // The reserved query parameter. Currently, the backend does not provide idempotency guarantees for deduplication or restoration of the original acceptance result based on this identifier.
     shared_ptr<string> clientToken_ {};
   };
 

@@ -32,10 +32,12 @@ namespace Models
     class Body : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Body& obj) { 
+        DARABONBA_PTR_TO_JSON(force, force_);
         DARABONBA_PTR_TO_JSON(scope, scope_);
         DARABONBA_PTR_TO_JSON(skillVersion, skillVersion_);
       };
       friend void from_json(const Darabonba::Json& j, Body& obj) { 
+        DARABONBA_PTR_FROM_JSON(force, force_);
         DARABONBA_PTR_FROM_JSON(scope, scope_);
         DARABONBA_PTR_FROM_JSON(skillVersion, skillVersion_);
       };
@@ -50,8 +52,15 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->scope_ == nullptr
-        && this->skillVersion_ == nullptr; };
+      virtual bool empty() const override { return this->force_ == nullptr
+        && this->scope_ == nullptr && this->skillVersion_ == nullptr; };
+      // force Field Functions 
+      bool hasForce() const { return this->force_ != nullptr;};
+      void deleteForce() { this->force_ = nullptr;};
+      inline bool getForce() const { DARABONBA_PTR_GET_DEFAULT(force_, false) };
+      inline Body& setForce(bool force) { DARABONBA_PTR_SET_VALUE(force_, force) };
+
+
       // scope Field Functions 
       bool hasScope() const { return this->scope_ != nullptr;};
       void deleteScope() { this->scope_ = nullptr;};
@@ -67,7 +76,9 @@ namespace Models
 
 
     protected:
-      // The scope of the operation. Valid values: skill (the entire skill) and version (a specified version).
+      // Specifies whether to ignore associated agents and agent templates and forcibly take the skill offline.
+      shared_ptr<bool> force_ {};
+      // The operation scope. Valid values: skill (the entire skill) and version (a specified version).
       shared_ptr<string> scope_ {};
       // The skill version number.
       shared_ptr<string> skillVersion_ {};

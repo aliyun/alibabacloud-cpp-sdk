@@ -635,22 +635,22 @@ namespace AgentCore20260804
       Models::CreateEventsResponse createEvents(const string &workspaceId, const string &memoryStoreName, const Models::CreateEventsRequest &request);
 
       /**
-       * @summary Creates an agent that runs in an external environment, saves the configurations for the platform model, instructions, tools, and skills, and asynchronously processes the onboarding configuration.
+       * @summary Creates an agent that runs in an external environment, saves the platform model, instruction, tool, and skill configurations, and asynchronously processes the bootstrap configuration.
        *
-       * @description Registers an agent hosted in a user runtime environment, which corresponds to the "Managed Agent" in the console. After registration, you can continue to obtain onboarding information and complete the connection.
+       * @description Registers an agent hosted in a user runtime environment, which corresponds to the managed agent in the console. After registration, you can continue to obtain bootstrap information and complete the connection.
        * ### Configure a managed agent
        * Provide `name` and select the configuration based on the model source:
        * | `modelSource` | Model configuration |
        * | --- | --- |
        * | `PLATFORM` | Uses a platform model. Provide `model.modelConnectionId` and `model.modelName`. |
-       * | `RUNTIME` | The model is managed by an external runtime environment. Do not submit `model`. |
+       * | `RUNTIME` | The model is managed by the external runtime environment. Do not submit `model`. |
        * If `modelSource` is omitted but `model` is provided, it is processed as `PLATFORM`. If both are omitted, the agent cannot be created.
-       * Configure instructions, MCP tools, and skills by using `instruction`, `tools`, and `skills`. You can also reference an agent template by using `template.aiRegistry`. The external process is deployed by the caller. This operation does not create a platform runtime instance.
-       * ### Onboarding sequence
+       * Configure instructions, Model Context Protocol (MCP) tools, and skills by using `instruction`, `tools`, and `skills`. You can also reference an agent template by using `template.aiRegistry`. External processes are deployed by the caller. This operation does not create a platform runtime instance.
+       * ### Bootstrap sequence
        * **Step 1:** After creation, save the `agentId` and call [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent) to query the configuration processing result.
-       * **Step 2:** After the latest configuration takes effect, call [GetExternalAgentBootstrapOptions](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions) to obtain the available onboarding networks.
-       * **Step 3:** Select an available network and call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain the onboarding token and CMS configuration. The external process completes the onboarding.
-       * `clientToken` is a reserved query parameter and does not provide idempotency guarantees at this time.
+       * **Step 2:** After the latest configuration takes effect, call [GetExternalAgentBootstrapOptions](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions) to obtain the available bootstrap networks.
+       * **Step 3:** Select an available network and call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain the bootstrap token and CMS configuration. The external process then completes the bootstrap.
+       * `clientToken` is a reserved query parameter and currently does not provide idempotency guarantees.
        *
        * @param tmpReq CreateExternalAgentRequest
        * @param headers map
@@ -660,22 +660,22 @@ namespace AgentCore20260804
       Models::CreateExternalAgentResponse createExternalAgentWithOptions(const string &workspaceId, const Models::CreateExternalAgentRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates an agent that runs in an external environment, saves the configurations for the platform model, instructions, tools, and skills, and asynchronously processes the onboarding configuration.
+       * @summary Creates an agent that runs in an external environment, saves the platform model, instruction, tool, and skill configurations, and asynchronously processes the bootstrap configuration.
        *
-       * @description Registers an agent hosted in a user runtime environment, which corresponds to the "Managed Agent" in the console. After registration, you can continue to obtain onboarding information and complete the connection.
+       * @description Registers an agent hosted in a user runtime environment, which corresponds to the managed agent in the console. After registration, you can continue to obtain bootstrap information and complete the connection.
        * ### Configure a managed agent
        * Provide `name` and select the configuration based on the model source:
        * | `modelSource` | Model configuration |
        * | --- | --- |
        * | `PLATFORM` | Uses a platform model. Provide `model.modelConnectionId` and `model.modelName`. |
-       * | `RUNTIME` | The model is managed by an external runtime environment. Do not submit `model`. |
+       * | `RUNTIME` | The model is managed by the external runtime environment. Do not submit `model`. |
        * If `modelSource` is omitted but `model` is provided, it is processed as `PLATFORM`. If both are omitted, the agent cannot be created.
-       * Configure instructions, MCP tools, and skills by using `instruction`, `tools`, and `skills`. You can also reference an agent template by using `template.aiRegistry`. The external process is deployed by the caller. This operation does not create a platform runtime instance.
-       * ### Onboarding sequence
+       * Configure instructions, Model Context Protocol (MCP) tools, and skills by using `instruction`, `tools`, and `skills`. You can also reference an agent template by using `template.aiRegistry`. External processes are deployed by the caller. This operation does not create a platform runtime instance.
+       * ### Bootstrap sequence
        * **Step 1:** After creation, save the `agentId` and call [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent) to query the configuration processing result.
-       * **Step 2:** After the latest configuration takes effect, call [GetExternalAgentBootstrapOptions](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions) to obtain the available onboarding networks.
-       * **Step 3:** Select an available network and call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain the onboarding token and CMS configuration. The external process completes the onboarding.
-       * `clientToken` is a reserved query parameter and does not provide idempotency guarantees at this time.
+       * **Step 2:** After the latest configuration takes effect, call [GetExternalAgentBootstrapOptions](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions) to obtain the available bootstrap networks.
+       * **Step 3:** Select an available network and call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain the bootstrap token and CMS configuration. The external process then completes the bootstrap.
+       * `clientToken` is a reserved query parameter and currently does not provide idempotency guarantees.
        *
        * @param request CreateExternalAgentRequest
        * @return CreateExternalAgentResponse
@@ -683,14 +683,14 @@ namespace AgentCore20260804
       Models::CreateExternalAgentResponse createExternalAgent(const string &workspaceId, const Models::CreateExternalAgentRequest &request);
 
       /**
-       * @summary Issues an access token for a specified network to an active managed agent and returns the CMS configuration.
+       * @summary Issues an access token for a specified network to a managed agent with effective configurations and returns the CMS configuration.
        *
-       * @description Issues an access token and connection configurations for a registered and active managed agent to complete the onboarding in the runtime environment where the agent resides.
+       * @description Issues an access token and connection configuration for a registered managed agent with effective configurations to complete the access in the runtime environment where the agent resides.
        * ### Prerequisites and parameters
-       * The managed agent must be in the running state and the latest configuration must be in effect. First, query the available networks by calling [GetExternalAgentBootstrapOptions](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions).
-       * networkType is passed as a query parameter. Valid values: INTRANET (internal network) and INTERNET (Internet). The selected endpoint must be available.
+       * The managed agent must be in the running state, and the latest configuration must be in effect. First, query the available networks by calling [GetExternalAgentBootstrapOptions](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions).
+       * Pass `networkType` as a query parameter. Valid values: `INTRANET` (internal network) and `INTERNET` (Internet). The selected endpoint must be available.
        * ### Use the response
-       * Pass the bootstrapToken to the external runtime process to complete the onboarding. The tokenFingerprint is used to identify the token and cannot be used as a substitute for the token. cms contains the observability reporting configuration for the corresponding network. Configure it based on the endpoint, workspace, and license key provided in the response.
+       * Pass the `bootstrapToken` to the external runtime process to complete the access. The `tokenFingerprint` is used to identify the token and cannot be used as a substitute for the token. The `cms` field contains the observability reporting configuration for the corresponding network. Configure it based on the endpoint, workspace, and license key provided in the response.
        *
        * @param request CreateExternalAgentBootstrapTokenRequest
        * @param headers map
@@ -700,14 +700,14 @@ namespace AgentCore20260804
       Models::CreateExternalAgentBootstrapTokenResponse createExternalAgentBootstrapTokenWithOptions(const string &workspaceId, const string &agentId, const Models::CreateExternalAgentBootstrapTokenRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Issues an access token for a specified network to an active managed agent and returns the CMS configuration.
+       * @summary Issues an access token for a specified network to a managed agent with effective configurations and returns the CMS configuration.
        *
-       * @description Issues an access token and connection configurations for a registered and active managed agent to complete the onboarding in the runtime environment where the agent resides.
+       * @description Issues an access token and connection configuration for a registered managed agent with effective configurations to complete the access in the runtime environment where the agent resides.
        * ### Prerequisites and parameters
-       * The managed agent must be in the running state and the latest configuration must be in effect. First, query the available networks by calling [GetExternalAgentBootstrapOptions](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions).
-       * networkType is passed as a query parameter. Valid values: INTRANET (internal network) and INTERNET (Internet). The selected endpoint must be available.
+       * The managed agent must be in the running state, and the latest configuration must be in effect. First, query the available networks by calling [GetExternalAgentBootstrapOptions](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions).
+       * Pass `networkType` as a query parameter. Valid values: `INTRANET` (internal network) and `INTERNET` (Internet). The selected endpoint must be available.
        * ### Use the response
-       * Pass the bootstrapToken to the external runtime process to complete the onboarding. The tokenFingerprint is used to identify the token and cannot be used as a substitute for the token. cms contains the observability reporting configuration for the corresponding network. Configure it based on the endpoint, workspace, and license key provided in the response.
+       * Pass the `bootstrapToken` to the external runtime process to complete the access. The `tokenFingerprint` is used to identify the token and cannot be used as a substitute for the token. The `cms` field contains the observability reporting configuration for the corresponding network. Configure it based on the endpoint, workspace, and license key provided in the response.
        *
        * @param request CreateExternalAgentBootstrapTokenRequest
        * @return CreateExternalAgentBootstrapTokenResponse
@@ -2747,14 +2747,14 @@ namespace AgentCore20260804
       Models::GetCustomAgentImagePreparationResponse getCustomAgentImagePreparation(const string &workspaceId, const string &preparationId, const Models::GetCustomAgentImagePreparationRequest &request);
 
       /**
-       * @summary Queries the configuration, model source, version processing status, and external runtime status of a managed agent.
+       * @summary Queries the configuration, model source, version processing status, and external running status of a managed agent.
        *
-       * @description Queries the platform configuration, version processing status, and external runtime status of a managed agent to verify access and configuration effectiveness.
-       * ### Configuration processing and runtime status
-       * `latestSpecVersion` and `latestVersionStatus` indicate the latest submitted configuration and its processing status. `status` represents the platform resource status, and `externalAgentStatus` represents the external runtime status. A successful configuration acceptance does not indicate that the external process is connected.
-       * If `modelSource` is `PLATFORM`, the returned model configuration is used. `RUNTIME` indicates that the model is managed by the external environment. `configuredSkills` indicates explicit skill configurations, and `skills` represents the aggregated skill information.
+       * @description Queries the platform configuration, version processing status, and external running status of a managed agent to verify access and configuration application.
+       * ### Configuration processing and running status
+       * latestSpecVersion and latestVersionStatus indicate the latest submitted configuration and its processing status. status represents the platform resource status, and externalAgentStatus represents the external running status. Successful configuration acceptance does not indicate that the external process is connected.
+       * When modelSource is set to PLATFORM, the returned model configuration is used. When it is set to RUNTIME, the model is managed by the external environment. configuredSkills indicates the explicit skill configuration, and skills represents the aggregated skill information.
        * ### External access
-       * After the configuration takes effect, call [GetExternalAgentBootstrapOptions](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions) to query available networks, and then call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain access information. If the agent does not exist, has been deleted, or does not belong to the workspace, a resource not found error is returned.
+       * After the configuration takes effect, call [GetExternalAgentBootstrapOptions](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions) to query available networks, and then call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain access information. A resource not found error is returned if the agent does not exist, has been deleted, or does not belong to the workspace.
        *
        * @param request GetExternalAgentRequest
        * @param headers map
@@ -2764,14 +2764,14 @@ namespace AgentCore20260804
       Models::GetExternalAgentResponse getExternalAgentWithOptions(const string &workspaceId, const string &agentId, const Models::GetExternalAgentRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the configuration, model source, version processing status, and external runtime status of a managed agent.
+       * @summary Queries the configuration, model source, version processing status, and external running status of a managed agent.
        *
-       * @description Queries the platform configuration, version processing status, and external runtime status of a managed agent to verify access and configuration effectiveness.
-       * ### Configuration processing and runtime status
-       * `latestSpecVersion` and `latestVersionStatus` indicate the latest submitted configuration and its processing status. `status` represents the platform resource status, and `externalAgentStatus` represents the external runtime status. A successful configuration acceptance does not indicate that the external process is connected.
-       * If `modelSource` is `PLATFORM`, the returned model configuration is used. `RUNTIME` indicates that the model is managed by the external environment. `configuredSkills` indicates explicit skill configurations, and `skills` represents the aggregated skill information.
+       * @description Queries the platform configuration, version processing status, and external running status of a managed agent to verify access and configuration application.
+       * ### Configuration processing and running status
+       * latestSpecVersion and latestVersionStatus indicate the latest submitted configuration and its processing status. status represents the platform resource status, and externalAgentStatus represents the external running status. Successful configuration acceptance does not indicate that the external process is connected.
+       * When modelSource is set to PLATFORM, the returned model configuration is used. When it is set to RUNTIME, the model is managed by the external environment. configuredSkills indicates the explicit skill configuration, and skills represents the aggregated skill information.
        * ### External access
-       * After the configuration takes effect, call [GetExternalAgentBootstrapOptions](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions) to query available networks, and then call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain access information. If the agent does not exist, has been deleted, or does not belong to the workspace, a resource not found error is returned.
+       * After the configuration takes effect, call [GetExternalAgentBootstrapOptions](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions) to query available networks, and then call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain access information. A resource not found error is returned if the agent does not exist, has been deleted, or does not belong to the workspace.
        *
        * @param request GetExternalAgentRequest
        * @return GetExternalAgentResponse
@@ -2779,13 +2779,13 @@ namespace AgentCore20260804
       Models::GetExternalAgentResponse getExternalAgent(const string &workspaceId, const string &agentId, const Models::GetExternalAgentRequest &request);
 
       /**
-       * @summary Queries the available internal and public network access options for a managed agent.
+       * @summary Queries the available internal network and Internet access options for a managed agent.
        *
-       * @description Queries the available public and internal network access methods for a managed agent to select the network used for subsequent connections.
+       * @description Queries the available Internet and internal network access methods for a managed agent to help you select the network for subsequent connections.
        * ### Prerequisites
-       * The managed agent must be in the running state, and the latest desired configuration must be applied. If the configuration is still being created, updated, or not fully applied, query the status first by calling [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent).
+       * The managed agent must be in the running state, and the latest desired configuration must be applied. If the configuration is still being created, updated, or not fully applied, call [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent) first.
        * ### Select an access network
-       * In the response, the networkType in networkOptions is INTRANET or INTERNET, and available indicates whether the corresponding access endpoint is available. Select a network with available set to true and call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain the corresponding access information.
+       * In the response, the networkType in networkOptions is INTRANET or INTERNET, and available indicates whether the corresponding access endpoint is available. Select a network where available is set to true and call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain the corresponding access information.
        *
        * @param request GetExternalAgentBootstrapOptionsRequest
        * @param headers map
@@ -2795,13 +2795,13 @@ namespace AgentCore20260804
       Models::GetExternalAgentBootstrapOptionsResponse getExternalAgentBootstrapOptionsWithOptions(const string &workspaceId, const string &agentId, const Models::GetExternalAgentBootstrapOptionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the available internal and public network access options for a managed agent.
+       * @summary Queries the available internal network and Internet access options for a managed agent.
        *
-       * @description Queries the available public and internal network access methods for a managed agent to select the network used for subsequent connections.
+       * @description Queries the available Internet and internal network access methods for a managed agent to help you select the network for subsequent connections.
        * ### Prerequisites
-       * The managed agent must be in the running state, and the latest desired configuration must be applied. If the configuration is still being created, updated, or not fully applied, query the status first by calling [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent).
+       * The managed agent must be in the running state, and the latest desired configuration must be applied. If the configuration is still being created, updated, or not fully applied, call [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent) first.
        * ### Select an access network
-       * In the response, the networkType in networkOptions is INTRANET or INTERNET, and available indicates whether the corresponding access endpoint is available. Select a network with available set to true and call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain the corresponding access information.
+       * In the response, the networkType in networkOptions is INTRANET or INTERNET, and available indicates whether the corresponding access endpoint is available. Select a network where available is set to true and call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain the corresponding access information.
        *
        * @param request GetExternalAgentBootstrapOptionsRequest
        * @return GetExternalAgentBootstrapOptionsResponse
@@ -4067,13 +4067,13 @@ namespace AgentCore20260804
       Models::ListEventsResponse listEvents(const string &workspaceId, const string &memoryStoreName, const Models::ListEventsRequest &request);
 
       /**
-       * @summary Performs a paging query for the identity, configuration version, and status summary of managed agents in a workspace.
+       * @summary Queries the identity, configuration versions, and status summary of managed agents in a workspace by using paging.
        *
-       * @description Performs a paging query for the identity, configuration version, and status summary of managed agents in a workspace.
-       * ### Paging query
+       * @description Queries the identity, configuration versions, and status summary of managed agents in a workspace by using paging.
+       * ### Paging
        * If `maxResults` is omitted or set to `0`, the default value is 20, and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token returned in the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages are available.
        * ### Response content
-       * This operation returns the summary of managed agents. You can query the complete models, instructions, tools, skills, and accessed state by calling [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent).
+       * This operation returns the summary of managed agents. To query the complete models, instructions, tools, skills, and accessed state, call [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent).
        *
        * @param request ListExternalAgentsRequest
        * @param headers map
@@ -4083,13 +4083,13 @@ namespace AgentCore20260804
       Models::ListExternalAgentsResponse listExternalAgentsWithOptions(const string &workspaceId, const Models::ListExternalAgentsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paging query for the identity, configuration version, and status summary of managed agents in a workspace.
+       * @summary Queries the identity, configuration versions, and status summary of managed agents in a workspace by using paging.
        *
-       * @description Performs a paging query for the identity, configuration version, and status summary of managed agents in a workspace.
-       * ### Paging query
+       * @description Queries the identity, configuration versions, and status summary of managed agents in a workspace by using paging.
+       * ### Paging
        * If `maxResults` is omitted or set to `0`, the default value is 20, and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token returned in the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages are available.
        * ### Response content
-       * This operation returns the summary of managed agents. You can query the complete models, instructions, tools, skills, and accessed state by calling [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent).
+       * This operation returns the summary of managed agents. To query the complete models, instructions, tools, skills, and accessed state, call [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent).
        *
        * @param request ListExternalAgentsRequest
        * @return ListExternalAgentsResponse
@@ -4097,23 +4097,23 @@ namespace AgentCore20260804
       Models::ListExternalAgentsResponse listExternalAgents(const string &workspaceId, const Models::ListExternalAgentsRequest &request);
 
       /**
-       * @summary Performs a paged query on the departments of an identity provider by using paging.
+       * @summary Performs a paging query on the departments of an identity provider.
        *
-       * @description Performs a paged query on the list of DingTalk or Lark departments by parent department by using paging. This is used when selecting or adjusting the user synchronization scope.
-       * ### Before you begin
-       * The workspace is bound to a DingTalk or Lark identity provider, and the user pool, application credentials, and address book read authorization are ready.
+       * @description Performs a paging query on a list of DingTalk or Lark departments by parent department and paging. This is used when selecting or adjusting the user synchronization scope.
+       * ### Prerequisites
+       * The workspace is bound to a DingTalk or Lark identity provider, and the user pool, application credentials, and contacts read authorization are configured.
        * ### Query methods
-       * - Omit parentDepartmentId to query the root level. Pass a department ID to query its direct child departments.
-       * - hasChildren indicates whether a department can be expanded. After expanding, use the department ID to query the next level.
-       * - nextToken is used to continue reading the next page under the same parent department. An empty string indicates that there are no more pages.
+       * - Omit `parentDepartmentId` to query the root level. Pass a department ID to query its direct child departments.
+       * - `hasChildren` indicates whether the department can be expanded. After expansion, use the ID of this department to query the next level.
+       * - `nextToken` is used to continue reading the next page under the same parent department. An empty string indicates that there are no subsequent pages.
        * ### Total count and pagination
-       * This operation does not calculate the total number of departments. Currently, totalCount returns JSON null, which does not mean the number of departments is 0. Whether to continue pagination depends on nextToken.
+       * This operation does not calculate the total number of departments. Currently, `totalCount` returns JSON `null`, which does not mean the number of departments is 0. Use `nextToken` to determine whether to continue pagination.
        * ### Request example
        * ```http
        * GET /workspaces/{workspaceId}/identity-providers/{identityProviderType}/departments?maxResults=50
        * ```
        * ### Response example
-       * The following shows the response structure for an empty directory page. totalCount retains the null value actually returned by the operation.
+       * The following shows the response structure of an empty directory page. `totalCount` retains the `null` value actually returned by the operation.
        * ```json
        * {
        *   "requestId": "01234567-89AB-CDEF-0123-456789ABCDEF",
@@ -4128,7 +4128,7 @@ namespace AgentCore20260804
        * }
        * ```
        * ### What to do next
-       * After selecting the departments to synchronize, save the synchronization scope by calling [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider), and then call [CreateIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob) to initiate synchronization as needed.
+       * After selecting the departments to be synchronized, save the synchronization scope by calling [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider), and then call [CreateIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob) to initiate synchronization as needed.
        *
        * @param request ListIdentityProviderDepartmentsRequest
        * @param headers map
@@ -4138,23 +4138,23 @@ namespace AgentCore20260804
       Models::ListIdentityProviderDepartmentsResponse listIdentityProviderDepartmentsWithOptions(const string &workspaceId, const string &identityProviderType, const Models::ListIdentityProviderDepartmentsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paged query on the departments of an identity provider by using paging.
+       * @summary Performs a paging query on the departments of an identity provider.
        *
-       * @description Performs a paged query on the list of DingTalk or Lark departments by parent department by using paging. This is used when selecting or adjusting the user synchronization scope.
-       * ### Before you begin
-       * The workspace is bound to a DingTalk or Lark identity provider, and the user pool, application credentials, and address book read authorization are ready.
+       * @description Performs a paging query on a list of DingTalk or Lark departments by parent department and paging. This is used when selecting or adjusting the user synchronization scope.
+       * ### Prerequisites
+       * The workspace is bound to a DingTalk or Lark identity provider, and the user pool, application credentials, and contacts read authorization are configured.
        * ### Query methods
-       * - Omit parentDepartmentId to query the root level. Pass a department ID to query its direct child departments.
-       * - hasChildren indicates whether a department can be expanded. After expanding, use the department ID to query the next level.
-       * - nextToken is used to continue reading the next page under the same parent department. An empty string indicates that there are no more pages.
+       * - Omit `parentDepartmentId` to query the root level. Pass a department ID to query its direct child departments.
+       * - `hasChildren` indicates whether the department can be expanded. After expansion, use the ID of this department to query the next level.
+       * - `nextToken` is used to continue reading the next page under the same parent department. An empty string indicates that there are no subsequent pages.
        * ### Total count and pagination
-       * This operation does not calculate the total number of departments. Currently, totalCount returns JSON null, which does not mean the number of departments is 0. Whether to continue pagination depends on nextToken.
+       * This operation does not calculate the total number of departments. Currently, `totalCount` returns JSON `null`, which does not mean the number of departments is 0. Use `nextToken` to determine whether to continue pagination.
        * ### Request example
        * ```http
        * GET /workspaces/{workspaceId}/identity-providers/{identityProviderType}/departments?maxResults=50
        * ```
        * ### Response example
-       * The following shows the response structure for an empty directory page. totalCount retains the null value actually returned by the operation.
+       * The following shows the response structure of an empty directory page. `totalCount` retains the `null` value actually returned by the operation.
        * ```json
        * {
        *   "requestId": "01234567-89AB-CDEF-0123-456789ABCDEF",
@@ -4169,7 +4169,7 @@ namespace AgentCore20260804
        * }
        * ```
        * ### What to do next
-       * After selecting the departments to synchronize, save the synchronization scope by calling [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider), and then call [CreateIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob) to initiate synchronization as needed.
+       * After selecting the departments to be synchronized, save the synchronization scope by calling [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider), and then call [CreateIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob) to initiate synchronization as needed.
        *
        * @param request ListIdentityProviderDepartmentsRequest
        * @return ListIdentityProviderDepartmentsResponse
@@ -4435,9 +4435,9 @@ namespace AgentCore20260804
       Models::ListMcpsResponse listMcps(const string &workspaceId, const Models::ListMcpsRequest &request);
 
       /**
-       * @summary Performs a paged query on memories in a memory store. Supports paging and filtering by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are excluded from filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.
+       * @summary Performs a paging query for memories in a memory store. You can filter memories by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are not used for filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.
        *
-       * @description Performs a paged query on long-term memory. Supports paging and filtering by `UserId`, `AgentId`, and `SessionId`.
+       * @description Performs a paging query for memories in a memory store. You can filter memories by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are not used for filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.
        *
        * @param request ListMemoriesRequest
        * @param headers map
@@ -4447,9 +4447,9 @@ namespace AgentCore20260804
       Models::ListMemoriesResponse listMemoriesWithOptions(const string &workspaceId, const string &memoryStoreName, const Models::ListMemoriesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paged query on memories in a memory store. Supports paging and filtering by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are excluded from filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.
+       * @summary Performs a paging query for memories in a memory store. You can filter memories by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are not used for filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.
        *
-       * @description Performs a paged query on long-term memory. Supports paging and filtering by `UserId`, `AgentId`, and `SessionId`.
+       * @description Performs a paging query for memories in a memory store. You can filter memories by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are not used for filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.
        *
        * @param request ListMemoriesRequest
        * @return ListMemoriesResponse
@@ -4503,9 +4503,9 @@ namespace AgentCore20260804
       Models::ListMemorySessionMessagesResponse listMemorySessionMessages(const string &workspaceId, const string &memoryStoreName, const Models::ListMemorySessionMessagesRequest &request);
 
       /**
-       * @summary Performs a paging query of sessions in a memory store. You can filter the sessions by user, team, or agent. Unspecified dimensions are not used for filtering.
+       * @summary Queries sessions in a memory store by using paging. You can filter sessions by user, team, or agent. Unspecified dimensions are not used for filtering.
        *
-       * @description Performs a paging query of source sessions in a long-term memory store (MemoryStore). You can filter the sessions by UserId and AgentId.
+       * @description Queries sessions in a memory store by using paging. You can filter sessions by user, team, or agent. Unspecified dimensions are not used for filtering.
        *
        * @param request ListMemorySessionsRequest
        * @param headers map
@@ -4515,9 +4515,9 @@ namespace AgentCore20260804
       Models::ListMemorySessionsResponse listMemorySessionsWithOptions(const string &workspaceId, const string &memoryStoreName, const Models::ListMemorySessionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paging query of sessions in a memory store. You can filter the sessions by user, team, or agent. Unspecified dimensions are not used for filtering.
+       * @summary Queries sessions in a memory store by using paging. You can filter sessions by user, team, or agent. Unspecified dimensions are not used for filtering.
        *
-       * @description Performs a paging query of source sessions in a long-term memory store (MemoryStore). You can filter the sessions by UserId and AgentId.
+       * @description Queries sessions in a memory store by using paging. You can filter sessions by user, team, or agent. Unspecified dimensions are not used for filtering.
        *
        * @param request ListMemorySessionsRequest
        * @return ListMemorySessionsResponse
@@ -5767,13 +5767,13 @@ namespace AgentCore20260804
       /**
        * @summary Updates the model source, instructions, tools, and skills of a managed agent, and processes the configuration asynchronously.
        *
-       * @description Updates the model, instruction, tool, or skill configurations saved on the platform for a managed agent to adjust its capability configurations after integration.
+       * @description Updates the model, instruction, tool, or skill configurations saved on the platform side for a managed agent to adjust its capability configurations after onboarding.
        * ### Update rules
-       * Provide at least one updatable field. Omitted top-level fields retain their original configurations. You can set description=null to clear the description. The tools and skills fields are replaced in their entirety upon submission. You must include the items that you want to retain. Pass [] to clear the corresponding explicit list.
-       * ### Switch model sources
-       * - To switch to PLATFORM, provide modelSource=PLATFORM and a valid model configuration, including the model connection ID and model name.
-       * - To switch to RUNTIME, update the Settings to modelSource=RUNTIME and do not commit the platform model. The original platform model configuration is removed when the source is switched.
-       * When a template is used, configurations that belong to the template, such as instructions, are read from the template. A successful update indicates that the request is accepted. Invoke [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent) to query the configuration version and external accessed state. The clientToken parameter does not provide idempotence guarantees at this time.
+       * Provide at least one updatable field. Omitted top-level fields retain their original configurations. You can set description=null to clear the description. The tools and skills fields are replaced in their entirety upon submission. You must include the items that need to be retained. Pass [] to clear the corresponding explicit list.
+       * ### Switch model source
+       * - To switch to `PLATFORM`, provide `modelSource=PLATFORM` and a valid `model` configuration that includes the model connection ID and model name.
+       * - To switch to `RUNTIME`, set the Settings to `modelSource=RUNTIME` and do not commit the platform `model`. The original platform model configuration is removed upon the source switch.
+       * When a template is used, configurations associated with the template, such as instructions, are read from the template. A successful update indicates that the request is accepted. Invoke [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent) to query the configuration version and external accessed state. The `clientToken` parameter does not currently provide idempotency guarantees.
        *
        * @param tmpReq UpdateExternalAgentRequest
        * @param headers map
@@ -5785,13 +5785,13 @@ namespace AgentCore20260804
       /**
        * @summary Updates the model source, instructions, tools, and skills of a managed agent, and processes the configuration asynchronously.
        *
-       * @description Updates the model, instruction, tool, or skill configurations saved on the platform for a managed agent to adjust its capability configurations after integration.
+       * @description Updates the model, instruction, tool, or skill configurations saved on the platform side for a managed agent to adjust its capability configurations after onboarding.
        * ### Update rules
-       * Provide at least one updatable field. Omitted top-level fields retain their original configurations. You can set description=null to clear the description. The tools and skills fields are replaced in their entirety upon submission. You must include the items that you want to retain. Pass [] to clear the corresponding explicit list.
-       * ### Switch model sources
-       * - To switch to PLATFORM, provide modelSource=PLATFORM and a valid model configuration, including the model connection ID and model name.
-       * - To switch to RUNTIME, update the Settings to modelSource=RUNTIME and do not commit the platform model. The original platform model configuration is removed when the source is switched.
-       * When a template is used, configurations that belong to the template, such as instructions, are read from the template. A successful update indicates that the request is accepted. Invoke [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent) to query the configuration version and external accessed state. The clientToken parameter does not provide idempotence guarantees at this time.
+       * Provide at least one updatable field. Omitted top-level fields retain their original configurations. You can set description=null to clear the description. The tools and skills fields are replaced in their entirety upon submission. You must include the items that need to be retained. Pass [] to clear the corresponding explicit list.
+       * ### Switch model source
+       * - To switch to `PLATFORM`, provide `modelSource=PLATFORM` and a valid `model` configuration that includes the model connection ID and model name.
+       * - To switch to `RUNTIME`, set the Settings to `modelSource=RUNTIME` and do not commit the platform `model`. The original platform model configuration is removed upon the source switch.
+       * When a template is used, configurations associated with the template, such as instructions, are read from the template. A successful update indicates that the request is accepted. Invoke [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent) to query the configuration version and external accessed state. The `clientToken` parameter does not currently provide idempotency guarantees.
        *
        * @param request UpdateExternalAgentRequest
        * @return UpdateExternalAgentResponse

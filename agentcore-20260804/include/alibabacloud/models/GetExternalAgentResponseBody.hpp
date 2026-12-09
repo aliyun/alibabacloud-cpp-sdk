@@ -43,6 +43,8 @@ namespace Models
     class Data : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
+        DARABONBA_PTR_TO_JSON(adoptRuntime, adoptRuntime_);
+        DARABONBA_PTR_TO_JSON(adoptionMode, adoptionMode_);
         DARABONBA_PTR_TO_JSON(agentId, agentId_);
         DARABONBA_PTR_TO_JSON(configuredSkills, configuredSkills_);
         DARABONBA_PTR_TO_JSON(createMode, createMode_);
@@ -57,6 +59,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(model, model_);
         DARABONBA_PTR_TO_JSON(modelSource, modelSource_);
         DARABONBA_PTR_TO_JSON(name, name_);
+        DARABONBA_PTR_TO_JSON(operatingSystem, operatingSystem_);
         DARABONBA_PTR_TO_JSON(regionId, regionId_);
         DARABONBA_PTR_TO_JSON(runtime, runtime_);
         DARABONBA_PTR_TO_JSON(skills, skills_);
@@ -67,6 +70,8 @@ namespace Models
         DARABONBA_PTR_TO_JSON(workspaceId, workspaceId_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
+        DARABONBA_PTR_FROM_JSON(adoptRuntime, adoptRuntime_);
+        DARABONBA_PTR_FROM_JSON(adoptionMode, adoptionMode_);
         DARABONBA_PTR_FROM_JSON(agentId, agentId_);
         DARABONBA_PTR_FROM_JSON(configuredSkills, configuredSkills_);
         DARABONBA_PTR_FROM_JSON(createMode, createMode_);
@@ -81,6 +86,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(model, model_);
         DARABONBA_PTR_FROM_JSON(modelSource, modelSource_);
         DARABONBA_PTR_FROM_JSON(name, name_);
+        DARABONBA_PTR_FROM_JSON(operatingSystem, operatingSystem_);
         DARABONBA_PTR_FROM_JSON(regionId, regionId_);
         DARABONBA_PTR_FROM_JSON(runtime, runtime_);
         DARABONBA_PTR_FROM_JSON(skills, skills_);
@@ -143,7 +149,7 @@ namespace Models
         // 
         // This parameter is required.
         shared_ptr<string> name_ {};
-        // The tool type. Valid values: MCP (MCP tool).
+        // The tool type. Valid values: MCP.
         // 
         // This parameter is required.
         shared_ptr<string> type_ {};
@@ -300,9 +306,9 @@ namespace Models
 
 
         protected:
-          // The version selector type. A value of LABEL indicates selection by label, and a value of VERSION indicates selection by specific version.
+          // The type of the version selector.
           shared_ptr<string> type_ {};
-          // The value of the selector. If the type is LABEL, the value is a label name such as latest. If the type is VERSION, the value is a specific version number.
+          // The value of the version selector. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.
           shared_ptr<string> value_ {};
         };
 
@@ -361,19 +367,19 @@ namespace Models
 
 
       protected:
-        // The version applied at runtime. This field is read-only.
+        // The effective version at runtime. This field is read-only.
         shared_ptr<string> appliedVersion_ {};
-        // Indicates whether the skill is from a fixed template. This field is read-only. Items from a template cannot be removed.
+        // Indicates whether the skill originates from a fixed template. This field is read-only. Items from templates cannot be removed.
         shared_ptr<bool> fromTemplate_ {};
         // The skill name.
         shared_ptr<string> name_ {};
         // The current target version. This field is read-only.
         shared_ptr<string> resolvedVersion_ {};
-        // The skill source type. Valid values: REFERENCE (references AI Registry assets) and STATIC (statically provided with the deployment artifact).
+        // The skill source type. REFERENCE indicates referencing AI Registry assets. STATIC indicates static provision with the package. Valid values: REFERENCE and STATIC.
         shared_ptr<string> sourceType_ {};
         // The current target version for compatibility with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.
         shared_ptr<string> version_ {};
-        // The skill reference version selector, which supports LABEL and VERSION. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+        // The version selector referenced by the skill. Supports LABEL for tags and VERSION for specific versions. Defaults to LABEL/latest when omitted. Selectors are not provided for STATIC sources.
         shared_ptr<Skills::VersionSelector> versionSelector_ {};
       };
 
@@ -490,7 +496,7 @@ namespace Models
           shared_ptr<string> limitType_ {};
           // Indicates whether the quota is exceeded in the current cycle. This field is read-only and returned by the backend.
           shared_ptr<bool> overLimit_ {};
-          // The quota statistical period. A value of day indicates daily statistics, and a value of month indicates monthly statistics.
+          // The quota statistical period. Valid values: day and month.
           shared_ptr<string> periodType_ {};
           // The gateway quota rule status. This field is read-only and returned by the backend.
           shared_ptr<string> ruleStatus_ {};
@@ -530,7 +536,7 @@ namespace Models
         shared_ptr<string> modelConnectionId_ {};
         // The upstream model name.
         shared_ptr<string> modelName_ {};
-        // The model token quota configuration and usage status in the current cycle. This field is empty if no quota is configured.
+        // The model token quota configuration and the quota usage status in the current cycle. This field is empty if no quota is configured.
         shared_ptr<Model::Quota> quota_ {};
       };
 
@@ -599,14 +605,11 @@ namespace Models
 
 
       protected:
-        // The heartbeat status. ONLINE indicates that the most recent heartbeat did not exceed the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values:
-        // - ONLINE: Online.
-        // - STALE: Heartbeat expired.
-        // - UNKNOWN: Unknown.
+        // The heartbeat status. ONLINE indicates that the latest heartbeat is within the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values: ONLINE, STALE, and UNKNOWN.
         shared_ptr<string> heartbeatStatus_ {};
         // The time when the managed agent was last active, in RFC 3339 format.
         shared_ptr<string> lastActiveAt_ {};
-        // The time of the most recent heartbeat from the managed agent, in RFC 3339 format.
+        // The time of the last heartbeat from the managed agent, in RFC 3339 format.
         shared_ptr<string> lastHeartbeat_ {};
         // The local IP address reported by the managed agent.
         shared_ptr<string> localIP_ {};
@@ -661,7 +664,7 @@ namespace Models
 
 
         protected:
-          // Required when passing a credential reference item. This field is validated by the backend.
+          // Required when a credential reference item is passed. Validated by the backend.
           shared_ptr<string> credentialId_ {};
         };
 
@@ -676,7 +679,7 @@ namespace Models
 
 
       protected:
-        // The list of credential references. You must explicitly provide this list when passing the environment object, and it cannot be null. The list is replaced as a whole. If you do not pass the environment object during an update, the original bindings are retained. If you pass an empty list or set environment to null, the bindings are cleared. Pass only the credential ID, not the actual secret.
+        // This list must be explicitly provided when the environment object is passed and cannot be null. The entire list is replaced during updates. If the environment object is omitted during an update, the original bindings are retained. If an empty list is passed or the environment object is null, the bindings are cleared. Only the credential ID is passed, not the actual secret.
         shared_ptr<vector<Environment::CredentialReferences>> credentialReferences_ {};
       };
 
@@ -743,9 +746,9 @@ namespace Models
 
 
         protected:
-          // The version selector type. A value of LABEL indicates selection by label, and a value of VERSION indicates selection by specific version.
+          // The type of the version selector.
           shared_ptr<string> type_ {};
-          // The value of the selector. If the type is LABEL, the value is a label name such as latest. If the type is VERSION, the value is a specific version number.
+          // The value of the version selector. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.
           shared_ptr<string> value_ {};
         };
 
@@ -786,20 +789,34 @@ namespace Models
         // 
         // This parameter is required.
         shared_ptr<string> name_ {};
-        // The skill source type. Valid values: REFERENCE (references AI Registry assets) and STATIC (statically provided with the deployment artifact).
+        // The skill source type. REFERENCE indicates referencing AI Registry assets. STATIC indicates static provision with the package. Valid values: REFERENCE and STATIC.
         shared_ptr<string> sourceType_ {};
-        // The version. This is a legacy compatibility field. For new requests, use sourceType and versionSelector.
+        // A legacy compatibility field. For new requests, use sourceType and versionSelector.
         shared_ptr<string> version_ {};
-        // The skill reference version selector, which supports LABEL and VERSION. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+        // The version selector referenced by the skill. Supports LABEL for tags and VERSION for specific versions. Defaults to LABEL/latest when omitted. Selectors are not provided for STATIC sources.
         shared_ptr<ConfiguredSkills::VersionSelector> versionSelector_ {};
       };
 
-      virtual bool empty() const override { return this->agentId_ == nullptr
-        && this->configuredSkills_ == nullptr && this->createMode_ == nullptr && this->createdAt_ == nullptr && this->deployType_ == nullptr && this->description_ == nullptr
-        && this->environment_ == nullptr && this->externalAgentStatus_ == nullptr && this->instruction_ == nullptr && this->latestSpecVersion_ == nullptr && this->latestVersionStatus_ == nullptr
-        && this->model_ == nullptr && this->modelSource_ == nullptr && this->name_ == nullptr && this->regionId_ == nullptr && this->runtime_ == nullptr
-        && this->skills_ == nullptr && this->status_ == nullptr && this->template_ == nullptr && this->tools_ == nullptr && this->updatedAt_ == nullptr
-        && this->workspaceId_ == nullptr; };
+      virtual bool empty() const override { return this->adoptRuntime_ == nullptr
+        && this->adoptionMode_ == nullptr && this->agentId_ == nullptr && this->configuredSkills_ == nullptr && this->createMode_ == nullptr && this->createdAt_ == nullptr
+        && this->deployType_ == nullptr && this->description_ == nullptr && this->environment_ == nullptr && this->externalAgentStatus_ == nullptr && this->instruction_ == nullptr
+        && this->latestSpecVersion_ == nullptr && this->latestVersionStatus_ == nullptr && this->model_ == nullptr && this->modelSource_ == nullptr && this->name_ == nullptr
+        && this->operatingSystem_ == nullptr && this->regionId_ == nullptr && this->runtime_ == nullptr && this->skills_ == nullptr && this->status_ == nullptr
+        && this->template_ == nullptr && this->tools_ == nullptr && this->updatedAt_ == nullptr && this->workspaceId_ == nullptr; };
+      // adoptRuntime Field Functions 
+      bool hasAdoptRuntime() const { return this->adoptRuntime_ != nullptr;};
+      void deleteAdoptRuntime() { this->adoptRuntime_ = nullptr;};
+      inline string getAdoptRuntime() const { DARABONBA_PTR_GET_DEFAULT(adoptRuntime_, "") };
+      inline Data& setAdoptRuntime(string adoptRuntime) { DARABONBA_PTR_SET_VALUE(adoptRuntime_, adoptRuntime) };
+
+
+      // adoptionMode Field Functions 
+      bool hasAdoptionMode() const { return this->adoptionMode_ != nullptr;};
+      void deleteAdoptionMode() { this->adoptionMode_ = nullptr;};
+      inline string getAdoptionMode() const { DARABONBA_PTR_GET_DEFAULT(adoptionMode_, "") };
+      inline Data& setAdoptionMode(string adoptionMode) { DARABONBA_PTR_SET_VALUE(adoptionMode_, adoptionMode) };
+
+
       // agentId Field Functions 
       bool hasAgentId() const { return this->agentId_ != nullptr;};
       void deleteAgentId() { this->agentId_ = nullptr;};
@@ -906,6 +923,13 @@ namespace Models
       inline Data& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
 
 
+      // operatingSystem Field Functions 
+      bool hasOperatingSystem() const { return this->operatingSystem_ != nullptr;};
+      void deleteOperatingSystem() { this->operatingSystem_ = nullptr;};
+      inline string getOperatingSystem() const { DARABONBA_PTR_GET_DEFAULT(operatingSystem_, "") };
+      inline Data& setOperatingSystem(string operatingSystem) { DARABONBA_PTR_SET_VALUE(operatingSystem_, operatingSystem) };
+
+
       // regionId Field Functions 
       bool hasRegionId() const { return this->regionId_ != nullptr;};
       void deleteRegionId() { this->regionId_ = nullptr;};
@@ -969,6 +993,10 @@ namespace Models
 
 
     protected:
+      // The runtime selected during adoption. This field may be omitted in historical records.
+      shared_ptr<string> adoptRuntime_ {};
+      // The adoption mode, which is determined by the server. Valid values: CONNECTED and COLLECTION_ONLY.
+      shared_ptr<string> adoptionMode_ {};
       // The managed agent ID.
       shared_ptr<string> agentId_ {};
       // The explicitly configured skills.
@@ -989,21 +1017,23 @@ namespace Models
       shared_ptr<string> instruction_ {};
       // The latest specification version number.
       shared_ptr<int64_t> latestSpecVersion_ {};
-      // The processing status of the latest specification version. Valid values: pending (pending), processing (processing), waiting_retry (waiting for retry), succeeded (succeeded), failed (failed), and superseded (superseded by a new version).
+      // The processing status of the latest specification version. Valid values: pending, processing, waiting_retry, succeeded, failed, and superseded.
       shared_ptr<string> latestVersionStatus_ {};
       // The model configuration. This parameter is available only when modelSource is set to PLATFORM.
       shared_ptr<Data::Model> model_ {};
-      // The source of the model configuration. A value of PLATFORM indicates that the platform parses and delivers the model configuration. A value of RUNTIME indicates that the external runtime manages the model, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
+      // The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model independently, and the model parameter cannot be passed at the same time. Valid values: PLATFORM and RUNTIME.
       shared_ptr<string> modelSource_ {};
       // The name of the managed agent.
       shared_ptr<string> name_ {};
+      // The managed operating system, such as linux-macos or windows. This field may be omitted in historical records.
+      shared_ptr<string> operatingSystem_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
       // The runtime type reported by the managed agent.
       shared_ptr<string> runtime_ {};
       // The list of skill configurations.
       shared_ptr<vector<Data::Skills>> skills_ {};
-      // The status of the managed agent. Valid values: Creating (creating), Running (running), Failed (failed), Updating (updating), Deleting (deleting), and Deleted (deleted).
+      // The status of the managed agent. Valid values: Creating, Running, Failed, Updating, Deleting, and Deleted.
       shared_ptr<string> status_ {};
       // The agent template configuration.
       shared_ptr<Data::Template> template_ {};
@@ -1062,13 +1092,13 @@ namespace Models
 
 
   protected:
-    // The business status code. A value of SUCCESS indicates success.
+    // The business status code. The value is SUCCESS for a successful request.
     shared_ptr<string> code_ {};
     // The details of the managed agent.
     shared_ptr<GetExternalAgentResponseBody::Data> data_ {};
-    // The HTTP status code. A value of 200 indicates success.
+    // The HTTP status code. The value is 200 for a successful request.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The message about the request processing result.
+    // The request processing result message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

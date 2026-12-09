@@ -130,30 +130,27 @@ namespace Models
 
 
   protected:
-    // The agent ID. If not specified, all agents are matched. The length is limited to 1 to 128 UTF-8 bytes. The value cannot contain a forward slash (/) or an asterisk (*).
+    // The agent ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.
     shared_ptr<string> agentId_ {};
-    // The maximum number of records per page. Default value: 50. Valid values: 1 to 100.
+    // The maximum number of records to return per page. Default value: 50. Valid values: 1 to 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next page.
+    // The token for the next page. Omit this parameter for the first query. To query the next page, use the value returned in the previous response and keep other filtering conditions unchanged.
     shared_ptr<string> nextToken_ {};
-    // The session ID. If not specified, all sessions are matched. The length is limited to 1 to 128 UTF-8 bytes. The value cannot contain a forward slash (/) or an asterisk (*).
+    // The session ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.
     shared_ptr<string> sessionId_ {};
-    // The source of the memory. Valid values:
-    // - session_extraction: Extracted from session events.
-    // - content_extraction: Extracted from text or messages.
-    // - direct: Written directly.
+    // The memory source used for filtering. Valid values: session_extraction, content_extraction, and direct.
     shared_ptr<string> source_ {};
-    // The business team ID defined by the caller.
+    // The business team ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.
     shared_ptr<string> teamId_ {};
-    // The memory content types. Specify the value as a JSON array string, such as ["skill"]. Valid values: semantic, skill, user_profile, and session_summary. If this parameter is omitted or set to [], all types are queried. The value auto is not supported. Keep the filter conditions consistent when you retrieve subsequent pages.
+    // The memory types used for filtering, passed as a JSON array string. Valid values: semantic, skill, user_profile, and session_summary. If this parameter is omitted or set to [], no filtering by type is applied.
     shared_ptr<string> types_ {};
-    // The start time for filtering by update time. The time must be in RFC 3339 format with a time zone.
+    // The start time for filtering by update time, in RFC 3339 format with a time zone.
     shared_ptr<string> updatedAtFrom_ {};
-    // The end time for filtering by update time. The time must be in RFC 3339 format with a time zone.
+    // The end time for filtering by update time, in RFC 3339 format with a time zone.
     shared_ptr<string> updatedAtTo_ {};
-    // The user ID. If not specified, all users are matched. The length is limited to 1 to 128 UTF-8 bytes. The value cannot contain a forward slash (/) or an asterisk (*).
+    // The business user ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.
     shared_ptr<string> userId_ {};
-    // Specifies whether the memory is valid. Default value: true. If this parameter is omitted, only valid records are returned. If set to false, revoked records are returned.
+    // Specifies whether the memory is valid. A value of false indicates that the memory is revoked and is excluded from valid memory retrieval.
     shared_ptr<bool> valid_ {};
   };
 
