@@ -75,10 +75,15 @@ namespace Models
 
 
   protected:
+    // The result code. A value of 200 indicates success, and other values indicate failure. You can use this code to determine the cause of the failure.
     shared_ptr<string> code_ {};
+    // The configuration ID returned after the configuration is successfully created.
     shared_ptr<string> data_ {};
+    // The error details returned when the request fails, or "successful" when the request succeeds.
     shared_ptr<string> message_ {};
+    // Id of the request
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request is successful. A value of true indicates success, and a value of false or null indicates failure.
     shared_ptr<bool> success_ {};
   };
 

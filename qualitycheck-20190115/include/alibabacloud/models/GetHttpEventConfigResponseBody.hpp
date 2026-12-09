@@ -118,9 +118,13 @@ namespace Models
 
 
       protected:
+        // The appeal event.
         shared_ptr<bool> complaintHandledEvent_ {};
+        // The file review event.
         shared_ptr<bool> fileReviewedEvent_ {};
+        // The real-time quality inspection completion event.
         shared_ptr<bool> syncTaskCompleteEvent_ {};
+        // The offline quality inspection completion event.
         shared_ptr<bool> taskCompleteEvent_ {};
       };
 
@@ -157,9 +161,13 @@ namespace Models
 
 
     protected:
+      // The callback URL.
       shared_ptr<string> callbackUrl_ {};
+      // The collection of event subscription switches. Each field in the collection is a Boolean value. A value of true indicates that the corresponding event is subscribed to, and a value of false indicates that the event is not subscribed to.
       shared_ptr<Data::EventConfig> eventConfig_ {};
+      // The callback request method.
       shared_ptr<string> httpMethod_ {};
+      // Specifies whether HTTP callback push is enabled.
       shared_ptr<bool> switchFlag_ {};
     };
 
@@ -203,10 +211,15 @@ namespace Models
 
 
   protected:
+    // The result code. A value of 200 indicates success, and other values indicate failure. You can use this code to determine the cause of the failure.
     shared_ptr<string> code_ {};
+    // The HTTP callback event configuration.
     shared_ptr<GetHttpEventConfigResponseBody::Data> data_ {};
+    // The error details returned when the request fails, or "successful" when the request succeeds.
     shared_ptr<string> message_ {};
+    // Id of the request
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request is successful. A value of true indicates success, and a value of false or null indicates failure.
     shared_ptr<bool> success_ {};
   };
 

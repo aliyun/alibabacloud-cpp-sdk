@@ -549,6 +549,8 @@ namespace Models
           friend void to_json(Darabonba::Json& j, const ManualScoreInfo& obj) { 
             DARABONBA_PTR_TO_JSON(ComplainHistories, complainHistories_);
             DARABONBA_PTR_TO_JSON(Complainable, complainable_);
+            DARABONBA_PTR_TO_JSON(Rid, rid_);
+            DARABONBA_PTR_TO_JSON(RuleName, ruleName_);
             DARABONBA_PTR_TO_JSON(ScoreId, scoreId_);
             DARABONBA_PTR_TO_JSON(ScoreNum, scoreNum_);
             DARABONBA_PTR_TO_JSON(ScoreSubId, scoreSubId_);
@@ -557,6 +559,8 @@ namespace Models
           friend void from_json(const Darabonba::Json& j, ManualScoreInfo& obj) { 
             DARABONBA_PTR_FROM_JSON(ComplainHistories, complainHistories_);
             DARABONBA_PTR_FROM_JSON(Complainable, complainable_);
+            DARABONBA_PTR_FROM_JSON(Rid, rid_);
+            DARABONBA_PTR_FROM_JSON(RuleName, ruleName_);
             DARABONBA_PTR_FROM_JSON(ScoreId, scoreId_);
             DARABONBA_PTR_FROM_JSON(ScoreNum, scoreNum_);
             DARABONBA_PTR_FROM_JSON(ScoreSubId, scoreSubId_);
@@ -679,7 +683,8 @@ namespace Models
           };
 
           virtual bool empty() const override { return this->complainHistories_ == nullptr
-        && this->complainable_ == nullptr && this->scoreId_ == nullptr && this->scoreNum_ == nullptr && this->scoreSubId_ == nullptr && this->scoreSubName_ == nullptr; };
+        && this->complainable_ == nullptr && this->rid_ == nullptr && this->ruleName_ == nullptr && this->scoreId_ == nullptr && this->scoreNum_ == nullptr
+        && this->scoreSubId_ == nullptr && this->scoreSubName_ == nullptr; };
           // complainHistories Field Functions 
           bool hasComplainHistories() const { return this->complainHistories_ != nullptr;};
           void deleteComplainHistories() { this->complainHistories_ = nullptr;};
@@ -694,6 +699,20 @@ namespace Models
           void deleteComplainable() { this->complainable_ = nullptr;};
           inline bool getComplainable() const { DARABONBA_PTR_GET_DEFAULT(complainable_, false) };
           inline ManualScoreInfo& setComplainable(bool complainable) { DARABONBA_PTR_SET_VALUE(complainable_, complainable) };
+
+
+          // rid Field Functions 
+          bool hasRid() const { return this->rid_ != nullptr;};
+          void deleteRid() { this->rid_ = nullptr;};
+          inline int64_t getRid() const { DARABONBA_PTR_GET_DEFAULT(rid_, 0L) };
+          inline ManualScoreInfo& setRid(int64_t rid) { DARABONBA_PTR_SET_VALUE(rid_, rid) };
+
+
+          // ruleName Field Functions 
+          bool hasRuleName() const { return this->ruleName_ != nullptr;};
+          void deleteRuleName() { this->ruleName_ = nullptr;};
+          inline string getRuleName() const { DARABONBA_PTR_GET_DEFAULT(ruleName_, "") };
+          inline ManualScoreInfo& setRuleName(string ruleName) { DARABONBA_PTR_SET_VALUE(ruleName_, ruleName) };
 
 
           // scoreId Field Functions 
@@ -727,6 +746,8 @@ namespace Models
         protected:
           shared_ptr<ManualScoreInfo::ComplainHistories> complainHistories_ {};
           shared_ptr<bool> complainable_ {};
+          shared_ptr<int64_t> rid_ {};
+          shared_ptr<string> ruleName_ {};
           shared_ptr<int64_t> scoreId_ {};
           shared_ptr<int32_t> scoreNum_ {};
           shared_ptr<int64_t> scoreSubId_ {};

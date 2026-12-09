@@ -247,7 +247,7 @@ namespace Qualitycheck20190115
       Models::CreateCheckTypeToSchemeResponse createCheckTypeToScheme(const Models::CreateCheckTypeToSchemeRequest &request);
 
       /**
-       * @summary 创建HTTP回调事件配置
+       * @summary Creates an HTTP callback event configuration.
        *
        * @param request CreateHttpEventConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -256,7 +256,7 @@ namespace Qualitycheck20190115
       Models::CreateHttpEventConfigResponse createHttpEventConfigWithOptions(const Models::CreateHttpEventConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 创建HTTP回调事件配置
+       * @summary Creates an HTTP callback event configuration.
        *
        * @param request CreateHttpEventConfigRequest
        * @return CreateHttpEventConfigResponse
@@ -875,7 +875,7 @@ namespace Qualitycheck20190115
       Models::GetCustomizationConfigListResponse getCustomizationConfigList(const Models::GetCustomizationConfigListRequest &request);
 
       /**
-       * @summary 获取HTTP回调事件配置
+       * @summary Retrieves the HTTP callback event configuration.
        *
        * @param request GetHttpEventConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -884,7 +884,7 @@ namespace Qualitycheck20190115
       Models::GetHttpEventConfigResponse getHttpEventConfigWithOptions(const Models::GetHttpEventConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 获取HTTP回调事件配置
+       * @summary Retrieves the HTTP callback event configuration.
        *
        * @param request GetHttpEventConfigRequest
        * @return GetHttpEventConfigResponse
@@ -943,7 +943,9 @@ namespace Qualitycheck20190115
       Models::GetMiningTaskResultResponse getMiningTaskResult(const Models::GetMiningTaskResultRequest &request);
 
       /**
-       * @summary Retrieve the next file details for manual verification.
+       * @deprecated OpenAPI GetNextResultToVerify is deprecated
+       *
+       * @summary Retrieves the details of the next file for manual verification.
        *
        * @param request GetNextResultToVerifyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -952,7 +954,9 @@ namespace Qualitycheck20190115
       Models::GetNextResultToVerifyResponse getNextResultToVerifyWithOptions(const Models::GetNextResultToVerifyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieve the next file details for manual verification.
+       * @deprecated OpenAPI GetNextResultToVerify is deprecated
+       *
+       * @summary Retrieves the details of the next file for manual verification.
        *
        * @param request GetNextResultToVerifyRequest
        * @return GetNextResultToVerifyResponse
@@ -1726,7 +1730,7 @@ namespace Qualitycheck20190115
       Models::SyncQualityCheckResponse syncQualityCheck(const Models::SyncQualityCheckRequest &request);
 
       /**
-       * @summary 测试HTTP回调事件配置
+       * @summary Tests the HTTP callback event configuration.
        *
        * @param request TestHttpEventConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1735,7 +1739,7 @@ namespace Qualitycheck20190115
       Models::TestHttpEventConfigResponse testHttpEventConfigWithOptions(const Models::TestHttpEventConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 测试HTTP回调事件配置
+       * @summary Tests the HTTP callback event configuration.
        *
        * @param request TestHttpEventConfigRequest
        * @return TestHttpEventConfigResponse
@@ -1815,7 +1819,7 @@ namespace Qualitycheck20190115
       Models::UpdateCheckTypeToSchemeResponse updateCheckTypeToScheme(const Models::UpdateCheckTypeToSchemeRequest &request);
 
       /**
-       * @summary 修改HTTP回调事件配置
+       * @summary Updates the HTTP callback event configuration.
        *
        * @param request UpdateHttpEventConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1824,7 +1828,7 @@ namespace Qualitycheck20190115
       Models::UpdateHttpEventConfigResponse updateHttpEventConfigWithOptions(const Models::UpdateHttpEventConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 修改HTTP回调事件配置
+       * @summary Updates the HTTP callback event configuration.
        *
        * @param request UpdateHttpEventConfigRequest
        * @return UpdateHttpEventConfigResponse

@@ -622,7 +622,7 @@ CreateCheckTypeToSchemeResponse Client::createCheckTypeToScheme(const CreateChec
 }
 
 /**
- * @summary 创建HTTP回调事件配置
+ * @summary Creates an HTTP callback event configuration.
  *
  * @param request CreateHttpEventConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -657,7 +657,7 @@ CreateHttpEventConfigResponse Client::createHttpEventConfigWithOptions(const Cre
 }
 
 /**
- * @summary 创建HTTP回调事件配置
+ * @summary Creates an HTTP callback event configuration.
  *
  * @param request CreateHttpEventConfigRequest
  * @return CreateHttpEventConfigResponse
@@ -2343,7 +2343,7 @@ GetCustomizationConfigListResponse Client::getCustomizationConfigList(const GetC
 }
 
 /**
- * @summary 获取HTTP回调事件配置
+ * @summary Retrieves the HTTP callback event configuration.
  *
  * @param request GetHttpEventConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2378,7 +2378,7 @@ GetHttpEventConfigResponse Client::getHttpEventConfigWithOptions(const GetHttpEv
 }
 
 /**
- * @summary 获取HTTP回调事件配置
+ * @summary Retrieves the HTTP callback event configuration.
  *
  * @param request GetHttpEventConfigRequest
  * @return GetHttpEventConfigResponse
@@ -2527,7 +2527,9 @@ GetMiningTaskResultResponse Client::getMiningTaskResult(const GetMiningTaskResul
 }
 
 /**
- * @summary Retrieve the next file details for manual verification.
+ * @deprecated OpenAPI GetNextResultToVerify is deprecated
+ *
+ * @summary Retrieves the details of the next file for manual verification.
  *
  * @param request GetNextResultToVerifyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2562,7 +2564,9 @@ GetNextResultToVerifyResponse Client::getNextResultToVerifyWithOptions(const Get
 }
 
 /**
- * @summary Retrieve the next file details for manual verification.
+ * @deprecated OpenAPI GetNextResultToVerify is deprecated
+ *
+ * @summary Retrieves the details of the next file for manual verification.
  *
  * @param request GetNextResultToVerifyRequest
  * @return GetNextResultToVerifyResponse
@@ -4728,7 +4732,7 @@ SyncQualityCheckResponse Client::syncQualityCheck(const SyncQualityCheckRequest 
 }
 
 /**
- * @summary 测试HTTP回调事件配置
+ * @summary Tests the HTTP callback event configuration.
  *
  * @param request TestHttpEventConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4763,7 +4767,7 @@ TestHttpEventConfigResponse Client::testHttpEventConfigWithOptions(const TestHtt
 }
 
 /**
- * @summary 测试HTTP回调事件配置
+ * @summary Tests the HTTP callback event configuration.
  *
  * @param request TestHttpEventConfigRequest
  * @return TestHttpEventConfigResponse
@@ -4962,7 +4966,7 @@ UpdateCheckTypeToSchemeResponse Client::updateCheckTypeToScheme(const UpdateChec
 }
 
 /**
- * @summary 修改HTTP回调事件配置
+ * @summary Updates the HTTP callback event configuration.
  *
  * @param request UpdateHttpEventConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4997,7 +5001,7 @@ UpdateHttpEventConfigResponse Client::updateHttpEventConfigWithOptions(const Upd
 }
 
 /**
- * @summary 修改HTTP回调事件配置
+ * @summary Updates the HTTP callback event configuration.
  *
  * @param request UpdateHttpEventConfigRequest
  * @return UpdateHttpEventConfigResponse

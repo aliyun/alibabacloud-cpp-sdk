@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The workspace ID.
     shared_ptr<int64_t> baseMeAgentId_ {};
+    // The complete JSON string of the request parameters.
     shared_ptr<string> jsonStr_ {};
   };
 
