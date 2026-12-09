@@ -98,7 +98,7 @@ namespace Models
 
 
     protected:
-      // Indicates whether release protection is enabled.
+      // Indicates whether deletion protection is enabled.
       shared_ptr<bool> deletionProtection_ {};
       // The status of the Flink AI instance. Valid values:
       // - CLOSED: Closed or not activated.
@@ -112,7 +112,7 @@ namespace Models
       shared_ptr<string> mainInstanceId_ {};
       // The region ID.
       shared_ptr<string> region_ {};
-      // The time when the AI service was activated, in the millisecond timestamp format.
+      // The activation time of the AI service. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> resourceCreateTime_ {};
     };
 
@@ -142,7 +142,7 @@ namespace Models
 
 
   protected:
-    // The data transfer object for the Flink AI service.
+    // The data transfer object of the Flink AI service.
     shared_ptr<GetFlinkAiServiceResponseBody::FlinkAiServiceDTO> flinkAiServiceDTO_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

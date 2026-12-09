@@ -84,15 +84,15 @@ namespace Models
 
 
   protected:
-    // The ID of the Fluss instance used to filter results.
+    // The Fluss instance ID used to filter results.
     shared_ptr<string> instanceId_ {};
-    // The maximum number of instances to return in this request.
+    // The maximum number of instances to return in this query.
     shared_ptr<int32_t> maxResults_ {};
-    // The mark used to continue paging in a paged query.
+    // The token used to continue the paging query. This parameter is not currently supported.
     shared_ptr<string> nextToken_ {};
-    // The page number. Pages start from 1.
+    // The page number to query. Pages start from 1.
     shared_ptr<int32_t> pageIndex_ {};
-    // The maximum number of records to return in this request.
+    // The maximum number of data records to read in this request.
     shared_ptr<int32_t> pageSize_ {};
     // The region ID of the Fluss instances to query.
     // 

@@ -98,17 +98,17 @@ namespace Models
 
 
   protected:
-    // The list of Fluss instances returned in this request.
+    // The list of Fluss instances returned in this query.
     shared_ptr<vector<FlussInstance>> instances_ {};
-    // The page number returned in this request.
+    // The page number returned in this query.
     shared_ptr<int32_t> pageIndex_ {};
     // The maximum number of records returned in this request.
     shared_ptr<int32_t> pageSize_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // Indicates whether the query was successful. A value of `true` indicates success. A value of `false` indicates failure.
+    // Indicates whether the query was successful. A value of `true` indicates success, and a value of `false` indicates failure.
     shared_ptr<bool> success_ {};
-    // The total number of records that meet the query conditions. This parameter is optional and is not returned by default.
+    // The total number of data records that meet the request conditions. This parameter is optional and is not returned by default.
     shared_ptr<int32_t> totalCount_ {};
     // The total number of pages that meet the query conditions.
     shared_ptr<int32_t> totalPage_ {};

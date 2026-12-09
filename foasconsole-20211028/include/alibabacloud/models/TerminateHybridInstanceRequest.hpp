@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The region ID of the instance.
+    // The ID of the region where the instance resides.
     // 
     // This parameter is required.
     shared_ptr<string> region_ {};

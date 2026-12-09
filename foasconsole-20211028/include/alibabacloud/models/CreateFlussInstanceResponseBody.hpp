@@ -103,7 +103,7 @@ namespace Models
 
 
   protected:
-    // The order information returned after the instance is created, including the order ID and the instance ID.
+    // The order information returned after the instance is created, including the order ID and instance ID.
     shared_ptr<CreateFlussInstanceResponseBody::OrderInfo> orderInfo_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

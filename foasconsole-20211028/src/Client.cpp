@@ -61,6 +61,102 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
+ * @summary Purchases other Lingxiao resources.
+ *
+ * @param request BuyLxCommodityRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return BuyLxCommodityResponse
+ */
+BuyLxCommodityResponse Client::buyLxCommodityWithOptions(const BuyLxCommodityRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  json bodyFlat = {};
+  if (!!request.hasBuyLxCommodityRequest()) {
+    bodyFlat["BuyLxCommodityRequest"] = request.getBuyLxCommodityRequest();
+  }
+
+  body = Darabonba::Core::merge(body,
+    Utils::Utils::query(bodyFlat)
+  );
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "BuyLxCommodity"},
+    {"version" , "2021-10-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<BuyLxCommodityResponse>();
+}
+
+/**
+ * @summary Purchases other Lingxiao resources.
+ *
+ * @param request BuyLxCommodityRequest
+ * @return BuyLxCommodityResponse
+ */
+BuyLxCommodityResponse Client::buyLxCommodity(const BuyLxCommodityRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return buyLxCommodityWithOptions(request, runtime);
+}
+
+/**
+ * @summary Cancels cross-workspace project replication.
+ *
+ * @param request CancelCloneNamespaceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CancelCloneNamespaceResponse
+ */
+CancelCloneNamespaceResponse Client::cancelCloneNamespaceWithOptions(const CancelCloneNamespaceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasInstanceId()) {
+    query["InstanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasNamespace()) {
+    query["Namespace"] = request.getNamespace();
+  }
+
+  if (!!request.hasRegion()) {
+    query["Region"] = request.getRegion();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CancelCloneNamespace"},
+    {"version" , "2021-10-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CancelCloneNamespaceResponse>();
+}
+
+/**
+ * @summary Cancels cross-workspace project replication.
+ *
+ * @param request CancelCloneNamespaceRequest
+ * @return CancelCloneNamespaceResponse
+ */
+CancelCloneNamespaceResponse Client::cancelCloneNamespace(const CancelCloneNamespaceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return cancelCloneNamespaceWithOptions(request, runtime);
+}
+
+/**
  * @summary Modifies the resource group.
  *
  * @param request ChangeResourceGroupRequest
@@ -111,10 +207,110 @@ ChangeResourceGroupResponse Client::changeResourceGroup(const ChangeResourceGrou
 }
 
 /**
+ * @summary Copies a project across workspaces.
+ *
+ * @param tmpReq CloneNamespaceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CloneNamespaceResponse
+ */
+CloneNamespaceResponse Client::cloneNamespaceWithOptions(const CloneNamespaceRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CloneNamespaceShrinkRequest request = CloneNamespaceShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasDeploymentIds()) {
+    request.setDeploymentIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getDeploymentIds(), "DeploymentIds", "json"));
+  }
+
+  if (!!tmpReq.hasSelectedCloneTypes()) {
+    request.setSelectedCloneTypesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSelectedCloneTypes(), "SelectedCloneTypes", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasCloneDeploymentWithState()) {
+    query["CloneDeploymentWithState"] = request.getCloneDeploymentWithState();
+  }
+
+  if (!!request.hasCloneType()) {
+    query["CloneType"] = request.getCloneType();
+  }
+
+  if (!!request.hasCloneVersion()) {
+    query["CloneVersion"] = request.getCloneVersion();
+  }
+
+  if (!!request.hasDeploymentCloneType()) {
+    query["DeploymentCloneType"] = request.getDeploymentCloneType();
+  }
+
+  if (!!request.hasDeploymentIdsShrink()) {
+    query["DeploymentIds"] = request.getDeploymentIdsShrink();
+  }
+
+  if (!!request.hasErrorHandlingMode()) {
+    query["ErrorHandlingMode"] = request.getErrorHandlingMode();
+  }
+
+  if (!!request.hasRegion()) {
+    query["Region"] = request.getRegion();
+  }
+
+  if (!!request.hasRunningStreamDeploymentCloneMode()) {
+    query["RunningStreamDeploymentCloneMode"] = request.getRunningStreamDeploymentCloneMode();
+  }
+
+  if (!!request.hasSelectedCloneTypesShrink()) {
+    query["SelectedCloneTypes"] = request.getSelectedCloneTypesShrink();
+  }
+
+  if (!!request.hasSourceInstanceId()) {
+    query["SourceInstanceId"] = request.getSourceInstanceId();
+  }
+
+  if (!!request.hasSourceNamespace()) {
+    query["SourceNamespace"] = request.getSourceNamespace();
+  }
+
+  if (!!request.hasTargetInstanceId()) {
+    query["TargetInstanceId"] = request.getTargetInstanceId();
+  }
+
+  if (!!request.hasTargetNamespace()) {
+    query["TargetNamespace"] = request.getTargetNamespace();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CloneNamespace"},
+    {"version" , "2021-10-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CloneNamespaceResponse>();
+}
+
+/**
+ * @summary Copies a project across workspaces.
+ *
+ * @param request CloneNamespaceRequest
+ * @return CloneNamespaceResponse
+ */
+CloneNamespaceResponse Client::cloneNamespace(const CloneNamespaceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return cloneNamespaceWithOptions(request, runtime);
+}
+
+/**
  * @summary Disables the Flink AI service.
  *
  * @description Disables the Flink AI service.
- * > **AI/Agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+ * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
  *
  * @param request CloseFlinkAiServiceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -148,7 +344,7 @@ CloseFlinkAiServiceResponse Client::closeFlinkAiServiceWithOptions(const CloseFl
  * @summary Disables the Flink AI service.
  *
  * @description Disables the Flink AI service.
- * > **AI/Agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+ * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
  *
  * @param request CloseFlinkAiServiceRequest
  * @return CloseFlinkAiServiceResponse
@@ -777,7 +973,61 @@ DeleteNamespaceResponse Client::deleteNamespace(const DeleteNamespaceRequest &re
 }
 
 /**
- * @summary Queries a paginated list of Apache Fluss streaming storage instances in a specified region. The results can be filtered by instance ID.
+ * @summary Queries the details of namespace cloning history for a workspace.
+ *
+ * @param request DescribeCloneNamespaceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeCloneNamespaceResponse
+ */
+DescribeCloneNamespaceResponse Client::describeCloneNamespaceWithOptions(const DescribeCloneNamespaceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasInstanceId()) {
+    query["InstanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasPageIndex()) {
+    query["PageIndex"] = request.getPageIndex();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasRegion()) {
+    query["Region"] = request.getRegion();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeCloneNamespace"},
+    {"version" , "2021-10-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeCloneNamespaceResponse>();
+}
+
+/**
+ * @summary Queries the details of namespace cloning history for a workspace.
+ *
+ * @param request DescribeCloneNamespaceRequest
+ * @return DescribeCloneNamespaceResponse
+ */
+DescribeCloneNamespaceResponse Client::describeCloneNamespace(const DescribeCloneNamespaceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeCloneNamespaceWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries a paginated list of Apache Fluss streaming storage instances in a specified region. Results can be filtered by instance ID.
  *
  * @param request DescribeFlussInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -828,7 +1078,7 @@ DescribeFlussInstancesResponse Client::describeFlussInstancesWithOptions(const D
 }
 
 /**
- * @summary Queries a paginated list of Apache Fluss streaming storage instances in a specified region. The results can be filtered by instance ID.
+ * @summary Queries a paginated list of Apache Fluss streaming storage instances in a specified region. Results can be filtered by instance ID.
  *
  * @param request DescribeFlussInstancesRequest
  * @return DescribeFlussInstancesResponse
@@ -841,8 +1091,8 @@ DescribeFlussInstancesResponse Client::describeFlussInstances(const DescribeFlus
 /**
  * @summary Queries the details of one or more fully managed Flink workspaces.
  *
- * @description > You cannot release a workspace in the following scenarios: - In pay-as-you-go mode, the workspace is in the Creating, Releasing, or Creation Timed Out state. - If the billing method is subscription, unsubscribe from the resources on the Unsubscription page in the User Center.
- * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [officially encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
+ * @description > You cannot release a workspace in the following scenarios: - In pay-as-you-go mode, the workspace is in the Creating, Releasing, or Creation Timed Out state. - For subscription workspaces, unsubscribe from the resources on the Unsubscription page in the User Center.
+ * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [officially encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
  *
  * @param tmpReq DescribeInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -877,8 +1127,8 @@ DescribeInstancesResponse Client::describeInstancesWithOptions(const DescribeIns
 /**
  * @summary Queries the details of one or more fully managed Flink workspaces.
  *
- * @description > You cannot release a workspace in the following scenarios: - In pay-as-you-go mode, the workspace is in the Creating, Releasing, or Creation Timed Out state. - If the billing method is subscription, unsubscribe from the resources on the Unsubscription page in the User Center.
- * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [officially encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
+ * @description > You cannot release a workspace in the following scenarios: - In pay-as-you-go mode, the workspace is in the Creating, Releasing, or Creation Timed Out state. - For subscription workspaces, unsubscribe from the resources on the Unsubscription page in the User Center.
+ * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [officially encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
  *
  * @param request DescribeInstancesRequest
  * @return DescribeInstancesResponse
@@ -1024,7 +1274,7 @@ DescribeSupportedZonesResponse Client::describeSupportedZones(const DescribeSupp
  * @summary Retrieves the status of the Flink AI service.
  *
  * @description Retrieves the status of the Flink AI service.
- * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+ * > **AI and agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
  *
  * @param request GetFlinkAiServiceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1058,7 +1308,7 @@ GetFlinkAiServiceResponse Client::getFlinkAiServiceWithOptions(const GetFlinkAiS
  * @summary Retrieves the status of the Flink AI service.
  *
  * @description Retrieves the status of the Flink AI service.
- * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+ * > **AI and agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
  *
  * @param request GetFlinkAiServiceRequest
  * @return GetFlinkAiServiceResponse
@@ -1069,10 +1319,10 @@ GetFlinkAiServiceResponse Client::getFlinkAiService(const GetFlinkAiServiceReque
 }
 
 /**
- * @summary Queries the usage of the free quota for Flink AI services.
+ * @summary Retrieves the free quota usage for Flink AI.
  *
- * @description Queries the usage of the free quota for Flink AI services.
- * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+ * @description Retrieves the free quota usage for Flink AI.
+ * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [officially packaged skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
  *
  * @param request GetFlinkAiServiceFreeQuotaRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1103,10 +1353,10 @@ GetFlinkAiServiceFreeQuotaResponse Client::getFlinkAiServiceFreeQuotaWithOptions
 }
 
 /**
- * @summary Queries the usage of the free quota for Flink AI services.
+ * @summary Retrieves the free quota usage for Flink AI.
  *
- * @description Queries the usage of the free quota for Flink AI services.
- * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+ * @description Retrieves the free quota usage for Flink AI.
+ * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [officially packaged skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
  *
  * @param request GetFlinkAiServiceFreeQuotaRequest
  * @return GetFlinkAiServiceFreeQuotaResponse
@@ -1181,10 +1431,10 @@ ListTagResourcesResponse Client::listTagResources(const ListTagResourcesRequest 
 }
 
 /**
- * @summary Modifies the shutdown protection for Flink AI services.
+ * @summary Modifies the shutdown protection for a Flink AI service.
  *
- * @description Modifies the shutdown protection for Flink AI services.
- * > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+ * @description Modifies the shutdown protection for a Flink AI service.
+ * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
  *
  * @param request ModifyAiServiceProtectionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1219,10 +1469,10 @@ ModifyAiServiceProtectionResponse Client::modifyAiServiceProtectionWithOptions(c
 }
 
 /**
- * @summary Modifies the shutdown protection for Flink AI services.
+ * @summary Modifies the shutdown protection for a Flink AI service.
  *
- * @description Modifies the shutdown protection for Flink AI services.
- * > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+ * @description Modifies the shutdown protection for a Flink AI service.
+ * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
  *
  * @param request ModifyAiServiceProtectionRequest
  * @return ModifyAiServiceProtectionResponse
@@ -1230,6 +1480,66 @@ ModifyAiServiceProtectionResponse Client::modifyAiServiceProtectionWithOptions(c
 ModifyAiServiceProtectionResponse Client::modifyAiServiceProtection(const ModifyAiServiceProtectionRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return modifyAiServiceProtectionWithOptions(request, runtime);
+}
+
+/**
+ * @summary Adds or deletes DNS domain names configured in a specified workspace.
+ *
+ * @param tmpReq ModifyDnsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ModifyDnsResponse
+ */
+ModifyDnsResponse Client::modifyDnsWithOptions(const ModifyDnsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ModifyDnsShrinkRequest request = ModifyDnsShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasHostAliases()) {
+    request.setHostAliasesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getHostAliases(), "HostAliases", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasClusterId()) {
+    body["ClusterId"] = request.getClusterId();
+  }
+
+  if (!!request.hasHostAliasesShrink()) {
+    body["HostAliases"] = request.getHostAliasesShrink();
+  }
+
+  if (!!request.hasInstanceId()) {
+    body["InstanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasRegionId()) {
+    body["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ModifyDns"},
+    {"version" , "2021-10-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ModifyDnsResponse>();
+}
+
+/**
+ * @summary Adds or deletes DNS domain names configured in a specified workspace.
+ *
+ * @param request ModifyDnsRequest
+ * @return ModifyDnsResponse
+ */
+ModifyDnsResponse Client::modifyDns(const ModifyDnsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return modifyDnsWithOptions(request, runtime);
 }
 
 /**
@@ -1293,7 +1603,7 @@ ModifyElasticResourceSpecResponse Client::modifyElasticResourceSpec(const Modify
 }
 
 /**
- * @summary Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID.
+ * @summary Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID for the specification change.
  *
  * @param tmpReq ModifyFlussInstanceSpecRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1346,7 +1656,7 @@ ModifyFlussInstanceSpecResponse Client::modifyFlussInstanceSpecWithOptions(const
 }
 
 /**
- * @summary Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID.
+ * @summary Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID for the specification change.
  *
  * @param request ModifyFlussInstanceSpecRequest
  * @return ModifyFlussInstanceSpecResponse
@@ -1354,6 +1664,110 @@ ModifyFlussInstanceSpecResponse Client::modifyFlussInstanceSpecWithOptions(const
 ModifyFlussInstanceSpecResponse Client::modifyFlussInstanceSpec(const ModifyFlussInstanceSpecRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return modifyFlussInstanceSpecWithOptions(request, runtime);
+}
+
+/**
+ * @summary Modifies the metadata of a Flink instance.
+ *
+ * @param request ModifyInstanceMetadataRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ModifyInstanceMetadataResponse
+ */
+ModifyInstanceMetadataResponse Client::modifyInstanceMetadataWithOptions(const ModifyInstanceMetadataRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasInstanceId()) {
+    body["InstanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasInstanceName()) {
+    body["InstanceName"] = request.getInstanceName();
+  }
+
+  if (!!request.hasRegionId()) {
+    body["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ModifyInstanceMetadata"},
+    {"version" , "2021-10-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ModifyInstanceMetadataResponse>();
+}
+
+/**
+ * @summary Modifies the metadata of a Flink instance.
+ *
+ * @param request ModifyInstanceMetadataRequest
+ * @return ModifyInstanceMetadataResponse
+ */
+ModifyInstanceMetadataResponse Client::modifyInstanceMetadata(const ModifyInstanceMetadataRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return modifyInstanceMetadataWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates the monitoring type.
+ *
+ * @param request ModifyInstanceMonitorTypeRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ModifyInstanceMonitorTypeResponse
+ */
+ModifyInstanceMonitorTypeResponse Client::modifyInstanceMonitorTypeWithOptions(const ModifyInstanceMonitorTypeRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasInstanceId()) {
+    body["InstanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasMonitorType()) {
+    body["MonitorType"] = request.getMonitorType();
+  }
+
+  if (!!request.hasRegionId()) {
+    body["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasUid()) {
+    body["Uid"] = request.getUid();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ModifyInstanceMonitorType"},
+    {"version" , "2021-10-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ModifyInstanceMonitorTypeResponse>();
+}
+
+/**
+ * @summary Updates the monitoring type.
+ *
+ * @param request ModifyInstanceMonitorTypeRequest
+ * @return ModifyInstanceMonitorTypeResponse
+ */
+ModifyInstanceMonitorTypeResponse Client::modifyInstanceMonitorType(const ModifyInstanceMonitorTypeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return modifyInstanceMonitorTypeWithOptions(request, runtime);
 }
 
 /**
@@ -1746,7 +2160,7 @@ ModifyPrepayNamespaceSpecResponse Client::modifyPrepayNamespaceSpec(const Modify
  * @summary Activates the Flink AI service.
  *
  * @description Activates the Flink AI service.
- * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+ * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
  *
  * @param request OpenFlinkAiServiceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1780,7 +2194,7 @@ OpenFlinkAiServiceResponse Client::openFlinkAiServiceWithOptions(const OpenFlink
  * @summary Activates the Flink AI service.
  *
  * @description Activates the Flink AI service.
- * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+ * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
  *
  * @param request OpenFlinkAiServiceRequest
  * @return OpenFlinkAiServiceResponse
@@ -2299,7 +2713,7 @@ TagResourcesResponse Client::tagResources(const TagResourcesRequest &request) {
 }
 
 /**
- * @summary Disables the pay-as-you-go elastic compute resources for a hybrid billing instance of Realtime Compute for Apache Flink.
+ * @summary Disables the pay-as-you-go elastic compute resources for a Realtime Compute for Apache Flink hybrid-billed instance.
  *
  * @param request TerminateHybridInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2334,7 +2748,7 @@ TerminateHybridInstanceResponse Client::terminateHybridInstanceWithOptions(const
 }
 
 /**
- * @summary Disables the pay-as-you-go elastic compute resources for a hybrid billing instance of Realtime Compute for Apache Flink.
+ * @summary Disables the pay-as-you-go elastic compute resources for a Realtime Compute for Apache Flink hybrid-billed instance.
  *
  * @param request TerminateHybridInstanceRequest
  * @return TerminateHybridInstanceResponse

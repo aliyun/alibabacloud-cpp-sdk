@@ -330,7 +330,7 @@ namespace Models
         shared_ptr<string> vSwitchCidr_ {};
         // The vSwitch ID.
         shared_ptr<string> vSwitchId_ {};
-        // The name of the vSwitch.
+        // The vSwitch name.
         shared_ptr<string> vSwitchName_ {};
         // The VPC ID.
         shared_ptr<string> vpcId_ {};
@@ -481,9 +481,9 @@ namespace Models
 
 
       protected:
-        // Specifies whether fully managed storage is selected. Valid values:
-        // - true: Fully managed storage is used.
-        // - false: Fully managed storage is not used.
+        // Specifies whether fully managed storage is used. Valid values:
+        // - true: Used.
+        // - false: Not used.
         shared_ptr<bool> fullyManaged_ {};
         // The order status of fully managed storage. Valid values:
         // - NOT_INIT: The order is placed but components are not deployed.
@@ -493,7 +493,7 @@ namespace Models
         shared_ptr<string> orderState_ {};
         // The OSS storage information.
         shared_ptr<Storage::Oss> oss_ {};
-        // Specifies whether fully managed storage can be created.
+        // Specifies whether the creation of fully managed storage is supported.
         shared_ptr<bool> supportCreateFullyManagedStorage_ {};
         // Specifies whether migration progress detection is supported.
         shared_ptr<bool> supportMigrationProgressDetection_ {};
@@ -765,7 +765,7 @@ namespace Models
       protected:
         // The number of available IP addresses in the vSwitch.
         shared_ptr<int64_t> availableIpAddressCount_ {};
-        // The description of the VPC.
+        // The VPC description.
         shared_ptr<string> description_ {};
         // The region ID.
         shared_ptr<string> regionId_ {};
@@ -1067,19 +1067,19 @@ namespace Models
         shared_ptr<float> elasticUsedCpu_ {};
         // The amount of elastic memory used.
         shared_ptr<float> elasticUsedMemory_ {};
-        // The number of elastic resources used.
+        // The resource count of elastic resources used.
         shared_ptr<float> elasticUsedResource_ {};
         // The number of guaranteed CPUs used.
         shared_ptr<float> guaranteedUsedCpu_ {};
         // The amount of guaranteed memory used.
         shared_ptr<float> guaranteedUsedMemory_ {};
-        // The number of guaranteed resources used.
+        // The resource count of guaranteed resources used.
         shared_ptr<float> guaranteedUsedResource_ {};
         // Indicates whether zone-disaster recovery resources are selected.
         shared_ptr<bool> ha_ {};
         // The number of zone-disaster recovery CPUs used.
         shared_ptr<float> haUsedCpu_ {};
-        // The amount of zone-disaster recovery memory used.
+        // The amount of active available memory used for zone-disaster recovery.
         shared_ptr<float> haUsedMemory_ {};
         // The number of zone-disaster recovery compute units used.
         shared_ptr<float> haUsedResource_ {};
@@ -1241,7 +1241,7 @@ namespace Models
           shared_ptr<string> slbId_ {};
           // The IP address of the load balancing instance.
           shared_ptr<string> slbIp_ {};
-          // The status of the load balancing instance.
+          // The instance status of the load balancing instance.
           shared_ptr<string> slbStatus_ {};
           // The list of user-side load balancing listeners.
           shared_ptr<vector<UserSlbDto::UserSlbListeners>> userSlbListeners_ {};
@@ -1480,11 +1480,11 @@ namespace Models
         // 
         // - DELETED: The cluster is deleted.
         shared_ptr<string> subStatus_ {};
-        // The URLs related to the cluster.
+        // The cluster-related URLs.
         shared_ptr<string> url_ {};
         // The user-side load balancing information.
         shared_ptr<ClusterState::UserSlbDto> userSlbDto_ {};
-        // The CIDR block of the VPC where the cluster is located.
+        // The CIDR block of the VPC where the cluster is deployed.
         shared_ptr<string> vpcCidr_ {};
       };
 
@@ -1842,7 +1842,7 @@ namespace Models
       shared_ptr<vector<string>> haVSwitchIds_ {};
       // The information about the vSwitch group in the secondary zone for zone-disaster recovery.
       shared_ptr<vector<Instances::HaVSwitchInfo>> haVSwitchInfo_ {};
-      // The secondary zone ID for zone-disaster recovery.
+      // The ID of the secondary zone for zone-disaster recovery.
       shared_ptr<string> haZoneId_ {};
       // The domain name information added by the user.
       // 
@@ -1854,15 +1854,15 @@ namespace Models
       shared_ptr<string> instanceName_ {};
       // The type of the monitoring and alerting service. Valid values: ARMS and CloudMonitor.
       shared_ptr<string> monitorType_ {};
-      // The order status of the Realtime Compute for Apache Flink service. Valid values:
+      // The order status of the Flink compute service. Valid values:
       // - NOT_INIT: The order is placed but components are not deployed.
       // - NORMAL: Normal.
       // - CEASE: Expired.
       // - RELEASE: Overdue.
       shared_ptr<string> orderState_ {};
-      // The access configuration for OSS.
+      // The access configuration information for OSS storage.
       shared_ptr<Instances::OssInfo> ossInfo_ {};
-      // The region to which the instance belongs.
+      // The region of the instance.
       shared_ptr<string> region_ {};
       // The time when the instance was created. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> resourceCreateTime_ {};
@@ -1882,7 +1882,7 @@ namespace Models
       shared_ptr<vector<Instances::Tags>> tags_ {};
       // The ID of the user to which the instance belongs.
       shared_ptr<string> uid_ {};
-      // The list of vSwitch IDs.
+      // The vSwitch IDs.
       shared_ptr<vector<string>> vSwitchIds_ {};
       // The primary vSwitch group information.
       shared_ptr<vector<Instances::VSwitchInfo>> vSwitchInfo_ {};
