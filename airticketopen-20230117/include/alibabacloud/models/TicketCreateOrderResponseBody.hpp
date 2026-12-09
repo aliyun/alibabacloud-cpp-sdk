@@ -65,6 +65,7 @@ namespace Models
 
 
     protected:
+      // The Fliggy order ID.
       shared_ptr<string> orderId_ {};
     };
 
@@ -108,10 +109,15 @@ namespace Models
 
 
   protected:
+    // The data.
     shared_ptr<TicketCreateOrderResponseBody::Data> data_ {};
+    // The error code.
     shared_ptr<string> errorCode_ {};
+    // The error message.
     shared_ptr<string> errorMsg_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

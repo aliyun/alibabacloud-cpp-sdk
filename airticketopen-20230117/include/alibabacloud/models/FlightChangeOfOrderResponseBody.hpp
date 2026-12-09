@@ -204,29 +204,27 @@ namespace Models
       protected:
         // The reason for the flight change.
         shared_ptr<string> changeReason_ {};
-        // The time of the flight change in string format (yyyy-MM-dd HH:mm:ss).
+        // The time when the flight change occurred in the yyyy-MM-dd HH:mm:ss format.
         shared_ptr<string> changeTime_ {};
-        // The type of the flight change. Valid values:
-        // - 1: cancellation
-        // - 2: schedule change.
+        // The type of the flight change. Valid values: 1: Canceled. 2: Changed.
         shared_ptr<int32_t> changeType_ {};
-        // The three-letter IATA code of the new arrival airport (uppercase).
+        // The three-letter IATA code of the new arrival airport in uppercase.
         shared_ptr<string> newArrivalAirport_ {};
-        // The arrival date and time of the new flight in string format (yyyy-MM-dd HH:mm:ss).
+        // The new arrival date and time in the yyyy-MM-dd HH:mm:ss format.
         shared_ptr<string> newArrivalTime_ {};
-        // The three-letter IATA code of the new departure airport (uppercase).
+        // The three-letter IATA code of the new departure airport in uppercase.
         shared_ptr<string> newDepartureAirport_ {};
-        // The departure date and time of the new flight in string format (yyyy-MM-dd HH:mm:ss).
+        // The new departure date and time in the yyyy-MM-dd HH:mm:ss format.
         shared_ptr<string> newDepartureTime_ {};
         // The new flight number.
         shared_ptr<string> newFlightNo_ {};
-        // The three-letter IATA code of the original arrival airport (uppercase).
+        // The three-letter IATA code of the original arrival airport in uppercase.
         shared_ptr<string> oldArrivalAirport_ {};
-        // The arrival date and time of the original flight in string format (yyyy-MM-dd HH:mm:ss).
+        // The original arrival date and time in the yyyy-MM-dd HH:mm:ss format.
         shared_ptr<string> oldArrivalTime_ {};
-        // The three-letter IATA code of the original departure airport (uppercase).
+        // The three-letter IATA code of the original departure airport in uppercase.
         shared_ptr<string> oldDepartureAirport_ {};
-        // The departure date and time of the original flight in string format (yyyy-MM-dd HH:mm:ss).
+        // The original departure date and time in the yyyy-MM-dd HH:mm:ss format.
         shared_ptr<string> oldDepartureTime_ {};
         // The original flight number.
         shared_ptr<string> oldFlightNo_ {};
@@ -314,16 +312,17 @@ namespace Models
 
 
   protected:
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The data returned for a successful request.
+    // The response data returned when the request is successful.
     shared_ptr<vector<FlightChangeOfOrderResponseBody::Data>> data_ {};
     // The business error code.
     shared_ptr<string> errorCode_ {};
-    // The data returned with the error.
+    // The data returned when an error occurs.
     Darabonba::Json errorData_ {};
     // The error message.
     shared_ptr<string> errorMsg_ {};
-    // The HTTP status code. The value is always 200 for successful requests.
+    // The HTTP status code. A value of 200 indicates that the request is successful.
     shared_ptr<int32_t> status_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

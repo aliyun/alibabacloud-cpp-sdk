@@ -126,7 +126,9 @@ namespace Models
 
 
         protected:
+          // The amount in the smallest unit of the currency.
           shared_ptr<int64_t> amount_ {};
+          // The currency code, such as USD or CNY.
           shared_ptr<string> currencyCode_ {};
         };
 
@@ -168,7 +170,9 @@ namespace Models
 
 
         protected:
+          // The amount in the smallest unit of the currency.
           shared_ptr<int64_t> amount_ {};
+          // The currency code, such as USD or CNY.
           shared_ptr<string> currencyCode_ {};
         };
 
@@ -210,7 +214,9 @@ namespace Models
 
 
         protected:
+          // The amount in the smallest unit of the currency.
           shared_ptr<int64_t> amount_ {};
+          // The currency code, such as USD or CNY.
           shared_ptr<string> currencyCode_ {};
         };
 
@@ -251,9 +257,13 @@ namespace Models
 
 
       protected:
+        // The distribution price.
         shared_ptr<NormalPriceStock::DistributionPrice> distributionPrice_ {};
+        // The market price.
         shared_ptr<NormalPriceStock::MarketPrice> marketPrice_ {};
+        // The inventory quantity.
         shared_ptr<int64_t> stock_ {};
+        // The suggested selling price.
         shared_ptr<NormalPriceStock::SuggestedPrice> suggestedPrice_ {};
       };
 
@@ -322,7 +332,9 @@ namespace Models
 
 
         protected:
+          // The amount in the smallest unit of the currency.
           shared_ptr<int64_t> amount_ {};
+          // The currency code, such as USD or CNY.
           shared_ptr<string> currencyCode_ {};
         };
 
@@ -364,7 +376,9 @@ namespace Models
 
 
         protected:
+          // The amount in the smallest unit of the currency.
           shared_ptr<int64_t> amount_ {};
+          // The currency code, such as USD or CNY.
           shared_ptr<string> currencyCode_ {};
         };
 
@@ -406,7 +420,9 @@ namespace Models
 
 
         protected:
+          // The amount in the smallest unit of the currency.
           shared_ptr<int64_t> amount_ {};
+          // The currency code, such as USD or CNY.
           shared_ptr<string> currencyCode_ {};
         };
 
@@ -454,10 +470,15 @@ namespace Models
 
 
       protected:
+        // The date. Format: yyyy-MM-dd.
         shared_ptr<string> date_ {};
+        // The distribution price.
         shared_ptr<CalendarPriceStocks::DistributionPrice> distributionPrice_ {};
+        // The market price.
         shared_ptr<CalendarPriceStocks::MarketPrice> marketPrice_ {};
+        // The inventory quantity.
         shared_ptr<int64_t> stock_ {};
+        // The suggested retail price.
         shared_ptr<CalendarPriceStocks::SuggestedPrice> suggestedPrice_ {};
       };
 
@@ -496,9 +517,13 @@ namespace Models
 
 
     protected:
+      // The calendar inventory pricing information.
       shared_ptr<vector<Data::CalendarPriceStocks>> calendarPriceStocks_ {};
+      // The regular inventory pricing information.
       shared_ptr<Data::NormalPriceStock> normalPriceStock_ {};
+      // The product ID.
       shared_ptr<string> productId_ {};
+      // The inventory type.
       shared_ptr<int32_t> stockType_ {};
     };
 
@@ -542,10 +567,15 @@ namespace Models
 
 
   protected:
+    // The data.
     shared_ptr<TicketQueryPriceStockResponseBody::Data> data_ {};
+    // The error code.
     shared_ptr<string> errorCode_ {};
+    // The error message.
     shared_ptr<string> errorMsg_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

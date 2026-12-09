@@ -162,16 +162,48 @@ namespace Models
 
 
     protected:
+      // The birthday. Format: yyyy-MM-dd.
       shared_ptr<string> birthday_ {};
+      // The certificate number.
       shared_ptr<string> certificateNo_ {};
+      // The certificate type. Valid values:
+      // - 1: ID card.
+      // - 2: Passport.
+      // - 3: Student ID card.
+      // - 4: Military ID card.
+      // - 5: Home Return Permit.
+      // - 6: Mainland Travel Permit for Taiwan Residents.
+      // - 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao.
+      // - 8: International Seafarer Certificate.
+      // - 9: Permanent Residence Identity Card for Aliens.
+      // - 10: Police Officer Certificate.
+      // - 11: Soldier Certificate.
+      // - 12: Exit-Entry Permit for Travelling to and from Taiwan.
+      // - 13: Entry Permit for Taiwan.
+      // - 14: Household register.
+      // - 15: Birth certificate.
+      // - 16: Driver\"s license.
+      // - 17: Residence Permit for Hong Kong and Macao Residents.
+      // - 18: Residence Permit for Taiwan Residents.
+      // - 1000: Other.
       shared_ptr<int32_t> certificateType_ {};
+      // The country calling code.
       shared_ptr<string> dialingCode_ {};
+      // The email address.
       shared_ptr<string> email_ {};
+      // The last name in English.
       shared_ptr<string> firstName_ {};
+      // The gender. Valid values:
+      // - 1: Male.
+      // - 2: Female.
       shared_ptr<int32_t> gender_ {};
+      // The first name in English.
       shared_ptr<string> lastName_ {};
+      // The mobile phone number.
       shared_ptr<string> mobile_ {};
+      // The full name.
       shared_ptr<string> name_ {};
+      // The nationality.
       shared_ptr<string> nationality_ {};
     };
 
@@ -213,8 +245,12 @@ namespace Models
 
 
     protected:
+      // The amount in the smallest unit of the currency.
+      // 
       // This parameter is required.
       shared_ptr<int64_t> amount_ {};
+      // The currency code, such as USD or CNY.
+      // 
       // This parameter is required.
       shared_ptr<string> currencyCode_ {};
     };
@@ -280,8 +316,12 @@ namespace Models
 
 
       protected:
+        // The amount in the smallest unit of the currency.
+        // 
         // This parameter is required.
         shared_ptr<int64_t> amount_ {};
+        // The currency code, such as USD or CNY.
+        // 
         // This parameter is required.
         shared_ptr<string> currencyCode_ {};
       };
@@ -312,10 +352,16 @@ namespace Models
 
 
     protected:
+      // The distribution unit price.
+      // 
       // This parameter is required.
       shared_ptr<OrderProduct::DistributionPrice> distributionPrice_ {};
+      // The product ID.
+      // 
       // This parameter is required.
       shared_ptr<string> productId_ {};
+      // The travel date. Format: yyyy-MM-dd.
+      // 
       // This parameter is required.
       shared_ptr<string> travelDate_ {};
     };
@@ -413,13 +459,40 @@ namespace Models
 
 
     protected:
+      // The certificate number.
       shared_ptr<string> certificateNo_ {};
+      // The certificate type. Valid values:
+      // - 1: ID card.
+      // - 2: Passport.
+      // - 3: Student ID card.
+      // - 4: Military ID card.
+      // - 5: Home Return Permit.
+      // - 6: Mainland Travel Permit for Taiwan Residents.
+      // - 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao.
+      // - 8: International Seafarer Certificate.
+      // - 9: Permanent Residence Identity Card for Aliens.
+      // - 10: Police Officer Certificate.
+      // - 11: Soldier Certificate.
+      // - 12: Exit-Entry Permit for Travelling to and from Taiwan.
+      // - 13: Entry Permit for Taiwan.
+      // - 14: Household register.
+      // - 15: Birth certificate.
+      // - 16: Driver\"s license.
+      // - 17: Residence Permit for Hong Kong and Macao Residents.
+      // - 18: Residence Permit for Taiwan Residents.
+      // - 1000: Other.
       shared_ptr<int32_t> certificateType_ {};
+      // The country calling code.
       shared_ptr<string> dialingCode_ {};
+      // The email address.
       shared_ptr<string> email_ {};
+      // The last name in English.
       shared_ptr<string> firstName_ {};
+      // The first name in English.
       shared_ptr<string> lastName_ {};
+      // The mobile phone number.
       shared_ptr<string> mobile_ {};
+      // The full name.
       shared_ptr<string> name_ {};
     };
 
@@ -484,18 +557,31 @@ namespace Models
 
 
   protected:
+    // The distributor account.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> accountNo_ {};
+    // The contact person.
+    // 
     // This parameter is required.
     shared_ptr<TicketCreateOrderRequest::Contact> contact_ {};
+    // The distributor order ID. This value must be unique.
+    // 
     // This parameter is required.
     shared_ptr<string> distributorOrderId_ {};
+    // The ticket product.
+    // 
     // This parameter is required.
     shared_ptr<TicketCreateOrderRequest::OrderProduct> orderProduct_ {};
+    // The purchase quantity.
+    // 
     // This parameter is required.
     shared_ptr<int32_t> quantity_ {};
+    // The total distribution price of the order.
+    // 
     // This parameter is required.
     shared_ptr<TicketCreateOrderRequest::TotalDistributionPrice> totalDistributionPrice_ {};
+    // The list of travelers.
     shared_ptr<vector<TicketCreateOrderRequest::Travelers>> travelers_ {};
   };
 

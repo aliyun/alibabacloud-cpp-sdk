@@ -111,7 +111,7 @@ namespace AirticketOpen20230117
       Models::ChangeApplyResponse changeApply(const Models::ChangeApplyRequest &request);
 
       /**
-       * @summary Cancel the change order.
+       * @summary Cancels a change order.
        *
        * @param request ChangeCancelRequest
        * @param headers ChangeCancelHeaders
@@ -121,7 +121,7 @@ namespace AirticketOpen20230117
       Models::ChangeCancelResponse changeCancelWithOptions(const Models::ChangeCancelRequest &request, const Models::ChangeCancelHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Cancel the change order.
+       * @summary Cancels a change order.
        *
        * @param request ChangeCancelRequest
        * @return ChangeCancelResponse
@@ -129,7 +129,7 @@ namespace AirticketOpen20230117
       Models::ChangeCancelResponse changeCancel(const Models::ChangeCancelRequest &request);
 
       /**
-       * @summary Confirms a flight change order.
+       * @summary Confirms a change order.
        *
        * @param request ChangeConfirmRequest
        * @param headers ChangeConfirmHeaders
@@ -139,7 +139,7 @@ namespace AirticketOpen20230117
       Models::ChangeConfirmResponse changeConfirmWithOptions(const Models::ChangeConfirmRequest &request, const Models::ChangeConfirmHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Confirms a flight change order.
+       * @summary Confirms a change order.
        *
        * @param request ChangeConfirmRequest
        * @return ChangeConfirmResponse
@@ -165,7 +165,7 @@ namespace AirticketOpen20230117
       Models::ChangeDetailResponse changeDetail(const Models::ChangeDetailRequest &request);
 
       /**
-       * @summary Queries a paging list of change order summaries by buyer account.
+       * @summary Performs a paged query with paging parameters to retrieve a list of brief change order information for a buyer account.
        *
        * @param request ChangeDetailListOfBuyerRequest
        * @param headers ChangeDetailListOfBuyerHeaders
@@ -175,7 +175,7 @@ namespace AirticketOpen20230117
       Models::ChangeDetailListOfBuyerResponse changeDetailListOfBuyerWithOptions(const Models::ChangeDetailListOfBuyerRequest &request, const Models::ChangeDetailListOfBuyerHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a paging list of change order summaries by buyer account.
+       * @summary Performs a paged query with paging parameters to retrieve a list of brief change order information for a buyer account.
        *
        * @param request ChangeDetailListOfBuyerRequest
        * @return ChangeDetailListOfBuyerResponse
@@ -465,7 +465,7 @@ namespace AirticketOpen20230117
       Models::StandardSearchResponse standardSearch(const Models::StandardSearchRequest &request);
 
       /**
-       * @summary 申请退款。
+       * @summary Requests a refund.
        *
        * @param request TicketApplyRefundRequest
        * @param headers map
@@ -475,7 +475,7 @@ namespace AirticketOpen20230117
       Models::TicketApplyRefundResponse ticketApplyRefundWithOptions(const Models::TicketApplyRefundRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 申请退款。
+       * @summary Requests a refund.
        *
        * @param request TicketApplyRefundRequest
        * @return TicketApplyRefundResponse
@@ -483,7 +483,7 @@ namespace AirticketOpen20230117
       Models::TicketApplyRefundResponse ticketApplyRefund(const Models::TicketApplyRefundRequest &request);
 
       /**
-       * @summary 取消订单。
+       * @summary Cancels an order.
        *
        * @param request TicketCancelOrderRequest
        * @param headers map
@@ -493,7 +493,7 @@ namespace AirticketOpen20230117
       Models::TicketCancelOrderResponse ticketCancelOrderWithOptions(const Models::TicketCancelOrderRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 取消订单。
+       * @summary Cancels an order.
        *
        * @param request TicketCancelOrderRequest
        * @return TicketCancelOrderResponse
@@ -501,7 +501,7 @@ namespace AirticketOpen20230117
       Models::TicketCancelOrderResponse ticketCancelOrder(const Models::TicketCancelOrderRequest &request);
 
       /**
-       * @summary 检查退款。
+       * @summary Checks refund eligibility.
        *
        * @param request TicketCheckRefundRequest
        * @param headers map
@@ -511,7 +511,7 @@ namespace AirticketOpen20230117
       Models::TicketCheckRefundResponse ticketCheckRefundWithOptions(const Models::TicketCheckRefundRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 检查退款。
+       * @summary Checks refund eligibility.
        *
        * @param request TicketCheckRefundRequest
        * @return TicketCheckRefundResponse
@@ -519,7 +519,7 @@ namespace AirticketOpen20230117
       Models::TicketCheckRefundResponse ticketCheckRefund(const Models::TicketCheckRefundRequest &request);
 
       /**
-       * @summary 创建订单。
+       * @summary Creates an order.
        *
        * @param tmpReq TicketCreateOrderRequest
        * @param headers map
@@ -529,7 +529,7 @@ namespace AirticketOpen20230117
       Models::TicketCreateOrderResponse ticketCreateOrderWithOptions(const Models::TicketCreateOrderRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 创建订单。
+       * @summary Creates an order.
        *
        * @param request TicketCreateOrderRequest
        * @return TicketCreateOrderResponse
@@ -537,7 +537,7 @@ namespace AirticketOpen20230117
       Models::TicketCreateOrderResponse ticketCreateOrder(const Models::TicketCreateOrderRequest &request);
 
       /**
-       * @summary 分页查询门票产品。
+       * @summary Queries ticket products by paging.
        *
        * @param request TicketPageQueryProductRequest
        * @param headers map
@@ -547,7 +547,7 @@ namespace AirticketOpen20230117
       Models::TicketPageQueryProductResponse ticketPageQueryProductWithOptions(const Models::TicketPageQueryProductRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 分页查询门票产品。
+       * @summary Queries ticket products by paging.
        *
        * @param request TicketPageQueryProductRequest
        * @return TicketPageQueryProductResponse
@@ -555,7 +555,7 @@ namespace AirticketOpen20230117
       Models::TicketPageQueryProductResponse ticketPageQueryProduct(const Models::TicketPageQueryProductRequest &request);
 
       /**
-       * @summary 分页查询景区。
+       * @summary Queries scenic spots with paging.
        *
        * @param request TicketPageQueryScenicRequest
        * @param headers map
@@ -565,7 +565,7 @@ namespace AirticketOpen20230117
       Models::TicketPageQueryScenicResponse ticketPageQueryScenicWithOptions(const Models::TicketPageQueryScenicRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 分页查询景区。
+       * @summary Queries scenic spots with paging.
        *
        * @param request TicketPageQueryScenicRequest
        * @return TicketPageQueryScenicResponse
@@ -573,7 +573,7 @@ namespace AirticketOpen20230117
       Models::TicketPageQueryScenicResponse ticketPageQueryScenic(const Models::TicketPageQueryScenicRequest &request);
 
       /**
-       * @summary 支付订单。
+       * @summary Pays an order.
        *
        * @param request TicketPayOrderRequest
        * @param headers map
@@ -583,7 +583,7 @@ namespace AirticketOpen20230117
       Models::TicketPayOrderResponse ticketPayOrderWithOptions(const Models::TicketPayOrderRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 支付订单。
+       * @summary Pays an order.
        *
        * @param request TicketPayOrderRequest
        * @return TicketPayOrderResponse
@@ -591,7 +591,7 @@ namespace AirticketOpen20230117
       Models::TicketPayOrderResponse ticketPayOrder(const Models::TicketPayOrderRequest &request);
 
       /**
-       * @summary 查询订单。
+       * @summary Queries an order.
        *
        * @param request TicketQueryOrderRequest
        * @param headers map
@@ -601,7 +601,7 @@ namespace AirticketOpen20230117
       Models::TicketQueryOrderResponse ticketQueryOrderWithOptions(const Models::TicketQueryOrderRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 查询订单。
+       * @summary Queries an order.
        *
        * @param request TicketQueryOrderRequest
        * @return TicketQueryOrderResponse
@@ -609,7 +609,7 @@ namespace AirticketOpen20230117
       Models::TicketQueryOrderResponse ticketQueryOrder(const Models::TicketQueryOrderRequest &request);
 
       /**
-       * @summary 查询门票价库。
+       * @summary Queries the ticket pricing inventory.
        *
        * @param request TicketQueryPriceStockRequest
        * @param headers map
@@ -619,7 +619,7 @@ namespace AirticketOpen20230117
       Models::TicketQueryPriceStockResponse ticketQueryPriceStockWithOptions(const Models::TicketQueryPriceStockRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 查询门票价库。
+       * @summary Queries the ticket pricing inventory.
        *
        * @param request TicketQueryPriceStockRequest
        * @return TicketQueryPriceStockResponse
@@ -627,7 +627,7 @@ namespace AirticketOpen20230117
       Models::TicketQueryPriceStockResponse ticketQueryPriceStock(const Models::TicketQueryPriceStockRequest &request);
 
       /**
-       * @summary 查询门票产品。
+       * @summary Queries ticket products.
        *
        * @param request TicketQueryProductRequest
        * @param headers map
@@ -637,7 +637,7 @@ namespace AirticketOpen20230117
       Models::TicketQueryProductResponse ticketQueryProductWithOptions(const Models::TicketQueryProductRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 查询门票产品。
+       * @summary Queries ticket products.
        *
        * @param request TicketQueryProductRequest
        * @return TicketQueryProductResponse
@@ -645,7 +645,7 @@ namespace AirticketOpen20230117
       Models::TicketQueryProductResponse ticketQueryProduct(const Models::TicketQueryProductRequest &request);
 
       /**
-       * @summary 查询退款单。
+       * @summary Queries refund orders.
        *
        * @param request TicketQueryRefundOrderRequest
        * @param headers map
@@ -655,7 +655,7 @@ namespace AirticketOpen20230117
       Models::TicketQueryRefundOrderResponse ticketQueryRefundOrderWithOptions(const Models::TicketQueryRefundOrderRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 查询退款单。
+       * @summary Queries refund orders.
        *
        * @param request TicketQueryRefundOrderRequest
        * @return TicketQueryRefundOrderResponse
@@ -663,7 +663,7 @@ namespace AirticketOpen20230117
       Models::TicketQueryRefundOrderResponse ticketQueryRefundOrder(const Models::TicketQueryRefundOrderRequest &request);
 
       /**
-       * @summary 查询门票景区。
+       * @summary Queries scenic spots.
        *
        * @param request TicketQueryScenicRequest
        * @param headers map
@@ -673,7 +673,7 @@ namespace AirticketOpen20230117
       Models::TicketQueryScenicResponse ticketQueryScenicWithOptions(const Models::TicketQueryScenicRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 查询门票景区。
+       * @summary Queries scenic spots.
        *
        * @param request TicketQueryScenicRequest
        * @return TicketQueryScenicResponse
@@ -681,7 +681,7 @@ namespace AirticketOpen20230117
       Models::TicketQueryScenicResponse ticketQueryScenic(const Models::TicketQueryScenicRequest &request);
 
       /**
-       * @summary 查询货架。
+       * @summary Queries the shelves.
        *
        * @param request TicketQueryShelfRequest
        * @param headers map
@@ -691,7 +691,7 @@ namespace AirticketOpen20230117
       Models::TicketQueryShelfResponse ticketQueryShelfWithOptions(const Models::TicketQueryShelfRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 查询货架。
+       * @summary Queries the shelves.
        *
        * @param request TicketQueryShelfRequest
        * @return TicketQueryShelfResponse
@@ -699,7 +699,7 @@ namespace AirticketOpen20230117
       Models::TicketQueryShelfResponse ticketQueryShelf(const Models::TicketQueryShelfRequest &request);
 
       /**
-       * @summary Pays for and issues a ticket.
+       * @summary Processes payment and issues tickets.
        *
        * @param request TicketingRequest
        * @param headers TicketingHeaders
@@ -709,7 +709,7 @@ namespace AirticketOpen20230117
       Models::TicketingResponse ticketingWithOptions(const Models::TicketingRequest &request, const Models::TicketingHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Pays for and issues a ticket.
+       * @summary Processes payment and issues tickets.
        *
        * @param request TicketingRequest
        * @return TicketingResponse
@@ -761,7 +761,7 @@ namespace AirticketOpen20230117
       Models::TransitVisaResponse transitVisa(const Models::TransitVisaRequest &request);
 
       /**
-       * @summary 申请退款
+       * @summary Applies for a refund.
        *
        * @param request ApplyRefundRequest
        * @param headers map
@@ -771,7 +771,7 @@ namespace AirticketOpen20230117
       Models::ApplyRefundResponse applyRefundWithOptions(const Models::ApplyRefundRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 申请退款
+       * @summary Applies for a refund.
        *
        * @param request ApplyRefundRequest
        * @return ApplyRefundResponse
@@ -779,7 +779,7 @@ namespace AirticketOpen20230117
       Models::ApplyRefundResponse applyRefund(const Models::ApplyRefundRequest &request);
 
       /**
-       * @summary 批量查询酒店详情
+       * @summary Queries the details of hotels in batches.
        *
        * @param tmpReq BatchGetHotelDetailRequest
        * @param headers map
@@ -789,7 +789,7 @@ namespace AirticketOpen20230117
       Models::BatchGetHotelDetailResponse batchGetHotelDetailWithOptions(const Models::BatchGetHotelDetailRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 批量查询酒店详情
+       * @summary Queries the details of hotels in batches.
        *
        * @param request BatchGetHotelDetailRequest
        * @return BatchGetHotelDetailResponse
@@ -797,7 +797,7 @@ namespace AirticketOpen20230117
       Models::BatchGetHotelDetailResponse batchGetHotelDetail(const Models::BatchGetHotelDetailRequest &request);
 
       /**
-       * @summary 取消或退款
+       * @summary Cancels or refunds an order.
        *
        * @param request CancelOrRefundRequest
        * @param headers map
@@ -807,7 +807,7 @@ namespace AirticketOpen20230117
       Models::CancelOrRefundResponse cancelOrRefundWithOptions(const Models::CancelOrRefundRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 取消或退款
+       * @summary Cancels or refunds an order.
        *
        * @param request CancelOrRefundRequest
        * @return CancelOrRefundResponse
@@ -815,7 +815,7 @@ namespace AirticketOpen20230117
       Models::CancelOrRefundResponse cancelOrRefund(const Models::CancelOrRefundRequest &request);
 
       /**
-       * @summary 取消订单
+       * @summary Cancels an order.
        *
        * @param request CancelOrderRequest
        * @param headers map
@@ -825,7 +825,7 @@ namespace AirticketOpen20230117
       Models::CancelOrderResponse cancelOrderWithOptions(const Models::CancelOrderRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 取消订单
+       * @summary Cancels an order.
        *
        * @param request CancelOrderRequest
        * @return CancelOrderResponse
@@ -833,7 +833,7 @@ namespace AirticketOpen20230117
       Models::CancelOrderResponse cancelOrder(const Models::CancelOrderRequest &request);
 
       /**
-       * @summary 创单并支付
+       * @summary Creates an order and processes payment.
        *
        * @param tmpReq CreateAndPayRequest
        * @param headers map
@@ -843,7 +843,7 @@ namespace AirticketOpen20230117
       Models::CreateAndPayResponse createAndPayWithOptions(const Models::CreateAndPayRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 创单并支付
+       * @summary Creates an order and processes payment.
        *
        * @param request CreateAndPayRequest
        * @return CreateAndPayResponse
@@ -851,7 +851,7 @@ namespace AirticketOpen20230117
       Models::CreateAndPayResponse createAndPay(const Models::CreateAndPayRequest &request);
 
       /**
-       * @summary 创建订单
+       * @summary Creates an order.
        *
        * @param tmpReq CreateOrderRequest
        * @param headers map
@@ -861,7 +861,7 @@ namespace AirticketOpen20230117
       Models::CreateOrderResponse createOrderWithOptions(const Models::CreateOrderRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 创建订单
+       * @summary Creates an order.
        *
        * @param request CreateOrderRequest
        * @return CreateOrderResponse
@@ -1103,7 +1103,7 @@ namespace AirticketOpen20230117
       Models::GlobalHotelValidatePriceResponse globalHotelValidatePrice(const Models::GlobalHotelValidatePriceRequest &request);
 
       /**
-       * @summary 分销支付
+       * @summary Processes a distribution payment.
        *
        * @param request PayRequest
        * @param headers map
@@ -1113,7 +1113,7 @@ namespace AirticketOpen20230117
       Models::PayResponse payWithOptions(const Models::PayRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 分销支付
+       * @summary Processes a distribution payment.
        *
        * @param request PayRequest
        * @return PayResponse
@@ -1121,7 +1121,7 @@ namespace AirticketOpen20230117
       Models::PayResponse pay(const Models::PayRequest &request);
 
       /**
-       * @summary 查询酒店报价可用性
+       * @summary Queries hotel rate availability.
        *
        * @param tmpReq QueryAvailabilityRequest
        * @param headers map
@@ -1131,7 +1131,7 @@ namespace AirticketOpen20230117
       Models::QueryAvailabilityResponse queryAvailabilityWithOptions(const Models::QueryAvailabilityRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 查询酒店报价可用性
+       * @summary Queries hotel rate availability.
        *
        * @param request QueryAvailabilityRequest
        * @return QueryAvailabilityResponse
@@ -1139,7 +1139,7 @@ namespace AirticketOpen20230117
       Models::QueryAvailabilityResponse queryAvailability(const Models::QueryAvailabilityRequest &request);
 
       /**
-       * @summary 批量日历报价查询
+       * @summary Queries calendar rates in batches.
        *
        * @param tmpReq QueryCalendarAvailabilityRequest
        * @param headers map
@@ -1149,7 +1149,7 @@ namespace AirticketOpen20230117
       Models::QueryCalendarAvailabilityResponse queryCalendarAvailabilityWithOptions(const Models::QueryCalendarAvailabilityRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 批量日历报价查询
+       * @summary Queries calendar rates in batches.
        *
        * @param request QueryCalendarAvailabilityRequest
        * @return QueryCalendarAvailabilityResponse
@@ -1157,7 +1157,7 @@ namespace AirticketOpen20230117
       Models::QueryCalendarAvailabilityResponse queryCalendarAvailability(const Models::QueryCalendarAvailabilityRequest &request);
 
       /**
-       * @summary 查询订单
+       * @summary Queries an order.
        *
        * @param request QueryOrderRequest
        * @param headers map
@@ -1167,7 +1167,7 @@ namespace AirticketOpen20230117
       Models::QueryOrderResponse queryOrderWithOptions(const Models::QueryOrderRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 查询订单
+       * @summary Queries an order.
        *
        * @param request QueryOrderRequest
        * @return QueryOrderResponse
@@ -1175,7 +1175,7 @@ namespace AirticketOpen20230117
       Models::QueryOrderResponse queryOrder(const Models::QueryOrderRequest &request);
 
       /**
-       * @summary 分页查询城市行政区划（中英文）
+       * @summary Queries city administrative divisions in Chinese and English by using paging.
        *
        * @param request SearchCityPageRequest
        * @param headers map
@@ -1185,7 +1185,7 @@ namespace AirticketOpen20230117
       Models::SearchCityPageResponse searchCityPageWithOptions(const Models::SearchCityPageRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 分页查询城市行政区划（中英文）
+       * @summary Queries city administrative divisions in Chinese and English by using paging.
        *
        * @param request SearchCityPageRequest
        * @return SearchCityPageResponse
@@ -1193,7 +1193,7 @@ namespace AirticketOpen20230117
       Models::SearchCityPageResponse searchCityPage(const Models::SearchCityPageRequest &request);
 
       /**
-       * @summary 按城市分页查询酒店列表
+       * @summary Queries a list of hotels by city using paging.
        *
        * @param request SearchHotelListRequest
        * @param headers map
@@ -1203,7 +1203,7 @@ namespace AirticketOpen20230117
       Models::SearchHotelListResponse searchHotelListWithOptions(const Models::SearchHotelListRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 按城市分页查询酒店列表
+       * @summary Queries a list of hotels by city using paging.
        *
        * @param request SearchHotelListRequest
        * @return SearchHotelListResponse
@@ -1211,7 +1211,7 @@ namespace AirticketOpen20230117
       Models::SearchHotelListResponse searchHotelList(const Models::SearchHotelListRequest &request);
 
       /**
-       * @summary 验价
+       * @summary Validates the price.
        *
        * @param tmpReq ValidatePriceRequest
        * @param headers map
@@ -1221,7 +1221,7 @@ namespace AirticketOpen20230117
       Models::ValidatePriceResponse validatePriceWithOptions(const Models::ValidatePriceRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 验价
+       * @summary Validates the price.
        *
        * @param request ValidatePriceRequest
        * @return ValidatePriceResponse

@@ -83,13 +83,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> outOrderNum_ {};
-    // The mapping between passengers and ancillary purchases.
+    // The passenger-ancillary purchase relationship.
     shared_ptr<string> passengerAncillaryPurchaseMapListShrink_ {};
-    // The list of passengers.
+    // The passenger list.
     // 
     // This parameter is required.
     shared_ptr<string> passengerListShrink_ {};
-    // solution_id.
+    // solution_id
     // 
     // This parameter is required.
     shared_ptr<string> solutionId_ {};

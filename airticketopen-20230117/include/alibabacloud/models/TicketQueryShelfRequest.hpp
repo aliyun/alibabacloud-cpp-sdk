@@ -48,8 +48,12 @@ namespace Models
 
 
   protected:
+    // The distributor account.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> accountNo_ {};
+    // The scenic spot ID.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> scenicId_ {};
   };

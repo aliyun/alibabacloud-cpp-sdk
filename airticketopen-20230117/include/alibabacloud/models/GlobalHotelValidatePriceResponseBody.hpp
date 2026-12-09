@@ -226,7 +226,7 @@ namespace Models
 
 
       protected:
-        // The date in yyyy-MM-dd format, based on the hotel\\"s local time zone.
+        // The date in yyyy-MM-dd format, based on the hotel\"s local time zone.
         shared_ptr<string> date_ {};
         // The price for the night.
         shared_ptr<DailyPrices::Price> price_ {};

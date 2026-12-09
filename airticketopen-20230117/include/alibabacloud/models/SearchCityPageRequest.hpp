@@ -75,12 +75,19 @@ namespace Models
 
 
   protected:
+    // The ID of the reseller account.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> accountNo_ {};
+    // The number of items per page.
+    // 
     // This parameter is required.
     shared_ptr<int32_t> count_ {};
+    // The country code based on ISO 3166-1 alpha-2.
     shared_ptr<string> countryCode_ {};
+    // The pagination offset, starting from 0.
     shared_ptr<int32_t> start_ {};
+    // traceId
     shared_ptr<string> tracerId_ {};
   };
 

@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // Change order number
+    // The change order number.
     // 
     // This parameter is required.
     shared_ptr<int64_t> changeOrderNum_ {};

@@ -61,11 +61,11 @@ namespace Models
 
   protected:
     shared_ptr<map<string, string>> commonHeaders_ {};
-    // The access_token.
+    // access_token
     // 
     // This parameter is required.
     shared_ptr<string> xAcsAirticketAccessToken_ {};
-    // The language. Default value: the language configured for the buyer account.
+    // The language. By default, the language configured for the buyer account is used.
     shared_ptr<string> xAcsAirticketLanguage_ {};
   };
 

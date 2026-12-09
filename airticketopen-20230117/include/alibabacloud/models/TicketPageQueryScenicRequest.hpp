@@ -57,9 +57,13 @@ namespace Models
 
 
   protected:
+    // The reseller account number.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> accountNo_ {};
+    // The page number.
     shared_ptr<int32_t> pageNo_ {};
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
   };
 

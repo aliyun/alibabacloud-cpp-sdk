@@ -95,7 +95,9 @@ namespace Models
 
 
       protected:
+        // The fund status. Valid values: 1: Not refunded. 2: Refunding. 3: Refunded. 4: Refund failed.
         shared_ptr<int32_t> fundStatus_ {};
+        // The order status. Valid values: 1: Pending review. 2: Pending refund. 3: Completed. 4: Rejected. 5: Canceled.
         shared_ptr<int32_t> orderStatus_ {};
       };
 
@@ -110,6 +112,7 @@ namespace Models
 
 
     protected:
+      // The list of refund orders.
       shared_ptr<vector<Data::RefundOrders>> refundOrders_ {};
     };
 
@@ -153,10 +156,15 @@ namespace Models
 
 
   protected:
+    // The data.
     shared_ptr<TicketQueryRefundOrderResponseBody::Data> data_ {};
+    // The error code.
     shared_ptr<string> errorCode_ {};
+    // The error message.
     shared_ptr<string> errorMsg_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

@@ -225,21 +225,37 @@ namespace Models
 
 
       protected:
+        // The address of the scenic spot.
         shared_ptr<string> address_ {};
+        // The city where the scenic spot is located.
         shared_ptr<string> city_ {};
+        // The country where the scenic spot is located.
         shared_ptr<string> country_ {};
+        // The description of the scenic spot.
         shared_ptr<string> description_ {};
+        // The list of image URLs for the scenic spot.
         shared_ptr<vector<string>> images_ {};
+        // The latitude. The number of decimal places is consistent with the upstream system.
         shared_ptr<double> latitude_ {};
+        // The level of the scenic spot.
         shared_ptr<string> level_ {};
+        // The longitude. The number of decimal places is consistent with the upstream system.
         shared_ptr<double> longitude_ {};
+        // The name of the scenic spot.
         shared_ptr<string> name_ {};
+        // The opening hours of the scenic spot. The format is not fixed.
         shared_ptr<string> openingTime_ {};
+        // The contact phone number of the scenic spot.
         shared_ptr<string> phone_ {};
+        // The preferential policies. The value is a JSON string.
         shared_ptr<string> preferentialPolicy_ {};
+        // The province where the scenic spot is located.
         shared_ptr<string> province_ {};
+        // The recommended visit duration.
         shared_ptr<string> residenceTime_ {};
+        // The ID of the scenic spot.
         shared_ptr<int64_t> scenicId_ {};
+        // The time zone where the scenic spot is located.
         shared_ptr<string> timezone_ {};
       };
 
@@ -254,6 +270,7 @@ namespace Models
 
 
     protected:
+      // The scenic spot information.
       shared_ptr<Data::Scenic> scenic_ {};
     };
 
@@ -297,10 +314,15 @@ namespace Models
 
 
   protected:
+    // The response data.
     shared_ptr<TicketQueryScenicResponseBody::Data> data_ {};
+    // The error code.
     shared_ptr<string> errorCode_ {};
+    // The error message.
     shared_ptr<string> errorMsg_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

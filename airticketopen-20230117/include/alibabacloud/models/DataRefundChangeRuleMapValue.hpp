@@ -110,17 +110,17 @@ namespace Models
 
 
     protected:
-      // 该改签规则适用航程使用类型 2:去程未使用; 3:回程未使用
+      // The trip usage type to which the change rule applies. Valid values: 2: outbound trip unused; 3: return trip unused.
       shared_ptr<int32_t> type_ {};
-      // 时间单位：day/hour
+      // The unit of time: day/hour.
       shared_ptr<string> timeUnit_ {};
-      // 该退票规则适用于的退票时间区间开始时间，单位（天/小时）
+      // The start time of the refund time range to which the refund rule applies. Unit: day/hour.
       shared_ptr<int32_t> ruleStartTime_ {};
-      // 该退票规则适用于的退票时间区间结束时间，单位（天/小时）
+      // The end time of the refund time range to which the refund rule applies. Unit: day/hour.
       shared_ptr<int32_t> ruleEndTime_ {};
-      // 起飞前X-Y小时(天) 可否可以改签
+      // Indicates whether the ticket can be changed within X-Y hours (days) before departure.
       shared_ptr<bool> canChange_ {};
-      // 起飞前X-Y小时(天) 改签费
+      // The change fee within X-Y hours (days) before departure.
       shared_ptr<double> changeFee_ {};
     };
 
@@ -198,17 +198,17 @@ namespace Models
 
 
     protected:
-      // 该改签规则适用航程使用类型 2:去程未使用; 3:回程未使用
+      // The trip usage type to which the change rule applies. Valid values: 2: outbound trip unused; 3: return trip unused.
       shared_ptr<int32_t> type_ {};
-      // 时间单位：day/hour
+      // The unit of time: day/hour.
       shared_ptr<string> timeUnit_ {};
-      // 该退票规则适用于的退票时间区间开始时间，单位（天/小时）
+      // The start time of the refund time range to which the refund rule applies. Unit: day/hour.
       shared_ptr<int32_t> ruleStartTime_ {};
-      // 该退票规则适用于的退票时间区间结束时间，单位（天/小时）
+      // The end time of the refund time range to which the refund rule applies. Unit: day/hour.
       shared_ptr<int32_t> ruleEndTime_ {};
-      // 起飞前X-Y小时(天) 可否可以改签
+      // Indicates whether the ticket can be changed within X-Y hours (days) before departure.
       shared_ptr<bool> canChange_ {};
-      // 起飞前X-Y小时(天) 改签费
+      // The change fee within X-Y hours (days) before departure.
       shared_ptr<double> changeFee_ {};
     };
 
@@ -305,21 +305,21 @@ namespace Models
 
 
     protected:
-      // 该退票规则适用航程使用类型 0:全程未使用; 1:部分未使用
+      // The trip usage type to which the refund rule applies. Valid values: 0: entire trip unused; 1: partially unused.
       shared_ptr<int32_t> type_ {};
-      // 时间单位：day/hour
+      // The unit of time: day/hour.
       shared_ptr<string> timeUnit_ {};
-      // 该退票规则适用于的退票时间区间开始时间，单位（天/小时）
+      // The start time of the refund time range to which the refund rule applies. Unit: day/hour.
       shared_ptr<int32_t> ruleStartTime_ {};
-      // 该退票规则适用于的退票时间区间结束时间，单位（天/小时）
+      // The end time of the refund time range to which the refund rule applies. Unit: day/hour.
       shared_ptr<int32_t> ruleEndTime_ {};
-      // 起飞前X-Y小时(天) 可否退票
+      // Indicates whether the ticket can be refunded within X-Y hours (days) before departure.
       shared_ptr<bool> canRefund_ {};
-      // 起飞前X-Y小时(天) 退票手续费
+      // The refund handling fee within X-Y hours (days) before departure.
       shared_ptr<double> refundFee_ {};
-      // 起飞前X-Y小时(天) 是否全额退税
+      // Indicates whether the full tax amount can be refunded within X-Y hours (days) before departure.
       shared_ptr<bool> canReturnAllTax_ {};
-      // 起飞前X-Y小时(天) 可部分退税金额
+      // The partially refundable tax amount within X-Y hours (days) before departure.
       shared_ptr<double> returnPartTaxFee_ {};
     };
 
@@ -416,21 +416,21 @@ namespace Models
 
 
     protected:
-      // 该退票规则适用航程使用类型 0:全程未使用; 1:部分未使用
+      // The trip usage type to which the refund rule applies. Valid values: 0: entire trip unused; 1: partially unused.
       shared_ptr<int32_t> type_ {};
-      // 时间单位：day/hour
+      // The unit of time: day/hour.
       shared_ptr<string> timeUnit_ {};
-      // 该退票规则适用于的退票时间区间开始时间，单位（天/小时）
+      // The start time of the refund time range to which the refund rule applies. Unit: day/hour.
       shared_ptr<int32_t> ruleStartTime_ {};
-      // 该退票规则适用于的退票时间区间结束时间，单位（天/小时）
+      // The end time of the refund time range to which the refund rule applies. Unit: day/hour.
       shared_ptr<int32_t> ruleEndTime_ {};
-      // 起飞前X-Y小时(天) 可否退票
+      // Indicates whether the ticket can be refunded within X-Y hours (days) before departure.
       shared_ptr<bool> canRefund_ {};
-      // 起飞前X-Y小时(天) 退票手续费
+      // The refund handling fee within X-Y hours (days) before departure.
       shared_ptr<double> refundFee_ {};
-      // 起飞前X-Y小时(天) 是否全额退税
+      // Indicates whether the full tax amount can be refunded within X-Y hours (days) before departure.
       shared_ptr<bool> canReturnAllTax_ {};
-      // 起飞前X-Y小时(天) 可部分退税金额
+      // The partially refundable tax amount within X-Y hours (days) before departure.
       shared_ptr<double> returnPartTaxFee_ {};
     };
 
@@ -473,13 +473,13 @@ namespace Models
 
 
   protected:
-    // 全程未使用退票规则
+    // The refund rules for the entirely unused trip.
     shared_ptr<vector<DataRefundChangeRuleMapValue::RefundRuleAllUnusedList>> refundRuleAllUnusedList_ {};
-    // 部分未使用退票规则
+    // The refund rules for the partially unused trip.
     shared_ptr<vector<DataRefundChangeRuleMapValue::RefundRulePartUnusedList>> refundRulePartUnusedList_ {};
-    // 回程未使用改签规则
+    // The change rules for the unused return trip.
     shared_ptr<vector<DataRefundChangeRuleMapValue::ChangeRuleInUnusedList>> changeRuleInUnusedList_ {};
-    // 去程未使用改签规则
+    // The change rules for the unused outbound trip.
     shared_ptr<vector<DataRefundChangeRuleMapValue::ChangeRuleOutUnusedList>> changeRuleOutUnusedList_ {};
   };
 

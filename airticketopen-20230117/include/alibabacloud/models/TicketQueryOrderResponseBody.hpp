@@ -115,9 +115,16 @@ namespace Models
 
 
       protected:
+        // The voucher code.
         shared_ptr<string> code_ {};
+        // The total number of times the voucher can be redeemed.
         shared_ptr<int32_t> totalTimes_ {};
+        // The voucher type. Valid values:
+        // - 1: Voucher code.
+        // - 2: Image.
+        // - 3: PDF.
         shared_ptr<int32_t> type_ {};
+        // The URL of the QR code voucher image.
         shared_ptr<string> url_ {};
       };
 
@@ -168,8 +175,19 @@ namespace Models
 
 
       protected:
+        // The fund status. Valid values:
+        // - 1: Unpaid.
+        // - 2: Payment in progress.
+        // - 3: Completed.
+        // - 4: Refunded.
         shared_ptr<int32_t> fundStatus_ {};
+        // The Alibaba Travel order ID.
         shared_ptr<string> orderId_ {};
+        // The order status. Valid values:
+        // - 1: Pending payment.
+        // - 2: Pending ticketing.
+        // - 3: Completed.
+        // - 4: Closed.
         shared_ptr<int32_t> orderStatus_ {};
       };
 
@@ -194,7 +212,9 @@ namespace Models
 
 
     protected:
+      // The order information.
       shared_ptr<Data::Order> order_ {};
+      // The list of vouchers.
       shared_ptr<vector<Data::Vouchers>> vouchers_ {};
     };
 
@@ -238,10 +258,15 @@ namespace Models
 
 
   protected:
+    // The returned data.
     shared_ptr<TicketQueryOrderResponseBody::Data> data_ {};
+    // The error code.
     shared_ptr<string> errorCode_ {};
+    // The error message.
     shared_ptr<string> errorMsg_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request was successful.
     shared_ptr<bool> success_ {};
   };
 

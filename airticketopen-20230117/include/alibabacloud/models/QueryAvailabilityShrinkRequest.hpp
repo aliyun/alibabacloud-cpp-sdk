@@ -112,18 +112,31 @@ namespace Models
 
 
   protected:
+    // The ID of the distributor account.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> accountNo_ {};
+    // The number of adults.
     shared_ptr<int32_t> adultCount_ {};
+    // The check-in date in the yyyy-MM-dd format.
+    // 
     // This parameter is required.
     shared_ptr<string> checkInDate_ {};
+    // The check-out date in the yyyy-MM-dd format.
+    // 
     // This parameter is required.
     shared_ptr<string> checkOutDate_ {};
+    // The number of children.
     shared_ptr<int32_t> childCount_ {};
+    // The list of children\"s ages.
     shared_ptr<string> childrenAgesShrink_ {};
+    // The number of rooms.
     shared_ptr<int32_t> roomCount_ {};
+    // The list of standard hotel IDs.
+    // 
     // This parameter is required.
     shared_ptr<string> standardHotelIdsShrink_ {};
+    // TraceId
     shared_ptr<string> tracerId_ {};
   };
 

@@ -270,9 +270,9 @@ namespace Models
         shared_ptr<string> arrivalCity_ {};
         // The arrival terminal of the flight.
         shared_ptr<string> arriveTerminal_ {};
-        // (该属性废弃)航班到达日期时间，utc时间戳
+        // (Deprecated) The arrival date and time of the flight. The value is a UTC timestamp.
         shared_ptr<int64_t> arriveTime_ {};
-        // (必填参数)航班到达日期时间，航班的旅行时间，格式：yyyy-MM-dd HH:mm:ss
+        // (Required) The arrival date and time of the flight. Format: yyyy-MM-dd HH:mm:ss.
         shared_ptr<string> arriveTimeStr_ {};
         // Indicates whether the flight is a codeshare flight.
         shared_ptr<bool> codeShare_ {};
@@ -292,9 +292,9 @@ namespace Models
         shared_ptr<string> departureDate_ {};
         // The departure terminal of the flight.
         shared_ptr<string> departureTerminal_ {};
-        // (该属性废弃)航班起飞日期，utc时间戳
+        // (Deprecated) The departure date of the flight. The value is a UTC timestamp.
         shared_ptr<int64_t> departureTime_ {};
-        // (必填参数)航班起飞日期时间，航班的旅行时间，格式：yyyy-MM-dd HH:mm:ss
+        // (Required) The departure date and time of the flight. Format: yyyy-MM-dd HH:mm:ss.
         shared_ptr<string> departureTimeStr_ {};
         // The marketing flight number (such as KA5809).
         // 

@@ -126,10 +126,15 @@ namespace Models
 
 
       protected:
+        // The name of the city.
         shared_ptr<string> cityName_ {};
+        // The name of the country.
         shared_ptr<string> countryName_ {};
+        // The name of the hotel.
         shared_ptr<string> hotelName_ {};
+        // The standard hotel ID on the platform.
         shared_ptr<string> standardHotelId_ {};
+        // The status of the hotel. Valid values: ONLINE and OFFLINE.
         shared_ptr<string> status_ {};
       };
 
@@ -152,7 +157,9 @@ namespace Models
 
 
     protected:
+      // The list of hotels.
       shared_ptr<vector<Data::Hotels>> hotels_ {};
+      // The total number of entries.
       shared_ptr<int32_t> total_ {};
     };
 
@@ -203,11 +210,17 @@ namespace Models
 
 
   protected:
+    // The business data.
     shared_ptr<SearchHotelListResponseBody::Data> data_ {};
+    // The error code.
     shared_ptr<string> errorCode_ {};
+    // The error message.
     shared_ptr<string> errorMsg_ {};
+    // The unique ID of the request.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
+    // traceId
     shared_ptr<string> tracerId_ {};
   };
 

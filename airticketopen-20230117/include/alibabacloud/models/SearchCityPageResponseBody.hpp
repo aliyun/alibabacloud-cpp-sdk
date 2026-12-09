@@ -165,14 +165,23 @@ namespace Models
 
 
       protected:
+        // The Chinese name.
         shared_ptr<string> cnName_ {};
+        // The city code.
         shared_ptr<int32_t> code_ {};
+        // The country code.
         shared_ptr<int32_t> country_ {};
+        // The country code based on ISO 3166-1 alpha-2.
         shared_ptr<string> countryCode_ {};
+        // The English name.
         shared_ptr<string> enName_ {};
+        // The administrative level.
         shared_ptr<int32_t> level_ {};
+        // The code of the parent city.
         shared_ptr<int32_t> parentCode_ {};
+        // The region.
         shared_ptr<int32_t> region_ {};
+        // The type.
         shared_ptr<int32_t> type_ {};
       };
 
@@ -202,8 +211,11 @@ namespace Models
 
 
     protected:
+      // The list of cities.
       shared_ptr<vector<Data::Cities>> cities_ {};
+      // Indicates whether a next page is available.
       shared_ptr<bool> hasNext_ {};
+      // The total count.
       shared_ptr<int32_t> total_ {};
     };
 
@@ -254,11 +266,17 @@ namespace Models
 
 
   protected:
+    // The business data.
     shared_ptr<SearchCityPageResponseBody::Data> data_ {};
+    // The error code.
     shared_ptr<string> errorCode_ {};
+    // The error message.
     shared_ptr<string> errorMsg_ {};
+    // The unique ID of the request.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
+    // TraceId
     shared_ptr<string> tracerId_ {};
   };
 

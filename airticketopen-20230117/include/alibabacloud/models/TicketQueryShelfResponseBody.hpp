@@ -143,7 +143,9 @@ namespace Models
 
 
           protected:
+            // The standard product unit (SPU) ID of the charge item.
             shared_ptr<int64_t> spuId_ {};
+            // The ticket type ID.
             shared_ptr<int64_t> ticketKindId_ {};
           };
 
@@ -173,8 +175,11 @@ namespace Models
 
 
         protected:
+          // The shelf cells, which are combinations of SPUs and ticket types.
           shared_ptr<vector<Tabs::Cells>> cells_ {};
+          // The tab index.
           shared_ptr<int32_t> tabIndex_ {};
+          // The tab name.
           shared_ptr<string> tabName_ {};
         };
 
@@ -211,9 +216,13 @@ namespace Models
 
 
       protected:
+        // The shelf ID.
         shared_ptr<int64_t> shelfId_ {};
+        // The shelf index.
         shared_ptr<int32_t> shelfIndex_ {};
+        // The shelf name.
         shared_ptr<string> shelfName_ {};
+        // The shelf tabs.
         shared_ptr<vector<Shelves::Tabs>> tabs_ {};
       };
 
@@ -228,6 +237,7 @@ namespace Models
 
 
     protected:
+      // The shelves.
       shared_ptr<vector<Data::Shelves>> shelves_ {};
     };
 
@@ -271,10 +281,15 @@ namespace Models
 
 
   protected:
+    // The data.
     shared_ptr<TicketQueryShelfResponseBody::Data> data_ {};
+    // The error code.
     shared_ptr<string> errorCode_ {};
+    // The error message.
     shared_ptr<string> errorMsg_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

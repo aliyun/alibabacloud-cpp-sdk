@@ -94,18 +94,31 @@ namespace Models
 
 
   protected:
+    // The distributor account.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> accountNo_ {};
+    // The contact person.
+    // 
     // This parameter is required.
     shared_ptr<string> contactShrink_ {};
+    // The distributor order ID. This value must be unique.
+    // 
     // This parameter is required.
     shared_ptr<string> distributorOrderId_ {};
+    // The ticket product.
+    // 
     // This parameter is required.
     shared_ptr<string> orderProductShrink_ {};
+    // The purchase quantity.
+    // 
     // This parameter is required.
     shared_ptr<int32_t> quantity_ {};
+    // The total distribution price of the order.
+    // 
     // This parameter is required.
     shared_ptr<string> totalDistributionPriceShrink_ {};
+    // The list of travelers.
     shared_ptr<string> travelersShrink_ {};
   };
 

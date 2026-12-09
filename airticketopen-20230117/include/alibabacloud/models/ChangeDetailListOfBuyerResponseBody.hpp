@@ -121,9 +121,9 @@ namespace Models
       protected:
         // The current page number.
         shared_ptr<int32_t> currentPage_ {};
-        // The number of records per page.
+        // The number of entries per page.
         shared_ptr<int32_t> pageSize_ {};
-        // The total number of records.
+        // The total number of entries.
         shared_ptr<int32_t> totalCount_ {};
         // The total number of pages.
         shared_ptr<int32_t> totalPage_ {};
@@ -207,12 +207,12 @@ namespace Models
         shared_ptr<int64_t> changeOrderNum_ {};
         // The order number.
         shared_ptr<int64_t> orderNum_ {};
-        // The application order status. Valid values:
+        // The status of the application. Valid values:
         // - 0: initial state
         // - 1: pending payment
         // - 2: payment successful
         // - 3: change successful
-        // - 4: change closed.
+        // - 4: change closed
         shared_ptr<int32_t> orderStatus_ {};
         // The payment status. Valid values:
         // - 0: initial state
@@ -220,11 +220,11 @@ namespace Models
         // - 2: payment successful
         // - 3: transaction successful
         // - 4: paid order closed successfully
-        // - 5: unpaid order closed successfully.
+        // - 5: unpaid order closed successfully
         shared_ptr<int32_t> payStatus_ {};
-        // The transaction number.
+        // The transaction serial number.
         shared_ptr<string> transactionNo_ {};
-        // The order creation time. The value is a UTC timestamp.
+        // The time when the order was created, specified as a UTC timestamp.
         shared_ptr<int64_t> utcCreateTime_ {};
       };
 
@@ -249,7 +249,7 @@ namespace Models
 
 
     protected:
-      // The data list.
+      // The list of data.
       shared_ptr<vector<Data::List>> list_ {};
       // The pagination information.
       shared_ptr<Data::Pagination> pagination_ {};
@@ -312,16 +312,17 @@ namespace Models
 
 
   protected:
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The data returned for a successful request.
+    // The data returned when the request is successful.
     shared_ptr<ChangeDetailListOfBuyerResponseBody::Data> data_ {};
     // The business error code.
     shared_ptr<string> errorCode_ {};
-    // The data returned with the error.
+    // The data returned in the error response.
     Darabonba::Json errorData_ {};
     // The error message.
     shared_ptr<string> errorMsg_ {};
-    // The HTTP status code. The value is always 200 for successful HTTP requests.
+    // The HTTP status code. A value of 200 indicates that the request is successful.
     shared_ptr<int32_t> status_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

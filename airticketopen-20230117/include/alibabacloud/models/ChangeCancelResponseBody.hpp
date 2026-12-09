@@ -98,16 +98,17 @@ namespace Models
 
 
   protected:
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The data returned for a successful request.
     Darabonba::Json data_ {};
-    // Business error code
+    // The business error code.
     shared_ptr<string> errorCode_ {};
     // The data returned for a failed request.
     Darabonba::Json errorData_ {};
-    // Error message
+    // The error message.
     shared_ptr<string> errorMsg_ {};
-    // If the HTTP request is successful, the status value is 200.
+    // The HTTP status code. A value of 200 indicates that the request is successful.
     shared_ptr<int32_t> status_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

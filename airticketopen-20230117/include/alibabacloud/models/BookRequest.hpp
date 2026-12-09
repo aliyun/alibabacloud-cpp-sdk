@@ -129,20 +129,13 @@ namespace Models
 
 
       protected:
-        // The place of issue. Use a two-letter country code.
+        // The two-letter code for the place of issue.
         shared_ptr<string> certIssuePlace_ {};
-        // The credential number.
+        // The document number.
         shared_ptr<string> credentialNum_ {};
-        // The credential type. Valid values:
-        // - 0: ID card
-        // - 1: passport
-        // - 4: Home Return Permit
-        // - 5: Taiwan Compatriot Permit
-        // - 6: Hong Kong and Macau Travel Permit
-        // - 12: Taiwan Travel Permit
-        // - 19: no credential.
+        // The credential type. Valid values: 0: ID card; 1: passport; 4: Home Return Permit; 5: Mainland Travel Permit for Taiwan Residents; 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao; 12: Exit-Entry Permit for Travelling to and from Taiwan; 19: no document.
         shared_ptr<int32_t> credentialType_ {};
-        // The expiration date of the credential.
+        // The document expiration date.
         shared_ptr<string> expireDate_ {};
       };
 
@@ -215,23 +208,21 @@ namespace Models
 
 
     protected:
-      // The date of birth in yyyyMMdd format.
+      // The birthday in yyyyMMdd format.
       shared_ptr<string> birthday_ {};
-      // The credential information.
+      // The identity document.
       shared_ptr<PassengerList::Credential> credential_ {};
       // The first name.
       // 
       // This parameter is required.
       shared_ptr<string> firstName_ {};
-      // The gender. Valid values:
-      // - 0: MALE
-      // - 1: FEMALE.
+      // The gender. Valid values: 0: male; 1: female.
       shared_ptr<int32_t> gender_ {};
       // The last name.
       // 
       // This parameter is required.
       shared_ptr<string> lastName_ {};
-      // The country calling code for the mobile phone number.
+      // The country calling code for the mobile phone.
       // 
       // This parameter is required.
       shared_ptr<string> mobileCountryCode_ {};
@@ -239,12 +230,9 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> mobilePhoneNumber_ {};
-      // The nationality. Use a two-letter country code.
+      // The two-letter nationality code.
       shared_ptr<string> nationality_ {};
-      // The passenger type. Valid values:
-      // - 0: adult
-      // - 1: child
-      // - 8: infant.
+      // The passenger type. Valid values: 0: adult; 1: child; 8: infant.
       // 
       // This parameter is required.
       shared_ptr<int32_t> type_ {};
@@ -362,31 +350,31 @@ namespace Models
 
 
         protected:
-          // The place of issue. Use a two-letter country code.
+          // The two-letter code for the place of issue.
           shared_ptr<string> certIssuePlace_ {};
-          // The credential number.
+          // The document number.
           shared_ptr<string> credentialNum_ {};
           // The credential type. Valid values:
           // - 0: ID card
-          // - 1: passport
-          // - 2: student ID
-          // - 3: military ID
+          // - 1: Passport
+          // - 2: Student ID card
+          // - 3: Military ID card
           // - 4: Home Return Permit
-          // - 5: Taiwan Compatriot Permit
-          // - 6: Hong Kong and Macau Travel Permit
-          // - 7: international seafarer certificate
-          // - 8: foreigner permanent residence permit
-          // - 10: police officer certificate
-          // - 11: soldier certificate
-          // - 12: Taiwan Travel Permit
-          // - 13: Taiwan Entry Permit
-          // - 14: household register
-          // - 15: birth certificate
-          // - 16: driver license
-          // - 17: Hong Kong and Macau resident residence permit
-          // - 18: Taiwan resident residence permit.
+          // - 5: Mainland Travel Permit for Taiwan Residents
+          // - 6: Exit-Entry Permit for Hong Kong and Macao
+          // - 7: International seafarer
+          // - 8: Foreign permanent resident ID card
+          // - 10: Police officer ID card
+          // - 11: Soldier ID card
+          // - 12: Travel permit to Taiwan
+          // - 13: Entry permit for Taiwan
+          // - 14: Household register
+          // - 15: Birth certificate
+          // - 16: Driver\"s license
+          // - 17: Residence permit for Hong Kong and Macao residents
+          // - 18: Residence permit for Taiwan residents
           shared_ptr<int32_t> credentialType_ {};
-          // The expiration date of the credential.
+          // The document expiration date.
           shared_ptr<string> expireDate_ {};
         };
 
@@ -459,23 +447,21 @@ namespace Models
 
 
       protected:
-        // The date of birth in yyyyMMdd format.
+        // The birthday in yyyyMMdd format.
         shared_ptr<string> birthday_ {};
-        // The credential information.
+        // The identity document.
         shared_ptr<PassengerList::Credential> credential_ {};
         // The first name.
         // 
         // This parameter is required.
         shared_ptr<string> firstName_ {};
-        // The gender. Valid values:
-        // - 0: MALE
-        // - 1: FEMALE.
+        // The gender. Valid values: 0: male; 1: female.
         shared_ptr<int32_t> gender_ {};
         // The last name.
         // 
         // This parameter is required.
         shared_ptr<string> lastName_ {};
-        // The country calling code for the mobile phone number.
+        // The country calling code for the mobile phone.
         // 
         // This parameter is required.
         shared_ptr<string> mobileCountryCode_ {};
@@ -485,10 +471,7 @@ namespace Models
         shared_ptr<string> mobilePhoneNumber_ {};
         // The nationality.
         shared_ptr<string> nationality_ {};
-        // The passenger type. Valid values:
-        // - 0: adult
-        // - 1: child
-        // - 8: infant.
+        // The passenger type. Valid values: 0: adult; 1: child; 8: infant.
         // 
         // This parameter is required.
         shared_ptr<int32_t> type_ {};
@@ -532,9 +515,9 @@ namespace Models
 
 
       protected:
-        // The ancillary product ID.
+        // The ID of the ancillary product.
         shared_ptr<string> ancillaryId_ {};
-        // The ancillary product type. Currently supported value: 4 (paid baggage). More types will be supported in the future.
+        // The type of the ancillary product. Currently, only 4 (paid baggage) is supported. More types will be supported in the future.
         shared_ptr<int32_t> ancillaryType_ {};
       };
 
@@ -559,9 +542,9 @@ namespace Models
 
 
     protected:
-      // The ancillary product object for the booking request.
+      // The ancillary service object in the order creation request parameters.
       shared_ptr<PassengerAncillaryPurchaseMapList::BookAncillaryReqItem> bookAncillaryReqItem_ {};
-      // The list of passengers who purchase the same ancillary product.
+      // The list of passengers purchasing the same ancillary service.
       shared_ptr<vector<PassengerAncillaryPurchaseMapList::PassengerList>> passengerList_ {};
     };
 
@@ -694,13 +677,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> outOrderNum_ {};
-    // The mapping between passengers and ancillary purchases.
+    // The passenger-ancillary purchase relationship.
     shared_ptr<vector<BookRequest::PassengerAncillaryPurchaseMapList>> passengerAncillaryPurchaseMapList_ {};
-    // The list of passengers.
+    // The passenger list.
     // 
     // This parameter is required.
     shared_ptr<vector<BookRequest::PassengerList>> passengerList_ {};
-    // solution_id.
+    // solution_id
     // 
     // This parameter is required.
     shared_ptr<string> solutionId_ {};

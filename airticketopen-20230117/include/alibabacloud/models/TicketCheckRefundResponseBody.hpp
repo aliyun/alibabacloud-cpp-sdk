@@ -174,10 +174,15 @@ namespace Models
 
 
           protected:
+            // The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticket issuance time. 4: expiration date.
             shared_ptr<int32_t> anchor_ {};
+            // The fixed time. Required when anchor is set to 1. Format: yyyy-MM-dd.
             shared_ptr<string> fixedTime_ {};
+            // The time of day on the offset date, in HH:MM format.
             shared_ptr<string> offsetDayOfTime_ {};
+            // The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
             shared_ptr<int32_t> offsetUnit_ {};
+            // The offset value.
             shared_ptr<int32_t> offsetValue_ {};
           };
 
@@ -246,10 +251,15 @@ namespace Models
 
 
           protected:
+            // The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticket issuance time. 4: expiration date.
             shared_ptr<int32_t> anchor_ {};
+            // The fixed time. Required when anchor is set to 1. Format: yyyy-MM-dd.
             shared_ptr<string> fixedTime_ {};
+            // The time of day on the offset date, in HH:MM format.
             shared_ptr<string> offsetDayOfTime_ {};
+            // The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
             shared_ptr<int32_t> offsetUnit_ {};
+            // The offset value.
             shared_ptr<int32_t> offsetValue_ {};
           };
 
@@ -295,10 +305,15 @@ namespace Models
 
 
         protected:
+          // The service fee value. The meaning of this field depends on the value of feeType.
           shared_ptr<double> fee_ {};
+          // The billing basis. Valid values: 1: per ticket. 2: per order.
           shared_ptr<int32_t> feeBase_ {};
+          // The type of refund service fee. Valid values: 1: percentage. 2: fixed amount.
           shared_ptr<int32_t> feeType_ {};
+          // The start time of the tier. A null value indicates no restriction.
           shared_ptr<RefundStageRules::From> from_ {};
+          // The end time of the tier. A null value indicates no restriction.
           shared_ptr<RefundStageRules::To> to_ {};
         };
 
@@ -321,7 +336,9 @@ namespace Models
 
 
       protected:
+        // The tiered refund rules.
         shared_ptr<vector<RefundRule::RefundStageRules>> refundStageRules_ {};
+        // The refund type. Valid values: 1: refundable at any time. 2: conditionally refundable. 3: non-refundable.
         shared_ptr<int32_t> refundType_ {};
       };
 
@@ -363,7 +380,9 @@ namespace Models
 
 
       protected:
+        // The amount in the smallest unit of the currency.
         shared_ptr<int64_t> amount_ {};
+        // The currency code, such as USD or CNY.
         shared_ptr<string> currencyCode_ {};
       };
 
@@ -395,8 +414,11 @@ namespace Models
 
 
     protected:
+      // Indicates whether the order is eligible for a refund.
       shared_ptr<bool> canRefund_ {};
+      // The amount eligible for refund.
       shared_ptr<Data::RefundAmount> refundAmount_ {};
+      // The refund rule.
       shared_ptr<Data::RefundRule> refundRule_ {};
     };
 
@@ -440,10 +462,15 @@ namespace Models
 
 
   protected:
+    // The response data.
     shared_ptr<TicketCheckRefundResponseBody::Data> data_ {};
+    // The error code.
     shared_ptr<string> errorCode_ {};
+    // The error message.
     shared_ptr<string> errorMsg_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request was successful.
     shared_ptr<bool> success_ {};
   };
 

@@ -66,11 +66,17 @@ namespace Models
 
 
   protected:
+    // The distributor account ID.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> accountNo_ {};
+    // The sales order number.
+    // 
     // This parameter is required.
     shared_ptr<string> orderNo_ {};
+    // The reason for the refund.
     shared_ptr<string> refundReason_ {};
+    // TraceId
     shared_ptr<string> tracerId_ {};
   };
 

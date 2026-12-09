@@ -157,9 +157,13 @@ namespace Models
 
 
           protected:
+            // The intended payment amount, which is the deduction price converted from the quotation price.
             shared_ptr<string> payIntendedAmount_ {};
+            // The intended payment currency code, which is the deduction currency and the actual currency paid by the user.
             shared_ptr<string> payIntendedCurrencyCode_ {};
+            // The quotation currency code.
             shared_ptr<string> quotationCurrencyCode_ {};
+            // The locked exchange rate, which is the exchange rate used to convert the quotation price to the actual payment price.
             shared_ptr<string> toPayCurrencyRate_ {};
           };
 
@@ -174,6 +178,7 @@ namespace Models
 
 
         protected:
+          // The ABA locked exchange rate information. This parameter has a value only when the payment method is ABA payment and the quotation currency is different from the deduction currency.
           shared_ptr<OrderAttribute::AbaPayLockRateInfo> abaPayLockRateInfo_ {};
         };
 
@@ -196,6 +201,7 @@ namespace Models
 
 
       protected:
+        // The order attributes.
         shared_ptr<OrderList::OrderAttribute> orderAttribute_ {};
         // The order number.
         shared_ptr<int64_t> orderNum_ {};
@@ -212,7 +218,7 @@ namespace Models
 
 
     protected:
-      // The list of order information. If you call the Book operation again with the same parameters after a successful booking, the order number is returned.
+      // The list of order information. If a booking request is repeatedly submitted with the same input parameters and the previous booking was successful, the order number is returned.
       shared_ptr<vector<ErrorData::OrderList>> orderList_ {};
     };
 
@@ -331,9 +337,13 @@ namespace Models
 
 
           protected:
+            // The intended payment amount, which is the deduction price converted from the quotation price.
             shared_ptr<string> payIntendedAmount_ {};
+            // The intended payment currency code, which is the deduction currency and the actual currency paid by the user.
             shared_ptr<string> payIntendedCurrencyCode_ {};
+            // The quotation currency code.
             shared_ptr<string> quotationCurrencyCode_ {};
+            // The locked exchange rate, which is the exchange rate used to convert the quotation price to the actual payment price.
             shared_ptr<string> toPayCurrencyRate_ {};
           };
 
@@ -348,6 +358,7 @@ namespace Models
 
 
         protected:
+          // The ABA locked exchange rate information. This parameter has a value only when the payment method is ABA payment and the quotation currency is different from the deduction currency.
           shared_ptr<OrderAttribute::AbaPayLockRateInfo> abaPayLockRateInfo_ {};
         };
 
@@ -370,6 +381,7 @@ namespace Models
 
 
       protected:
+        // The order attributes.
         shared_ptr<OrderList::OrderAttribute> orderAttribute_ {};
         // The order number.
         shared_ptr<int64_t> orderNum_ {};
@@ -449,15 +461,15 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The data returned for a successful request.
+    // The data returned when the request is successfully processed.
     shared_ptr<BookResponseBody::Data> data_ {};
     // The business error code.
     shared_ptr<string> errorCode_ {};
-    // The data returned with the error.
+    // The data carried in the error response.
     shared_ptr<BookResponseBody::ErrorData> errorData_ {};
     // The error message.
     shared_ptr<string> errorMsg_ {};
-    // The HTTP status code. The value is always 200 for successful HTTP requests.
+    // The HTTP request status. The value is always 200.
     shared_ptr<int32_t> status_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

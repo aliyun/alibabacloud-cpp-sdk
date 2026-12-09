@@ -48,8 +48,12 @@ namespace Models
 
 
   protected:
+    // The distributor account.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> accountNo_ {};
+    // The product ID.
+    // 
     // This parameter is required.
     shared_ptr<string> productId_ {};
   };

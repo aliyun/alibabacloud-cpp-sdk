@@ -68,11 +68,11 @@ namespace Models
   protected:
     // The page index.
     shared_ptr<int32_t> pageIndex_ {};
-    // The page size.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The start time for change order creation. The value is a 13-digit UTC timestamp.
+    // The start time of change order creation, specified as a 13-digit UTC timestamp.
     shared_ptr<int64_t> utcCreateBegin_ {};
-    // The end time for change order creation. The value is a 13-digit UTC timestamp.
+    // The end time of change order creation, specified as a 13-digit UTC timestamp.
     shared_ptr<int64_t> utcCreateEnd_ {};
   };
 

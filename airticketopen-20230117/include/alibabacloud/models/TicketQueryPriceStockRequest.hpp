@@ -66,11 +66,17 @@ namespace Models
 
 
   protected:
+    // The distributor account.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> accountNo_ {};
+    // The end date of the query. Format: yyyy-MM-dd.
     shared_ptr<string> endDate_ {};
+    // The product ID.
+    // 
     // This parameter is required.
     shared_ptr<string> productId_ {};
+    // The start date of the query. Format: yyyy-MM-dd.
     shared_ptr<string> startDate_ {};
   };
 

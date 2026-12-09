@@ -2,12 +2,14 @@
 #include <alibabacloud/AirticketOpen20230117.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 #include <darabonba/Convert.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
 using namespace AlibabaCloud::OpenApi::Utils::Models;
@@ -18,6 +20,9 @@ namespace AirticketOpen20230117
 {
 
 AlibabaCloud::AirticketOpen20230117::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "airticketOpen";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("airticketopen", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -403,7 +408,7 @@ ChangeApplyResponse Client::changeApply(const ChangeApplyRequest &request) {
 }
 
 /**
- * @summary Cancel the change order.
+ * @summary Cancels a change order.
  *
  * @param request ChangeCancelRequest
  * @param headers ChangeCancelHeaders
@@ -449,7 +454,7 @@ ChangeCancelResponse Client::changeCancelWithOptions(const ChangeCancelRequest &
 }
 
 /**
- * @summary Cancel the change order.
+ * @summary Cancels a change order.
  *
  * @param request ChangeCancelRequest
  * @return ChangeCancelResponse
@@ -461,7 +466,7 @@ ChangeCancelResponse Client::changeCancel(const ChangeCancelRequest &request) {
 }
 
 /**
- * @summary Confirms a flight change order.
+ * @summary Confirms a change order.
  *
  * @param request ChangeConfirmRequest
  * @param headers ChangeConfirmHeaders
@@ -507,7 +512,7 @@ ChangeConfirmResponse Client::changeConfirmWithOptions(const ChangeConfirmReques
 }
 
 /**
- * @summary Confirms a flight change order.
+ * @summary Confirms a change order.
  *
  * @param request ChangeConfirmRequest
  * @return ChangeConfirmResponse
@@ -577,7 +582,7 @@ ChangeDetailResponse Client::changeDetail(const ChangeDetailRequest &request) {
 }
 
 /**
- * @summary Queries a paging list of change order summaries by buyer account.
+ * @summary Performs a paged query with paging parameters to retrieve a list of brief change order information for a buyer account.
  *
  * @param request ChangeDetailListOfBuyerRequest
  * @param headers ChangeDetailListOfBuyerHeaders
@@ -635,7 +640,7 @@ ChangeDetailListOfBuyerResponse Client::changeDetailListOfBuyerWithOptions(const
 }
 
 /**
- * @summary Queries a paging list of change order summaries by buyer account.
+ * @summary Performs a paged query with paging parameters to retrieve a list of brief change order information for a buyer account.
  *
  * @param request ChangeDetailListOfBuyerRequest
  * @return ChangeDetailListOfBuyerResponse
@@ -1692,7 +1697,7 @@ StandardSearchResponse Client::standardSearch(const StandardSearchRequest &reque
 }
 
 /**
- * @summary 申请退款。
+ * @summary Requests a refund.
  *
  * @param request TicketApplyRefundRequest
  * @param headers map
@@ -1737,7 +1742,7 @@ TicketApplyRefundResponse Client::ticketApplyRefundWithOptions(const TicketApply
 }
 
 /**
- * @summary 申请退款。
+ * @summary Requests a refund.
  *
  * @param request TicketApplyRefundRequest
  * @return TicketApplyRefundResponse
@@ -1749,7 +1754,7 @@ TicketApplyRefundResponse Client::ticketApplyRefund(const TicketApplyRefundReque
 }
 
 /**
- * @summary 取消订单。
+ * @summary Cancels an order.
  *
  * @param request TicketCancelOrderRequest
  * @param headers map
@@ -1786,7 +1791,7 @@ TicketCancelOrderResponse Client::ticketCancelOrderWithOptions(const TicketCance
 }
 
 /**
- * @summary 取消订单。
+ * @summary Cancels an order.
  *
  * @param request TicketCancelOrderRequest
  * @return TicketCancelOrderResponse
@@ -1798,7 +1803,7 @@ TicketCancelOrderResponse Client::ticketCancelOrder(const TicketCancelOrderReque
 }
 
 /**
- * @summary 检查退款。
+ * @summary Checks refund eligibility.
  *
  * @param request TicketCheckRefundRequest
  * @param headers map
@@ -1843,7 +1848,7 @@ TicketCheckRefundResponse Client::ticketCheckRefundWithOptions(const TicketCheck
 }
 
 /**
- * @summary 检查退款。
+ * @summary Checks refund eligibility.
  *
  * @param request TicketCheckRefundRequest
  * @return TicketCheckRefundResponse
@@ -1855,7 +1860,7 @@ TicketCheckRefundResponse Client::ticketCheckRefund(const TicketCheckRefundReque
 }
 
 /**
- * @summary 创建订单。
+ * @summary Creates an order.
  *
  * @param tmpReq TicketCreateOrderRequest
  * @param headers map
@@ -1930,7 +1935,7 @@ TicketCreateOrderResponse Client::ticketCreateOrderWithOptions(const TicketCreat
 }
 
 /**
- * @summary 创建订单。
+ * @summary Creates an order.
  *
  * @param request TicketCreateOrderRequest
  * @return TicketCreateOrderResponse
@@ -1942,7 +1947,7 @@ TicketCreateOrderResponse Client::ticketCreateOrder(const TicketCreateOrderReque
 }
 
 /**
- * @summary 分页查询门票产品。
+ * @summary Queries ticket products by paging.
  *
  * @param request TicketPageQueryProductRequest
  * @param headers map
@@ -1987,7 +1992,7 @@ TicketPageQueryProductResponse Client::ticketPageQueryProductWithOptions(const T
 }
 
 /**
- * @summary 分页查询门票产品。
+ * @summary Queries ticket products by paging.
  *
  * @param request TicketPageQueryProductRequest
  * @return TicketPageQueryProductResponse
@@ -1999,7 +2004,7 @@ TicketPageQueryProductResponse Client::ticketPageQueryProduct(const TicketPageQu
 }
 
 /**
- * @summary 分页查询景区。
+ * @summary Queries scenic spots with paging.
  *
  * @param request TicketPageQueryScenicRequest
  * @param headers map
@@ -2040,7 +2045,7 @@ TicketPageQueryScenicResponse Client::ticketPageQueryScenicWithOptions(const Tic
 }
 
 /**
- * @summary 分页查询景区。
+ * @summary Queries scenic spots with paging.
  *
  * @param request TicketPageQueryScenicRequest
  * @return TicketPageQueryScenicResponse
@@ -2052,7 +2057,7 @@ TicketPageQueryScenicResponse Client::ticketPageQueryScenic(const TicketPageQuer
 }
 
 /**
- * @summary 支付订单。
+ * @summary Pays an order.
  *
  * @param request TicketPayOrderRequest
  * @param headers map
@@ -2089,7 +2094,7 @@ TicketPayOrderResponse Client::ticketPayOrderWithOptions(const TicketPayOrderReq
 }
 
 /**
- * @summary 支付订单。
+ * @summary Pays an order.
  *
  * @param request TicketPayOrderRequest
  * @return TicketPayOrderResponse
@@ -2101,7 +2106,7 @@ TicketPayOrderResponse Client::ticketPayOrder(const TicketPayOrderRequest &reque
 }
 
 /**
- * @summary 查询订单。
+ * @summary Queries an order.
  *
  * @param request TicketQueryOrderRequest
  * @param headers map
@@ -2138,7 +2143,7 @@ TicketQueryOrderResponse Client::ticketQueryOrderWithOptions(const TicketQueryOr
 }
 
 /**
- * @summary 查询订单。
+ * @summary Queries an order.
  *
  * @param request TicketQueryOrderRequest
  * @return TicketQueryOrderResponse
@@ -2150,7 +2155,7 @@ TicketQueryOrderResponse Client::ticketQueryOrder(const TicketQueryOrderRequest 
 }
 
 /**
- * @summary 查询门票价库。
+ * @summary Queries the ticket pricing inventory.
  *
  * @param request TicketQueryPriceStockRequest
  * @param headers map
@@ -2195,7 +2200,7 @@ TicketQueryPriceStockResponse Client::ticketQueryPriceStockWithOptions(const Tic
 }
 
 /**
- * @summary 查询门票价库。
+ * @summary Queries the ticket pricing inventory.
  *
  * @param request TicketQueryPriceStockRequest
  * @return TicketQueryPriceStockResponse
@@ -2207,7 +2212,7 @@ TicketQueryPriceStockResponse Client::ticketQueryPriceStock(const TicketQueryPri
 }
 
 /**
- * @summary 查询门票产品。
+ * @summary Queries ticket products.
  *
  * @param request TicketQueryProductRequest
  * @param headers map
@@ -2244,7 +2249,7 @@ TicketQueryProductResponse Client::ticketQueryProductWithOptions(const TicketQue
 }
 
 /**
- * @summary 查询门票产品。
+ * @summary Queries ticket products.
  *
  * @param request TicketQueryProductRequest
  * @return TicketQueryProductResponse
@@ -2256,7 +2261,7 @@ TicketQueryProductResponse Client::ticketQueryProduct(const TicketQueryProductRe
 }
 
 /**
- * @summary 查询退款单。
+ * @summary Queries refund orders.
  *
  * @param request TicketQueryRefundOrderRequest
  * @param headers map
@@ -2293,7 +2298,7 @@ TicketQueryRefundOrderResponse Client::ticketQueryRefundOrderWithOptions(const T
 }
 
 /**
- * @summary 查询退款单。
+ * @summary Queries refund orders.
  *
  * @param request TicketQueryRefundOrderRequest
  * @return TicketQueryRefundOrderResponse
@@ -2305,7 +2310,7 @@ TicketQueryRefundOrderResponse Client::ticketQueryRefundOrder(const TicketQueryR
 }
 
 /**
- * @summary 查询门票景区。
+ * @summary Queries scenic spots.
  *
  * @param request TicketQueryScenicRequest
  * @param headers map
@@ -2342,7 +2347,7 @@ TicketQueryScenicResponse Client::ticketQueryScenicWithOptions(const TicketQuery
 }
 
 /**
- * @summary 查询门票景区。
+ * @summary Queries scenic spots.
  *
  * @param request TicketQueryScenicRequest
  * @return TicketQueryScenicResponse
@@ -2354,7 +2359,7 @@ TicketQueryScenicResponse Client::ticketQueryScenic(const TicketQueryScenicReque
 }
 
 /**
- * @summary 查询货架。
+ * @summary Queries the shelves.
  *
  * @param request TicketQueryShelfRequest
  * @param headers map
@@ -2391,7 +2396,7 @@ TicketQueryShelfResponse Client::ticketQueryShelfWithOptions(const TicketQuerySh
 }
 
 /**
- * @summary 查询货架。
+ * @summary Queries the shelves.
  *
  * @param request TicketQueryShelfRequest
  * @return TicketQueryShelfResponse
@@ -2403,7 +2408,7 @@ TicketQueryShelfResponse Client::ticketQueryShelf(const TicketQueryShelfRequest 
 }
 
 /**
- * @summary Pays for and issues a ticket.
+ * @summary Processes payment and issues tickets.
  *
  * @param request TicketingRequest
  * @param headers TicketingHeaders
@@ -2449,7 +2454,7 @@ TicketingResponse Client::ticketingWithOptions(const TicketingRequest &request, 
 }
 
 /**
- * @summary Pays for and issues a ticket.
+ * @summary Processes payment and issues tickets.
  *
  * @param request TicketingRequest
  * @return TicketingResponse
@@ -2591,7 +2596,7 @@ TransitVisaResponse Client::transitVisa(const TransitVisaRequest &request) {
 }
 
 /**
- * @summary 申请退款
+ * @summary Applies for a refund.
  *
  * @param request ApplyRefundRequest
  * @param headers map
@@ -2636,7 +2641,7 @@ ApplyRefundResponse Client::applyRefundWithOptions(const ApplyRefundRequest &req
 }
 
 /**
- * @summary 申请退款
+ * @summary Applies for a refund.
  *
  * @param request ApplyRefundRequest
  * @return ApplyRefundResponse
@@ -2648,7 +2653,7 @@ ApplyRefundResponse Client::applyRefund(const ApplyRefundRequest &request) {
 }
 
 /**
- * @summary 批量查询酒店详情
+ * @summary Queries the details of hotels in batches.
  *
  * @param tmpReq BatchGetHotelDetailRequest
  * @param headers map
@@ -2699,7 +2704,7 @@ BatchGetHotelDetailResponse Client::batchGetHotelDetailWithOptions(const BatchGe
 }
 
 /**
- * @summary 批量查询酒店详情
+ * @summary Queries the details of hotels in batches.
  *
  * @param request BatchGetHotelDetailRequest
  * @return BatchGetHotelDetailResponse
@@ -2711,7 +2716,7 @@ BatchGetHotelDetailResponse Client::batchGetHotelDetail(const BatchGetHotelDetai
 }
 
 /**
- * @summary 取消或退款
+ * @summary Cancels or refunds an order.
  *
  * @param request CancelOrRefundRequest
  * @param headers map
@@ -2752,7 +2757,7 @@ CancelOrRefundResponse Client::cancelOrRefundWithOptions(const CancelOrRefundReq
 }
 
 /**
- * @summary 取消或退款
+ * @summary Cancels or refunds an order.
  *
  * @param request CancelOrRefundRequest
  * @return CancelOrRefundResponse
@@ -2764,7 +2769,7 @@ CancelOrRefundResponse Client::cancelOrRefund(const CancelOrRefundRequest &reque
 }
 
 /**
- * @summary 取消订单
+ * @summary Cancels an order.
  *
  * @param request CancelOrderRequest
  * @param headers map
@@ -2805,7 +2810,7 @@ CancelOrderResponse Client::cancelOrderWithOptions(const CancelOrderRequest &req
 }
 
 /**
- * @summary 取消订单
+ * @summary Cancels an order.
  *
  * @param request CancelOrderRequest
  * @return CancelOrderResponse
@@ -2817,7 +2822,7 @@ CancelOrderResponse Client::cancelOrder(const CancelOrderRequest &request) {
 }
 
 /**
- * @summary 创单并支付
+ * @summary Creates an order and processes payment.
  *
  * @param tmpReq CreateAndPayRequest
  * @param headers map
@@ -2884,7 +2889,7 @@ CreateAndPayResponse Client::createAndPayWithOptions(const CreateAndPayRequest &
 }
 
 /**
- * @summary 创单并支付
+ * @summary Creates an order and processes payment.
  *
  * @param request CreateAndPayRequest
  * @return CreateAndPayResponse
@@ -2896,7 +2901,7 @@ CreateAndPayResponse Client::createAndPay(const CreateAndPayRequest &request) {
 }
 
 /**
- * @summary 创建订单
+ * @summary Creates an order.
  *
  * @param tmpReq CreateOrderRequest
  * @param headers map
@@ -2963,7 +2968,7 @@ CreateOrderResponse Client::createOrderWithOptions(const CreateOrderRequest &tmp
 }
 
 /**
- * @summary 创建订单
+ * @summary Creates an order.
  *
  * @param request CreateOrderRequest
  * @return CreateOrderResponse
@@ -3840,7 +3845,7 @@ GlobalHotelValidatePriceResponse Client::globalHotelValidatePrice(const GlobalHo
 }
 
 /**
- * @summary 分销支付
+ * @summary Processes a distribution payment.
  *
  * @param request PayRequest
  * @param headers map
@@ -3881,7 +3886,7 @@ PayResponse Client::payWithOptions(const PayRequest &request, const map<string, 
 }
 
 /**
- * @summary 分销支付
+ * @summary Processes a distribution payment.
  *
  * @param request PayRequest
  * @return PayResponse
@@ -3893,7 +3898,7 @@ PayResponse Client::pay(const PayRequest &request) {
 }
 
 /**
- * @summary 查询酒店报价可用性
+ * @summary Queries hotel rate availability.
  *
  * @param tmpReq QueryAvailabilityRequest
  * @param headers map
@@ -3968,7 +3973,7 @@ QueryAvailabilityResponse Client::queryAvailabilityWithOptions(const QueryAvaila
 }
 
 /**
- * @summary 查询酒店报价可用性
+ * @summary Queries hotel rate availability.
  *
  * @param request QueryAvailabilityRequest
  * @return QueryAvailabilityResponse
@@ -3980,7 +3985,7 @@ QueryAvailabilityResponse Client::queryAvailability(const QueryAvailabilityReque
 }
 
 /**
- * @summary 批量日历报价查询
+ * @summary Queries calendar rates in batches.
  *
  * @param tmpReq QueryCalendarAvailabilityRequest
  * @param headers map
@@ -4055,7 +4060,7 @@ QueryCalendarAvailabilityResponse Client::queryCalendarAvailabilityWithOptions(c
 }
 
 /**
- * @summary 批量日历报价查询
+ * @summary Queries calendar rates in batches.
  *
  * @param request QueryCalendarAvailabilityRequest
  * @return QueryCalendarAvailabilityResponse
@@ -4067,7 +4072,7 @@ QueryCalendarAvailabilityResponse Client::queryCalendarAvailability(const QueryC
 }
 
 /**
- * @summary 查询订单
+ * @summary Queries an order.
  *
  * @param request QueryOrderRequest
  * @param headers map
@@ -4112,7 +4117,7 @@ QueryOrderResponse Client::queryOrderWithOptions(const QueryOrderRequest &reques
 }
 
 /**
- * @summary 查询订单
+ * @summary Queries an order.
  *
  * @param request QueryOrderRequest
  * @return QueryOrderResponse
@@ -4124,7 +4129,7 @@ QueryOrderResponse Client::queryOrder(const QueryOrderRequest &request) {
 }
 
 /**
- * @summary 分页查询城市行政区划（中英文）
+ * @summary Queries city administrative divisions in Chinese and English by using paging.
  *
  * @param request SearchCityPageRequest
  * @param headers map
@@ -4173,7 +4178,7 @@ SearchCityPageResponse Client::searchCityPageWithOptions(const SearchCityPageReq
 }
 
 /**
- * @summary 分页查询城市行政区划（中英文）
+ * @summary Queries city administrative divisions in Chinese and English by using paging.
  *
  * @param request SearchCityPageRequest
  * @return SearchCityPageResponse
@@ -4185,7 +4190,7 @@ SearchCityPageResponse Client::searchCityPage(const SearchCityPageRequest &reque
 }
 
 /**
- * @summary 按城市分页查询酒店列表
+ * @summary Queries a list of hotels by city using paging.
  *
  * @param request SearchHotelListRequest
  * @param headers map
@@ -4234,7 +4239,7 @@ SearchHotelListResponse Client::searchHotelListWithOptions(const SearchHotelList
 }
 
 /**
- * @summary 按城市分页查询酒店列表
+ * @summary Queries a list of hotels by city using paging.
  *
  * @param request SearchHotelListRequest
  * @return SearchHotelListResponse
@@ -4246,7 +4251,7 @@ SearchHotelListResponse Client::searchHotelList(const SearchHotelListRequest &re
 }
 
 /**
- * @summary 验价
+ * @summary Validates the price.
  *
  * @param tmpReq ValidatePriceRequest
  * @param headers map
@@ -4309,7 +4314,7 @@ ValidatePriceResponse Client::validatePriceWithOptions(const ValidatePriceReques
 }
 
 /**
- * @summary 验价
+ * @summary Validates the price.
  *
  * @param request ValidatePriceRequest
  * @return ValidatePriceResponse

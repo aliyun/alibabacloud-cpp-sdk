@@ -66,10 +66,15 @@ namespace Models
 
 
   protected:
+    // The distributor account ID.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> accountNo_ {};
+    // The external order number. You must specify at least one of OrderNo and ExternalOrderNo.
     shared_ptr<string> externalOrderNo_ {};
+    // The sales order number. You must specify at least one of OrderNo and ExternalOrderNo.
     shared_ptr<string> orderNo_ {};
+    // TracerId
     shared_ptr<string> tracerId_ {};
   };
 

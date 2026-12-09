@@ -254,13 +254,21 @@ namespace Models
 
 
           protected:
+            // The picture description.
             shared_ptr<string> description_ {};
+            // The level-1 category code.
             shared_ptr<string> firstCategoryCode_ {};
+            // The level-1 category name.
             shared_ptr<string> firstCategoryName_ {};
+            // Indicates whether the picture is the cover image.
             shared_ptr<bool> isHeadPic_ {};
+            // The picture ID (based on the URL).
             shared_ptr<string> pictureId_ {};
+            // The level-2 category code.
             shared_ptr<string> secondCategoryCode_ {};
+            // The level-2 category name.
             shared_ptr<string> secondCategoryName_ {};
+            // The picture URL.
             shared_ptr<string> url_ {};
           };
 
@@ -311,8 +319,11 @@ namespace Models
 
 
           protected:
+            // The number of beds.
             shared_ptr<int32_t> bedCount_ {};
+            // The bed width in meters.
             shared_ptr<string> bedSize_ {};
+            // The bed type name.
             shared_ptr<string> bedType_ {};
           };
 
@@ -387,14 +398,23 @@ namespace Models
 
 
         protected:
+          // The bed type list.
           shared_ptr<vector<RoomTypes::BedType>> bedType_ {};
+          // The room type image list.
           shared_ptr<vector<RoomTypes::Pictures>> pictures_ {};
+          // The room type name.
           shared_ptr<string> roomName_ {};
+          // The Chinese room type name.
           shared_ptr<string> roomNameCn_ {};
+          // The room size.
           shared_ptr<double> roomSize_ {};
+          // The area unit (SQM/SQFT).
           shared_ptr<string> roomSizeUnit_ {};
+          // The platform standard room type ID.
           shared_ptr<string> standardRoomId_ {};
+          // The window type.
           shared_ptr<string> windowType_ {};
+          // The defect window type code.
           shared_ptr<string> windowTypeDefect_ {};
         };
 
@@ -479,9 +499,13 @@ namespace Models
 
 
           protected:
+            // The sub-item list.
             shared_ptr<vector<Darabonba::Json>> children_ {};
+            // The item name.
             shared_ptr<string> itemName_ {};
+            // The item type ID.
             shared_ptr<string> itemTypeId_ {};
+            // The text value.
             shared_ptr<string> value_ {};
           };
 
@@ -511,8 +535,11 @@ namespace Models
 
 
         protected:
+          // The group name.
           shared_ptr<string> groupName_ {};
+          // The group type ID.
           shared_ptr<string> groupTypeId_ {};
+          // The policy item list.
           shared_ptr<vector<Policies::Items>> items_ {};
         };
 
@@ -609,13 +636,21 @@ namespace Models
 
 
         protected:
+          // The picture description.
           shared_ptr<string> description_ {};
+          // The level-1 category code.
           shared_ptr<string> firstCategoryCode_ {};
+          // The level-1 category name.
           shared_ptr<string> firstCategoryName_ {};
+          // Indicates whether the picture is the cover image.
           shared_ptr<bool> isHeadPic_ {};
+          // The picture ID (based on the URL).
           shared_ptr<string> pictureId_ {};
+          // The level-2 category code.
           shared_ptr<string> secondCategoryCode_ {};
+          // The level-2 category name.
           shared_ptr<string> secondCategoryName_ {};
+          // The picture URL.
           shared_ptr<string> url_ {};
         };
 
@@ -666,8 +701,11 @@ namespace Models
 
 
         protected:
+          // The facility description.
           shared_ptr<string> description_ {};
+          // The facility ID.
           shared_ptr<string> facilityId_ {};
+          // The facility name.
           shared_ptr<string> name_ {};
         };
 
@@ -861,30 +899,55 @@ namespace Models
 
 
       protected:
+        // The address.
         shared_ptr<string> address_ {};
+        // The default check-in time.
         shared_ptr<string> checkInTime_ {};
+        // The default check-out time.
         shared_ptr<string> checkOutTime_ {};
+        // The city name.
         shared_ptr<string> cityName_ {};
+        // The country name.
         shared_ptr<string> countryName_ {};
+        // The hotel description.
         shared_ptr<string> description_ {};
+        // The single hotel error code.
         shared_ptr<string> errorCode_ {};
+        // The single hotel error description.
         shared_ptr<string> errorMessage_ {};
+        // The list of facilities.
         shared_ptr<vector<Hotels::Facilities>> facilities_ {};
+        // The hotel name.
         shared_ptr<string> hotelName_ {};
+        // The Chinese hotel name.
         shared_ptr<string> hotelNameCn_ {};
+        // The hotel type (LUXURY/DELUXE/COMFORT).
         shared_ptr<string> hotelType_ {};
+        // The latitude.
         shared_ptr<string> latitude_ {};
+        // The longitude.
         shared_ptr<string> longitude_ {};
+        // The opening year.
         shared_ptr<int32_t> openingTime_ {};
+        // The list of pictures.
         shared_ptr<vector<Hotels::Pictures>> pictures_ {};
+        // The hotel policy information.
         shared_ptr<vector<Hotels::Policies>> policies_ {};
+        // The source of the coordinates.
         shared_ptr<string> positionType_ {};
+        // The renovation year.
         shared_ptr<int32_t> renovationTime_ {};
+        // The room type list.
         shared_ptr<vector<Hotels::RoomTypes>> roomTypes_ {};
+        // The standard hotel ID on the platform.
         shared_ptr<string> standardHotelId_ {};
+        // The star rating.
         shared_ptr<string> star_ {};
+        // The hotel status (ONLINE/OFFLINE).
         shared_ptr<string> status_ {};
+        // The contact number.
         shared_ptr<string> tel_ {};
+        // The hotel time zone (IANA ID).
         shared_ptr<string> timezone_ {};
       };
 
@@ -899,6 +962,7 @@ namespace Models
 
 
     protected:
+      // The list of hotel details.
       shared_ptr<vector<Data::Hotels>> hotels_ {};
     };
 
@@ -949,11 +1013,17 @@ namespace Models
 
 
   protected:
+    // The business data.
     shared_ptr<BatchGetHotelDetailResponseBody::Data> data_ {};
+    // The error code.
     shared_ptr<string> errorCode_ {};
+    // The error message.
     shared_ptr<string> errorMsg_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
+    // TraceId
     shared_ptr<string> tracerId_ {};
   };
 

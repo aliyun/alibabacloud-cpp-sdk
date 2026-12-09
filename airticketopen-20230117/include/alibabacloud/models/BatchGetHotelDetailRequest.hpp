@@ -69,11 +69,17 @@ namespace Models
 
 
   protected:
+    // The ID of the distributor account.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> accountNo_ {};
+    // The language, such as en or zh.
     shared_ptr<string> language_ {};
+    // The list of standard hotel IDs. You can specify a maximum of 100 IDs.
+    // 
     // This parameter is required.
     shared_ptr<vector<string>> standardHotelIds_ {};
+    // TraceId
     shared_ptr<string> tracerId_ {};
   };
 

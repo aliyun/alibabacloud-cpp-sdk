@@ -65,7 +65,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> xAcsAirticketAccessToken_ {};
-    // Language. Uses the buyer account configuration by default.
+    // The language. By default, the language configured for the buyer account is used.
     shared_ptr<string> xAcsAirticketLanguage_ {};
   };
 

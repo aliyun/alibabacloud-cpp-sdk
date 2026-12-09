@@ -94,17 +94,29 @@ namespace Models
 
 
   protected:
+    // The reseller account ID.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> accountNo_ {};
+    // The contact information.
+    // 
     // This parameter is required.
     shared_ptr<string> contactShrink_ {};
+    // The external order number.
     shared_ptr<string> externalOrderNo_ {};
+    // The guests, grouped by room.
+    // 
     // This parameter is required.
     shared_ptr<string> guestsShrink_ {};
+    // The offer ID.
+    // 
     // This parameter is required.
     shared_ptr<string> itemOfferId_ {};
+    // The number of rooms.
+    // 
     // This parameter is required.
     shared_ptr<int32_t> roomCount_ {};
+    // TracerId
     shared_ptr<string> tracerId_ {};
   };
 

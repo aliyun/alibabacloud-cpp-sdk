@@ -135,7 +135,7 @@ namespace Models
     shared_ptr<string> checkOutDate_ {};
     // The number of children.
     shared_ptr<int32_t> childCount_ {};
-    // The list of children\\"s ages.
+    // The list of children\"s ages.
     shared_ptr<vector<int32_t>> childrenAges_ {};
     // The number of rooms.
     // 

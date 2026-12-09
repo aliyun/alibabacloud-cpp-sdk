@@ -1062,9 +1062,9 @@ namespace Models
       protected:
         // The address of the hotel.
         shared_ptr<string> address_ {};
-        // The default check-in time in HH:mm format, based on the hotel\\"s local time zone.
+        // The default check-in time in HH:mm format, based on the hotel\"s local time zone.
         shared_ptr<string> checkInTime_ {};
-        // The default check-out time in HH:mm format, based on the hotel\\"s local time zone.
+        // The default check-out time in HH:mm format, based on the hotel\"s local time zone.
         shared_ptr<string> checkOutTime_ {};
         // The city name.
         shared_ptr<string> cityName_ {};

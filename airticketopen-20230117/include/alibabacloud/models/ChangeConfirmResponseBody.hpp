@@ -88,10 +88,11 @@ namespace Models
 
 
     protected:
-      // The payment amount for the flight change.
+      // The payment amount for the change order.
       shared_ptr<double> payAmount_ {};
+      // The payment time for the change order. The value is a 13-digit timestamp.
       shared_ptr<int64_t> payTime_ {};
-      // The payment transaction number for the flight change.
+      // The payment transaction number for the change order.
       shared_ptr<string> transactionNo_ {};
     };
 
@@ -152,16 +153,17 @@ namespace Models
 
 
   protected:
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The data returned for a successful request.
+    // The data returned when the request is processed successfully.
     shared_ptr<ChangeConfirmResponseBody::Data> data_ {};
     // The business error code.
     shared_ptr<string> errorCode_ {};
-    // The data returned for a failed request.
+    // The data returned when an error occurs.
     Darabonba::Json errorData_ {};
     // The error message.
     shared_ptr<string> errorMsg_ {};
-    // The HTTP status code. The value is always 200 for successful requests.
+    // The HTTP status code. A value of 200 indicates that the request is successful.
     shared_ptr<int32_t> status_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

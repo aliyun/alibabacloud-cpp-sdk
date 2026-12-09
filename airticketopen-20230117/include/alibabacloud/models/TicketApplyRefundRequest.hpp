@@ -66,12 +66,19 @@ namespace Models
 
 
   protected:
+    // The distributor account.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> accountNo_ {};
+    // The distributor order ID.
+    // 
     // This parameter is required.
     shared_ptr<string> distributorOrderId_ {};
+    // The refund reason.
+    // 
     // This parameter is required.
     shared_ptr<string> refundReason_ {};
+    // The refund remark.
     shared_ptr<string> refundRemark_ {};
   };
 

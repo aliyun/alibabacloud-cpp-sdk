@@ -107,7 +107,7 @@ namespace Models
     shared_ptr<int32_t> adults_ {};
     // The total number of children.
     shared_ptr<int32_t> children_ {};
-    // The list of children\\"s ages.
+    // The list of children\"s ages.
     shared_ptr<vector<int32_t>> childrenAges_ {};
     // The offer key.
     // 

@@ -137,8 +137,11 @@ namespace Models
 
 
         protected:
+          // The amount, expressed in the smallest currency unit.
           shared_ptr<string> amount_ {};
+          // The date in yyyy-MM-dd format.
           shared_ptr<string> date_ {};
+          // traceId
           shared_ptr<string> tracerId_ {};
         };
 
@@ -175,9 +178,13 @@ namespace Models
 
 
       protected:
+        // The currency.
         shared_ptr<string> currency_ {};
+        // The nightly price breakdown.
         shared_ptr<vector<Pricing::NightlyPrices>> nightlyPrices_ {};
+        // The total amount, expressed in the smallest currency unit.
         shared_ptr<string> totalAmount_ {};
+        // traceId
         shared_ptr<string> tracerId_ {};
       };
 
@@ -278,11 +285,17 @@ namespace Models
 
 
         protected:
+          // The currency. This field has a value only when the penalty type is AMOUNT.
           shared_ptr<string> currency_ {};
+          // The effective end time, expressed as a UTC millisecond timestamp.
           shared_ptr<int64_t> end_ {};
+          // The penalty type.
           shared_ptr<string> penaltyType_ {};
+          // The penalty value, expressed as a ratio, amount, or number of nights.
           shared_ptr<string> penaltyValue_ {};
+          // The effective start time, expressed as a UTC millisecond timestamp.
           shared_ptr<int64_t> start_ {};
+          // traceId
           shared_ptr<string> tracerId_ {};
         };
 
@@ -312,8 +325,11 @@ namespace Models
 
 
       protected:
+        // The list of cancellation penalty details.
         shared_ptr<vector<CancellationPolicies::Penalties>> penalties_ {};
+        // The cancellation policy type.
         shared_ptr<string> policyType_ {};
+        // traceId
         shared_ptr<string> tracerId_ {};
       };
 
@@ -352,9 +368,13 @@ namespace Models
 
 
     protected:
+      // The cancellation policies.
       shared_ptr<vector<Data::CancellationPolicies>> cancellationPolicies_ {};
+      // The price validation result ID, used for subsequent order creation.
       shared_ptr<string> itemOfferId_ {};
+      // The pricing information.
       shared_ptr<Data::Pricing> pricing_ {};
+      // traceId
       shared_ptr<string> tracerId_ {};
     };
 
@@ -405,11 +425,17 @@ namespace Models
 
 
   protected:
+    // The business data.
     shared_ptr<ValidatePriceResponseBody::Data> data_ {};
+    // The error code.
     shared_ptr<string> errorCode_ {};
+    // The error message.
     shared_ptr<string> errorMsg_ {};
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request was successful.
     shared_ptr<bool> success_ {};
+    // traceId
     shared_ptr<string> tracerId_ {};
   };
 

@@ -82,7 +82,9 @@ namespace Models
 
 
     protected:
+      // The room type rates grouped by standard hotel ID.
       shared_ptr<map<string, vector<DataHotelsValue>>> hotels_ {};
+      // traceId
       shared_ptr<string> tracerId_ {};
     };
 
@@ -133,11 +135,17 @@ namespace Models
 
 
   protected:
+    // The business data.
     shared_ptr<QueryAvailabilityResponseBody::Data> data_ {};
+    // The error code.
     shared_ptr<string> errorCode_ {};
+    // The error message.
     shared_ptr<string> errorMsg_ {};
+    // The unique ID of the request.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
+    // traceId
     shared_ptr<string> tracerId_ {};
   };
 

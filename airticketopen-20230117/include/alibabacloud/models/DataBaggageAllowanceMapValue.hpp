@@ -176,21 +176,21 @@ namespace Models
 
 
   protected:
-    // 托运行李件数
+    // The number of checked baggage pieces.
     shared_ptr<int32_t> baggageAmount_ {};
-    // 托运行李重量
+    // The weight of checked baggage.
     shared_ptr<int32_t> baggageWeight_ {};
-    // 托运行李重量单位
+    // The unit of the weight of checked baggage.
     shared_ptr<string> baggageWeightUnit_ {};
-    // 是否所有托运行李重量
+    // Indicates whether the weight applies to all checked baggage.
     shared_ptr<bool> isAllWeight_ {};
-    // 手提行李件数
+    // The number of carry-on baggage pieces.
     shared_ptr<int32_t> carryOnAmount_ {};
-    // 手提行李重量
+    // The weight of carry-on baggage.
     shared_ptr<int32_t> carryOnWeight_ {};
-    // 手提行李重量单位
+    // The unit of the weight of carry-on baggage.
     shared_ptr<string> carryOnWeightUnit_ {};
-    // 是否所有手提行李重量
+    // Indicates whether the weight applies to all carry-on baggage.
     shared_ptr<bool> isAllCarryOnWeight_ {};
     shared_ptr<int32_t> carryLength_ {};
     shared_ptr<int32_t> carryWidth_ {};
