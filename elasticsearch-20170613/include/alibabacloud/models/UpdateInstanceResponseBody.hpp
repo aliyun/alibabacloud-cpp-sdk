@@ -147,9 +147,9 @@ namespace Models
         shared_ptr<int32_t> amount_ {};
         // The disk size.
         shared_ptr<int32_t> disk_ {};
-        // The disk type, such as cloud_essd.
+        // The cloud disk type, such as cloud_essd.
         shared_ptr<string> diskType_ {};
-        // The disk performance level (PL), such as PL0.
+        // The cloud disk performance level (PL), such as PL0.
         shared_ptr<string> performanceLevel_ {};
         // The node specifications.
         shared_ptr<string> spec_ {};
@@ -202,7 +202,7 @@ namespace Models
 
 
       protected:
-        // The storage space size of the node. Unit: GB.
+        // The storage capacity of the node. Unit: GB.
         shared_ptr<int32_t> disk_ {};
         // The storage type of the node. Valid values:
         // 
@@ -271,7 +271,7 @@ namespace Models
       protected:
         // The number of nodes.
         shared_ptr<int32_t> amount_ {};
-        // The storage space size of the node. Unit: GB.
+        // The storage capacity of the node. Unit: GB.
         shared_ptr<int32_t> disk_ {};
         // The storage type of the node. Only cloud_ssd (standard SSD) is supported.
         shared_ptr<string> diskType_ {};
@@ -337,7 +337,7 @@ namespace Models
       protected:
         // The number of nodes.
         shared_ptr<int32_t> amount_ {};
-        // The storage space size of the node.
+        // The storage capacity of the node.
         shared_ptr<int32_t> disk_ {};
         // The storage type of the node. You can ignore this parameter.
         shared_ptr<string> diskType_ {};
@@ -414,9 +414,9 @@ namespace Models
         shared_ptr<int32_t> amount_ {};
         // The disk size.
         shared_ptr<int32_t> disk_ {};
-        // The disk type, such as cloud_essd.
+        // The cloud disk type, such as cloud_essd.
         shared_ptr<string> diskType_ {};
-        // The disk performance level (PL), such as PL0.
+        // The cloud disk performance level (PL), such as PL0.
         shared_ptr<string> performanceLevel_ {};
         // The node specifications.
         shared_ptr<string> spec_ {};
@@ -528,21 +528,21 @@ namespace Models
 
 
     protected:
-      // The time when the instance was created. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard.
+      // The time when the instance was created. The time is in UTC and formatted in accordance with the ISO 8601 standard.
       shared_ptr<string> createdAt_ {};
       // The instance name.
       shared_ptr<string> description_ {};
-      // The internal-facing access domain name of the instance on the private network.
+      // The domain name for internal-facing access to the instance over a private network.
       shared_ptr<string> domain_ {};
-      // The instance version.
+      // The version of the instance.
       shared_ptr<string> esVersion_ {};
-      // The index node configuration. This parameter is supported only by AI engine instances.
+      // The index node configuration. This configuration is supported only by AI engine instances.
       shared_ptr<Result::IndexNodeConfiguration> indexNodeConfiguration_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
       // The Kibana node configuration.
       shared_ptr<Result::KibanaConfiguration> kibanaConfiguration_ {};
-      // The master node configuration.
+      // The dedicated master node configuration.
       shared_ptr<Result::MasterConfiguration> masterConfiguration_ {};
       // The number of data nodes.
       shared_ptr<int32_t> nodeAmount_ {};
@@ -553,14 +553,14 @@ namespace Models
       // - prepaid: subscription.
       // - postpaid: pay-as-you-go.
       shared_ptr<string> paymentType_ {};
-      // The search node configuration. This parameter is supported only by AI engine instances.
+      // The search node configuration. This configuration is supported only by AI engine instances.
       shared_ptr<Result::SearchNodeConfiguration> searchNodeConfiguration_ {};
-      // The status of the instance. Valid values:
+      // The instance status. Valid values:
       // 
-      // - active: Normal.
-      // - activating: Activating.
-      // - inactive: Inactive.
-      // - invalid: Invalid.
+      // - active: normal.
+      // - activating: activating.
+      // - inactive: frozen.
+      // - invalid: invalid.
       shared_ptr<string> status_ {};
     };
 
@@ -597,9 +597,9 @@ namespace Models
 
 
   protected:
-    // The error code. This parameter is returned only when an exception occurs.
+    // The error code. Returned only when an error occurs.
     shared_ptr<string> code_ {};
-    // The error message. This parameter is returned only when an exception occurs.
+    // The error message. Returned only when an error occurs.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

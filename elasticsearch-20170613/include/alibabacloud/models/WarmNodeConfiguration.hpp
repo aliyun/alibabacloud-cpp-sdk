@@ -16,6 +16,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(amount, amount_);
       DARABONBA_PTR_TO_JSON(disk, disk_);
       DARABONBA_PTR_TO_JSON(diskEncryption, diskEncryption_);
+      DARABONBA_PTR_TO_JSON(diskPreference, diskPreference_);
       DARABONBA_PTR_TO_JSON(diskType, diskType_);
       DARABONBA_PTR_TO_JSON(performanceLevel, performanceLevel_);
       DARABONBA_PTR_TO_JSON(spec, spec_);
@@ -24,6 +25,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(amount, amount_);
       DARABONBA_PTR_FROM_JSON(disk, disk_);
       DARABONBA_PTR_FROM_JSON(diskEncryption, diskEncryption_);
+      DARABONBA_PTR_FROM_JSON(diskPreference, diskPreference_);
       DARABONBA_PTR_FROM_JSON(diskType, diskType_);
       DARABONBA_PTR_FROM_JSON(performanceLevel, performanceLevel_);
       DARABONBA_PTR_FROM_JSON(spec, spec_);
@@ -40,7 +42,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->amount_ == nullptr
-        && this->disk_ == nullptr && this->diskEncryption_ == nullptr && this->diskType_ == nullptr && this->performanceLevel_ == nullptr && this->spec_ == nullptr; };
+        && this->disk_ == nullptr && this->diskEncryption_ == nullptr && this->diskPreference_ == nullptr && this->diskType_ == nullptr && this->performanceLevel_ == nullptr
+        && this->spec_ == nullptr; };
     // amount Field Functions 
     bool hasAmount() const { return this->amount_ != nullptr;};
     void deleteAmount() { this->amount_ = nullptr;};
@@ -60,6 +63,13 @@ namespace Models
     void deleteDiskEncryption() { this->diskEncryption_ = nullptr;};
     inline bool getDiskEncryption() const { DARABONBA_PTR_GET_DEFAULT(diskEncryption_, false) };
     inline WarmNodeConfiguration& setDiskEncryption(bool diskEncryption) { DARABONBA_PTR_SET_VALUE(diskEncryption_, diskEncryption) };
+
+
+    // diskPreference Field Functions 
+    bool hasDiskPreference() const { return this->diskPreference_ != nullptr;};
+    void deleteDiskPreference() { this->diskPreference_ = nullptr;};
+    inline string getDiskPreference() const { DARABONBA_PTR_GET_DEFAULT(diskPreference_, "") };
+    inline WarmNodeConfiguration& setDiskPreference(string diskPreference) { DARABONBA_PTR_SET_VALUE(diskPreference_, diskPreference) };
 
 
     // diskType Field Functions 
@@ -86,16 +96,20 @@ namespace Models
   protected:
     // The number of cold data nodes.
     shared_ptr<int64_t> amount_ {};
-    // The storage space size of cold data nodes, in GB.
+    // The storage space of cold data nodes. Unit: GB.
     shared_ptr<int64_t> disk_ {};
     // Specifies whether to enable cloud disk encryption for cold data nodes. Valid values:
     // 
-    // - true: enabled.
-    // - false: not enabled.
+    // - true: Enables cloud disk encryption.
+    // - false: Does not enable cloud disk encryption.
     shared_ptr<bool> diskEncryption_ {};
-    // The storage type of cold data nodes. Only cloud_efficiency (ultra cloud disk) is supported.
+    // The storage preference settings. Valid values:
+    // - high_availability: high availability (recommended)
+    // - high_cost_performance: high cost performance
+    shared_ptr<string> diskPreference_ {};
+    // The storage type of cold data nodes. Only cloud_efficiency (ultra disk) is supported.
     shared_ptr<string> diskType_ {};
-    // The performance level (PL) of the ESSD cloud disk. This parameter is required when the disk type of cold data nodes is a standard SSD. Valid values: PL1, PL2, and PL3.
+    // The performance level (PL) of the ESSD. Required when the disk type of cold data nodes is ESSD. Valid values: PL1, PL2, and PL3.
     shared_ptr<string> performanceLevel_ {};
     // The node specifications of cold data nodes. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
     // 

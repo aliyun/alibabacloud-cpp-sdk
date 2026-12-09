@@ -62,11 +62,11 @@ namespace Models
 
 
   protected:
-    // The response headers returned by this call.
+    // The response headers for this call.
     Darabonba::Json headers_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The names of the Logstash plugins uninstalled by this request.
+    // The list of names of the Logstash plugins uninstalled in this request.
     shared_ptr<vector<string>> result_ {};
   };
 

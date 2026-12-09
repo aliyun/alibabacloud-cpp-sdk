@@ -154,9 +154,9 @@ namespace Models
         shared_ptr<string> sourceType_ {};
         // The dictionary type. Valid values:
         // 
-        // - STOP: Stopword dictionary.
-        // - MAIN: Main dictionary.
-        // - SYNONYMS: Synonym dictionary.
+        // - STOP: stopword dictionary.
+        // - MAIN: main dictionary.
+        // - SYNONYMS: synonym dictionary.
         // - ALI_WS: Alibaba Cloud dictionary.
         shared_ptr<string> type_ {};
       };
@@ -481,9 +481,9 @@ namespace Models
         shared_ptr<string> sourceType_ {};
         // The dictionary type. Valid values:
         // 
-        // - STOP: Stopword dictionary.
-        // - MAIN: Main dictionary.
-        // - SYNONYMS: Synonym dictionary.
+        // - STOP: stopword dictionary.
+        // - MAIN: main dictionary.
+        // - SYNONYMS: synonym dictionary.
         // - ALI_WS: Alibaba Cloud dictionary.
         shared_ptr<string> type_ {};
       };
@@ -639,7 +639,7 @@ namespace Models
 
 
     protected:
-      // The time when the instance was created. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format, where Z indicates UTC.
+      // The time when the instance was created. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format. The trailing Z indicates UTC.
       shared_ptr<string> createdAt_ {};
       // The name of the instance.
       shared_ptr<string> description_ {};
@@ -663,12 +663,12 @@ namespace Models
       shared_ptr<Result::NetworkConfig> networkConfig_ {};
       // The number of data nodes in the instance.
       shared_ptr<int32_t> nodeAmount_ {};
-      // The data node configurations.
+      // The configurations of data nodes.
       shared_ptr<Result::NodeSpec> nodeSpec_ {};
       // The billing method of the instance. Valid values:
       // 
-      // - prepaid: Subscription.
-      // - postpaid: Pay-as-you-go.
+      // - prepaid: subscription.
+      // - postpaid: pay-as-you-go.
       shared_ptr<string> paymentType_ {};
       // The public network access address.
       shared_ptr<string> publicDomain_ {};
@@ -683,7 +683,7 @@ namespace Models
       shared_ptr<string> status_ {};
       // The synonym dictionary configurations.
       shared_ptr<vector<Result::SynonymsDicts>> synonymsDicts_ {};
-      // The time when the instance was last updated. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format, where Z indicates UTC.
+      // The time when the instance was last updated. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format. The trailing Z indicates UTC.
       shared_ptr<string> updatedAt_ {};
     };
 
@@ -708,7 +708,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The result.
+    // The returned result.
     shared_ptr<MoveResourceGroupResponseBody::Result> result_ {};
   };
 

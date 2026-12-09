@@ -106,6 +106,7 @@ namespace Models
 
     protected:
       // The zone status. Valid values:
+      // 
       // - ISOLATION: offline
       // - NORMAL: normal
       shared_ptr<string> status_ {};
@@ -488,7 +489,7 @@ namespace Models
     shared_ptr<map<string, string>> config_ {};
     // The time when the instance was created.
     shared_ptr<string> createdAt_ {};
-    // Specifies whether to enable data nodes. This parameter must be set to true.
+    // Specifies whether the data node is enabled. This parameter must be set to true.
     shared_ptr<bool> dataNode_ {};
     // The instance name.
     shared_ptr<string> description_ {};
@@ -505,6 +506,7 @@ namespace Models
     // The data node configuration.
     shared_ptr<Logstash::NodeSpec> nodeSpec_ {};
     // The billing method of the instance. Valid values:
+    // 
     // - prepaid: subscription
     // - postpaid: pay-as-you-go
     shared_ptr<string> paymentType_ {};
@@ -513,6 +515,7 @@ namespace Models
     // The ID of the resource group to which the instance belongs.
     shared_ptr<string> resourceGroupId_ {};
     // The zone status. Valid values:
+    // 
     // - ISOLATION: offline
     // - NORMAL: normal
     shared_ptr<string> status_ {};
@@ -521,6 +524,7 @@ namespace Models
     // The time when the instance was last updated.
     shared_ptr<string> updatedAt_ {};
     // The instance version. Valid values:
+    // 
     // - 6.7.0_with_X-Pack
     // - 7.4.0_with_X-Pack
     shared_ptr<string> version_ {};

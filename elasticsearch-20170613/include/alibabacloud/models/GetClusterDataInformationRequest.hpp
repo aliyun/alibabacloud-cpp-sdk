@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The cluster type, access endpoint, and index to be queried.
+    // The cluster type, access address, and index information to be queried.
     shared_ptr<string> body_ {};
   };
 

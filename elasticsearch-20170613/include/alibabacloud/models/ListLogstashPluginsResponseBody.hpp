@@ -105,7 +105,7 @@ namespace Models
       shared_ptr<string> source_ {};
       // The URL of the plugin documentation.
       shared_ptr<string> specificationUrl_ {};
-      // Creation status of the plugin. Valid values:
+      // The plugin status. Valid values:
       // 
       // - INSTALLED: Installed.
       // - UNINSTALLED: Not installed.

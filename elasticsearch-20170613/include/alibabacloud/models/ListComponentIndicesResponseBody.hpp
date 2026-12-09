@@ -167,7 +167,7 @@ namespace Models
 
 
               protected:
-                // The Policy Name of the lifecycle epoch.
+                // The name of the lifecycle policy.
                 shared_ptr<string> name_ {};
               };
 

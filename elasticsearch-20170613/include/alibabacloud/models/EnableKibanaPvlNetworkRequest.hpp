@@ -78,9 +78,9 @@ namespace Models
 
 
     protected:
-      // The vSwitch ID.
+      // The ID of the vSwitch.
       shared_ptr<string> vswitchId_ {};
-      // The zone ID.
+      // The ID of the zone.
       shared_ptr<string> zoneId_ {};
     };
 
@@ -135,13 +135,13 @@ namespace Models
   protected:
     // The name of the endpoint.
     shared_ptr<string> endpointName_ {};
-    // Specifies whether to use a managed security group. If you use a managed security group, you do not need to specify the securityGroups parameter, and the system automatically creates a managed security group for you.
+    // Specifies whether to use a managed security group. If you use a managed security group, you do not need to configure the securityGroups parameter, and the system automatically creates a managed security group for you.
     shared_ptr<bool> managedSecurityGroup_ {};
     // The security groups.
     shared_ptr<vector<string>> securityGroups_ {};
     // The vSwitch and zone information.
     shared_ptr<vector<EnableKibanaPvlNetworkRequest::VSwitchIdsZone>> vSwitchIdsZone_ {};
-    // The VPC instance ID.
+    // The VPC-connected instance ID.
     shared_ptr<string> vpcId_ {};
     // The client token that is used to ensure the idempotence of the request.
     shared_ptr<string> clientToken_ {};

@@ -141,7 +141,7 @@ namespace Models
         shared_ptr<bool> diskEncryption_ {};
         // The disk type.
         shared_ptr<string> diskType_ {};
-        // The instance type.
+        // The node specifications.
         shared_ptr<string> spec_ {};
       };
 

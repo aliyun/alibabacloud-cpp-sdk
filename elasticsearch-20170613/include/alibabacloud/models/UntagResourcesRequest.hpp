@@ -75,14 +75,15 @@ namespace Models
 
 
   protected:
-    // Specifies whether to delete all tags. Default value: **false**. This parameter is valid only when **TagKeys** is empty.
+    // Specifies whether to delete all tags. Default value: **false**. This parameter takes effect only when **TagKeys** is empty.
     shared_ptr<bool> all_ {};
-    // The list of resources from which you want to delete tags.
+    // The list of resources to delete.
     shared_ptr<string> resourceIds_ {};
     // The resource type. Set the value to **INSTANCE**.
     shared_ptr<string> resourceType_ {};
-    // The list of tag keys to delete. A maximum of 20 items can be specified.
+    // The list of tags to delete. You can specify up to 20 tags.
     shared_ptr<string> tagKeys_ {};
+    // This operation uses the ResourceIds, ResourceType, TagKeys, and All query parameters to delete tags. You do not need to specify the body parameter.
     shared_ptr<string> body_ {};
   };
 

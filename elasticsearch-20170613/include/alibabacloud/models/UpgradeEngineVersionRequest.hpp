@@ -15,6 +15,7 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const UpgradeEngineVersionRequest& obj) { 
       DARABONBA_PTR_TO_JSON(plugins, plugins_);
+      DARABONBA_PTR_TO_JSON(skipSnapshotCheck, skipSnapshotCheck_);
       DARABONBA_PTR_TO_JSON(type, type_);
       DARABONBA_PTR_TO_JSON(version, version_);
       DARABONBA_PTR_TO_JSON(clientToken, clientToken_);
@@ -23,6 +24,7 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, UpgradeEngineVersionRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(plugins, plugins_);
+      DARABONBA_PTR_FROM_JSON(skipSnapshotCheck, skipSnapshotCheck_);
       DARABONBA_PTR_FROM_JSON(type, type_);
       DARABONBA_PTR_FROM_JSON(version, version_);
       DARABONBA_PTR_FROM_JSON(clientToken, clientToken_);
@@ -96,10 +98,10 @@ namespace Models
 
 
     protected:
-      // Specifies whether to install or uninstall the plug-in. Valid values:
+      // Specifies whether to install the plug-in. Valid values:
       // 
-      // - true: Installs the plug-in.
-      // - false: Uninstalls the plug-in.
+      // - true: installs the plug-in.
+      // - false: uninstalls the plug-in.
       shared_ptr<string> enable_ {};
       // The file version of the plug-in. For more information, see the response of ListUserPlugin.
       shared_ptr<string> fileVersion_ {};
@@ -110,7 +112,8 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->plugins_ == nullptr
-        && this->type_ == nullptr && this->version_ == nullptr && this->clientToken_ == nullptr && this->dryRun_ == nullptr && this->updateStrategy_ == nullptr; };
+        && this->skipSnapshotCheck_ == nullptr && this->type_ == nullptr && this->version_ == nullptr && this->clientToken_ == nullptr && this->dryRun_ == nullptr
+        && this->updateStrategy_ == nullptr; };
     // plugins Field Functions 
     bool hasPlugins() const { return this->plugins_ != nullptr;};
     void deletePlugins() { this->plugins_ = nullptr;};
@@ -118,6 +121,13 @@ namespace Models
     inline vector<UpgradeEngineVersionRequest::Plugins> getPlugins() { DARABONBA_PTR_GET(plugins_, vector<UpgradeEngineVersionRequest::Plugins>) };
     inline UpgradeEngineVersionRequest& setPlugins(const vector<UpgradeEngineVersionRequest::Plugins> & plugins) { DARABONBA_PTR_SET_VALUE(plugins_, plugins) };
     inline UpgradeEngineVersionRequest& setPlugins(vector<UpgradeEngineVersionRequest::Plugins> && plugins) { DARABONBA_PTR_SET_RVALUE(plugins_, plugins) };
+
+
+    // skipSnapshotCheck Field Functions 
+    bool hasSkipSnapshotCheck() const { return this->skipSnapshotCheck_ != nullptr;};
+    void deleteSkipSnapshotCheck() { this->skipSnapshotCheck_ = nullptr;};
+    inline bool getSkipSnapshotCheck() const { DARABONBA_PTR_GET_DEFAULT(skipSnapshotCheck_, false) };
+    inline UpgradeEngineVersionRequest& setSkipSnapshotCheck(bool skipSnapshotCheck) { DARABONBA_PTR_SET_VALUE(skipSnapshotCheck_, skipSnapshotCheck) };
 
 
     // type Field Functions 
@@ -156,29 +166,31 @@ namespace Models
 
 
   protected:
-    // The list of plug-in configurations to install or uninstall during the version upgrade.
+    // The list of plug-in configurations to be installed or uninstalled during the version upgrade.
     shared_ptr<vector<UpgradeEngineVersionRequest::Plugins>> plugins_ {};
+    // Specifies whether to skip the snapshot backup check. This parameter takes effect only for the current upgrade.
+    shared_ptr<bool> skipSnapshotCheck_ {};
     // The upgrade type. Valid values:
     // 
-    // - engineVersion: Major engine version upgrade. This is the default value.
-    // - aliVersion: Kernel version upgrade.
+    // - engineVersion: major engine version upgrade. This is the default value.
+    // - aliVersion: kernel version upgrade.
     shared_ptr<string> type_ {};
     // The version after the upgrade. If type is set to engineVersion, the value is the instance version, such as 6.7. If type is set to aliVersion, the value is the kernel version, such as ali1.2.0.
     shared_ptr<string> version_ {};
-    // The client token that is used to ensure the idempotence of the request. You can generate the token on the client side. The token must be unique across different requests and can be up to 64 ASCII characters in length.
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
     // Specifies whether to perform a pre-upgrade check. Valid values:
     // 
-    // - true: Performs the check.
-    // - false: Does not perform the check. This is the default value.
+    // - true: performs a check.
+    // - false: does not perform a check. This is the default value.
     // 
-    // >Warning:  The version upgrade check includes checks on the cluster YML file, plug-in configurations, cluster status, indexes, and resources. Perform a pre-upgrade check before the upgrade to prevent upgrade issues.
+    // >Warning:  A version upgrade check involves the cluster YML file, plug-in configurations, cluster status, indexes, and resources. Perform a pre-upgrade check before the upgrade to avoid upgrade issues.
     shared_ptr<bool> dryRun_ {};
     // The update strategy. Valid values:
     // 
-    // - blue_green: Blue-green deployment.
-    // - normal: In-place update.
-    // - intelligent: Intelligent update.
+    // - blue_green: blue-green deployment.
+    // - normal: in-place update.
+    // - intelligent: intelligent update.
     shared_ptr<string> updateStrategy_ {};
   };
 

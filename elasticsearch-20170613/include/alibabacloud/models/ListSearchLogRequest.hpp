@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The start timestamp of the log, in milliseconds. The value must be within the last 7 days. If this parameter is not specified, all logs within the range of [current time - 7 days, endTime\\] are queried.
+    // The start timestamp of the log, in milliseconds. The value must be within the last 7 days. If this parameter is not specified, all logs within the range of [current time - 7 days, endTime\] are queried.
     shared_ptr<int64_t> beginTime_ {};
     // The end timestamp of the log, in milliseconds. The value must be within the last 7 days. Specify this parameter. If this parameter is not specified, an empty result is returned.
     shared_ptr<int64_t> endTime_ {};

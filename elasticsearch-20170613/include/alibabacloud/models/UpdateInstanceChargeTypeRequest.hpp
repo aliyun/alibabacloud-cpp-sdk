@@ -106,7 +106,7 @@ namespace Models
 
 
   protected:
-    // The billing information of the instance after the conversion.
+    // The billing information of the instance after the conversion. This parameter is required only when the target billing method is subscription.
     shared_ptr<UpdateInstanceChargeTypeRequest::PaymentInfo> paymentInfo_ {};
     // The billing method. Valid values:
     // 

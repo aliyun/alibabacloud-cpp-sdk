@@ -75,17 +75,17 @@ namespace Models
 
 
   protected:
-    // The request body passed through to ES. Set this parameter based on the requirements of the target ES API. This parameter is not required for calls such as GET that do not have a request body.
+    // The request body passed through to Elasticsearch. Specify this parameter based on the requirements of the destination Elasticsearch API operation. This parameter is not required for API operations that do not have a request body, such as GET.
     shared_ptr<string> body_ {};
     // The ID of the credential to use. If this parameter is not specified, the default credential of the instance is used.
     shared_ptr<string> credentialId_ {};
-    // The HTTP method used to access ES. Default value: GET.
+    // The HTTP method used to access Elasticsearch. Default value: GET.
     shared_ptr<string> method_ {};
-    // The ES path to access. This parameter is required. The leading / can be omitted.
+    // The Elasticsearch path to access. This parameter is required. The leading slash (/) can be omitted.
     // 
     // This parameter is required.
     shared_ptr<string> path_ {};
-    // Specifies whether to use the Alibaba Cloud ES system credential. Default value: false.
+    // Specifies whether to use the Alibaba Cloud Elasticsearch system credential. Default value: false.
     shared_ptr<bool> system_ {};
   };
 

@@ -280,15 +280,13 @@ namespace Models
         // 
         // - collectorTargetInstance: the output of the collector.
         // - collectorDeployMachine: the machine on which the collector is deployed.
-        // - collectorElasticsearchForKibana: the information about the Elasticsearch instance that supports Kibana Dashboard.
+        // - collectorElasticsearchForKibana: the information about the Elasticsearch instance that supports the Kibana dashboard.
         shared_ptr<string> configType_ {};
-        // Specifies whether to enable monitoring. This parameter is displayed when **configType** is set to **collectorTargetInstance** and **instanceType** is set to **elasticsearch**. Valid values:
-        // - true: Enables monitoring.
-        // - false: Disables monitoring.
+        // Specifies whether to enable monitoring. This parameter is displayed when **configType** is set to **collectorTargetInstance** and **instanceType** is set to **elasticsearch**. Valid values: true (enables monitoring) and false (disables monitoring).
         shared_ptr<bool> enableMonitoring_ {};
         // The ID of the machine group. This parameter is displayed when **configType** is set to **collectorDeployMachine**.
         shared_ptr<string> groupId_ {};
-        // The internal-facing access address of Kibana over the private network after Kibana Dashboard is enabled. This parameter is displayed when **configType** is set to **collectorElasticsearchForKibana**.
+        // The internal-facing access address of Kibana over the private network after the Kibana dashboard is enabled. This parameter is displayed when **configType** is set to **collectorElasticsearchForKibana**.
         shared_ptr<string> host_ {};
         // The list of host addresses of the target instance for the collector.
         shared_ptr<vector<string>> hosts_ {};
@@ -296,9 +294,9 @@ namespace Models
         shared_ptr<string> instanceId_ {};
         // The type of the instance specified by the collector output. Valid values: elasticsearch and logstash. This parameter is displayed when **configType** is set to **collectorTargetInstance**.
         shared_ptr<string> instanceType_ {};
-        // The public network access address of Kibana after Kibana Dashboard is enabled. This parameter is displayed when **configType** is set to **collectorElasticsearchForKibana**.
+        // The public network access address of Kibana after the Kibana dashboard is enabled. This parameter is displayed when **configType** is set to **collectorElasticsearchForKibana**.
         shared_ptr<string> kibanaHost_ {};
-        // Specific to the collectorDeployMachine type:
+        // Applicable only to the collectorDeployMachine type:
         // 
         // The information about the ECS instances or ACK cluster on which the collector is deployed.
         shared_ptr<vector<ExtendConfigs::Machines>> machines_ {};
@@ -470,10 +468,10 @@ namespace Models
       shared_ptr<vector<Result::Configs>> configs_ {};
       // Specifies whether to verify and create the collector. Valid values:
       // 
-      // - true: Only verifies the configuration and does not create the collector.
+      // - true: Verifies the configuration without creating the collector.
       // - false: Verifies the configuration and creates the collector.
       shared_ptr<bool> dryRun_ {};
-      // The extended parameter information.
+      // The extended configuration information.
       shared_ptr<vector<Result::ExtendConfigs>> extendConfigs_ {};
       // The time when the collector was created.
       shared_ptr<string> gmtCreatedTime_ {};
@@ -481,9 +479,9 @@ namespace Models
       shared_ptr<string> gmtUpdateTime_ {};
       // The name of the collector.
       shared_ptr<string> name_ {};
-      // The ID of the account.
+      // The account ID.
       shared_ptr<string> ownerId_ {};
-      // The instance ID of the collector.
+      // The collector instance ID.
       shared_ptr<string> resId_ {};
       // The type of the collector. Valid values: fileBeat, metricBeat, heartBeat, and auditBeat.
       shared_ptr<string> resType_ {};
@@ -491,11 +489,11 @@ namespace Models
       shared_ptr<string> resVersion_ {};
       // The status of the collector. Valid values:
       // 
-      // - activing: taking effect
+      // - activing: Taking effect.
       // 
-      // - active: effective
+      // - active: Effective.
       shared_ptr<string> status_ {};
-      // The ID of the virtual private cloud (VPC) where the collector resides.
+      // The ID of the VPC where the collector is deployed.
       shared_ptr<string> vpcId_ {};
     };
 
@@ -518,9 +516,9 @@ namespace Models
 
 
   protected:
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The returned result.
+    // The result.
     shared_ptr<UpdateCollectorResponseBody::Result> result_ {};
   };
 

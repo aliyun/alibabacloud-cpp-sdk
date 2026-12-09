@@ -189,14 +189,16 @@ namespace Models
       // The endpoint name.
       shared_ptr<string> endpointName_ {};
       // The endpoint status. Valid values:
-      // - Disconnected: Not connected.
-      // - Connected: Connected.
+      // 
+      // - Disconnected: not connected
+      // 
+      // - Connected: connected
       shared_ptr<string> endpointStatus_ {};
-      // Indicates whether the security group is a managed security group.
+      // Specifies whether the security group is a managed security group.
       shared_ptr<bool> managedSecurityGroup_ {};
       // The ID of the Kibana private network connection.
       shared_ptr<string> pvlId_ {};
-      // The security groups.
+      // The list of security groups.
       shared_ptr<vector<string>> securityGroups_ {};
       // The vSwitch and zone information.
       shared_ptr<vector<Result::VSwitchIdsZone>> vSwitchIdsZone_ {};
@@ -225,7 +227,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The array of result objects.
+    // The array of returned result objects.
     shared_ptr<vector<ListKibanaPvlNetworkResponseBody::Result>> result_ {};
   };
 

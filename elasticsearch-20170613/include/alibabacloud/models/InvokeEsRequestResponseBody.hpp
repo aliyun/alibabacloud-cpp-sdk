@@ -52,7 +52,7 @@ namespace Models
   protected:
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // The response content returned as-is from ES. The structure is determined by the ES API being called.
+    // The response content returned as-is by Elasticsearch. The structure is determined by the called Elasticsearch API operation.
     Darabonba::Json result_ {};
   };
 

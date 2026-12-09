@@ -115,7 +115,7 @@ namespace Models
   protected:
     // The metadata, which is used to store information such as remarks.
     Darabonba::Json meta_ {};
-    // The composite template information.
+    // The composable template information.
     shared_ptr<UpdateComponentIndexRequest::Template> template_ {};
   };
 

@@ -50,10 +50,9 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The returned result. Valid values:
-    // 
-    // - true: The operation is successful.
-    // - false: The operation fails.
+    // The execution result. Valid values:
+    // - true: The execution was successful.
+    // - false: The execution failed.
     shared_ptr<bool> result_ {};
   };
 

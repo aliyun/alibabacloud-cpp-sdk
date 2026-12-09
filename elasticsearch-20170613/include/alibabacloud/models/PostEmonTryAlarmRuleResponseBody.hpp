@@ -72,7 +72,9 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the alert message was sent successfully. Valid values: true (sent successfully) and false (failed to send).
+    // Indicates whether the alert message was sent successfully. Valid values:
+    // - true: The message was sent successfully.
+    // - false: The message failed to be sent.
     shared_ptr<bool> success_ {};
   };
 

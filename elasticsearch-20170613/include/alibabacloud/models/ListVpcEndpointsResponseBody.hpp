@@ -148,9 +148,9 @@ namespace Models
       // 
       // - Deleting: Deleting.
       // 
-      // - ServiceDeleted: The service corresponding to the endpoint is deleted.
+      // - ServiceDeleted: The endpoint service associated with the endpoint is deleted.
       shared_ptr<string> connectionStatus_ {};
-      // The time when the endpoint was created. The time is in UTC and follows the ISO 8601 standard.
+      // The time when the endpoint was created. The time is displayed in UTC and follows the ISO 8601 standard.
       shared_ptr<string> createTime_ {};
       // The business status of the endpoint. Valid values:
       // 
@@ -166,13 +166,13 @@ namespace Models
       shared_ptr<string> endpointName_ {};
       // The status of the endpoint. Valid values:
       // 
-      // - Creating: The endpoint is being created.
+      // - Creating: Creating.
       // 
-      // - Active: The endpoint is available.
+      // - Active: Active.
       // 
-      // - Pending: The endpoint is being modified.
+      // - Pending: Modifying.
       // 
-      // - Deleting: The endpoint is being deleted.
+      // - Deleting: Deleting.
       shared_ptr<string> endpointStatus_ {};
       // The ID of the endpoint service associated with the endpoint.
       shared_ptr<string> serviceId_ {};
@@ -201,7 +201,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The endpoint information.
+    // The endpoint details.
     shared_ptr<vector<ListVpcEndpointsResponseBody::Result>> result_ {};
   };
 

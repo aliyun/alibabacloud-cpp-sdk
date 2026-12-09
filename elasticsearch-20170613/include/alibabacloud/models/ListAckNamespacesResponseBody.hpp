@@ -72,7 +72,7 @@ namespace Models
     protected:
       // The namespace of the cluster.
       shared_ptr<string> namespace_ {};
-      // The namespace status.
+      // The status of the namespace.
       shared_ptr<string> status_ {};
     };
 
@@ -95,7 +95,7 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The returned result.
     shared_ptr<vector<ListAckNamespacesResponseBody::Result>> result_ {};

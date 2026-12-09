@@ -70,9 +70,9 @@ namespace Models
 
 
     protected:
-      // The label key.
+      // The tag key.
       shared_ptr<string> tagKey_ {};
-      // The label value.
+      // The tag value.
       shared_ptr<string> tagValue_ {};
     };
 

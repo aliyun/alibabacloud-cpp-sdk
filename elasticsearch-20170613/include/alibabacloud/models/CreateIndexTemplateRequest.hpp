@@ -163,7 +163,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<bool> dataStream_ {};
-    // The life epoch Policy Name.
+    // The name of the lifecycle policy.
     shared_ptr<string> ilmPolicy_ {};
     // The regular expression for the index pattern.
     // 

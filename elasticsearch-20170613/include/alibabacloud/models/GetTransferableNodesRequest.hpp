@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> count_ {};
-    // The type of nodes for data migration. **WORKER** indicates hot nodes. **WORKER_WARM** indicates warm nodes.
+    // The type of node for data migration. **WORKER** indicates a hot node, and **WORKER_WARM** indicates a warm node.
     // 
     // This parameter is required.
     shared_ptr<string> nodeType_ {};

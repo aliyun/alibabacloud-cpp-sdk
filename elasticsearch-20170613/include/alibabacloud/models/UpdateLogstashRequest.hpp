@@ -83,8 +83,8 @@ namespace Models
       // The disk size. Unit: GB.
       shared_ptr<int32_t> disk_ {};
       // The disk type. Valid values:
-      // - cloud_efficiency: ultra cloud disk
-      // - cloud_ssd: SSD cloud disk
+      // - cloud_efficiency: ultra disk
+      // - cloud_ssd: standard SSD
       shared_ptr<string> diskType_ {};
       // The specification information. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
       shared_ptr<string> spec_ {};

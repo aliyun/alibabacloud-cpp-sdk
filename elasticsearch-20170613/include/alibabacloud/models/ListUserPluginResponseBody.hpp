@@ -145,20 +145,20 @@ namespace Models
 
 
       protected:
-        // The plug-in description.
+        // The plugin description.
         shared_ptr<string> description_ {};
-        // The Elasticsearch version of the plug-in.
+        // The Elasticsearch version of the plugin.
         shared_ptr<string> elasticsearchVersion_ {};
-        // The unique identifier of the plug-in.
+        // The unique identifier of the plugin.
         shared_ptr<string> fileVersion_ {};
-        // The plug-in name.
+        // The plugin name.
         shared_ptr<string> name_ {};
-        // The plug-in source. Valid values:
+        // The source of the plugin. Valid values:
         // 
-        // - USER: custom plug-in.
-        // - SYSTEM: system preset plug-in.
+        // - USER: custom plugin
+        // - SYSTEM: system preset plugin
         shared_ptr<string> source_ {};
-        // The plug-in status. Valid values: 
+        // The state of the plugin. Valid values: 
         // 
         // - INSTALLED
         // - UNINSTALLED
@@ -169,7 +169,7 @@ namespace Models
         // - UNKNOWN
         // - UPLOADING
         shared_ptr<string> state_ {};
-        // The plug-in version.
+        // The plugin version.
         shared_ptr<string> version_ {};
       };
 
@@ -213,15 +213,15 @@ namespace Models
 
 
     protected:
-      // The list of plug-ins with the same name.
+      // The list of plugins with the same name.
       shared_ptr<vector<Result::BingoPlugins>> bingoPlugins_ {};
-      // The plug-in name.
+      // The plugin name.
       shared_ptr<string> name_ {};
-      // The plug-in source.
+      // The source of the plugin.
       shared_ptr<string> source_ {};
-      // The plug-in status.
+      // The state of the plugin.
       shared_ptr<string> state_ {};
-      // The plug-in version.
+      // The plugin version.
       shared_ptr<string> version_ {};
     };
 

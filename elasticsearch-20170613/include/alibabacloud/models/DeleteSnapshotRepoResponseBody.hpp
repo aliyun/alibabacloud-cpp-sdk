@@ -53,7 +53,7 @@ namespace Models
     // The returned result. Valid values:
     // 
     // - true: The reference repository is deleted.
-    // - false: The reference repository failed to be deleted.
+    // - false: The reference repository fails to be deleted.
     shared_ptr<bool> result_ {};
   };
 

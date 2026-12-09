@@ -52,8 +52,8 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The return result. Valid values:
     // 
-    // - true: The update succeeded.
-    // - false: The update failed.
+    // - true: Update succeeded.
+    // - false: Update failed.
     shared_ptr<bool> result_ {};
   };
 

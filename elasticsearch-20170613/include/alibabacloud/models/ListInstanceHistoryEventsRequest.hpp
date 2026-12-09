@@ -94,14 +94,16 @@ namespace Models
 
 
     protected:
-      // Specifies whether to sort the results in descending order. Valid values:
-      // - true: Sorts the results in descending order. This is the default value.
-      // - false: Sorts the results in ascending order.
+      // Specifies whether to sort in descending order. Valid values:
+      // 
+      // - true (default): yes
+      // - false: no
       shared_ptr<bool> desc_ {};
-      // The field by which to sort the returned results. Valid values:
-      // - event_time: the creation time of the event
-      // - event_execute_start_time: the execution time of the event
-      // - event_execute_finish_time: the completion time of the event
+      // The sort field for the returned results. Valid values:
+      // 
+      // - eventCreateTime: the event creation time
+      // - eventExecuteTime: the event execution time
+      // - eventFinishTime: the event completion time
       shared_ptr<string> sortField_ {};
     };
 
@@ -222,7 +224,7 @@ namespace Models
     shared_ptr<string> eventCreateEndTime_ {};
     // The start time for querying events by creation time. The value is a timestamp in milliseconds.
     shared_ptr<string> eventCreateStartTime_ {};
-    // The lifecycle status object of the event.
+    // The lifecycle status of the event.
     shared_ptr<vector<string>> eventCycleStatus_ {};
     // The end time for querying events by execution time. The value is a timestamp in milliseconds.
     shared_ptr<string> eventExecuteEndTime_ {};

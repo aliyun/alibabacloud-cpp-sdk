@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clientToken_ {};
-    // No request body is required. This operation creates a snapshot by using the instance ID in the path.
+    // This operation creates a snapshot based on the instance ID in the path and does not require a request body.
     shared_ptr<string> body_ {};
   };
 

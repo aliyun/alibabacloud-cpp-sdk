@@ -127,43 +127,43 @@ namespace Models
 
 
     protected:
-      // The creation time of the index, in ISO 8601 format and UTC time.
+      // The time when the index list was queried. The time is in UTC and follows the ISO 8601 standard.
       shared_ptr<string> createTime_ {};
-      // The health status of the index. Valid values:
+      // The running status of the index. Valid values:
       // 
-      // - green: healthy.
+      // - green: Healthy.
       // 
-      // - yellow: warning.
+      // - yellow: Warning.
       // 
-      // - red: unhealthy.
+      // - red: Abnormal.
       shared_ptr<string> health_ {};
-      // The full lifecycle status of the index.
+      // The full lifecycle state of the current index.
       shared_ptr<string> ilmExplain_ {};
       // **[Deprecated]** This parameter is deprecated and can be ignored.
       shared_ptr<string> isManaged_ {};
-      // The management status of the index. Valid values:
+      // The managed status of the index. Valid values:
       // 
-      // - following: managed.
+      // - following: The index is managed.
       // 
-      // - closing: unmanaging.
+      // - closing: The index is being unmanaged.
       // 
-      // - closed: unmanaged.
+      // - closed: The index is not managed.
       shared_ptr<string> managedStatus_ {};
-      // The index name.
+      // The name of the index.
       shared_ptr<string> name_ {};
       // The current storage lifecycle phase. Valid values:
       // 
-      // - warm: the warm phase.
+      // - warm: The warm phase.
       // 
-      // - cold: the cold phase.
+      // - cold: The cold phase.
       // 
-      // - hot: the hot phase.
+      // - hot: The hot phase.
       // 
-      // - delete: the delete phase.
+      // - delete: The delete phase.
       // 
-      // An empty value indicates that the index is not managed by a lifecycle policy.
+      // > If this parameter is empty, the current index is not managed by a lifecycle policy.
       shared_ptr<string> phase_ {};
-      // The total storage space occupied by the index. Unit: bytes.
+      // The total storage space occupied by the current index. Unit: bytes.
       shared_ptr<int64_t> size_ {};
     };
 
@@ -223,13 +223,13 @@ namespace Models
 
 
     protected:
-      // The total number of indices in cloud-managed storage.
+      // The total number of indexes in cloud-managed storage.
       shared_ptr<int32_t> xManagedCount_ {};
-      // The total size of indices in cloud-managed storage. Unit: bytes.
+      // The total size of indexes in cloud-managed storage. Unit: bytes.
       shared_ptr<int64_t> xManagedStorageSize_ {};
-      // The total number of OpenStore cold-phase indices.
+      // The total number of OpenStore cold-phase indexes.
       shared_ptr<int32_t> xOSSCount_ {};
-      // The total size of OpenStore cold-phase indices for the instance. Unit: bytes.
+      // The total size of OpenStore cold-phase indexes for the instance. Unit: bytes.
       shared_ptr<int64_t> xOSSStorageSize_ {};
     };
 

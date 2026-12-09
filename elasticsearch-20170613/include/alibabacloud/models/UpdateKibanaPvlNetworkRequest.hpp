@@ -75,7 +75,7 @@ namespace Models
     shared_ptr<vector<string>> securityGroups_ {};
     // The client token that is used to ensure the idempotence of the request.
     shared_ptr<string> clientToken_ {};
-    // The ID of the Kibana private network connection.
+    // The Kibana private link ID.
     shared_ptr<string> pvlId_ {};
   };
 

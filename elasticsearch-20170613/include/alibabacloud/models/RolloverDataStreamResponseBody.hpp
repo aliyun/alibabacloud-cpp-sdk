@@ -52,9 +52,9 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The returned result. Valid values:
     // 
-    // - true: The rollover was successful.
+    // - true: The roll-over succeeded.
     // 
-    // - false: The rollover failed.
+    // - false: The roll-over failed.
     shared_ptr<bool> result_ {};
   };
 

@@ -85,7 +85,7 @@ namespace Models
       shared_ptr<bool> enable_ {};
       // The list of indexes to back up.
       shared_ptr<vector<string>> indices_ {};
-      // The automatic backup start time.
+      // The start time for automatic backups.
       shared_ptr<string> quartzRegex_ {};
     };
 

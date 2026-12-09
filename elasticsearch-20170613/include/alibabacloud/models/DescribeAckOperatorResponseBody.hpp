@@ -69,14 +69,14 @@ namespace Models
 
 
     protected:
-      // The Operator installation status. Valid values:
+      // The installation status of the Operator. Valid values:
       // 
       // - deployed: Installed.
       // - not-deploy: Not installed.
       // - failed: Installation failed.
       // - unknown: Unknown status.
       shared_ptr<string> status_ {};
-      // The Operator version.
+      // The version of the Operator.
       shared_ptr<string> version_ {};
     };
 

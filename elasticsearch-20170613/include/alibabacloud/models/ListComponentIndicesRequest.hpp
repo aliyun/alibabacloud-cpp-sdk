@@ -59,9 +59,9 @@ namespace Models
   protected:
     // The name of the composable template.
     shared_ptr<string> name_ {};
-    // The paging Settings for the page number in a paged query. Default value: 1.
+    // The paging settings for the page number in a paged query. Default value: 1.
     shared_ptr<int32_t> page_ {};
-    // The paging Settings for the number of entries per page in a paged query. Default value: 10.
+    // The paging settings for the number of entries per page in a paged query. Default value: 10.
     shared_ptr<int32_t> size_ {};
   };
 

@@ -51,9 +51,9 @@ namespace Models
 
 
   protected:
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The names of the Elasticsearch plug-ins uninstalled by this request.
+    // The names of the Elasticsearch plugins uninstalled in the current request.
     shared_ptr<vector<string>> result_ {};
   };
 

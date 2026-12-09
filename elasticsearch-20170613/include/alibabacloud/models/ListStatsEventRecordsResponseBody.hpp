@@ -138,7 +138,7 @@ namespace Models
 
 
     protected:
-      // The returned result.
+      // The returned results.
       shared_ptr<vector<Result::ResultItem>> result_ {};
       // The total number of entries.
       shared_ptr<string> total_ {};
@@ -165,7 +165,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The returned result.
+    // The returned results.
     shared_ptr<ListStatsEventRecordsResponseBody::Result> result_ {};
   };
 

@@ -2,12 +2,14 @@
 #include <alibabacloud/Elasticsearch20170613.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 #include <darabonba/encode/Encoder.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using namespace AlibabaCloud::OpenApi::Models;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
@@ -19,6 +21,9 @@ namespace Elasticsearch20170613
 {
 
 AlibabaCloud::Elasticsearch20170613::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "elasticsearch";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("elasticsearch", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -808,7 +813,7 @@ CreateIndexTemplateResponse Client::createIndexTemplate(const string &InstanceId
  *
  * @description Before you call this operation, note the following items:
  * - Make sure that you fully understand the billing methods and pricing of Logstash. <props="china"><ph>For more information, see [Billing](https://help.aliyun.com/document_detail/260882.html).</ph>
- * - You must complete real-name verification before creating an instance. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
+ * - You must pass real-name verification before you create an instance. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
  *
  * @param request CreateLogstashRequest
  * @param headers map
@@ -879,7 +884,7 @@ CreateLogstashResponse Client::createLogstashWithOptions(const CreateLogstashReq
  *
  * @description Before you call this operation, note the following items:
  * - Make sure that you fully understand the billing methods and pricing of Logstash. <props="china"><ph>For more information, see [Billing](https://help.aliyun.com/document_detail/260882.html).</ph>
- * - You must complete real-name verification before creating an instance. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
+ * - You must pass real-name verification before you create an instance. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
  *
  * @param request CreateLogstashRequest
  * @return CreateLogstashResponse
@@ -1141,7 +1146,7 @@ DeleteCollectorResponse Client::deleteCollector(const string &ResId, const Delet
 }
 
 /**
- * @summary Deletes a composite index template for Elasticsearch.
+ * @summary Deletes a composable index template for Elasticsearch.
  *
  * @description For more information, see [Store massive amounts of data by using OpenStore](https://help.aliyun.com/document_detail/317694.html).
  *
@@ -1168,7 +1173,7 @@ DeleteComponentIndexResponse Client::deleteComponentIndexWithOptions(const strin
 }
 
 /**
- * @summary Deletes a composite index template for Elasticsearch.
+ * @summary Deletes a composable index template for Elasticsearch.
  *
  * @description For more information, see [Store massive amounts of data by using OpenStore](https://help.aliyun.com/document_detail/317694.html).
  *
@@ -1607,7 +1612,7 @@ DeletePipelinesResponse Client::deletePipelines(const string &InstanceId, const 
 }
 
 /**
- * @summary Deletes a cross-cluster OSS reference repository from an instance.
+ * @summary Deletes a cross-cluster OSS reference repository for an instance.
  *
  * @param request DeleteSnapshotRepoRequest
  * @param headers map
@@ -1644,7 +1649,7 @@ DeleteSnapshotRepoResponse Client::deleteSnapshotRepoWithOptions(const string &I
 }
 
 /**
- * @summary Deletes a cross-cluster OSS reference repository from an instance.
+ * @summary Deletes a cross-cluster OSS reference repository for an instance.
  *
  * @param request DeleteSnapshotRepoRequest
  * @return DeleteSnapshotRepoResponse
@@ -1701,9 +1706,9 @@ DeleteVpcEndpointResponse Client::deleteVpcEndpoint(const string &InstanceId, co
 }
 
 /**
- * @summary Calls the DescribeAckOperator operation to query the Elasticsearch Operator information installed on a specified Container Service for Kubernetes (ACK) cluster.
+ * @summary Queries the information about the Elasticsearch Operator installed on a specified Container Service for Kubernetes (ACK) cluster.
  *
- * @description > Before installing a collector on an ACK cluster, call this operation to check the installation status of the Elasticsearch Operator on the target cluster.
+ * @description > Before installing a collector on an ACK cluster, you can call this operation to check the installation status of the Elasticsearch Operator on the target cluster.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -1728,9 +1733,9 @@ DescribeAckOperatorResponse Client::describeAckOperatorWithOptions(const string 
 }
 
 /**
- * @summary Calls the DescribeAckOperator operation to query the Elasticsearch Operator information installed on a specified Container Service for Kubernetes (ACK) cluster.
+ * @summary Queries the information about the Elasticsearch Operator installed on a specified Container Service for Kubernetes (ACK) cluster.
  *
- * @description > Before installing a collector on an ACK cluster, call this operation to check the installation status of the Elasticsearch Operator on the target cluster.
+ * @description > Before installing a collector on an ACK cluster, you can call this operation to check the installation status of the Elasticsearch Operator on the target cluster.
  *
  * @return DescribeAckOperatorResponse
  */
@@ -1777,9 +1782,9 @@ DescribeCollectorResponse Client::describeCollector(const string &ResId) {
 }
 
 /**
- * @summary Queries the details of a composable index template in Elasticsearch.
+ * @summary Queries the details of an Elasticsearch composable template.
  *
- * @description For more information, see [Use OpenStore to store massive amounts of data](https://help.aliyun.com/document_detail/317694.html).
+ * @description For more information, see [Store massive amounts of data by using OpenStore](https://help.aliyun.com/document_detail/317694.html).
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -1804,9 +1809,9 @@ DescribeComponentIndexResponse Client::describeComponentIndexWithOptions(const s
 }
 
 /**
- * @summary Queries the details of a composable index template in Elasticsearch.
+ * @summary Queries the details of an Elasticsearch composable template.
  *
- * @description For more information, see [Use OpenStore to store massive amounts of data](https://help.aliyun.com/document_detail/317694.html).
+ * @description For more information, see [Store massive amounts of data by using OpenStore](https://help.aliyun.com/document_detail/317694.html).
  *
  * @return DescribeComponentIndexResponse
  */
@@ -1988,7 +1993,7 @@ DescribeDiagnosisSettingsResponse Client::describeDiagnosisSettings(const string
 }
 
 /**
- * @summary Retrieves the dynamic metrics of a cluster.
+ * @summary Retrieves dynamic cluster metrics.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -2013,7 +2018,7 @@ DescribeDynamicSettingsResponse Client::describeDynamicSettingsWithOptions(const
 }
 
 /**
- * @summary Retrieves the dynamic metrics of a cluster.
+ * @summary Retrieves dynamic cluster metrics.
  *
  * @return DescribeDynamicSettingsResponse
  */
@@ -2578,10 +2583,9 @@ DisableKibanaPvlNetworkResponse Client::disableKibanaPvlNetwork(const string &In
 }
 
 /**
- * @summary Invokes EnableKibanaPvlNetwork to enable private network access to Kibana.
+ * @summary Invokes EnableKibanaPvlNetwork to enable private network access for Kibana.
  *
- * @description 1. This API is supported only for cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method.
- * 2. The Kibana node specifications must be greater than 1 vCPU and 2 GB.
+ * @description 1. This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method. 2. The Kibana specifications must be greater than 1 vCPU and 2 GiB.
  *
  * @param request EnableKibanaPvlNetworkRequest
  * @param headers map
@@ -2636,10 +2640,9 @@ EnableKibanaPvlNetworkResponse Client::enableKibanaPvlNetworkWithOptions(const s
 }
 
 /**
- * @summary Invokes EnableKibanaPvlNetwork to enable private network access to Kibana.
+ * @summary Invokes EnableKibanaPvlNetwork to enable private network access for Kibana.
  *
- * @description 1. This API is supported only for cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method.
- * 2. The Kibana node specifications must be greater than 1 vCPU and 2 GB.
+ * @description 1. This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method. 2. The Kibana specifications must be greater than 1 vCPU and 2 GiB.
  *
  * @param request EnableKibanaPvlNetworkRequest
  * @return EnableKibanaPvlNetworkResponse
@@ -2876,7 +2879,7 @@ GetEmonAlarmRecordStatisticsDistributeResponse Client::getEmonAlarmRecordStatist
 }
 
 /**
- * @summary Retrieves the list of Grafana alerts.
+ * @summary Retrieves a list of Grafana alerts.
  *
  * @param request GetEmonGrafanaAlertsRequest
  * @param headers map
@@ -2909,7 +2912,7 @@ GetEmonGrafanaAlertsResponse Client::getEmonGrafanaAlertsWithOptions(const strin
 }
 
 /**
- * @summary Retrieves the list of Grafana alerts.
+ * @summary Retrieves a list of Grafana alerts.
  *
  * @param request GetEmonGrafanaAlertsRequest
  * @return GetEmonGrafanaAlertsResponse
@@ -3217,7 +3220,7 @@ GetSuggestShrinkableNodesResponse Client::getSuggestShrinkableNodes(const string
 }
 
 /**
- * @summary Retrieves the nodes that are available for data migration based on the specified node type and count.
+ * @summary Retrieves the nodes available for data migration based on the specified node type and count.
  *
  * @param request GetTransferableNodesRequest
  * @param headers map
@@ -3254,7 +3257,7 @@ GetTransferableNodesResponse Client::getTransferableNodesWithOptions(const strin
 }
 
 /**
- * @summary Retrieves the nodes that are available for data migration based on the specified node type and count.
+ * @summary Retrieves the nodes available for data migration based on the specified node type and count.
  *
  * @param request GetTransferableNodesRequest
  * @return GetTransferableNodesResponse
@@ -3266,7 +3269,7 @@ GetTransferableNodesResponse Client::getTransferableNodes(const string &Instance
 }
 
 /**
- * @summary Continues the canary release by restarting the remaining nodes of an Elasticsearch instance after the canary release is complete.
+ * @summary Resumes the restart of the remaining nodes of an Elasticsearch instance after a canary restart is completed.
  *
  * @param request GrayPublishRequest
  * @param headers map
@@ -3299,7 +3302,7 @@ GrayPublishResponse Client::grayPublishWithOptions(const string &InstanceId, con
 }
 
 /**
- * @summary Continues the canary release by restarting the remaining nodes of an Elasticsearch instance after the canary release is complete.
+ * @summary Resumes the restart of the remaining nodes of an Elasticsearch instance after a canary restart is completed.
  *
  * @param request GrayPublishRequest
  * @return GrayPublishResponse
@@ -3424,7 +3427,7 @@ InitializeOperationRoleResponse Client::initializeOperationRole(const Initialize
 /**
  * @summary Installs the ACK Operator on a specified container service cluster.
  *
- * @description > Before installing a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the destination cluster.
+ * @description > Before you install a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the target cluster.
  *
  * @param request InstallAckOperatorRequest
  * @param headers map
@@ -3460,7 +3463,7 @@ InstallAckOperatorResponse Client::installAckOperatorWithOptions(const string &C
 /**
  * @summary Installs the ACK Operator on a specified container service cluster.
  *
- * @description > Before installing a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the destination cluster.
+ * @description > Before you install a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the target cluster.
  *
  * @param request InstallAckOperatorRequest
  * @return InstallAckOperatorResponse
@@ -3616,13 +3619,13 @@ InstallSystemPluginResponse Client::installSystemPlugin(const string &InstanceId
 }
 
 /**
- * @summary Installs custom user plugins that have been uploaded to the Elasticsearch console.
+ * @summary Installs user-defined custom plugins that have been uploaded to the Elasticsearch console.
  *
- * @description > For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. Instances with the V3 architecture are not affected. If you urgently need to use this feature, submit a ticket.
- * To install custom plugins, follow these steps:
+ * @description > For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. V3 architecture instances are not affected. If you urgently need to use this feature, submit a ticket to contact us.
+ * To install a custom plugin, follow these steps:
  * - Step 1: Call the PluginAnalysis operation to upload the plugin stored in OSS to the custom plugin repository. The plugin is then in the pending installation state.
  * - Step 2: Call the ListUserPlugin operation to view the information about the plugins pending installation.
- * - Step 3: Call the InstallUserPlugins operation to install the custom plugins. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.
+ * - Step 3: Call the InstallUserPlugins operation to install the custom plugin. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.
  *
  * @param request InstallUserPluginsRequest
  * @param headers map
@@ -3656,13 +3659,13 @@ InstallUserPluginsResponse Client::installUserPluginsWithOptions(const string &I
 }
 
 /**
- * @summary Installs custom user plugins that have been uploaded to the Elasticsearch console.
+ * @summary Installs user-defined custom plugins that have been uploaded to the Elasticsearch console.
  *
- * @description > For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. Instances with the V3 architecture are not affected. If you urgently need to use this feature, submit a ticket.
- * To install custom plugins, follow these steps:
+ * @description > For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. V3 architecture instances are not affected. If you urgently need to use this feature, submit a ticket to contact us.
+ * To install a custom plugin, follow these steps:
  * - Step 1: Call the PluginAnalysis operation to upload the plugin stored in OSS to the custom plugin repository. The plugin is then in the pending installation state.
  * - Step 2: Call the ListUserPlugin operation to view the information about the plugins pending installation.
- * - Step 3: Call the InstallUserPlugins operation to install the custom plugins. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.
+ * - Step 3: Call the InstallUserPlugins operation to install the custom plugin. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.
  *
  * @param request InstallUserPluginsRequest
  * @return InstallUserPluginsResponse
@@ -3856,9 +3859,9 @@ InvokeEsAgentResponse Client::invokeEsAgent(const InvokeEsAgentRequest &request)
 }
 
 /**
- * @summary Uses a registered managed credential to proxy access to the native ES API. The accessible scope is determined by the permissions of the credential on the ES side. When calling this operation through a RAM user with a managed credential, the caller must have both the permission for this operation and the elasticsearch:UseCredential permission for the credential being used.
+ * @summary Proxies access to native Elasticsearch APIs by using registered managed credentials. The accessible scope is determined by the permissions of the credential in Elasticsearch. Additionally, when a RAM user calls this API operation by using a managed credential, the caller must have the permissions on this API operation and the elasticsearch:UseCredential permission on the credential.
  *
- * @description Refer to the following example for RAM user authorization. Replace the region, account, and other information as needed.
+ * @description For RAM user authorization, refer to the following example and replace the region and account information as needed.
  * ```
  * {
  *     "Version": "1",
@@ -3921,9 +3924,9 @@ InvokeEsRequestResponse Client::invokeEsRequestWithOptions(const string &instanc
 }
 
 /**
- * @summary Uses a registered managed credential to proxy access to the native ES API. The accessible scope is determined by the permissions of the credential on the ES side. When calling this operation through a RAM user with a managed credential, the caller must have both the permission for this operation and the elasticsearch:UseCredential permission for the credential being used.
+ * @summary Proxies access to native Elasticsearch APIs by using registered managed credentials. The accessible scope is determined by the permissions of the credential in Elasticsearch. Additionally, when a RAM user calls this API operation by using a managed credential, the caller must have the permissions on this API operation and the elasticsearch:UseCredential permission on the credential.
  *
- * @description Refer to the following example for RAM user authorization. Replace the region, account, and other information as needed.
+ * @description For RAM user authorization, refer to the following example and replace the region and account information as needed.
  * ```
  * {
  *     "Version": "1",
@@ -4005,9 +4008,9 @@ ListAckClustersResponse Client::listAckClusters(const ListAckClustersRequest &re
 }
 
 /**
- * @summary Queries all namespaces of a specified Container Service for Kubernetes (ACK) cluster.
+ * @summary Queries all namespaces in a specified Container Service for Kubernetes (ACK) cluster.
  *
- * @description This operation is not recommended and will be taken offline soon.
+ * @description This operation is deprecated and will be retired soon.
  *
  * @param request ListAckNamespacesRequest
  * @param headers map
@@ -4044,9 +4047,9 @@ ListAckNamespacesResponse Client::listAckNamespacesWithOptions(const string &Clu
 }
 
 /**
- * @summary Queries all namespaces of a specified Container Service for Kubernetes (ACK) cluster.
+ * @summary Queries all namespaces in a specified Container Service for Kubernetes (ACK) cluster.
  *
- * @description This operation is not recommended and will be taken offline soon.
+ * @description This operation is deprecated and will be retired soon.
  *
  * @param request ListAckNamespacesRequest
  * @return ListAckNamespacesResponse
@@ -4655,7 +4658,7 @@ ListDiagnoseIndicesResponse Client::listDiagnoseIndices(const string &InstanceId
 }
 
 /**
- * @summary Retrieves historical reports of intelligent O&M.
+ * @summary Retrieves the historical reports of intelligent O&M.
  *
  * @param request ListDiagnoseReportRequest
  * @param headers map
@@ -4712,7 +4715,7 @@ ListDiagnoseReportResponse Client::listDiagnoseReportWithOptions(const string &I
 }
 
 /**
- * @summary Retrieves historical reports of intelligent O&M.
+ * @summary Retrieves the historical reports of intelligent O&M.
  *
  * @param request ListDiagnoseReportRequest
  * @return ListDiagnoseReportResponse
@@ -5212,7 +5215,7 @@ ListIndexTemplatesResponse Client::listIndexTemplates(const string &InstanceId, 
 }
 
 /**
- * @summary Queries a list of Elasticsearch instances.
+ * @summary Retrieves a list of Elasticsearch instances.
  *
  * @param request ListInstanceRequest
  * @param headers map
@@ -5289,7 +5292,7 @@ ListInstanceResponse Client::listInstanceWithOptions(const ListInstanceRequest &
 }
 
 /**
- * @summary Queries a list of Elasticsearch instances.
+ * @summary Retrieves a list of Elasticsearch instances.
  *
  * @param request ListInstanceRequest
  * @return ListInstanceResponse
@@ -5301,7 +5304,7 @@ ListInstanceResponse Client::listInstance(const ListInstanceRequest &request) {
 }
 
 /**
- * @summary Queries the list of hardware O&M events triggered for an Elasticsearch cluster.
+ * @summary Queries the hardware O&M events triggered by an Elasticsearch cluster.
  *
  * @param tmpReq ListInstanceHistoryEventsRequest
  * @param headers map
@@ -5397,7 +5400,7 @@ ListInstanceHistoryEventsResponse Client::listInstanceHistoryEventsWithOptions(c
 }
 
 /**
- * @summary Queries the list of hardware O&M events triggered for an Elasticsearch cluster.
+ * @summary Queries the hardware O&M events triggered by an Elasticsearch cluster.
  *
  * @param request ListInstanceHistoryEventsRequest
  * @return ListInstanceHistoryEventsResponse
@@ -5409,9 +5412,10 @@ ListInstanceHistoryEventsResponse Client::listInstanceHistoryEvents(const ListIn
 }
 
 /**
- * @summary Queries the list of indices in a cluster.
+ * @summary Retrieves the list of indexes in a cluster.
  *
- * @description The ListInstanceIndices operation applies only to Elasticsearch instances with the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see [cat indices API](https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html).
+ * @description The ListInstanceIndices operation applies only to Elasticsearch instances that have the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see [cat indices API
+ * ](https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html).
  *
  * @param request ListInstanceIndicesRequest
  * @param headers map
@@ -5464,9 +5468,10 @@ ListInstanceIndicesResponse Client::listInstanceIndicesWithOptions(const string 
 }
 
 /**
- * @summary Queries the list of indices in a cluster.
+ * @summary Retrieves the list of indexes in a cluster.
  *
- * @description The ListInstanceIndices operation applies only to Elasticsearch instances with the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see [cat indices API](https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html).
+ * @description The ListInstanceIndices operation applies only to Elasticsearch instances that have the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see [cat indices API
+ * ](https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html).
  *
  * @param request ListInstanceIndicesRequest
  * @return ListInstanceIndicesResponse
@@ -5527,7 +5532,7 @@ ListKibanaPluginsResponse Client::listKibanaPlugins(const string &InstanceId, co
 }
 
 /**
- * @summary Invokes ListKibanaPvlNetwork to query the details of Kibana private network access.
+ * @summary Queries the details of Kibana private network access.
  *
  * @description This API operation supports only cloud-native instances.
  *
@@ -5554,7 +5559,7 @@ ListKibanaPvlNetworkResponse Client::listKibanaPvlNetworkWithOptions(const strin
 }
 
 /**
- * @summary Invokes ListKibanaPvlNetwork to query the details of Kibana private network access.
+ * @summary Queries the details of Kibana private network access.
  *
  * @description This API operation supports only cloud-native instances.
  *
@@ -5874,7 +5879,7 @@ ListPipelineResponse Client::listPipeline(const string &InstanceId, const ListPi
 /**
  * @summary Retrieves a list of pipeline IDs for a Logstash instance.
  *
- * @description > Pipeline management is divided into configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the console of some regions.
+ * @description > Pipeline management includes configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the consoles of some regions.
  *
  * @param request ListPipelineIdsRequest
  * @param headers map
@@ -5904,7 +5909,7 @@ ListPipelineIdsResponse Client::listPipelineIdsWithOptions(const string &Instanc
 /**
  * @summary Retrieves a list of pipeline IDs for a Logstash instance.
  *
- * @description > Pipeline management is divided into configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the console of some regions.
+ * @description > Pipeline management includes configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the consoles of some regions.
  *
  * @param request ListPipelineIdsRequest
  * @return ListPipelineIdsResponse
@@ -6123,7 +6128,7 @@ ListSnapshotReposByInstanceIdResponse Client::listSnapshotReposByInstanceId(cons
 }
 
 /**
- * @summary Aggregates event records.
+ * @summary Retrieves event statistics.
  *
  * @param request ListStatsEventRecordsRequest
  * @param headers map
@@ -6172,7 +6177,7 @@ ListStatsEventRecordsResponse Client::listStatsEventRecordsWithOptions(const Lis
 }
 
 /**
- * @summary Aggregates event records.
+ * @summary Retrieves event statistics.
  *
  * @param request ListStatsEventRecordsRequest
  * @return ListStatsEventRecordsResponse
@@ -6249,7 +6254,7 @@ ListTagResourcesResponse Client::listTagResources(const ListTagResourcesRequest 
 }
 
 /**
- * @summary Queries all labels created by the user in the current region.
+ * @summary Queries all tags created by the user in the current region.
  *
  * @param request ListTagsRequest
  * @param headers map
@@ -6286,7 +6291,7 @@ ListTagsResponse Client::listTagsWithOptions(const ListTagsRequest &request, con
 }
 
 /**
- * @summary Queries all labels created by the user in the current region.
+ * @summary Queries all tags created by the user in the current region.
  *
  * @param request ListTagsRequest
  * @return ListTagsResponse
@@ -6298,7 +6303,7 @@ ListTagsResponse Client::listTags(const ListTagsRequest &request) {
 }
 
 /**
- * @summary Queries the list of user-defined plug-ins.
+ * @summary Lists user-defined plugins.
  *
  * @param request ListUserPluginRequest
  * @param headers map
@@ -6339,7 +6344,7 @@ ListUserPluginResponse Client::listUserPluginWithOptions(const string &instanceI
 }
 
 /**
- * @summary Queries the list of user-defined plug-ins.
+ * @summary Lists user-defined plugins.
  *
  * @param request ListUserPluginRequest
  * @return ListUserPluginResponse
@@ -6351,7 +6356,7 @@ ListUserPluginResponse Client::listUserPlugin(const string &instanceId, const Li
 }
 
 /**
- * @summary Queries the status of endpoints in the VPC of the service account.
+ * @summary Queries the status of VPC endpoints in the VPC of the service account.
  *
  * @param request ListVpcEndpointsRequest
  * @param headers map
@@ -6388,7 +6393,7 @@ ListVpcEndpointsResponse Client::listVpcEndpointsWithOptions(const string &Insta
 }
 
 /**
- * @summary Queries the status of endpoints in the VPC of the service account.
+ * @summary Queries the status of VPC endpoints in the VPC of the service account.
  *
  * @param request ListVpcEndpointsRequest
  * @return ListVpcEndpointsResponse
@@ -6458,7 +6463,7 @@ MigrateToOtherZoneResponse Client::migrateToOtherZone(const string &InstanceId, 
 }
 
 /**
- * @summary Updates an ECS instance on which a collector is installed.
+ * @summary Updates an ECS instance where a collector is installed.
  *
  * @param request ModifyDeployMachineRequest
  * @param headers map
@@ -6492,7 +6497,7 @@ ModifyDeployMachineResponse Client::modifyDeployMachineWithOptions(const string 
 }
 
 /**
- * @summary Updates an ECS instance on which a collector is installed.
+ * @summary Updates an ECS instance where a collector is installed.
  *
  * @param request ModifyDeployMachineRequest
  * @return ModifyDeployMachineResponse
@@ -6544,12 +6549,12 @@ ModifyElastictaskResponse Client::modifyElastictask(const string &InstanceId, co
 }
 
 /**
- * @summary Modifies and enables the maintenance window for an instance.
+ * @summary Modifies the maintenance window of an instance and enables the maintenance window feature.
  *
- * @description Before calling this operation, note the following information:
- * - Before formal maintenance begins, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages promptly.
- * - On the day of instance maintenance, to ensure stability throughout the maintenance process, the instance enters an active state before the maintenance window. When the instance is in this state, access to the cluster and query operations (such as performance monitoring) are not affected, but cluster change operations (such as cluster upgrades and restarts) are temporarily unavailable.
- * - During the maintenance window, transient disconnections may occur on the instance. Ensure that your application has a reconnection mechanism.
+ * @description Before you call this operation, take note of the following items:
+ * - Before the maintenance, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages and emails.
+ * - On the day of maintenance, to ensure the stability of the maintenance process, the instance enters the effective state before the maintenance window starts. When the instance is in this state, access to the cluster and query operations such as performance monitoring are not affected. However, cluster modification operations such as cluster upgrades and restarts are temporarily unavailable.
+ * - During the maintenance window, transient disconnections may occur. Make sure that your applications support a reconnection mechanism.
  *
  * @param request ModifyInstanceMaintainTimeRequest
  * @param headers map
@@ -6583,12 +6588,12 @@ ModifyInstanceMaintainTimeResponse Client::modifyInstanceMaintainTimeWithOptions
 }
 
 /**
- * @summary Modifies and enables the maintenance window for an instance.
+ * @summary Modifies the maintenance window of an instance and enables the maintenance window feature.
  *
- * @description Before calling this operation, note the following information:
- * - Before formal maintenance begins, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages promptly.
- * - On the day of instance maintenance, to ensure stability throughout the maintenance process, the instance enters an active state before the maintenance window. When the instance is in this state, access to the cluster and query operations (such as performance monitoring) are not affected, but cluster change operations (such as cluster upgrades and restarts) are temporarily unavailable.
- * - During the maintenance window, transient disconnections may occur on the instance. Ensure that your application has a reconnection mechanism.
+ * @description Before you call this operation, take note of the following items:
+ * - Before the maintenance, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages and emails.
+ * - On the day of maintenance, to ensure the stability of the maintenance process, the instance enters the effective state before the maintenance window starts. When the instance is in this state, access to the cluster and query operations such as performance monitoring are not affected. However, cluster modification operations such as cluster upgrades and restarts are temporarily unavailable.
+ * - During the maintenance window, transient disconnections may occur. Make sure that your applications support a reconnection mechanism.
  *
  * @param request ModifyInstanceMaintainTimeRequest
  * @return ModifyInstanceMaintainTimeResponse
@@ -6600,7 +6605,7 @@ ModifyInstanceMaintainTimeResponse Client::modifyInstanceMaintainTime(const stri
 }
 
 /**
- * @summary Modifies the scheduled execution time for a restart event in the Event Center. The system restarts the specified node of the associated instance at the scheduled time.
+ * @summary Modifies the scheduled execution time for O&M events in the Event Center. For restart events, the system restarts the specified nodes of the related instances at the scheduled time.
  *
  * @param request ModifyScheduleExecuteTimeRequest
  * @param headers map
@@ -6637,7 +6642,7 @@ ModifyScheduleExecuteTimeResponse Client::modifyScheduleExecuteTimeWithOptions(c
 }
 
 /**
- * @summary Modifies the scheduled execution time for a restart event in the Event Center. The system restarts the specified node of the associated instance at the scheduled time.
+ * @summary Modifies the scheduled execution time for O&M events in the Event Center. For restart events, the system restarts the specified nodes of the related instances at the scheduled time.
  *
  * @param request ModifyScheduleExecuteTimeRequest
  * @return ModifyScheduleExecuteTimeResponse
@@ -7016,7 +7021,7 @@ RecommendTemplatesResponse Client::recommendTemplates(const string &InstanceId, 
 }
 
 /**
- * @summary Retries the installation of a collector that failed to install during creation.
+ * @summary Retries the installation of collectors that failed to install during creation.
  *
  * @param request ReinstallCollectorRequest
  * @param headers map
@@ -7050,7 +7055,7 @@ ReinstallCollectorResponse Client::reinstallCollectorWithOptions(const string &R
 }
 
 /**
- * @summary Retries the installation of a collector that failed to install during creation.
+ * @summary Retries the installation of collectors that failed to install during creation.
  *
  * @param request ReinstallCollectorRequest
  * @return ReinstallCollectorResponse
@@ -7062,7 +7067,7 @@ ReinstallCollectorResponse Client::reinstallCollector(const string &ResId, const
 }
 
 /**
- * @summary Removes an uploaded but uninstalled plugin from the plugin repository.
+ * @summary Removes uploaded but uninstalled plugins from the plugin repository.
  *
  * @param request RemovePluginRequest
  * @param headers map
@@ -7090,7 +7095,7 @@ RemovePluginResponse Client::removePluginWithOptions(const string &instanceId, c
 }
 
 /**
- * @summary Removes an uploaded but uninstalled plugin from the plugin repository.
+ * @summary Removes uploaded but uninstalled plugins from the plugin repository.
  *
  * @param request RemovePluginRequest
  * @return RemovePluginResponse
@@ -7194,7 +7199,7 @@ RenewLogstashResponse Client::renewLogstash(const string &InstanceId, const Rene
 }
 
 /**
- * @summary Restarts a collector to perform data collection.
+ * @summary Restarts the collector to perform data collection.
  *
  * @param request RestartCollectorRequest
  * @param headers map
@@ -7227,7 +7232,7 @@ RestartCollectorResponse Client::restartCollectorWithOptions(const string &ResId
 }
 
 /**
- * @summary Restarts a collector to perform data collection.
+ * @summary Restarts the collector to perform data collection.
  *
  * @param request RestartCollectorRequest
  * @return RestartCollectorResponse
@@ -7454,7 +7459,7 @@ ResumeLogstashTaskResponse Client::resumeLogstashTask(const string &InstanceId, 
 }
 
 /**
- * @summary Creates a new index for a data stream or index alias.
+ * @summary Creates a new index for a data stream or an index alias.
  *
  * @param request RolloverDataStreamRequest
  * @param headers map
@@ -7487,7 +7492,7 @@ RolloverDataStreamResponse Client::rolloverDataStreamWithOptions(const string &I
 }
 
 /**
- * @summary Creates a new index for a data stream or index alias.
+ * @summary Creates a new index for a data stream or an index alias.
  *
  * @param request RolloverDataStreamRequest
  * @return RolloverDataStreamResponse
@@ -7609,7 +7614,7 @@ ShrinkNodeResponse Client::shrinkNode(const string &InstanceId, const ShrinkNode
 }
 
 /**
- * @summary Starts the collector to collect data.
+ * @summary Starts a collector to collect data.
  *
  * @param request StartCollectorRequest
  * @param headers map
@@ -7642,7 +7647,7 @@ StartCollectorResponse Client::startCollectorWithOptions(const string &ResId, co
 }
 
 /**
- * @summary Starts the collector to collect data.
+ * @summary Starts a collector to collect data.
  *
  * @param request StartCollectorRequest
  * @return StartCollectorResponse
@@ -8105,7 +8110,7 @@ UninstallLogstashPluginResponse Client::uninstallLogstashPlugin(const string &In
 }
 
 /**
- * @summary Uninstalls system plug-ins from an Elasticsearch instance.
+ * @summary Uninstalls a system plugin from an Elasticsearch instance.
  *
  * @param request UninstallPluginRequest
  * @param headers map
@@ -8143,7 +8148,7 @@ UninstallPluginResponse Client::uninstallPluginWithOptions(const string &Instanc
 }
 
 /**
- * @summary Uninstalls system plug-ins from an Elasticsearch instance.
+ * @summary Uninstalls a system plugin from an Elasticsearch instance.
  *
  * @param request UninstallPluginRequest
  * @return UninstallPluginResponse
@@ -8155,13 +8160,13 @@ UninstallPluginResponse Client::uninstallPlugin(const string &InstanceId, const 
 }
 
 /**
- * @summary Deletes the tag relationships of specified resources for a given instance.
+ * @summary Deletes the user resource tag associations for a specified instance.
  *
- * @description When calling this operation, note the following:
- * - Only user tags can be deleted.
+ * @description When you call this operation, note the following items:
+ * - You can delete only user-defined tags.
  *   
- *     > User tags are tags that users manually add to instances. System tags are tags that Alibaba Cloud services add to user instances. System tags are classified into visible tags and invisible tags.
- * - If a tag is not associated with any resource after the tag relationship is deleted, the tag is also deleted.
+ *     > User-defined tags are tags that are manually added to instances by users. System tags are tags that are added to user instances by cloud services (Alibaba Cloud services). System tags are divided into visible tags and invisible tags.
+ * - If a tag is not associated with any resources, the tag is also deleted when the resource tag associations are deleted.
  *
  * @param request UntagResourcesRequest
  * @param headers map
@@ -8210,13 +8215,13 @@ UntagResourcesResponse Client::untagResourcesWithOptions(const UntagResourcesReq
 }
 
 /**
- * @summary Deletes the tag relationships of specified resources for a given instance.
+ * @summary Deletes the user resource tag associations for a specified instance.
  *
- * @description When calling this operation, note the following:
- * - Only user tags can be deleted.
+ * @description When you call this operation, note the following items:
+ * - You can delete only user-defined tags.
  *   
- *     > User tags are tags that users manually add to instances. System tags are tags that Alibaba Cloud services add to user instances. System tags are classified into visible tags and invisible tags.
- * - If a tag is not associated with any resource after the tag relationship is deleted, the tag is also deleted.
+ *     > User-defined tags are tags that are manually added to instances by users. System tags are tags that are added to user instances by cloud services (Alibaba Cloud services). System tags are divided into visible tags and invisible tags.
+ * - If a tag is not associated with any resources, the tag is also deleted when the resource tag associations are deleted.
  *
  * @param request UntagResourcesRequest
  * @return UntagResourcesResponse
@@ -8532,7 +8537,7 @@ UpdateCollectorNameResponse Client::updateCollectorName(const string &ResId, con
 }
 
 /**
- * @summary Updates a composite template for Elasticsearch.
+ * @summary Updates a composable template for Elasticsearch.
  *
  * @description For more information, see [Store massive amounts of data by using OpenStore](https://help.aliyun.com/document_detail/317694.html).
  *
@@ -8571,7 +8576,7 @@ UpdateComponentIndexResponse Client::updateComponentIndexWithOptions(const strin
 }
 
 /**
- * @summary Updates a composite template for Elasticsearch.
+ * @summary Updates a composable template for Elasticsearch.
  *
  * @description For more information, see [Store massive amounts of data by using OpenStore](https://help.aliyun.com/document_detail/317694.html).
  *
@@ -9083,16 +9088,16 @@ UpdateIndexTemplateResponse Client::updateIndexTemplate(const string &InstanceId
 }
 
 /**
- * @summary Upgrades an Elasticsearch cluster by increasing the number of nodes and modifying roles, specifications, and disk configurations.
+ * @summary Upgrades the configuration of an Elasticsearch cluster by increasing the number of nodes, roles, specifications, and disk configurations.
  *
  * @description When you call this operation, take note of the following items:
- * - You cannot change the configuration when the instance status is activating, invalid, or freeze (inactive).
- * - If the cluster load is excessively high, indexes do not have replicas, and a large number of write or query operations are performed during the procedure of an upgrade or when you decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism in the client access logic before you change the cluster configuration to minimize the impact on your business.
- * - You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm nodes, client nodes, Kibana nodes, and elastic nodes.
- * - To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch no longer supports the purchase of 1-core 2 GB specifications, 2-core 2 GB specifications for dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available for sale, you must complete the following operations first:
- *   - For 1-core 2 GB and 2-core 2 GB specifications, upgrade to the stable specifications available on the buy page in advance. For the specifications available on the buy page, see <props="china"><ph>[Parameters on the buy page (Commercial Edition)](https://help.aliyun.com/document_detail/97672.html) or [Parameters on the buy page (Advanced Edition)](https://help.aliyun.com/document_detail/143091.html)</ph><props="intl">[Parameters on the buy page](https://help.aliyun.com/document_detail/163243.html).
- *   - For version 7.4, purchase a version 7.10 instance and then migrate data. <props="china"><ph>For more information about data migration, see [Migration solution selection guide](https://help.aliyun.com/document_detail/96650.html).</ph>
- * For more precautions, see [Upgrade a cluster](https://help.aliyun.com/document_detail/96650.html) and [Downgrade a cluster](https://help.aliyun.com/document_detail/198887.html).
+ * - You cannot change the configuration when the instance status is activating, invalid, or frozen (inactive).
+ * - If the cluster load is high, indexes have no replicas, and a large number of write or query operations are performed during the procedure to upgrade or decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism on the client side before you change the cluster configuration to minimize the impact on your business.
+ * - You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm data nodes, client nodes, Kibana nodes, and elastic nodes.
+ * - To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch has stopped selling 1-core 2 GB instances, 2-core 2 GB dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available, you must perform the following operations:
+ *   - For 1-core 2 GB and 2-core 2 GB specifications, upgrade them to stable specifications available on the buy page. For more information about the available specifications, see <props="china"><ph>[Parameters on the buy page (Commercial Edition)](https://help.aliyun.com/document_detail/97672.html) or [Parameters on the buy page (Advanced Edition)](https://help.aliyun.com/document_detail/143091.html)</ph><props="intl">[Parameters on the buy page](https://help.aliyun.com/document_detail/163243.html).
+ *   - For version 7.4, purchase a version 7.10 instance and then migrate data. <props="china"><ph>For more information about data migration, see [Select a migration solution](https://help.aliyun.com/document_detail/96650.html).</ph>
+ * For more information, see [Upgrade a cluster](https://help.aliyun.com/document_detail/96650.html) and [Downgrade a cluster](https://help.aliyun.com/document_detail/198887.html).
  *
  * @param request UpdateInstanceRequest
  * @param headers map
@@ -9179,16 +9184,16 @@ UpdateInstanceResponse Client::updateInstanceWithOptions(const string &InstanceI
 }
 
 /**
- * @summary Upgrades an Elasticsearch cluster by increasing the number of nodes and modifying roles, specifications, and disk configurations.
+ * @summary Upgrades the configuration of an Elasticsearch cluster by increasing the number of nodes, roles, specifications, and disk configurations.
  *
  * @description When you call this operation, take note of the following items:
- * - You cannot change the configuration when the instance status is activating, invalid, or freeze (inactive).
- * - If the cluster load is excessively high, indexes do not have replicas, and a large number of write or query operations are performed during the procedure of an upgrade or when you decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism in the client access logic before you change the cluster configuration to minimize the impact on your business.
- * - You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm nodes, client nodes, Kibana nodes, and elastic nodes.
- * - To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch no longer supports the purchase of 1-core 2 GB specifications, 2-core 2 GB specifications for dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available for sale, you must complete the following operations first:
- *   - For 1-core 2 GB and 2-core 2 GB specifications, upgrade to the stable specifications available on the buy page in advance. For the specifications available on the buy page, see <props="china"><ph>[Parameters on the buy page (Commercial Edition)](https://help.aliyun.com/document_detail/97672.html) or [Parameters on the buy page (Advanced Edition)](https://help.aliyun.com/document_detail/143091.html)</ph><props="intl">[Parameters on the buy page](https://help.aliyun.com/document_detail/163243.html).
- *   - For version 7.4, purchase a version 7.10 instance and then migrate data. <props="china"><ph>For more information about data migration, see [Migration solution selection guide](https://help.aliyun.com/document_detail/96650.html).</ph>
- * For more precautions, see [Upgrade a cluster](https://help.aliyun.com/document_detail/96650.html) and [Downgrade a cluster](https://help.aliyun.com/document_detail/198887.html).
+ * - You cannot change the configuration when the instance status is activating, invalid, or frozen (inactive).
+ * - If the cluster load is high, indexes have no replicas, and a large number of write or query operations are performed during the procedure to upgrade or decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism on the client side before you change the cluster configuration to minimize the impact on your business.
+ * - You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm data nodes, client nodes, Kibana nodes, and elastic nodes.
+ * - To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch has stopped selling 1-core 2 GB instances, 2-core 2 GB dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available, you must perform the following operations:
+ *   - For 1-core 2 GB and 2-core 2 GB specifications, upgrade them to stable specifications available on the buy page. For more information about the available specifications, see <props="china"><ph>[Parameters on the buy page (Commercial Edition)](https://help.aliyun.com/document_detail/97672.html) or [Parameters on the buy page (Advanced Edition)](https://help.aliyun.com/document_detail/143091.html)</ph><props="intl">[Parameters on the buy page](https://help.aliyun.com/document_detail/163243.html).
+ *   - For version 7.4, purchase a version 7.10 instance and then migrate data. <props="china"><ph>For more information about data migration, see [Select a migration solution](https://help.aliyun.com/document_detail/96650.html).</ph>
+ * For more information, see [Upgrade a cluster](https://help.aliyun.com/document_detail/96650.html) and [Downgrade a cluster](https://help.aliyun.com/document_detail/198887.html).
  *
  * @param request UpdateInstanceRequest
  * @return UpdateInstanceResponse
@@ -9200,7 +9205,7 @@ UpdateInstanceResponse Client::updateInstance(const string &InstanceId, const Up
 }
 
 /**
- * @summary Changes the billing method of an Elasticsearch instance by converting a pay-as-you-go instance to a subscription instance.
+ * @summary Changes the billing method of an Elasticsearch instance. You can transform a pay-as-you-go instance to a subscription instance, or an upfront instance to pay-as-you-go.
  *
  * @param request UpdateInstanceChargeTypeRequest
  * @param headers map
@@ -9243,7 +9248,7 @@ UpdateInstanceChargeTypeResponse Client::updateInstanceChargeTypeWithOptions(con
 }
 
 /**
- * @summary Changes the billing method of an Elasticsearch instance by converting a pay-as-you-go instance to a subscription instance.
+ * @summary Changes the billing method of an Elasticsearch instance. You can transform a pay-as-you-go instance to a subscription instance, or an upfront instance to pay-as-you-go.
  *
  * @param request UpdateInstanceChargeTypeRequest
  * @return UpdateInstanceChargeTypeResponse
@@ -9375,10 +9380,10 @@ UpdateKeystoresResponse Client::updateKeystores(const string &InstanceId, const 
 }
 
 /**
- * @summary Updates Kibana private network access.
+ * @summary Invokes UpdateKibanaPvlNetwork to update the private network access information for Kibana.
  *
- * @description 1. This API supports only cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork operation.
- * 2. The Kibana node specifications must be 1 vCPU and 2 GiB of memory or higher.
+ * @description 1. This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method.
+ * 2. The Kibana node specifications must be greater than 1 vCPU and 2 GiB of memory.
  *
  * @param request UpdateKibanaPvlNetworkRequest
  * @param headers map
@@ -9425,10 +9430,10 @@ UpdateKibanaPvlNetworkResponse Client::updateKibanaPvlNetworkWithOptions(const s
 }
 
 /**
- * @summary Updates Kibana private network access.
+ * @summary Invokes UpdateKibanaPvlNetwork to update the private network access information for Kibana.
  *
- * @description 1. This API supports only cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork operation.
- * 2. The Kibana node specifications must be 1 vCPU and 2 GiB of memory or higher.
+ * @description 1. This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method.
+ * 2. The Kibana node specifications must be greater than 1 vCPU and 2 GiB of memory.
  *
  * @param request UpdateKibanaPvlNetworkRequest
  * @return UpdateKibanaPvlNetworkResponse
@@ -9774,8 +9779,8 @@ UpdateLogstashDescriptionResponse Client::updateLogstashDescription(const string
 /**
  * @summary Updates the configuration of a specified Logstash instance.
  *
- * @description When you invoke this operation, note the following:
- * You cannot update the information when the instance status is activating, invalid, or freeze (inactive).
+ * @description When you call this operation, note the following:
+ * You cannot update information when the instance is in the activating, invalid, or inactive state.
  *
  * @param request UpdateLogstashSettingsRequest
  * @param headers map
@@ -9811,8 +9816,8 @@ UpdateLogstashSettingsResponse Client::updateLogstashSettingsWithOptions(const s
 /**
  * @summary Updates the configuration of a specified Logstash instance.
  *
- * @description When you invoke this operation, note the following:
- * You cannot update the information when the instance status is activating, invalid, or freeze (inactive).
+ * @description When you call this operation, note the following:
+ * You cannot update information when the instance is in the activating, invalid, or inactive state.
  *
  * @param request UpdateLogstashSettingsRequest
  * @return UpdateLogstashSettingsResponse
@@ -10129,7 +10134,7 @@ UpdatePublicWhiteIpsResponse Client::updatePublicWhiteIps(const string &Instance
 }
 
 /**
- * @summary Enables or disables the write high-availability feature for a cluster. This feature is currently supported only for instances in the China (Beijing) region.
+ * @summary Enables or disables the write high availability feature for a cluster. Currently, only instances in the China (Beijing) region are supported.
  *
  * @param request UpdateReadWritePolicyRequest
  * @param headers map
@@ -10163,7 +10168,7 @@ UpdateReadWritePolicyResponse Client::updateReadWritePolicyWithOptions(const str
 }
 
 /**
- * @summary Enables or disables the write high-availability feature for a cluster. This feature is currently supported only for instances in the China (Beijing) region.
+ * @summary Enables or disables the write high availability feature for a cluster. Currently, only instances in the China (Beijing) region are supported.
  *
  * @param request UpdateReadWritePolicyRequest
  * @return UpdateReadWritePolicyResponse
@@ -10451,9 +10456,9 @@ UpdateXpackMonitorConfigResponse Client::updateXpackMonitorConfig(const string &
 }
 
 /**
- * @summary Upgrades the version of an Elasticsearch instance, supporting version upgrades and kernel version upgrades.
+ * @summary Upgrades the version of an Elasticsearch instance, supporting both version upgrades and kernel version upgrades.
  *
- * @description > The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see [Upgrade versions](https://help.aliyun.com/document_detail/148786.html).
+ * @description > The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see [Upgrade the version](https://help.aliyun.com/document_detail/148786.html).
  *
  * @param request UpgradeEngineVersionRequest
  * @param headers map
@@ -10478,6 +10483,10 @@ UpgradeEngineVersionResponse Client::upgradeEngineVersionWithOptions(const strin
   json body = {};
   if (!!request.hasPlugins()) {
     body["plugins"] = request.getPlugins();
+  }
+
+  if (!!request.hasSkipSnapshotCheck()) {
+    body["skipSnapshotCheck"] = request.getSkipSnapshotCheck();
   }
 
   if (!!request.hasType()) {
@@ -10508,9 +10517,9 @@ UpgradeEngineVersionResponse Client::upgradeEngineVersionWithOptions(const strin
 }
 
 /**
- * @summary Upgrades the version of an Elasticsearch instance, supporting version upgrades and kernel version upgrades.
+ * @summary Upgrades the version of an Elasticsearch instance, supporting both version upgrades and kernel version upgrades.
  *
- * @description > The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see [Upgrade versions](https://help.aliyun.com/document_detail/148786.html).
+ * @description > The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see [Upgrade the version](https://help.aliyun.com/document_detail/148786.html).
  *
  * @param request UpgradeEngineVersionRequest
  * @return UpgradeEngineVersionResponse
@@ -10764,9 +10773,9 @@ ValidateTransferableNodesResponse Client::validateTransferableNodes(const string
  * @summary Creates an Elasticsearch instance.
  *
  * @description ### Precautions
- * - Make sure that you fully understand the billing methods and pricing of Elasticsearch before you call this operation. For more information, see [Billing rules of Alibaba Cloud Elasticsearch](https://help.aliyun.com/document_detail/260947.html).
- * - You must pass real-name verification before you create an instance. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
- * - You do not need to specify a zone when you create an instance. By default, the instance is deployed in the same zone as the selected VPC.
+ * - Before calling this operation, ensure that you fully understand the billing methods and pricing of Elasticsearch. For more information, see [Billing rules of Alibaba Cloud Elasticsearch](https://help.aliyun.com/document_detail/260947.html).
+ * - To create an instance, you must pass real-name verification. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
+ * - You do not need to specify a zone when creating an instance. By default, the instance is deployed in the same zone as the selected VPC.
  *
  * @param request CreateInstanceRequest
  * @param headers map
@@ -10880,9 +10889,9 @@ CreateInstanceResponse Client::createInstanceWithOptions(const CreateInstanceReq
  * @summary Creates an Elasticsearch instance.
  *
  * @description ### Precautions
- * - Make sure that you fully understand the billing methods and pricing of Elasticsearch before you call this operation. For more information, see [Billing rules of Alibaba Cloud Elasticsearch](https://help.aliyun.com/document_detail/260947.html).
- * - You must pass real-name verification before you create an instance. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
- * - You do not need to specify a zone when you create an instance. By default, the instance is deployed in the same zone as the selected VPC.
+ * - Before calling this operation, ensure that you fully understand the billing methods and pricing of Elasticsearch. For more information, see [Billing rules of Alibaba Cloud Elasticsearch](https://help.aliyun.com/document_detail/260947.html).
+ * - To create an instance, you must pass real-name verification. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
+ * - You do not need to specify a zone when creating an instance. By default, the instance is deployed in the same zone as the selected VPC.
  *
  * @param request CreateInstanceRequest
  * @return CreateInstanceResponse

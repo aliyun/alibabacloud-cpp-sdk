@@ -202,7 +202,7 @@ namespace Models
       shared_ptr<int64_t> createTime_ {};
       // The diagnostic mode. Valid values: RULE and AGENT.
       shared_ptr<string> diagnosisMode_ {};
-      // The instance ID of the diagnosed instance.
+      // The instance ID.
       shared_ptr<string> instanceId_ {};
       // The list of diagnostic item details. This parameter may be empty if details are not required.
       shared_ptr<vector<Result::Items>> items_ {};

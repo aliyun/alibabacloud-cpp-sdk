@@ -169,11 +169,11 @@ namespace Models
       // 
       // - true: Enabled.
       // 
-      // - false: Not enabled.
+      // - false: Disabled.
       // 
       // Default value: false.
       shared_ptr<bool> dataStream_ {};
-      // The life epoch Policy Name.
+      // The epoch policy name.
       shared_ptr<string> ilmPolicy_ {};
       // The list of index name patterns that match this index template.
       shared_ptr<vector<string>> indexPatterns_ {};

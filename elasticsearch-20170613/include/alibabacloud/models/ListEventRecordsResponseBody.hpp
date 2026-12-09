@@ -176,11 +176,11 @@ namespace Models
 
 
           protected:
-            // The recommended actions.
+            // The operation suggestions.
             shared_ptr<vector<string>> suggestActions_ {};
-            // The text of the recommended action.
+            // The text of the operation suggestion.
             shared_ptr<string> suggestText_ {};
-            // The type of the recommended action.
+            // The type of the operation suggestion.
             shared_ptr<string> suggestType_ {};
           };
 
@@ -246,7 +246,7 @@ namespace Models
 
 
         protected:
-          // The recommended actions.
+          // The operation suggestions.
           shared_ptr<ShowContent::ActionSuggest> actionSuggest_ {};
           // The event description.
           shared_ptr<string> desc_ {};
@@ -254,9 +254,9 @@ namespace Models
           shared_ptr<string> eventStatus_ {};
           // The time when the event occurred. The time is in the YYYY-MM-DD HH:mm:ss format.
           shared_ptr<string> eventTime_ {};
-          // The end time of the O&M execution for the event. The time is in the YYYY-MM-DD HH:mm:ss format.
+          // The end time of the event O&M execution. The time is in the YYYY-MM-DD HH:mm:ss format.
           shared_ptr<string> executeFinishTime_ {};
-          // The start time of the O&M execution for the event. The time is in the YYYY-MM-DD HH:mm:ss format.
+          // The start time of the event O&M execution. The time is in the YYYY-MM-DD HH:mm:ss format.
           shared_ptr<string> executeStartTime_ {};
           // The instance ID where the event occurred.
           shared_ptr<string> instanceId_ {};
@@ -355,7 +355,7 @@ namespace Models
 
 
       protected:
-        // Indicates whether automatic alerting is triggered.
+        // Indicates whether automatic alerting is enabled.
         shared_ptr<bool> autoAlarm_ {};
         // The display name of the event.
         shared_ptr<string> displayName_ {};
@@ -369,7 +369,7 @@ namespace Models
         shared_ptr<string> product_ {};
         // The scheduled execution time. The time is in the YYYY-MM-DD HH:mm:ss format.
         shared_ptr<string> scheduleExecuteTime_ {};
-        // The scheduled end time of the execution. The time is in the YYYY-MM-DD HH:mm:ss format.
+        // The scheduled end time. The time is in the YYYY-MM-DD HH:mm:ss format.
         shared_ptr<string> scheduleFinishTime_ {};
         // The event content.
         shared_ptr<ResultItem::ShowContent> showContent_ {};
@@ -400,7 +400,7 @@ namespace Models
 
 
     protected:
-      // The response content.
+      // The returned content.
       shared_ptr<vector<Result::ResultItem>> result_ {};
       // The total number of records.
       shared_ptr<string> total_ {};

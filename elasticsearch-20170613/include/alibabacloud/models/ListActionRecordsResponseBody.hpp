@@ -228,7 +228,7 @@ namespace Models
           shared_ptr<int32_t> completeNodeCount_ {};
           // The end time of the sub-phase. The value is a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> endTime_ {};
-          // The exception information for the sub-phase.
+          // The exception information that occurred in the sub-phase.
           shared_ptr<string> exception_ {};
           // The time elapsed for the sub-phase, in milliseconds.
           shared_ptr<int64_t> latencyMills_ {};
@@ -238,7 +238,7 @@ namespace Models
           shared_ptr<string> process_ {};
           // The start time of the sub-phase. The value is a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> startTime_ {};
-          // The current state of the sub-phase.
+          // The current change status of the sub-phase.
           shared_ptr<string> stateType_ {};
           // The name of the sub-phase.
           shared_ptr<string> subState_ {};
@@ -324,7 +324,7 @@ namespace Models
         shared_ptr<int32_t> completeNodeCount_ {};
         // The end time of the phase. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> endTime_ {};
-        // The exception information for the phase.
+        // The exception information that occurred in the phase.
         shared_ptr<string> exception_ {};
         // The time elapsed for the phase, in milliseconds.
         shared_ptr<int64_t> latencyMills_ {};
@@ -334,7 +334,7 @@ namespace Models
         shared_ptr<string> process_ {};
         // The start time of the phase. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> startTime_ {};
-        // The current state of the phase.
+        // The current change status of the phase.
         shared_ptr<string> stateType_ {};
         // The name of the phase.
         shared_ptr<string> subState_ {};
@@ -488,10 +488,11 @@ namespace Models
       shared_ptr<string> actionName_ {};
       // The parameters used for the change.
       Darabonba::Json actionParams_ {};
+      // The list of internal processing paths used to obtain the final status of the change.
       shared_ptr<vector<string>> actionResultAccessList_ {};
       // The end time of the change. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> endTime_ {};
-      // The ID of the Elasticsearch instance that was changed.
+      // The ID of the Elasticsearch instance where the change occurred.
       shared_ptr<string> instanceId_ {};
       // The instance information after the change, represented as a JSON string.
       shared_ptr<string> metaNow_ {};
@@ -503,17 +504,19 @@ namespace Models
       shared_ptr<string> process_ {};
       // The field differences before and after the change.
       Darabonba::Json recordDiff_ {};
+      // The list of associated asynchronous task or change order IDs for internal processing pipelines.
       shared_ptr<vector<string>> recordIds_ {};
       // The ID of the request that triggered the change.
       shared_ptr<string> requestId_ {};
       // The start time of the change. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> startTime_ {};
-      // The current state of the change.
+      // The current status of the change.
       shared_ptr<string> stateType_ {};
       // The list of status details for each phase of the change.
       shared_ptr<vector<Result::StatusInfo>> statusInfo_ {};
       // The ID of the user that triggered the change.
       shared_ptr<string> userId_ {};
+      // The additional user information for internal calls, represented as a JSON string.
       shared_ptr<string> userInfo_ {};
       // The type of the account that triggered the change.
       shared_ptr<string> userType_ {};

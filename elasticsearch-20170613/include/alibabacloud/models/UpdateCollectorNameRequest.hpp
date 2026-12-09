@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that the token is unique among different requests. The token can be up to 64 ASCII characters in length.
+    // The client token that is used to ensure the idempotence of the request. The client generates the token and must ensure that it is unique among different requests. The token can be up to 64 ASCII characters in length.
     shared_ptr<string> clientToken_ {};
     // The updated name of the collector.
     shared_ptr<string> body_ {};

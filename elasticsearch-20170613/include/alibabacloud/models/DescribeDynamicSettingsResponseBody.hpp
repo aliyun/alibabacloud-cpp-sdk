@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Id of the request
+    // The dynamic configurations of the instance, including the persistent and transient configuration items.
     shared_ptr<string> result_ {};
   };
 

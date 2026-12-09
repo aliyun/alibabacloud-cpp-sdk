@@ -50,10 +50,9 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the scenario-specific template configuration is updated:
-    // 
-    // - true: The update succeeded.
-    // - false: The update failed.
+    // Indicates whether the scenario-specific template configuration is updated. Valid values:
+    // - true: The configuration is updated.
+    // - false: The configuration fails to be updated.
     shared_ptr<bool> result_ {};
   };
 

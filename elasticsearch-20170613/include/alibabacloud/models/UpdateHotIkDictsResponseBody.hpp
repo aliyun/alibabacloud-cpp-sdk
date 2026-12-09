@@ -94,7 +94,7 @@ namespace Models
       shared_ptr<string> name_ {};
       // The source type of the dictionary file. Valid values:
       // 
-      // - OSS: uses OSS open storage.
+      // - OSS: uses OSS object storage.
       // - ORIGIN: retains the previously uploaded dictionary.
       shared_ptr<string> sourceType_ {};
       // The dictionary type. Valid values:

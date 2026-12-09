@@ -77,6 +77,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(networkConfig, networkConfig_);
         DARABONBA_PTR_TO_JSON(nodeAmount, nodeAmount_);
         DARABONBA_PTR_TO_JSON(nodeSpec, nodeSpec_);
+        DARABONBA_PTR_TO_JSON(nodeSpread, nodeSpread_);
         DARABONBA_PTR_TO_JSON(paymentType, paymentType_);
         DARABONBA_PTR_TO_JSON(port, port_);
         DARABONBA_PTR_TO_JSON(postpaidServiceStatus, postpaidServiceStatus_);
@@ -139,6 +140,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(networkConfig, networkConfig_);
         DARABONBA_PTR_FROM_JSON(nodeAmount, nodeAmount_);
         DARABONBA_PTR_FROM_JSON(nodeSpec, nodeSpec_);
+        DARABONBA_PTR_FROM_JSON(nodeSpread, nodeSpread_);
         DARABONBA_PTR_FROM_JSON(paymentType, paymentType_);
         DARABONBA_PTR_FROM_JSON(port, port_);
         DARABONBA_PTR_FROM_JSON(postpaidServiceStatus, postpaidServiceStatus_);
@@ -210,6 +212,7 @@ namespace Models
 
       protected:
         // The status of the zone. Valid values:
+        // 
         // - ISOLATION: Offline.
         // - NORMAL: Normal.
         shared_ptr<string> status_ {};
@@ -223,7 +226,9 @@ namespace Models
           DARABONBA_PTR_TO_JSON(amount, amount_);
           DARABONBA_PTR_TO_JSON(disk, disk_);
           DARABONBA_PTR_TO_JSON(diskEncryption, diskEncryption_);
+          DARABONBA_PTR_TO_JSON(diskPreference, diskPreference_);
           DARABONBA_PTR_TO_JSON(diskType, diskType_);
+          DARABONBA_PTR_TO_JSON(performanceLevel, performanceLevel_);
           DARABONBA_PTR_TO_JSON(spec, spec_);
           DARABONBA_PTR_TO_JSON(specInfo, specInfo_);
         };
@@ -231,7 +236,9 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(amount, amount_);
           DARABONBA_PTR_FROM_JSON(disk, disk_);
           DARABONBA_PTR_FROM_JSON(diskEncryption, diskEncryption_);
+          DARABONBA_PTR_FROM_JSON(diskPreference, diskPreference_);
           DARABONBA_PTR_FROM_JSON(diskType, diskType_);
+          DARABONBA_PTR_FROM_JSON(performanceLevel, performanceLevel_);
           DARABONBA_PTR_FROM_JSON(spec, spec_);
           DARABONBA_PTR_FROM_JSON(specInfo, specInfo_);
         };
@@ -247,7 +254,8 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->amount_ == nullptr
-        && this->disk_ == nullptr && this->diskEncryption_ == nullptr && this->diskType_ == nullptr && this->spec_ == nullptr && this->specInfo_ == nullptr; };
+        && this->disk_ == nullptr && this->diskEncryption_ == nullptr && this->diskPreference_ == nullptr && this->diskType_ == nullptr && this->performanceLevel_ == nullptr
+        && this->spec_ == nullptr && this->specInfo_ == nullptr; };
         // amount Field Functions 
         bool hasAmount() const { return this->amount_ != nullptr;};
         void deleteAmount() { this->amount_ = nullptr;};
@@ -269,11 +277,25 @@ namespace Models
         inline WarmNodeConfiguration& setDiskEncryption(bool diskEncryption) { DARABONBA_PTR_SET_VALUE(diskEncryption_, diskEncryption) };
 
 
+        // diskPreference Field Functions 
+        bool hasDiskPreference() const { return this->diskPreference_ != nullptr;};
+        void deleteDiskPreference() { this->diskPreference_ = nullptr;};
+        inline string getDiskPreference() const { DARABONBA_PTR_GET_DEFAULT(diskPreference_, "") };
+        inline WarmNodeConfiguration& setDiskPreference(string diskPreference) { DARABONBA_PTR_SET_VALUE(diskPreference_, diskPreference) };
+
+
         // diskType Field Functions 
         bool hasDiskType() const { return this->diskType_ != nullptr;};
         void deleteDiskType() { this->diskType_ = nullptr;};
         inline string getDiskType() const { DARABONBA_PTR_GET_DEFAULT(diskType_, "") };
         inline WarmNodeConfiguration& setDiskType(string diskType) { DARABONBA_PTR_SET_VALUE(diskType_, diskType) };
+
+
+        // performanceLevel Field Functions 
+        bool hasPerformanceLevel() const { return this->performanceLevel_ != nullptr;};
+        void deletePerformanceLevel() { this->performanceLevel_ = nullptr;};
+        inline string getPerformanceLevel() const { DARABONBA_PTR_GET_DEFAULT(performanceLevel_, "") };
+        inline WarmNodeConfiguration& setPerformanceLevel(string performanceLevel) { DARABONBA_PTR_SET_VALUE(performanceLevel_, performanceLevel) };
 
 
         // spec Field Functions 
@@ -295,13 +317,21 @@ namespace Models
         shared_ptr<int32_t> amount_ {};
         // The storage space of the node. Unit: GB.
         shared_ptr<int32_t> disk_ {};
-        // Specifies whether cloud disk encryption is enabled. Valid values:
+        // Specifies whether to enable cloud disk encryption. Valid values:
+        // 
         // - true: Enabled.
+        // 
         // - false: Disabled.
         shared_ptr<bool> diskEncryption_ {};
-        // The storage type of the node. Only cloud_efficiency (ultra disk) is supported.
+        // The storage preference. Default value: high_availability
+        // high_availability (High availability)
+        // high_cost_performance (High cost-performance)
+        shared_ptr<string> diskPreference_ {};
+        // The node storage type. Only cloud_efficiency (ultra disk) is supported.
         shared_ptr<string> diskType_ {};
-        // The node specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/271718.html).
+        // The performance level (PL) of the ESSD.
+        shared_ptr<string> performanceLevel_ {};
+        // The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
         shared_ptr<string> spec_ {};
         // The description of the node specifications.
         shared_ptr<string> specInfo_ {};
@@ -414,11 +444,85 @@ namespace Models
         // The source type.
         shared_ptr<string> sourceType_ {};
         // The dictionary type. Valid values:
-        // - STOP: Stopword dictionary.
+        // 
+        // - STOP: Stopwords.
+        // 
         // - MAIN: Main dictionary.
+        // 
         // - SYNONYMS: Synonym dictionary.
+        // 
         // - ALI_WS: Alibaba Cloud dictionary.
         shared_ptr<string> type_ {};
+      };
+
+      class NodeSpread : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const NodeSpread& obj) { 
+          DARABONBA_PTR_TO_JSON(nodeCount, nodeCount_);
+          DARABONBA_PTR_TO_JSON(role, role_);
+          DARABONBA_PTR_TO_JSON(spreadCount, spreadCount_);
+          DARABONBA_PTR_TO_JSON(state, state_);
+        };
+        friend void from_json(const Darabonba::Json& j, NodeSpread& obj) { 
+          DARABONBA_PTR_FROM_JSON(nodeCount, nodeCount_);
+          DARABONBA_PTR_FROM_JSON(role, role_);
+          DARABONBA_PTR_FROM_JSON(spreadCount, spreadCount_);
+          DARABONBA_PTR_FROM_JSON(state, state_);
+        };
+        NodeSpread() = default ;
+        NodeSpread(const NodeSpread &) = default ;
+        NodeSpread(NodeSpread &&) = default ;
+        NodeSpread(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~NodeSpread() = default ;
+        NodeSpread& operator=(const NodeSpread &) = default ;
+        NodeSpread& operator=(NodeSpread &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->nodeCount_ == nullptr
+        && this->role_ == nullptr && this->spreadCount_ == nullptr && this->state_ == nullptr; };
+        // nodeCount Field Functions 
+        bool hasNodeCount() const { return this->nodeCount_ != nullptr;};
+        void deleteNodeCount() { this->nodeCount_ = nullptr;};
+        inline int32_t getNodeCount() const { DARABONBA_PTR_GET_DEFAULT(nodeCount_, 0) };
+        inline NodeSpread& setNodeCount(int32_t nodeCount) { DARABONBA_PTR_SET_VALUE(nodeCount_, nodeCount) };
+
+
+        // role Field Functions 
+        bool hasRole() const { return this->role_ != nullptr;};
+        void deleteRole() { this->role_ = nullptr;};
+        inline string getRole() const { DARABONBA_PTR_GET_DEFAULT(role_, "") };
+        inline NodeSpread& setRole(string role) { DARABONBA_PTR_SET_VALUE(role_, role) };
+
+
+        // spreadCount Field Functions 
+        bool hasSpreadCount() const { return this->spreadCount_ != nullptr;};
+        void deleteSpreadCount() { this->spreadCount_ = nullptr;};
+        inline int32_t getSpreadCount() const { DARABONBA_PTR_GET_DEFAULT(spreadCount_, 0) };
+        inline NodeSpread& setSpreadCount(int32_t spreadCount) { DARABONBA_PTR_SET_VALUE(spreadCount_, spreadCount) };
+
+
+        // state Field Functions 
+        bool hasState() const { return this->state_ != nullptr;};
+        void deleteState() { this->state_ = nullptr;};
+        inline string getState() const { DARABONBA_PTR_GET_DEFAULT(state_, "") };
+        inline NodeSpread& setState(string state) { DARABONBA_PTR_SET_VALUE(state_, state) };
+
+
+      protected:
+        // The number of nodes for the role.
+        shared_ptr<int32_t> nodeCount_ {};
+        // The node role. The value is in lowercase, such as master, worker, worker_warm, or coordinating. This is different from the uppercase nodeType values returned by ListAllNode.
+        shared_ptr<string> role_ {};
+        // The number of spread nodes for the role. The value can be 0.
+        shared_ptr<int32_t> spreadCount_ {};
+        // The spread status. Valid values:
+        // - spread: Spread.
+        // - notSpread: Not fully spread (including not configured for spread).
+        // - notInvolved: Spread not supported.
+        // This parameter is not returned when the status is unknown.
+        shared_ptr<string> state_ {};
       };
 
       class NodeSpec : public Darabonba::Model {
@@ -507,21 +611,23 @@ namespace Models
       protected:
         // The storage space of the node. Unit: GB.
         shared_ptr<int32_t> disk_ {};
-        // Specifies whether cloud disk encryption is enabled. Valid values:
+        // Indicates whether cloud disk encryption is enabled. Valid values:
+        // 
         // - true: Enabled.
         // - false: Disabled.
         shared_ptr<bool> diskEncryption_ {};
-        // The storage preference. Default value: high_availability. Valid values:
-        // - high_availability: High availability.
-        // - high_cost_performance: High cost-effectiveness.
+        // The storage preference. Default value: high_availability
+        // high_availability (High availability)
+        // high_cost_performance (High cost-performance)
         shared_ptr<string> diskPreference_ {};
         // The disk type of the node. Valid values:
+        // 
         // - cloud_ssd: Standard SSD.
         // - cloud_efficiency: Ultra disk.
         shared_ptr<string> diskType_ {};
         // The performance level (PL) of the ESSD. This parameter is required when diskType is set to cloud_essd. Valid values: PL1, PL2, and PL3.
         shared_ptr<string> performanceLevel_ {};
-        // The node specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/271718.html).
+        // The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
         shared_ptr<string> spec_ {};
         // The description of the node specifications.
         shared_ptr<string> specInfo_ {};
@@ -608,10 +714,14 @@ namespace Models
           // The list of IP addresses in the whitelist group.
           shared_ptr<vector<string>> ips_ {};
           // The whitelist type. Valid values:
-          // - PRIVATE_ES: Private network of Elasticsearch.
-          // - PUBLIC_ES: Public network of Elasticsearch.
-          // - PRIVATE_KIBANA: Private network of Kibana.
-          // - PUBLIC_KIBANA: Public network of Kibana.
+          // 
+          // - PRIVATE_ES: Elasticsearch private network.
+          // 
+          // - PUBLIC_ES: Elasticsearch public network.
+          // 
+          // - PRIVATE_KIBANA: Kibana private network.
+          // 
+          // - PUBLIC_KIBANA: Kibana public network.
           shared_ptr<string> whiteIpType_ {};
         };
 
@@ -655,7 +765,7 @@ namespace Models
 
 
       protected:
-        // The network type. Only VPC (Virtual Private Cloud) is supported.
+        // The network type. Only VPC is supported.
         shared_ptr<string> type_ {};
         // The VPC ID.
         shared_ptr<string> vpcId_ {};
@@ -663,7 +773,7 @@ namespace Models
         shared_ptr<string> vsArea_ {};
         // The vSwitch ID.
         shared_ptr<string> vswitchId_ {};
-        // The list of whitelist groups.
+        // The whitelist groups.
         shared_ptr<vector<NetworkConfig::WhiteIpGroupList>> whiteIpGroupList_ {};
       };
 
@@ -736,9 +846,9 @@ namespace Models
         shared_ptr<int32_t> amount_ {};
         // The storage space of the node. Unit: GB.
         shared_ptr<int32_t> disk_ {};
-        // The storage type of the dedicated master node. Only cloud_ssd (standard SSD) is supported.
+        // The node storage type. Only cloud_ssd (standard SSD) is supported.
         shared_ptr<string> diskType_ {};
-        // The node specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/271718.html).
+        // The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
         shared_ptr<string> spec_ {};
         // The description of the node specifications.
         shared_ptr<string> specInfo_ {};
@@ -802,9 +912,9 @@ namespace Models
       protected:
         // The number of nodes.
         shared_ptr<int32_t> amount_ {};
-        // The storage space of a single node. Unit: GB.
+        // The storage space per node. Unit: GB.
         shared_ptr<int32_t> disk_ {};
-        // The node specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/271718.html).
+        // The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
         shared_ptr<string> spec_ {};
         // The description of the node specifications.
         shared_ptr<string> specInfo_ {};
@@ -868,15 +978,17 @@ namespace Models
       protected:
         // The size of the dictionary file. Unit: bytes.
         shared_ptr<int32_t> fileSize_ {};
-        // The name of the dictionary file.
+        // The dictionary file name.
         shared_ptr<string> name_ {};
         // The source type of the dictionary file. Valid values:
-        // - OSS: OSS.
-        // - ORIGIN: Previously uploaded dictionary.
+        // 
+        // - OSS: Object Storage Service (OSS).
+        // - ORIGIN: Previously uploaded dictionaries.
         shared_ptr<string> sourceType_ {};
         // The type of the dictionary to be updated. Valid values:
+        // 
         // - MAIN: IK main dictionary.
-        // - STOP: IK stopword dictionary.
+        // - STOP: IK stop word dictionary.
         shared_ptr<string> type_ {};
       };
 
@@ -929,7 +1041,7 @@ namespace Models
       protected:
         // The private endpoint of the zone.
         shared_ptr<string> endpoint_ {};
-        // vswitchId
+        // The vSwitch ID.
         shared_ptr<string> vswitchId_ {};
         // The zone ID.
         shared_ptr<string> zoneId_ {};
@@ -1013,16 +1125,19 @@ namespace Models
         shared_ptr<int32_t> amount_ {};
         // The storage space of the node. Unit: GB.
         shared_ptr<int32_t> disk_ {};
-        // Indicates whether cloud disk encryption is enabled for the node. Valid values:
+        // Specifies whether to enable cloud disk encryption for the node. Valid values:
+        // 
         // - true: Enabled.
+        // 
         // - false: Disabled.
         shared_ptr<bool> diskEncryption_ {};
-        // The storage type of the node. Valid values:
-        // - cloud_ssd: Standard SSD.
+        // The node storage type. Valid values:
+        // 
+        // - cloud_ssd: standard SSD.
         // - cloud_essd: ESSD.
-        // - cloud_efficiency: Ultra disk.
+        // - cloud_efficiency: ultra disk.
         shared_ptr<string> diskType_ {};
-        // The node specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/271718.html).
+        // The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
         shared_ptr<string> spec_ {};
         // The description of the node specifications.
         shared_ptr<string> specInfo_ {};
@@ -1089,15 +1204,17 @@ namespace Models
         // The name of the dictionary file.
         shared_ptr<string> name_ {};
         // The source type of the dictionary file. Valid values:
-        // - OSS: Object Storage Service (OSS). Make sure that the OSS bucket is publicly readable.
+        // 
+        // - OSS: OSS. Make sure the OSS bucket is publicly readable.
         // - ORIGIN: Open-source Elasticsearch.
         // - UPLOAD: Uploaded file.
         shared_ptr<string> sourceType_ {};
         // The type of the dictionary file. Valid values:
-        // - STOP: Stopword dictionary.
+        // 
+        // - STOP: Stopwords.
         // - MAIN: Main dictionary.
         // - SYNONYMS: Synonym dictionary.
-        // - ALI_WS: AliWS dictionary.
+        // - ALI_WS: Alibaba Cloud dictionary.
         shared_ptr<string> type_ {};
       };
 
@@ -1170,9 +1287,9 @@ namespace Models
         shared_ptr<int32_t> amount_ {};
         // The storage space of the node. Unit: GB.
         shared_ptr<int32_t> disk_ {};
-        // The storage type of the node. Only ultra disks (cloud_efficiency) are supported.
+        // The node storage type. Only cloud_efficiency (ultra disk) is supported.
         shared_ptr<string> diskType_ {};
-        // The node specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/271718.html).
+        // The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
         shared_ptr<string> spec_ {};
         // The description of the node specifications.
         shared_ptr<string> specInfo_ {};
@@ -1239,15 +1356,17 @@ namespace Models
         // The name of the dictionary file.
         shared_ptr<string> name_ {};
         // The source type of the dictionary file. Valid values:
-        // - OSS: Object Storage Service (OSS). Make sure that the OSS bucket is publicly readable.
+        // 
+        // - OSS: OSS. Make sure the OSS bucket is publicly readable.
         // - ORIGIN: Open-source Elasticsearch.
         // - UPLOAD: Uploaded file.
         shared_ptr<string> sourceType_ {};
         // The type of the dictionary file. Valid values:
-        // - STOP: Stopword dictionary.
+        // 
+        // - STOP: Stopwords.
         // - MAIN: Main dictionary.
         // - SYNONYMS: Synonym dictionary.
-        // - ALI_WS: AliWS dictionary.
+        // - ALI_WS: Alibaba Cloud dictionary.
         shared_ptr<string> type_ {};
       };
 
@@ -1291,11 +1410,11 @@ namespace Models
         && this->haveClientNode_ == nullptr && this->haveKibana_ == nullptr && this->ikHotDicts_ == nullptr && this->indexNodeConfiguration_ == nullptr && this->inited_ == nullptr
         && this->instanceCategory_ == nullptr && this->instanceId_ == nullptr && this->isNewDeployment_ == nullptr && this->kibanaConfiguration_ == nullptr && this->kibanaDomain_ == nullptr
         && this->kibanaIPWhitelist_ == nullptr && this->kibanaPort_ == nullptr && this->kibanaPrivateDomain_ == nullptr && this->kibanaPrivateIPWhitelist_ == nullptr && this->kibanaPrivatePort_ == nullptr
-        && this->masterConfiguration_ == nullptr && this->networkConfig_ == nullptr && this->nodeAmount_ == nullptr && this->nodeSpec_ == nullptr && this->paymentType_ == nullptr
-        && this->port_ == nullptr && this->postpaidServiceStatus_ == nullptr && this->privateNetworkIpWhiteList_ == nullptr && this->protocol_ == nullptr && this->publicDomain_ == nullptr
-        && this->publicIpWhitelist_ == nullptr && this->publicPort_ == nullptr && this->resourceGroupId_ == nullptr && this->searchNodeConfiguration_ == nullptr && this->serviceVpc_ == nullptr
-        && this->status_ == nullptr && this->synonymsDicts_ == nullptr && this->tags_ == nullptr && this->updatedAt_ == nullptr && this->vpcInstanceId_ == nullptr
-        && this->warmNode_ == nullptr && this->warmNodeConfiguration_ == nullptr && this->zoneCount_ == nullptr && this->zoneInfos_ == nullptr; };
+        && this->masterConfiguration_ == nullptr && this->networkConfig_ == nullptr && this->nodeAmount_ == nullptr && this->nodeSpec_ == nullptr && this->nodeSpread_ == nullptr
+        && this->paymentType_ == nullptr && this->port_ == nullptr && this->postpaidServiceStatus_ == nullptr && this->privateNetworkIpWhiteList_ == nullptr && this->protocol_ == nullptr
+        && this->publicDomain_ == nullptr && this->publicIpWhitelist_ == nullptr && this->publicPort_ == nullptr && this->resourceGroupId_ == nullptr && this->searchNodeConfiguration_ == nullptr
+        && this->serviceVpc_ == nullptr && this->status_ == nullptr && this->synonymsDicts_ == nullptr && this->tags_ == nullptr && this->updatedAt_ == nullptr
+        && this->vpcInstanceId_ == nullptr && this->warmNode_ == nullptr && this->warmNodeConfiguration_ == nullptr && this->zoneCount_ == nullptr && this->zoneInfos_ == nullptr; };
       // advancedDedicateMaster Field Functions 
       bool hasAdvancedDedicateMaster() const { return this->advancedDedicateMaster_ != nullptr;};
       void deleteAdvancedDedicateMaster() { this->advancedDedicateMaster_ = nullptr;};
@@ -1612,6 +1731,15 @@ namespace Models
       inline Result& setNodeSpec(Result::NodeSpec && nodeSpec) { DARABONBA_PTR_SET_RVALUE(nodeSpec_, nodeSpec) };
 
 
+      // nodeSpread Field Functions 
+      bool hasNodeSpread() const { return this->nodeSpread_ != nullptr;};
+      void deleteNodeSpread() { this->nodeSpread_ = nullptr;};
+      inline const vector<Result::NodeSpread> & getNodeSpread() const { DARABONBA_PTR_GET_CONST(nodeSpread_, vector<Result::NodeSpread>) };
+      inline vector<Result::NodeSpread> getNodeSpread() { DARABONBA_PTR_GET(nodeSpread_, vector<Result::NodeSpread>) };
+      inline Result& setNodeSpread(const vector<Result::NodeSpread> & nodeSpread) { DARABONBA_PTR_SET_VALUE(nodeSpread_, nodeSpread) };
+      inline Result& setNodeSpread(vector<Result::NodeSpread> && nodeSpread) { DARABONBA_PTR_SET_RVALUE(nodeSpread_, nodeSpread) };
+
+
       // paymentType Field Functions 
       bool hasPaymentType() const { return this->paymentType_ != nullptr;};
       void deletePaymentType() { this->paymentType_ = nullptr;};
@@ -1768,12 +1896,14 @@ namespace Models
 
     protected:
       // Indicates whether dedicated master nodes are included. Valid values:
+      // 
       // - true: Included.
+      // 
       // - false: Not included.
       shared_ptr<bool> advancedDedicateMaster_ {};
       // The advanced settings.
       shared_ptr<Result::AdvancedSetting> advancedSetting_ {};
-      // The AliWS dictionary configurations.
+      // The Alibaba Cloud tokenizer dictionary configurations.
       shared_ptr<vector<Result::AliwsDicts>> aliwsDicts_ {};
       // The deployment mode and architecture type. Valid values:
       // - exclusive: Basic management and control.
@@ -1794,22 +1924,28 @@ namespace Models
       // The elastic data node configuration.
       shared_ptr<Result::ElasticDataNodeConfiguration> elasticDataNodeConfiguration_ {};
       // Indicates whether private network access to Kibana is enabled. Valid values:
+      // 
       // - true: Enabled.
+      // 
       // - false: Disabled.
       shared_ptr<bool> enableKibanaPrivateNetwork_ {};
       // Indicates whether public network access to Kibana is enabled. Valid values:
+      // 
       // - true: Enabled.
+      // 
       // - false: Disabled.
       shared_ptr<bool> enableKibanaPublicNetwork_ {};
       // Indicates whether the public endpoint of the instance is enabled. Valid values:
+      // 
       // - true: Enabled.
+      // 
       // - false: Disabled.
       shared_ptr<bool> enablePublic_ {};
       // The time when the instance expires. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> endTime_ {};
-      // The private domain names for each zone of an HP_ALILB multi-zone instance.
+      // The private domain names for each zone in a multi-zone HP_ALILB instance.
       shared_ptr<vector<Result::Endpoints>> endpoints_ {};
-      // The YML file configuration of the instance.
+      // The YML file configuration information of the instance.
       Darabonba::Json esConfig_ {};
       // **[Deprecated]** The private network access blacklist.
       shared_ptr<vector<string>> esIPBlacklist_ {};
@@ -1820,20 +1956,24 @@ namespace Models
       // The array of extended configurations for the instance.
       shared_ptr<vector<Darabonba::Json>> extendConfigs_ {};
       // Indicates whether client nodes are included. Valid values:
+      // 
       // - true: Included.
+      // 
       // - false: Not included.
       shared_ptr<bool> haveClientNode_ {};
       // Indicates whether Kibana nodes are included. Valid values:
+      // 
       // - true: Included.
+      // 
       // - false: Not included.
       shared_ptr<bool> haveKibana_ {};
-      // The IK dictionary hot update configurations.
+      // The IK dictionary hot update configuration.
       shared_ptr<vector<Result::IkHotDicts>> ikHotDicts_ {};
-      // The index node information. This parameter is supported only by AI engine instances.
+      // The index node information. This parameter is only supported by AI engine instances.
       shared_ptr<IndexNodeConfiguration> indexNodeConfiguration_ {};
       // Indicates whether the initialization is complete.
       shared_ptr<bool> inited_ {};
-      // The edition type of the instance. Valid values:
+      // The instance edition. Valid values:
       // - x-pack: Commercial Edition.
       // - advanced/IS: Advanced Edition.
       // - community: Basic Edition.
@@ -1846,59 +1986,71 @@ namespace Models
       shared_ptr<Result::KibanaConfiguration> kibanaConfiguration_ {};
       // The Kibana endpoint.
       shared_ptr<string> kibanaDomain_ {};
-      // The public network access whitelist for Kibana.
+      // The Kibana public endpoint access whitelist.
       shared_ptr<vector<string>> kibanaIPWhitelist_ {};
-      // The access port for Kibana.
+      // The access port of Kibana.
       shared_ptr<int32_t> kibanaPort_ {};
-      // The private endpoint for Kibana.
+      // The private endpoint of Kibana.
       shared_ptr<string> kibanaPrivateDomain_ {};
-      // The private network access whitelist for Kibana.
+      // The Kibana private endpoint access whitelist.
       shared_ptr<vector<string>> kibanaPrivateIPWhitelist_ {};
-      // The private network port for Kibana.
+      // The private port of Kibana.
       shared_ptr<string> kibanaPrivatePort_ {};
       // The master node configuration.
       shared_ptr<Result::MasterConfiguration> masterConfiguration_ {};
-      // The network configuration.
+      // The network configurations.
       shared_ptr<Result::NetworkConfig> networkConfig_ {};
       // The number of data nodes in the instance.
       shared_ptr<int32_t> nodeAmount_ {};
-      // The configuration of the data nodes.
+      // The data node configurations.
       shared_ptr<Result::NodeSpec> nodeSpec_ {};
+      // The node spread status information.
+      shared_ptr<vector<Result::NodeSpread>> nodeSpread_ {};
       // The billing method of the instance. Valid values:
+      // 
       // - prepaid: Subscription.
+      // 
       // - postpaid: Pay-as-you-go.
       shared_ptr<string> paymentType_ {};
       // The access port of the instance.
       shared_ptr<int32_t> port_ {};
       // The status of the pay-as-you-go service added to a subscription instance. Valid values:
+      // 
       // - active: Normal.
+      // 
       // - closed: Disabled.
+      // 
       // - indebt: Frozen due to an overdue payment.
       shared_ptr<string> postpaidServiceStatus_ {};
-      // The private network IP address whitelist of the instance.
+      // The private endpoint access whitelist of the instance.
       shared_ptr<vector<string>> privateNetworkIpWhiteList_ {};
       // The access protocol. Valid values: HTTP and HTTPS.
       shared_ptr<string> protocol_ {};
       // The public endpoint of the instance.
       shared_ptr<string> publicDomain_ {};
-      // The public network IP address whitelist of the instance.
+      // The public endpoint access whitelist of the instance.
       shared_ptr<vector<string>> publicIpWhitelist_ {};
       // The public network access port of the instance.
       shared_ptr<int32_t> publicPort_ {};
       // The ID of the resource group to which the instance belongs.
       shared_ptr<string> resourceGroupId_ {};
-      // The search node configuration. This feature is only supported by instances with the AI engine.
+      // The search node information. This parameter is only supported by AI engine instances.
       shared_ptr<SearchNodeConfiguration> searchNodeConfiguration_ {};
-      // Specifies whether the VPC is a service VPC.
+      // Indicates whether the VPC is a service VPC.
       shared_ptr<bool> serviceVpc_ {};
       // The status of the instance. Valid values:
+      // 
       // - active: Normal.
+      // 
       // - activating: Activating.
+      // 
       // - inactive: Frozen.
-      // - invalid: Invalid. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing in the response.
-      // - unknown: Unknown. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing in the response.
+      // 
+      // - invalid: Invalid. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing from the response.
+      // 
+      // - unknown: Unknown. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing from the response.
       shared_ptr<string> status_ {};
-      // The synonym dictionary configuration.
+      // The synonym dictionary configurations.
       shared_ptr<vector<Result::SynonymsDicts>> synonymsDicts_ {};
       // The instance labels.
       shared_ptr<vector<Result::Tags>> tags_ {};
@@ -1906,11 +2058,13 @@ namespace Models
       shared_ptr<string> updatedAt_ {};
       // The VPC ID.
       shared_ptr<string> vpcInstanceId_ {};
-      // Specifies whether warm data nodes are enabled. Valid values:
+      // Indicates whether warm data nodes are enabled. Valid values:
+      // 
       // - true: Enabled.
+      // 
       // - false: Disabled.
       shared_ptr<bool> warmNode_ {};
-      // The configuration of the warm data nodes.
+      // The warm data node configuration.
       shared_ptr<Result::WarmNodeConfiguration> warmNodeConfiguration_ {};
       // The number of zones for the instance.
       shared_ptr<int32_t> zoneCount_ {};

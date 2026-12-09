@@ -43,6 +43,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(loadOneM, loadOneM_);
         DARABONBA_PTR_TO_JSON(nodeType, nodeType_);
         DARABONBA_PTR_TO_JSON(port, port_);
+        DARABONBA_PTR_TO_JSON(spreadState, spreadState_);
         DARABONBA_PTR_TO_JSON(zoneId, zoneId_);
       };
       friend void from_json(const Darabonba::Json& j, Result& obj) { 
@@ -54,6 +55,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(loadOneM, loadOneM_);
         DARABONBA_PTR_FROM_JSON(nodeType, nodeType_);
         DARABONBA_PTR_FROM_JSON(port, port_);
+        DARABONBA_PTR_FROM_JSON(spreadState, spreadState_);
         DARABONBA_PTR_FROM_JSON(zoneId, zoneId_);
       };
       Result() = default ;
@@ -69,7 +71,7 @@ namespace Models
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->cpuPercent_ == nullptr
         && this->diskUsedPercent_ == nullptr && this->health_ == nullptr && this->heapPercent_ == nullptr && this->host_ == nullptr && this->loadOneM_ == nullptr
-        && this->nodeType_ == nullptr && this->port_ == nullptr && this->zoneId_ == nullptr; };
+        && this->nodeType_ == nullptr && this->port_ == nullptr && this->spreadState_ == nullptr && this->zoneId_ == nullptr; };
       // cpuPercent Field Functions 
       bool hasCpuPercent() const { return this->cpuPercent_ != nullptr;};
       void deleteCpuPercent() { this->cpuPercent_ = nullptr;};
@@ -126,6 +128,13 @@ namespace Models
       inline Result& setPort(int32_t port) { DARABONBA_PTR_SET_VALUE(port_, port) };
 
 
+      // spreadState Field Functions 
+      bool hasSpreadState() const { return this->spreadState_ != nullptr;};
+      void deleteSpreadState() { this->spreadState_ = nullptr;};
+      inline string getSpreadState() const { DARABONBA_PTR_GET_DEFAULT(spreadState_, "") };
+      inline Result& setSpreadState(string spreadState) { DARABONBA_PTR_SET_VALUE(spreadState_, spreadState) };
+
+
       // zoneId Field Functions 
       bool hasZoneId() const { return this->zoneId_ != nullptr;};
       void deleteZoneId() { this->zoneId_ = nullptr;};
@@ -135,7 +144,7 @@ namespace Models
 
     protected:
       // The CPU usage.
-      // > When **extended** is set to **true** and the monitoring information of the node is being synchronized, the parameter value returns null. In this case, wait 10 seconds and resend the request to obtain the value.
+      // > If **extended** is set to **true** and the monitoring information of the node is being synchronized, this parameter returns null. In this case, wait for 10 seconds and resend the request to obtain the value.
       shared_ptr<string> cpuPercent_ {};
       // The disk usage.
       shared_ptr<string> diskUsedPercent_ {};
@@ -145,7 +154,7 @@ namespace Models
       shared_ptr<string> heapPercent_ {};
       // The IP address of the node.
       shared_ptr<string> host_ {};
-      // The one-minute load average.
+      // The 1-minute load.
       shared_ptr<string> loadOneM_ {};
       // The node type. Valid values:
       // 
@@ -157,7 +166,9 @@ namespace Models
       shared_ptr<string> nodeType_ {};
       // The access port of the node.
       shared_ptr<int32_t> port_ {};
-      // The zone where the node resides.
+      // The node spread state. Valid values: spread (the node is spread), notSpread (the node is not spread), and notInvolved (spreading is not supported). This parameter is not returned when no data is available. The absence of this parameter does not indicate that spreading is not supported.
+      shared_ptr<string> spreadState_ {};
+      // The zone where the node is located.
       shared_ptr<string> zoneId_ {};
     };
 
@@ -182,7 +193,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The returned results.
+    // The returned result.
     shared_ptr<vector<ListAllNodeResponseBody::Result>> result_ {};
   };
 

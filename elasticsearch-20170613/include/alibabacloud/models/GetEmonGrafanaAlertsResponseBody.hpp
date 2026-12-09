@@ -72,7 +72,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the list of Grafana alerts is successfully retrieved. Valid values:
+    // Indicates whether the Grafana alert list was successfully retrieved. Valid values:
     // 
     // - true: Succeeded.
     // - false: Failed.

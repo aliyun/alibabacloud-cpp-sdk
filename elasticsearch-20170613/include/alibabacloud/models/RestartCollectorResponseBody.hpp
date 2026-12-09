@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The returned result. Valid values:
+    // The return result. Valid values:
     // 
-    // - true: The restart was successful.
+    // - true: The restart succeeded.
     // - false: The restart failed.
     shared_ptr<bool> result_ {};
   };

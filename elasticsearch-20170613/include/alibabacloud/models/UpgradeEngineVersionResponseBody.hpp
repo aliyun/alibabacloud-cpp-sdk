@@ -108,11 +108,11 @@ namespace Models
         shared_ptr<string> errorMsg_ {};
         // The error type. Valid values:
         // 
-        // - clusterStatus: Cluster health status.
-        // - clusterConfigYml: Cluster YML file.
-        // - clusterConfigPlugins: Cluster configuration file.
-        // - clusterResource: Cluster resources.
-        // - clusterSnapshot: Cluster snapshot.
+        // - clusterStatus: cluster health status.
+        // - clusterConfigYml: cluster YML file.
+        // - clusterConfigPlugins: cluster configuration file.
+        // - clusterResource: cluster resources.
+        // - clusterSnapshot: cluster snapshot.
         shared_ptr<string> errorType_ {};
       };
 
@@ -142,19 +142,19 @@ namespace Models
 
 
     protected:
-      // Specifies whether the check is passed. Valid values:
+      // Indicates whether the check is passed. Valid values:
       // 
-      // - success: Passed.
-      // - failed: Failed.
+      // - success: passed.
+      // - failed: not passed.
       shared_ptr<string> status_ {};
       // The check information.
       shared_ptr<vector<Result::ValidateResult>> validateResult_ {};
       // The check type. Valid values:
       // 
-      // - checkClusterHealth: Cluster health status.
-      // - checkConfigCompatible: Configuration compatibility status.
-      // - checkClusterResource: Resource space status.
-      // - checkClusterSnapshot: Snapshot existence.
+      // - checkClusterHealth: cluster health status.
+      // - checkConfigCompatible: configuration compatibility status.
+      // - checkClusterResource: resource space status.
+      // - checkClusterSnapshot: snapshot existence.
       shared_ptr<string> validateType_ {};
     };
 

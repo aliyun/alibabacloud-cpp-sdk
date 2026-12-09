@@ -366,19 +366,19 @@ namespace Models
       shared_ptr<int64_t> createTime_ {};
       // The list of diagnostic items in the report.
       shared_ptr<vector<Result::DiagnoseItems>> diagnoseItems_ {};
-      // The diagnosis mode. Valid values: RULE and AGENT.
+      // The diagnostic mode. Valid values: RULE and AGENT.
       shared_ptr<string> diagnosisMode_ {};
       // The overall health status of the cluster in the report. Valid values: GREEN, YELLOW, RED, and UNKNOWN.
       shared_ptr<string> health_ {};
-      // The instance ID.
+      // The instance ID of the diagnosed instance.
       shared_ptr<string> instanceId_ {};
       // The list of diagnostic item details. This parameter may be empty if details are not required.
       shared_ptr<vector<Result::Items>> items_ {};
       // The report ID.
       shared_ptr<string> reportId_ {};
-      // The diagnosis status. Valid values: SUCCESS, FAILED, and RUNNING.
+      // The diagnostic status. Valid values: SUCCESS, FAILED, and RUNNING.
       shared_ptr<string> state_ {};
-      // The trigger method of the health diagnosis. Valid values: SYSTEM (automatically triggered by the system), INNER (internally triggered), and USER (manually triggered by the user).
+      // The trigger method for health diagnostics. Valid values: SYSTEM (automatically triggered by the system), INNER (internally triggered), and USER (manually triggered by the user).
       shared_ptr<string> trigger_ {};
     };
 

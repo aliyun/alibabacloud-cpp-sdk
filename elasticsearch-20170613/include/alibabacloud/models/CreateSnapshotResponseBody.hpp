@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The returned result. Valid values:
+    // Indicates whether the manual snapshot backup succeeded. Valid values:
     // 
     // - true: The manual snapshot backup succeeded.
     // - false: The manual snapshot backup failed.

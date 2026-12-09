@@ -257,9 +257,9 @@ namespace Models
           shared_ptr<string> suggest_ {};
           // The type of the diagnostic result. Valid values:
           // 
-          // - TEXT: text description
-          // - CONSOLE_API: triggered by the console
-          // - ES_API: triggered by the API
+          // - TEXT: Text description.
+          // - CONSOLE_API: Triggered by the console.
+          // - ES_API: Triggered by the API.
           shared_ptr<string> type_ {};
         };
 
@@ -384,11 +384,11 @@ namespace Models
       shared_ptr<string> reportId_ {};
       // The diagnostic status. Valid values: SUCCESS, FAILED, and RUNNING.
       shared_ptr<string> state_ {};
-      // The trigger method for health diagnostics. Valid values:
+      // The trigger method for the health diagnosis. Valid values:
       // 
-      // - SYSTEM: automatically triggered by the system
-      // - INNER: internally triggered
-      // - USER: manually triggered by the user
+      // - SYSTEM: Automatically triggered by the system.
+      // - INNER: Internally triggered.
+      // - USER: Manually triggered by the user.
       shared_ptr<string> trigger_ {};
     };
 

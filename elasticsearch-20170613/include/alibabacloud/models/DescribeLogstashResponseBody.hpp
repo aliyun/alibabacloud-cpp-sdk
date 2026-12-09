@@ -143,10 +143,9 @@ namespace Models
       protected:
         // The disk size of the node.
         shared_ptr<int32_t> disk_ {};
-        // Specifies whether cloud disk encryption is used. Valid values:
-        // 
-        // - true: Yes.
-        // - false: No.
+        // Specifies whether cloud disk encryption is enabled. Valid values:
+        // - true: Enabled.
+        // - false: Disabled.
         shared_ptr<bool> diskEncryption_ {};
         // The disk type of the node.
         shared_ptr<string> diskType_ {};
@@ -210,7 +209,7 @@ namespace Models
 
 
       protected:
-        // The network type. Only VPC is supported.
+        // The network type. Currently, only VPC is supported.
         shared_ptr<string> type_ {};
         // The VPC ID.
         shared_ptr<string> vpcId_ {};
@@ -314,9 +313,8 @@ namespace Models
 
       protected:
         // The status of the zone. Valid values:
-        // 
-        // - ISOLATION: Offline.
-        // - NORMAL: Normal.
+        // - ISOLATION: The zone is offline.
+        // - NORMAL: The zone is running normally.
         shared_ptr<string> status_ {};
         // The zone ID.
         shared_ptr<string> zoneId_ {};
@@ -512,7 +510,7 @@ namespace Models
 
 
     protected:
-      // The extended configurations of the Logstash instance.
+      // The list of extended configurations for the Logstash instance.
       shared_ptr<vector<Darabonba::Json>> extendConfigs_ {};
       // The ID of the resource group to which the instance belongs.
       shared_ptr<string> resourceGroupId_ {};
@@ -539,16 +537,14 @@ namespace Models
       // The configuration information of the node.
       shared_ptr<Result::NodeSpec> nodeSpec_ {};
       // The billing method of the instance. Valid values:
-      // 
-      // - prepaid: Subscription.
-      // - postpaid: Pay-as-you-go.
+      // - prepaid: subscription
+      // - postpaid: pay-as-you-go
       shared_ptr<string> paymentType_ {};
       // The status of the instance. Valid values:
-      // 
-      // - active: Normal.
-      // - activating: Activating.
-      // - inactive: Frozen.
-      // - invalid: Invalid.
+      // - active: The instance is running normally.
+      // - activating: The instance is being activated.
+      // - inactive: The instance is frozen.
+      // - invalid: The instance is invalid.
       shared_ptr<string> status_ {};
       // The time when the instance was last updated.
       shared_ptr<string> updatedAt_ {};

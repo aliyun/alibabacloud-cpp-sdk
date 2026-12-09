@@ -130,7 +130,7 @@ namespace Models
   protected:
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // The returned result.
+    // The result.
     shared_ptr<vector<PluginAnalysisResponseBody::Result>> result_ {};
   };
 

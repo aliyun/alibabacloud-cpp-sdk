@@ -186,9 +186,9 @@ namespace Models
     shared_ptr<ClientNodeConfiguration> clientNodeConfiguration_ {};
     // The elastic node configuration.
     shared_ptr<ElasticDataNodeConfiguration> elasticDataNodeConfiguration_ {};
-    // The index node configuration. This parameter is supported only by AI engine instances.
+    // The index node configuration. This configuration is supported only by AI engine instances.
     shared_ptr<IndexNodeConfiguration> indexNodeConfiguration_ {};
-    // The edition type. Valid values:
+    // The edition. Valid values:
     // 
     // - x-pack: Commercial Edition.
     // - advanced: Advanced Edition.
@@ -204,25 +204,26 @@ namespace Models
     shared_ptr<int32_t> nodeAmount_ {};
     // The data node configuration.
     shared_ptr<NodeSpec> nodeSpec_ {};
-    // The search node configuration. This parameter is supported only by AI engine instances.
+    // The search node configuration. This configuration is supported only by AI engine instances.
     shared_ptr<SearchNodeConfiguration> searchNodeConfiguration_ {};
     // The update type. Valid values:
-    // - normal: In-place update.
-    // - blue_green: Blue-green update.
+    // 
+    // - normal: in-place update.
+    // - blue_green: blue-green update.
     shared_ptr<string> updateType_ {};
     // The warm data node configuration.
     shared_ptr<WarmNodeConfiguration> warmNodeConfiguration_ {};
-    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can be up to 64 ASCII characters in length.
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to force a restart. Valid values:
+    // Specifies whether to forcibly restart the cluster. Valid values:
     // 
-    // - true: Yes.
-    // - false: No. This is the default value.
+    // - true: yes.
+    // - false: no. Default value.
     shared_ptr<bool> force_ {};
     // The configuration change type. Valid values:
     // 
-    // - upgrade: Upgrades the configuration. This is the default value.
-    // - downgrade: Downgrades the configuration.
+    // - upgrade: upgrades the configuration. Default value.
+    // - downgrade: downgrades the configuration.
     shared_ptr<string> orderActionType_ {};
   };
 

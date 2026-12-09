@@ -140,7 +140,7 @@ namespace Models
 
 
   protected:
-    // The instance name. Fuzzy search is supported. For example, if you search for **abc**, instances such as **abc**, **abcde**, **xyabc**, and **xabcy** may be returned.
+    // The instance name. Fuzzy match is supported. For example, if you search for **abc**, instances named **abc**, **abcde**, **xyabc**, and **xabcy** may be returned.
     shared_ptr<string> description_ {};
     // The Elasticsearch version of the instance.
     shared_ptr<string> esVersion_ {};
@@ -154,7 +154,7 @@ namespace Models
     shared_ptr<string> instanceCategory_ {};
     // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // The page number of the instance list. Minimum value: **1**. Default value: **1**.
+    // The page number. Starting value: **1**. Default value: **1**.
     shared_ptr<int32_t> page_ {};
     // The billing method of the instance. Valid values:
     // 
@@ -164,15 +164,15 @@ namespace Models
     shared_ptr<string> paymentType_ {};
     // The ID of the resource group to which the instance belongs.
     shared_ptr<string> resourceGroupId_ {};
-    // The paging Settings for the number of entries per page in a paged query. Maximum value: **100**. Default value: **10**.
+    // The number of entries per page. Maximum value: **100**. Default value: **10**.
     shared_ptr<int32_t> size_ {};
-    // The instance status used for filtering. Valid values: active, activating, inactive, invalid, and unknown.
+    // The instance status. Valid values: active, activating, inactive, invalid, and unknown.
     shared_ptr<string> status_ {};
-    // The instance tags.
+    // The instance labels.
     shared_ptr<string> tags_ {};
     // The ID of the virtual private cloud (VPC) to which the instance belongs.
     shared_ptr<string> vpcId_ {};
-    // The ID of the zone to which the instance belongs.
+    // The ID of the zone where the instance resides.
     shared_ptr<string> zoneId_ {};
   };
 

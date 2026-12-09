@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The zone status. Valid values:
     // 
-    // - ISOLATION: offline
+    // - ISOLATION: Offline.
     // - NORMAL: Normal.
     shared_ptr<string> status_ {};
     // The zone ID, which uniquely identifies the zone.

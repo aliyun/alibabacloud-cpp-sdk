@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether private network access to Kibana is successfully created. Valid values:
+    // Indicates whether private network access for Kibana is successfully created. Valid values:
     // - true: Succeeded.
     // - false: Failed.
     shared_ptr<bool> result_ {};

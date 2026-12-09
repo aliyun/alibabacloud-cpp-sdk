@@ -50,10 +50,10 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The result of the operation. Valid values:
+    // The returned result. Valid values:
     // 
-    // - true: The write high-availability feature was enabled or disabled.
-    // - false: The write high-availability feature failed to be enabled or disabled.
+    // - true: The write high availability feature is enabled or disabled.
+    // - false: The write high availability feature fails to be enabled or disabled.
     shared_ptr<bool> result_ {};
   };
 

@@ -74,8 +74,8 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // Indicates whether the list of Grafana dashboards is successfully retrieved. Valid values:
     // 
-    // - true: The retrieval succeeded.
-    // - false: The retrieval failed.
+    // - true: Succeeded.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

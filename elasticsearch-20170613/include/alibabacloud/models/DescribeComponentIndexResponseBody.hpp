@@ -134,7 +134,7 @@ namespace Models
 
 
     protected:
-      // The metadata, which is used to store remarks and other information.
+      // The metadata, which is used to store information such as remarks.
       Darabonba::Json meta_ {};
       // The template information.
       shared_ptr<Result::Template> template_ {};

@@ -74,7 +74,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> disk_ {};
-    // The storage type of the client node. Only cloud_efficiency (ultra cloud disk) is supported.
+    // The storage type of the client node. Only cloud_efficiency (ultra disk) is supported.
     // 
     // This parameter is required.
     shared_ptr<string> diskType_ {};

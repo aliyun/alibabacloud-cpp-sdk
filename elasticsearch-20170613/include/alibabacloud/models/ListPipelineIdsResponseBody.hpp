@@ -121,9 +121,9 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The list of results.
+    // The list of returned results.
     shared_ptr<vector<ListPipelineIdsResponseBody::Result>> result_ {};
   };
 

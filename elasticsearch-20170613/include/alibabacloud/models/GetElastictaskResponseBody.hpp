@@ -128,7 +128,7 @@ namespace Models
         shared_ptr<int32_t> replicaCount_ {};
         // The list of target index names for the elastic scaling task. Wildcards are supported.
         shared_ptr<vector<string>> targetIndices_ {};
-        // The Cause. Currently, only crontab is supported, which indicates scheduled triggering.
+        // The trigger type. Currently, only crontab is supported, which indicates scheduled triggering.
         shared_ptr<string> triggerType_ {};
       };
 
@@ -207,7 +207,7 @@ namespace Models
         shared_ptr<int32_t> replicaCount_ {};
         // The list of target index names for the elastic scaling task. Wildcards are supported.
         shared_ptr<vector<string>> targetIndices_ {};
-        // The Cause. Currently, only **crontab** is supported, which indicates scheduled triggering.
+        // The trigger type. Currently, only **crontab** is supported, which indicates scheduled triggering.
         shared_ptr<string> triggerType_ {};
       };
 

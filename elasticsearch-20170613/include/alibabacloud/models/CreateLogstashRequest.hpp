@@ -101,19 +101,19 @@ namespace Models
 
 
     protected:
-      // The auto-renewal epoch. Unit: months. This parameter is required when **isAutoRenew** is set to **true**. The valid values are the same as those on the buy page.
+      // The auto-renewal duration. Unit: months. This parameter is required when **isAutoRenew** is set to **true**. The valid values are the same as those on the buy page.
       shared_ptr<int64_t> autoRenewDuration_ {};
-      // The subscription duration. You can subscribe to the instance on a monthly or yearly basis. Valid values: 1 to 9 for months, and 1 to 3 for years.
+      // The subscription duration. You can specify the duration in months or years. Valid values: 1 to 9 months and 1 to 3 years.
       shared_ptr<int64_t> duration_ {};
       // Specifies whether to enable auto-renewal. Valid values:
       // 
-      // - true: yes
-      // - false: no
+      // - true: Yes.
+      // - false: No.
       shared_ptr<bool> isAutoRenew_ {};
       // The unit of the subscription duration. Valid values:
       // 
-      // - Year: year
-      // - Month: month
+      // - Year
+      // - Month
       shared_ptr<string> pricingCycle_ {};
     };
 
@@ -164,14 +164,14 @@ namespace Models
 
 
     protected:
-      // The disk size of each node. Unit: GB.
+      // The disk size of the node. Unit: GB.
       shared_ptr<int64_t> disk_ {};
-      // The disk type of each node. Valid values:
+      // The disk type of the node. Valid values:
       // 
       // - cloud_ssd
       // - cloud_efficiency
       shared_ptr<string> diskType_ {};
-      // The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
+      // The specifications of the node. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/271718.html).
       // 
       // This parameter is required.
       shared_ptr<string> spec_ {};
@@ -233,13 +233,13 @@ namespace Models
 
 
     protected:
-      // The network type. Only virtual private clouds (VPCs) are supported.
+      // The network type. Only virtual private cloud (VPC) is supported.
       shared_ptr<string> type_ {};
       // The ID of the VPC.
       // 
       // This parameter is required.
       shared_ptr<string> vpcId_ {};
-      // The zone where the instance resides.
+      // The zone where the instance is deployed.
       // 
       // This parameter is required.
       shared_ptr<string> vsArea_ {};
@@ -332,7 +332,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> nodeAmount_ {};
-    // The configuration of data nodes.
+    // The configuration of the data node.
     // 
     // This parameter is required.
     shared_ptr<CreateLogstashRequest::NodeSpec> nodeSpec_ {};

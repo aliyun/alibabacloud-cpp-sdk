@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The scenario-specific templatetype used by the cluster. Valid values:
+    // The scenario-specific template type used by the cluster. Valid values:
     // 
     // - general: general-purpose scenario
     // - analysisVisualization: data analytics scenario

@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The return result. Valid values:
+    // The returned result. Valid values:
     // 
     // - true: The garbage collector configuration is updated.
     // - false: The garbage collector configuration fails to be updated.

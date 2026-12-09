@@ -120,11 +120,11 @@ namespace Models
       Darabonba::Json dps_ {};
       // The completeness of the time series curve data points in the result returned by the metric query. A value of 1.0 indicates 100% completeness.
       shared_ptr<float> integrity_ {};
-      // The timestamp when the request reaches the server. This parameter is used for troubleshooting.
+      // The timestamp when the request reaches the server. This is used for troubleshooting.
       shared_ptr<int64_t> messageWatermark_ {};
       // The metric name.
       shared_ptr<string> metric_ {};
-      // If the queries contain wildcards, the result includes multiple matched time series data records. The summary is the aggregation of the value sets of these time series at each time point based on the aggregator type provided in the query. Currently, only the avg aggregation method is supported.
+      // If the queries contain wildcards, the result includes multiple matched time series data records. The summary is the aggregation of the value sets of these time series at each time point based on the aggregator type provided in the query. Currently, only avg is supported for the aggregation method.
       shared_ptr<float> summary_ {};
       // The query tags.
       Darabonba::Json tags_ {};
@@ -170,7 +170,7 @@ namespace Models
 
 
   protected:
-    // The status code of the request.
+    // The request status code.
     shared_ptr<string> code_ {};
     // The request result.
     shared_ptr<string> message_ {};

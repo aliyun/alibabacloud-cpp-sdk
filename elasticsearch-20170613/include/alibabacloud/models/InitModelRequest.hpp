@@ -85,7 +85,7 @@ namespace Models
       // - doc_analyze: Document content parsing.
       // - img_analyze: Image content parsing.
       shared_ptr<string> modelType_ {};
-      // The service ID for the Search Open Platform.
+      // The service ID of the search open platform.
       shared_ptr<string> serviceId_ {};
     };
 
@@ -129,11 +129,11 @@ namespace Models
 
 
   protected:
-    // The API key for the AI Search Open Platform.
+    // The API key for the AI search open platform.
     // 
     // This parameter is required.
     shared_ptr<string> apiKey_ {};
-    // The service registration address for the AI Search Open Platform.
+    // The service registration address of the AI search open platform.
     // 
     // This parameter is required.
     shared_ptr<string> host_ {};

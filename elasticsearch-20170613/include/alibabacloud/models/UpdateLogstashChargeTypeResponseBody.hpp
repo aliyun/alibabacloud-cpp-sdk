@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The return result. Valid values:
+    // The result. Valid values:
     // 
     // - true: The conversion succeeded.
     // - false: The conversion failed.

@@ -227,7 +227,7 @@ namespace Models
       // 
       // - Red: Error.
       shared_ptr<string> health_ {};
-      // The life epoch Policy Name.
+      // The name of the lifecycle policy.
       shared_ptr<string> ilmPolicyName_ {};
       // The name of the index template.
       shared_ptr<string> indexTemplateName_ {};

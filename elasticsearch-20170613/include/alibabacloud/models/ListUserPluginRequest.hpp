@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The plug-in name.
+    // The plugin name.
     shared_ptr<string> name_ {};
-    // The page number of the plug-in list.
+    // The page number of the plugin list.
     shared_ptr<string> page_ {};
-    // The number of records per page.
+    // The number of entries per page.
     shared_ptr<string> size_ {};
   };
 
