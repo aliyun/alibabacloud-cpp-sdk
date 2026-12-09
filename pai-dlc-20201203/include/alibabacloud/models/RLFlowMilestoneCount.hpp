@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The number of in-transit trajectories that remain at this milestone.
+    // The number of in-transit trajectories at this milestone.
     shared_ptr<int32_t> count_ {};
-    // The milestone. Valid values are the same as those of Stuck[].Milestone.
+    // The milestone. The valid values are the same as those of Stuck[].Milestone.
     shared_ptr<string> milestone_ {};
   };
 

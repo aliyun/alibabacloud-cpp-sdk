@@ -2,6 +2,8 @@
 #ifndef ALIBABACLOUD_MODELS_JOBSETTINGS_HPP_
 #define ALIBABACLOUD_MODELS_JOBSETTINGS_HPP_
 #include <darabonba/Core.hpp>
+#include <vector>
+#include <alibabacloud/models/UserVpc.hpp>
 #include <alibabacloud/models/DataJuicerConfig.hpp>
 #include <alibabacloud/models/ModelConfig.hpp>
 #include <map>
@@ -21,6 +23,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AllowUnschedulableNodes, allowUnschedulableNodes_);
       DARABONBA_PTR_TO_JSON(BusinessUserId, businessUserId_);
       DARABONBA_PTR_TO_JSON(Caller, caller_);
+      DARABONBA_PTR_TO_JSON(CrossAccountVpcs, crossAccountVpcs_);
       DARABONBA_PTR_TO_JSON(DataJuicerConfig, dataJuicerConfig_);
       DARABONBA_PTR_TO_JSON(DisableEcsStockCheck, disableEcsStockCheck_);
       DARABONBA_PTR_TO_JSON(Driver, driver_);
@@ -50,6 +53,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(AllowUnschedulableNodes, allowUnschedulableNodes_);
       DARABONBA_PTR_FROM_JSON(BusinessUserId, businessUserId_);
       DARABONBA_PTR_FROM_JSON(Caller, caller_);
+      DARABONBA_PTR_FROM_JSON(CrossAccountVpcs, crossAccountVpcs_);
       DARABONBA_PTR_FROM_JSON(DataJuicerConfig, dataJuicerConfig_);
       DARABONBA_PTR_FROM_JSON(DisableEcsStockCheck, disableEcsStockCheck_);
       DARABONBA_PTR_FROM_JSON(Driver, driver_);
@@ -85,12 +89,12 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->advancedSettings_ == nullptr
-        && this->allocateAllRDMADevices_ == nullptr && this->allowUnschedulableNodes_ == nullptr && this->businessUserId_ == nullptr && this->caller_ == nullptr && this->dataJuicerConfig_ == nullptr
-        && this->disableEcsStockCheck_ == nullptr && this->driver_ == nullptr && this->elasticSpotJobMaxRestartTimes_ == nullptr && this->enableCPUAffinity_ == nullptr && this->enableDSWDev_ == nullptr
-        && this->enableErrorMonitoringInAIMaster_ == nullptr && this->enableIntraJobSSH_ == nullptr && this->enableOssAppend_ == nullptr && this->enableRDMA_ == nullptr && this->enableSanityCheck_ == nullptr
-        && this->enableTideResource_ == nullptr && this->errorMonitoringArgs_ == nullptr && this->jobReservedMinutes_ == nullptr && this->jobReservedPolicy_ == nullptr && this->modelConfig_ == nullptr
-        && this->oversoldType_ == nullptr && this->pipelineId_ == nullptr && this->sanityCheckArgs_ == nullptr && this->shell_ == nullptr && this->tags_ == nullptr
-        && this->terminationGracePeriodSeconds_ == nullptr; };
+        && this->allocateAllRDMADevices_ == nullptr && this->allowUnschedulableNodes_ == nullptr && this->businessUserId_ == nullptr && this->caller_ == nullptr && this->crossAccountVpcs_ == nullptr
+        && this->dataJuicerConfig_ == nullptr && this->disableEcsStockCheck_ == nullptr && this->driver_ == nullptr && this->elasticSpotJobMaxRestartTimes_ == nullptr && this->enableCPUAffinity_ == nullptr
+        && this->enableDSWDev_ == nullptr && this->enableErrorMonitoringInAIMaster_ == nullptr && this->enableIntraJobSSH_ == nullptr && this->enableOssAppend_ == nullptr && this->enableRDMA_ == nullptr
+        && this->enableSanityCheck_ == nullptr && this->enableTideResource_ == nullptr && this->errorMonitoringArgs_ == nullptr && this->jobReservedMinutes_ == nullptr && this->jobReservedPolicy_ == nullptr
+        && this->modelConfig_ == nullptr && this->oversoldType_ == nullptr && this->pipelineId_ == nullptr && this->sanityCheckArgs_ == nullptr && this->shell_ == nullptr
+        && this->tags_ == nullptr && this->terminationGracePeriodSeconds_ == nullptr; };
     // advancedSettings Field Functions 
     bool hasAdvancedSettings() const { return this->advancedSettings_ != nullptr;};
     void deleteAdvancedSettings() { this->advancedSettings_ = nullptr;};
@@ -126,6 +130,15 @@ namespace Models
     void deleteCaller() { this->caller_ = nullptr;};
     inline string getCaller() const { DARABONBA_PTR_GET_DEFAULT(caller_, "") };
     inline JobSettings& setCaller(string caller) { DARABONBA_PTR_SET_VALUE(caller_, caller) };
+
+
+    // crossAccountVpcs Field Functions 
+    bool hasCrossAccountVpcs() const { return this->crossAccountVpcs_ != nullptr;};
+    void deleteCrossAccountVpcs() { this->crossAccountVpcs_ = nullptr;};
+    inline const vector<UserVpc> & getCrossAccountVpcs() const { DARABONBA_PTR_GET_CONST(crossAccountVpcs_, vector<UserVpc>) };
+    inline vector<UserVpc> getCrossAccountVpcs() { DARABONBA_PTR_GET(crossAccountVpcs_, vector<UserVpc>) };
+    inline JobSettings& setCrossAccountVpcs(const vector<UserVpc> & crossAccountVpcs) { DARABONBA_PTR_SET_VALUE(crossAccountVpcs_, crossAccountVpcs) };
+    inline JobSettings& setCrossAccountVpcs(vector<UserVpc> && crossAccountVpcs) { DARABONBA_PTR_SET_RVALUE(crossAccountVpcs_, crossAccountVpcs) };
 
 
     // dataJuicerConfig Field Functions 
@@ -291,7 +304,7 @@ namespace Models
   protected:
     // The additional advanced parameter settings.
     Darabonba::Json advancedSettings_ {};
-    // Specifies whether to mount all RDMA NICs.
+    // Specifies whether to mount all RDMA network interface controllers (NICs).
     shared_ptr<bool> allocateAllRDMADevices_ {};
     // Specifies whether to allow the job to be scheduled to nodes that are marked as unschedulable or included in the workspace blacklist. If enabled, node status checks are skipped and corresponding bypass configurations are applied.
     shared_ptr<bool> allowUnschedulableNodes_ {};
@@ -299,9 +312,11 @@ namespace Models
     shared_ptr<string> businessUserId_ {};
     // The caller.
     shared_ptr<string> caller_ {};
+    // The cross-account VPC configuration. Currently, only one VPC is allowed.
+    shared_ptr<vector<UserVpc>> crossAccountVpcs_ {};
     // The DataJuicer job configuration.
     shared_ptr<DataJuicerConfig> dataJuicerConfig_ {};
-    // Specifies whether to skip the inventory check. Valid values:
+    // Specifies whether to skip the ECS inventory check. Valid values:
     // - true
     // - false
     shared_ptr<bool> disableEcsStockCheck_ {};
@@ -317,11 +332,11 @@ namespace Models
     // - true
     // - false
     shared_ptr<bool> enableErrorMonitoringInAIMaster_ {};
-    // Specifies whether to allow job nodes to communicate with each other over SSH. The image must have SSHD built-in. This parameter takes effect only for PyTorch jobs that use self-managed computing resources. Valid values:
+    // Specifies whether to allow job nodes to communicate with each other over SSH. The image must have SSHD built in. This parameter takes effect only for PyTorch jobs that use self-managed computing resources. Valid values:
     // - true
     // - false
     shared_ptr<bool> enableIntraJobSSH_ {};
-    // Specifies whether to allow OSS append operations. Valid values:
+    // Specifies whether to allow OSS append writes. Valid values:
     // - true
     // - false
     shared_ptr<bool> enableOssAppend_ {};
@@ -333,7 +348,7 @@ namespace Models
     // - true
     // - false
     shared_ptr<bool> enableSanityCheck_ {};
-    // Specifies whether to allow the job to use tidal resources. Valid values:
+    // Specifies whether to allow the job to use tide resources. Valid values:
     // - true
     // - false
     shared_ptr<bool> enableTideResource_ {};
@@ -345,13 +360,13 @@ namespace Models
     shared_ptr<string> jobReservedPolicy_ {};
     // The output model configuration. This parameter takes effect only in joint training scenarios.
     shared_ptr<ModelConfig> modelConfig_ {};
-    // The oversold resource usage mode for the job, which can be not accepted, accepted, or only accepted.
+    // The oversold resource usage mode for the job, such as not accepted, accepted, or only accepted.
     shared_ptr<string> oversoldType_ {};
     // The pipeline ID.
     shared_ptr<string> pipelineId_ {};
     // The configuration parameters for the computing power health check.
     shared_ptr<string> sanityCheckArgs_ {};
-    // The shell used to execute job commands, such as /bin/sh or /bin/bash.
+    // The shell used to execute job commands. Valid values: /bin/sh and /bin/bash.
     shared_ptr<string> shell_ {};
     // The custom tags.
     shared_ptr<map<string, string>> tags_ {};

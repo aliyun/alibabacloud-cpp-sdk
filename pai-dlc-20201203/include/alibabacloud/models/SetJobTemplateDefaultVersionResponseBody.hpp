@@ -59,7 +59,7 @@ namespace Models
   protected:
     // The current default version number.
     shared_ptr<int32_t> defaultVersion_ {};
-    // The time the template was last modified.
+    // The modification time.
     // 
     // Use the UTC time format: yyyy-MM-ddTHH:mmZ
     shared_ptr<string> gmtModifyTime_ {};

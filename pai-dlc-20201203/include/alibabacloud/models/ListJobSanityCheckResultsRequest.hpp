@@ -39,8 +39,8 @@ namespace Models
 
   protected:
     // The sort order. Valid values:
-    // - desc: Descending order.
-    // - asc: Ascending order.
+    // - desc: descending order
+    // - asc: ascending order
     shared_ptr<string> order_ {};
   };
 

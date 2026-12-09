@@ -208,38 +208,37 @@ namespace Models
     shared_ptr<string> accessibility_ {};
     // The display name of the job.
     shared_ptr<string> displayName_ {};
-    // The hardware specifications of the public resource group. For the detailed list of specifications, see [PAI-DLC billing](https://help.aliyun.com/document_detail/171758.html).
-    // >Notice: Prices vary depending on the specifications.
+    // The hardware specifications of the public resource group. For a detailed list of specifications, access [PAI-DLC billing](https://help.aliyun.com/document_detail/171758.html).>Notice: Prices vary by specification.
     shared_ptr<string> ecsSpec_ {};
-    // The creation time (UTC).
+    // The creation time in UTC.
     shared_ptr<string> gmtCreateTime_ {};
-    // The end time (UTC).
+    // The completion time in UTC.
     shared_ptr<string> gmtFinishTime_ {};
-    // The modification time (UTC).
+    // The modification time in UTC.
     shared_ptr<string> gmtModifyTime_ {};
-    // The maximum runtime duration.
+    // The maximum runtime in minutes.
     shared_ptr<int32_t> maxRuntimeMinutes_ {};
-    // The ID of the RayHistoryServer.
+    // The ID of the Ray history server.
     shared_ptr<string> rayHistoryServerId_ {};
-    // Ray Dashboard URL。
+    // The Ray Dashboard URL.
     shared_ptr<string> rayHistoryServerUrl_ {};
     // The status detail code.
     shared_ptr<string> reasonCode_ {};
     // The status details.
     shared_ptr<string> reasonMessage_ {};
-    // The ID of the resource group in which the job runs.
+    // The ID of the resource group where the job runs.
     shared_ptr<string> resourceId_ {};
-    // The name of the resource in which the job runs.
+    // The name of the resource where the job runs.
     shared_ptr<string> resourceName_ {};
     // The status.
     shared_ptr<string> status_ {};
-    // The storage path of Ray logs.
+    // The storage path for Ray logs.
     shared_ptr<string> storagePath_ {};
-    // The tenant ID.
+    // The ID of the tenant.
     shared_ptr<string> tenantId_ {};
-    // The user ID used to filter results.
+    // The ID of the user to which the job belongs.
     shared_ptr<string> userId_ {};
-    // The username used to filter results.
+    // The username of the user to which the job belongs.
     shared_ptr<string> username_ {};
     // The ID of the workspace to which the job belongs.
     shared_ptr<string> workspaceId_ {};

@@ -63,9 +63,9 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The list and details of TensorBoard instances.
+    // The Tensorboard list and details.
     shared_ptr<vector<Tensorboard>> tensorboards_ {};
-    // The total number of data sources that meet the filter conditions.
+    // The total number of data sources that meet the conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

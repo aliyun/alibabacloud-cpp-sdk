@@ -11,6 +11,7 @@
 #include <alibabacloud/models/JobSpec.hpp>
 #include <alibabacloud/models/JobSettings.hpp>
 #include <alibabacloud/models/StatusTransitionItem.hpp>
+#include <alibabacloud/models/UpdateJobContext.hpp>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -67,6 +68,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(TenantId, tenantId_);
       DARABONBA_PTR_TO_JSON(ThirdpartyLibDir, thirdpartyLibDir_);
       DARABONBA_PTR_TO_JSON(ThirdpartyLibs, thirdpartyLibs_);
+      DARABONBA_PTR_TO_JSON(UpdateJobContext, updateJobContext_);
       DARABONBA_PTR_TO_JSON(UserCommand, userCommand_);
       DARABONBA_PTR_TO_JSON(UserId, userId_);
       DARABONBA_PTR_TO_JSON(UserVpc, userVpc_);
@@ -120,6 +122,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(TenantId, tenantId_);
       DARABONBA_PTR_FROM_JSON(ThirdpartyLibDir, thirdpartyLibDir_);
       DARABONBA_PTR_FROM_JSON(ThirdpartyLibs, thirdpartyLibs_);
+      DARABONBA_PTR_FROM_JSON(UpdateJobContext, updateJobContext_);
       DARABONBA_PTR_FROM_JSON(UserCommand, userCommand_);
       DARABONBA_PTR_FROM_JSON(UserId, userId_);
       DARABONBA_PTR_FROM_JSON(UserVpc, userVpc_);
@@ -205,10 +208,9 @@ namespace Models
 
 
     protected:
-      // The default routing. This parameter is valid only for general computing resources. Valid values:
-      // 
-      // eth0: uses the default network interface controller (NIC) to access external networks through the public gateway.
-      // eth1: uses the user elastic network interfaces (ENIs) to access external networks through the private gateway.
+      // The default route. This parameter is valid only for general compute resources. Valid values:
+      // - eth0: uses the default network interface controller (NIC) to access the external network through the public gateway.
+      // - eth1: uses user elastic network interfaces (ENIs) to access the external network through the private gateway.
       shared_ptr<string> defaultRoute_ {};
       // The extended CIDR block. Example: 192.168.0.1/24.
       shared_ptr<vector<string>> extendedCidrs_ {};
@@ -461,7 +463,7 @@ namespace Models
       shared_ptr<int64_t> jobRestartCount_ {};
       // The occurrence phase.
       shared_ptr<string> occurPhase_ {};
-      // The occurrence time.
+      // The time when the event occurred.
       shared_ptr<string> occurTime_ {};
       // The reason.
       shared_ptr<string> reason_ {};
@@ -692,15 +694,15 @@ namespace Models
         shared_ptr<vector<PodNetworkInterface>> podIps_ {};
         // The Pod UID.
         shared_ptr<string> podUid_ {};
-        // The resource type of the pod.
+        // The resource usage type of the pod.
         shared_ptr<string> resourceType_ {};
-        // The pod status.
+        // The status of the pod.
         shared_ptr<string> status_ {};
         // The sub-status of the pod, such as the preemption status. Valid values:
         // - Normal
         // - Evicted
         shared_ptr<string> subStatus_ {};
-        // The pod type.
+        // The type of the pod.
         shared_ptr<string> type_ {};
         // The list of supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.
         shared_ptr<string> supportedProfilingTypes_ {};
@@ -834,15 +836,15 @@ namespace Models
       shared_ptr<string> ip_ {};
       // The name of the node.
       shared_ptr<string> nodeName_ {};
-      // The pod ID. You can use this ID to call the GetPodLogs and GetPodEvents operations to obtain detailed logs and events of the pod.
+      // The ID of the pod. You can use this ID to call the GetPodLogs and GetPodEvents operations to obtain the detailed logs and events of the pod.
       shared_ptr<string> podId_ {};
       // The IP addresses of the pod.
       shared_ptr<vector<PodNetworkInterface>> podIps_ {};
       // The Pod UID.
       shared_ptr<string> podUid_ {};
-      // The resource type of the pod.
+      // The resource usage type of the pod.
       shared_ptr<string> resourceType_ {};
-      // The pod status. Valid values:
+      // The status of the pod. Valid values:
       // 
       // - Pending
       // - Running
@@ -854,7 +856,7 @@ namespace Models
       // - Normal
       // - Evicted
       shared_ptr<string> subStatus_ {};
-      // The pod type, which corresponds to a JobSpec in the JobSpecs parameter of the CreateJob operation.
+      // The type of the pod, which corresponds to a JobSpec in the JobSpecs parameter of the CreateJob operation.
       shared_ptr<string> type_ {};
       // The list of supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.
       shared_ptr<string> supportedProfilingTypes_ {};
@@ -907,11 +909,11 @@ namespace Models
 
 
     protected:
-      // The data source ID.
+      // The ID of the data source.
       shared_ptr<string> dataSourceId_ {};
-      // The local mount path. This parameter is optional. Default value: empty (indicating that the mount path in the data source is used).
+      // The local mount path. This parameter is optional. Default value: empty, which indicates that the mount path in the data source is used.
       shared_ptr<string> mountPath_ {};
-      // The data source path.
+      // The URI of the data source.
       shared_ptr<string> uri_ {};
     };
 
@@ -966,7 +968,7 @@ namespace Models
       shared_ptr<string> key_ {};
       // The value of the environment variable.
       shared_ptr<string> value_ {};
-      // The visibility of the environment variable. A value of public indicates that the variable is public, and a value of private indicates that the variable is private.
+      // The visibility of the environment variable. A value of public indicates public visibility, and a value of private indicates private visibility.
       shared_ptr<string> visible_ {};
     };
 
@@ -1028,9 +1030,9 @@ namespace Models
     protected:
       // The code branch.
       shared_ptr<string> branch_ {};
-      // The code source ID.
+      // The ID of the code source.
       shared_ptr<string> codeSourceId_ {};
-      // The code commit ID.
+      // The commit ID of the code.
       shared_ptr<string> commit_ {};
       // The local mount path.
       shared_ptr<string> mountPath_ {};
@@ -1045,8 +1047,9 @@ namespace Models
         && this->reasonMessage_ == nullptr && this->requestCPU_ == nullptr && this->requestGPU_ == nullptr && this->requestId_ == nullptr && this->requestMemory_ == nullptr
         && this->resourceId_ == nullptr && this->resourceLevel_ == nullptr && this->resourceType_ == nullptr && this->restartRecord_ == nullptr && this->restartTimes_ == nullptr
         && this->roleSystemEnvs_ == nullptr && this->schedulingStrategy_ == nullptr && this->settings_ == nullptr && this->status_ == nullptr && this->statusHistory_ == nullptr
-        && this->subStatus_ == nullptr && this->tenantId_ == nullptr && this->thirdpartyLibDir_ == nullptr && this->thirdpartyLibs_ == nullptr && this->userCommand_ == nullptr
-        && this->userId_ == nullptr && this->userVpc_ == nullptr && this->workspaceId_ == nullptr && this->workspaceName_ == nullptr && this->supportedProfilingTypes_ == nullptr; };
+        && this->subStatus_ == nullptr && this->tenantId_ == nullptr && this->thirdpartyLibDir_ == nullptr && this->thirdpartyLibs_ == nullptr && this->updateJobContext_ == nullptr
+        && this->userCommand_ == nullptr && this->userId_ == nullptr && this->userVpc_ == nullptr && this->workspaceId_ == nullptr && this->workspaceName_ == nullptr
+        && this->supportedProfilingTypes_ == nullptr; };
     // accessibility Field Functions 
     bool hasAccessibility() const { return this->accessibility_ != nullptr;};
     void deleteAccessibility() { this->accessibility_ = nullptr;};
@@ -1390,6 +1393,15 @@ namespace Models
     inline GetJobResponseBody& setThirdpartyLibs(vector<string> && thirdpartyLibs) { DARABONBA_PTR_SET_RVALUE(thirdpartyLibs_, thirdpartyLibs) };
 
 
+    // updateJobContext Field Functions 
+    bool hasUpdateJobContext() const { return this->updateJobContext_ != nullptr;};
+    void deleteUpdateJobContext() { this->updateJobContext_ = nullptr;};
+    inline const UpdateJobContext & getUpdateJobContext() const { DARABONBA_PTR_GET_CONST(updateJobContext_, UpdateJobContext) };
+    inline UpdateJobContext getUpdateJobContext() { DARABONBA_PTR_GET(updateJobContext_, UpdateJobContext) };
+    inline GetJobResponseBody& setUpdateJobContext(const UpdateJobContext & updateJobContext) { DARABONBA_PTR_SET_VALUE(updateJobContext_, updateJobContext) };
+    inline GetJobResponseBody& setUpdateJobContext(UpdateJobContext && updateJobContext) { DARABONBA_PTR_SET_RVALUE(updateJobContext_, updateJobContext) };
+
+
     // userCommand Field Functions 
     bool hasUserCommand() const { return this->userCommand_ != nullptr;};
     void deleteUserCommand() { this->userCommand_ = nullptr;};
@@ -1436,10 +1448,10 @@ namespace Models
 
   protected:
     // The visibility of the job. Valid values:
-    // - PUBLIC: Visible to all users in the workspace.
-    // - PRIVATE: Visible only to you and administrators in the workspace. Default value: PRIVATE.
+    // - PUBLIC: Visible to all users in this workspace.
+    // - PRIVATE: Visible only to you and administrators in this workspace. This is the default value.
     shared_ptr<string> accessibility_ {};
-    // The cluster ID.
+    // The ID of the cluster.
     shared_ptr<string> clusterId_ {};
     // The code source.
     shared_ptr<GetJobResponseBody::CodeSource> codeSource_ {};
@@ -1455,25 +1467,25 @@ namespace Models
     shared_ptr<string> displayName_ {};
     // The duration of the job, in seconds.
     shared_ptr<int64_t> duration_ {};
-    // The elastic parameters for the job.
+    // The parameters for the elastic job.
     shared_ptr<JobElasticSpec> elasticSpec_ {};
-    // Indicates whether the debugger task is enabled.
+    // Specifies whether the debugger task is enabled.
     shared_ptr<bool> enabledDebugger_ {};
     // The environment variable configurations.
     shared_ptr<map<string, string>> envs_ {};
-    // The time when the job was created (UTC).
+    // The time when the job was created. The time is displayed in UTC.
     shared_ptr<string> gmtCreateTime_ {};
     // The time when the job failed (UTC).
     shared_ptr<string> gmtFailedTime_ {};
-    // The job end time in UTC.
+    // The end time of the job in UTC.
     shared_ptr<string> gmtFinishTime_ {};
-    // The time when the job started running (UTC).
+    // The time when the job started to run. The time is displayed in UTC.
     shared_ptr<string> gmtRunningTime_ {};
-    // The time when the job was stopped (UTC).
+    // The time when the job was stopped. The time is displayed in UTC.
     shared_ptr<string> gmtStoppedTime_ {};
-    // The time when the job was submitted to the cluster (UTC).
+    // The time when the job was submitted to the cluster. The time is displayed in UTC.
     shared_ptr<string> gmtSubmittedTime_ {};
-    // The time when the job ended normally (UTC).
+    // The time when the job ended normally. The time is displayed in UTC.
     shared_ptr<string> gmtSuccessedTime_ {};
     // The job ID.
     shared_ptr<string> jobId_ {};
@@ -1481,23 +1493,23 @@ namespace Models
     shared_ptr<vector<JobReplicaStatus>> jobReplicaStatuses_ {};
     // The node configurations in the job. For more information, see **JobSpecs** in the CreateJob API.
     shared_ptr<vector<JobSpec>> jobSpecs_ {};
-    // The job type. This is specified by the JobType parameter in the [CreateJob](https://help.aliyun.com/document_detail/459672.html) API.
+    // The job type. It is specified by the JobType parameter in the [CreateJob](https://help.aliyun.com/document_detail/459672.html) API.
     shared_ptr<string> jobType_ {};
     // All pods that run the job.
     shared_ptr<vector<GetJobResponseBody::Pods>> pods_ {};
     // The priority of the job. Valid values: 1 to 9.
     shared_ptr<int32_t> priority_ {};
-    // The reason code, which classifies the sub-status under the current status.
+    // The reason code, which categorizes the sub-status under the current status.
     shared_ptr<string> reasonCode_ {};
     // The detailed description of the status.
     shared_ptr<string> reasonMessage_ {};
-    // The amount of CPU resources required by the job.
+    // The amount of CPU resources requested by the job.
     shared_ptr<int32_t> requestCPU_ {};
-    // The amount of GPU resources required by the job.
+    // The amount of GPU resources requested by the job.
     shared_ptr<double> requestGPU_ {};
-    // The request ID, which is used for troubleshooting and diagnostics.
+    // The ID of the request, which is used for troubleshooting and support.
     shared_ptr<string> requestId_ {};
-    // The amount of memory resources required by the job.
+    // The amount of memory resources requested by the job.
     shared_ptr<double> requestMemory_ {};
     // The ID of the resource group where the job runs.
     shared_ptr<string> resourceId_ {};
@@ -1518,7 +1530,7 @@ namespace Models
     // The running status of the job. Valid values:
     // - Creating
     // - Queuing
-    // - Bidding (currently only for Lingjun spot jobs)
+    // - Bidding (currently applicable only to Lingjun spot jobs)
     // - EnvPreparing
     // - SanityChecking
     // - Running
@@ -1534,12 +1546,14 @@ namespace Models
     shared_ptr<vector<StatusTransitionItem>> statusHistory_ {};
     // The sub-status of the job, such as the preemption retry status.
     shared_ptr<string> subStatus_ {};
-    // The tenant ID.
+    // The ID of the tenant.
     shared_ptr<string> tenantId_ {};
-    // The folder where the third-party library file (requirements.txt) is located.
+    // The directory where the requirements.txt file is located.
     shared_ptr<string> thirdpartyLibDir_ {};
     // The list of third-party Python libraries to be installed.
     shared_ptr<vector<string>> thirdpartyLibs_ {};
+    // The UpdateJob asynchronous operation record.
+    shared_ptr<UpdateJobContext> updateJobContext_ {};
     // The startup command for each node.
     shared_ptr<string> userCommand_ {};
     // The Alibaba Cloud UID of the user who submitted the job.

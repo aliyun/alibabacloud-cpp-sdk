@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The version number to set as the default.
+    // The target version number.
     // 
     // This parameter is required.
     shared_ptr<int32_t> version_ {};

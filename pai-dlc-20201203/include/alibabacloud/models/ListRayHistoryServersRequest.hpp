@@ -186,31 +186,31 @@ namespace Models
 
 
   protected:
-    // The display name of the node.
+    // The display name of the job.
     shared_ptr<string> displayName_ {};
-    // The end time of the query range. The node creation time is used for filtering.
+    // The end time of the query interval. The creation time of the job is used for filtering.
     shared_ptr<string> endTime_ {};
     // The ID prefix.
     shared_ptr<string> idPrefix_ {};
-    // Filters results by the time after which the resource was last modified.
+    // The modification time used for filtering.
     shared_ptr<string> modifiedAfter_ {};
     // The sort order. Valid values:
     // - desc: descending order
     // - asc: ascending order
     shared_ptr<string> order_ {};
-    // The page number for a paging query. Paging starts from page 1.
+    // The page number for a paging query. Pages start from 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of RayHistoryServers to return per page in a paging query.
+    // The number of RayHistoryServer resources to return on each page in a paging query.
     shared_ptr<int32_t> pageSize_ {};
-    // The payment method. Valid values:
+    // The billing method. Valid values:
     // - PrePaid
     // - PostPaid
     shared_ptr<string> paymentType_ {};
-    // The resource group ID. To query the ID of a dedicated resource group, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
+    // The resource group ID. For more information about how to query the ID of a dedicated resource group, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
     shared_ptr<string> resourceId_ {};
-    // Specifies whether to return only the RayHistoryServers created by the current user.
+    // Specifies whether to return only the RayHistoryServer resources created by the current logon user.
     shared_ptr<bool> showOwn_ {};
-    // The field by which to sort the results. Valid values:
+    // The field by which to sort the returned results. Valid values:
     // - DisplayName
     // - GmtCreateTime
     // - UserId
@@ -222,18 +222,18 @@ namespace Models
     shared_ptr<string> startTime_ {};
     // The status of the RayHistoryServer. Valid values:
     // - Creating: The RayHistoryServer is being created.
-    // - Queuing: The RayHistoryServer is queuing.
+    // - Queuing: The RayHistoryServer is in the queue.
     // - Running: The RayHistoryServer is running.
     // - Stopped: The RayHistoryServer is stopped.
-    // - Failed: The RayHistoryServer has failed.
+    // - Failed: The RayHistoryServer failed.
     shared_ptr<string> status_ {};
     // The storage path for Ray logs.
     shared_ptr<string> storagePath_ {};
-    // Filters results by user ID.
+    // The user ID used for filtering.
     shared_ptr<string> userIdForFilter_ {};
-    // Filters results by username.
+    // The username used for filtering.
     shared_ptr<string> username_ {};
-    // The workspace ID. <props="china">To obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
+    // The workspace ID. <props="china">For information about how to obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
     shared_ptr<string> workspaceId_ {};
   };
 

@@ -163,11 +163,11 @@ namespace Models
     // 
     // Use the UTC time format: yyyy-MM-ddTHH:mmZ
     shared_ptr<string> gmtModifyTime_ {};
-    // The most recent time when a node was successfully created by using this template. This parameter is not returned if you create a template that has not been used.
+    // The time when the template was last used.
     // 
     // Use the UTC time format: yyyy-MM-ddTHH:mmZ
     shared_ptr<string> lastUsedTime_ {};
-    // The custom key-value pair metadata defined by the user.
+    // The user-defined key-value pair metadata.
     Darabonba::Json metadata_ {};
     // The ID of the request, which is used for diagnostics and troubleshooting.
     shared_ptr<string> requestId_ {};
@@ -179,7 +179,7 @@ namespace Models
     shared_ptr<string> tenantId_ {};
     // The ID of the user who created the template.
     shared_ptr<string> userId_ {};
-    // The version number of the currently returned version.
+    // The version number returned in the current response.
     shared_ptr<int32_t> version_ {};
     // The ID of the workspace to which the template belongs.
     shared_ptr<string> workspaceId_ {};

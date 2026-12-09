@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_UPDATEJOBREQUEST_HPP_
 #define ALIBABACLOUD_MODELS_UPDATEJOBREQUEST_HPP_
 #include <darabonba/Core.hpp>
+#include <alibabacloud/models/HotReplaceSpec.hpp>
 #include <vector>
 #include <alibabacloud/models/JobSpec.hpp>
 using namespace std;
@@ -17,6 +18,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const UpdateJobRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Accessibility, accessibility_);
       DARABONBA_PTR_TO_JSON(Description, description_);
+      DARABONBA_PTR_TO_JSON(HotReplaceSpec, hotReplaceSpec_);
       DARABONBA_PTR_TO_JSON(JobSpecs, jobSpecs_);
       DARABONBA_PTR_TO_JSON(Priority, priority_);
       DARABONBA_PTR_TO_JSON(UserCommand, userCommand_);
@@ -24,6 +26,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, UpdateJobRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Accessibility, accessibility_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
+      DARABONBA_PTR_FROM_JSON(HotReplaceSpec, hotReplaceSpec_);
       DARABONBA_PTR_FROM_JSON(JobSpecs, jobSpecs_);
       DARABONBA_PTR_FROM_JSON(Priority, priority_);
       DARABONBA_PTR_FROM_JSON(UserCommand, userCommand_);
@@ -40,7 +43,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->accessibility_ == nullptr
-        && this->description_ == nullptr && this->jobSpecs_ == nullptr && this->priority_ == nullptr && this->userCommand_ == nullptr; };
+        && this->description_ == nullptr && this->hotReplaceSpec_ == nullptr && this->jobSpecs_ == nullptr && this->priority_ == nullptr && this->userCommand_ == nullptr; };
     // accessibility Field Functions 
     bool hasAccessibility() const { return this->accessibility_ != nullptr;};
     void deleteAccessibility() { this->accessibility_ = nullptr;};
@@ -53,6 +56,15 @@ namespace Models
     void deleteDescription() { this->description_ = nullptr;};
     inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
     inline UpdateJobRequest& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
+    // hotReplaceSpec Field Functions 
+    bool hasHotReplaceSpec() const { return this->hotReplaceSpec_ != nullptr;};
+    void deleteHotReplaceSpec() { this->hotReplaceSpec_ = nullptr;};
+    inline const HotReplaceSpec & getHotReplaceSpec() const { DARABONBA_PTR_GET_CONST(hotReplaceSpec_, HotReplaceSpec) };
+    inline HotReplaceSpec getHotReplaceSpec() { DARABONBA_PTR_GET(hotReplaceSpec_, HotReplaceSpec) };
+    inline UpdateJobRequest& setHotReplaceSpec(const HotReplaceSpec & hotReplaceSpec) { DARABONBA_PTR_SET_VALUE(hotReplaceSpec_, hotReplaceSpec) };
+    inline UpdateJobRequest& setHotReplaceSpec(HotReplaceSpec && hotReplaceSpec) { DARABONBA_PTR_SET_RVALUE(hotReplaceSpec_, hotReplaceSpec) };
 
 
     // jobSpecs Field Functions 
@@ -79,16 +91,18 @@ namespace Models
 
 
   protected:
-    // The visibility of the job can only be increased, not decreased. Valid values:
+    // The visibility of the job. You can only increase the visibility scope, but cannot decrease it. Valid values:
     // - PUBLIC: The job is visible to all users in the workspace.
     shared_ptr<string> accessibility_ {};
     // The description of the job.
     shared_ptr<string> description_ {};
+    // The hot replacement configuration.
+    shared_ptr<HotReplaceSpec> hotReplaceSpec_ {};
     // The job specifications.
     shared_ptr<vector<JobSpec>> jobSpecs_ {};
     // The priority of the job. Valid values: 1 to 9.
-    // - 1: The lowest priority.
-    // - 9: The highest priority.
+    // - 1: lowest priority.
+    // - 9: highest priority.
     shared_ptr<int32_t> priority_ {};
     // The user command.
     shared_ptr<string> userCommand_ {};

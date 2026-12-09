@@ -279,7 +279,7 @@ namespace Models
 
 
     protected:
-      // The datasource config ID.
+      // The ID of the datasource config.
       shared_ptr<string> dataSourceId_ {};
       // The local mount path of the data source.
       shared_ptr<string> mountPath_ {};
@@ -341,11 +341,11 @@ namespace Models
 
 
     protected:
-      // The code repository branch.
+      // The branch of the code repository.
       shared_ptr<string> branch_ {};
-      // The code source configuration ID.
+      // The ID of the code source configuration.
       shared_ptr<string> codeSourceId_ {};
-      // The commit ID of the code repository used by this job.
+      // The commit ID of the code repository used by the job.
       shared_ptr<string> commit_ {};
       // The local mount path of the code.
       shared_ptr<string> mountPath_ {};
@@ -832,49 +832,49 @@ namespace Models
     shared_ptr<string> accessibility_ {};
     // The cluster ID.
     shared_ptr<string> clusterId_ {};
-    // The code source configuration used by this job.
+    // The code source configuration used by the job.
     shared_ptr<JobItem::CodeSource> codeSource_ {};
     // The access credential configuration associated with the job.
     shared_ptr<CredentialConfig> credentialConfig_ {};
-    // The list of all datasource configs used by this job.
+    // The list of all datasource configs used by the job.
     shared_ptr<vector<JobItem::DataSources>> dataSources_ {};
     // The job name.
     shared_ptr<string> displayName_ {};
-    // The job duration in seconds.
+    // The runtime of the job, in seconds.
     shared_ptr<int64_t> duration_ {};
-    // The elastic job parameters.
+    // The parameters for the elastic job.
     shared_ptr<JobElasticSpec> elasticSpec_ {};
-    // Specifies whether the preemptible job is enabled.
+    // Specifies whether the preemptible job feature is enabled.
     shared_ptr<bool> enablePreemptibleJob_ {};
     // Specifies whether debugger analysis is enabled.
     shared_ptr<bool> enabledDebugger_ {};
-    // The environment variables injected during job execution.
+    // The environment variables injected when the job runs.
     shared_ptr<map<string, string>> envs_ {};
-    // The job creation time in UTC format.
+    // The time when the job was created, in UTC format.
     shared_ptr<string> gmtCreateTime_ {};
-    // The job failure time in UTC.
+    // The time when the job failed (UTC).
     shared_ptr<string> gmtFailedTime_ {};
-    // The job end time in UTC.
+    // The time when the job was completed (UTC).
     shared_ptr<string> gmtFinishTime_ {};
-    // The job modification time in UTC.
+    // The time when the job was modified (UTC).
     shared_ptr<string> gmtModifiedTime_ {};
-    // The job start time in UTC.
+    // The time when the job started running, in UTC format.
     shared_ptr<string> gmtRunningTime_ {};
-    // The job stop time in UTC.
+    // The time when the job was stopped (UTC).
     shared_ptr<string> gmtStoppedTime_ {};
-    // The job submission time in UTC.
+    // The time when the job was submitted, in UTC format.
     shared_ptr<string> gmtSubmittedTime_ {};
-    // The job success time in UTC.
+    // The time when the job was successfully completed, in UTC format.
     shared_ptr<string> gmtSuccessedTime_ {};
     // Specifies whether the job is deleted.
     shared_ptr<bool> isDeleted_ {};
     // The job ID.
     shared_ptr<string> jobId_ {};
-    // The maximum job running time.
+    // The maximum runtime of the job.
     shared_ptr<int64_t> jobMaxRunningTimeMinutes_ {};
-    // The list of replica running statuses for each task role.
+    // The running statuses of replicas for each job role.
     shared_ptr<vector<JobReplicaStatus>> jobReplicaStatuses_ {};
-    // The node configuration during job execution.
+    // The node configurations when the job runs.
     shared_ptr<vector<JobSpec>> jobSpecs_ {};
     // The job type. Valid values:
     // - TFJob
@@ -892,14 +892,14 @@ namespace Models
     shared_ptr<vector<string>> nodeNames_ {};
     // The pods.
     shared_ptr<vector<PodItem>> pods_ {};
-    // The job priority.
+    // The priority of the job.
     shared_ptr<int32_t> priority_ {};
-    // The reason code for the current job status. Valid values:
+    // The reason code for the current status of the job. Valid values:
     // - InvalidParameter
     // - JobSucceeded
     // - JobStoppedByUser
     shared_ptr<string> reasonCode_ {};
-    // The detailed description of the reason for the current job status.
+    // The detailed description of the reason for the current status of the job.
     shared_ptr<string> reasonMessage_ {};
     // The requested CPU resources.
     shared_ptr<int64_t> requestCPU_ {};
@@ -913,15 +913,15 @@ namespace Models
     shared_ptr<string> resourceLevel_ {};
     // The name of the resource where the job runs.
     shared_ptr<string> resourceName_ {};
-    // The name of the resource.
+    // The name of the resource quota.
     shared_ptr<string> resourceQuotaName_ {};
-    // The resource type, such as ECS, Lingjun, or ACS.
+    // The type of the resource. Valid values include ECS, Lingjun, and ACS.
     shared_ptr<string> resourceType_ {};
-    // The number of times the job is restarted.
+    // The number of times the job has been restarted.
     shared_ptr<string> restartTimes_ {};
-    // The number of retries configured for the node.
+    // The configured number of retries for the job.
     shared_ptr<int32_t> retryCount_ {};
-    // The scheduling strategy of the node.
+    // The scheduling strategy of the job.
     shared_ptr<string> schedulingStrategy_ {};
     // The additional parameters of the job.
     shared_ptr<JobSettings> settings_ {};
@@ -931,21 +931,21 @@ namespace Models
     shared_ptr<string> status_ {};
     // The status transition information of the job.
     shared_ptr<vector<StatusTransitionItem>> statusHistory_ {};
-    // The substatus of the job, such as the preemptible retry status.
+    // The substatus of the job, such as the preemption retry status.
     shared_ptr<string> subStatus_ {};
-    // The system environment variable configuration.
+    // The system environment variables.
     shared_ptr<map<string, string>> systemEnvs_ {};
-    // The ID of the node template used to create the node.
+    // The ID of the job template used to create the job.
     shared_ptr<string> templateId_ {};
-    // The name of the node template used to create the node.
+    // The name of the job template used to create the job.
     shared_ptr<string> templateName_ {};
     // The tenant ID.
     shared_ptr<string> tenantId_ {};
-    // The directory where the third-party library file requirements.txt is located.
+    // The directory where the requirements.txt file for third-party libraries is located.
     shared_ptr<string> thirdpartyLibDir_ {};
     // The list of third-party Python libraries installed before the job runs.
     shared_ptr<vector<string>> thirdpartyLibs_ {};
-    // Specifies whether the job uses idle resources.
+    // Specifies whether the job uses oversold resources.
     shared_ptr<bool> useOversoldResource_ {};
     // The startup command run by each node of the job.
     shared_ptr<string> userCommand_ {};

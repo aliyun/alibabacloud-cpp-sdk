@@ -125,25 +125,25 @@ namespace Models
 
 
   protected:
-    // The total number of consumed samples in incomplete buffers.
+    // The total number of consumed samples in unfinished buffers.
     shared_ptr<int32_t> consumed_ {};
     // The buffer details split by tag.
     shared_ptr<vector<RLProgressBufferDetail>> detail_ {};
-    // The estimated number of remaining seconds to fill the buffer.
+    // The estimated number of seconds remaining to fill the buffer.
     shared_ptr<int64_t> etaSec_ {};
     // The fill rate in entries per minute, estimated by using the rollout completion rate as a proxy.
     shared_ptr<double> fillRatePerMin_ {};
-    // The total number of finished samples in incomplete buffers.
+    // The total number of finished samples in unfinished buffers.
     shared_ptr<int32_t> finished_ {};
-    // The readiness percentage, which is the ratio of Ready to Target.
+    // The completion percentage of the finished count relative to the target count, up to 100%. Provided when the target count is greater than 0. This value does not represent the proportion of currently available samples indicated by the ready count.
     shared_ptr<double> pct_ {};
-    // The total number of ready samples in incomplete buffers.
+    // The total number of ready samples in unfinished buffers.
     shared_ptr<int32_t> ready_ {};
-    // The total number of target samples in incomplete buffers.
+    // The total number of target samples in unfinished buffers.
     shared_ptr<int32_t> target_ {};
     // The configured training batch size.
     shared_ptr<int32_t> trainBatchSize_ {};
-    // Indicates whether Consumed is greater than 0, which means the batch has been fetched and the trainer is updating.
+    // The training indicator. A consumed count greater than 0 indicates that batches have been retrieved and the trainer is updating.
     shared_ptr<bool> training_ {};
   };
 

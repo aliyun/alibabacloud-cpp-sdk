@@ -156,11 +156,11 @@ namespace Models
     protected:
       // The default routing. Valid values:
       // - eth0: uses the default network interface controller (NIC) to access external networks through the public gateway.
-      // - eth1: uses the user elastic network interface (ENI) to access external networks through the private gateway. For more information about the configuration method, see [Configure a DSW instance to access the Internet through a dedicated public gateway](https://help.aliyun.com/document_detail/2525343.html).
+      // - eth1: uses elastic network interfaces (ENIs) to access external networks through the private gateway. For more information about the configuration method, see [Configure a DSW instance to access the Internet through a dedicated public gateway](https://help.aliyun.com/document_detail/2525343.html).
       shared_ptr<string> defaultRoute_ {};
       // The extended CIDR blocks.
-      // - If the vSwitch ID is empty, this parameter is optional and the system automatically obtains all CIDR blocks under the VPC.
-      // - If the vSwitch ID is not empty, this parameter is required. We recommend that you specify all CIDR blocks under the VPC.
+      // - If the vSwitch ID is empty, this parameter is optional and the system automatically retrieves all CIDR blocks under the VPC.
+      // - If the vSwitch ID is not empty, this parameter is required. Specify all CIDR blocks under the VPC.
       shared_ptr<vector<string>> extendedCIDRs_ {};
       // The ID of the user security group.
       shared_ptr<string> securityGroupId_ {};
@@ -287,21 +287,21 @@ namespace Models
       shared_ptr<string> accessPointId_ {};
       // The ID of the data source. <props="china">For more information about how to view the data source ID, see [ListDatasets](https://help.aliyun.com/document_detail/457222.html).
       shared_ptr<string> dataSourceId_ {};
-      // The version of the dataset.
+      // The dataset version.
       shared_ptr<string> dataSourceVersion_ {};
-      // Specifies whether to enable the cache service for the data source. This parameter takes effect only when the cluster supports it and a resource group is configured.
+      // Specifies whether to enable the cache service for this data source. This parameter takes effect only when the cluster supports it and a resource group is configured.
       shared_ptr<bool> enableCache_ {};
       // The permissions when the dataset is mounted. Valid values:
       // - RO: read-only mount.
-      // - RW: read-write mount.
+      // - RW: read/write mount.
       shared_ptr<string> mountAccess_ {};
-      // The path to be mounted for the job. This parameter is optional. By default, the mount path in the data source is used.
+      // The path to be mounted for this job. This parameter is optional. By default, the mount path in the data source is used.
       shared_ptr<string> mountPath_ {};
-      // The mount property of the custom dataset. Currently, only OSS is supported.
+      // The custom dataset mount property. Currently, only OSS is supported.
       shared_ptr<string> options_ {};
-      // The ARN of the data source role. This parameter is required when OSS and CPFS access point authentication are enabled.
+      // The ARN of the data source role. This parameter is required when OSS and CPFS access point authentication is enabled.
       shared_ptr<string> roleArn_ {};
-      // The role chain, which is a JSON-formatted string. Example: [{"roleType":"service","roleArn":"acs:ram::Cloud service resource account UID:role/xxxtodlcrole","assumeRoleFor":"Cloud service resource account UID"},{"roleType":"user","roleArn":"acs:ram::Cloud service account UID:role/roletoassumecustomerrole"},{"roleType":"service","roleArn":"acs:ram::End user UID:role/use-bmcpfs-access-ap-role","assumeRoleFor":"End user UID"}]
+      // The role chain, which is a JSON-formatted string. Example: [{"roleType":"service","roleArn":"acs:ram::cloud product resource account UID:role/xxxtodlcrole","assumeRoleFor":"cloud product resource account UID"},{"roleType":"user","roleArn":"acs:ram::cloud product service account UID:role/roletoassumecustomerrole"},{"roleType":"service","roleArn":"acs:ram::end user UID:role/use-bmcpfs-access-ap-role","assumeRoleFor":"end user UID"}]
       shared_ptr<string> roleChain_ {};
       // The path of the data source.
       shared_ptr<string> uri_ {};
@@ -358,7 +358,7 @@ namespace Models
       shared_ptr<string> key_ {};
       // The value of the environment variable.
       shared_ptr<string> value_ {};
-      // The visibility of the environment variable. Valid values: public and private.
+      // The visibility of the environment variable. A value of public indicates that the variable is public, and a value of private indicates that the variable is private.
       shared_ptr<string> visible_ {};
     };
 
@@ -427,15 +427,15 @@ namespace Models
 
 
     protected:
-      // The branch of the referenced code repository when the job runs. This parameter is optional. By default, the branch configured in the code source is used.
+      // The branch of the code repository referenced when this job runs. This parameter is optional. By default, the branch configured in the code source is used.
       shared_ptr<string> branch_ {};
       // The ID of the code source. <props="china">For more information about how to obtain the code source ID, see [ListCodeSources](https://help.aliyun.com/document_detail/459922.html).
       shared_ptr<string> codeSourceId_ {};
-      // The commit ID of the code to be downloaded for the job. This parameter is optional. By default, the commit ID configured in the code source is used.
+      // The commit ID of the code to be downloaded for this job. This parameter is optional. By default, the commit ID configured in the code source is used.
       shared_ptr<string> commit_ {};
-      // Specifies whether the mount path configured in access code source is a shared cloud storage path. If this parameter is set to true, code clone optimization is enabled in the background. In multi-node job scenarios, the clone operation is performed on only one node, and other nodes can directly access access code through the shared cloud storage path.
+      // Specifies whether the MountPath configured in access code source is a shared cloud storage path. If this parameter is set to true, the system enables code clone optimization. In multi-node job scenarios, the clone operation is performed on only one node, and other nodes can directly access access code through the shared cloud storage path.
       shared_ptr<bool> isSharedMountPath_ {};
-      // The path to be mounted for the job. This parameter is optional. By default, the mount path configured in the code source is used.
+      // The path to be mounted for this job. This parameter is optional. By default, the mount path configured in the code source is used.
       shared_ptr<string> mountPath_ {};
     };
 
@@ -660,20 +660,20 @@ namespace Models
     // - PUBLIC: Visible to all users in the workspace.
     // - PRIVATE: Visible only to you and administrators in the workspace.
     shared_ptr<string> accessibility_ {};
-    // The code source used by the job. Before the nodes of the job start, DLC automatically downloads the code configured in the code source and mounts it to the local directory of the container.
+    // The code source used by this job. Before the nodes of the job start, DLC automatically downloads the code configured in the code source and mounts it to the local directory of the container.
     shared_ptr<CreateJobRequest::CodeSource> codeSource_ {};
     // The access credential configuration.
     shared_ptr<CredentialConfig> credentialConfig_ {};
     // The list of custom environment variables.
     shared_ptr<vector<CreateJobRequest::CustomEnvs>> customEnvs_ {};
-    // The list of data sources used for running the job.
+    // The list of data sources used for job execution.
     shared_ptr<vector<CreateJobRequest::DataSources>> dataSources_ {};
     // This parameter is not supported. Ignore this parameter.
     shared_ptr<string> debuggerConfigContent_ {};
-    // The description of the job.
+    // The description of the task.
     shared_ptr<string> description_ {};
-    // The name of the job. The name must meet the following requirements:
-    // - The name cannot exceed 256 characters in length.
+    // The name of the job. The naming conventions are as follows:
+    // - The name can be up to 256 characters in length.
     // - The name can contain digits, letters, underscores (_), periods (.), and hyphens (-).
     // 
     // This parameter is required.
@@ -686,9 +686,9 @@ namespace Models
     shared_ptr<map<string, string>> envs_ {};
     // The maximum running duration of the job, in minutes.
     shared_ptr<int64_t> jobMaxRunningTimeMinutes_ {};
-    // **JobSpecs** describes various configurations for the job at runtime, such as the image address, startup command, node resource declaration, and number of replicas.
+    // **JobSpecs** describes various configurations for job execution, such as the image address, startup command, node resource declaration, and number of replicas.
     // 
-    // A DLC job consists of different types of nodes. Nodes of the same type have identical configurations, which are referred to as a JobSpec. **JobSpecs** describes the configurations for all types of nodes and is an array of JobSpec objects.
+    // A DLC job consists of different types of nodes. Nodes of the same type share the exact same configuration, which is called a JobSpec. **JobSpecs** describes the configurations for all types of nodes and is an array of JobSpec objects.
     // 
     // This parameter is required.
     shared_ptr<vector<JobSpec>> jobSpecs_ {};
@@ -705,27 +705,28 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> jobType_ {};
-    // The additional configuration for the job. You can use this parameter to adjust the behavior of mounted data sources. For example, if the job mounts an OSS data source, you can set this parameter to `fs.oss.download.thread.concurrency=4,fs.oss.download.queue.size=16` to overwrite the default parameter settings of JindoFS.
+    // The additional configuration for this node. You can use this parameter to adjust the behavior of mounted data sources. For example, if the node mounts an OSS data source, you can set this parameter to `fs.oss.download.thread.concurrency=4,fs.oss.download.queue.size=16` to overwrite the default parameter settings of JindoFS.
     shared_ptr<string> options_ {};
     // The priority of the job. This parameter is optional. Default value: 1. Valid values: 1 to 9.
+    // 
     // - 1: the lowest priority.
     // - 9: the highest priority.
     shared_ptr<int32_t> priority_ {};
     // The ID of the resource group. This parameter is optional.
     // - If this parameter is left empty, the job is submitted to the public resource group.
-    // - If the current workspace is attached to a resource quota, you can specify the corresponding resource quota ID here. For details about how to query the resource quota ID, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
+    // - If the current workspace is attached to a resource quota, you can specify the corresponding resource quota ID here. For details on how to query the resource quota ID, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
     shared_ptr<string> resourceId_ {};
     // The scheduling strategy.
     shared_ptr<string> schedulingStrategy_ {};
     // The additional parameter settings for the job.
     shared_ptr<JobSettings> settings_ {};
     // The success policy for distributed multi-node jobs. Currently, only multi-node TensorFlow jobs are supported. Valid values:
-    // - ChiefWorker: If this value is specified, the entire job is considered successful as long as the chief pod ends successfully.
-    // - AllWorkers (default): The entire job is considered successful only when all worker pods end successfully.
+    // - ChiefWorker: the entire job is considered successful as long as the chief pod ends successfully.
+    // - AllWorkers (default): the entire job is considered successful only when all worker pods succeed.
     shared_ptr<string> successPolicy_ {};
-    // The ID of the job template.
+    // The ID of the task template.
     shared_ptr<string> templateId_ {};
-    // The version of the job template.
+    // The version of the task template.
     shared_ptr<int32_t> templateVersion_ {};
     // The name of the folder where the Python third-party library file (requirements.txt) is located. Before each node runs the specified UserCommand, PAI-DLC retrieves the requirements.txt file from the specified folder and runs the `pip install -r` command to install the libraries.
     shared_ptr<string> thirdpartyLibDir_ {};
@@ -735,7 +736,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> userCommand_ {};
-    // The VPC configuration of the user.
+    // The user VPC configuration.
     shared_ptr<CreateJobRequest::UserVpc> userVpc_ {};
     // The ID of the workspace. <props="china">For more information about how to obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
     shared_ptr<string> workspaceId_ {};

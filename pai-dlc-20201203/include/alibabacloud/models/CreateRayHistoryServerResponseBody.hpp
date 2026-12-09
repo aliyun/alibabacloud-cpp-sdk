@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The ID of the created Ray History Server.
     shared_ptr<string> rayHistoryServerId_ {};
-    // The request ID of this call, used for diagnostics and troubleshooting.
+    // The ID of the request. You can use this ID for troubleshooting and support.
     shared_ptr<string> requestId_ {};
   };
 

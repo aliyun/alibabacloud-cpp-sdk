@@ -94,25 +94,25 @@ namespace Models
 
 
   protected:
-    // The accelerator type. Valid values:
+    // Filters by accelerator type. Valid values:
     // - CPU
     // - GPU
     shared_ptr<string> acceleratorType_ {};
-    // The instance types to query. Separate multiple instance types with commas (,).
+    // The list of instance types to query. Separate multiple instance types with commas (,).
     shared_ptr<string> instanceTypes_ {};
     // The sort order. Valid values:
     // - desc: Descending order.
     // - asc: Ascending order.
     shared_ptr<string> order_ {};
-    // The page number. Minimum value: 1.
+    // The page number. Pages start from 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return per page in a paging query.
+    // The number of entries to return on each page during paging in a paged query.
     shared_ptr<int32_t> pageSize_ {};
     // The resource type. Valid values:
     // - ECS
     // - Lingjun
     shared_ptr<string> resourceType_ {};
-    // The field by which to sort the returned results. Valid values:
+    // Sorts the results by the specified response field. Valid values:
     // - CPU
     // - GPU
     // - Memory

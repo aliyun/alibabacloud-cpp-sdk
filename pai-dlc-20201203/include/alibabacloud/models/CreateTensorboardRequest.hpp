@@ -224,8 +224,8 @@ namespace Models
 
   protected:
     // The visibility of the job. Valid values:
-    // - PUBLIC: The job is visible to all users in the workspace.
-    // - PRIVATE: The job is visible only to you and administrators in the workspace.
+    // - PUBLIC: visible to all users in the workspace.
+    // - PRIVATE: visible only to you and administrators in the workspace.
     shared_ptr<string> accessibility_ {};
     // The number of CPU cores.
     shared_ptr<int64_t> cpu_ {};
@@ -241,31 +241,31 @@ namespace Models
     shared_ptr<string> displayName_ {};
     // The job ID. For more information about how to obtain the job ID, see [ListJobs](https://help.aliyun.com/document_detail/459676.html).
     shared_ptr<string> jobId_ {};
-    // The maximum running duration. Unit: minutes.
+    // The maximum running duration in minutes.
     shared_ptr<int64_t> maxRunningTimeMinutes_ {};
-    // The memory size. Unit: GB.
+    // The memory size in GB.
     shared_ptr<int64_t> memory_ {};
-    // The extended fields of custom dataset in JSON format. Currently, MountPath is supported, which specifies the custom mount path of custom dataset.
+    // The extended fields of custom dataset in JSON format. Currently, the MountPath field is supported to specify the custom mount path for custom dataset.
     shared_ptr<string> options_ {};
-    // The priority of the job. This parameter is optional. Default value: 1. Valid values: 1 to 9.
+    // The priority of the job. Valid values: 1 to 9. Default value: 1.
     // - 1: the lowest priority.
     // - 9: the highest priority.
     shared_ptr<string> priority_ {};
     // The resource quota ID. This parameter is required when you create a TensorBoard job by using resources from a resource quota. <props="china">For more information about how to obtain the resource quota ID, see [ListQuotas](https://help.aliyun.com/document_detail/2628071.html).
-    // <props="china">Available only on the China site.
-    // Currently, only whitelisted users can use resource quota resources to create TensorBoard jobs. To use this feature, contact us.
+    // <props="china">Released only on the China site.
+    // Currently, only whitelisted users can create TensorBoard jobs by using resources from a resource quota. To use this feature, contact us.
     shared_ptr<string> quotaId_ {};
     // The source ID.
     shared_ptr<string> sourceId_ {};
     // The source type.
     shared_ptr<string> sourceType_ {};
-    // The summary directory.
+    // The Summary directory.
     shared_ptr<string> summaryPath_ {};
-    // The relative path of the summary directory.
+    // The relative path of the Summary directory.
     shared_ptr<string> summaryRelativePath_ {};
     // The list of dataset configurations mounted to the TensorBoard job.
     shared_ptr<vector<TensorboardDataSourceSpec>> tensorboardDataSources_ {};
-    // The pay-as-you-go configuration information of TensorBoard, which is used to create a TensorBoard job that uses pay-as-you-go resources.
+    // The pay-as-you-go configuration for TensorBoard, which is used to create a TensorBoard job that uses pay-as-you-go resources.
     shared_ptr<TensorboardSpec> tensorboardSpec_ {};
     // The URI of the dataset.
     // - If DataSourceType is set to OSS, the format is `oss://[oss-bucket].[endpoint]/[path]`.

@@ -90,7 +90,7 @@ namespace Models
   protected:
     // The field constraint rules. The key is a JSONPath expression, and the value is the constraint type: locked (locked and cannot be overridden), overridable (can be overridden), or required (required).
     Darabonba::Json constraints_ {};
-    // The configuration content of the task template, which contains job configuration parameters. Pass the value in JSON string format.
+    // The configuration content of the task template, which includes job configuration parameters and is passed in JSON string format.
     // 
     // This parameter is required.
     shared_ptr<string> content_ {};

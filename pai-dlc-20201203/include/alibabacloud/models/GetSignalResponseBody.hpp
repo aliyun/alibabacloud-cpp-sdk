@@ -151,11 +151,11 @@ namespace Models
     shared_ptr<string> gmtModified_ {};
     // The job ID.
     shared_ptr<string> jobId_ {};
-    // The status description, which contains a summary for each pod, such as the number of successful deliveries and the names of failed or pending pods.
+    // The **status description**, which includes a summary for each Pod (such as the number of successful deliveries and the names of failed or pending Pods).
     shared_ptr<string> message_ {};
-    // The list of pod names.
+    // The list of Pod names.
     shared_ptr<vector<string>> podNames_ {};
-    // The status reason code, such as `Completed`, `SignalFailed`, or `StoppedByJobEnded`.
+    // The **status reason code**, such as `Completed`, `SignalFailed`, or `StoppedByJobEnded`.
     shared_ptr<string> reason_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

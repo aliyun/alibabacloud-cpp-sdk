@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // Indicates whether the dashboard has integrated CloudMonitor to display Ray metrics.
+    // Indicates whether the dashboard is integrated with CloudMonitor to display Ray metrics.
     shared_ptr<string> metricsEnabled_ {};
     // The URL of the Ray Dashboard.
     shared_ptr<string> url_ {};

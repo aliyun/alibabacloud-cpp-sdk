@@ -84,17 +84,18 @@ namespace Models
 
 
   protected:
-    // Filters logs by specified containers. Separate multiple container names with commas (,).
+    // Filters the logs of specified containers. Separate multiple container names with commas (,).
     shared_ptr<string> containers_ {};
     // Specifies whether to download the log file. Valid values:
-    // - false (default): The log file is not downloaded.
-    // - true: The log file is downloaded.
+    // - false: does not download the log file.
+    // - true: downloads the log file.
+    // Default value: false.
     shared_ptr<bool> downloadToFile_ {};
-    // The end time of the query. Default value: current time.
+    // The end time of the query. Default value: the current time.
     shared_ptr<string> endTime_ {};
     // The maximum number of log lines to return. Default value: 2000.
     shared_ptr<int32_t> maxLines_ {};
-    // The node UID. To obtain the node UID, see [GetJob](https://help.aliyun.com/document_detail/459677.html).
+    // The node UID. For more information about how to obtain a node UID, see [GetJob](https://help.aliyun.com/document_detail/459677.html).
     shared_ptr<string> podUid_ {};
     // The start time of the query. Default value: 7 days ago.
     shared_ptr<string> startTime_ {};

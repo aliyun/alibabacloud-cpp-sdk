@@ -74,7 +74,7 @@ namespace Models
   protected:
     // The micro-batch progress.
     shared_ptr<RLProgressMicro> micro_ {};
-    // The current mini-batch ordinal number.
+    // The current mini-batch index.
     shared_ptr<int32_t> miniIdx_ {};
     // The total number of mini-batches.
     shared_ptr<int32_t> numMinibatches_ {};

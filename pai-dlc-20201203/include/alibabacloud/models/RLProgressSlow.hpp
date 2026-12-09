@@ -65,7 +65,7 @@ namespace Models
     shared_ptr<vector<RLProgressSlowDetail>> details_ {};
     // The elapsed time of the slowest entry in seconds.
     shared_ptr<double> elapsed_ {};
-    // The log timestamp of the slowest entry in UNIX seconds.
+    // The log time of the slowest entry in UNIX seconds.
     shared_ptr<int64_t> time_ {};
   };
 

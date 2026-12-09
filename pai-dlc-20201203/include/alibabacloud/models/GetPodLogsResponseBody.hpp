@@ -100,19 +100,19 @@ namespace Models
 
 
   protected:
-    // The container information that may be associated with the node.
+    // The information about the containers that may be associated with the node.
     shared_ptr<ContainerInfo> containerInfo_ {};
-    // The containers used to filter logs. Separate multiple container names with commas (,).
+    // The containers whose logs are filtered. Separate multiple container names with commas (,).
     shared_ptr<string> containers_ {};
     // The job ID.
     shared_ptr<string> jobId_ {};
-    // The log list.
+    // The list of logs.
     shared_ptr<vector<string>> logs_ {};
     // The node ID.
     shared_ptr<string> podId_ {};
     // The instance UID.
     shared_ptr<string> podUid_ {};
-    // The request ID of this call, used for diagnostics and troubleshooting.
+    // The ID of the request. You can use this ID for troubleshooting and diagnostics.
     shared_ptr<string> requestId_ {};
   };
 

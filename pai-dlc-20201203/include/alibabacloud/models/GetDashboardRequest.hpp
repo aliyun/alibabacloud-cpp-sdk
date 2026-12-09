@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // Specifies whether the link is a shared link. If set to true, the token parameter is also required.
+    // Specifies whether the link is shared. If true, the token parameter is currently required.
     shared_ptr<bool> isShared_ {};
-    // The token obtained from the GetToken operation.
+    // The token obtained from GetToken.
     shared_ptr<string> token_ {};
   };
 

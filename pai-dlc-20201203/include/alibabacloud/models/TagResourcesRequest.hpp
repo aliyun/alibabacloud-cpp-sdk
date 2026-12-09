@@ -74,7 +74,7 @@ namespace Models
 
 
     protected:
-      // The tag key of the resource. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+      // The tag key of the resource. The key can be up to 128 characters in length, cannot start with aliyun or acs:, and cannot contain http:// or https://.
       shared_ptr<string> key_ {};
       // The tag value.
       shared_ptr<string> value_ {};
@@ -119,7 +119,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The resource IDs. A maximum of 50 items can be specified.
+    // The resource IDs. You can specify up to 50 resource IDs.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> resourceId_ {};
@@ -128,7 +128,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};
-    // The tags to be created and attached. A maximum of 20 items can be specified.
+    // The tags to be added. You can specify up to 20 tags.
     shared_ptr<vector<TagResourcesRequest::Tag>> tag_ {};
   };
 

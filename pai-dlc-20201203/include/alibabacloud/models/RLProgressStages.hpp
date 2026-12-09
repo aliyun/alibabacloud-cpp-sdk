@@ -72,11 +72,11 @@ namespace Models
   protected:
     // The index of the current stage.
     shared_ptr<int32_t> currentIndex_ {};
-    // The disagg, colocate, or empty string.
+    // The disagg, colocate, or empty string mode.
     shared_ptr<string> mode_ {};
     // The list of stages in pipeline order.
     shared_ptr<vector<RLProgressStage>> stages_ {};
-    // Indicates whether the stage pipeline for this step is completed.
+    // Indicates whether the stage pipeline for the current step is completed.
     shared_ptr<bool> stepDone_ {};
   };
 

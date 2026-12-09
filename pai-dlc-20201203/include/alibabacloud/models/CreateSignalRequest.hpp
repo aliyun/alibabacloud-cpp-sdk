@@ -53,7 +53,7 @@ namespace Models
   protected:
     // The signal code.
     shared_ptr<string> signal_ {};
-    // The signal delivery scope.
+    // The target scope for sending the signal.
     shared_ptr<SignalTarget> target_ {};
   };
 

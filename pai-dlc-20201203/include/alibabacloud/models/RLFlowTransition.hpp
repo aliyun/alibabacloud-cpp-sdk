@@ -116,23 +116,23 @@ namespace Models
 
 
   protected:
-    // The average duration in seconds.
+    // The average execution duration in seconds.
     shared_ptr<double> avg_ {};
     // The number of trajectories included in the statistics.
     shared_ptr<int32_t> count_ {};
-    // The phase identifier. Valid values: dispatch_wait, start_wait, env_prepare, generation, agent_finish, reward, buffer_wait, logprob, ref_logprob, advantage, update, and e2e.
+    // The stage identifier: dispatch_wait / start_wait / env_prepare / generation / agent_finish / reward / buffer_wait / logprob / ref_logprob / advantage / update / e2e.
     shared_ptr<string> key_ {};
-    // The Chinese name of the phase.
+    // The Chinese name of the stage.
     shared_ptr<string> label_ {};
-    // The maximum duration in seconds.
+    // The maximum execution duration in seconds.
     shared_ptr<double> max_ {};
-    // The P50 duration in seconds.
+    // The P50 execution duration in seconds.
     shared_ptr<double> p50_ {};
-    // The P90 duration in seconds.
+    // The P90 execution duration in seconds.
     shared_ptr<double> p90_ {};
-    // The P99 duration in seconds.
+    // The P99 execution duration in seconds.
     shared_ptr<double> p99_ {};
-    // The slowest 5 trajectories.
+    // The top 5 slowest trajectories.
     shared_ptr<vector<RLFlowSlowestItem>> slowest_ {};
   };
 

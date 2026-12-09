@@ -64,7 +64,7 @@ namespace Models
     shared_ptr<vector<string>> events_ {};
     // The job ID.
     shared_ptr<string> jobId_ {};
-    // The request ID, which is used for diagnostics and troubleshooting.
+    // The ID of the request. You can use this ID for diagnostics and troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

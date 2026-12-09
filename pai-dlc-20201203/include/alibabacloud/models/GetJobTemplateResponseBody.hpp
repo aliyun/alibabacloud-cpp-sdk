@@ -267,7 +267,7 @@ namespace Models
     // 
     // Use the UTC time format: yyyy-MM-ddTHH:mmZ
     shared_ptr<string> gmtModifyTime_ {};
-    // The most recent time when a task was successfully created by using this template. This parameter is not returned if the template has not been used.
+    // The time when the template was last used.
     // 
     // Use the UTC time format: yyyy-MM-ddTHH:mmZ
     shared_ptr<string> lastUsedTime_ {};
@@ -275,7 +275,7 @@ namespace Models
     Darabonba::Json metadata_ {};
     // The ID of the user who last modified the template.
     shared_ptr<string> modifiedBy_ {};
-    // The ID of the request. This ID is used for diagnostics and troubleshooting.
+    // The ID of the request, which is used for diagnostics and troubleshooting.
     shared_ptr<string> requestId_ {};
     // The unique identifier of the task template.
     shared_ptr<string> templateId_ {};
@@ -283,11 +283,11 @@ namespace Models
     shared_ptr<string> templateName_ {};
     // The ID of the tenant to which the template belongs.
     shared_ptr<string> tenantId_ {};
-    // The total number of versions. If a single version is queried, the value 1 is returned. If all versions are queried, the actual total number is returned.
+    // The total number of versions. If a single version is queried, 1 is returned. If all versions are queried, the actual total number is returned.
     shared_ptr<int32_t> totalCount_ {};
     // The ID of the user who created the template.
     shared_ptr<string> userId_ {};
-    // The list of template version details. If a single version is queried, one element is returned. If all versions are queried, all elements are returned.
+    // The list of template version details. When a single version is queried, one element is returned. When all versions are queried, all elements are returned.
     shared_ptr<vector<GetJobTemplateResponseBody::Versions>> versions_ {};
     // The ID of the workspace to which the template belongs.
     shared_ptr<string> workspaceId_ {};

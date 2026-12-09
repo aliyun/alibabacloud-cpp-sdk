@@ -95,26 +95,26 @@ namespace Models
 
   protected:
     // The visibility of the job. Valid values:
-    // - PUBLIC: Visible to all users in the workspace.
-    // - PRIVATE: Visible only to you and administrators in the workspace.
+    // - PUBLIC: The job is visible to all users in the workspace.
+    // - PRIVATE: The job is visible only to you and administrators in the workspace.
     shared_ptr<string> accessibility_ {};
-    // The display name of the node.
+    // The display name of the job.
     // 
     // This parameter is required.
     shared_ptr<string> displayName_ {};
-    // The hardware specifications of the public resource group. To access a detailed list of specifications, see [PAI-DLC billing](https://help.aliyun.com/document_detail/171758.html).>Notice: Prices vary by specification.
+    // The hardware specifications of the public resource group. For a detailed list of specifications, see [PAI-DLC billing](https://help.aliyun.com/document_detail/171758.html).>Notice: Prices vary by specification.
     shared_ptr<string> ecsSpec_ {};
     // The maximum runtime in minutes.
     shared_ptr<int32_t> maxRuntimeMinutes_ {};
     // The resource group ID. This parameter is optional.
-    // - If this parameter is left empty, the job is committed to the public resource group.
-    // - If the current workspace is already attached to a resource quota, you can specify the corresponding resource quota ID here. For details about how to query a resource quota ID, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
+    // - If this parameter is left empty, the job is submitted to the public resource group.
+    // - If a resource quota is attached to the current workspace, you can specify the corresponding resource quota ID here. For more information about how to query the resource quota ID, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
     shared_ptr<string> resourceId_ {};
     // The storage path for Ray logs.
     // 
     // This parameter is required.
     shared_ptr<string> storagePath_ {};
-    // The workspace ID.<props="china">For information about how to obtain a workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
+    // The workspace ID. <props="china">For more information about how to obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
     // 
     // This parameter is required.
     shared_ptr<string> workspaceId_ {};

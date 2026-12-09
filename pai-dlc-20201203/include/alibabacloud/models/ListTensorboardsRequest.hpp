@@ -214,61 +214,61 @@ namespace Models
 
   protected:
     // The visibility of the job. Valid values:
-    // - PUBLIC: The job is visible to all users in the workspace.
-    // - PRIVATE: The job is visible only to you and administrators in the workspace.
+    // - PUBLIC: visible to all users in the workspace
+    // - PRIVATE: visible only to you and administrators in the workspace
     shared_ptr<string> accessibility_ {};
-    // The display name of the TensorBoard instance.
+    // The display name of the Tensorboard.
     shared_ptr<string> displayName_ {};
-    // The end time of the query interval. Filters instances by the UTC creation time of the TensorBoard instance. If this parameter is left empty, the default value is the current time.
+    // The end time of the query interval. Filters results by the UTC creation time of the Tensorboard. If left empty, the default value is the current time.
     shared_ptr<string> endTime_ {};
-    // Filters TensorBoard instances by the DLC job ID. Refer to [ListJobs](https://help.aliyun.com/document_detail/459676.html) to obtain the job ID.
+    // Filters Tensorboard jobs by DLC job ID. Refer to [ListJobs](https://help.aliyun.com/document_detail/459676.html) to obtain the job ID.
     shared_ptr<string> jobId_ {};
     // The sort order. Valid values:
-    // - desc: Descending order.
-    // - asc: Ascending order.
+    // - desc: descending order
+    // - asc: ascending order
     shared_ptr<string> order_ {};
-    // The page number of the current page in the paged query. Pages start from 1.
+    // The page number for the paging query. The starting value is 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of TensorBoard instances to return on each page in the paged query.
+    // The number of Tensorboards to return per page in the paging query.
     shared_ptr<int32_t> pageSize_ {};
-    // The billing method of the TensorBoard instance. Valid values:
-    // - Free: The instance uses free resources.
-    // - Postpaid: The instance uses pay-as-you-go resources.
+    // The billing type of the Tensorboard job. Valid values:
+    // - Free: The Tensorboard job uses free resources.
+    // - Postpaid: The Tensorboard job uses pay-as-you-go resources.
     shared_ptr<string> paymentType_ {};
     // The resource quota ID.
-    // > - Currently, only whitelisted users can use resource quotas to create TensorBoard instances. To use this feature, contact us.
-    // > - This parameter is valid only when the TensorBoard instance uses resources from a resource quota.
+    // > - Currently, only whitelisted users can use resource quotas to create Tensorboard jobs. Contact us to use this feature.
+    // > - This value is valid only when the Tensorboard job uses resources from a resource quota.
     shared_ptr<string> quotaId_ {};
-    // Specifies whether to return only the TensorBoard instances created by the current logged-on user.
+    // Specifies whether to return only the Tensorboards created by the current logged-in user.
     shared_ptr<bool> showOwn_ {};
     // The field by which to sort the returned results. Valid values:
-    // - DisplayName: The name of the job.
-    // - GmtCreateTime: The creation time of the job.
+    // - DisplayName: the job name
+    // - GmtCreateTime: the job creation time
     shared_ptr<string> sortBy_ {};
     // The data source ID. Refer to [ListJobs](https://help.aliyun.com/document_detail/459676.html) to obtain the job ID.
     shared_ptr<string> sourceId_ {};
     // The data source. Currently, only DLC training jobs are supported.
     shared_ptr<string> sourceType_ {};
-    // The start time of the query interval. Filters instances by the UTC creation time of the TensorBoard instance. If this parameter is left empty, the default value is 7 days before the current time.
+    // The start time of the query interval. Filters results by the UTC creation time of the Tensorboard. If left empty, the default value is 7 days before the current time.
     shared_ptr<string> startTime_ {};
-    // The status of the TensorBoard instance. Valid values:
-    // - Creating: The instance is being created.
-    // - Running: The instance is running.
-    // - Stopped: The instance is stopped.
-    // - Succeeded: The instance succeeded.
-    // - Failed: The instance failed.
+    // The Tensorboard status. Valid values:
+    // - Creating: The Tensorboard is being created.
+    // - Running: The Tensorboard is running.
+    // - Stopped: The Tensorboard is stopped.
+    // - Succeeded: The Tensorboard has succeeded.
+    // - Failed: The Tensorboard has failed.
     shared_ptr<string> status_ {};
-    // Filters TensorBoard instances by the TensorBoard ID.
+    // Filters the Tensorboard list by Tensorboard ID.
     shared_ptr<string> tensorboardId_ {};
     // The user ID.
     shared_ptr<string> userId_ {};
     // The username.
     shared_ptr<string> username_ {};
-    // Specifies whether to display details. Valid values:
-    // - true: Displays details.
-    // - false: Does not display details.
+    // Specifies whether to show details. Valid values:
+    // - true: Shows details.
+    // - false: Does not show details.
     shared_ptr<bool> verbose_ {};
-    // The workspace ID. Retrieves the list of TensorBoard instances based on the workspace ID. <props="china">Refer to [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html) to obtain the workspace ID.
+    // The workspace ID. Queries the Tensorboard list based on the workspace ID. <props="china">Refer to [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html) to obtain the workspace ID.
     shared_ptr<string> workspaceId_ {};
   };
 

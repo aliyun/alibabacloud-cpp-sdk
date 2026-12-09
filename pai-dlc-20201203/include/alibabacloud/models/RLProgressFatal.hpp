@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The agent_collect_time of the anchor line, represented as a nanosecond string that exceeds the JavaScript safe integer limit.
+    // The agent_collect_time of the anchor line, which is a nanosecond string exceeding the JavaScript safe integer limit.
     shared_ptr<string> collectNs_ {};
     // The error message, truncated to 500 characters.
     shared_ptr<string> message_ {};

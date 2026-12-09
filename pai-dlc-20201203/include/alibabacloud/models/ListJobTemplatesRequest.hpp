@@ -112,19 +112,19 @@ namespace Models
 
 
   protected:
-    // Filters the list by a fuzzy match of the template description.
+    // Filters the list by fuzzy match on the template description.
     shared_ptr<string> description_ {};
     // The sort order.
     shared_ptr<string> order_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page.
+    // The number of items per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The field by which to sort the results.
+    // The sort field.
     shared_ptr<string> sortBy_ {};
-    // Filters the list by an exact match of the template ID.
+    // Filters the list by exact template ID.
     shared_ptr<string> templateId_ {};
-    // Filters the list by a fuzzy match of the template name.
+    // Filters the list by fuzzy match on the template name.
     shared_ptr<string> templateName_ {};
     // The user ID.
     shared_ptr<string> userId_ {};

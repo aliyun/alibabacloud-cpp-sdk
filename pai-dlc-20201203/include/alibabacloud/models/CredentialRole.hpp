@@ -86,7 +86,7 @@ namespace Models
     shared_ptr<string> policy_ {};
     // The ARN of the RAM role.
     shared_ptr<string> roleArn_ {};
-    // The role type. Valid values: service and user.
+    // The role type. Valid values: service, user.
     shared_ptr<string> roleType_ {};
   };
 

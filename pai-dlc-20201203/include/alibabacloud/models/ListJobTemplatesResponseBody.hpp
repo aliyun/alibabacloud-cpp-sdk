@@ -174,21 +174,21 @@ namespace Models
       shared_ptr<int32_t> defaultVersion_ {};
       // The template description.
       shared_ptr<string> description_ {};
-      // The time when the template was created.
+      // The creation time.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> gmtCreateTime_ {};
-      // The time when the template was last modified.
+      // The modification time.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> gmtModifyTime_ {};
-      // The most recent time when a task was successfully created by using this template.
+      // The most recent time a task was successfully created by using this template.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> lastUsedTime_ {};
       // The custom metadata.
       Darabonba::Json metadata_ {};
-      // The ID of the user who last modified the template.
+      // The last modifier ID.
       shared_ptr<string> modifiedBy_ {};
       // The template ID.
       shared_ptr<string> templateId_ {};
@@ -196,7 +196,7 @@ namespace Models
       shared_ptr<string> templateName_ {};
       // The tenant ID.
       shared_ptr<string> tenantId_ {};
-      // The ID of the user who created the template.
+      // The creator ID.
       shared_ptr<string> userId_ {};
       // The workspace ID.
       shared_ptr<string> workspaceId_ {};
@@ -242,11 +242,11 @@ namespace Models
 
 
   protected:
-    // The list of templates.
+    // The template list.
     shared_ptr<vector<ListJobTemplatesResponseBody::JobTemplates>> jobTemplates_ {};
     // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page.
+    // The number of items per page.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

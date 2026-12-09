@@ -90,7 +90,7 @@ namespace Models
     shared_ptr<string> pageNumber_ {};
     // The page size.
     shared_ptr<string> pageSize_ {};
-    // The field used for sorting.
+    // The sort field.
     shared_ptr<string> sortBy_ {};
     // The signal status.
     shared_ptr<string> status_ {};

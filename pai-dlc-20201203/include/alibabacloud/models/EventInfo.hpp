@@ -77,7 +77,7 @@ namespace Models
   protected:
     // The text content of the event.
     shared_ptr<string> content_ {};
-    // The ID of the event, which is used to obtain the related context.
+    // The ID of the event, which is used to retrieve the related context.
     shared_ptr<string> id_ {};
     // The ID of the pod to which the event belongs.
     shared_ptr<string> podId_ {};

@@ -21,10 +21,10 @@ namespace PaiDlc20201203
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Creates a job to run in a cluster. You can specify the data source configuration, code source configuration, startup command, and compute resource configuration for each node where the job runs.
+       * @summary Creates a job to run in a cluster. You can specify configurations such as the datasource config, code source config, startup commands, and compute resource for each node where the job runs.
        *
        * @description Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
-       * >Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+       * >Notice: The total length of the parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
        *
        * @param request CreateJobRequest
        * @param headers map
@@ -34,10 +34,10 @@ namespace PaiDlc20201203
       Models::CreateJobResponse createJobWithOptions(const Models::CreateJobRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a job to run in a cluster. You can specify the data source configuration, code source configuration, startup command, and compute resource configuration for each node where the job runs.
+       * @summary Creates a job to run in a cluster. You can specify configurations such as the datasource config, code source config, startup commands, and compute resource for each node where the job runs.
        *
        * @description Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
-       * >Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+       * >Notice: The total length of the parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
        *
        * @param request CreateJobRequest
        * @return CreateJobResponse
@@ -63,10 +63,9 @@ namespace PaiDlc20201203
       Models::CreateJobTemplateResponse createJobTemplate(const Models::CreateJobTemplateRequest &request);
 
       /**
-       * @summary Creates a RayHistoryServer.
+       * @summary Creates a Ray History Server.
        *
-       * @description Make sure you understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before using this operation.
-       * >Notice: The total length of the CreateJob operation parameters (including system-generated parameters) cannot exceed 65536 bytes.
+       * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.>Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request CreateRayHistoryServerRequest
        * @param headers map
@@ -76,10 +75,9 @@ namespace PaiDlc20201203
       Models::CreateRayHistoryServerResponse createRayHistoryServerWithOptions(const Models::CreateRayHistoryServerRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a RayHistoryServer.
+       * @summary Creates a Ray History Server.
        *
-       * @description Make sure you understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before using this operation.
-       * >Notice: The total length of the CreateJob operation parameters (including system-generated parameters) cannot exceed 65536 bytes.
+       * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.>Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request CreateRayHistoryServerRequest
        * @return CreateRayHistoryServerResponse
@@ -89,10 +87,10 @@ namespace PaiDlc20201203
       /**
        * @summary Sends a signal to the pods of a specified job and retrieves the signal ID.
        *
-       * @description ## Operation description
+       * @description ## Request description
        * - This API operation sends a specific signal to one or more pods of a specified job.
-       * - After the signal is sent, the API immediately returns a `SignalId`. The actual signal delivery is processed by a background worker.
-       * - You can query the signal status by calling the `GetSignal` or `ListSignals` operation.
+       * - After the signal is sent, the API operation immediately returns a `SignalId`. The actual signal delivery is handled by background workers.
+       * - You can query the status of the signal by calling the `GetSignal` or `ListSignals` API operation.
        *
        * @param request CreateSignalRequest
        * @param headers map
@@ -104,10 +102,10 @@ namespace PaiDlc20201203
       /**
        * @summary Sends a signal to the pods of a specified job and retrieves the signal ID.
        *
-       * @description ## Operation description
+       * @description ## Request description
        * - This API operation sends a specific signal to one or more pods of a specified job.
-       * - After the signal is sent, the API immediately returns a `SignalId`. The actual signal delivery is processed by a background worker.
-       * - You can query the signal status by calling the `GetSignal` or `ListSignals` operation.
+       * - After the signal is sent, the API operation immediately returns a `SignalId`. The actual signal delivery is handled by background workers.
+       * - You can query the status of the signal by calling the `GetSignal` or `ListSignals` API operation.
        *
        * @param request CreateSignalRequest
        * @return CreateSignalResponse
@@ -115,7 +113,7 @@ namespace PaiDlc20201203
       Models::CreateSignalResponse createSignal(const string &JobId, const Models::CreateSignalRequest &request);
 
       /**
-       * @summary Creates a TensorBoard instance by using a node or specifying a datasource config.
+       * @summary Creates a TensorBoard instance by using a node or a specified datasource config.
        *
        * @param request CreateTensorboardRequest
        * @param headers map
@@ -125,7 +123,7 @@ namespace PaiDlc20201203
       Models::CreateTensorboardResponse createTensorboardWithOptions(const Models::CreateTensorboardRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a TensorBoard instance by using a node or specifying a datasource config.
+       * @summary Creates a TensorBoard instance by using a node or a specified datasource config.
        *
        * @param request CreateTensorboardRequest
        * @return CreateTensorboardResponse
@@ -149,7 +147,7 @@ namespace PaiDlc20201203
       Models::DeleteJobResponse deleteJob(const string &JobId);
 
       /**
-       * @summary Deletes an unused task template. If the template is already in use by a node, it cannot be deleted.
+       * @summary Deletes unused task templates. A template cannot be deleted if it is already used by a task.
        *
        * @param request DeleteJobTemplateRequest
        * @param headers map
@@ -159,7 +157,7 @@ namespace PaiDlc20201203
       Models::DeleteJobTemplateResponse deleteJobTemplateWithOptions(const string &TemplateId, const Models::DeleteJobTemplateRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes an unused task template. If the template is already in use by a node, it cannot be deleted.
+       * @summary Deletes unused task templates. A template cannot be deleted if it is already used by a task.
        *
        * @param request DeleteJobTemplateRequest
        * @return DeleteJobTemplateResponse
@@ -169,7 +167,8 @@ namespace PaiDlc20201203
       /**
        * @summary Deletes a Ray History Server.
        *
-       * @description Before calling this API, ensure you understand the billing methods and [Pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+       * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+       * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request DeleteRayHistoryServerRequest
        * @param headers map
@@ -181,7 +180,8 @@ namespace PaiDlc20201203
       /**
        * @summary Deletes a Ray History Server.
        *
-       * @description Before calling this API, ensure you understand the billing methods and [Pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+       * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+       * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request DeleteRayHistoryServerRequest
        * @return DeleteRayHistoryServerResponse
@@ -189,7 +189,7 @@ namespace PaiDlc20201203
       Models::DeleteRayHistoryServerResponse deleteRayHistoryServer(const string &RayHistoryServerId, const Models::DeleteRayHistoryServerRequest &request);
 
       /**
-       * @summary Deletes a stopped Tensorboard.
+       * @summary Deletes a stopped TensorBoard.
        *
        * @param request DeleteTensorboardRequest
        * @param headers map
@@ -199,7 +199,7 @@ namespace PaiDlc20201203
       Models::DeleteTensorboardResponse deleteTensorboardWithOptions(const string &TensorboardId, const Models::DeleteTensorboardRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a stopped Tensorboard.
+       * @summary Deletes a stopped TensorBoard.
        *
        * @param request DeleteTensorboardRequest
        * @return DeleteTensorboardResponse
@@ -207,9 +207,9 @@ namespace PaiDlc20201203
       Models::DeleteTensorboardResponse deleteTensorboard(const string &TensorboardId, const Models::DeleteTensorboardRequest &request);
 
       /**
-       * @summary Retrieves the dashboard URL of a DLC job, if available.
+       * @summary Retrieves the dashboard URL of a DLC job if it exists.
        *
-       * @description Before using this operation, make sure that you fully understand the billing of PAI-DLC and its [pricing](https://help.aliyun.com/document_detail/171758.html).
+       * @description Before using this API operation, ensure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
        *
        * @param request GetDashboardRequest
        * @param headers map
@@ -219,9 +219,9 @@ namespace PaiDlc20201203
       Models::GetDashboardResponse getDashboardWithOptions(const string &jobId, const Models::GetDashboardRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the dashboard URL of a DLC job, if available.
+       * @summary Retrieves the dashboard URL of a DLC job if it exists.
        *
-       * @description Before using this operation, make sure that you fully understand the billing of PAI-DLC and its [pricing](https://help.aliyun.com/document_detail/171758.html).
+       * @description Before using this API operation, ensure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
        *
        * @param request GetDashboardRequest
        * @return GetDashboardResponse
@@ -247,7 +247,7 @@ namespace PaiDlc20201203
       Models::GetJobResponse getJob(const string &JobId, const Models::GetJobRequest &request);
 
       /**
-       * @summary Retrieves system events for a job.
+       * @summary Retrieves the system events of a job.
        *
        * @param request GetJobEventsRequest
        * @param headers map
@@ -257,7 +257,7 @@ namespace PaiDlc20201203
       Models::GetJobEventsResponse getJobEventsWithOptions(const string &JobId, const Models::GetJobEventsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves system events for a job.
+       * @summary Retrieves the system events of a job.
        *
        * @param request GetJobEventsRequest
        * @return GetJobEventsResponse
@@ -285,7 +285,49 @@ namespace PaiDlc20201203
       Models::GetJobMetricsResponse getJobMetrics(const string &JobId, const Models::GetJobMetricsRequest &request);
 
       /**
-       * @summary Retrieves the results of a specific computing power health check for a DLC job.
+       * @summary Queries the system events of a job by page.
+       *
+       * @param request GetJobPagedEventsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetJobPagedEventsResponse
+       */
+      Models::GetJobPagedEventsResponse getJobPagedEventsWithOptions(const string &JobId, const Models::GetJobPagedEventsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the system events of a job by page.
+       *
+       * @param request GetJobPagedEventsRequest
+       * @return GetJobPagedEventsResponse
+       */
+      Models::GetJobPagedEventsResponse getJobPagedEvents(const string &JobId, const Models::GetJobPagedEventsRequest &request);
+
+      /**
+       * @summary Retrieves a paginated list of task-level aggregated logs.
+       *
+       * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+       * >Notice: The total length of parameters in the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
+       *
+       * @param request GetJobPagedLogsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetJobPagedLogsResponse
+       */
+      Models::GetJobPagedLogsResponse getJobPagedLogsWithOptions(const string &JobId, const Models::GetJobPagedLogsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves a paginated list of task-level aggregated logs.
+       *
+       * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+       * >Notice: The total length of parameters in the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
+       *
+       * @param request GetJobPagedLogsRequest
+       * @return GetJobPagedLogsResponse
+       */
+      Models::GetJobPagedLogsResponse getJobPagedLogs(const string &JobId, const Models::GetJobPagedLogsRequest &request);
+
+      /**
+       * @summary Retrieves a specific computing power health check result for a DLC job.
        *
        * @param request GetJobSanityCheckResultRequest
        * @param headers map
@@ -295,7 +337,7 @@ namespace PaiDlc20201203
       Models::GetJobSanityCheckResultResponse getJobSanityCheckResultWithOptions(const string &JobId, const Models::GetJobSanityCheckResultRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the results of a specific computing power health check for a DLC job.
+       * @summary Retrieves a specific computing power health check result for a DLC job.
        *
        * @param request GetJobSanityCheckResultRequest
        * @return GetJobSanityCheckResultResponse
@@ -323,12 +365,12 @@ namespace PaiDlc20201203
       /**
        * @summary Retrieves metrics data.
        *
-       * @description ## Operation description
-       * - This operation queries monitoring metrics for a specific job (JobId) or dimension (Dimensions) under a specified namespace (Namespace).
-       * - Custom query time ranges are supported. By default, data from the last hour is returned.
-       * - You can select different time intervals (Period) to retrieve data points at a finer or coarser granularity.
-       * - To retrieve large amounts of data with paging, use the `NextToken` parameter for paging operations.
-       * - `MetricName` is required and specifies the name of the monitoring metric to query.
+       * @description ## Request description
+       * - This operation queries the monitoring metrics for a specific job (JobId) or dimension (Dimensions) under a specified namespace.
+       * - Supports a custom query time range. The default is the data from the last hour.
+       * - You can select different time intervals (Period) to obtain data points with finer or coarser granularity.
+       * - If you need to retrieve a large amount of data through paging, you can use the `NextToken` parameter for paging.
+       * - `MetricName` is required and specifies the name of the specific monitoring metrics to query.
        * - For advanced features or specific types of monitoring metrics, refer to the relevant documentation for more information.
        *
        * @param request GetMetricsRequest
@@ -341,12 +383,12 @@ namespace PaiDlc20201203
       /**
        * @summary Retrieves metrics data.
        *
-       * @description ## Operation description
-       * - This operation queries monitoring metrics for a specific job (JobId) or dimension (Dimensions) under a specified namespace (Namespace).
-       * - Custom query time ranges are supported. By default, data from the last hour is returned.
-       * - You can select different time intervals (Period) to retrieve data points at a finer or coarser granularity.
-       * - To retrieve large amounts of data with paging, use the `NextToken` parameter for paging operations.
-       * - `MetricName` is required and specifies the name of the monitoring metric to query.
+       * @description ## Request description
+       * - This operation queries the monitoring metrics for a specific job (JobId) or dimension (Dimensions) under a specified namespace.
+       * - Supports a custom query time range. The default is the data from the last hour.
+       * - You can select different time intervals (Period) to obtain data points with finer or coarser granularity.
+       * - If you need to retrieve a large amount of data through paging, you can use the `NextToken` parameter for paging.
+       * - `MetricName` is required and specifies the name of the specific monitoring metrics to query.
        * - For advanced features or specific types of monitoring metrics, refer to the relevant documentation for more information.
        *
        * @param request GetMetricsRequest
@@ -355,7 +397,43 @@ namespace PaiDlc20201203
       Models::GetMetricsResponse getMetrics(const Models::GetMetricsRequest &request);
 
       /**
-       * @summary Retrieves system events for a specific node in a job to locate and troubleshoot issues.
+       * @summary Retrieves the context of an event.
+       *
+       * @param request GetPodContextEventsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetPodContextEventsResponse
+       */
+      Models::GetPodContextEventsResponse getPodContextEventsWithOptions(const string &JobId, const string &PodId, const Models::GetPodContextEventsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the context of an event.
+       *
+       * @param request GetPodContextEventsRequest
+       * @return GetPodContextEventsResponse
+       */
+      Models::GetPodContextEventsResponse getPodContextEvents(const string &JobId, const string &PodId, const Models::GetPodContextEventsRequest &request);
+
+      /**
+       * @summary Queries the context logs of a specific log entry.
+       *
+       * @param request GetPodContextLogsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetPodContextLogsResponse
+       */
+      Models::GetPodContextLogsResponse getPodContextLogsWithOptions(const string &JobId, const string &PodId, const Models::GetPodContextLogsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the context logs of a specific log entry.
+       *
+       * @param request GetPodContextLogsRequest
+       * @return GetPodContextLogsResponse
+       */
+      Models::GetPodContextLogsResponse getPodContextLogs(const string &JobId, const string &PodId, const Models::GetPodContextLogsRequest &request);
+
+      /**
+       * @summary Retrieves system events of a specific node in a job to locate and troubleshoot issues.
        *
        * @param request GetPodEventsRequest
        * @param headers map
@@ -365,7 +443,7 @@ namespace PaiDlc20201203
       Models::GetPodEventsResponse getPodEventsWithOptions(const string &JobId, const string &PodId, const Models::GetPodEventsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves system events for a specific node in a job to locate and troubleshoot issues.
+       * @summary Retrieves system events of a specific node in a job to locate and troubleshoot issues.
        *
        * @param request GetPodEventsRequest
        * @return GetPodEventsResponse
@@ -373,7 +451,7 @@ namespace PaiDlc20201203
       Models::GetPodEventsResponse getPodEvents(const string &JobId, const string &PodId, const Models::GetPodEventsRequest &request);
 
       /**
-       * @summary Retrieves or downloads the log of a specific node in a job. The log is collected from stdout and stderr of the system and user scripts.
+       * @summary Retrieves or downloads the logs of a node in a job. The logs are collected from the standard output (stdout) and standard error (stderr) of the system and user scripts.
        *
        * @param request GetPodLogsRequest
        * @param headers map
@@ -383,7 +461,7 @@ namespace PaiDlc20201203
       Models::GetPodLogsResponse getPodLogsWithOptions(const string &JobId, const string &PodId, const Models::GetPodLogsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves or downloads the log of a specific node in a job. The log is collected from stdout and stderr of the system and user scripts.
+       * @summary Retrieves or downloads the logs of a node in a job. The logs are collected from the standard output (stdout) and standard error (stderr) of the system and user scripts.
        *
        * @param request GetPodLogsRequest
        * @return GetPodLogsResponse
@@ -391,9 +469,155 @@ namespace PaiDlc20201203
       Models::GetPodLogsResponse getPodLogs(const string &JobId, const string &PodId, const Models::GetPodLogsRequest &request);
 
       /**
+       * @summary Retrieves the system events of a specific node in a job by page.
+       *
+       * @param request GetPodPagedEventsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetPodPagedEventsResponse
+       */
+      Models::GetPodPagedEventsResponse getPodPagedEventsWithOptions(const string &JobId, const string &PodId, const Models::GetPodPagedEventsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the system events of a specific node in a job by page.
+       *
+       * @param request GetPodPagedEventsRequest
+       * @return GetPodPagedEventsResponse
+       */
+      Models::GetPodPagedEventsResponse getPodPagedEvents(const string &JobId, const string &PodId, const Models::GetPodPagedEventsRequest &request);
+
+      /**
+       * @summary Retrieves a paginated segment of logs for a specified pod.
+       *
+       * @param request GetPodPagedLogsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetPodPagedLogsResponse
+       */
+      Models::GetPodPagedLogsResponse getPodPagedLogsWithOptions(const string &JobId, const string &PodId, const Models::GetPodPagedLogsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves a paginated segment of logs for a specified pod.
+       *
+       * @param request GetPodPagedLogsRequest
+       * @return GetPodPagedLogsResponse
+       */
+      Models::GetPodPagedLogsResponse getPodPagedLogs(const string &JobId, const string &PodId, const Models::GetPodPagedLogsRequest &request);
+
+      /**
+       * @summary Retrieves the RL trajectory flow analysis of a DLC job.
+       *
+       * @description Retrieves the RL trajectory flow analysis of a DLC job.
+       *
+       * @param request GetRLFlowAnalysisRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetRLFlowAnalysisResponse
+       */
+      Models::GetRLFlowAnalysisResponse getRLFlowAnalysisWithOptions(const string &JobId, const Models::GetRLFlowAnalysisRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the RL trajectory flow analysis of a DLC job.
+       *
+       * @description Retrieves the RL trajectory flow analysis of a DLC job.
+       *
+       * @param request GetRLFlowAnalysisRequest
+       * @return GetRLFlowAnalysisResponse
+       */
+      Models::GetRLFlowAnalysisResponse getRLFlowAnalysis(const string &JobId, const Models::GetRLFlowAnalysisRequest &request);
+
+      /**
+       * @summary Retrieves the context of a specific exception log for a DLC job.
+       *
+       * @description Retrieves the context of a specific exception log for a DLC job.
+       *
+       * @param request GetRLLogContextRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetRLLogContextResponse
+       */
+      Models::GetRLLogContextResponse getRLLogContextWithOptions(const string &JobId, const Models::GetRLLogContextRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the context of a specific exception log for a DLC job.
+       *
+       * @description Retrieves the context of a specific exception log for a DLC job.
+       *
+       * @param request GetRLLogContextRequest
+       * @return GetRLLogContextResponse
+       */
+      Models::GetRLLogContextResponse getRLLogContext(const string &JobId, const Models::GetRLLogContextRequest &request);
+
+      /**
+       * @summary Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
+       *
+       * @description Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
+       *
+       * @param request GetRLSampleRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetRLSampleResponse
+       */
+      Models::GetRLSampleResponse getRLSampleWithOptions(const string &JobId, const Models::GetRLSampleRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
+       *
+       * @description Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
+       *
+       * @param request GetRLSampleRequest
+       * @return GetRLSampleResponse
+       */
+      Models::GetRLSampleResponse getRLSample(const string &JobId, const Models::GetRLSampleRequest &request);
+
+      /**
+       * @summary Retrieves the RL training progress of a DLC job.
+       *
+       * @description Retrieves the RL training progress of a DLC job.
+       *
+       * @param request GetRLTrainingProgressRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetRLTrainingProgressResponse
+       */
+      Models::GetRLTrainingProgressResponse getRLTrainingProgressWithOptions(const string &JobId, const Models::GetRLTrainingProgressRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the RL training progress of a DLC job.
+       *
+       * @description Retrieves the RL training progress of a DLC job.
+       *
+       * @param request GetRLTrainingProgressRequest
+       * @return GetRLTrainingProgressResponse
+       */
+      Models::GetRLTrainingProgressResponse getRLTrainingProgress(const string &JobId, const Models::GetRLTrainingProgressRequest &request);
+
+      /**
+       * @summary Retrieves the multi-turn generation details of a single RL trajectory for a DLC job.
+       *
+       * @description Retrieves the multi-turn generation details of a single RL trajectory for a DLC job.
+       *
+       * @param request GetRLTrajectoryRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetRLTrajectoryResponse
+       */
+      Models::GetRLTrajectoryResponse getRLTrajectoryWithOptions(const string &JobId, const Models::GetRLTrajectoryRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the multi-turn generation details of a single RL trajectory for a DLC job.
+       *
+       * @description Retrieves the multi-turn generation details of a single RL trajectory for a DLC job.
+       *
+       * @param request GetRLTrajectoryRequest
+       * @return GetRLTrajectoryResponse
+       */
+      Models::GetRLTrajectoryResponse getRLTrajectory(const string &JobId, const Models::GetRLTrajectoryRequest &request);
+
+      /**
        * @summary Retrieves the Ray Dashboard URL.
        *
-       * @description Before you use this operation, make sure that you fully understand the billing of PAI-DLC and its [pricing](https://help.aliyun.com/document_detail/171758.html).
+       * @description Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
        *
        * @param request GetRayDashboardRequest
        * @param headers map
@@ -405,7 +629,7 @@ namespace PaiDlc20201203
       /**
        * @summary Retrieves the Ray Dashboard URL.
        *
-       * @description Before you use this operation, make sure that you fully understand the billing of PAI-DLC and its [pricing](https://help.aliyun.com/document_detail/171758.html).
+       * @description Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
        *
        * @param request GetRayDashboardRequest
        * @return GetRayDashboardResponse
@@ -413,10 +637,9 @@ namespace PaiDlc20201203
       Models::GetRayDashboardResponse getRayDashboard(const string &jobId, const Models::GetRayDashboardRequest &request);
 
       /**
-       * @summary Queries a RayHistoryServer.
+       * @summary Queries a Ray history server.
        *
-       * @description Before you use this operation, make sure that you are familiar with the billing of PAI-DLC and have read the [pricing](https://help.aliyun.com/document_detail/171758.html).
-       * >Notice: The total length of the CreateJob operation parameters, including system-generated parameters, cannot exceed 65,536 bytes.
+       * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.>Notice: The total length of parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request GetRayHistoryServerRequest
        * @param headers map
@@ -426,10 +649,9 @@ namespace PaiDlc20201203
       Models::GetRayHistoryServerResponse getRayHistoryServerWithOptions(const string &RayHistoryServerId, const Models::GetRayHistoryServerRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a RayHistoryServer.
+       * @summary Queries a Ray history server.
        *
-       * @description Before you use this operation, make sure that you are familiar with the billing of PAI-DLC and have read the [pricing](https://help.aliyun.com/document_detail/171758.html).
-       * >Notice: The total length of the CreateJob operation parameters, including system-generated parameters, cannot exceed 65,536 bytes.
+       * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.>Notice: The total length of parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request GetRayHistoryServerRequest
        * @return GetRayHistoryServerResponse
@@ -437,10 +659,10 @@ namespace PaiDlc20201203
       Models::GetRayHistoryServerResponse getRayHistoryServer(const string &RayHistoryServerId, const Models::GetRayHistoryServerRequest &request);
 
       /**
-       * @summary Queries the details of a specific signal in a specified job.
+       * @summary Queries the details of a specific signal under a specified job.
        *
-       * @description ## Operation description
-       * You can call this operation to retrieve the details of a signal that corresponds to a specified `JobId` and `SignalId`, including the signal status and delivery scope. Note that the response no longer contains the raw result structure for each pod. Instead, the `Status`, `Reason`, and `Message` fields describe the overall signal processing result.
+       * @description ## Request description
+       * This API allows you to retrieve the details of a signal corresponding to a specified `JobId` and `SignalId`, including the signal status and delivery scope. Note that the returned results no longer include the raw result structure for each Pod. Instead, the overall signal processing status is expressed through the `Status`, `Reason`, and `Message` fields.
        *
        * @param request GetSignalRequest
        * @param headers map
@@ -450,10 +672,10 @@ namespace PaiDlc20201203
       Models::GetSignalResponse getSignalWithOptions(const string &JobId, const string &SignalId, const Models::GetSignalRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of a specific signal in a specified job.
+       * @summary Queries the details of a specific signal under a specified job.
        *
-       * @description ## Operation description
-       * You can call this operation to retrieve the details of a signal that corresponds to a specified `JobId` and `SignalId`, including the signal status and delivery scope. Note that the response no longer contains the raw result structure for each pod. Instead, the `Status`, `Reason`, and `Message` fields describe the overall signal processing result.
+       * @description ## Request description
+       * This API allows you to retrieve the details of a signal corresponding to a specified `JobId` and `SignalId`, including the signal status and delivery scope. Note that the returned results no longer include the raw result structure for each Pod. Instead, the overall signal processing status is expressed through the `Status`, `Reason`, and `Message` fields.
        *
        * @param request GetSignalRequest
        * @return GetSignalResponse
@@ -461,7 +683,7 @@ namespace PaiDlc20201203
       Models::GetSignalResponse getSignal(const string &JobId, const string &SignalId, const Models::GetSignalRequest &request);
 
       /**
-       * @summary Retrieves the details of a Tensorboard.
+       * @summary Retrieves the details of a TensorBoard.
        *
        * @param request GetTensorboardRequest
        * @param headers map
@@ -471,7 +693,7 @@ namespace PaiDlc20201203
       Models::GetTensorboardResponse getTensorboardWithOptions(const string &TensorboardId, const Models::GetTensorboardRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of a Tensorboard.
+       * @summary Retrieves the details of a TensorBoard.
        *
        * @param request GetTensorboardRequest
        * @return GetTensorboardResponse
@@ -551,7 +773,7 @@ namespace PaiDlc20201203
       Models::ListEcsSpecsResponse listEcsSpecs(const Models::ListEcsSpecsRequest &request);
 
       /**
-       * @summary Retrieves all computing power health check results for a DLC job.
+       * @summary Retrieves all computing power health check results for a specific DLC job.
        *
        * @param request ListJobSanityCheckResultsRequest
        * @param headers map
@@ -561,7 +783,7 @@ namespace PaiDlc20201203
       Models::ListJobSanityCheckResultsResponse listJobSanityCheckResultsWithOptions(const string &JobId, const Models::ListJobSanityCheckResultsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves all computing power health check results for a DLC job.
+       * @summary Retrieves all computing power health check results for a specific DLC job.
        *
        * @param request ListJobSanityCheckResultsRequest
        * @return ListJobSanityCheckResultsResponse
@@ -569,7 +791,7 @@ namespace PaiDlc20201203
       Models::ListJobSanityCheckResultsResponse listJobSanityCheckResults(const string &JobId, const Models::ListJobSanityCheckResultsRequest &request);
 
       /**
-       * @summary Lists task templates by workspace with support for pagination and sorting. You can filter results by creator, TemplateId, or TemplateName.
+       * @summary Lists task templates in a workspace with support for pagination and sorting, and allows filtering by creator, template ID, or template name.
        *
        * @param request ListJobTemplatesRequest
        * @param headers map
@@ -579,7 +801,7 @@ namespace PaiDlc20201203
       Models::ListJobTemplatesResponse listJobTemplatesWithOptions(const Models::ListJobTemplatesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists task templates by workspace with support for pagination and sorting. You can filter results by creator, TemplateId, or TemplateName.
+       * @summary Lists task templates in a workspace with support for pagination and sorting, and allows filtering by creator, template ID, or template name.
        *
        * @param request ListJobTemplatesRequest
        * @return ListJobTemplatesResponse
@@ -587,7 +809,7 @@ namespace PaiDlc20201203
       Models::ListJobTemplatesResponse listJobTemplates(const Models::ListJobTemplatesRequest &request);
 
       /**
-       * @summary Queries a list of jobs, with support for pagination, sorting, and conditional filtering.
+       * @summary Queries a list of jobs with pagination, sorting, and conditional filtering.
        *
        * @param tmpReq ListJobsRequest
        * @param headers map
@@ -597,7 +819,7 @@ namespace PaiDlc20201203
       Models::ListJobsResponse listJobsWithOptions(const Models::ListJobsRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of jobs, with support for pagination, sorting, and conditional filtering.
+       * @summary Queries a list of jobs with pagination, sorting, and conditional filtering.
        *
        * @param request ListJobsRequest
        * @return ListJobsResponse
@@ -605,10 +827,53 @@ namespace PaiDlc20201203
       Models::ListJobsResponse listJobs(const Models::ListJobsRequest &request);
 
       /**
+       * @summary Retrieves a paginated list of RL trajectory samples for a DLC job.
+       *
+       * @description Retrieves a paginated list of RL trajectory samples for a DLC job.
+       *
+       * @param request ListRLSamplesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListRLSamplesResponse
+       */
+      Models::ListRLSamplesResponse listRLSamplesWithOptions(const string &JobId, const Models::ListRLSamplesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves a paginated list of RL trajectory samples for a DLC job.
+       *
+       * @description Retrieves a paginated list of RL trajectory samples for a DLC job.
+       *
+       * @param request ListRLSamplesRequest
+       * @return ListRLSamplesResponse
+       */
+      Models::ListRLSamplesResponse listRLSamples(const string &JobId, const Models::ListRLSamplesRequest &request);
+
+      /**
+       * @summary Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.
+       *
+       * @description Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.
+       *
+       * @param request ListRLTrajectoriesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListRLTrajectoriesResponse
+       */
+      Models::ListRLTrajectoriesResponse listRLTrajectoriesWithOptions(const string &JobId, const Models::ListRLTrajectoriesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.
+       *
+       * @description Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.
+       *
+       * @param request ListRLTrajectoriesRequest
+       * @return ListRLTrajectoriesResponse
+       */
+      Models::ListRLTrajectoriesResponse listRLTrajectories(const string &JobId, const Models::ListRLTrajectoriesRequest &request);
+
+      /**
        * @summary Lists RayHistoryServer resources.
        *
-       * @description Before using this operation, make sure you understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-       * >Notice: The total length of parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65536 bytes.
+       * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.>Notice: The total length of parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request ListRayHistoryServersRequest
        * @param headers map
@@ -620,8 +885,7 @@ namespace PaiDlc20201203
       /**
        * @summary Lists RayHistoryServer resources.
        *
-       * @description Before using this operation, make sure you understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-       * >Notice: The total length of parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65536 bytes.
+       * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.>Notice: The total length of parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request ListRayHistoryServersRequest
        * @return ListRayHistoryServersResponse
@@ -631,8 +895,8 @@ namespace PaiDlc20201203
       /**
        * @summary Queries all signal records of a specified job.
        *
-       * @description ## Operation description
-       * You can call this operation to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can use query parameters to further filter or sort the results.
+       * @description ## Request description
+       * You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can further filter or sort the results by using query parameters.
        *
        * @param request ListSignalsRequest
        * @param headers map
@@ -644,8 +908,8 @@ namespace PaiDlc20201203
       /**
        * @summary Queries all signal records of a specified job.
        *
-       * @description ## Operation description
-       * You can call this operation to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can use query parameters to further filter or sort the results.
+       * @description ## Request description
+       * You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can further filter or sort the results by using query parameters.
        *
        * @param request ListSignalsRequest
        * @return ListSignalsResponse
@@ -653,7 +917,7 @@ namespace PaiDlc20201203
       Models::ListSignalsResponse listSignals(const string &JobId, const Models::ListSignalsRequest &request);
 
       /**
-       * @summary Queries the list of created TensorBoard instances.
+       * @summary Queries a list of created Tensorboards.
        *
        * @param request ListTensorboardsRequest
        * @param headers map
@@ -663,7 +927,7 @@ namespace PaiDlc20201203
       Models::ListTensorboardsResponse listTensorboardsWithOptions(const Models::ListTensorboardsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of created TensorBoard instances.
+       * @summary Queries a list of created Tensorboards.
        *
        * @param request ListTensorboardsRequest
        * @return ListTensorboardsResponse
@@ -671,7 +935,7 @@ namespace PaiDlc20201203
       Models::ListTensorboardsResponse listTensorboards(const Models::ListTensorboardsRequest &request);
 
       /**
-       * @summary Sets the default version of a job template.
+       * @summary Sets the default version of a template.
        *
        * @param request SetJobTemplateDefaultVersionRequest
        * @param headers map
@@ -681,7 +945,7 @@ namespace PaiDlc20201203
       Models::SetJobTemplateDefaultVersionResponse setJobTemplateDefaultVersionWithOptions(const string &TemplateId, const Models::SetJobTemplateDefaultVersionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Sets the default version of a job template.
+       * @summary Sets the default version of a template.
        *
        * @param request SetJobTemplateDefaultVersionRequest
        * @return SetJobTemplateDefaultVersionResponse
@@ -691,8 +955,8 @@ namespace PaiDlc20201203
       /**
        * @summary Starts a Ray History Server.
        *
-       * @description Before using this operation, make sure that you fully understand the billing method and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-       * >Notice: The total length of the CreateJob operation parameters, including system-generated parameters, cannot exceed 65,536 bytes.
+       * @description Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
+       * >Notice: The total length of the request parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request StartRayHistoryServerRequest
        * @param headers map
@@ -704,8 +968,8 @@ namespace PaiDlc20201203
       /**
        * @summary Starts a Ray History Server.
        *
-       * @description Before using this operation, make sure that you fully understand the billing method and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-       * >Notice: The total length of the CreateJob operation parameters, including system-generated parameters, cannot exceed 65,536 bytes.
+       * @description Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
+       * >Notice: The total length of the request parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request StartRayHistoryServerRequest
        * @return StartRayHistoryServerResponse
@@ -747,9 +1011,10 @@ namespace PaiDlc20201203
       Models::StopJobResponse stopJob(const string &JobId);
 
       /**
-       * @summary Stops a Ray History Server.
+       * @summary Stops the Ray History Server.
        *
-       * @description Before calling this operation, ensure you understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) for PAI-DLC.>Notice: The total length of the parameters for the CreateJob interface, including system-generated parameters, cannot exceed 65,536 bytes.
+       * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+       * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request StopRayHistoryServerRequest
        * @param headers map
@@ -759,9 +1024,10 @@ namespace PaiDlc20201203
       Models::StopRayHistoryServerResponse stopRayHistoryServerWithOptions(const string &RayHistoryServerId, const Models::StopRayHistoryServerRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Stops a Ray History Server.
+       * @summary Stops the Ray History Server.
        *
-       * @description Before calling this operation, ensure you understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) for PAI-DLC.>Notice: The total length of the parameters for the CreateJob interface, including system-generated parameters, cannot exceed 65,536 bytes.
+       * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+       * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request StopRayHistoryServerRequest
        * @return StopRayHistoryServerResponse
@@ -787,9 +1053,9 @@ namespace PaiDlc20201203
       Models::StopTensorboardResponse stopTensorboard(const string &TensorboardId, const Models::StopTensorboardRequest &request);
 
       /**
-       * @summary Creates and attaches tags to specified resources.
+       * @summary Adds tags to resources.
        *
-       * @description Before attaching tags, Alibaba Cloud checks the number of existing tags on the resource. If the limit is exceeded, an error message is returned.
+       * @description Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.
        *
        * @param request TagResourcesRequest
        * @param headers map
@@ -799,9 +1065,9 @@ namespace PaiDlc20201203
       Models::TagResourcesResponse tagResourcesWithOptions(const Models::TagResourcesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates and attaches tags to specified resources.
+       * @summary Adds tags to resources.
        *
-       * @description Before attaching tags, Alibaba Cloud checks the number of existing tags on the resource. If the limit is exceeded, an error message is returned.
+       * @description Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.
        *
        * @param request TagResourcesRequest
        * @return TagResourcesResponse
@@ -809,7 +1075,7 @@ namespace PaiDlc20201203
       Models::TagResourcesResponse tagResources(const Models::TagResourcesRequest &request);
 
       /**
-       * @summary Unbinds tags from a specified list of resources.
+       * @summary Removes tags from the specified resources.
        *
        * @param tmpReq UntagResourcesRequest
        * @param headers map
@@ -819,7 +1085,7 @@ namespace PaiDlc20201203
       Models::UntagResourcesResponse untagResourcesWithOptions(const Models::UntagResourcesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Unbinds tags from a specified list of resources.
+       * @summary Removes tags from the specified resources.
        *
        * @param request UntagResourcesRequest
        * @return UntagResourcesResponse
@@ -845,7 +1111,7 @@ namespace PaiDlc20201203
       Models::UpdateJobResponse updateJob(const string &JobId, const Models::UpdateJobRequest &request);
 
       /**
-       * @summary Updates a job template.
+       * @summary Updates a task template.
        *
        * @param request UpdateJobTemplateRequest
        * @param headers map
@@ -855,7 +1121,7 @@ namespace PaiDlc20201203
       Models::UpdateJobTemplateResponse updateJobTemplateWithOptions(const string &TemplateId, const Models::UpdateJobTemplateRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates a job template.
+       * @summary Updates a task template.
        *
        * @param request UpdateJobTemplateRequest
        * @return UpdateJobTemplateResponse

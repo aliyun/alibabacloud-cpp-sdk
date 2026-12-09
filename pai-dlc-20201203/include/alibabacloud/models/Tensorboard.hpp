@@ -312,9 +312,9 @@ namespace Models
 
 
   protected:
-    // The visibility.
+    // The accessibility.
     shared_ptr<string> accessibility_ {};
-    // The CPU resources.
+    // The CPU resource.
     shared_ptr<int64_t> cpu_ {};
     // The data source ID.
     shared_ptr<string> dataSourceId_ {};
@@ -332,17 +332,17 @@ namespace Models
     shared_ptr<string> gmtModifyTime_ {};
     // The job ID.
     shared_ptr<string> jobId_ {};
-    // The maximum running duration in minutes.
+    // The maximum runtime in minutes.
     shared_ptr<int64_t> maxRunningTimeMinutes_ {};
     // The memory size in GB.
     shared_ptr<int64_t> memory_ {};
     // The extended fields of the dataset in JSON format. Currently, MountPath is supported to specify the mount path for a custom dataset.
     shared_ptr<string> options_ {};
-    // The priority of the Tensorboard job.
+    // The priority of the TensorBoard job.
     shared_ptr<string> priority_ {};
-    // The ID of the resource group used by Tensorboard.
+    // The ID of the resource group used by TensorBoard.
     shared_ptr<string> quotaId_ {};
-    // The name of the resource quota used by Tensorboard.
+    // The name of the resource quota used by TensorBoard.
     shared_ptr<string> quotaName_ {};
     // The status detail code.
     shared_ptr<string> reasonCode_ {};
@@ -356,13 +356,13 @@ namespace Models
     shared_ptr<string> summaryPath_ {};
     // The absolute path of the summary.
     shared_ptr<string> summaryRelativePath_ {};
-    // The datasets mounted to the Tensorboard job.
+    // The datasets mounted to the TensorBoard job.
     shared_ptr<vector<TensorboardDataSourceSpec>> tensorboardDataSources_ {};
-    // The Tensorboard ID.
+    // The TensorBoard ID.
     shared_ptr<string> tensorboardId_ {};
-    // The pay-as-you-go configuration for the Tensorboard job.
+    // The pay-as-you-go configuration for the TensorBoard job.
     shared_ptr<TensorboardSpec> tensorboardSpec_ {};
-    // The Tensorboard URL.
+    // The TensorBoard URL.
     shared_ptr<string> tensorboardUrl_ {};
     // The token value.
     shared_ptr<string> token_ {};
