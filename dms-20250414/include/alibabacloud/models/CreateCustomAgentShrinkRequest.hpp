@@ -25,6 +25,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(KnowledgeConfigList, knowledgeConfigListShrink_);
       DARABONBA_PTR_TO_JSON(KnowledgeSemanticConfigList, knowledgeSemanticConfigListShrink_);
       DARABONBA_PTR_TO_JSON(Name, name_);
+      DARABONBA_PTR_TO_JSON(OntologyConfigList, ontologyConfigListShrink_);
       DARABONBA_PTR_TO_JSON(RecommendQuestionList, recommendQuestionListShrink_);
       DARABONBA_PTR_TO_JSON(RelatedSessionId, relatedSessionId_);
       DARABONBA_PTR_TO_JSON(ScheduleTaskConfig, scheduleTaskConfigShrink_);
@@ -47,6 +48,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(KnowledgeConfigList, knowledgeConfigListShrink_);
       DARABONBA_PTR_FROM_JSON(KnowledgeSemanticConfigList, knowledgeSemanticConfigListShrink_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
+      DARABONBA_PTR_FROM_JSON(OntologyConfigList, ontologyConfigListShrink_);
       DARABONBA_PTR_FROM_JSON(RecommendQuestionList, recommendQuestionListShrink_);
       DARABONBA_PTR_FROM_JSON(RelatedSessionId, relatedSessionId_);
       DARABONBA_PTR_FROM_JSON(ScheduleTaskConfig, scheduleTaskConfigShrink_);
@@ -70,8 +72,8 @@ namespace Models
     virtual bool empty() const override { return this->agentType_ == nullptr
         && this->callbackConfigShrink_ == nullptr && this->createFrom_ == nullptr && this->DMSUnit_ == nullptr && this->dataJson_ == nullptr && this->description_ == nullptr
         && this->executionConfigShrink_ == nullptr && this->instruction_ == nullptr && this->knowledge_ == nullptr && this->knowledgeConfigListShrink_ == nullptr && this->knowledgeSemanticConfigListShrink_ == nullptr
-        && this->name_ == nullptr && this->recommendQuestionListShrink_ == nullptr && this->relatedSessionId_ == nullptr && this->scheduleTaskConfigShrink_ == nullptr && this->textReportConfig_ == nullptr
-        && this->userSpecifiedSkillListShrink_ == nullptr && this->webReportConfig_ == nullptr && this->webReportTheme_ == nullptr && this->workspaceId_ == nullptr; };
+        && this->name_ == nullptr && this->ontologyConfigListShrink_ == nullptr && this->recommendQuestionListShrink_ == nullptr && this->relatedSessionId_ == nullptr && this->scheduleTaskConfigShrink_ == nullptr
+        && this->textReportConfig_ == nullptr && this->userSpecifiedSkillListShrink_ == nullptr && this->webReportConfig_ == nullptr && this->webReportTheme_ == nullptr && this->workspaceId_ == nullptr; };
     // agentType Field Functions 
     bool hasAgentType() const { return this->agentType_ != nullptr;};
     void deleteAgentType() { this->agentType_ = nullptr;};
@@ -156,6 +158,13 @@ namespace Models
     inline CreateCustomAgentShrinkRequest& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
 
 
+    // ontologyConfigListShrink Field Functions 
+    bool hasOntologyConfigListShrink() const { return this->ontologyConfigListShrink_ != nullptr;};
+    void deleteOntologyConfigListShrink() { this->ontologyConfigListShrink_ = nullptr;};
+    inline string getOntologyConfigListShrink() const { DARABONBA_PTR_GET_DEFAULT(ontologyConfigListShrink_, "") };
+    inline CreateCustomAgentShrinkRequest& setOntologyConfigListShrink(string ontologyConfigListShrink) { DARABONBA_PTR_SET_VALUE(ontologyConfigListShrink_, ontologyConfigListShrink) };
+
+
     // recommendQuestionListShrink Field Functions 
     bool hasRecommendQuestionListShrink() const { return this->recommendQuestionListShrink_ != nullptr;};
     void deleteRecommendQuestionListShrink() { this->recommendQuestionListShrink_ = nullptr;};
@@ -214,30 +223,30 @@ namespace Models
 
   protected:
     // The type of the custom agent. Valid values:
-    // - Default: the system-built-in custom agent. Each workspace can have at most one Default agent, which cannot be deleted.
-    // - Common: a common custom agent.
+    // - Default: The system-built-in custom agent. Each space can have at most one Default agent, which cannot be deleted.
+    // - Common: A regular custom agent.
     shared_ptr<string> agentType_ {};
     // The callback feature configuration items.
     shared_ptr<string> callbackConfigShrink_ {};
     // The creation source. Valid values:
-    // - Default (leave empty): created by using a form.
-    // - SmartNew: intelligent development.
+    // - Default: Created by using a form. This is the default value if the parameter is left empty.
+    // - SmartNew: Created by using intelligent development.
     shared_ptr<string> createFrom_ {};
     // The current DMS unit.
     shared_ptr<string> DMSUnit_ {};
-    // The specified data scope in **JSON string format**.
-    // - General parameter description:
+    // The specified data scope in **JSON character string format**.
+    // - Common parameter descriptions:
     //   - tableFlag: true indicates that the data scope is specified.
-    //   - scope: personal is a fixed value.
-    //   - personal: the parameters passed for file and database types.
+    //   - scope: personal, which is a fixed value.
+    //   - personal: The parameters passed for file and database types.
     // 
     // **File type**. Pass parameters in the following format:
-    // - DataSourceType: remote_data_center is a fixed value.
-    // - FileId: the file ID.
-    // - Database: the database name returned by the ListDataCenterTable operation, which is usually the file name.
-    // - Tables: the table names returned by the ListDataCenterTable operation.
-    // - TableIds: the table IDs returned by the ListDataCenterTable operation.
-    // - RegionId: the current region.
+    // - DataSourceType: remote_data_center, which is a fixed value.
+    // - FileId: The file ID.
+    // - Database: The database name returned by the ListDataCenterTable operation, which is usually the file name.
+    // - Tables: The table names returned by the ListDataCenterTable operation.
+    // - TableIds: The table IDs returned by the ListDataCenterTable operation.
+    // - RegionId: The current region.
     // ```
     // {
     //   "tableFlag": true,
@@ -258,16 +267,16 @@ namespace Models
     // ```
     // 
     // **Database type**. Pass parameters in the following format:
-    // - DataSourceType: database is a fixed value.
-    // - DmsInstanceId: the DMS instance ID returned by the data center operation.
-    // - DmsDatabaseId: the DMS database ID returned by the data center operation.
-    // - FileId: the instance name. (Deprecated)
-    // - DbName: the database name returned by the data center operation.
-    // - Database: the database name returned by the data center operation.
-    // - Tables: the table names returned by the data center operation.
-    // - TableIds: the table IDs returned by the data center operation.
-    // - Engine: the engine type (mysql or postgresql).
-    // - RegionId: the current region.
+    // - DataSourceType: database, which is a fixed value.
+    // - DmsInstanceId: The DMS instance ID returned by the data center operation.
+    // - DmsDatabaseId: The DMS database ID returned by the data center operation.
+    // - FileId: The instance name. **[Deprecated]**
+    // - DbName: The database name returned by the data center operation.
+    // - Database: The database name returned by the data center operation.
+    // - Tables: The table names returned by the data center operation.
+    // - TableIds: The table IDs returned by the data center operation.
+    // - Engine: The engine type, such as mysql or postgresql.
+    // - RegionId: The current region.
     // ```
     // {
     //   "tableFlag": true,
@@ -295,11 +304,11 @@ namespace Models
     shared_ptr<string> description_ {};
     // The execution configuration.
     shared_ptr<string> executionConfigShrink_ {};
-    // The instruction.
-    // - Input limit: up to 10,000 characters.
+    // The instructions.
+    // - Input limit: A maximum of 10,000 characters.
     shared_ptr<string> instruction_ {};
     // The knowledge.
-    // - Input limit: up to 10,000 characters.
+    // - Input limit: A maximum of 10,000 characters.
     shared_ptr<string> knowledge_ {};
     // The external knowledge bases.
     shared_ptr<string> knowledgeConfigListShrink_ {};
@@ -307,8 +316,10 @@ namespace Models
     shared_ptr<string> knowledgeSemanticConfigListShrink_ {};
     // The name of the custom agent.
     shared_ptr<string> name_ {};
+    // The ontology configuration list.
+    shared_ptr<string> ontologyConfigListShrink_ {};
     // The list of recommended questions.
-    // - You can configure up to 10 recommended questions.
+    // - You can configure a maximum of 10 recommended questions.
     shared_ptr<string> recommendQuestionListShrink_ {};
     // The ID of the referenced historical session.
     shared_ptr<string> relatedSessionId_ {};

@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_LISTDATAAGENTSESSIONREQUEST_HPP_
 #define ALIBABACLOUD_MODELS_LISTDATAAGENTSESSIONREQUEST_HPP_
 #include <darabonba/Core.hpp>
+#include <vector>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -18,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CreatorId, creatorId_);
       DARABONBA_PTR_TO_JSON(CustomAgentId, customAgentId_);
       DARABONBA_PTR_TO_JSON(DMSUnit, DMSUnit_);
+      DARABONBA_PTR_TO_JSON(ExcludeSessionEntries, excludeSessionEntries_);
       DARABONBA_PTR_TO_JSON(IsSaved, isSaved_);
       DARABONBA_PTR_TO_JSON(Mode, mode_);
       DARABONBA_PTR_TO_JSON(PageNumber, pageNumber_);
@@ -32,6 +34,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CreatorId, creatorId_);
       DARABONBA_PTR_FROM_JSON(CustomAgentId, customAgentId_);
       DARABONBA_PTR_FROM_JSON(DMSUnit, DMSUnit_);
+      DARABONBA_PTR_FROM_JSON(ExcludeSessionEntries, excludeSessionEntries_);
       DARABONBA_PTR_FROM_JSON(IsSaved, isSaved_);
       DARABONBA_PTR_FROM_JSON(Mode, mode_);
       DARABONBA_PTR_FROM_JSON(PageNumber, pageNumber_);
@@ -52,9 +55,9 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->createEndTime_ == nullptr
-        && this->createStartTime_ == nullptr && this->creatorId_ == nullptr && this->customAgentId_ == nullptr && this->DMSUnit_ == nullptr && this->isSaved_ == nullptr
-        && this->mode_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->queryType_ == nullptr && this->title_ == nullptr
-        && this->workspaceId_ == nullptr; };
+        && this->createStartTime_ == nullptr && this->creatorId_ == nullptr && this->customAgentId_ == nullptr && this->DMSUnit_ == nullptr && this->excludeSessionEntries_ == nullptr
+        && this->isSaved_ == nullptr && this->mode_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->queryType_ == nullptr
+        && this->title_ == nullptr && this->workspaceId_ == nullptr; };
     // createEndTime Field Functions 
     bool hasCreateEndTime() const { return this->createEndTime_ != nullptr;};
     void deleteCreateEndTime() { this->createEndTime_ = nullptr;};
@@ -88,6 +91,15 @@ namespace Models
     void deleteDMSUnit() { this->DMSUnit_ = nullptr;};
     inline string getDMSUnit() const { DARABONBA_PTR_GET_DEFAULT(DMSUnit_, "") };
     inline ListDataAgentSessionRequest& setDMSUnit(string DMSUnit) { DARABONBA_PTR_SET_VALUE(DMSUnit_, DMSUnit) };
+
+
+    // excludeSessionEntries Field Functions 
+    bool hasExcludeSessionEntries() const { return this->excludeSessionEntries_ != nullptr;};
+    void deleteExcludeSessionEntries() { this->excludeSessionEntries_ = nullptr;};
+    inline const vector<string> & getExcludeSessionEntries() const { DARABONBA_PTR_GET_CONST(excludeSessionEntries_, vector<string>) };
+    inline vector<string> getExcludeSessionEntries() { DARABONBA_PTR_GET(excludeSessionEntries_, vector<string>) };
+    inline ListDataAgentSessionRequest& setExcludeSessionEntries(const vector<string> & excludeSessionEntries) { DARABONBA_PTR_SET_VALUE(excludeSessionEntries_, excludeSessionEntries) };
+    inline ListDataAgentSessionRequest& setExcludeSessionEntries(vector<string> && excludeSessionEntries) { DARABONBA_PTR_SET_RVALUE(excludeSessionEntries_, excludeSessionEntries) };
 
 
     // isSaved Field Functions 
@@ -140,9 +152,9 @@ namespace Models
 
 
   protected:
-    // The end time of the session creation time range.
+    // The end time for session creation.
     shared_ptr<int64_t> createEndTime_ {};
-    // The start time of the session creation time range.
+    // The start time for session creation.
     shared_ptr<int64_t> createStartTime_ {};
     // The ID of the session creator.
     shared_ptr<string> creatorId_ {};
@@ -150,15 +162,15 @@ namespace Models
     shared_ptr<string> customAgentId_ {};
     // The current DMS unit.
     shared_ptr<string> DMSUnit_ {};
+    // The session types to exclude.
+    shared_ptr<vector<string>> excludeSessionEntries_ {};
     // Specifies whether to retrieve only favorited sessions.
     shared_ptr<bool> isSaved_ {};
-    // The mode. Valid values:
-    // - Analysis
-    // - Coding
+    // The mode. Valid values: Analysis, Coding.
     shared_ptr<string> mode_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of records per page.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
     // The session type. This parameter is required when a workspace is specified.
     shared_ptr<string> queryType_ {};

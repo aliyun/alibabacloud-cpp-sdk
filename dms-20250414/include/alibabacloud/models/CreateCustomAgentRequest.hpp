@@ -26,6 +26,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(KnowledgeConfigList, knowledgeConfigList_);
       DARABONBA_PTR_TO_JSON(KnowledgeSemanticConfigList, knowledgeSemanticConfigList_);
       DARABONBA_PTR_TO_JSON(Name, name_);
+      DARABONBA_PTR_TO_JSON(OntologyConfigList, ontologyConfigList_);
       DARABONBA_PTR_TO_JSON(RecommendQuestionList, recommendQuestionList_);
       DARABONBA_PTR_TO_JSON(RelatedSessionId, relatedSessionId_);
       DARABONBA_PTR_TO_JSON(ScheduleTaskConfig, scheduleTaskConfig_);
@@ -48,6 +49,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(KnowledgeConfigList, knowledgeConfigList_);
       DARABONBA_PTR_FROM_JSON(KnowledgeSemanticConfigList, knowledgeSemanticConfigList_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
+      DARABONBA_PTR_FROM_JSON(OntologyConfigList, ontologyConfigList_);
       DARABONBA_PTR_FROM_JSON(RecommendQuestionList, recommendQuestionList_);
       DARABONBA_PTR_FROM_JSON(RelatedSessionId, relatedSessionId_);
       DARABONBA_PTR_FROM_JSON(ScheduleTaskConfig, scheduleTaskConfig_);
@@ -115,12 +117,67 @@ namespace Models
 
 
     protected:
-      // The cron expression for periodic scheduling.
+      // The cron expression for time-based scheduling.
       shared_ptr<string> cronExpression_ {};
-      // The query for the periodic task.
+      // The question for the scheduled task.
       shared_ptr<string> query_ {};
       // The ID of the referenced historical session.
       shared_ptr<string> relatedSessionId_ {};
+    };
+
+    class OntologyConfigList : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const OntologyConfigList& obj) { 
+        DARABONBA_PTR_TO_JSON(BusinessSpaceId, businessSpaceId_);
+        DARABONBA_PTR_TO_JSON(InstanceUuid, instanceUuid_);
+        DARABONBA_PTR_TO_JSON(KnowledgeSpaceId, knowledgeSpaceId_);
+      };
+      friend void from_json(const Darabonba::Json& j, OntologyConfigList& obj) { 
+        DARABONBA_PTR_FROM_JSON(BusinessSpaceId, businessSpaceId_);
+        DARABONBA_PTR_FROM_JSON(InstanceUuid, instanceUuid_);
+        DARABONBA_PTR_FROM_JSON(KnowledgeSpaceId, knowledgeSpaceId_);
+      };
+      OntologyConfigList() = default ;
+      OntologyConfigList(const OntologyConfigList &) = default ;
+      OntologyConfigList(OntologyConfigList &&) = default ;
+      OntologyConfigList(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~OntologyConfigList() = default ;
+      OntologyConfigList& operator=(const OntologyConfigList &) = default ;
+      OntologyConfigList& operator=(OntologyConfigList &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->businessSpaceId_ == nullptr
+        && this->instanceUuid_ == nullptr && this->knowledgeSpaceId_ == nullptr; };
+      // businessSpaceId Field Functions 
+      bool hasBusinessSpaceId() const { return this->businessSpaceId_ != nullptr;};
+      void deleteBusinessSpaceId() { this->businessSpaceId_ = nullptr;};
+      inline string getBusinessSpaceId() const { DARABONBA_PTR_GET_DEFAULT(businessSpaceId_, "") };
+      inline OntologyConfigList& setBusinessSpaceId(string businessSpaceId) { DARABONBA_PTR_SET_VALUE(businessSpaceId_, businessSpaceId) };
+
+
+      // instanceUuid Field Functions 
+      bool hasInstanceUuid() const { return this->instanceUuid_ != nullptr;};
+      void deleteInstanceUuid() { this->instanceUuid_ = nullptr;};
+      inline string getInstanceUuid() const { DARABONBA_PTR_GET_DEFAULT(instanceUuid_, "") };
+      inline OntologyConfigList& setInstanceUuid(string instanceUuid) { DARABONBA_PTR_SET_VALUE(instanceUuid_, instanceUuid) };
+
+
+      // knowledgeSpaceId Field Functions 
+      bool hasKnowledgeSpaceId() const { return this->knowledgeSpaceId_ != nullptr;};
+      void deleteKnowledgeSpaceId() { this->knowledgeSpaceId_ = nullptr;};
+      inline string getKnowledgeSpaceId() const { DARABONBA_PTR_GET_DEFAULT(knowledgeSpaceId_, "") };
+      inline OntologyConfigList& setKnowledgeSpaceId(string knowledgeSpaceId) { DARABONBA_PTR_SET_VALUE(knowledgeSpaceId_, knowledgeSpaceId) };
+
+
+    protected:
+      // The ontology business space ID.
+      shared_ptr<string> businessSpaceId_ {};
+      // The ontology instance ID.
+      shared_ptr<string> instanceUuid_ {};
+      // The ontology knowledge space ID.
+      shared_ptr<string> knowledgeSpaceId_ {};
     };
 
     class KnowledgeSemanticConfigList : public Darabonba::Model {
@@ -238,9 +295,9 @@ namespace Models
 
 
     protected:
-      // The access type. If you do not specify this parameter, the default value is mcp. Valid values:
-      // - mcp: access by using MCP. You must pass the McpServerId parameter.
-      // - dms_kb: access by using a DMS knowledge base. You must pass the KbUuid parameter.
+      // The access type. If this parameter is not specified, the default value is mcp. Valid values:
+      // - mcp: Access by using MCP. The McpServerId parameter must be passed.
+      // - dms_kb: Access by using a DMS knowledge base. The KbUuid parameter must be passed.
       shared_ptr<string> accessType_ {};
       // The knowledge base ID.
       shared_ptr<string> kbUuid_ {};
@@ -322,18 +379,18 @@ namespace Models
 
 
     protected:
-      // The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false**. Valid values: [0, 1].
+      // The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false.** Valid values: [0, 1].
       // 
       // The following are descriptions of some tendency values:
       // - 0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.
       // - 0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.
       // - 0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.
-      // - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance criteria.
+      // - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the objectives, scope, business criteria, or acceptance criteria.
       // - 1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.
       shared_ptr<double> clarificationTendency_ {};
       // Specifies whether to prohibit appending data sources in the session.
       shared_ptr<bool> forbiddenAppendDataSource_ {};
-      // Specifies whether to disable user inquiries during the process.
+      // Specifies whether to prohibit user inquiries during the process.
       shared_ptr<bool> skipAskHuman_ {};
       // Specifies whether to skip the plan confirmation step.
       shared_ptr<bool> skipPlan_ {};
@@ -408,11 +465,11 @@ namespace Models
 
 
     protected:
-      // The parameters to invoke the callback tool.
+      // The callback tool invocation parameters.
       shared_ptr<string> callbackArgs_ {};
-      // The prompt for generating parameters to invoke the callback tool.
+      // The prompt for generating callback tool invocation parameters.
       shared_ptr<string> callbackPrompt_ {};
-      // The timing to invoke the callback tool.
+      // The invocation timing for the callback tool.
       shared_ptr<int32_t> callbackTime_ {};
       // The callback tool identifier.
       shared_ptr<string> toolId_ {};
@@ -423,8 +480,8 @@ namespace Models
     virtual bool empty() const override { return this->agentType_ == nullptr
         && this->callbackConfig_ == nullptr && this->createFrom_ == nullptr && this->DMSUnit_ == nullptr && this->dataJson_ == nullptr && this->description_ == nullptr
         && this->executionConfig_ == nullptr && this->instruction_ == nullptr && this->knowledge_ == nullptr && this->knowledgeConfigList_ == nullptr && this->knowledgeSemanticConfigList_ == nullptr
-        && this->name_ == nullptr && this->recommendQuestionList_ == nullptr && this->relatedSessionId_ == nullptr && this->scheduleTaskConfig_ == nullptr && this->textReportConfig_ == nullptr
-        && this->userSpecifiedSkillList_ == nullptr && this->webReportConfig_ == nullptr && this->webReportTheme_ == nullptr && this->workspaceId_ == nullptr; };
+        && this->name_ == nullptr && this->ontologyConfigList_ == nullptr && this->recommendQuestionList_ == nullptr && this->relatedSessionId_ == nullptr && this->scheduleTaskConfig_ == nullptr
+        && this->textReportConfig_ == nullptr && this->userSpecifiedSkillList_ == nullptr && this->webReportConfig_ == nullptr && this->webReportTheme_ == nullptr && this->workspaceId_ == nullptr; };
     // agentType Field Functions 
     bool hasAgentType() const { return this->agentType_ != nullptr;};
     void deleteAgentType() { this->agentType_ = nullptr;};
@@ -517,6 +574,15 @@ namespace Models
     inline CreateCustomAgentRequest& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
 
 
+    // ontologyConfigList Field Functions 
+    bool hasOntologyConfigList() const { return this->ontologyConfigList_ != nullptr;};
+    void deleteOntologyConfigList() { this->ontologyConfigList_ = nullptr;};
+    inline const vector<CreateCustomAgentRequest::OntologyConfigList> & getOntologyConfigList() const { DARABONBA_PTR_GET_CONST(ontologyConfigList_, vector<CreateCustomAgentRequest::OntologyConfigList>) };
+    inline vector<CreateCustomAgentRequest::OntologyConfigList> getOntologyConfigList() { DARABONBA_PTR_GET(ontologyConfigList_, vector<CreateCustomAgentRequest::OntologyConfigList>) };
+    inline CreateCustomAgentRequest& setOntologyConfigList(const vector<CreateCustomAgentRequest::OntologyConfigList> & ontologyConfigList) { DARABONBA_PTR_SET_VALUE(ontologyConfigList_, ontologyConfigList) };
+    inline CreateCustomAgentRequest& setOntologyConfigList(vector<CreateCustomAgentRequest::OntologyConfigList> && ontologyConfigList) { DARABONBA_PTR_SET_RVALUE(ontologyConfigList_, ontologyConfigList) };
+
+
     // recommendQuestionList Field Functions 
     bool hasRecommendQuestionList() const { return this->recommendQuestionList_ != nullptr;};
     void deleteRecommendQuestionList() { this->recommendQuestionList_ = nullptr;};
@@ -581,30 +647,30 @@ namespace Models
 
   protected:
     // The type of the custom agent. Valid values:
-    // - Default: the system-built-in custom agent. Each workspace can have at most one Default agent, which cannot be deleted.
-    // - Common: a common custom agent.
+    // - Default: The system-built-in custom agent. Each space can have at most one Default agent, which cannot be deleted.
+    // - Common: A regular custom agent.
     shared_ptr<string> agentType_ {};
     // The callback feature configuration items.
     shared_ptr<CreateCustomAgentRequest::CallbackConfig> callbackConfig_ {};
     // The creation source. Valid values:
-    // - Default (leave empty): created by using a form.
-    // - SmartNew: intelligent development.
+    // - Default: Created by using a form. This is the default value if the parameter is left empty.
+    // - SmartNew: Created by using intelligent development.
     shared_ptr<string> createFrom_ {};
     // The current DMS unit.
     shared_ptr<string> DMSUnit_ {};
-    // The specified data scope in **JSON string format**.
-    // - General parameter description:
+    // The specified data scope in **JSON character string format**.
+    // - Common parameter descriptions:
     //   - tableFlag: true indicates that the data scope is specified.
-    //   - scope: personal is a fixed value.
-    //   - personal: the parameters passed for file and database types.
+    //   - scope: personal, which is a fixed value.
+    //   - personal: The parameters passed for file and database types.
     // 
     // **File type**. Pass parameters in the following format:
-    // - DataSourceType: remote_data_center is a fixed value.
-    // - FileId: the file ID.
-    // - Database: the database name returned by the ListDataCenterTable operation, which is usually the file name.
-    // - Tables: the table names returned by the ListDataCenterTable operation.
-    // - TableIds: the table IDs returned by the ListDataCenterTable operation.
-    // - RegionId: the current region.
+    // - DataSourceType: remote_data_center, which is a fixed value.
+    // - FileId: The file ID.
+    // - Database: The database name returned by the ListDataCenterTable operation, which is usually the file name.
+    // - Tables: The table names returned by the ListDataCenterTable operation.
+    // - TableIds: The table IDs returned by the ListDataCenterTable operation.
+    // - RegionId: The current region.
     // ```
     // {
     //   "tableFlag": true,
@@ -625,16 +691,16 @@ namespace Models
     // ```
     // 
     // **Database type**. Pass parameters in the following format:
-    // - DataSourceType: database is a fixed value.
-    // - DmsInstanceId: the DMS instance ID returned by the data center operation.
-    // - DmsDatabaseId: the DMS database ID returned by the data center operation.
-    // - FileId: the instance name. (Deprecated)
-    // - DbName: the database name returned by the data center operation.
-    // - Database: the database name returned by the data center operation.
-    // - Tables: the table names returned by the data center operation.
-    // - TableIds: the table IDs returned by the data center operation.
-    // - Engine: the engine type (mysql or postgresql).
-    // - RegionId: the current region.
+    // - DataSourceType: database, which is a fixed value.
+    // - DmsInstanceId: The DMS instance ID returned by the data center operation.
+    // - DmsDatabaseId: The DMS database ID returned by the data center operation.
+    // - FileId: The instance name. **[Deprecated]**
+    // - DbName: The database name returned by the data center operation.
+    // - Database: The database name returned by the data center operation.
+    // - Tables: The table names returned by the data center operation.
+    // - TableIds: The table IDs returned by the data center operation.
+    // - Engine: The engine type, such as mysql or postgresql.
+    // - RegionId: The current region.
     // ```
     // {
     //   "tableFlag": true,
@@ -662,11 +728,11 @@ namespace Models
     shared_ptr<string> description_ {};
     // The execution configuration.
     shared_ptr<CreateCustomAgentRequest::ExecutionConfig> executionConfig_ {};
-    // The instruction.
-    // - Input limit: up to 10,000 characters.
+    // The instructions.
+    // - Input limit: A maximum of 10,000 characters.
     shared_ptr<string> instruction_ {};
     // The knowledge.
-    // - Input limit: up to 10,000 characters.
+    // - Input limit: A maximum of 10,000 characters.
     shared_ptr<string> knowledge_ {};
     // The external knowledge bases.
     shared_ptr<vector<CreateCustomAgentRequest::KnowledgeConfigList>> knowledgeConfigList_ {};
@@ -674,8 +740,10 @@ namespace Models
     shared_ptr<vector<CreateCustomAgentRequest::KnowledgeSemanticConfigList>> knowledgeSemanticConfigList_ {};
     // The name of the custom agent.
     shared_ptr<string> name_ {};
+    // The ontology configuration list.
+    shared_ptr<vector<CreateCustomAgentRequest::OntologyConfigList>> ontologyConfigList_ {};
     // The list of recommended questions.
-    // - You can configure up to 10 recommended questions.
+    // - You can configure a maximum of 10 recommended questions.
     shared_ptr<vector<string>> recommendQuestionList_ {};
     // The ID of the referenced historical session.
     shared_ptr<string> relatedSessionId_ {};

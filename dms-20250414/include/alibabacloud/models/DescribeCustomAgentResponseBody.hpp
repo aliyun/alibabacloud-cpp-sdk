@@ -65,6 +65,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Name, name_);
         DARABONBA_PTR_TO_JSON(NextRuntime, nextRuntime_);
         DARABONBA_PTR_TO_JSON(OfflineTime, offlineTime_);
+        DARABONBA_PTR_TO_JSON(OntologyConfigList, ontologyConfigList_);
         DARABONBA_PTR_TO_JSON(RecommendQuestionList, recommendQuestionList_);
         DARABONBA_PTR_TO_JSON(Region, region_);
         DARABONBA_PTR_TO_JSON(RelatedSessionId, relatedSessionId_);
@@ -102,6 +103,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Name, name_);
         DARABONBA_PTR_FROM_JSON(NextRuntime, nextRuntime_);
         DARABONBA_PTR_FROM_JSON(OfflineTime, offlineTime_);
+        DARABONBA_PTR_FROM_JSON(OntologyConfigList, ontologyConfigList_);
         DARABONBA_PTR_FROM_JSON(RecommendQuestionList, recommendQuestionList_);
         DARABONBA_PTR_FROM_JSON(Region, region_);
         DARABONBA_PTR_FROM_JSON(RelatedSessionId, relatedSessionId_);
@@ -174,10 +176,65 @@ namespace Models
       protected:
         // The cron expression for time-based scheduling.
         shared_ptr<string> cronExpression_ {};
-        // The question for the scheduled task.
+        // The query for the scheduled task.
         shared_ptr<string> query_ {};
-        // The referenced historical session ID.
+        // The ID of the referenced historical session.
         shared_ptr<string> relatedSessionId_ {};
+      };
+
+      class OntologyConfigList : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const OntologyConfigList& obj) { 
+          DARABONBA_PTR_TO_JSON(BusinessSpaceId, businessSpaceId_);
+          DARABONBA_PTR_TO_JSON(InstanceUuid, instanceUuid_);
+          DARABONBA_PTR_TO_JSON(KnowledgeSpaceId, knowledgeSpaceId_);
+        };
+        friend void from_json(const Darabonba::Json& j, OntologyConfigList& obj) { 
+          DARABONBA_PTR_FROM_JSON(BusinessSpaceId, businessSpaceId_);
+          DARABONBA_PTR_FROM_JSON(InstanceUuid, instanceUuid_);
+          DARABONBA_PTR_FROM_JSON(KnowledgeSpaceId, knowledgeSpaceId_);
+        };
+        OntologyConfigList() = default ;
+        OntologyConfigList(const OntologyConfigList &) = default ;
+        OntologyConfigList(OntologyConfigList &&) = default ;
+        OntologyConfigList(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~OntologyConfigList() = default ;
+        OntologyConfigList& operator=(const OntologyConfigList &) = default ;
+        OntologyConfigList& operator=(OntologyConfigList &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->businessSpaceId_ == nullptr
+        && this->instanceUuid_ == nullptr && this->knowledgeSpaceId_ == nullptr; };
+        // businessSpaceId Field Functions 
+        bool hasBusinessSpaceId() const { return this->businessSpaceId_ != nullptr;};
+        void deleteBusinessSpaceId() { this->businessSpaceId_ = nullptr;};
+        inline string getBusinessSpaceId() const { DARABONBA_PTR_GET_DEFAULT(businessSpaceId_, "") };
+        inline OntologyConfigList& setBusinessSpaceId(string businessSpaceId) { DARABONBA_PTR_SET_VALUE(businessSpaceId_, businessSpaceId) };
+
+
+        // instanceUuid Field Functions 
+        bool hasInstanceUuid() const { return this->instanceUuid_ != nullptr;};
+        void deleteInstanceUuid() { this->instanceUuid_ = nullptr;};
+        inline string getInstanceUuid() const { DARABONBA_PTR_GET_DEFAULT(instanceUuid_, "") };
+        inline OntologyConfigList& setInstanceUuid(string instanceUuid) { DARABONBA_PTR_SET_VALUE(instanceUuid_, instanceUuid) };
+
+
+        // knowledgeSpaceId Field Functions 
+        bool hasKnowledgeSpaceId() const { return this->knowledgeSpaceId_ != nullptr;};
+        void deleteKnowledgeSpaceId() { this->knowledgeSpaceId_ = nullptr;};
+        inline string getKnowledgeSpaceId() const { DARABONBA_PTR_GET_DEFAULT(knowledgeSpaceId_, "") };
+        inline OntologyConfigList& setKnowledgeSpaceId(string knowledgeSpaceId) { DARABONBA_PTR_SET_VALUE(knowledgeSpaceId_, knowledgeSpaceId) };
+
+
+      protected:
+        // The ontology business space ID.
+        shared_ptr<string> businessSpaceId_ {};
+        // The ontology instance ID.
+        shared_ptr<string> instanceUuid_ {};
+        // The ontology knowledge space ID.
+        shared_ptr<string> knowledgeSpaceId_ {};
       };
 
       class KnowledgeSemanticConfigList : public Darabonba::Model {
@@ -243,8 +300,8 @@ namespace Models
         // The knowledge UUID.
         shared_ptr<string> knowledgeUuid_ {};
         // The knowledge semantic type. Valid values:
-        // - sql_template: SQL template.
-        // - ossie_model: Ossie semantic view.
+        // - sql_template: SQL template
+        // - ossie_model: Ossie semantic view
         shared_ptr<string> type_ {};
       };
 
@@ -296,8 +353,8 @@ namespace Models
 
       protected:
         // The access type. Valid values:
-        // - mcp: Accessed through MCP.
-        // - dms_kb: Accessed through the DMS knowledge base.
+        // - mcp: accessed through MCP
+        // - dms_kb: accessed through DMS knowledge base
         shared_ptr<string> accessType_ {};
         // The knowledge base ID.
         shared_ptr<string> kbUuid_ {};
@@ -382,11 +439,11 @@ namespace Models
         // The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false**. Valid values: [0, 1].
         // 
         // The following are descriptions of some tendency values:
-        // - 0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.
-        // - 0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.
-        // - 0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.
-        // - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance criteria.
-        // - 1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.
+        // - 0.0: No questions asked. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.
+        // - 0.1: Plan confirmation only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.
+        // - 0.4: Questions asked when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.
+        // - 0.7: Questions asked when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance criteria.
+        // - 1.0: Full alignment throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.
         shared_ptr<double> clarificationTendency_ {};
         // Specifies whether to prohibit appending data sources during the session.
         shared_ptr<bool> forbiddenAppendDataSource_ {};
@@ -396,7 +453,7 @@ namespace Models
         shared_ptr<bool> skipPlan_ {};
         // Specifies whether to skip all SQL confirmations.
         shared_ptr<bool> skipSqlConfirm_ {};
-        // Specifies whether to skip the web report rendering confirmation.
+        // Specifies whether to skip the web report generation confirmation.
         shared_ptr<bool> skipWebReportConfirm_ {};
       };
 
@@ -465,11 +522,11 @@ namespace Models
 
 
       protected:
-        // The callback tool invocation parameters.
+        // The parameters to invoke the callback tool.
         shared_ptr<string> callbackArgs_ {};
-        // The prompt for generating callback tool invocation parameters.
+        // The prompt for generating parameters to invoke the callback tool.
         shared_ptr<string> callbackPrompt_ {};
-        // The timing of callback tool invocation.
+        // The timing for callback tool calling.
         shared_ptr<int32_t> callbackTime_ {};
         // The callback tool identifier.
         shared_ptr<string> toolId_ {};
@@ -482,9 +539,9 @@ namespace Models
         && this->DMSUnit_ == nullptr && this->dataJson_ == nullptr && this->defaultAgent_ == nullptr && this->description_ == nullptr && this->dmsUnit_ == nullptr
         && this->executionConfig_ == nullptr && this->gmtCreated_ == nullptr && this->gmtModified_ == nullptr && this->instruction_ == nullptr && this->isScheduleTask_ == nullptr
         && this->knowledge_ == nullptr && this->knowledgeConfigList_ == nullptr && this->knowledgeSemanticConfigList_ == nullptr && this->modifier_ == nullptr && this->modifierUserName_ == nullptr
-        && this->name_ == nullptr && this->nextRuntime_ == nullptr && this->offlineTime_ == nullptr && this->recommendQuestionList_ == nullptr && this->region_ == nullptr
-        && this->relatedSessionId_ == nullptr && this->releaseTime_ == nullptr && this->scheduleTaskConfig_ == nullptr && this->status_ == nullptr && this->textReportConfig_ == nullptr
-        && this->userSpecifiedSkillList_ == nullptr && this->webReportConfig_ == nullptr && this->webReportTheme_ == nullptr && this->workspaceId_ == nullptr; };
+        && this->name_ == nullptr && this->nextRuntime_ == nullptr && this->offlineTime_ == nullptr && this->ontologyConfigList_ == nullptr && this->recommendQuestionList_ == nullptr
+        && this->region_ == nullptr && this->relatedSessionId_ == nullptr && this->releaseTime_ == nullptr && this->scheduleTaskConfig_ == nullptr && this->status_ == nullptr
+        && this->textReportConfig_ == nullptr && this->userSpecifiedSkillList_ == nullptr && this->webReportConfig_ == nullptr && this->webReportTheme_ == nullptr && this->workspaceId_ == nullptr; };
       // agentType Field Functions 
       bool hasAgentType() const { return this->agentType_ != nullptr;};
       void deleteAgentType() { this->agentType_ = nullptr;};
@@ -661,6 +718,15 @@ namespace Models
       inline Data& setOfflineTime(string offlineTime) { DARABONBA_PTR_SET_VALUE(offlineTime_, offlineTime) };
 
 
+      // ontologyConfigList Field Functions 
+      bool hasOntologyConfigList() const { return this->ontologyConfigList_ != nullptr;};
+      void deleteOntologyConfigList() { this->ontologyConfigList_ = nullptr;};
+      inline const vector<Data::OntologyConfigList> & getOntologyConfigList() const { DARABONBA_PTR_GET_CONST(ontologyConfigList_, vector<Data::OntologyConfigList>) };
+      inline vector<Data::OntologyConfigList> getOntologyConfigList() { DARABONBA_PTR_GET(ontologyConfigList_, vector<Data::OntologyConfigList>) };
+      inline Data& setOntologyConfigList(const vector<Data::OntologyConfigList> & ontologyConfigList) { DARABONBA_PTR_SET_VALUE(ontologyConfigList_, ontologyConfigList) };
+      inline Data& setOntologyConfigList(vector<Data::OntologyConfigList> && ontologyConfigList) { DARABONBA_PTR_SET_RVALUE(ontologyConfigList_, ontologyConfigList) };
+
+
       // recommendQuestionList Field Functions 
       bool hasRecommendQuestionList() const { return this->recommendQuestionList_ != nullptr;};
       void deleteRecommendQuestionList() { this->recommendQuestionList_ = nullptr;};
@@ -746,18 +812,18 @@ namespace Models
 
     protected:
       // The type of the custom agent. Valid values:
-      // - Default: The system-built-in custom agent.
-      // - Common: A common custom agent.
+      // - Default: system-built-in custom agent
+      // - Common: regular custom agent
       shared_ptr<string> agentType_ {};
-      // The primary Alibaba Cloud account ID.
+      // The ID of the primary Alibaba Cloud account.
       shared_ptr<string> aliyunParentUid_ {};
       // The Alibaba Cloud account ID.
       shared_ptr<string> aliyunUid_ {};
-      // The callback configuration.
+      // The callback feature configuration item.
       shared_ptr<Data::CallbackConfig> callbackConfig_ {};
       // The name of the creator.
       shared_ptr<string> creatorUserName_ {};
-      // The custom agent ID.
+      // The ID of the custom agent.
       shared_ptr<string> customAgentId_ {};
       // The current DMS unit.
       shared_ptr<string> DMSUnit_ {};
@@ -795,11 +861,13 @@ namespace Models
       shared_ptr<int64_t> nextRuntime_ {};
       // The offline time.
       shared_ptr<string> offlineTime_ {};
+      // The ontology configuration list.
+      shared_ptr<vector<Data::OntologyConfigList>> ontologyConfigList_ {};
       // The list of recommended questions. You can configure up to 10 recommended questions.
       shared_ptr<vector<string>> recommendQuestionList_ {};
       // The region.
       shared_ptr<string> region_ {};
-      // The referenced historical session ID.
+      // The ID of the referenced historical session.
       shared_ptr<string> relatedSessionId_ {};
       // The release time.
       shared_ptr<string> releaseTime_ {};
@@ -814,11 +882,11 @@ namespace Models
       // The web report format.
       shared_ptr<string> webReportConfig_ {};
       // The web report theme. Valid values:
-      // - default: Default.
-      // - journal: Journal.
-      // - legacy: Legacy.
-      // - neobrutalism: Neobrutalism.
-      // - infographic: Infographic.
+      // - default: default
+      // - journal: journal
+      // - legacy: classic
+      // - neobrutalism: stylized
+      // - infographic: infographic
       shared_ptr<string> webReportTheme_ {};
       // The workspace ID.
       shared_ptr<string> workspaceId_ {};
@@ -872,10 +940,10 @@ namespace Models
     shared_ptr<string> errorMessage_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
+    // Indicates whether the request is successful. Valid values:
     // 
-    // - **true**: The request was successful.                                 
-    // - **false**: The request failed.
+    // - **true**: The request is successful.                                 
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
   };
 

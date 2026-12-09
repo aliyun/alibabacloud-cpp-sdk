@@ -161,24 +161,22 @@ namespace Models
       protected:
         // The custom agent ID.
         shared_ptr<string> customAgentId_ {};
-        // The stage of the custom agent. Valid values:
-        // - **debug**: Debug stage.
+        // The usage stage of the custom agent. Valid values:
+        // - **debug**: Debugging stage.
         // - **prod**: Production stage.
         shared_ptr<string> customAgentStage_ {};
-        // Specifies whether to enable web search.
+        // Specifies whether web search is enabled.
         shared_ptr<bool> enableSearch_ {};
         // The language. Valid values:
         // - **CHINESE**: Chinese.
         // - **ENGLISH**: English.
         shared_ptr<string> language_ {};
         // The mode. Valid values:
-        // - **ASK_DATA**: Ask data mode.
+        // - **ASK_DATA**: Data query mode.
         // - **ANALYSIS**: Analysis mode.
         // - **INSIGHT**: Insight mode.
         shared_ptr<string> mode_ {};
-        // The name of the user OSS bucket.
-        // 
-        // Analysis process files and report outputs can be uploaded to the user-specified OSS bucket.
+        // The name of the user\"s OSS bucket. Analysis process files and report outputs can be uploaded to the user-specified OSS bucket.
         shared_ptr<string> userOssBucket_ {};
       };
 
@@ -271,13 +269,13 @@ namespace Models
       shared_ptr<string> agentStatus_ {};
       // The session creation time.
       shared_ptr<int64_t> createTime_ {};
-      // Indicates whether the session is favorited by the current logged-in user in the workspace.
+      // Specifies whether the session is favorited by the current logged-on user in the workspace.
       shared_ptr<bool> favoriteInWorkspace_ {};
       // The file ID.
       shared_ptr<string> file_ {};
-      // Indicates whether the session is favorited by the current logged-in user.
+      // Specifies whether the session is favorited by the current logged-on user.
       shared_ptr<bool> saved_ {};
-      // The session configuration item.
+      // The session configurations.
       shared_ptr<Data::SessionConfig> sessionConfig_ {};
       // The Data Agent session ID.
       shared_ptr<string> sessionId_ {};
@@ -360,7 +358,7 @@ namespace Models
   protected:
     // The response struct.
     shared_ptr<vector<ListDataAgentSessionResponseBody::Data>> data_ {};
-    // The error code returned when the request fails.
+    // The error code returned when a request exception occurs.
     shared_ptr<string> errorCode_ {};
     // The error message returned when the call fails.
     shared_ptr<string> errorMessage_ {};
@@ -370,12 +368,12 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
+    // Indicates whether the request is successful. Valid values:
     // 
-    // - **true**: The request was successful.
-    // - **false**: The request failed.
+    // - **true**: The request is successful.
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
-    // The total number of records.
+    // The total number of entries.
     shared_ptr<int32_t> total_ {};
     // The total number of pages.
     shared_ptr<int32_t> totalPages_ {};

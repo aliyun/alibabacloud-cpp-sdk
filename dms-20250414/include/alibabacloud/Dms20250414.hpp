@@ -671,7 +671,7 @@ namespace Dms20250414
       Models::DeleteWorkspaceCodeResponse deleteWorkspaceCode(const Models::DeleteWorkspaceCodeRequest &request);
 
       /**
-       * @summary Queries the details of a custom agent by custom agent ID.
+       * @summary Retrieves the details of a custom agent by custom agent ID.
        *
        * @param request DescribeCustomAgentRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -680,7 +680,7 @@ namespace Dms20250414
       Models::DescribeCustomAgentResponse describeCustomAgentWithOptions(const Models::DescribeCustomAgentRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of a custom agent by custom agent ID.
+       * @summary Retrieves the details of a custom agent by custom agent ID.
        *
        * @param request DescribeCustomAgentRequest
        * @return DescribeCustomAgentResponse
@@ -1549,7 +1549,7 @@ namespace Dms20250414
       Models::ListAirflowsResponse listAirflows(const Models::ListAirflowsRequest &request);
 
       /**
-       * @summary Lists all custom agents in personal and team workspaces.
+       * @summary ListCustomAgent retrieves all custom agents in personal and workspace spaces
        *
        * @param request ListCustomAgentRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1558,7 +1558,7 @@ namespace Dms20250414
       Models::ListCustomAgentResponse listCustomAgentWithOptions(const Models::ListCustomAgentRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists all custom agents in personal and team workspaces.
+       * @summary ListCustomAgent retrieves all custom agents in personal and workspace spaces
        *
        * @param request ListCustomAgentRequest
        * @return ListCustomAgentResponse
@@ -1680,16 +1680,16 @@ namespace Dms20250414
       Models::ListDataAgentMemoryResponse listDataAgentMemory(const Models::ListDataAgentMemoryRequest &request);
 
       /**
-       * @summary Retrieves the list of historical session descriptions for Data Agent.
+       * @summary Retrieves a list of historical Data Agent session descriptions.
        *
-       * @param request ListDataAgentSessionRequest
+       * @param tmpReq ListDataAgentSessionRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return ListDataAgentSessionResponse
        */
-      Models::ListDataAgentSessionResponse listDataAgentSessionWithOptions(const Models::ListDataAgentSessionRequest &request, const Darabonba::RuntimeOptions &runtime);
+      Models::ListDataAgentSessionResponse listDataAgentSessionWithOptions(const Models::ListDataAgentSessionRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the list of historical session descriptions for Data Agent.
+       * @summary Retrieves a list of historical Data Agent session descriptions.
        *
        * @param request ListDataAgentSessionRequest
        * @return ListDataAgentSessionResponse
@@ -1939,7 +1939,7 @@ namespace Dms20250414
       Models::ListWorkspaceCodeResponse listWorkspaceCode(const Models::ListWorkspaceCodeRequest &request);
 
       /**
-       * @summary Modifies a custom agent in a personal or team workspace.
+       * @summary Modifies a custom agent in a personal space or workspace.
        *
        * @param tmpReq ModifyCustomAgentRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1948,7 +1948,7 @@ namespace Dms20250414
       Models::ModifyCustomAgentResponse modifyCustomAgentWithOptions(const Models::ModifyCustomAgentRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies a custom agent in a personal or team workspace.
+       * @summary Modifies a custom agent in a personal space or workspace.
        *
        * @param request ModifyCustomAgentRequest
        * @return ModifyCustomAgentResponse

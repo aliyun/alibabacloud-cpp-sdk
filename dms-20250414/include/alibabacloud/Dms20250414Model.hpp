@@ -339,6 +339,7 @@
 #include <alibabacloud/models/ListDataAgentMemoryResponseBody.hpp>
 #include <alibabacloud/models/ListDataAgentMemoryResponse.hpp>
 #include <alibabacloud/models/ListDataAgentSessionRequest.hpp>
+#include <alibabacloud/models/ListDataAgentSessionShrinkRequest.hpp>
 #include <alibabacloud/models/ListDataAgentSessionResponseBody.hpp>
 #include <alibabacloud/models/ListDataAgentSessionResponse.hpp>
 #include <alibabacloud/models/ListDataAgentSkillMetaRequest.hpp>

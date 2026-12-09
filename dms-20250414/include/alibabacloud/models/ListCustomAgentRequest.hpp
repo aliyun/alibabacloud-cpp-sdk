@@ -94,19 +94,19 @@ namespace Models
 
 
   protected:
-    // The custom agent type. Valid values:
-    // - Default: built-in custom agent
-    // - Common: regular custom agent
+    // The custom agent type.
+    // - Default: System built-in custom agent.
+    // - Common: Regular custom agent.
     shared_ptr<string> agentType_ {};
-    // The page number. Pages start from 1.
+    // The page number. Pages start from page 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
-    // Specifies whether to query all published custom agents. Default value: false.
+    // Specifies whether to query all custom agents in the released state. Default value: false.
     shared_ptr<bool> queryAllReleased_ {};
-    // The search keyword. Supports fuzzy search for custom agent names and descriptions.
+    // The search keyword. Supports fuzzy search by custom agent name and description.
     shared_ptr<string> searchKey_ {};
-    // The custom agent status.
+    // The status of the custom agent.
     shared_ptr<string> status_ {};
     // The workspace ID.
     shared_ptr<string> workspaceId_ {};

@@ -774,6 +774,10 @@ CreateCustomAgentResponse Client::createCustomAgentWithOptions(const CreateCusto
     request.setKnowledgeSemanticConfigListShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getKnowledgeSemanticConfigList(), "KnowledgeSemanticConfigList", "json"));
   }
 
+  if (!!tmpReq.hasOntologyConfigList()) {
+    request.setOntologyConfigListShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getOntologyConfigList(), "OntologyConfigList", "json"));
+  }
+
   if (!!tmpReq.hasRecommendQuestionList()) {
     request.setRecommendQuestionListShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getRecommendQuestionList(), "RecommendQuestionList", "json"));
   }
@@ -833,6 +837,10 @@ CreateCustomAgentResponse Client::createCustomAgentWithOptions(const CreateCusto
 
   if (!!request.hasName()) {
     query["Name"] = request.getName();
+  }
+
+  if (!!request.hasOntologyConfigListShrink()) {
+    query["OntologyConfigList"] = request.getOntologyConfigListShrink();
   }
 
   if (!!request.hasRecommendQuestionListShrink()) {
@@ -2256,7 +2264,7 @@ DeleteWorkspaceCodeResponse Client::deleteWorkspaceCode(const DeleteWorkspaceCod
 }
 
 /**
- * @summary Queries the details of a custom agent by custom agent ID.
+ * @summary Retrieves the details of a custom agent by custom agent ID.
  *
  * @param request DescribeCustomAgentRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2291,7 +2299,7 @@ DescribeCustomAgentResponse Client::describeCustomAgentWithOptions(const Describ
 }
 
 /**
- * @summary Queries the details of a custom agent by custom agent ID.
+ * @summary Retrieves the details of a custom agent by custom agent ID.
  *
  * @param request DescribeCustomAgentRequest
  * @return DescribeCustomAgentResponse
@@ -4875,7 +4883,7 @@ ListAirflowsResponse Client::listAirflows(const ListAirflowsRequest &request) {
 }
 
 /**
- * @summary Lists all custom agents in personal and team workspaces.
+ * @summary ListCustomAgent retrieves all custom agents in personal and workspace spaces
  *
  * @param request ListCustomAgentRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4930,7 +4938,7 @@ ListCustomAgentResponse Client::listCustomAgentWithOptions(const ListCustomAgent
 }
 
 /**
- * @summary Lists all custom agents in personal and team workspaces.
+ * @summary ListCustomAgent retrieves all custom agents in personal and workspace spaces
  *
  * @param request ListCustomAgentRequest
  * @return ListCustomAgentResponse
@@ -5369,14 +5377,20 @@ ListDataAgentMemoryResponse Client::listDataAgentMemory(const ListDataAgentMemor
 }
 
 /**
- * @summary Retrieves the list of historical session descriptions for Data Agent.
+ * @summary Retrieves a list of historical Data Agent session descriptions.
  *
- * @param request ListDataAgentSessionRequest
+ * @param tmpReq ListDataAgentSessionRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return ListDataAgentSessionResponse
  */
-ListDataAgentSessionResponse Client::listDataAgentSessionWithOptions(const ListDataAgentSessionRequest &request, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
+ListDataAgentSessionResponse Client::listDataAgentSessionWithOptions(const ListDataAgentSessionRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListDataAgentSessionShrinkRequest request = ListDataAgentSessionShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasExcludeSessionEntries()) {
+    request.setExcludeSessionEntriesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getExcludeSessionEntries(), "ExcludeSessionEntries", "json"));
+  }
+
   json query = {};
   if (!!request.hasCreateEndTime()) {
     query["CreateEndTime"] = request.getCreateEndTime();
@@ -5396,6 +5410,10 @@ ListDataAgentSessionResponse Client::listDataAgentSessionWithOptions(const ListD
 
   if (!!request.hasDMSUnit()) {
     query["DMSUnit"] = request.getDMSUnit();
+  }
+
+  if (!!request.hasExcludeSessionEntriesShrink()) {
+    query["ExcludeSessionEntries"] = request.getExcludeSessionEntriesShrink();
   }
 
   if (!!request.hasIsSaved()) {
@@ -5444,7 +5462,7 @@ ListDataAgentSessionResponse Client::listDataAgentSessionWithOptions(const ListD
 }
 
 /**
- * @summary Retrieves the list of historical session descriptions for Data Agent.
+ * @summary Retrieves a list of historical Data Agent session descriptions.
  *
  * @param request ListDataAgentSessionRequest
  * @return ListDataAgentSessionResponse
@@ -6391,7 +6409,7 @@ ListWorkspaceCodeResponse Client::listWorkspaceCode(const ListWorkspaceCodeReque
 }
 
 /**
- * @summary Modifies a custom agent in a personal or team workspace.
+ * @summary Modifies a custom agent in a personal space or workspace.
  *
  * @param tmpReq ModifyCustomAgentRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6415,6 +6433,10 @@ ModifyCustomAgentResponse Client::modifyCustomAgentWithOptions(const ModifyCusto
 
   if (!!tmpReq.hasKnowledgeSemanticConfigList()) {
     request.setKnowledgeSemanticConfigListShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getKnowledgeSemanticConfigList(), "KnowledgeSemanticConfigList", "json"));
+  }
+
+  if (!!tmpReq.hasOntologyConfigList()) {
+    request.setOntologyConfigListShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getOntologyConfigList(), "OntologyConfigList", "json"));
   }
 
   if (!!tmpReq.hasRecommendQuestionList()) {
@@ -6474,6 +6496,10 @@ ModifyCustomAgentResponse Client::modifyCustomAgentWithOptions(const ModifyCusto
     query["Name"] = request.getName();
   }
 
+  if (!!request.hasOntologyConfigListShrink()) {
+    query["OntologyConfigList"] = request.getOntologyConfigListShrink();
+  }
+
   if (!!request.hasRecommendQuestionListShrink()) {
     query["RecommendQuestionList"] = request.getRecommendQuestionListShrink();
   }
@@ -6524,7 +6550,7 @@ ModifyCustomAgentResponse Client::modifyCustomAgentWithOptions(const ModifyCusto
 }
 
 /**
- * @summary Modifies a custom agent in a personal or team workspace.
+ * @summary Modifies a custom agent in a personal space or workspace.
  *
  * @param request ModifyCustomAgentRequest
  * @return ModifyCustomAgentResponse
