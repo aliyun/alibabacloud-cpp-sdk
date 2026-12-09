@@ -667,6 +667,9 @@
 #include <alibabacloud/models/GetOfficeSiteSsoStatusRequest.hpp>
 #include <alibabacloud/models/GetOfficeSiteSsoStatusResponseBody.hpp>
 #include <alibabacloud/models/GetOfficeSiteSsoStatusResponse.hpp>
+#include <alibabacloud/models/GetP2PTokenRequest.hpp>
+#include <alibabacloud/models/GetP2PTokenResponseBody.hpp>
+#include <alibabacloud/models/GetP2PTokenResponse.hpp>
 #include <alibabacloud/models/GetPeripheralDriverSwitchStatusRequest.hpp>
 #include <alibabacloud/models/GetPeripheralDriverSwitchStatusResponseBody.hpp>
 #include <alibabacloud/models/GetPeripheralDriverSwitchStatusResponse.hpp>

@@ -4383,6 +4383,23 @@ namespace Ecd20200930
       Models::GetOfficeSiteSsoStatusResponse getOfficeSiteSsoStatus(const Models::GetOfficeSiteSsoStatusRequest &request);
 
       /**
+       * @summary Obtains the on-device network redirection credential.
+       *
+       * @param request GetP2PTokenRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetP2PTokenResponse
+       */
+      Models::GetP2PTokenResponse getP2PTokenWithOptions(const Models::GetP2PTokenRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Obtains the on-device network redirection credential.
+       *
+       * @param request GetP2PTokenRequest
+       * @return GetP2PTokenResponse
+       */
+      Models::GetP2PTokenResponse getP2PToken(const Models::GetP2PTokenRequest &request);
+
+      /**
        * @summary Queries the enabling status of peripheral drivers based on the driver ownership type.
        *
        * @param request GetPeripheralDriverSwitchStatusRequest

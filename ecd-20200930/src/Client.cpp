@@ -15703,6 +15703,52 @@ GetOfficeSiteSsoStatusResponse Client::getOfficeSiteSsoStatus(const GetOfficeSit
 }
 
 /**
+ * @summary Obtains the on-device network redirection credential.
+ *
+ * @param request GetP2PTokenRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetP2PTokenResponse
+ */
+GetP2PTokenResponse Client::getP2PTokenWithOptions(const GetP2PTokenRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDesktopId()) {
+    query["DesktopId"] = request.getDesktopId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetP2PToken"},
+    {"version" , "2020-09-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetP2PTokenResponse>();
+}
+
+/**
+ * @summary Obtains the on-device network redirection credential.
+ *
+ * @param request GetP2PTokenRequest
+ * @return GetP2PTokenResponse
+ */
+GetP2PTokenResponse Client::getP2PToken(const GetP2PTokenRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getP2PTokenWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the enabling status of peripheral drivers based on the driver ownership type.
  *
  * @param request GetPeripheralDriverSwitchStatusRequest
