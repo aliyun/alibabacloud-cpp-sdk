@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_LISTINDEXFILEDETAILSREQUEST_HPP_
 #define ALIBABACLOUD_MODELS_LISTINDEXFILEDETAILSREQUEST_HPP_
 #include <darabonba/Core.hpp>
+#include <vector>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -16,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(DocumentName, documentName_);
       DARABONBA_PTR_TO_JSON(DocumentStatus, documentStatus_);
       DARABONBA_PTR_TO_JSON(EnableNameLike, enableNameLike_);
+      DARABONBA_PTR_TO_JSON(FileIds, fileIds_);
       DARABONBA_PTR_TO_JSON(IndexId, indexId_);
       DARABONBA_PTR_TO_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
@@ -24,6 +26,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(DocumentName, documentName_);
       DARABONBA_PTR_FROM_JSON(DocumentStatus, documentStatus_);
       DARABONBA_PTR_FROM_JSON(EnableNameLike, enableNameLike_);
+      DARABONBA_PTR_FROM_JSON(FileIds, fileIds_);
       DARABONBA_PTR_FROM_JSON(IndexId, indexId_);
       DARABONBA_PTR_FROM_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
@@ -40,7 +43,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->documentName_ == nullptr
-        && this->documentStatus_ == nullptr && this->enableNameLike_ == nullptr && this->indexId_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr; };
+        && this->documentStatus_ == nullptr && this->enableNameLike_ == nullptr && this->fileIds_ == nullptr && this->indexId_ == nullptr && this->pageNumber_ == nullptr
+        && this->pageSize_ == nullptr; };
     // documentName Field Functions 
     bool hasDocumentName() const { return this->documentName_ != nullptr;};
     void deleteDocumentName() { this->documentName_ = nullptr;};
@@ -60,6 +64,15 @@ namespace Models
     void deleteEnableNameLike() { this->enableNameLike_ = nullptr;};
     inline string getEnableNameLike() const { DARABONBA_PTR_GET_DEFAULT(enableNameLike_, "") };
     inline ListIndexFileDetailsRequest& setEnableNameLike(string enableNameLike) { DARABONBA_PTR_SET_VALUE(enableNameLike_, enableNameLike) };
+
+
+    // fileIds Field Functions 
+    bool hasFileIds() const { return this->fileIds_ != nullptr;};
+    void deleteFileIds() { this->fileIds_ = nullptr;};
+    inline const vector<string> & getFileIds() const { DARABONBA_PTR_GET_CONST(fileIds_, vector<string>) };
+    inline vector<string> getFileIds() { DARABONBA_PTR_GET(fileIds_, vector<string>) };
+    inline ListIndexFileDetailsRequest& setFileIds(const vector<string> & fileIds) { DARABONBA_PTR_SET_VALUE(fileIds_, fileIds) };
+    inline ListIndexFileDetailsRequest& setFileIds(vector<string> && fileIds) { DARABONBA_PTR_SET_RVALUE(fileIds_, fileIds) };
 
 
     // indexId Field Functions 
@@ -84,31 +97,33 @@ namespace Models
 
 
   protected:
-    // Filters the returned file details list by file name. Default value: empty, which means no filtering by file name.
+    // Filters the returned file detail list by file name. Default value: empty. This indicates that the results are not filtered by file name.
     shared_ptr<string> documentName_ {};
     // Filters the returned file list by file import status. Valid values:
     // 
-    // - INSERT_ERROR: Import to index failed.
+    // - INSERT_ERROR: Index import failed.
     // - RUNNING: Index building in progress.
     // - DELETED: Deleted.
-    // - FINISH: Index building succeeded.
+    // - FINISH: Index built successfully.
     // - PARSE_FAILED: Parsing failed.
     // - DOC_PARSING: Parsing in progress.
     // 
-    // Default value: empty, which means no filtering by file import status.
+    // Default value: empty. This indicates that the results are not filtered by file import status.
     shared_ptr<string> documentStatus_ {};
-    // Specifies whether to enable fuzzy matching for file names. This parameter is used together with the `DocumentName` parameter. Valid values:
+    // Specifies whether to enable fuzzy match for file names. This parameter is used together with the `DocumentName` parameter. Valid values:
     // 
-    // - true: Performs fuzzy matching on the returned file list based on the file name.
-    // - false: Performs exact matching on the returned file list based on the file name.
+    // - true: Enables fuzzy match for the returned file list based on file names.
+    // - false: Disables fuzzy match and uses exact match based on file names.
     // 
     // Default value: false.
     shared_ptr<string> enableNameLike_ {};
-    // The knowledge base ID, which is the `Data.Id` returned by the **CreateIndex** operation.
+    // The list of file IDs to query. You can specify up to 100 file IDs in a single query.
+    shared_ptr<vector<string>> fileIds_ {};
+    // The knowledge base ID, which is the `Data.Id` value returned by the **CreateIndex** operation.
     shared_ptr<string> indexId_ {};
-    // The page number to query. Minimum value: 1. Default value: 1.
+    // The page number to query. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of files to display per page in a paging query. Maximum value: 10.
+    // Specifies the number of files to return per page for a paged query. Maximum value: 10.
     shared_ptr<int32_t> pageSize_ {};
   };
 

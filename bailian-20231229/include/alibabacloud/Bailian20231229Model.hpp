@@ -148,6 +148,7 @@
 #include <alibabacloud/models/ListIndexDocumentsResponseBody.hpp>
 #include <alibabacloud/models/ListIndexDocumentsResponse.hpp>
 #include <alibabacloud/models/ListIndexFileDetailsRequest.hpp>
+#include <alibabacloud/models/ListIndexFileDetailsShrinkRequest.hpp>
 #include <alibabacloud/models/ListIndexFileDetailsResponseBody.hpp>
 #include <alibabacloud/models/ListIndexFileDetailsResponse.hpp>
 #include <alibabacloud/models/ListIndicesRequest.hpp>

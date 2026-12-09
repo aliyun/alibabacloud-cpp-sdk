@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The maximum number of entries to return per page. Valid values: 20 to 100. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. If the data matching the query conditions is not fully retrieved, the server returns a nextToken. You can use this token to retrieve the remaining data. You do not need to specify this parameter for the first query.
+    // The token used to retrieve the next page of results. The server returns this token when the queried data is not fully retrieved. You can use this token to retrieve the remaining data. This parameter is not required for the first query.
     shared_ptr<string> nextToken_ {};
   };
 

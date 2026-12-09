@@ -13,11 +13,13 @@ namespace Models
   class ListIndicesRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const ListIndicesRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(IndexId, indexId_);
       DARABONBA_PTR_TO_JSON(IndexName, indexName_);
       DARABONBA_PTR_TO_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
     };
     friend void from_json(const Darabonba::Json& j, ListIndicesRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(IndexId, indexId_);
       DARABONBA_PTR_FROM_JSON(IndexName, indexName_);
       DARABONBA_PTR_FROM_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
@@ -33,8 +35,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->indexName_ == nullptr
-        && this->pageNumber_ == nullptr && this->pageSize_ == nullptr; };
+    virtual bool empty() const override { return this->indexId_ == nullptr
+        && this->indexName_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr; };
+    // indexId Field Functions 
+    bool hasIndexId() const { return this->indexId_ != nullptr;};
+    void deleteIndexId() { this->indexId_ = nullptr;};
+    inline string getIndexId() const { DARABONBA_PTR_GET_DEFAULT(indexId_, "") };
+    inline ListIndicesRequest& setIndexId(string indexId) { DARABONBA_PTR_SET_VALUE(indexId_, indexId) };
+
+
     // indexName Field Functions 
     bool hasIndexName() const { return this->indexName_ != nullptr;};
     void deleteIndexName() { this->indexName_ = nullptr;};
@@ -57,13 +66,15 @@ namespace Models
 
 
   protected:
-    // The name of the knowledge base. You can use this parameter to search for a knowledge base by name. The name must be 1 to 20 characters in length and can contain characters classified as letters in Unicode (including English letters, Chinese characters, and digits). The name can also contain colons (:), underscores (_), periods (.), or hyphens (-).
+    // The ID of the knowledge base, which is the `Data.Id` value returned by the CreateIndex operation.
+    shared_ptr<string> indexId_ {};
+    // The name of the knowledge base. You can search for a knowledge base by name. The name must be 1 to 20 characters in length and can contain Unicode letters, including English letters, Chinese characters, and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
     // 
-    // Default value: empty, which queries all knowledge bases in the specified workspace.
+    // Default value: empty. An empty value indicates that all knowledge bases in the specified workspace are queried.
     shared_ptr<string> indexName_ {};
-    // The page number. Minimum value: 1. Default value: 1.
+    // The page number to query. Pages start from 1. Default value: 1.
     shared_ptr<string> pageNumber_ {};
-    // The number of knowledge bases to display per page in a paging query. No maximum limit.
+    // The number of knowledge bases to return on each page in a paged query. There is no maximum limit for paging.
     // Default value: 10.
     shared_ptr<string> pageSize_ {};
   };

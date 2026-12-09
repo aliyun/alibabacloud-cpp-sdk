@@ -139,11 +139,11 @@ namespace Models
 
 
       protected:
-        // The description of the connector instance.
+        // The description of the connector connection instance.
         shared_ptr<string> description_ {};
         // The instance ID.
         shared_ptr<string> instanceId_ {};
-        // The name of the connector instance.
+        // The name of the connection instance.
         shared_ptr<string> instanceName_ {};
         // app code
         shared_ptr<string> toolkitCode_ {};
@@ -186,13 +186,13 @@ namespace Models
 
 
     protected:
-      // Indicates whether there is a next page.
+      // Indicates whether a next page is available.
       shared_ptr<bool> hasNext_ {};
       // The list of instances.
       shared_ptr<vector<Data::InstanceList>> instanceList_ {};
-      // The maximum number of returned entries.
+      // The maximum number of entries to return.
       shared_ptr<int32_t> maxResults_ {};
-      // The pagination token. To retrieve the next page, pass this token in the subsequent request.
+      // The token used for token-based pagination. Pass this token in a subsequent request to retrieve the next page.
       shared_ptr<string> nextToken_ {};
     };
 
@@ -247,7 +247,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<ListConnector2InstanceResponseBody::Data> data_ {};
-    // The message about the request processing result.
+    // The message about the request result.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

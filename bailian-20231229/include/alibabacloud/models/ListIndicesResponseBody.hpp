@@ -180,9 +180,9 @@ namespace Models
 
 
         protected:
-          // Specifies whether this field participates in model responses. A value of **true** indicates that the retrieval results of this column are used as input for the large language model to generate answers.
+          // Specifies whether the field participates in model responses. A value of **true** indicates that the retrieval results of this column are used as input information when the large language model generates responses.
           shared_ptr<bool> isRecall_ {};
-          // Specifies whether this field participates in knowledge base retrieval. A value of **true** indicates that the knowledge base can search within the data of this column.
+          // Specifies whether the field participates in knowledge base retrieval. A value of **true** indicates that the knowledge base is allowed to search in the data of this column.
           shared_ptr<bool> isSearch_ {};
           // The name of the index field.
           shared_ptr<string> name_ {};
@@ -347,66 +347,66 @@ namespace Models
 
 
       protected:
-        // The estimated chunk size. Valid value range: [1-2048].
+        // The estimated chunk length. Valid values: 1 to 2048.
         shared_ptr<int32_t> chunkSize_ {};
-        // The configuration mode used by this knowledge base. Valid values:
-        // - recommend: recommended configuration.
-        // - user-defined: custom configuration.
+        // The configuration mode used by the knowledge base. Valid values:
+        // - recommend: recommended configuration
+        // - user-defined: custom configuration
         shared_ptr<string> confgModel_ {};
         // The description of the knowledge base.
         shared_ptr<string> description_ {};
-        // The list of file IDs.
+        // The list of document IDs.
         shared_ptr<vector<string>> documentIds_ {};
         // The name of the embedding model. Valid values:
         // 
         // <props="china">
         // 
-        // - text-embedding-v4: text-embedding-v4 model.
-        // - text-embedding-v3: text-embedding-v3 model.
-        // - text-embedding-v2: text-embedding-v2 model.
+        // - text-embedding-v4: text-embedding-v4 model
+        // - text-embedding-v3: text-embedding-v3 model
+        // - text-embedding-v2: text-embedding-v2 model
         // 
         // 
         // 
         // <props="intl">
         // 
-        // - text-embedding-v2: text-embedding-v2 model.
+        // - text-embedding-v2: text-embedding-v2 model
         shared_ptr<string> embeddingModelName_ {};
-        // Indicates whether <props="china">[multi-turn conversation rewriting](https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji)<props="intl">[multi-turn conversation rewriting](https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji) is enabled for this knowledge base. Valid values:
-        // - true: Enabled.
-        // - false: Disabled.
+        // Specifies whether <props="china">[multi-turn conversation rewriting](https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji)<props="intl">[multi-turn conversation rewriting](https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji) is enabled for the knowledge base. Valid values:
+        // - true: enabled
+        // - false: disabled
         shared_ptr<bool> enableRewrite_ {};
-        // The knowledge base ID, which is the `Data.Id` returned by the **CreateIndex** operation.
+        // The ID of the knowledge base, which is the `Data.Id` value returned by the **CreateIndex** operation.
         shared_ptr<string> id_ {};
         // The name of the knowledge base.
         shared_ptr<string> name_ {};
-        // The chunk overlap size. Valid value range: [0-1024].
+        // The chunk overlap length. Valid values: 0 to 1024.
         shared_ptr<int32_t> overlapSize_ {};
-        // The compute unit (CU) specification of the commercial knowledge base. This parameter is valid only for Enterprise Edition.
+        // The commercial knowledge base CU specification, which is valid only for the Enterprise Edition.
         shared_ptr<int32_t> pipelineCommercialCu_ {};
-        // The commercial knowledge base edition.
+        // The commercial knowledge base type specification.
         shared_ptr<string> pipelineCommercialType_ {};
-        // The storage usage of the knowledge base. Unit: GB.
+        // The storage usage of the knowledge base, in GB.
         shared_ptr<double> pipelineStorageUsage_ {};
-        // The similarity threshold. Valid value range: [0.01-1.00].
+        // The similarity threshold. Valid values: 0.01 to 1.00.
         shared_ptr<string> rerankMinScore_ {};
         // The name of the rerank model. Valid values:
         // 
         // <props="china">
         // 
-        // - qwen3-rerank-hybrid: qwen3-rerank (hybrid) reranking.
-        // - qwen3-rerank: qwen3-rerank reranking.
-        // - gte-rerank-hybrid: gte-rerank (hybrid) reranking.
-        // - gte-rerank: gte-rerank reranking.
+        // - qwen3-rerank-hybrid: qwen3-rerank (hybrid) ranking
+        // - qwen3-rerank: qwen3-rerank ranking
+        // - gte-rerank-hybrid: gte-rerank (hybrid) ranking
+        // - gte-rerank: gte-rerank ranking
         // 
         // 
         // 
         // <props="intl">
         // 
-        // - gte-rerank-hybrid: official reranking.
-        // - gte-rerank: gte-rerank reranking.
+        // - gte-rerank-hybrid: official ranking
+        // - gte-rerank: gte-rerank ranking
         shared_ptr<string> rerankModelName_ {};
-        // The sentence separator. If multiple separators are used, they are separated by |. Valid values:
-        // - \
+        // The sentence separators. If multiple separators are used, separate them with a vertical bar (|). Valid values:
+        // - 
         // : line break
         // - ，: Chinese comma
         // - ,: English comma
@@ -424,25 +424,25 @@ namespace Models
         // The region of the vector storage instance for the knowledge base.
         shared_ptr<string> sinkRegion_ {};
         // The vector storage type of the knowledge base. Valid values:
-        // - ES: built-in vector database.
-        // - BUILT_IN: built-in vector database.
-        // - ADB: AnalyticDB for PostgreSQL database.
+        // - ES: built-in vector database
+        // - BUILT_IN: built-in vector database
+        // - ADB: AnalyticDB for PostgreSQL database
         shared_ptr<string> sinkType_ {};
-        // The data type in Alibaba Cloud Model Studio <props="china">[Application Data](https://bailian.console.aliyun.com/?tab=app#/data-center)<props="intl">[Application Data](https://modelstudio.console.alibabacloud.com/?tab=app#/data-center).
+        // The data type of <props="china">[application data](https://bailian.console.aliyun.com/?tab=app#/data-center)<props="intl">[application data](https://modelstudio.console.alibabacloud.com/?tab=app#/data-center) in Alibaba Cloud Model Studio.
         // 
         // 
         // For document search<props="china">/audio and video search knowledge bases, valid values:
-        // - DATA_CENTER_CATEGORY: category type.
-        // - DATA_CENTER_FILE: file type.
+        // - DATA_CENTER_CATEGORY: category
+        // - DATA_CENTER_FILE: file
         // 
         // For data query/image Q&A knowledge bases, valid values:
-        // - DATA_CENTER_STRUCTURED_TABLE: data table type.
+        // - DATA_CENTER_STRUCTURED_TABLE: data table
         shared_ptr<string> sourceType_ {};
         // The type of the knowledge base. Valid values:
         // 
         // - UNSTRUCTURED: document search.
         shared_ptr<string> structureType_ {};
-        // The index configuration for data query or image Q&A knowledge bases.
+        // The index configuration information in a data query or image Q&A knowledge base.
         shared_ptr<vector<Indices::StructuredIndexConfig>> structuredIndexConfig_ {};
       };
 
@@ -481,11 +481,11 @@ namespace Models
     protected:
       // The list of knowledge bases.
       shared_ptr<vector<Data::Indices>> indices_ {};
-      // The page number returned.
+      // The returned page number.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of entries per page returned.
+      // The returned number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries returned.
+      // The total number of returned entries.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -536,7 +536,7 @@ namespace Models
 
 
   protected:
-    // The error status code.
+    // The error code.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<ListIndicesResponseBody::Data> data_ {};
@@ -546,9 +546,9 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The status code returned by the operation.
     shared_ptr<string> status_ {};
-    // Indicates whether the call was successful. Valid values:
-    // - true: Successful.
-    // - false: Failed.
+    // Specifies whether the operation is successful. Valid values:
+    // - true: successful
+    // - false: failed
     shared_ptr<bool> success_ {};
   };
 

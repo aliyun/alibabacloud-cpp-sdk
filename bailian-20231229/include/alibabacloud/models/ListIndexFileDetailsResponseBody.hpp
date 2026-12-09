@@ -226,15 +226,15 @@ namespace Models
       protected:
         // The custom chunking mode.
         shared_ptr<string> chunkMode_ {};
-        // The chunk length, which is the number of characters in a text chunk.
+        // The chunk size, which is the number of characters in a text chunk.
         shared_ptr<string> chunkSize_ {};
-        // The file import error status code.
+        // The error code for the file import.
         shared_ptr<string> code_ {};
-        // The file format type. Valid values: pdf, docx, doc, txt, md, pptx, ppt, png, jpg, jpeg, bmp, gif, EXCEL.
+        // The file format. Valid values: pdf, docx, doc, txt, md, pptx, ppt, png, jpg, jpeg, bmp, gif, and EXCEL.
         shared_ptr<string> documentType_ {};
-        // Indicates whether Excel file headers support concatenation.
+        // Specifies whether header assembly is supported for Excel files.
         shared_ptr<string> enableHeaders_ {};
-        // The time when the file was imported to the knowledge base, in UNIX timestamp format.
+        // The time when the file was imported to the knowledge base. The value is a UNIX timestamp.
         shared_ptr<int64_t> gmtModified_ {};
         // The file ID.
         shared_ptr<string> id_ {};
@@ -244,7 +244,7 @@ namespace Models
         shared_ptr<string> metaExtractInfo_ {};
         // The file name.
         shared_ptr<string> name_ {};
-        // The chunk overlap length.
+        // The chunk overlap size.
         shared_ptr<string> overlapSize_ {};
         // The file size, in bytes.
         shared_ptr<int32_t> size_ {};
@@ -252,10 +252,10 @@ namespace Models
         shared_ptr<string> sourceId_ {};
         // The file import status. Valid values:
         // 
-        // - INSERT_ERROR: File import failed.
-        // - RUNNING: File import in progress.
-        // - DELETED: File deleted.
-        // - FINISH: File import succeeded.
+        // - INSERT_ERROR: The file import failed.
+        // - RUNNING: The file is being imported.
+        // - DELETED: The file is deleted.
+        // - FINISH: The file is imported.
         shared_ptr<string> status_ {};
         // The sentence separator.
         shared_ptr<string> separator_ {};
@@ -301,15 +301,15 @@ namespace Models
 
 
     protected:
-      // The list of files in the knowledge base, sorted in descending order by file import time (consistent with the console).
+      // The list of files in the knowledge base. The files are sorted in descending order of import time, which is consistent with the console.
       shared_ptr<vector<Data::Documents>> documents_ {};
       // The knowledge base ID.
       shared_ptr<string> indexId_ {};
-      // The returned page number.
+      // The page number returned.
       shared_ptr<int32_t> pageNumber_ {};
-      // The returned number of items per page.
+      // The number of entries returned per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of returned results.
+      // The total number of returned entries.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -360,20 +360,20 @@ namespace Models
 
 
   protected:
-    // The error status code.
+    // The error code.
     shared_ptr<string> code_ {};
-    // The business data field of the operation.
+    // The business data field.
     shared_ptr<ListIndexFileDetailsResponseBody::Data> data_ {};
     // The error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The status code returned by the operation.
+    // The status code returned.
     shared_ptr<string> status_ {};
-    // Indicates whether the operation was successful. Valid values:
+    // Indicates whether the call was successful. Valid values:
     // 
-    // - true: Successful.
-    // - false: Failed.
+    // - true: The call was successful.
+    // - false: The call failed.
     shared_ptr<bool> success_ {};
   };
 
