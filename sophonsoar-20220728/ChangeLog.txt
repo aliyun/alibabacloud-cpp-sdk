@@ -1,6 +1,5 @@
 2026-12-09 Version: 4.0.3
-- Update API DescribeProcessTasks: add response parameters Body.ProcessTasks.$.ProtectionConfig.
-
+- Generated cpp 2022-07-28 for sophonsoar.
 
 2026-12-08 Version: 4.0.3
 - Update API DescribeProcessTasks: add response parameters Body.ProcessTasks.$.ProtectionConfig.
