@@ -106,7 +106,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The instance ID of the protected instance.
     shared_ptr<string> protectionInstanceId_ {};
-    // The instance status of the protected instance. Refer to the output.
+    // The instance status of the protected instances. Refer to the output.
     shared_ptr<string> statuses_ {};
   };
 

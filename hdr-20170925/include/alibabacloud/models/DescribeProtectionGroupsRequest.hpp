@@ -121,33 +121,33 @@ namespace Models
 
 
   protected:
-    // Filters by the replication direction of the protection group. Separate multiple values with commas. A JSON array string is also supported. Valid values:
-    // - FORWARD: forward replication (from production to disaster recovery)
-    // - REVERSED: reverse replication (from disaster recovery to production)
+    // Filters protection groups by replication direction. You can specify multiple values separated by commas or use a JSON array string. Valid values:
+    // - FORWARD: Forward replication from production to disaster recovery.
+    // - REVERSED: Reverse replication from disaster recovery to production.
     shared_ptr<string> directions_ {};
     // The ID of the protection group.
     shared_ptr<string> groupId_ {};
     // The name of the protection group. The name must be 2 to 128 characters in length.
     shared_ptr<string> name_ {};
-    // The page number of the current page in a paged query. Default value: 1.
+    // The page number of the current page in a paging query. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page in a paged query. Default value: 10.
+    // The Settings of the number of entries per page in a paging query. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
     // The ID of the peer cloud site.
     shared_ptr<string> remoteCloudId_ {};
-    // Filters by replication technology type. Separate multiple values with commas. A JSON array string is also supported. Valid values:
-    // - hdr_ebs: cloud disk asynchronous replication disaster recovery
-    // - hdr_cdp: continuous replication disaster recovery
+    // Filters protection groups by replication technology type. You can specify multiple values separated by commas or use a JSON array string. Valid values:
+    // - hdr_ebs: Cloud disk asynchronous replication.
+    // - hdr_cdp: Continuous replication.
     shared_ptr<string> replicationTypes_ {};
     // The site pair ID.
     shared_ptr<string> sitePairId_ {};
-    // Filters by disaster recovery type. Separate multiple values with commas. A JSON array string is also supported. Valid values:
-    // - zone2zone: cross-zone disaster recovery
-    // - cloud2cloud: cross-region disaster recovery
-    // - cross2cloud: cross-cloud disaster recovery
-    // - onpremise2cloud: on-premises to Alibaba Cloud
+    // Filters protection groups by disaster recovery type. You can specify multiple values separated by commas or use a JSON array string. Valid values:
+    // - zone2zone: Cross-zone disaster recovery.
+    // - cloud2cloud: Cross-region disaster recovery.
+    // - cross2cloud: Cross-cloud disaster recovery.
+    // - onpremise2cloud: On-premises to Alibaba Cloud.
     shared_ptr<string> sitePairTypes_ {};
-    // Filters by the status of the protection group. Separate multiple values with commas. A JSON array string is also supported. For more information about valid values, see the description of the Status field for protection groups.
+    // Filters protection groups by status. You can specify multiple values separated by commas or use a JSON array string. For more information about valid values, see the description of the Status field for protection groups.
     shared_ptr<string> statuses_ {};
   };
 

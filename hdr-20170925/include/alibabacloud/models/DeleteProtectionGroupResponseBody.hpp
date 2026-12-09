@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.
+    // The return code. The value is 200 for a successful call, or a numeric string that corresponds to the error code for a failed call.
     shared_ptr<string> code_ {};
-    // The return message. The value is successful if the call is successful, or the error description if the call fails.
+    // The return message. The value is successful for a successful call, or the error description for a failed call.
     shared_ptr<string> message_ {};
-    // The request ID. This ID is generated and passed through by the POP gateway for troubleshooting.
+    // The request ID. It is generated and passed through by the POP gateway for troubleshooting.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.
+    // Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on Code and Message.
     shared_ptr<bool> success_ {};
   };
 

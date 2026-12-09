@@ -61,6 +61,7 @@ namespace Models
       public:
         friend void to_json(Darabonba::Json& j, const SecurityGroupMapping& obj) { 
           DARABONBA_PTR_TO_JSON(AutoSyncRule, autoSyncRule_);
+          DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
           DARABONBA_PTR_TO_JSON(ErrorCode, errorCode_);
           DARABONBA_PTR_TO_JSON(ErrorParams, errorParams_);
           DARABONBA_PTR_TO_JSON(PrimaryInfrastructureId, primaryInfrastructureId_);
@@ -73,10 +74,12 @@ namespace Models
           DARABONBA_PTR_TO_JSON(SecondarySecurityGroupName, secondarySecurityGroupName_);
           DARABONBA_PTR_TO_JSON(SecurityGroupMappingId, securityGroupMappingId_);
           DARABONBA_PTR_TO_JSON(SitePairId, sitePairId_);
+          DARABONBA_PTR_TO_JSON(SiteScopeType, siteScopeType_);
           DARABONBA_PTR_TO_JSON(Status, status_);
         };
         friend void from_json(const Darabonba::Json& j, SecurityGroupMapping& obj) { 
           DARABONBA_PTR_FROM_JSON(AutoSyncRule, autoSyncRule_);
+          DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
           DARABONBA_PTR_FROM_JSON(ErrorCode, errorCode_);
           DARABONBA_PTR_FROM_JSON(ErrorParams, errorParams_);
           DARABONBA_PTR_FROM_JSON(PrimaryInfrastructureId, primaryInfrastructureId_);
@@ -89,6 +92,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(SecondarySecurityGroupName, secondarySecurityGroupName_);
           DARABONBA_PTR_FROM_JSON(SecurityGroupMappingId, securityGroupMappingId_);
           DARABONBA_PTR_FROM_JSON(SitePairId, sitePairId_);
+          DARABONBA_PTR_FROM_JSON(SiteScopeType, siteScopeType_);
           DARABONBA_PTR_FROM_JSON(Status, status_);
         };
         SecurityGroupMapping() = default ;
@@ -103,14 +107,21 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->autoSyncRule_ == nullptr
-        && this->errorCode_ == nullptr && this->errorParams_ == nullptr && this->primaryInfrastructureId_ == nullptr && this->primarySecurityGroupDetail_ == nullptr && this->primarySecurityGroupId_ == nullptr
-        && this->primarySecurityGroupName_ == nullptr && this->secondaryInfrastructureId_ == nullptr && this->secondarySecurityGroupDetail_ == nullptr && this->secondarySecurityGroupId_ == nullptr && this->secondarySecurityGroupName_ == nullptr
-        && this->securityGroupMappingId_ == nullptr && this->sitePairId_ == nullptr && this->status_ == nullptr; };
+        && this->createTime_ == nullptr && this->errorCode_ == nullptr && this->errorParams_ == nullptr && this->primaryInfrastructureId_ == nullptr && this->primarySecurityGroupDetail_ == nullptr
+        && this->primarySecurityGroupId_ == nullptr && this->primarySecurityGroupName_ == nullptr && this->secondaryInfrastructureId_ == nullptr && this->secondarySecurityGroupDetail_ == nullptr && this->secondarySecurityGroupId_ == nullptr
+        && this->secondarySecurityGroupName_ == nullptr && this->securityGroupMappingId_ == nullptr && this->sitePairId_ == nullptr && this->siteScopeType_ == nullptr && this->status_ == nullptr; };
         // autoSyncRule Field Functions 
         bool hasAutoSyncRule() const { return this->autoSyncRule_ != nullptr;};
         void deleteAutoSyncRule() { this->autoSyncRule_ = nullptr;};
         inline bool getAutoSyncRule() const { DARABONBA_PTR_GET_DEFAULT(autoSyncRule_, false) };
         inline SecurityGroupMapping& setAutoSyncRule(bool autoSyncRule) { DARABONBA_PTR_SET_VALUE(autoSyncRule_, autoSyncRule) };
+
+
+        // createTime Field Functions 
+        bool hasCreateTime() const { return this->createTime_ != nullptr;};
+        void deleteCreateTime() { this->createTime_ = nullptr;};
+        inline string getCreateTime() const { DARABONBA_PTR_GET_DEFAULT(createTime_, "") };
+        inline SecurityGroupMapping& setCreateTime(string createTime) { DARABONBA_PTR_SET_VALUE(createTime_, createTime) };
 
 
         // errorCode Field Functions 
@@ -197,6 +208,13 @@ namespace Models
         inline SecurityGroupMapping& setSitePairId(string sitePairId) { DARABONBA_PTR_SET_VALUE(sitePairId_, sitePairId) };
 
 
+        // siteScopeType Field Functions 
+        bool hasSiteScopeType() const { return this->siteScopeType_ != nullptr;};
+        void deleteSiteScopeType() { this->siteScopeType_ = nullptr;};
+        inline string getSiteScopeType() const { DARABONBA_PTR_GET_DEFAULT(siteScopeType_, "") };
+        inline SecurityGroupMapping& setSiteScopeType(string siteScopeType) { DARABONBA_PTR_SET_VALUE(siteScopeType_, siteScopeType) };
+
+
         // status Field Functions 
         bool hasStatus() const { return this->status_ != nullptr;};
         void deleteStatus() { this->status_ = nullptr;};
@@ -205,36 +223,37 @@ namespace Models
 
 
       protected:
-        // Specifies whether to automatically synchronize security group rules. If the value is true, changes to the rules at the primary site are automatically synchronized to the secondary site. Only the direction from the primary site to the secondary site is supported.
+        // Specifies whether to automatically synchronize security group rules. If the value is true, changes to the rules at the primary site are automatically synchronized to the secondary site. Only the synchronization direction from the primary site to the secondary site is supported.
         shared_ptr<bool> autoSyncRule_ {};
+        // The creation time in ISO 8601 format.
+        shared_ptr<string> createTime_ {};
         // The error code returned when the mapping is inconsistent. The value is an i18n error code key. This field is not returned by the current query operation.
         shared_ptr<string> errorCode_ {};
         // The parameters attached to the error code, in JSON string format, used to fill placeholders in the error message. This field is not returned by the current query operation.
         shared_ptr<string> errorParams_ {};
-        // The infrastructure ID of the primary site. Used for non-cloud disaster recovery.
+        // The ID of the primary site infrastructure. Used for non-cloud disaster recovery.
         shared_ptr<string> primaryInfrastructureId_ {};
-        // The security group details of the primary site.
+        // The details of the primary site security group.
         shared_ptr<string> primarySecurityGroupDetail_ {};
-        // The security group ID of the primary site.
+        // The ID of the primary site security group.
         shared_ptr<string> primarySecurityGroupId_ {};
-        // The security group name of the primary site.
+        // The name of the primary site security group.
         shared_ptr<string> primarySecurityGroupName_ {};
-        // The infrastructure ID of the secondary site. Used for non-cloud disaster recovery.
+        // The ID of the secondary site infrastructure. Used for non-cloud disaster recovery.
         shared_ptr<string> secondaryInfrastructureId_ {};
-        // The security group details of the secondary site.
+        // The details of the secondary site security group.
         shared_ptr<string> secondarySecurityGroupDetail_ {};
-        // The security group ID of the secondary site.
+        // The ID of the secondary site security group.
         shared_ptr<string> secondarySecurityGroupId_ {};
-        // The security group name of the secondary site.
+        // The name of the secondary site security group.
         shared_ptr<string> secondarySecurityGroupName_ {};
-        // The security group mapping ID.
+        // The ID of the security group mapping.
         shared_ptr<string> securityGroupMappingId_ {};
-        // The site pair ID.
+        // The ID of the site pair.
         shared_ptr<string> sitePairId_ {};
-        // The mapping consistency status. Valid values:
-        // - compliant: consistent
-        // - notcompliant: inconsistent
-        // - creating: creating
+        // The resource mapping type. Valid values: DR: production to disaster recovery, and DRILL: production to drill.
+        shared_ptr<string> siteScopeType_ {};
+        // The consistency status of the mapping. Valid values: compliant: consistent, notcompliant: inconsistent, and creating: creating.
         shared_ptr<string> status_ {};
       };
 
@@ -301,7 +320,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The security group mappings.
     shared_ptr<DescribeSitePairSecurityGroupMappingsResponseBody::SecurityGroupMappings> securityGroupMappings_ {};
-    // Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message to an API error.
+    // Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message.
     shared_ptr<bool> success_ {};
   };
 

@@ -75,21 +75,21 @@ namespace Models
 
 
   protected:
-    // The page number of the current page in a paged query. Default value: 1.
+    // The current page number for a paging query. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page in a paged query. Default value: 10.
+    // The number of entries per page for a paging query. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The list of site pair IDs. Separate multiple IDs with commas (,). JSON array strings enclosed in square brackets are also supported.
+    // The list of site pair IDs. Separate multiple IDs with commas. JSON array strings starting with a bracket are also supported.
     shared_ptr<string> sitePairIds_ {};
-    // Filters site pairs by disaster recovery type. Separate multiple values with commas (,). JSON array strings are also supported. Valid values:
-    // - zone2zone: cross-zone disaster recovery
-    // - cloud2cloud: cross-region disaster recovery
-    // - cross2cloud: cross-cloud disaster recovery
-    // - onpremise2cloud: on-premises to Alibaba Cloud
+    // Filters site pairs by disaster recovery type. Separate multiple values with commas. JSON array strings are also supported. Valid values:
+    // - zone2zone: Cross-zone disaster recovery.
+    // - cloud2cloud: Cross-region disaster recovery.
+    // - cross2cloud: Cross-cloud disaster recovery.
+    // - onpremise2cloud: On-premises to Alibaba Cloud.
     shared_ptr<string> sitePairType_ {};
     // Specifies whether to return statistics information. Valid values:
-    // - true: returns statistics information such as the number of protection groups
-    // - false: does not return statistics information
+    // - true: Returns statistics information such as the number of protection groups.
+    // - false: Does not return statistics information.
     shared_ptr<bool> statistics_ {};
   };
 

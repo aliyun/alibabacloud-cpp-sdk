@@ -60,6 +60,7 @@ namespace Models
       class NetworkMapping : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const NetworkMapping& obj) { 
+          DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
           DARABONBA_PTR_TO_JSON(ErrorCode, errorCode_);
           DARABONBA_PTR_TO_JSON(ErrorParams, errorParams_);
           DARABONBA_PTR_TO_JSON(NetworkMappingId, networkMappingId_);
@@ -72,9 +73,12 @@ namespace Models
           DARABONBA_PTR_TO_JSON(SecondaryNetworkId, secondaryNetworkId_);
           DARABONBA_PTR_TO_JSON(SecondaryNetworkName, secondaryNetworkName_);
           DARABONBA_PTR_TO_JSON(SitePairId, sitePairId_);
+          DARABONBA_PTR_TO_JSON(SiteScopeType, siteScopeType_);
           DARABONBA_PTR_TO_JSON(Status, status_);
+          DARABONBA_PTR_TO_JSON(ZoneMappingId, zoneMappingId_);
         };
         friend void from_json(const Darabonba::Json& j, NetworkMapping& obj) { 
+          DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
           DARABONBA_PTR_FROM_JSON(ErrorCode, errorCode_);
           DARABONBA_PTR_FROM_JSON(ErrorParams, errorParams_);
           DARABONBA_PTR_FROM_JSON(NetworkMappingId, networkMappingId_);
@@ -87,7 +91,9 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(SecondaryNetworkId, secondaryNetworkId_);
           DARABONBA_PTR_FROM_JSON(SecondaryNetworkName, secondaryNetworkName_);
           DARABONBA_PTR_FROM_JSON(SitePairId, sitePairId_);
+          DARABONBA_PTR_FROM_JSON(SiteScopeType, siteScopeType_);
           DARABONBA_PTR_FROM_JSON(Status, status_);
+          DARABONBA_PTR_FROM_JSON(ZoneMappingId, zoneMappingId_);
         };
         NetworkMapping() = default ;
         NetworkMapping(const NetworkMapping &) = default ;
@@ -100,10 +106,17 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->errorCode_ == nullptr
-        && this->errorParams_ == nullptr && this->networkMappingId_ == nullptr && this->primaryInfrastructureId_ == nullptr && this->primaryNetworkDetail_ == nullptr && this->primaryNetworkId_ == nullptr
-        && this->primaryNetworkName_ == nullptr && this->secondaryInfrastructureId_ == nullptr && this->secondaryNetworkDetail_ == nullptr && this->secondaryNetworkId_ == nullptr && this->secondaryNetworkName_ == nullptr
-        && this->sitePairId_ == nullptr && this->status_ == nullptr; };
+        virtual bool empty() const override { return this->createTime_ == nullptr
+        && this->errorCode_ == nullptr && this->errorParams_ == nullptr && this->networkMappingId_ == nullptr && this->primaryInfrastructureId_ == nullptr && this->primaryNetworkDetail_ == nullptr
+        && this->primaryNetworkId_ == nullptr && this->primaryNetworkName_ == nullptr && this->secondaryInfrastructureId_ == nullptr && this->secondaryNetworkDetail_ == nullptr && this->secondaryNetworkId_ == nullptr
+        && this->secondaryNetworkName_ == nullptr && this->sitePairId_ == nullptr && this->siteScopeType_ == nullptr && this->status_ == nullptr && this->zoneMappingId_ == nullptr; };
+        // createTime Field Functions 
+        bool hasCreateTime() const { return this->createTime_ != nullptr;};
+        void deleteCreateTime() { this->createTime_ = nullptr;};
+        inline string getCreateTime() const { DARABONBA_PTR_GET_DEFAULT(createTime_, "") };
+        inline NetworkMapping& setCreateTime(string createTime) { DARABONBA_PTR_SET_VALUE(createTime_, createTime) };
+
+
         // errorCode Field Functions 
         bool hasErrorCode() const { return this->errorCode_ != nullptr;};
         void deleteErrorCode() { this->errorCode_ = nullptr;};
@@ -188,6 +201,13 @@ namespace Models
         inline NetworkMapping& setSitePairId(string sitePairId) { DARABONBA_PTR_SET_VALUE(sitePairId_, sitePairId) };
 
 
+        // siteScopeType Field Functions 
+        bool hasSiteScopeType() const { return this->siteScopeType_ != nullptr;};
+        void deleteSiteScopeType() { this->siteScopeType_ = nullptr;};
+        inline string getSiteScopeType() const { DARABONBA_PTR_GET_DEFAULT(siteScopeType_, "") };
+        inline NetworkMapping& setSiteScopeType(string siteScopeType) { DARABONBA_PTR_SET_VALUE(siteScopeType_, siteScopeType) };
+
+
         // status Field Functions 
         bool hasStatus() const { return this->status_ != nullptr;};
         void deleteStatus() { this->status_ = nullptr;};
@@ -195,10 +215,19 @@ namespace Models
         inline NetworkMapping& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
 
 
+        // zoneMappingId Field Functions 
+        bool hasZoneMappingId() const { return this->zoneMappingId_ != nullptr;};
+        void deleteZoneMappingId() { this->zoneMappingId_ = nullptr;};
+        inline string getZoneMappingId() const { DARABONBA_PTR_GET_DEFAULT(zoneMappingId_, "") };
+        inline NetworkMapping& setZoneMappingId(string zoneMappingId) { DARABONBA_PTR_SET_VALUE(zoneMappingId_, zoneMappingId) };
+
+
       protected:
-        // The error code for inconsistent mappings, in the form of an i18n error code key. This field is not returned by the current query operation.
+        // The creation time in ISO 8601 format.
+        shared_ptr<string> createTime_ {};
+        // The error code returned when the mapping is inconsistent, in the format of an i18n error code key. This field is not returned by the current query operation.
         shared_ptr<string> errorCode_ {};
-        // The parameters associated with the error code, in JSON string format, used to populate placeholders in the error message. This field is not returned by the current query operation.
+        // The parameters attached to the error code, in JSON string format, used to fill placeholders in the error message. This field is not returned by the current query operation.
         shared_ptr<string> errorParams_ {};
         // The network mapping ID.
         shared_ptr<string> networkMappingId_ {};
@@ -220,11 +249,17 @@ namespace Models
         shared_ptr<string> secondaryNetworkName_ {};
         // The site pair ID.
         shared_ptr<string> sitePairId_ {};
+        // The resource mapping type. Valid values:
+        // - DR: Production to disaster recovery.
+        // - DRILL: Production to drill.
+        shared_ptr<string> siteScopeType_ {};
         // The mapping consistency status. Valid values:
         // - compliant: Consistent.
         // - notcompliant: Inconsistent.
         // - creating: Creating.
         shared_ptr<string> status_ {};
+        // The associated zone mapping ID.
+        shared_ptr<string> zoneMappingId_ {};
       };
 
       virtual bool empty() const override { return this->networkMapping_ == nullptr; };
@@ -282,9 +317,9 @@ namespace Models
 
 
   protected:
-    // The return code. The value is 200 for a successful call, or a numeric string corresponding to the error code for a failed call.
+    // The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.
     shared_ptr<string> code_ {};
-    // The return message. The value is successful for a successful call, or the error description for a failed call.
+    // The return message. The value is successful if the call is successful, or the error description if the call fails.
     shared_ptr<string> message_ {};
     // The vSwitch mappings.
     shared_ptr<DescribeNetworkMappingsResponseBody::NetworkMappings> networkMappings_ {};

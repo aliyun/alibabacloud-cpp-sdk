@@ -86,7 +86,9 @@ namespace Models
   protected:
     // The agent port.
     shared_ptr<int32_t> agentPort_ {};
-    // Specifies whether to enable deletion protection.
+    // Specifies whether to enable deletion protection. Valid values:
+    // - true: Enabled.
+    // - false: Disabled.
     shared_ptr<bool> deletionProtection_ {};
     // The ID of the protection group.
     // 
@@ -94,7 +96,7 @@ namespace Models
     shared_ptr<string> groupId_ {};
     // The ECS instance IDs. Separate multiple IDs with commas. You can specify up to 10 IDs.
     shared_ptr<string> instanceIds_ {};
-    // The ID of the storage set. Specify this parameter to use a storage set for the drill cloud disks.
+    // The ID of the storage set. Specify the storage set to be used by drill cloud disks.
     shared_ptr<string> storageSetId_ {};
     // The partition number of the storage set.
     shared_ptr<int32_t> storageSetPartitionNumber_ {};

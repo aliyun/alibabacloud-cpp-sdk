@@ -84,17 +84,17 @@ namespace Models
 
 
   protected:
-    // The return code. The value is 200 if the call is successful, or a numeric string representing the error code if the call fails.
+    // The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.
     shared_ptr<string> code_ {};
-    // The return message. The value is successful if the call is successful, or the error description if the call fails.
+    // The return message. The value is successful if the call is successful, or an error description if the call fails.
     shared_ptr<string> message_ {};
-    // The request ID. This ID is generated and passed through by the POP gateway for troubleshooting.
+    // The request ID. The ID is generated and passed through by the POP gateway for troubleshooting.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message parameters.
+    // Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.
     shared_ptr<bool> success_ {};
     // The ID of the asynchronous task created by this operation. Removing protected instances is an asynchronous process. You can call the DescribeDrTasks operation to query the task execution progress.
     shared_ptr<string> taskId_ {};
-    // The task type. The value is consistent with the asynchronous task created by this operation. Examples: BatchRemoveInstancesFromEbsGroupTask (asynchronous cloud disk replication) and BatchRemoveInstancesFromCdrGroupTask (continuous replication).
+    // The task type, which is consistent with the asynchronous task created by this operation. Examples: BatchRemoveInstancesFromEbsGroupTask (asynchronous cloud disk replication) and BatchRemoveInstancesFromCdrGroupTask (continuous replication).
     shared_ptr<string> taskType_ {};
   };
 

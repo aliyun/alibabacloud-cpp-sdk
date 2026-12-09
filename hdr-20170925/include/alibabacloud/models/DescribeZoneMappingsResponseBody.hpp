@@ -60,6 +60,7 @@ namespace Models
       class ZoneMapping : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const ZoneMapping& obj) { 
+          DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
           DARABONBA_PTR_TO_JSON(PrimaryInfrastructureId, primaryInfrastructureId_);
           DARABONBA_PTR_TO_JSON(PrimaryRegionId, primaryRegionId_);
           DARABONBA_PTR_TO_JSON(PrimaryZoneId, primaryZoneId_);
@@ -73,6 +74,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(ZoneMappingId, zoneMappingId_);
         };
         friend void from_json(const Darabonba::Json& j, ZoneMapping& obj) { 
+          DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
           DARABONBA_PTR_FROM_JSON(PrimaryInfrastructureId, primaryInfrastructureId_);
           DARABONBA_PTR_FROM_JSON(PrimaryRegionId, primaryRegionId_);
           DARABONBA_PTR_FROM_JSON(PrimaryZoneId, primaryZoneId_);
@@ -96,9 +98,17 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->primaryInfrastructureId_ == nullptr
-        && this->primaryRegionId_ == nullptr && this->primaryZoneId_ == nullptr && this->primaryZoneName_ == nullptr && this->secondaryInfrastructureId_ == nullptr && this->secondaryRegionId_ == nullptr
-        && this->secondaryZoneId_ == nullptr && this->secondaryZoneName_ == nullptr && this->sitePairId_ == nullptr && this->willCreate_ == nullptr && this->zoneMappingId_ == nullptr; };
+        virtual bool empty() const override { return this->createTime_ == nullptr
+        && this->primaryInfrastructureId_ == nullptr && this->primaryRegionId_ == nullptr && this->primaryZoneId_ == nullptr && this->primaryZoneName_ == nullptr && this->secondaryInfrastructureId_ == nullptr
+        && this->secondaryRegionId_ == nullptr && this->secondaryZoneId_ == nullptr && this->secondaryZoneName_ == nullptr && this->sitePairId_ == nullptr && this->willCreate_ == nullptr
+        && this->zoneMappingId_ == nullptr; };
+        // createTime Field Functions 
+        bool hasCreateTime() const { return this->createTime_ != nullptr;};
+        void deleteCreateTime() { this->createTime_ = nullptr;};
+        inline string getCreateTime() const { DARABONBA_PTR_GET_DEFAULT(createTime_, "") };
+        inline ZoneMapping& setCreateTime(string createTime) { DARABONBA_PTR_SET_VALUE(createTime_, createTime) };
+
+
         // primaryInfrastructureId Field Functions 
         bool hasPrimaryInfrastructureId() const { return this->primaryInfrastructureId_ != nullptr;};
         void deletePrimaryInfrastructureId() { this->primaryInfrastructureId_ = nullptr;};
@@ -177,7 +187,9 @@ namespace Models
 
 
       protected:
-        // The infrastructure ID of the production site. Used for non-cloud disaster recovery.
+        // The creation time in ISO 8601 format.
+        shared_ptr<string> createTime_ {};
+        // The ID of the infrastructure at the production site. Used for non-cloud disaster recovery.
         shared_ptr<string> primaryInfrastructureId_ {};
         // The region of the production site.
         shared_ptr<string> primaryRegionId_ {};
@@ -185,7 +197,7 @@ namespace Models
         shared_ptr<string> primaryZoneId_ {};
         // The zone name of the production site.
         shared_ptr<string> primaryZoneName_ {};
-        // The infrastructure ID of the disaster recovery site. Used for non-cloud disaster recovery.
+        // The ID of the infrastructure at the disaster recovery site. Used for non-cloud disaster recovery.
         shared_ptr<string> secondaryInfrastructureId_ {};
         // The region of the disaster recovery site.
         shared_ptr<string> secondaryRegionId_ {};
@@ -193,11 +205,11 @@ namespace Models
         shared_ptr<string> secondaryZoneId_ {};
         // The zone name of the disaster recovery site.
         shared_ptr<string> secondaryZoneName_ {};
-        // The site pair ID.
+        // The ID of the site pair.
         shared_ptr<string> sitePairId_ {};
         // An unused reserved field. The value is always false.
         shared_ptr<bool> willCreate_ {};
-        // The zone mapping ID.
+        // The ID of the zone mapping.
         shared_ptr<string> zoneMappingId_ {};
       };
 
@@ -256,11 +268,11 @@ namespace Models
 
 
   protected:
-    // The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.
+    // The return code. The value is 200 for a successful call, or a numeric string corresponding to the error code for a failed call.
     shared_ptr<string> code_ {};
-    // The return message. The value is successful if the call is successful, or the error description if the call fails.
+    // The return message. The value is successful for a successful call, or the error description for a failed call.
     shared_ptr<string> message_ {};
-    // The request ID. This ID is generated and passed through by the POP gateway for troubleshooting.
+    // The request ID. The ID is generated and passed through by the POP gateway for troubleshooting.
     shared_ptr<string> requestId_ {};
     // Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.
     shared_ptr<bool> success_ {};

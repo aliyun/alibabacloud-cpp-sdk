@@ -13,11 +13,13 @@ namespace Models
   class DescribeNetworkMappingsRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const DescribeNetworkMappingsRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(NetworkMappingId, networkMappingId_);
       DARABONBA_PTR_TO_JSON(SitePairId, sitePairId_);
       DARABONBA_PTR_TO_JSON(SiteScopeType, siteScopeType_);
       DARABONBA_PTR_TO_JSON(ZoneMappingId, zoneMappingId_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeNetworkMappingsRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(NetworkMappingId, networkMappingId_);
       DARABONBA_PTR_FROM_JSON(SitePairId, sitePairId_);
       DARABONBA_PTR_FROM_JSON(SiteScopeType, siteScopeType_);
       DARABONBA_PTR_FROM_JSON(ZoneMappingId, zoneMappingId_);
@@ -33,8 +35,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->sitePairId_ == nullptr
-        && this->siteScopeType_ == nullptr && this->zoneMappingId_ == nullptr; };
+    virtual bool empty() const override { return this->networkMappingId_ == nullptr
+        && this->sitePairId_ == nullptr && this->siteScopeType_ == nullptr && this->zoneMappingId_ == nullptr; };
+    // networkMappingId Field Functions 
+    bool hasNetworkMappingId() const { return this->networkMappingId_ != nullptr;};
+    void deleteNetworkMappingId() { this->networkMappingId_ = nullptr;};
+    inline string getNetworkMappingId() const { DARABONBA_PTR_GET_DEFAULT(networkMappingId_, "") };
+    inline DescribeNetworkMappingsRequest& setNetworkMappingId(string networkMappingId) { DARABONBA_PTR_SET_VALUE(networkMappingId_, networkMappingId) };
+
+
     // sitePairId Field Functions 
     bool hasSitePairId() const { return this->sitePairId_ != nullptr;};
     void deleteSitePairId() { this->sitePairId_ = nullptr;};
@@ -57,6 +66,8 @@ namespace Models
 
 
   protected:
+    // The vSwitch mapping ID.
+    shared_ptr<string> networkMappingId_ {};
     // The site pair ID.
     // 
     // This parameter is required.

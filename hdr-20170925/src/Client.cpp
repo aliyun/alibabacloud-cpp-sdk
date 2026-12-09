@@ -874,6 +874,10 @@ DeleteProtectionGroupResponse Client::deleteProtectionGroupWithOptions(const Del
     body["GroupId"] = request.getGroupId();
   }
 
+  if (!!request.hasSitePairId()) {
+    body["SitePairId"] = request.getSitePairId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"body" , Utils::Utils::parseToMap(body)}
   }).get<map<string, json>>());
@@ -1177,7 +1181,7 @@ DescribeAvailableInstanceTypesResponse Client::describeAvailableInstanceTypes(co
 }
 
 /**
- * @summary Queries the list of disaster recovery site pairs.
+ * @summary Queries the disaster recovery site pairs.
  *
  * @param request DescribeDrSitePairsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1224,7 +1228,7 @@ DescribeDrSitePairsResponse Client::describeDrSitePairsWithOptions(const Describ
 }
 
 /**
- * @summary Queries the list of disaster recovery site pairs.
+ * @summary Queries the disaster recovery site pairs.
  *
  * @param request DescribeDrSitePairsRequest
  * @return DescribeDrSitePairsResponse
@@ -1289,7 +1293,7 @@ DescribeInfrastructuresResponse Client::describeInfrastructures(const DescribeIn
 }
 
 /**
- * @summary Queries network mappings.
+ * @summary Queries the network mappings.
  *
  * @param request DescribeNetworkMappingsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1298,6 +1302,10 @@ DescribeInfrastructuresResponse Client::describeInfrastructures(const DescribeIn
 DescribeNetworkMappingsResponse Client::describeNetworkMappingsWithOptions(const DescribeNetworkMappingsRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json body = {};
+  if (!!request.hasNetworkMappingId()) {
+    body["NetworkMappingId"] = request.getNetworkMappingId();
+  }
+
   if (!!request.hasSitePairId()) {
     body["SitePairId"] = request.getSitePairId();
   }
@@ -1328,7 +1336,7 @@ DescribeNetworkMappingsResponse Client::describeNetworkMappingsWithOptions(const
 }
 
 /**
- * @summary Queries network mappings.
+ * @summary Queries the network mappings.
  *
  * @param request DescribeNetworkMappingsRequest
  * @return DescribeNetworkMappingsResponse
@@ -1409,7 +1417,7 @@ DescribeProtectionEntitiesResponse Client::describeProtectionEntities(const Desc
 }
 
 /**
- * @summary Queries protection groups.
+ * @summary Queries a list of protection groups.
  *
  * @param request DescribeProtectionGroupsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1476,7 +1484,7 @@ DescribeProtectionGroupsResponse Client::describeProtectionGroupsWithOptions(con
 }
 
 /**
- * @summary Queries protection groups.
+ * @summary Queries a list of protection groups.
  *
  * @param request DescribeProtectionGroupsRequest
  * @return DescribeProtectionGroupsResponse
@@ -1817,7 +1825,7 @@ DescribeSitePairResponse Client::describeSitePair(const DescribeSitePairRequest 
 }
 
 /**
- * @summary Queries the list of security group mappings for a site pair.
+ * @summary Queries the security group mappings of a site pair.
  *
  * @param request DescribeSitePairSecurityGroupMappingsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1826,6 +1834,10 @@ DescribeSitePairResponse Client::describeSitePair(const DescribeSitePairRequest 
 DescribeSitePairSecurityGroupMappingsResponse Client::describeSitePairSecurityGroupMappingsWithOptions(const DescribeSitePairSecurityGroupMappingsRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json body = {};
+  if (!!request.hasSecurityGroupMappingId()) {
+    body["SecurityGroupMappingId"] = request.getSecurityGroupMappingId();
+  }
+
   if (!!request.hasSitePairId()) {
     body["SitePairId"] = request.getSitePairId();
   }
@@ -1852,7 +1864,7 @@ DescribeSitePairSecurityGroupMappingsResponse Client::describeSitePairSecurityGr
 }
 
 /**
- * @summary Queries the list of security group mappings for a site pair.
+ * @summary Queries the security group mappings of a site pair.
  *
  * @param request DescribeSitePairSecurityGroupMappingsRequest
  * @return DescribeSitePairSecurityGroupMappingsResponse
@@ -2101,7 +2113,7 @@ DescribeTasksResponse Client::describeTasks(const DescribeTasksRequest &request)
 }
 
 /**
- * @summary Queries the zone mapping list.
+ * @summary Queries the list of zone mappings.
  *
  * @param request DescribeZoneMappingsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2112,6 +2124,14 @@ DescribeZoneMappingsResponse Client::describeZoneMappingsWithOptions(const Descr
   json body = {};
   if (!!request.hasSitePairId()) {
     body["SitePairId"] = request.getSitePairId();
+  }
+
+  if (!!request.hasSiteScopeType()) {
+    body["SiteScopeType"] = request.getSiteScopeType();
+  }
+
+  if (!!request.hasZoneMappingId()) {
+    body["ZoneMappingId"] = request.getZoneMappingId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -2132,7 +2152,7 @@ DescribeZoneMappingsResponse Client::describeZoneMappingsWithOptions(const Descr
 }
 
 /**
- * @summary Queries the zone mapping list.
+ * @summary Queries the list of zone mappings.
  *
  * @param request DescribeZoneMappingsRequest
  * @return DescribeZoneMappingsResponse
@@ -2703,7 +2723,7 @@ ReversedEnableReplicationResponse Client::reversedEnableReplication(const Revers
 }
 
 /**
- * @summary Reverses the registration of a protected instance.
+ * @summary Reverse-registers a protected instance. This operation registers a protected instance that has completed a failover from the destination site back to the source site to prepare for reverse replication and failback.
  *
  * @param request ReversedRegisterServerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2786,7 +2806,7 @@ ReversedRegisterServerResponse Client::reversedRegisterServerWithOptions(const R
 }
 
 /**
- * @summary Reverses the registration of a protected instance.
+ * @summary Reverse-registers a protected instance. This operation registers a protected instance that has completed a failover from the destination site back to the source site to prepare for reverse replication and failback.
  *
  * @param request ReversedRegisterServerRequest
  * @return ReversedRegisterServerResponse

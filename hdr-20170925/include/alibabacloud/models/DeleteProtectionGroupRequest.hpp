@@ -14,9 +14,11 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const DeleteProtectionGroupRequest& obj) { 
       DARABONBA_PTR_TO_JSON(GroupId, groupId_);
+      DARABONBA_PTR_TO_JSON(SitePairId, sitePairId_);
     };
     friend void from_json(const Darabonba::Json& j, DeleteProtectionGroupRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(GroupId, groupId_);
+      DARABONBA_PTR_FROM_JSON(SitePairId, sitePairId_);
     };
     DeleteProtectionGroupRequest() = default ;
     DeleteProtectionGroupRequest(const DeleteProtectionGroupRequest &) = default ;
@@ -29,7 +31,8 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->groupId_ == nullptr; };
+    virtual bool empty() const override { return this->groupId_ == nullptr
+        && this->sitePairId_ == nullptr; };
     // groupId Field Functions 
     bool hasGroupId() const { return this->groupId_ != nullptr;};
     void deleteGroupId() { this->groupId_ = nullptr;};
@@ -37,11 +40,20 @@ namespace Models
     inline DeleteProtectionGroupRequest& setGroupId(string groupId) { DARABONBA_PTR_SET_VALUE(groupId_, groupId) };
 
 
+    // sitePairId Field Functions 
+    bool hasSitePairId() const { return this->sitePairId_ != nullptr;};
+    void deleteSitePairId() { this->sitePairId_ = nullptr;};
+    inline string getSitePairId() const { DARABONBA_PTR_GET_DEFAULT(sitePairId_, "") };
+    inline DeleteProtectionGroupRequest& setSitePairId(string sitePairId) { DARABONBA_PTR_SET_VALUE(sitePairId_, sitePairId) };
+
+
   protected:
     // The ID of the protection group.
     // 
     // This parameter is required.
     shared_ptr<string> groupId_ {};
+    // The ID of the site pair.
+    shared_ptr<string> sitePairId_ {};
   };
 
   } // namespace Models

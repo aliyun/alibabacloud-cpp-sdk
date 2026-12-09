@@ -181,7 +181,7 @@ namespace Models
     shared_ptr<string> securityToken_ {};
     // The ID of the protected server.
     shared_ptr<string> serverId_ {};
-    // -
+    // The UID of the Alibaba Cloud account to which the protected instance belongs.
     shared_ptr<int64_t> userUid_ {};
     // The data volume information.
     shared_ptr<string> volumes_ {};

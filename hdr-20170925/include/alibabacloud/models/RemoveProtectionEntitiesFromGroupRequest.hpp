@@ -59,7 +59,7 @@ namespace Models
   protected:
     // Specifies whether to enable deletion protection. Valid values: true and false.
     shared_ptr<bool> deletionProtection_ {};
-    // The protected instance IDs. Separate multiple IDs with commas. You can specify a maximum of 10 IDs.
+    // The protected instance IDs. Separate multiple IDs with commas. You can specify up to 10 IDs.
     // 
     // This parameter is required.
     shared_ptr<string> entityIds_ {};

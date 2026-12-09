@@ -67,6 +67,7 @@ namespace Models
       public:
         friend void to_json(Darabonba::Json& j, const SitePair& obj) { 
           DARABONBA_PTR_TO_JSON(AllowActions, allowActions_);
+          DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
           DARABONBA_PTR_TO_JSON(CreatedTime, createdTime_);
           DARABONBA_PTR_TO_JSON(OrganizationId, organizationId_);
           DARABONBA_PTR_TO_JSON(PrimaryCloudId, primaryCloudId_);
@@ -92,6 +93,7 @@ namespace Models
         };
         friend void from_json(const Darabonba::Json& j, SitePair& obj) { 
           DARABONBA_PTR_FROM_JSON(AllowActions, allowActions_);
+          DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
           DARABONBA_PTR_FROM_JSON(CreatedTime, createdTime_);
           DARABONBA_PTR_FROM_JSON(OrganizationId, organizationId_);
           DARABONBA_PTR_FROM_JSON(PrimaryCloudId, primaryCloudId_);
@@ -237,25 +239,25 @@ namespace Models
 
 
         protected:
-          // The number of disks of protected instances in the site pair. The current site pair list query API does not return this statistical field.
+          // The number of disks of protected instances under the site pair. The current site pair list query operation does not return this statistical field.
           shared_ptr<int32_t> diskCountOfProtectedServers_ {};
-          // The number of disks of unprotected instances in the site pair. The current site pair list query API does not return this statistical field.
+          // The number of disks of unprotected instances under the site pair. The current site pair list query operation does not return this statistical field.
           shared_ptr<int32_t> diskCountOfUnprotectedServers_ {};
-          // The total disk capacity of protected instances. Unit: bytes. The current site pair list query API does not return this statistical field.
+          // The total disk capacity of protected instances in bytes. The current site pair list query operation does not return this statistical field.
           shared_ptr<int64_t> diskSizeOfProtectedServers_ {};
-          // The total disk capacity of shadow ECS instances for protected instances. Unit: bytes. This field is returned only in continuous replication disaster recovery scenarios.
+          // The total disk capacity of shadow ECS instances for protected instances in bytes. This field is returned only in continuous replication disaster recovery scenarios.
           shared_ptr<int64_t> diskSizeOfShadowServers_ {};
-          // The total disk capacity of unprotected instances in the site pair. Unit: bytes. The current site pair list query API does not return this statistical field.
+          // The total disk capacity of unprotected instances under the site pair in bytes. The current site pair list query operation does not return this statistical field.
           shared_ptr<int64_t> diskSizeOfUnprotectedServers_ {};
-          // The number of protected instances in the site pair.
+          // The number of protected instances under the site pair.
           shared_ptr<int32_t> numberOfProtectedServers_ {};
-          // The number of protection groups in the site pair. A single site pair supports up to 512 protection groups. The current site pair list query API does not return this statistical field.
+          // The number of protection groups under the site pair. A single site pair supports up to 512 protection groups. The current site pair list query operation does not return this statistical field.
           shared_ptr<int32_t> numberOfProtectionGroups_ {};
           // The number of recovery points.
           shared_ptr<int32_t> numberOfRecoveryPoints_ {};
           // The number of shadow ECS instances for protected instances. This field is returned only in continuous replication disaster recovery scenarios.
           shared_ptr<int32_t> numberOfShadowServers_ {};
-          // The number of unprotected instances in the site pair. Only ECS instances that have been added to the site pair are counted.
+          // The number of unprotected instances under the site pair. Only ECS instances added to the site pair are counted.
           shared_ptr<int32_t> numberOfUnProtectedServers_ {};
         };
 
@@ -352,17 +354,17 @@ namespace Models
 
 
         protected:
-          // The total disk capacity of protected instances. Unit: bytes. The current site pair list query API does not return this statistical field.
+          // The total disk capacity of protected instances in bytes. The current site pair list query operation does not return this statistical field.
           shared_ptr<int64_t> diskSizeOfProtectedServers_ {};
-          // The total disk capacity of shadow ECS instances for protected instances. Unit: bytes. This field is returned only in continuous replication disaster recovery scenarios.
+          // The total disk capacity of shadow ECS instances for protected instances in bytes. This field is returned only in continuous replication disaster recovery scenarios.
           shared_ptr<int64_t> diskSizeOfShadowServers_ {};
-          // The number of protected instances in the site pair.
+          // The number of protected instances under the site pair.
           shared_ptr<int32_t> numberOfProtectedServers_ {};
           // The number of recovery points.
           shared_ptr<int32_t> numberOfRecoveryPoints_ {};
           // The number of shadow ECS instances for protected instances. This field is returned only in continuous replication disaster recovery scenarios.
           shared_ptr<int32_t> numberOfShadowServers_ {};
-          // The number of unprotected instances in the site pair. Only ECS instances that have been added to the site pair are counted.
+          // The number of unprotected instances under the site pair. Only ECS instances added to the site pair are counted.
           shared_ptr<int32_t> numberOfUnProtectedServers_ {};
           // The security group ID.
           shared_ptr<string> userSecurityGroupId_ {};
@@ -463,17 +465,17 @@ namespace Models
 
 
         protected:
-          // The total disk capacity of protected instances. Unit: bytes. The current site pair list query API does not return this statistical field.
+          // The total disk capacity of protected instances in bytes. The current site pair list query operation does not return this statistical field.
           shared_ptr<int64_t> diskSizeOfProtectedServers_ {};
-          // The total disk capacity of shadow ECS instances for protected instances. Unit: bytes. This field is returned only in continuous replication disaster recovery scenarios.
+          // The total disk capacity of shadow ECS instances for protected instances in bytes. This field is returned only in continuous replication disaster recovery scenarios.
           shared_ptr<int64_t> diskSizeOfShadowServers_ {};
-          // The number of protected instances in the site pair.
+          // The number of protected instances under the site pair.
           shared_ptr<int32_t> numberOfProtectedServers_ {};
           // The number of recovery points.
           shared_ptr<int32_t> numberOfRecoveryPoints_ {};
           // The number of shadow ECS instances for protected instances. This field is returned only in continuous replication disaster recovery scenarios.
           shared_ptr<int32_t> numberOfShadowServers_ {};
-          // The number of unprotected instances in the site pair. Only ECS instances that have been added to the site pair are counted.
+          // The number of unprotected instances under the site pair. Only ECS instances added to the site pair are counted.
           shared_ptr<int32_t> numberOfUnProtectedServers_ {};
           // The security group ID.
           shared_ptr<string> userSecurityGroupId_ {};
@@ -482,11 +484,11 @@ namespace Models
         };
 
         virtual bool empty() const override { return this->allowActions_ == nullptr
-        && this->createdTime_ == nullptr && this->organizationId_ == nullptr && this->primaryCloudId_ == nullptr && this->primaryRegionId_ == nullptr && this->primarySiteInfo_ == nullptr
-        && this->primarySiteName_ == nullptr && this->primarySiteType_ == nullptr && this->primaryVpcId_ == nullptr && this->replicationType_ == nullptr && this->resourceGroupId_ == nullptr
-        && this->secondaryCloudId_ == nullptr && this->secondaryRegionId_ == nullptr && this->secondarySiteInfo_ == nullptr && this->secondarySiteName_ == nullptr && this->secondarySiteType_ == nullptr
-        && this->secondaryVpcId_ == nullptr && this->serverCount_ == nullptr && this->sitePairId_ == nullptr && this->sitePairType_ == nullptr && this->statistics_ == nullptr
-        && this->upgradeStatus_ == nullptr && this->version_ == nullptr; };
+        && this->createTime_ == nullptr && this->createdTime_ == nullptr && this->organizationId_ == nullptr && this->primaryCloudId_ == nullptr && this->primaryRegionId_ == nullptr
+        && this->primarySiteInfo_ == nullptr && this->primarySiteName_ == nullptr && this->primarySiteType_ == nullptr && this->primaryVpcId_ == nullptr && this->replicationType_ == nullptr
+        && this->resourceGroupId_ == nullptr && this->secondaryCloudId_ == nullptr && this->secondaryRegionId_ == nullptr && this->secondarySiteInfo_ == nullptr && this->secondarySiteName_ == nullptr
+        && this->secondarySiteType_ == nullptr && this->secondaryVpcId_ == nullptr && this->serverCount_ == nullptr && this->sitePairId_ == nullptr && this->sitePairType_ == nullptr
+        && this->statistics_ == nullptr && this->upgradeStatus_ == nullptr && this->version_ == nullptr; };
         // allowActions Field Functions 
         bool hasAllowActions() const { return this->allowActions_ != nullptr;};
         void deleteAllowActions() { this->allowActions_ = nullptr;};
@@ -494,6 +496,13 @@ namespace Models
         inline vector<string> getAllowActions() { DARABONBA_PTR_GET(allowActions_, vector<string>) };
         inline SitePair& setAllowActions(const vector<string> & allowActions) { DARABONBA_PTR_SET_VALUE(allowActions_, allowActions) };
         inline SitePair& setAllowActions(vector<string> && allowActions) { DARABONBA_PTR_SET_RVALUE(allowActions_, allowActions) };
+
+
+        // createTime Field Functions 
+        bool hasCreateTime() const { return this->createTime_ != nullptr;};
+        void deleteCreateTime() { this->createTime_ = nullptr;};
+        inline string getCreateTime() const { DARABONBA_PTR_GET_DEFAULT(createTime_, "") };
+        inline SitePair& setCreateTime(string createTime) { DARABONBA_PTR_SET_VALUE(createTime_, createTime) };
 
 
         // createdTime Field Functions 
@@ -657,17 +666,19 @@ namespace Models
 
 
       protected:
-        // The list of operations that can be executed on the site pair. CreateProtectionGroup is returned only when the site pair is active and has zone mapping (including the secondary zone), vSwitch mapping, and security group mapping configured. Otherwise, an empty array is returned.
+        // The list of operations that can be performed on the site pair. CreateProtectionGroup is returned only when the site pair has zone mapping, vSwitch mapping, and security group mapping. Otherwise, an empty array is returned.
         shared_ptr<vector<string>> allowActions_ {};
-        // The creation timestamp. Unit: seconds. The value is a 10-digit UNIX timestamp in UTC.
+        // The creation time in ISO 8601 format.
+        shared_ptr<string> createTime_ {};
+        // The creation timestamp in seconds. The value is a 10-digit UNIX timestamp in UTC.
         shared_ptr<int64_t> createdTime_ {};
         // The organization ID.
         shared_ptr<string> organizationId_ {};
         // The ID of the production cloud.
         shared_ptr<string> primaryCloudId_ {};
-        // The region ID of the production site.
+        // The region of the production site.
         shared_ptr<string> primaryRegionId_ {};
-        // The brief statistics information of the production site. The current site pair list query API returns a null object.
+        // The brief statistics of the production site. The current site pair list query operation returns a null object.
         shared_ptr<SitePair::PrimarySiteInfo> primarySiteInfo_ {};
         // The name of the production site.
         shared_ptr<string> primarySiteName_ {};
@@ -676,16 +687,16 @@ namespace Models
         // The VPC ID of the production site.
         shared_ptr<string> primaryVpcId_ {};
         // The replication technology type. Valid values:
-        // - hdr_ebs: asynchronous cloud disk replication disaster recovery
-        // - hdr_cdp: continuous replication disaster recovery
+        // - hdr_ebs: Asynchronous cloud disk replication disaster recovery.
+        // - hdr_cdp: Continuous replication disaster recovery.
         shared_ptr<string> replicationType_ {};
         // The ID of the resource group to which the site pair belongs.
         shared_ptr<string> resourceGroupId_ {};
         // The ID of the disaster recovery cloud.
         shared_ptr<string> secondaryCloudId_ {};
-        // The region ID of the disaster recovery site.
+        // The region of the disaster recovery site.
         shared_ptr<string> secondaryRegionId_ {};
-        // The brief statistics information of the disaster recovery site. The current site pair list query API returns a null object.
+        // The brief statistics of the disaster recovery site. The current site pair list query operation returns a null object.
         shared_ptr<SitePair::SecondarySiteInfo> secondarySiteInfo_ {};
         // The name of the disaster recovery site.
         shared_ptr<string> secondarySiteName_ {};
@@ -693,23 +704,23 @@ namespace Models
         shared_ptr<string> secondarySiteType_ {};
         // The VPC ID of the disaster recovery site.
         shared_ptr<string> secondaryVpcId_ {};
-        // **[Deprecated]** The number of protected instances in the site pair.
+        // **[Deprecated]** The number of protected instances under the site pair.
         shared_ptr<int32_t> serverCount_ {};
         // The ID of the site pair.
         shared_ptr<string> sitePairId_ {};
         // The disaster recovery type. Valid values:
-        // - zone2zone: cross-zone disaster recovery
-        // - cloud2cloud: cross-region disaster recovery
-        // - cross2cloud: cross-cloud disaster recovery
-        // - onpremise2cloud: on-premises to Alibaba Cloud
+        // - zone2zone: Cross-zone disaster recovery.
+        // - cloud2cloud: Cross-region disaster recovery.
+        // - cross2cloud: Cross-cloud disaster recovery.
+        // - onpremise2cloud: On-premises to Alibaba Cloud.
         shared_ptr<string> sitePairType_ {};
-        // The brief statistics information of the site pair.
+        // The brief statistics of the site pair.
         shared_ptr<SitePair::Statistics> statistics_ {};
         // The upgrade status of the site pair. Valid values:
-        // - NonUpgradeable: not upgradeable
-        // - Upgradeable: upgradeable
-        // - UpgradeError: upgrade error
-        // - WaitForRestart: waiting for restart
+        // - NonUpgradeable: Not upgradeable.
+        // - Upgradeable: Upgradeable.
+        // - UpgradeError: Upgrade error.
+        // - WaitForRestart: Waiting for restart.
         shared_ptr<string> upgradeStatus_ {};
         // The version of the site pair. The version increments when the site pair is modified.
         shared_ptr<string> version_ {};
@@ -792,19 +803,19 @@ namespace Models
 
 
   protected:
-    // The return code. The value is 200 if the call is successful, or a numeric string representing the error code if the call fails.
+    // The return code. A value of 200 indicates success. A value of a numeric string indicates the corresponding error code for a failure.
     shared_ptr<string> code_ {};
-    // The return message. The value is successful if the call is successful, or the error description if the call fails.
+    // The return message. A value of successful indicates success. A failure returns an error description.
     shared_ptr<string> message_ {};
-    // The page number of the current page in a paged query. Default value: 1.
+    // The current page number for a paging query. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page in a paged query. Default value: 10.
+    // The number of entries per page for a paging query. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID. The ID is generated and passed through by the POP gateway for troubleshooting.
     shared_ptr<string> requestId_ {};
     // The list of site pairs.
     shared_ptr<DescribeDrSitePairsResponseBody::SitePairs> sitePairs_ {};
-    // Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message fields.
+    // Indicates whether the call is successful. If the value is false, the gateway maps the error to an API error based on the Code and Message parameters.
     shared_ptr<bool> success_ {};
     // The total number of records that meet the query conditions.
     shared_ptr<int64_t> totalCount_ {};

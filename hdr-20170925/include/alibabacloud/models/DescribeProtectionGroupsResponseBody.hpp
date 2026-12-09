@@ -67,6 +67,7 @@ namespace Models
       public:
         friend void to_json(Darabonba::Json& j, const ProtectionGroup& obj) { 
           DARABONBA_PTR_TO_JSON(AllowActions, allowActions_);
+          DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
           DARABONBA_PTR_TO_JSON(Direction, direction_);
           DARABONBA_PTR_TO_JSON(DrStorageSetId, drStorageSetId_);
           DARABONBA_PTR_TO_JSON(DrStorageSetName, drStorageSetName_);
@@ -87,6 +88,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(ProductStorageSetName, productStorageSetName_);
           DARABONBA_PTR_TO_JSON(RealRpo, realRpo_);
           DARABONBA_PTR_TO_JSON(ReplicaBandwidth, replicaBandwidth_);
+          DARABONBA_PTR_TO_JSON(ReplicationEnabled, replicationEnabled_);
           DARABONBA_PTR_TO_JSON(Rpo, rpo_);
           DARABONBA_PTR_TO_JSON(SecondaryZoneId, secondaryZoneId_);
           DARABONBA_PTR_TO_JSON(SitePairId, sitePairId_);
@@ -96,6 +98,7 @@ namespace Models
         };
         friend void from_json(const Darabonba::Json& j, ProtectionGroup& obj) { 
           DARABONBA_PTR_FROM_JSON(AllowActions, allowActions_);
+          DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
           DARABONBA_PTR_FROM_JSON(Direction, direction_);
           DARABONBA_PTR_FROM_JSON(DrStorageSetId, drStorageSetId_);
           DARABONBA_PTR_FROM_JSON(DrStorageSetName, drStorageSetName_);
@@ -116,6 +119,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(ProductStorageSetName, productStorageSetName_);
           DARABONBA_PTR_FROM_JSON(RealRpo, realRpo_);
           DARABONBA_PTR_FROM_JSON(ReplicaBandwidth, replicaBandwidth_);
+          DARABONBA_PTR_FROM_JSON(ReplicationEnabled, replicationEnabled_);
           DARABONBA_PTR_FROM_JSON(Rpo, rpo_);
           DARABONBA_PTR_FROM_JSON(SecondaryZoneId, secondaryZoneId_);
           DARABONBA_PTR_FROM_JSON(SitePairId, sitePairId_);
@@ -204,23 +208,23 @@ namespace Models
           // The event type. Valid values: ALARM, SET_IMAGE_ID, SET_INSTANCE_TYPE, RECEIVE_META_DATA, and SET_USER_AKSK.
           shared_ptr<string> eventType_ {};
           // The level of the event. Valid values:
-          // - CRITICAL: critical
-          // - WARNING: warning
-          // - INFO: info
+          // - CRITICAL: Critical.
+          // - WARNING: Warning.
+          // - INFO: Info.
           shared_ptr<string> level_ {};
-          // The detailed parameters of the event in JSON string format.
+          // The event detail parameters in JSON string format.
           shared_ptr<string> param_ {};
           // The ID of the associated resource.
           shared_ptr<string> relationId_ {};
         };
 
         virtual bool empty() const override { return this->allowActions_ == nullptr
-        && this->direction_ == nullptr && this->drStorageSetId_ == nullptr && this->drStorageSetName_ == nullptr && this->drillGroupId_ == nullptr && this->errorCode_ == nullptr
-        && this->errorParams_ == nullptr && this->events_ == nullptr && this->fullSyncProgress_ == nullptr && this->fullSyncRemainingTime_ == nullptr && this->fullSyncStartTime_ == nullptr
-        && this->groupId_ == nullptr && this->lastRto_ == nullptr && this->latestRecoveryPoint_ == nullptr && this->name_ == nullptr && this->numberOfEntities_ == nullptr
-        && this->primaryZoneId_ == nullptr && this->productStorageSetId_ == nullptr && this->productStorageSetName_ == nullptr && this->realRpo_ == nullptr && this->replicaBandwidth_ == nullptr
-        && this->rpo_ == nullptr && this->secondaryZoneId_ == nullptr && this->sitePairId_ == nullptr && this->status_ == nullptr && this->taskId_ == nullptr
-        && this->totalTargetInstances_ == nullptr; };
+        && this->createTime_ == nullptr && this->direction_ == nullptr && this->drStorageSetId_ == nullptr && this->drStorageSetName_ == nullptr && this->drillGroupId_ == nullptr
+        && this->errorCode_ == nullptr && this->errorParams_ == nullptr && this->events_ == nullptr && this->fullSyncProgress_ == nullptr && this->fullSyncRemainingTime_ == nullptr
+        && this->fullSyncStartTime_ == nullptr && this->groupId_ == nullptr && this->lastRto_ == nullptr && this->latestRecoveryPoint_ == nullptr && this->name_ == nullptr
+        && this->numberOfEntities_ == nullptr && this->primaryZoneId_ == nullptr && this->productStorageSetId_ == nullptr && this->productStorageSetName_ == nullptr && this->realRpo_ == nullptr
+        && this->replicaBandwidth_ == nullptr && this->replicationEnabled_ == nullptr && this->rpo_ == nullptr && this->secondaryZoneId_ == nullptr && this->sitePairId_ == nullptr
+        && this->status_ == nullptr && this->taskId_ == nullptr && this->totalTargetInstances_ == nullptr; };
         // allowActions Field Functions 
         bool hasAllowActions() const { return this->allowActions_ != nullptr;};
         void deleteAllowActions() { this->allowActions_ = nullptr;};
@@ -228,6 +232,13 @@ namespace Models
         inline vector<string> getAllowActions() { DARABONBA_PTR_GET(allowActions_, vector<string>) };
         inline ProtectionGroup& setAllowActions(const vector<string> & allowActions) { DARABONBA_PTR_SET_VALUE(allowActions_, allowActions) };
         inline ProtectionGroup& setAllowActions(vector<string> && allowActions) { DARABONBA_PTR_SET_RVALUE(allowActions_, allowActions) };
+
+
+        // createTime Field Functions 
+        bool hasCreateTime() const { return this->createTime_ != nullptr;};
+        void deleteCreateTime() { this->createTime_ = nullptr;};
+        inline string getCreateTime() const { DARABONBA_PTR_GET_DEFAULT(createTime_, "") };
+        inline ProtectionGroup& setCreateTime(string createTime) { DARABONBA_PTR_SET_VALUE(createTime_, createTime) };
 
 
         // direction Field Functions 
@@ -372,6 +383,13 @@ namespace Models
         inline ProtectionGroup& setReplicaBandwidth(int64_t replicaBandwidth) { DARABONBA_PTR_SET_VALUE(replicaBandwidth_, replicaBandwidth) };
 
 
+        // replicationEnabled Field Functions 
+        bool hasReplicationEnabled() const { return this->replicationEnabled_ != nullptr;};
+        void deleteReplicationEnabled() { this->replicationEnabled_ = nullptr;};
+        inline bool getReplicationEnabled() const { DARABONBA_PTR_GET_DEFAULT(replicationEnabled_, false) };
+        inline ProtectionGroup& setReplicationEnabled(bool replicationEnabled) { DARABONBA_PTR_SET_VALUE(replicationEnabled_, replicationEnabled) };
+
+
         // rpo Field Functions 
         bool hasRpo() const { return this->rpo_ != nullptr;};
         void deleteRpo() { this->rpo_ = nullptr;};
@@ -415,11 +433,13 @@ namespace Models
 
 
       protected:
-        // The list of operations that can be performed on the site pair. CreateProtectionGroup is returned only when the site pair has secondary zone mappings, vSwitch mappings, and security group mappings. Otherwise, an empty array is returned.
+        // The list of active operations that can be executed on the site pair. CreateProtectionGroup is returned only when the site pair has secondary zone mappings, vSwitch mappings, and security group mappings. Otherwise, an empty array is returned.
         shared_ptr<vector<string>> allowActions_ {};
+        // The creation time in ISO 8601 format.
+        shared_ptr<string> createTime_ {};
         // The current replication direction. Valid values:
-        // - FORWARD: forward replication
-        // - REVERSED: reverse replication
+        // - FORWARD: Forward replication.
+        // - REVERSED: Reverse replication.
         shared_ptr<string> direction_ {};
         // The ID of the storage set at the production site.
         shared_ptr<string> drStorageSetId_ {};
@@ -427,21 +447,21 @@ namespace Models
         shared_ptr<string> drStorageSetName_ {};
         // The ID of the drill group.
         shared_ptr<string> drillGroupId_ {};
-        // The error code returned when the protection group is abnormal. The error code is an i18n error code key. Tested values in the production environment include hdr.replicaGroup.ReplicaGroupInInvalidStatus and hdr.replicaGroup.ReplicaGroupNotExist.
+        // The error code returned when an exception occurs in the protection group. The error code is an i18n key. Tested values in the production environment include hdr.replicaGroup.ReplicaGroupInInvalidStatus and hdr.replicaGroup.ReplicaGroupNotExist.
         shared_ptr<string> errorCode_ {};
         // The parameters attached to the error code in JSON string format. These parameters are used to fill placeholders in the error message.
         shared_ptr<string> errorParams_ {};
         // The list of events for the protection group. The events are stored as JSON strings in the database and deserialized upon output.
         shared_ptr<vector<ProtectionGroup::Events>> events_ {};
-        // The progress of full replication. The value is an integer percentage ranging from 0 to 100. This parameter is returned only when the protection group is in the full replication state.
+        // The progress of full replication as an integer percentage. Valid values: 0 to 100. This parameter is returned only when the protection group is in the full replication state.
         shared_ptr<int32_t> fullSyncProgress_ {};
-        // The estimated remaining time for full replication, in seconds. The maximum value is 86400. This parameter is returned only when the protection group is in the full replication state.
+        // The estimated remaining time for full replication in seconds. Maximum value: 86400. This parameter is returned only when the protection group is in the full replication state.
         shared_ptr<int64_t> fullSyncRemainingTime_ {};
         // The start time of full replication. The value is a UNIX timestamp in seconds (UTC). This parameter is returned only when the protection group is in the full replication state.
         shared_ptr<int64_t> fullSyncStartTime_ {};
         // The ID of the protection group.
         shared_ptr<string> groupId_ {};
-        // The actual recovery time objective (RTO) of the last failover or failback, in seconds.
+        // The actual recovery time objective (RTO) of the most recent failover or failback in seconds.
         shared_ptr<int32_t> lastRto_ {};
         // The time of the latest recovery point. The value is a UNIX timestamp in seconds (UTC).
         shared_ptr<int64_t> latestRecoveryPoint_ {};
@@ -455,48 +475,52 @@ namespace Models
         shared_ptr<string> productStorageSetId_ {};
         // The name of the storage set at the production site.
         shared_ptr<string> productStorageSetName_ {};
-        // The actual RPO of the protection group, in seconds. The minimum value is 5.
+        // The actual current RPO of the protection group in seconds. Minimum value: 5.
         shared_ptr<int64_t> realRpo_ {};
-        // The maximum replication bandwidth, in Mbit/s. Valid values: 80 to 640. The value must be a multiple of 8. Default value: 640.
+        // The maximum replication bandwidth in Mbit/s. Valid values: 80 to 640. The value must be a multiple of 8. Default value: 640.
         shared_ptr<int64_t> replicaBandwidth_ {};
-        // The expected recovery point objective (RPO) of the protection group, in seconds. Valid values: 120 to 604800. Default value in the production environment: 900.
+        // Specifies whether replication is enabled. This parameter is derived from the status of the protection group. Valid values:
+        // - false: Replication is not enabled. The protection group is in the initial, addingEntities, addingEntitiesError, removingEntities, or removingEntitiesError state. You can call EnableReplicationForGroup to start replication.
+        // - true: Replication is enabled. The protection group is in other states, indicating that the replication relationship is established. This includes states such as starting replication, performing full replication, performing incremental replication, replication error, stopping replication, and states related to failover and reverse replication.
+        shared_ptr<bool> replicationEnabled_ {};
+        // The expected recovery point objective (RPO) of the protection group in seconds. Valid values: 120 to 604800. Default value in the production environment: 900.
         shared_ptr<int64_t> rpo_ {};
         // The zone ID of the disaster recovery site.
         shared_ptr<string> secondaryZoneId_ {};
         // The site pair ID.
         shared_ptr<string> sitePairId_ {};
         // The status of the protection group. Valid values:
-        // - initial: initializing
-        // - addingEntities: adding instances
-        // - addingEntitiesError: failed to add instances
-        // - removingEntities: removing instances
-        // - removingEntitiesError: failed to remove instances
-        // - enableReplicating: enabling replication
-        // - enableReplicatingError: failed to enable replication
-        // - disableReplicating: disabling replication
-        // - disableReplicatingError: failed to disable replication
-        // - fullReplicating: performing full replication
-        // - replicating: performing incremental replication
-        // - replicatingError: replication error
-        // - failovering: performing failover
-        // - failoverError: failover error
-        // - failovered: failover completed
-        // - committing: committing failover
-        // - commitError: failover commit error
-        // - committed: failover committed
-        // - reversedRegistering: performing reverse registration (continuous replication only)
-        // - reversedRegistered: reverse registration completed (continuous replication only)
-        // - reversedRegisterError: reverse registration error (continuous replication only)
-        // - reversedFullReplicating: performing reverse full replication
-        // - reversedReplicatingError: reverse replication error
-        // - reversedReplicating: performing reverse incremental replication
-        // - reversedEnableReplicating: enabling reverse replication
-        // - reversedEnableReplicatingError: failed to enable reverse replication
-        // - reversedDisableReplicating: disabling reverse replication
-        // - reversedDisableReplicatingError: failed to disable reverse replication
-        // - failbacking: performing failback
-        // - failbacked: failback completed
-        // - failbackError: failback failed
+        // - initial: Initializing.
+        // - addingEntities: Adding instances.
+        // - addingEntitiesError: Failed to add instances.
+        // - removingEntities: Removing instances.
+        // - removingEntitiesError: Failed to remove instances.
+        // - enableReplicating: Starting replication.
+        // - enableReplicatingError: Failed to start replication.
+        // - disableReplicating: Stopping replication.
+        // - disableReplicatingError: Failed to stop replication.
+        // - fullReplicating: Performing full replication.
+        // - replicating: Performing incremental replication.
+        // - replicatingError: Replication error.
+        // - failovering: Performing failover.
+        // - failoverError: Failover error.
+        // - failovered: Failover completed.
+        // - committing: Confirming failover.
+        // - commitError: Failover confirmation error.
+        // - committed: Failover confirmation completed.
+        // - reversedRegistering: Performing reverse registration (continuous replication only).
+        // - reversedRegistered: Reverse registration completed (continuous replication only).
+        // - reversedRegisterError: Reverse registration error (continuous replication only).
+        // - reversedFullReplicating: Performing reverse full replication.
+        // - reversedReplicatingError: Reverse replication error.
+        // - reversedReplicating: Performing reverse incremental replication.
+        // - reversedEnableReplicating: Starting reverse replication.
+        // - reversedEnableReplicatingError: Failed to start reverse replication.
+        // - reversedDisableReplicating: Stopping reverse replication.
+        // - reversedDisableReplicatingError: Failed to stop reverse replication.
+        // - failbacking: Performing failback.
+        // - failbacked: Failback completed.
+        // - failbackError: Failback failed.
         shared_ptr<string> status_ {};
         // The ID of the task. This parameter is returned when a task is being executed for the protection group. If no task is being executed, this parameter is empty.
         shared_ptr<string> taskId_ {};
@@ -585,17 +609,17 @@ namespace Models
     shared_ptr<string> code_ {};
     // The returned message. A value of successful indicates success. An error description indicates failure.
     shared_ptr<string> message_ {};
-    // The page number of the current page in a paged query. Default value: 1.
+    // The page number of the current page in a paging query. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page in a paged query. Default value: 10.
+    // The Settings of the number of entries per page in a paging query. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
     // The protection groups.
     shared_ptr<DescribeProtectionGroupsResponseBody::ProtectionGroups> protectionGroups_ {};
     // The ID of the request. The ID is generated and passed through by the POP gateway for troubleshooting.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message to an API error.
+    // Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message parameters.
     shared_ptr<bool> success_ {};
-    // The total number of entries that meet the query conditions.
+    // The total number of records that meet the query conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

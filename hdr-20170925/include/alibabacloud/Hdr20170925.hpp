@@ -327,7 +327,7 @@ namespace Hdr20170925
       Models::DescribeAvailableInstanceTypesResponse describeAvailableInstanceTypes(const Models::DescribeAvailableInstanceTypesRequest &request);
 
       /**
-       * @summary Queries the list of disaster recovery site pairs.
+       * @summary Queries the disaster recovery site pairs.
        *
        * @param request DescribeDrSitePairsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -336,7 +336,7 @@ namespace Hdr20170925
       Models::DescribeDrSitePairsResponse describeDrSitePairsWithOptions(const Models::DescribeDrSitePairsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of disaster recovery site pairs.
+       * @summary Queries the disaster recovery site pairs.
        *
        * @param request DescribeDrSitePairsRequest
        * @return DescribeDrSitePairsResponse
@@ -361,7 +361,7 @@ namespace Hdr20170925
       Models::DescribeInfrastructuresResponse describeInfrastructures(const Models::DescribeInfrastructuresRequest &request);
 
       /**
-       * @summary Queries network mappings.
+       * @summary Queries the network mappings.
        *
        * @param request DescribeNetworkMappingsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -370,7 +370,7 @@ namespace Hdr20170925
       Models::DescribeNetworkMappingsResponse describeNetworkMappingsWithOptions(const Models::DescribeNetworkMappingsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries network mappings.
+       * @summary Queries the network mappings.
        *
        * @param request DescribeNetworkMappingsRequest
        * @return DescribeNetworkMappingsResponse
@@ -399,7 +399,7 @@ namespace Hdr20170925
       Models::DescribeProtectionEntitiesResponse describeProtectionEntities(const Models::DescribeProtectionEntitiesRequest &request);
 
       /**
-       * @summary Queries protection groups.
+       * @summary Queries a list of protection groups.
        *
        * @param request DescribeProtectionGroupsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -408,7 +408,7 @@ namespace Hdr20170925
       Models::DescribeProtectionGroupsResponse describeProtectionGroupsWithOptions(const Models::DescribeProtectionGroupsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries protection groups.
+       * @summary Queries a list of protection groups.
        *
        * @param request DescribeProtectionGroupsRequest
        * @return DescribeProtectionGroupsResponse
@@ -535,7 +535,7 @@ namespace Hdr20170925
       Models::DescribeSitePairResponse describeSitePair(const Models::DescribeSitePairRequest &request);
 
       /**
-       * @summary Queries the list of security group mappings for a site pair.
+       * @summary Queries the security group mappings of a site pair.
        *
        * @param request DescribeSitePairSecurityGroupMappingsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -544,7 +544,7 @@ namespace Hdr20170925
       Models::DescribeSitePairSecurityGroupMappingsResponse describeSitePairSecurityGroupMappingsWithOptions(const Models::DescribeSitePairSecurityGroupMappingsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of security group mappings for a site pair.
+       * @summary Queries the security group mappings of a site pair.
        *
        * @param request DescribeSitePairSecurityGroupMappingsRequest
        * @return DescribeSitePairSecurityGroupMappingsResponse
@@ -637,7 +637,7 @@ namespace Hdr20170925
       Models::DescribeTasksResponse describeTasks(const Models::DescribeTasksRequest &request);
 
       /**
-       * @summary Queries the zone mapping list.
+       * @summary Queries the list of zone mappings.
        *
        * @param request DescribeZoneMappingsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -646,7 +646,7 @@ namespace Hdr20170925
       Models::DescribeZoneMappingsResponse describeZoneMappingsWithOptions(const Models::DescribeZoneMappingsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the zone mapping list.
+       * @summary Queries the list of zone mappings.
        *
        * @param request DescribeZoneMappingsRequest
        * @return DescribeZoneMappingsResponse
@@ -790,7 +790,7 @@ namespace Hdr20170925
       Models::ReversedEnableReplicationResponse reversedEnableReplication(const Models::ReversedEnableReplicationRequest &request);
 
       /**
-       * @summary Reverses the registration of a protected instance.
+       * @summary Reverse-registers a protected instance. This operation registers a protected instance that has completed a failover from the destination site back to the source site to prepare for reverse replication and failback.
        *
        * @param request ReversedRegisterServerRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -799,7 +799,7 @@ namespace Hdr20170925
       Models::ReversedRegisterServerResponse reversedRegisterServerWithOptions(const Models::ReversedRegisterServerRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Reverses the registration of a protected instance.
+       * @summary Reverse-registers a protected instance. This operation registers a protected instance that has completed a failover from the destination site back to the source site to prepare for reverse replication and failback.
        *
        * @param request ReversedRegisterServerRequest
        * @return ReversedRegisterServerResponse
