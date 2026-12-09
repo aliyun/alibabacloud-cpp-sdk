@@ -10,6 +10,10 @@
 #include <alibabacloud/models/CreateActionPlanShrinkRequest.hpp>
 #include <alibabacloud/models/CreateActionPlanResponseBody.hpp>
 #include <alibabacloud/models/CreateActionPlanResponse.hpp>
+#include <alibabacloud/models/CreateFirewallPolicyRequest.hpp>
+#include <alibabacloud/models/CreateFirewallPolicyShrinkRequest.hpp>
+#include <alibabacloud/models/CreateFirewallPolicyResponseBody.hpp>
+#include <alibabacloud/models/CreateFirewallPolicyResponse.hpp>
 #include <alibabacloud/models/CreateJobRequest.hpp>
 #include <alibabacloud/models/CreateJobShrinkRequest.hpp>
 #include <alibabacloud/models/CreateJobResponseBody.hpp>
@@ -22,9 +26,18 @@
 #include <alibabacloud/models/CreatePoolShrinkRequest.hpp>
 #include <alibabacloud/models/CreatePoolResponseBody.hpp>
 #include <alibabacloud/models/CreatePoolResponse.hpp>
+#include <alibabacloud/models/CreateSchedulingPolicyRequest.hpp>
+#include <alibabacloud/models/CreateSchedulingPolicyResponseBody.hpp>
+#include <alibabacloud/models/CreateSchedulingPolicyResponse.hpp>
+#include <alibabacloud/models/CreateVpcConnectionRequest.hpp>
+#include <alibabacloud/models/CreateVpcConnectionResponseBody.hpp>
+#include <alibabacloud/models/CreateVpcConnectionResponse.hpp>
 #include <alibabacloud/models/DeleteActionPlanRequest.hpp>
 #include <alibabacloud/models/DeleteActionPlanResponseBody.hpp>
 #include <alibabacloud/models/DeleteActionPlanResponse.hpp>
+#include <alibabacloud/models/DeleteFirewallPolicyRequest.hpp>
+#include <alibabacloud/models/DeleteFirewallPolicyResponseBody.hpp>
+#include <alibabacloud/models/DeleteFirewallPolicyResponse.hpp>
 #include <alibabacloud/models/DeleteJobRecordsRequest.hpp>
 #include <alibabacloud/models/DeleteJobRecordsShrinkRequest.hpp>
 #include <alibabacloud/models/DeleteJobRecordsResponseBody.hpp>
@@ -39,6 +52,15 @@
 #include <alibabacloud/models/DeletePoolRequest.hpp>
 #include <alibabacloud/models/DeletePoolResponseBody.hpp>
 #include <alibabacloud/models/DeletePoolResponse.hpp>
+#include <alibabacloud/models/DeleteSchedulingPolicyRequest.hpp>
+#include <alibabacloud/models/DeleteSchedulingPolicyResponseBody.hpp>
+#include <alibabacloud/models/DeleteSchedulingPolicyResponse.hpp>
+#include <alibabacloud/models/DeleteVpcConnectionRequest.hpp>
+#include <alibabacloud/models/DeleteVpcConnectionResponseBody.hpp>
+#include <alibabacloud/models/DeleteVpcConnectionResponse.hpp>
+#include <alibabacloud/models/DescribeFirewallPolicyRequest.hpp>
+#include <alibabacloud/models/DescribeFirewallPolicyResponseBody.hpp>
+#include <alibabacloud/models/DescribeFirewallPolicyResponse.hpp>
 #include <alibabacloud/models/DescribeJobMetricDataRequest.hpp>
 #include <alibabacloud/models/DescribeJobMetricDataShrinkRequest.hpp>
 #include <alibabacloud/models/DescribeJobMetricDataResponseBody.hpp>
@@ -50,6 +72,9 @@
 #include <alibabacloud/models/DescribeJobResultsRequest.hpp>
 #include <alibabacloud/models/DescribeJobResultsResponseBody.hpp>
 #include <alibabacloud/models/DescribeJobResultsResponse.hpp>
+#include <alibabacloud/models/DescribeSchedulingPolicyRequest.hpp>
+#include <alibabacloud/models/DescribeSchedulingPolicyResponseBody.hpp>
+#include <alibabacloud/models/DescribeSchedulingPolicyResponse.hpp>
 #include <alibabacloud/models/GetActionPlanRequest.hpp>
 #include <alibabacloud/models/GetActionPlanResponseBody.hpp>
 #include <alibabacloud/models/GetActionPlanResponse.hpp>
@@ -87,6 +112,10 @@
 #include <alibabacloud/models/ListExecutorsShrinkRequest.hpp>
 #include <alibabacloud/models/ListExecutorsResponseBody.hpp>
 #include <alibabacloud/models/ListExecutorsResponse.hpp>
+#include <alibabacloud/models/ListFirewallPoliciesRequest.hpp>
+#include <alibabacloud/models/ListFirewallPoliciesShrinkRequest.hpp>
+#include <alibabacloud/models/ListFirewallPoliciesResponseBody.hpp>
+#include <alibabacloud/models/ListFirewallPoliciesResponse.hpp>
 #include <alibabacloud/models/ListImagesRequest.hpp>
 #include <alibabacloud/models/ListImagesShrinkRequest.hpp>
 #include <alibabacloud/models/ListImagesResponseBody.hpp>
@@ -105,9 +134,16 @@
 #include <alibabacloud/models/ListPoolsShrinkRequest.hpp>
 #include <alibabacloud/models/ListPoolsResponseBody.hpp>
 #include <alibabacloud/models/ListPoolsResponse.hpp>
+#include <alibabacloud/models/ListSchedulingPoliciesRequest.hpp>
+#include <alibabacloud/models/ListSchedulingPoliciesResponseBody.hpp>
+#include <alibabacloud/models/ListSchedulingPoliciesResponse.hpp>
 #include <alibabacloud/models/ListTagResourcesRequest.hpp>
 #include <alibabacloud/models/ListTagResourcesResponseBody.hpp>
 #include <alibabacloud/models/ListTagResourcesResponse.hpp>
+#include <alibabacloud/models/ListVpcConnectionsRequest.hpp>
+#include <alibabacloud/models/ListVpcConnectionsShrinkRequest.hpp>
+#include <alibabacloud/models/ListVpcConnectionsResponseBody.hpp>
+#include <alibabacloud/models/ListVpcConnectionsResponse.hpp>
 #include <alibabacloud/models/RemoveImageRequest.hpp>
 #include <alibabacloud/models/RemoveImageResponseBody.hpp>
 #include <alibabacloud/models/RemoveImageResponse.hpp>
@@ -124,6 +160,10 @@
 #include <alibabacloud/models/UpdateActionPlanRequest.hpp>
 #include <alibabacloud/models/UpdateActionPlanResponseBody.hpp>
 #include <alibabacloud/models/UpdateActionPlanResponse.hpp>
+#include <alibabacloud/models/UpdateFirewallPolicyRequest.hpp>
+#include <alibabacloud/models/UpdateFirewallPolicyShrinkRequest.hpp>
+#include <alibabacloud/models/UpdateFirewallPolicyResponseBody.hpp>
+#include <alibabacloud/models/UpdateFirewallPolicyResponse.hpp>
 #include <alibabacloud/models/UpdateJobRecordDurationRequest.hpp>
 #include <alibabacloud/models/UpdateJobRecordDurationResponseBody.hpp>
 #include <alibabacloud/models/UpdateJobRecordDurationResponse.hpp>
@@ -135,5 +175,8 @@
 #include <alibabacloud/models/UpdatePoolShrinkRequest.hpp>
 #include <alibabacloud/models/UpdatePoolResponseBody.hpp>
 #include <alibabacloud/models/UpdatePoolResponse.hpp>
+#include <alibabacloud/models/UpdateSchedulingPolicyRequest.hpp>
+#include <alibabacloud/models/UpdateSchedulingPolicyResponseBody.hpp>
+#include <alibabacloud/models/UpdateSchedulingPolicyResponse.hpp>
 
 #endif

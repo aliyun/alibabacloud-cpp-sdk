@@ -175,7 +175,7 @@ namespace Models
             shared_ptr<string> mountPath_ {};
             // Specifies whether the data volume is read-only.
             shared_ptr<bool> readOnly_ {};
-            // The type of the data volume.
+            // The supported data volume type.
             shared_ptr<string> volumeDriver_ {};
           };
 
@@ -431,9 +431,9 @@ namespace Models
             protected:
               // The ID of the container application.
               shared_ptr<string> appId_ {};
-              // The arguments for the container startup commands.
+              // The arguments for the container startup command.
               shared_ptr<vector<string>> arg_ {};
-              // The list of startup commands for the container.
+              // The list of container startup commands.
               shared_ptr<vector<string>> command_ {};
               // The environment variables of the container.
               shared_ptr<vector<Container::EnvironmentVars>> environmentVars_ {};
@@ -470,9 +470,9 @@ namespace Models
 
 
           protected:
-            // The container environment configuration.
+            // The container environment.
             shared_ptr<TaskExecutor::Container> container_ {};
-            // The virtual machine environment configuration.
+            // The virtual machine environment.
             shared_ptr<TaskExecutor::VM> VM_ {};
           };
 
@@ -535,11 +535,9 @@ namespace Models
 
 
             protected:
-              // The next action of the task. Valid values:
-              // - Retry: Retries the task.
-              // - Exit: Exits the task.
+              // The next action for the task. Valid values: Retry: Retries the task. Exit: Exits the task.
               shared_ptr<string> action_ {};
-              // The exit code of the task. This code is used together with the Action parameter to form the retry rules for the job. Valid values: 0 to 255.
+              // The exit code of the task. This code is used with the Action parameter to define job retry rules. Valid values: 0 to 255.
               shared_ptr<int64_t> exitCode_ {};
             };
 
@@ -692,7 +690,7 @@ namespace Models
           protected:
             // The number of CPU cores in the runtime environment.
             shared_ptr<float> cores_ {};
-            // The array of cloud disks.
+            // The cloud disk array.
             shared_ptr<vector<Resource::Disks>> disks_ {};
             // Specifies whether hyper-threading is enabled in the runtime environment.
             shared_ptr<bool> enableHT_ {};
@@ -745,11 +743,11 @@ namespace Models
         protected:
           // The resource information of the runtime environment.
           shared_ptr<TaskSpec::Resource> resource_ {};
-          // The retry policy of the task.
+          // The retry policy for the task.
           shared_ptr<TaskSpec::RetryPolicy> retryPolicy_ {};
-          // The execution configuration of the task.
+          // The task execution configuration.
           shared_ptr<vector<TaskSpec::TaskExecutor>> taskExecutor_ {};
-          // The list of data volumes mounted to the task. A maximum of 10 data volumes are supported.
+          // The list of data volumes mounted to the task. Up to 10 data volumes are supported.
           shared_ptr<vector<TaskSpec::VolumeMount>> volumeMount_ {};
         };
 
@@ -821,9 +819,9 @@ namespace Models
 
 
           protected:
-            // The end value of the array job index. Valid values: 0 to 4999. The value must be greater than or equal to the value of IndexStart.
+            // The end index of the array job. Valid values: 0 to 4999. The value must be greater than or equal to IndexStart.
             shared_ptr<int32_t> indexEnd_ {};
-            // The start value of the array job index. Valid values: 0 to 4999.
+            // The start index of the array job. Valid values: 0 to 4999.
             shared_ptr<int32_t> indexStart_ {};
             // The step size of the array job index.
             shared_ptr<int32_t> indexStep_ {};
@@ -848,9 +846,9 @@ namespace Models
 
 
         protected:
-          // The details of the array job.
+          // The array job details.
           shared_ptr<ExecutorPolicy::ArraySpec> arraySpec_ {};
-          // The maximum number of nodes on which the job can run.
+          // The maximum number of nodes for job execution.
           shared_ptr<int32_t> maxCount_ {};
         };
 
@@ -893,21 +891,20 @@ namespace Models
         shared_ptr<Tasks::ExecutorPolicy> executorPolicy_ {};
         // The name of the task.
         shared_ptr<string> taskName_ {};
-        // The specification details of the task.
+        // The task specification details.
         shared_ptr<Tasks::TaskSpec> taskSpec_ {};
-        // Specifies whether the job is a long-running job. Valid values:
-        // - true: The job is a background service job.
-        // - false: The job is a batch job.
-        // Default value: false.
+        // Specifies whether the job is a long-running job. Valid values: true: The job is a background service job. false: The job is a batch job. Default value: false.
         shared_ptr<bool> taskSustainable_ {};
       };
 
       class SecurityPolicy : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const SecurityPolicy& obj) { 
+          DARABONBA_PTR_TO_JSON(FireWallPolicy, fireWallPolicy_);
           DARABONBA_PTR_TO_JSON(SecurityGroup, securityGroup_);
         };
         friend void from_json(const Darabonba::Json& j, SecurityPolicy& obj) { 
+          DARABONBA_PTR_FROM_JSON(FireWallPolicy, fireWallPolicy_);
           DARABONBA_PTR_FROM_JSON(SecurityGroup, securityGroup_);
         };
         SecurityPolicy() = default ;
@@ -951,11 +948,55 @@ namespace Models
 
 
         protected:
-          // The security group IDs.
+          // The array of security group IDs.
           shared_ptr<vector<string>> securityGroupIds_ {};
         };
 
-        virtual bool empty() const override { return this->securityGroup_ == nullptr; };
+        class FireWallPolicy : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const FireWallPolicy& obj) { 
+            DARABONBA_PTR_TO_JSON(FirewallPolicyIds, firewallPolicyIds_);
+          };
+          friend void from_json(const Darabonba::Json& j, FireWallPolicy& obj) { 
+            DARABONBA_PTR_FROM_JSON(FirewallPolicyIds, firewallPolicyIds_);
+          };
+          FireWallPolicy() = default ;
+          FireWallPolicy(const FireWallPolicy &) = default ;
+          FireWallPolicy(FireWallPolicy &&) = default ;
+          FireWallPolicy(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~FireWallPolicy() = default ;
+          FireWallPolicy& operator=(const FireWallPolicy &) = default ;
+          FireWallPolicy& operator=(FireWallPolicy &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->firewallPolicyIds_ == nullptr; };
+          // firewallPolicyIds Field Functions 
+          bool hasFirewallPolicyIds() const { return this->firewallPolicyIds_ != nullptr;};
+          void deleteFirewallPolicyIds() { this->firewallPolicyIds_ = nullptr;};
+          inline const vector<string> & getFirewallPolicyIds() const { DARABONBA_PTR_GET_CONST(firewallPolicyIds_, vector<string>) };
+          inline vector<string> getFirewallPolicyIds() { DARABONBA_PTR_GET(firewallPolicyIds_, vector<string>) };
+          inline FireWallPolicy& setFirewallPolicyIds(const vector<string> & firewallPolicyIds) { DARABONBA_PTR_SET_VALUE(firewallPolicyIds_, firewallPolicyIds) };
+          inline FireWallPolicy& setFirewallPolicyIds(vector<string> && firewallPolicyIds) { DARABONBA_PTR_SET_RVALUE(firewallPolicyIds_, firewallPolicyIds) };
+
+
+        protected:
+          // The array of firewall policy IDs.
+          shared_ptr<vector<string>> firewallPolicyIds_ {};
+        };
+
+        virtual bool empty() const override { return this->fireWallPolicy_ == nullptr
+        && this->securityGroup_ == nullptr; };
+        // fireWallPolicy Field Functions 
+        bool hasFireWallPolicy() const { return this->fireWallPolicy_ != nullptr;};
+        void deleteFireWallPolicy() { this->fireWallPolicy_ = nullptr;};
+        inline const SecurityPolicy::FireWallPolicy & getFireWallPolicy() const { DARABONBA_PTR_GET_CONST(fireWallPolicy_, SecurityPolicy::FireWallPolicy) };
+        inline SecurityPolicy::FireWallPolicy getFireWallPolicy() { DARABONBA_PTR_GET(fireWallPolicy_, SecurityPolicy::FireWallPolicy) };
+        inline SecurityPolicy& setFireWallPolicy(const SecurityPolicy::FireWallPolicy & fireWallPolicy) { DARABONBA_PTR_SET_VALUE(fireWallPolicy_, fireWallPolicy) };
+        inline SecurityPolicy& setFireWallPolicy(SecurityPolicy::FireWallPolicy && fireWallPolicy) { DARABONBA_PTR_SET_RVALUE(fireWallPolicy_, fireWallPolicy) };
+
+
         // securityGroup Field Functions 
         bool hasSecurityGroup() const { return this->securityGroup_ != nullptr;};
         void deleteSecurityGroup() { this->securityGroup_ = nullptr;};
@@ -966,6 +1007,8 @@ namespace Models
 
 
       protected:
+        // The firewall policy.
+        shared_ptr<SecurityPolicy::FireWallPolicy> fireWallPolicy_ {};
         // The security group.
         shared_ptr<SecurityPolicy::SecurityGroup> securityGroup_ {};
       };
@@ -1049,10 +1092,12 @@ namespace Models
         public:
           friend void to_json(Darabonba::Json& j, const Network& obj) { 
             DARABONBA_PTR_TO_JSON(EnableExternalIpAddress, enableExternalIpAddress_);
+            DARABONBA_PTR_TO_JSON(VpcConnectionId, vpcConnectionId_);
             DARABONBA_PTR_TO_JSON(Vswitch, vswitch_);
           };
           friend void from_json(const Darabonba::Json& j, Network& obj) { 
             DARABONBA_PTR_FROM_JSON(EnableExternalIpAddress, enableExternalIpAddress_);
+            DARABONBA_PTR_FROM_JSON(VpcConnectionId, vpcConnectionId_);
             DARABONBA_PTR_FROM_JSON(Vswitch, vswitch_);
           };
           Network() = default ;
@@ -1067,12 +1112,19 @@ namespace Models
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
           virtual bool empty() const override { return this->enableExternalIpAddress_ == nullptr
-        && this->vswitch_ == nullptr; };
+        && this->vpcConnectionId_ == nullptr && this->vswitch_ == nullptr; };
           // enableExternalIpAddress Field Functions 
           bool hasEnableExternalIpAddress() const { return this->enableExternalIpAddress_ != nullptr;};
           void deleteEnableExternalIpAddress() { this->enableExternalIpAddress_ = nullptr;};
           inline bool getEnableExternalIpAddress() const { DARABONBA_PTR_GET_DEFAULT(enableExternalIpAddress_, false) };
           inline Network& setEnableExternalIpAddress(bool enableExternalIpAddress) { DARABONBA_PTR_SET_VALUE(enableExternalIpAddress_, enableExternalIpAddress) };
+
+
+          // vpcConnectionId Field Functions 
+          bool hasVpcConnectionId() const { return this->vpcConnectionId_ != nullptr;};
+          void deleteVpcConnectionId() { this->vpcConnectionId_ = nullptr;};
+          inline string getVpcConnectionId() const { DARABONBA_PTR_GET_DEFAULT(vpcConnectionId_, "") };
+          inline Network& setVpcConnectionId(string vpcConnectionId) { DARABONBA_PTR_SET_VALUE(vpcConnectionId_, vpcConnectionId) };
 
 
           // vswitch Field Functions 
@@ -1085,9 +1137,11 @@ namespace Models
 
 
         protected:
-          // Specifies whether to assign a public IP address to the job. Default value: false.
+          // Specifies whether to create a public IP address for the job. Default value: false.
           shared_ptr<bool> enableExternalIpAddress_ {};
-          // The vSwitches.
+          // The ID of the VPC connection.
+          shared_ptr<string> vpcConnectionId_ {};
+          // The array of vSwitches.
           shared_ptr<vector<string>> vswitch_ {};
         };
 
@@ -1142,15 +1196,13 @@ namespace Models
       protected:
         // The resource type.
         shared_ptr<string> allocationSpec_ {};
-        // The computing power level. This parameter is valid only when the resource type is economy. Valid values:
-        // - General: general-purpose.
-        // - Performance: performance-enhanced.
+        // The computing power level. This parameter takes effect only when the resource type is economy. Valid values: General (general-purpose) and Performance (compute-optimized).
         shared_ptr<string> level_ {};
         // The network configuration.
         shared_ptr<DeploymentPolicy::Network> network_ {};
         // The resource pool of the job.
         shared_ptr<string> pool_ {};
-        // The priority of the job. A larger value indicates a higher scheduling priority for the job.
+        // The priority of the job. A larger value indicates a higher scheduling priority.
         shared_ptr<int32_t> priority_ {};
         // The tags of the job.
         shared_ptr<vector<DeploymentPolicy::Tags>> tags_ {};
@@ -1216,7 +1268,7 @@ namespace Models
       shared_ptr<string> jobScheduler_ {};
       // The security policy.
       shared_ptr<JobTemplateConfig::SecurityPolicy> securityPolicy_ {};
-      // The list of tasks. A maximum of 5 tasks are supported.
+      // The task list. Up to 5 tasks are supported.
       shared_ptr<vector<JobTemplateConfig::Tasks>> tasks_ {};
     };
 

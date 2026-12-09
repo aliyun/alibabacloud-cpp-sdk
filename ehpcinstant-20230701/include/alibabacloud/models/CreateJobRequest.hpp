@@ -150,22 +150,22 @@ namespace Models
 
 
         protected:
-          // The list of mount parameters for the data volume. The parameters are passed in JSON format as key-value pairs.
+          // The list of mount parameters for the data volume. The parameters are in key-value pair format and passed in JSON.
           // - Sample format for mounting a NAS file system: {"server":"xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com","vers":"3","path":"/data","options":"nolock,tcp,noresvport"}
-          // > server indicates the mount target address of the NAS file system. path indicates the subdirectory under the NAS path, which must start with a forward slash (/) and already exist. vers indicates the NFS protocol version used to mount the NAS file system. We recommend that you use v3. options indicates the custom parameters for mounting the NAS file system, in the format of "xxx,xxx,xxx".
+          // > server indicates the mount target address of the NAS file system. path indicates the subdirectory under the NAS path, which must start with a forward slash (/) and already exist. vers indicates the NFS protocol version used to mount the NAS file system. v3 is recommended. options indicates the custom parameters used when mounting the NAS file system, in the format of "xxx,xxx,xxx".
           // 
           // - Sample format for mounting an OSS bucket: {"bucket":"xxxxx", "url":"oss-cn-heyuan-internal.aliyuncs.com","path":"/data","akId":"xxxxx","akSecret":"xxxxx"}
-          // > bucket indicates the name of the OSS bucket. url indicates the endpoint of the OSS bucket. You can log on to the OSS console and obtain the endpoint on the Overview page of the bucket. path indicates the directory structure relative to the root directory of the bucket when the volume is mounted. The default value is /, and the directory must already exist. akId indicates the AccessKey ID used for direct authorization. akSecret indicates the AccessKey secret used for direct authorization.
+          // > bucket indicates the name of the OSS bucket. url indicates the endpoint of the OSS bucket. You can log on to the OSS console and obtain the endpoint on the Overview page of the bucket. path indicates the directory structure relative to the root directory of the bucket when mounting. The default value is /, and the directory must already exist. akId indicates the AccessKey ID used for direct authorization. akSecret indicates the AccessKey secret used for direct authorization.
           shared_ptr<string> mountOptions_ {};
-          // The directory to which the data volume is mounted.
+          // The directory where the data volume is mounted to the task.
           // 
-          // > The content in the mount directory is directly overwritten by the content of the volume. Proceed with caution.
+          // > The content in the mount directory is directly overwritten by the content of the volume. Use this parameter with caution.
           shared_ptr<string> mountPath_ {};
           // Specifies whether the data volume is read-only. Default value: false.
           shared_ptr<bool> readOnly_ {};
           // The type of the data volume. Valid values:
-          // - alicloud/nas: mounts a NAS file system.
-          // - alicloud/oss: mounts an OSS bucket.
+          // - alicloud/nas: Mounts a NAS file system.
+          // - alicloud/oss: Mounts an OSS bucket.
           shared_ptr<string> volumeDriver_ {};
         };
 
@@ -310,18 +310,18 @@ namespace Models
 
 
           protected:
-            // The ID of the virtual machine application.
+            // The ID of the VM application.
             shared_ptr<string> appId_ {};
-            // The environment variables of the virtual machine.
+            // The environment variables of the VM.
             shared_ptr<vector<VM::EnvironmentVars>> environmentVars_ {};
-            // The image ID.
+            // The ID of the image.
             // 
             // This parameter is required.
             shared_ptr<string> image_ {};
-            // The logon password for the virtual machine environment. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include:
+            // The logon password for the VM environment. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include:
             // 
-            // ()`~!@#$%^&*-_+=|{}[]:;\\"<>,.?/
-            // The password for a Windows environment cannot start with a forward slash (/).
+            // `~!@#$%^&*-_+=|{}[]:;\"<>,.?/
+            // In a Windows environment, the password cannot start with a forward slash (/).
             // 
             // > If you specify the Password parameter, use HTTPS to send the request to prevent password leaks.
             shared_ptr<string> password_ {};
@@ -487,7 +487,7 @@ namespace Models
             shared_ptr<string> appId_ {};
             // The arguments for the container startup command. A maximum of 10 arguments are supported.
             shared_ptr<vector<string>> arg_ {};
-            // The list of container startup commands. A maximum of 20 commands are supported, and each command can be up to 256 characters in length.    
+            // The list of startup commands for the container. A maximum of 20 commands are supported, and each command can be up to 256 characters in length.    
             // > 1. If a startup command contains spaces (for example, `sleep 60s`), pass the parameter in JSON format as `["sleep", "60s"]`.
             // > 2. If the startup command is complex, you can combine `Command: ["/bin/bash"]` and `Arg:["-c", "<customized command>"]`. `<customized command>` is a custom command combination defined by the user and can contain spaces and other characters.
             shared_ptr<vector<string>> command_ {};
@@ -499,7 +499,7 @@ namespace Models
             // 
             // This parameter is required.
             shared_ptr<string> image_ {};
-            // The list of mount parameters for the self-managed image registry. The parameters are passed in JSON format as key-value pairs.
+            // The list of mount parameters for the self-managed image registry. The parameters are in key-value pair format and passed in JSON.
             // 
             // - Sample format: {"ImageRegistryType":"https","ImageRegistryServer":"xxx","ImageRegistryUserName":"xxx","ImageRegistryPassword":"xxx"}
             shared_ptr<string> imageRegistryOptions_ {};
@@ -532,7 +532,7 @@ namespace Models
         protected:
           // The container environment.
           shared_ptr<TaskExecutor::Container> container_ {};
-          // The virtual machine environment.
+          // The virtual machine (VM) environment.
           shared_ptr<TaskExecutor::VM> VM_ {};
         };
 
@@ -603,7 +603,7 @@ namespace Models
             // 
             // This parameter is required.
             shared_ptr<string> action_ {};
-            // The task exit code, which is used together with Action to form the job retry rule. Valid values: 0 to 255.
+            // The exit code of the task. It is used together with Action to form the job retry rule. Valid values: 0 to 255.
             // 
             // This parameter is required.
             shared_ptr<int64_t> exitCode_ {};
@@ -703,7 +703,7 @@ namespace Models
           protected:
             // The size of the cloud disk. Unit: GiB.
             shared_ptr<int32_t> size_ {};
-            // The cloud disk type. Only System is supported, which indicates a system cloud disk.
+            // The type of the cloud disk. Only System is supported, which indicates a system cloud disk.
             shared_ptr<string> type_ {};
           };
 
@@ -764,9 +764,9 @@ namespace Models
           shared_ptr<bool> enableHT_ {};
           // The hostname prefix of the runtime environment. Limits:
           // 
-          // - The prefix cannot start or end with a period (.) or a hyphen (-), and cannot contain consecutive periods (.) or hyphens (-).
-          // - Windows environment: The prefix can be up to 10 characters in length and cannot contain periods (.). It cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).
-          // - Linux environment: The prefix can be up to 32 characters in length and can contain multiple periods (.). The string between two periods is a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).
+          // - Periods (.) and hyphens (-) cannot be used as the first or last character, and cannot be used consecutively.
+          // - Windows environment: The length cannot exceed 10 characters. Periods (.) are not supported, and the prefix cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).
+          // - Linux environment: The length cannot exceed 32 characters. Multiple periods (.) are supported. The string is divided into segments by periods, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).
           shared_ptr<string> hostNamePrefix_ {};
           // The instance types of the runtime environment. A maximum of 5 instance types are supported.
           shared_ptr<vector<string>> instanceTypes_ {};
@@ -815,9 +815,9 @@ namespace Models
       protected:
         // The resource information of the runtime environment.
         shared_ptr<TaskSpec::Resource> resource_ {};
-        // The task retry policy.
+        // The retry policy of the task.
         shared_ptr<TaskSpec::RetryPolicy> retryPolicy_ {};
-        // The task execution configuration.
+        // The execution configuration of the task.
         // 
         // This parameter is required.
         shared_ptr<vector<TaskSpec::TaskExecutor>> taskExecutor_ {};
@@ -921,19 +921,19 @@ namespace Models
 
 
       protected:
-        // The array job details. The index values of sub-jobs are passed to the runtime environment through environment variables and can be referenced by user business programs. The environment variables include:
-        // - EHPC_JOB_NAME: the job name, which corresponds to the JobName parameter.
-        // - EHPC_JOB_ID: the job ID.
-        // - EHPC_TASK_NAME: the task name, which corresponds to the TaskName parameter.
-        // - EHPC_EXECUTOR_ID: the executor ID.
-        // - EHPC_ARRAY_TASK_ID: the index value of the sub-job.
-        // - EHPC_ARRAY_TASK_COUNT: the total number of sub-jobs.
-        // - EHPC_ARRAY_TASK_MAX: the maximum index value of the sub-job, which corresponds to the IndexStart parameter.
-        // - EHPC_ARRAY_TASK_MIN: the minimum index value of the sub-job, which corresponds to the IndexEnd parameter.
-        // - EHPC_ARRAY_TASK_STEP: the index step of the sub-job, which corresponds to the IndexStep parameter.
+        // The details of the array job. The index values of sub-jobs are passed to the runtime environment through environment variables and can be referenced by user business programs. The environment variables include:
+        // - EHPC_JOB_NAME: The name of the job, corresponding to the JobName parameter.
+        // - EHPC_JOB_ID: The ID of the job.
+        // - EHPC_TASK_NAME: The name of the task, corresponding to the TaskName parameter.
+        // - EHPC_EXECUTOR_ID: The ID of the execution unit.
+        // - EHPC_ARRAY_TASK_ID: The index value of the sub-job.
+        // - EHPC_ARRAY_TASK_COUNT: The total number of sub-jobs.
+        // - EHPC_ARRAY_TASK_MAX: The maximum index value of the sub-job, corresponding to the IndexStart parameter.
+        // - EHPC_ARRAY_TASK_MIN: The minimum index value of the sub-job, corresponding to the IndexEnd parameter.
+        // - EHPC_ARRAY_TASK_STEP: The index step of the sub-job, corresponding to the IndexStep parameter.
         shared_ptr<ExecutorPolicy::ArraySpec> arraySpec_ {};
         // The maximum number of nodes for the job execution.
-        // > The value must follow the formula: `MaxCount = (IndexEnd - IndexStart) / IndexStep + 1`.
+        // > The value must follow the formula: MaxCount = (IndexEnd - IndexStart) / IndexStep + 1.
         shared_ptr<int32_t> maxCount_ {};
       };
 
@@ -972,11 +972,11 @@ namespace Models
 
 
     protected:
-      // The task execution policy.
+      // The execution policy of the task.
       shared_ptr<Tasks::ExecutorPolicy> executorPolicy_ {};
-      // The task name. The name must be 2 to 32 characters in length and can contain Chinese characters, English letters, and digits. It can also contain hyphens (-) and underscores (_).
+      // The name of the task. The name must be 2 to 32 characters in length and can contain letters, Chinese characters, and digits. It can also contain hyphens (-) and underscores (_).
       shared_ptr<string> taskName_ {};
-      // The task specification details.
+      // The details of the task specifications.
       shared_ptr<Tasks::TaskSpec> taskSpec_ {};
       // Specifies whether the job runs for a long time. Valid values:
       // - true: The job is a background service job.
@@ -989,9 +989,11 @@ namespace Models
     class SecurityPolicy : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const SecurityPolicy& obj) { 
+        DARABONBA_PTR_TO_JSON(FireWallPolicy, fireWallPolicy_);
         DARABONBA_PTR_TO_JSON(SecurityGroup, securityGroup_);
       };
       friend void from_json(const Darabonba::Json& j, SecurityPolicy& obj) { 
+        DARABONBA_PTR_FROM_JSON(FireWallPolicy, fireWallPolicy_);
         DARABONBA_PTR_FROM_JSON(SecurityGroup, securityGroup_);
       };
       SecurityPolicy() = default ;
@@ -1039,7 +1041,51 @@ namespace Models
         shared_ptr<vector<string>> securityGroupIds_ {};
       };
 
-      virtual bool empty() const override { return this->securityGroup_ == nullptr; };
+      class FireWallPolicy : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const FireWallPolicy& obj) { 
+          DARABONBA_PTR_TO_JSON(FirewallPolicyIds, firewallPolicyIds_);
+        };
+        friend void from_json(const Darabonba::Json& j, FireWallPolicy& obj) { 
+          DARABONBA_PTR_FROM_JSON(FirewallPolicyIds, firewallPolicyIds_);
+        };
+        FireWallPolicy() = default ;
+        FireWallPolicy(const FireWallPolicy &) = default ;
+        FireWallPolicy(FireWallPolicy &&) = default ;
+        FireWallPolicy(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~FireWallPolicy() = default ;
+        FireWallPolicy& operator=(const FireWallPolicy &) = default ;
+        FireWallPolicy& operator=(FireWallPolicy &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->firewallPolicyIds_ == nullptr; };
+        // firewallPolicyIds Field Functions 
+        bool hasFirewallPolicyIds() const { return this->firewallPolicyIds_ != nullptr;};
+        void deleteFirewallPolicyIds() { this->firewallPolicyIds_ = nullptr;};
+        inline const vector<string> & getFirewallPolicyIds() const { DARABONBA_PTR_GET_CONST(firewallPolicyIds_, vector<string>) };
+        inline vector<string> getFirewallPolicyIds() { DARABONBA_PTR_GET(firewallPolicyIds_, vector<string>) };
+        inline FireWallPolicy& setFirewallPolicyIds(const vector<string> & firewallPolicyIds) { DARABONBA_PTR_SET_VALUE(firewallPolicyIds_, firewallPolicyIds) };
+        inline FireWallPolicy& setFirewallPolicyIds(vector<string> && firewallPolicyIds) { DARABONBA_PTR_SET_RVALUE(firewallPolicyIds_, firewallPolicyIds) };
+
+
+      protected:
+        // The firewall policy array.
+        shared_ptr<vector<string>> firewallPolicyIds_ {};
+      };
+
+      virtual bool empty() const override { return this->fireWallPolicy_ == nullptr
+        && this->securityGroup_ == nullptr; };
+      // fireWallPolicy Field Functions 
+      bool hasFireWallPolicy() const { return this->fireWallPolicy_ != nullptr;};
+      void deleteFireWallPolicy() { this->fireWallPolicy_ = nullptr;};
+      inline const SecurityPolicy::FireWallPolicy & getFireWallPolicy() const { DARABONBA_PTR_GET_CONST(fireWallPolicy_, SecurityPolicy::FireWallPolicy) };
+      inline SecurityPolicy::FireWallPolicy getFireWallPolicy() { DARABONBA_PTR_GET(fireWallPolicy_, SecurityPolicy::FireWallPolicy) };
+      inline SecurityPolicy& setFireWallPolicy(const SecurityPolicy::FireWallPolicy & fireWallPolicy) { DARABONBA_PTR_SET_VALUE(fireWallPolicy_, fireWallPolicy) };
+      inline SecurityPolicy& setFireWallPolicy(SecurityPolicy::FireWallPolicy && fireWallPolicy) { DARABONBA_PTR_SET_RVALUE(fireWallPolicy_, fireWallPolicy) };
+
+
       // securityGroup Field Functions 
       bool hasSecurityGroup() const { return this->securityGroup_ != nullptr;};
       void deleteSecurityGroup() { this->securityGroup_ = nullptr;};
@@ -1050,6 +1096,8 @@ namespace Models
 
 
     protected:
+      // The firewall policy.
+      shared_ptr<SecurityPolicy::FireWallPolicy> fireWallPolicy_ {};
       // The security group.
       shared_ptr<SecurityPolicy::SecurityGroup> securityGroup_ {};
     };
@@ -1121,11 +1169,11 @@ namespace Models
 
 
       protected:
-        // The tag key. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.
+        // The tag key of the job. If you specify this parameter, it cannot be an empty string. It can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
         // 
         // This parameter is required.
         shared_ptr<string> key_ {};
-        // The tag value. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length and cannot contain http:// or https://.
+        // The tag value of the job. If you specify this parameter, it can be an empty string. It can be up to 128 characters in length and cannot contain http:// or https://.
         shared_ptr<string> value_ {};
       };
 
@@ -1134,11 +1182,13 @@ namespace Models
         friend void to_json(Darabonba::Json& j, const Network& obj) { 
           DARABONBA_PTR_TO_JSON(EnableENIMapping, enableENIMapping_);
           DARABONBA_PTR_TO_JSON(EnableExternalIpAddress, enableExternalIpAddress_);
+          DARABONBA_PTR_TO_JSON(VpcConnectionId, vpcConnectionId_);
           DARABONBA_PTR_TO_JSON(Vswitch, vswitch_);
         };
         friend void from_json(const Darabonba::Json& j, Network& obj) { 
           DARABONBA_PTR_FROM_JSON(EnableENIMapping, enableENIMapping_);
           DARABONBA_PTR_FROM_JSON(EnableExternalIpAddress, enableExternalIpAddress_);
+          DARABONBA_PTR_FROM_JSON(VpcConnectionId, vpcConnectionId_);
           DARABONBA_PTR_FROM_JSON(Vswitch, vswitch_);
         };
         Network() = default ;
@@ -1153,7 +1203,7 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->enableENIMapping_ == nullptr
-        && this->enableExternalIpAddress_ == nullptr && this->vswitch_ == nullptr; };
+        && this->enableExternalIpAddress_ == nullptr && this->vpcConnectionId_ == nullptr && this->vswitch_ == nullptr; };
         // enableENIMapping Field Functions 
         bool hasEnableENIMapping() const { return this->enableENIMapping_ != nullptr;};
         void deleteEnableENIMapping() { this->enableENIMapping_ = nullptr;};
@@ -1168,6 +1218,13 @@ namespace Models
         inline Network& setEnableExternalIpAddress(bool enableExternalIpAddress) { DARABONBA_PTR_SET_VALUE(enableExternalIpAddress_, enableExternalIpAddress) };
 
 
+        // vpcConnectionId Field Functions 
+        bool hasVpcConnectionId() const { return this->vpcConnectionId_ != nullptr;};
+        void deleteVpcConnectionId() { this->vpcConnectionId_ = nullptr;};
+        inline string getVpcConnectionId() const { DARABONBA_PTR_GET_DEFAULT(vpcConnectionId_, "") };
+        inline Network& setVpcConnectionId(string vpcConnectionId) { DARABONBA_PTR_SET_VALUE(vpcConnectionId_, vpcConnectionId) };
+
+
         // vswitch Field Functions 
         bool hasVswitch() const { return this->vswitch_ != nullptr;};
         void deleteVswitch() { this->vswitch_ = nullptr;};
@@ -1178,14 +1235,16 @@ namespace Models
 
 
       protected:
-        // Specifies whether resource scheduling is restricted to the specified vSwitch. Default value: false.
+        // Specifies whether resource scheduling is restricted to the specified vSwitches. Default value: false.
         shared_ptr<bool> enableENIMapping_ {};
-        // Specifies whether to create a public IP address for the job. Valid values:
-        // - true: A public IP address is created.
-        // - false: No public IP address is created.
+        // Specifies whether to assign a public IP address to the job. Valid values:
+        // - true: Assigns a public IP address.
+        // - false: Does not assign a public IP address.
         // 
         // Default value: false.
         shared_ptr<bool> enableExternalIpAddress_ {};
+        // The VPC connection ID.
+        shared_ptr<string> vpcConnectionId_ {};
         // The vSwitch array.
         shared_ptr<vector<string>> vswitch_ {};
       };
@@ -1240,13 +1299,13 @@ namespace Models
 
     protected:
       // The resource type. Valid values:
-      // - Standard: standard.
-      // - Dedicated: dedicated. You must be added to the whitelist to use this type.
-      // - Economic: economic. You must be added to the whitelist to use this type.
+      // - Standard: Standard.
+      // - Dedicated: Dedicated. You must be added to the whitelist to use this type.
+      // - Economic: Economic. You must be added to the whitelist to use this type.
       shared_ptr<string> allocationSpec_ {};
       // The computing power level. This parameter is valid only when the resource type is economy. Valid values:
-      // - General: general-purpose.
-      // - Performance: compute-optimized.
+      // - General: General-purpose.
+      // - Performance: Performance.
       // 
       // Default value: General.
       shared_ptr<string> level_ {};
@@ -1325,7 +1384,7 @@ namespace Models
         // 
         // - AfterSucceeded: All child jobs of the dependent job or array job run successfully (the exit code is 0).
         // - AfterFailed: Any child job of the dependent job or array job fails (the exit code is not 0).
-        // - AfterAny: The dependent job finishes running, regardless of success or failure.
+        // - AfterAny: The dependent job finishes running (succeeds or fails).
         // - AfterCorresponding: The corresponding child job of the dependent array job runs successfully (the exit code is 0).
         // 
         // Default value: AfterSucceeded.
@@ -1419,9 +1478,9 @@ namespace Models
     shared_ptr<CreateJobRequest::DependencyPolicy> dependencyPolicy_ {};
     // The resource deployment policy.
     shared_ptr<CreateJobRequest::DeploymentPolicy> deploymentPolicy_ {};
-    // The job description.
+    // The description of the job.
     shared_ptr<string> jobDescription_ {};
-    // The job name. The name must be 2 to 64 characters in length and can contain Chinese characters, English letters, and digits. It can also contain hyphens (-) and underscores (_).
+    // The name of the job. The name must be 2 to 64 characters in length and can contain letters, Chinese characters, and digits. It can also contain hyphens (-) and underscores (_).
     // 
     // This parameter is required.
     shared_ptr<string> jobName_ {};

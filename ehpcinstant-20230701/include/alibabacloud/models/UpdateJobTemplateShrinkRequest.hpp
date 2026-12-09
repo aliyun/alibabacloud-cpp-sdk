@@ -66,15 +66,15 @@ namespace Models
 
 
   protected:
-    // The template configuration.
+    // The configuration of the template.
     shared_ptr<string> jobTemplateConfigShrink_ {};
-    // The template description.
+    // The description of the template.
     shared_ptr<string> jobTemplateDescription_ {};
-    // The job template ID.
+    // The ID of the job template.
     // 
     // This parameter is required.
     shared_ptr<string> jobTemplateId_ {};
-    // The template name.
+    // The name of the template.
     shared_ptr<string> jobTemplateName_ {};
   };
 

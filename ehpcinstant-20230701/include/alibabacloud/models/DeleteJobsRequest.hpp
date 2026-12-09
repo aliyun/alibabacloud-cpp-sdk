@@ -120,7 +120,7 @@ namespace Models
 
 
     protected:
-      // The ID of the job to be deleted.\\
+      // The ID of the job to be deleted.\
       // You can call the ListJobs operation to query job IDs.
       shared_ptr<string> jobId_ {};
       // The task details of the job to be deleted.

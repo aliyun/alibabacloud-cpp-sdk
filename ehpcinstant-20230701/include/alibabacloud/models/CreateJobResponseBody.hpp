@@ -110,7 +110,7 @@ namespace Models
     shared_ptr<string> jobId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The list of tasks.
+    // The task list.
     shared_ptr<vector<CreateJobResponseBody::Tasks>> tasks_ {};
   };
 

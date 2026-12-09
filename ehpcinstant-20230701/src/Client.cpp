@@ -209,6 +209,62 @@ CreateActionPlanResponse Client::createActionPlan(const CreateActionPlanRequest 
 }
 
 /**
+ * @summary Creates a firewall policy.
+ *
+ * @param tmpReq CreateFirewallPolicyRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateFirewallPolicyResponse
+ */
+CreateFirewallPolicyResponse Client::createFirewallPolicyWithOptions(const CreateFirewallPolicyRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateFirewallPolicyShrinkRequest request = CreateFirewallPolicyShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasFirewallRules()) {
+    request.setFirewallRulesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getFirewallRules(), "FirewallRules", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasDescription()) {
+    query["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasFirewallRulesShrink()) {
+    query["FirewallRules"] = request.getFirewallRulesShrink();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateFirewallPolicy"},
+    {"version" , "2023-07-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateFirewallPolicyResponse>();
+}
+
+/**
+ * @summary Creates a firewall policy.
+ *
+ * @param request CreateFirewallPolicyRequest
+ * @return CreateFirewallPolicyResponse
+ */
+CreateFirewallPolicyResponse Client::createFirewallPolicy(const CreateFirewallPolicyRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createFirewallPolicyWithOptions(request, runtime);
+}
+
+/**
  * @summary Creates an E-HPC Instant job.
  *
  * @param tmpReq CreateJobRequest
@@ -421,6 +477,106 @@ CreatePoolResponse Client::createPool(const CreatePoolRequest &request) {
 }
 
 /**
+ * @summary Creates a scheduling policy.
+ *
+ * @param request CreateSchedulingPolicyRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateSchedulingPolicyResponse
+ */
+CreateSchedulingPolicyResponse Client::createSchedulingPolicyWithOptions(const CreateSchedulingPolicyRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAllocationPolicy()) {
+    query["AllocationPolicy"] = request.getAllocationPolicy();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  if (!!request.hasTimeOut()) {
+    query["TimeOut"] = request.getTimeOut();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateSchedulingPolicy"},
+    {"version" , "2023-07-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateSchedulingPolicyResponse>();
+}
+
+/**
+ * @summary Creates a scheduling policy.
+ *
+ * @param request CreateSchedulingPolicyRequest
+ * @return CreateSchedulingPolicyResponse
+ */
+CreateSchedulingPolicyResponse Client::createSchedulingPolicy(const CreateSchedulingPolicyRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createSchedulingPolicyWithOptions(request, runtime);
+}
+
+/**
+ * @summary Creates network connectivity.
+ *
+ * @param request CreateVpcConnectionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateVpcConnectionResponse
+ */
+CreateVpcConnectionResponse Client::createVpcConnectionWithOptions(const CreateVpcConnectionRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDescription()) {
+    query["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  if (!!request.hasVpcId()) {
+    query["VpcId"] = request.getVpcId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateVpcConnection"},
+    {"version" , "2023-07-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateVpcConnectionResponse>();
+}
+
+/**
+ * @summary Creates network connectivity.
+ *
+ * @param request CreateVpcConnectionRequest
+ * @return CreateVpcConnectionResponse
+ */
+CreateVpcConnectionResponse Client::createVpcConnection(const CreateVpcConnectionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createVpcConnectionWithOptions(request, runtime);
+}
+
+/**
  * @summary Delete an execution plan
  *
  * @description **Make sure that you fully understand E-HPC Instnat billing methods and [prices](https://help.aliyun.com/zh/e-hpc/e-hpc-instant/product-overview/billing-overview?spm=a2c4g.11186623.help-menu-57664.d_0_2_0.5fdd28422y6UvO).**
@@ -466,6 +622,48 @@ DeleteActionPlanResponse Client::deleteActionPlanWithOptions(const DeleteActionP
 DeleteActionPlanResponse Client::deleteActionPlan(const DeleteActionPlanRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return deleteActionPlanWithOptions(request, runtime);
+}
+
+/**
+ * @summary Deletes a firewall policy.
+ *
+ * @param request DeleteFirewallPolicyRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteFirewallPolicyResponse
+ */
+DeleteFirewallPolicyResponse Client::deleteFirewallPolicyWithOptions(const DeleteFirewallPolicyRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasFirewallPolicyId()) {
+    query["FirewallPolicyId"] = request.getFirewallPolicyId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteFirewallPolicy"},
+    {"version" , "2023-07-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteFirewallPolicyResponse>();
+}
+
+/**
+ * @summary Deletes a firewall policy.
+ *
+ * @param request DeleteFirewallPolicyRequest
+ * @return DeleteFirewallPolicyResponse
+ */
+DeleteFirewallPolicyResponse Client::deleteFirewallPolicy(const DeleteFirewallPolicyRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteFirewallPolicyWithOptions(request, runtime);
 }
 
 /**
@@ -661,6 +859,132 @@ DeletePoolResponse Client::deletePool(const DeletePoolRequest &request) {
 }
 
 /**
+ * @summary Deletes a scheduling policy.
+ *
+ * @param request DeleteSchedulingPolicyRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteSchedulingPolicyResponse
+ */
+DeleteSchedulingPolicyResponse Client::deleteSchedulingPolicyWithOptions(const DeleteSchedulingPolicyRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasSchedulingPolicyId()) {
+    query["SchedulingPolicyId"] = request.getSchedulingPolicyId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteSchedulingPolicy"},
+    {"version" , "2023-07-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteSchedulingPolicyResponse>();
+}
+
+/**
+ * @summary Deletes a scheduling policy.
+ *
+ * @param request DeleteSchedulingPolicyRequest
+ * @return DeleteSchedulingPolicyResponse
+ */
+DeleteSchedulingPolicyResponse Client::deleteSchedulingPolicy(const DeleteSchedulingPolicyRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteSchedulingPolicyWithOptions(request, runtime);
+}
+
+/**
+ * @summary Deletes network connectivity.
+ *
+ * @param request DeleteVpcConnectionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteVpcConnectionResponse
+ */
+DeleteVpcConnectionResponse Client::deleteVpcConnectionWithOptions(const DeleteVpcConnectionRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasVpcConnectionId()) {
+    query["VpcConnectionId"] = request.getVpcConnectionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteVpcConnection"},
+    {"version" , "2023-07-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteVpcConnectionResponse>();
+}
+
+/**
+ * @summary Deletes network connectivity.
+ *
+ * @param request DeleteVpcConnectionRequest
+ * @return DeleteVpcConnectionResponse
+ */
+DeleteVpcConnectionResponse Client::deleteVpcConnection(const DeleteVpcConnectionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteVpcConnectionWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the details of a firewall policy.
+ *
+ * @param request DescribeFirewallPolicyRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeFirewallPolicyResponse
+ */
+DescribeFirewallPolicyResponse Client::describeFirewallPolicyWithOptions(const DescribeFirewallPolicyRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasFirewallPolicyId()) {
+    query["FirewallPolicyId"] = request.getFirewallPolicyId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeFirewallPolicy"},
+    {"version" , "2023-07-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeFirewallPolicyResponse>();
+}
+
+/**
+ * @summary Queries the details of a firewall policy.
+ *
+ * @param request DescribeFirewallPolicyRequest
+ * @return DescribeFirewallPolicyResponse
+ */
+DescribeFirewallPolicyResponse Client::describeFirewallPolicy(const DescribeFirewallPolicyRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeFirewallPolicyWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the monitoring time series dataset of a job by specifying the job array index and monitoring metric parameters.
  *
  * @param tmpReq DescribeJobMetricDataRequest
@@ -836,6 +1160,48 @@ DescribeJobResultsResponse Client::describeJobResultsWithOptions(const DescribeJ
 DescribeJobResultsResponse Client::describeJobResults(const DescribeJobResultsRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return describeJobResultsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the details of a scheduling policy.
+ *
+ * @param request DescribeSchedulingPolicyRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeSchedulingPolicyResponse
+ */
+DescribeSchedulingPolicyResponse Client::describeSchedulingPolicyWithOptions(const DescribeSchedulingPolicyRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasSchedulingPolicyId()) {
+    query["SchedulingPolicyId"] = request.getSchedulingPolicyId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeSchedulingPolicy"},
+    {"version" , "2023-07-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeSchedulingPolicyResponse>();
+}
+
+/**
+ * @summary Queries the details of a scheduling policy.
+ *
+ * @param request DescribeSchedulingPolicyRequest
+ * @return DescribeSchedulingPolicyResponse
+ */
+DescribeSchedulingPolicyResponse Client::describeSchedulingPolicy(const DescribeSchedulingPolicyRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeSchedulingPolicyWithOptions(request, runtime);
 }
 
 /**
@@ -1382,6 +1748,62 @@ ListExecutorsResponse Client::listExecutors(const ListExecutorsRequest &request)
 }
 
 /**
+ * @summary Queries the firewall policy list.
+ *
+ * @param tmpReq ListFirewallPoliciesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListFirewallPoliciesResponse
+ */
+ListFirewallPoliciesResponse Client::listFirewallPoliciesWithOptions(const ListFirewallPoliciesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListFirewallPoliciesShrinkRequest request = ListFirewallPoliciesShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasFilter()) {
+    request.setFilterShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getFilter(), "Filter", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasFilterShrink()) {
+    query["Filter"] = request.getFilterShrink();
+  }
+
+  if (!!request.hasPageNumber()) {
+    query["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListFirewallPolicies"},
+    {"version" , "2023-07-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListFirewallPoliciesResponse>();
+}
+
+/**
+ * @summary Queries the firewall policy list.
+ *
+ * @param request ListFirewallPoliciesRequest
+ * @return ListFirewallPoliciesResponse
+ */
+ListFirewallPoliciesResponse Client::listFirewallPolicies(const ListFirewallPoliciesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listFirewallPoliciesWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the image list.
  *
  * @param tmpReq ListImagesRequest
@@ -1682,6 +2104,52 @@ ListPoolsResponse Client::listPools(const ListPoolsRequest &request) {
 }
 
 /**
+ * @summary Queries scheduling policies.
+ *
+ * @param request ListSchedulingPoliciesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListSchedulingPoliciesResponse
+ */
+ListSchedulingPoliciesResponse Client::listSchedulingPoliciesWithOptions(const ListSchedulingPoliciesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasPageNumber()) {
+    query["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListSchedulingPolicies"},
+    {"version" , "2023-07-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListSchedulingPoliciesResponse>();
+}
+
+/**
+ * @summary Queries scheduling policies.
+ *
+ * @param request ListSchedulingPoliciesRequest
+ * @return ListSchedulingPoliciesResponse
+ */
+ListSchedulingPoliciesResponse Client::listSchedulingPolicies(const ListSchedulingPoliciesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listSchedulingPoliciesWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the tags that are bound to one or more Instant resources.
  *
  * @param request ListTagResourcesRequest
@@ -1737,6 +2205,62 @@ ListTagResourcesResponse Client::listTagResourcesWithOptions(const ListTagResour
 ListTagResourcesResponse Client::listTagResources(const ListTagResourcesRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return listTagResourcesWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the list of network connections.
+ *
+ * @param tmpReq ListVpcConnectionsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListVpcConnectionsResponse
+ */
+ListVpcConnectionsResponse Client::listVpcConnectionsWithOptions(const ListVpcConnectionsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListVpcConnectionsShrinkRequest request = ListVpcConnectionsShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasFilter()) {
+    request.setFilterShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getFilter(), "Filter", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasFilterShrink()) {
+    query["Filter"] = request.getFilterShrink();
+  }
+
+  if (!!request.hasPageNumber()) {
+    query["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListVpcConnections"},
+    {"version" , "2023-07-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListVpcConnectionsResponse>();
+}
+
+/**
+ * @summary Queries the list of network connections.
+ *
+ * @param request ListVpcConnectionsRequest
+ * @return ListVpcConnectionsResponse
+ */
+ListVpcConnectionsResponse Client::listVpcConnections(const ListVpcConnectionsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listVpcConnectionsWithOptions(request, runtime);
 }
 
 /**
@@ -1996,6 +2520,66 @@ UpdateActionPlanResponse Client::updateActionPlan(const UpdateActionPlanRequest 
 }
 
 /**
+ * @summary Updates the firewall policy.
+ *
+ * @param tmpReq UpdateFirewallPolicyRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateFirewallPolicyResponse
+ */
+UpdateFirewallPolicyResponse Client::updateFirewallPolicyWithOptions(const UpdateFirewallPolicyRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateFirewallPolicyShrinkRequest request = UpdateFirewallPolicyShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasFirewallRules()) {
+    request.setFirewallRulesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getFirewallRules(), "FirewallRules", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasDescription()) {
+    query["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasFirewallPolicyId()) {
+    query["FirewallPolicyId"] = request.getFirewallPolicyId();
+  }
+
+  if (!!request.hasFirewallRulesShrink()) {
+    query["FirewallRules"] = request.getFirewallRulesShrink();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateFirewallPolicy"},
+    {"version" , "2023-07-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateFirewallPolicyResponse>();
+}
+
+/**
+ * @summary Updates the firewall policy.
+ *
+ * @param request UpdateFirewallPolicyRequest
+ * @return UpdateFirewallPolicyResponse
+ */
+UpdateFirewallPolicyResponse Client::updateFirewallPolicy(const UpdateFirewallPolicyRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateFirewallPolicyWithOptions(request, runtime);
+}
+
+/**
  * @summary Updates the job retention period.
  *
  * @param request UpdateJobRecordDurationRequest
@@ -2155,6 +2739,56 @@ UpdatePoolResponse Client::updatePoolWithOptions(const UpdatePoolRequest &tmpReq
 UpdatePoolResponse Client::updatePool(const UpdatePoolRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return updatePoolWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates the scheduling policy.
+ *
+ * @param request UpdateSchedulingPolicyRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateSchedulingPolicyResponse
+ */
+UpdateSchedulingPolicyResponse Client::updateSchedulingPolicyWithOptions(const UpdateSchedulingPolicyRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAllocationPolicy()) {
+    query["AllocationPolicy"] = request.getAllocationPolicy();
+  }
+
+  if (!!request.hasSchedulingPolicyId()) {
+    query["SchedulingPolicyId"] = request.getSchedulingPolicyId();
+  }
+
+  if (!!request.hasTimeOut()) {
+    query["TimeOut"] = request.getTimeOut();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateSchedulingPolicy"},
+    {"version" , "2023-07-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateSchedulingPolicyResponse>();
+}
+
+/**
+ * @summary Updates the scheduling policy.
+ *
+ * @param request UpdateSchedulingPolicyRequest
+ * @return UpdateSchedulingPolicyResponse
+ */
+UpdateSchedulingPolicyResponse Client::updateSchedulingPolicy(const UpdateSchedulingPolicyRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateSchedulingPolicyWithOptions(request, runtime);
 }
 } // namespace AlibabaCloud
 } // namespace EhpcInstant20230701

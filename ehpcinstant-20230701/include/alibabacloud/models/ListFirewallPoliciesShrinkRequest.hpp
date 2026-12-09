@@ -1,0 +1,71 @@
+// This file is auto-generated, don't edit it. Thanks.
+#ifndef ALIBABACLOUD_MODELS_LISTFIREWALLPOLICIESSHRINKREQUEST_HPP_
+#define ALIBABACLOUD_MODELS_LISTFIREWALLPOLICIESSHRINKREQUEST_HPP_
+#include <darabonba/Core.hpp>
+using namespace std;
+using json = nlohmann::json;
+namespace AlibabaCloud
+{
+namespace EhpcInstant20230701
+{
+namespace Models
+{
+  class ListFirewallPoliciesShrinkRequest : public Darabonba::Model {
+  public:
+    friend void to_json(Darabonba::Json& j, const ListFirewallPoliciesShrinkRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(Filter, filterShrink_);
+      DARABONBA_PTR_TO_JSON(PageNumber, pageNumber_);
+      DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+    };
+    friend void from_json(const Darabonba::Json& j, ListFirewallPoliciesShrinkRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(Filter, filterShrink_);
+      DARABONBA_PTR_FROM_JSON(PageNumber, pageNumber_);
+      DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+    };
+    ListFirewallPoliciesShrinkRequest() = default ;
+    ListFirewallPoliciesShrinkRequest(const ListFirewallPoliciesShrinkRequest &) = default ;
+    ListFirewallPoliciesShrinkRequest(ListFirewallPoliciesShrinkRequest &&) = default ;
+    ListFirewallPoliciesShrinkRequest(const Darabonba::Json & obj) { from_json(obj, *this); };
+    virtual ~ListFirewallPoliciesShrinkRequest() = default ;
+    ListFirewallPoliciesShrinkRequest& operator=(const ListFirewallPoliciesShrinkRequest &) = default ;
+    ListFirewallPoliciesShrinkRequest& operator=(ListFirewallPoliciesShrinkRequest &&) = default ;
+    virtual void validate() const override {
+    };
+    virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+    virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    virtual bool empty() const override { return this->filterShrink_ == nullptr
+        && this->pageNumber_ == nullptr && this->pageSize_ == nullptr; };
+    // filterShrink Field Functions 
+    bool hasFilterShrink() const { return this->filterShrink_ != nullptr;};
+    void deleteFilterShrink() { this->filterShrink_ = nullptr;};
+    inline string getFilterShrink() const { DARABONBA_PTR_GET_DEFAULT(filterShrink_, "") };
+    inline ListFirewallPoliciesShrinkRequest& setFilterShrink(string filterShrink) { DARABONBA_PTR_SET_VALUE(filterShrink_, filterShrink) };
+
+
+    // pageNumber Field Functions 
+    bool hasPageNumber() const { return this->pageNumber_ != nullptr;};
+    void deletePageNumber() { this->pageNumber_ = nullptr;};
+    inline int32_t getPageNumber() const { DARABONBA_PTR_GET_DEFAULT(pageNumber_, 0) };
+    inline ListFirewallPoliciesShrinkRequest& setPageNumber(int32_t pageNumber) { DARABONBA_PTR_SET_VALUE(pageNumber_, pageNumber) };
+
+
+    // pageSize Field Functions 
+    bool hasPageSize() const { return this->pageSize_ != nullptr;};
+    void deletePageSize() { this->pageSize_ = nullptr;};
+    inline int32_t getPageSize() const { DARABONBA_PTR_GET_DEFAULT(pageSize_, 0) };
+    inline ListFirewallPoliciesShrinkRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
+
+
+  protected:
+    // The filter conditions for the query.
+    shared_ptr<string> filterShrink_ {};
+    // The page number.
+    shared_ptr<int32_t> pageNumber_ {};
+    // The number of entries per page for a paged query. Valid values: 1 to 100. Default value: 20.
+    shared_ptr<int32_t> pageSize_ {};
+  };
+
+  } // namespace Models
+} // namespace AlibabaCloud
+} // namespace EhpcInstant20230701
+#endif

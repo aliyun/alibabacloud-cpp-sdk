@@ -107,9 +107,9 @@ namespace Models
     shared_ptr<string> dependencyPolicyShrink_ {};
     // The resource deployment policy.
     shared_ptr<string> deploymentPolicyShrink_ {};
-    // The job description.
+    // The description of the job.
     shared_ptr<string> jobDescription_ {};
-    // The job name. The name must be 2 to 64 characters in length and can contain Chinese characters, English letters, and digits. It can also contain hyphens (-) and underscores (_).
+    // The name of the job. The name must be 2 to 64 characters in length and can contain letters, Chinese characters, and digits. It can also contain hyphens (-) and underscores (_).
     // 
     // This parameter is required.
     shared_ptr<string> jobName_ {};

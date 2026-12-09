@@ -59,6 +59,23 @@ namespace EhpcInstant20230701
       Models::CreateActionPlanResponse createActionPlan(const Models::CreateActionPlanRequest &request);
 
       /**
+       * @summary Creates a firewall policy.
+       *
+       * @param tmpReq CreateFirewallPolicyRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateFirewallPolicyResponse
+       */
+      Models::CreateFirewallPolicyResponse createFirewallPolicyWithOptions(const Models::CreateFirewallPolicyRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a firewall policy.
+       *
+       * @param request CreateFirewallPolicyRequest
+       * @return CreateFirewallPolicyResponse
+       */
+      Models::CreateFirewallPolicyResponse createFirewallPolicy(const Models::CreateFirewallPolicyRequest &request);
+
+      /**
        * @summary Creates an E-HPC Instant job.
        *
        * @param tmpReq CreateJobRequest
@@ -110,6 +127,40 @@ namespace EhpcInstant20230701
       Models::CreatePoolResponse createPool(const Models::CreatePoolRequest &request);
 
       /**
+       * @summary Creates a scheduling policy.
+       *
+       * @param request CreateSchedulingPolicyRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateSchedulingPolicyResponse
+       */
+      Models::CreateSchedulingPolicyResponse createSchedulingPolicyWithOptions(const Models::CreateSchedulingPolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a scheduling policy.
+       *
+       * @param request CreateSchedulingPolicyRequest
+       * @return CreateSchedulingPolicyResponse
+       */
+      Models::CreateSchedulingPolicyResponse createSchedulingPolicy(const Models::CreateSchedulingPolicyRequest &request);
+
+      /**
+       * @summary Creates network connectivity.
+       *
+       * @param request CreateVpcConnectionRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateVpcConnectionResponse
+       */
+      Models::CreateVpcConnectionResponse createVpcConnectionWithOptions(const Models::CreateVpcConnectionRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates network connectivity.
+       *
+       * @param request CreateVpcConnectionRequest
+       * @return CreateVpcConnectionResponse
+       */
+      Models::CreateVpcConnectionResponse createVpcConnection(const Models::CreateVpcConnectionRequest &request);
+
+      /**
        * @summary Delete an execution plan
        *
        * @description **Make sure that you fully understand E-HPC Instnat billing methods and [prices](https://help.aliyun.com/zh/e-hpc/e-hpc-instant/product-overview/billing-overview?spm=a2c4g.11186623.help-menu-57664.d_0_2_0.5fdd28422y6UvO).**
@@ -131,6 +182,23 @@ namespace EhpcInstant20230701
        * @return DeleteActionPlanResponse
        */
       Models::DeleteActionPlanResponse deleteActionPlan(const Models::DeleteActionPlanRequest &request);
+
+      /**
+       * @summary Deletes a firewall policy.
+       *
+       * @param request DeleteFirewallPolicyRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteFirewallPolicyResponse
+       */
+      Models::DeleteFirewallPolicyResponse deleteFirewallPolicyWithOptions(const Models::DeleteFirewallPolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a firewall policy.
+       *
+       * @param request DeleteFirewallPolicyRequest
+       * @return DeleteFirewallPolicyResponse
+       */
+      Models::DeleteFirewallPolicyResponse deleteFirewallPolicy(const Models::DeleteFirewallPolicyRequest &request);
 
       /**
        * @summary Deletes one or more job records in the desired state from a specified cluster.
@@ -201,6 +269,57 @@ namespace EhpcInstant20230701
       Models::DeletePoolResponse deletePool(const Models::DeletePoolRequest &request);
 
       /**
+       * @summary Deletes a scheduling policy.
+       *
+       * @param request DeleteSchedulingPolicyRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteSchedulingPolicyResponse
+       */
+      Models::DeleteSchedulingPolicyResponse deleteSchedulingPolicyWithOptions(const Models::DeleteSchedulingPolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a scheduling policy.
+       *
+       * @param request DeleteSchedulingPolicyRequest
+       * @return DeleteSchedulingPolicyResponse
+       */
+      Models::DeleteSchedulingPolicyResponse deleteSchedulingPolicy(const Models::DeleteSchedulingPolicyRequest &request);
+
+      /**
+       * @summary Deletes network connectivity.
+       *
+       * @param request DeleteVpcConnectionRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteVpcConnectionResponse
+       */
+      Models::DeleteVpcConnectionResponse deleteVpcConnectionWithOptions(const Models::DeleteVpcConnectionRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes network connectivity.
+       *
+       * @param request DeleteVpcConnectionRequest
+       * @return DeleteVpcConnectionResponse
+       */
+      Models::DeleteVpcConnectionResponse deleteVpcConnection(const Models::DeleteVpcConnectionRequest &request);
+
+      /**
+       * @summary Queries the details of a firewall policy.
+       *
+       * @param request DescribeFirewallPolicyRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeFirewallPolicyResponse
+       */
+      Models::DescribeFirewallPolicyResponse describeFirewallPolicyWithOptions(const Models::DescribeFirewallPolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the details of a firewall policy.
+       *
+       * @param request DescribeFirewallPolicyRequest
+       * @return DescribeFirewallPolicyResponse
+       */
+      Models::DescribeFirewallPolicyResponse describeFirewallPolicy(const Models::DescribeFirewallPolicyRequest &request);
+
+      /**
        * @summary Queries the monitoring time series dataset of a job by specifying the job array index and monitoring metric parameters.
        *
        * @param tmpReq DescribeJobMetricDataRequest
@@ -250,6 +369,23 @@ namespace EhpcInstant20230701
        * @return DescribeJobResultsResponse
        */
       Models::DescribeJobResultsResponse describeJobResults(const Models::DescribeJobResultsRequest &request);
+
+      /**
+       * @summary Queries the details of a scheduling policy.
+       *
+       * @param request DescribeSchedulingPolicyRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeSchedulingPolicyResponse
+       */
+      Models::DescribeSchedulingPolicyResponse describeSchedulingPolicyWithOptions(const Models::DescribeSchedulingPolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the details of a scheduling policy.
+       *
+       * @param request DescribeSchedulingPolicyRequest
+       * @return DescribeSchedulingPolicyResponse
+       */
+      Models::DescribeSchedulingPolicyResponse describeSchedulingPolicy(const Models::DescribeSchedulingPolicyRequest &request);
 
       /**
        * @summary Queries the details of an execution plan.
@@ -443,6 +579,23 @@ namespace EhpcInstant20230701
       Models::ListExecutorsResponse listExecutors(const Models::ListExecutorsRequest &request);
 
       /**
+       * @summary Queries the firewall policy list.
+       *
+       * @param tmpReq ListFirewallPoliciesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListFirewallPoliciesResponse
+       */
+      Models::ListFirewallPoliciesResponse listFirewallPoliciesWithOptions(const Models::ListFirewallPoliciesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the firewall policy list.
+       *
+       * @param request ListFirewallPoliciesRequest
+       * @return ListFirewallPoliciesResponse
+       */
+      Models::ListFirewallPoliciesResponse listFirewallPolicies(const Models::ListFirewallPoliciesRequest &request);
+
+      /**
        * @summary Queries the image list.
        *
        * @param tmpReq ListImagesRequest
@@ -532,6 +685,23 @@ namespace EhpcInstant20230701
       Models::ListPoolsResponse listPools(const Models::ListPoolsRequest &request);
 
       /**
+       * @summary Queries scheduling policies.
+       *
+       * @param request ListSchedulingPoliciesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListSchedulingPoliciesResponse
+       */
+      Models::ListSchedulingPoliciesResponse listSchedulingPoliciesWithOptions(const Models::ListSchedulingPoliciesRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries scheduling policies.
+       *
+       * @param request ListSchedulingPoliciesRequest
+       * @return ListSchedulingPoliciesResponse
+       */
+      Models::ListSchedulingPoliciesResponse listSchedulingPolicies(const Models::ListSchedulingPoliciesRequest &request);
+
+      /**
        * @summary Queries the tags that are bound to one or more Instant resources.
        *
        * @param request ListTagResourcesRequest
@@ -547,6 +717,23 @@ namespace EhpcInstant20230701
        * @return ListTagResourcesResponse
        */
       Models::ListTagResourcesResponse listTagResources(const Models::ListTagResourcesRequest &request);
+
+      /**
+       * @summary Queries the list of network connections.
+       *
+       * @param tmpReq ListVpcConnectionsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListVpcConnectionsResponse
+       */
+      Models::ListVpcConnectionsResponse listVpcConnectionsWithOptions(const Models::ListVpcConnectionsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the list of network connections.
+       *
+       * @param request ListVpcConnectionsRequest
+       * @return ListVpcConnectionsResponse
+       */
+      Models::ListVpcConnectionsResponse listVpcConnections(const Models::ListVpcConnectionsRequest &request);
 
       /**
        * @summary Removes a custom image.
@@ -634,6 +821,23 @@ namespace EhpcInstant20230701
       Models::UpdateActionPlanResponse updateActionPlan(const Models::UpdateActionPlanRequest &request);
 
       /**
+       * @summary Updates the firewall policy.
+       *
+       * @param tmpReq UpdateFirewallPolicyRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateFirewallPolicyResponse
+       */
+      Models::UpdateFirewallPolicyResponse updateFirewallPolicyWithOptions(const Models::UpdateFirewallPolicyRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates the firewall policy.
+       *
+       * @param request UpdateFirewallPolicyRequest
+       * @return UpdateFirewallPolicyResponse
+       */
+      Models::UpdateFirewallPolicyResponse updateFirewallPolicy(const Models::UpdateFirewallPolicyRequest &request);
+
+      /**
        * @summary Updates the job retention period.
        *
        * @param request UpdateJobRecordDurationRequest
@@ -683,6 +887,23 @@ namespace EhpcInstant20230701
        * @return UpdatePoolResponse
        */
       Models::UpdatePoolResponse updatePool(const Models::UpdatePoolRequest &request);
+
+      /**
+       * @summary Updates the scheduling policy.
+       *
+       * @param request UpdateSchedulingPolicyRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateSchedulingPolicyResponse
+       */
+      Models::UpdateSchedulingPolicyResponse updateSchedulingPolicyWithOptions(const Models::UpdateSchedulingPolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates the scheduling policy.
+       *
+       * @param request UpdateSchedulingPolicyRequest
+       * @return UpdateSchedulingPolicyResponse
+       */
+      Models::UpdateSchedulingPolicyResponse updateSchedulingPolicy(const Models::UpdateSchedulingPolicyRequest &request);
   };
 } // namespace AlibabaCloud
 } // namespace EhpcInstant20230701

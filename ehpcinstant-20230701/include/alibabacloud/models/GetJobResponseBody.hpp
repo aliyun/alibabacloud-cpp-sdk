@@ -174,20 +174,20 @@ namespace Models
 
 
           protected:
-            // The list of mount parameters for the data volume. The parameters are key-value pairs in JSON format.
-            // - Format for mounting a NAS file system: {"server":"xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com","vers":"3","path":"/data","options":"nolock,tcp,noresvport"}
-            // > server specifies the mount target address of the NAS file system. path specifies the subdirectory under the NAS path, which must start with / and must already exist. vers specifies the NFS protocol version used to mount the NAS file system. Use v3. options specifies the custom parameters used when mounting the NAS file system, in the format of "xxx,xxx,xxx".
+            // The list of mount parameters for the data volume. The parameters are in key-value pair format and passed in JSON.
+            // - Sample format for mounting a NAS file system: {"server":"xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com","vers":"3","path":"/data","options":"nolock,tcp,noresvport"}
+            // > server indicates the mount target address of the NAS file system. path indicates the subdirectory under the NAS path, which must start with a forward slash (/) and already exist. vers indicates the NFS protocol version used to mount the NAS file system. We recommend that you use v3. options indicates the custom parameters used when mounting the NAS file system, in the format of "xxx,xxx,xxx".
             // 
-            // - Format for mounting an OSS bucket: {"bucket":"xxxxx", "url":"oss-cn-heyuan-internal.aliyuncs.com","path":"/data","akId":"xxxxx","akSecret":"xxxxx"}
-            // > bucket specifies the name of the OSS bucket. url specifies the endpoint of the OSS bucket. You can log on to the OSS console and obtain the endpoint on the Overview page of the bucket. path specifies the directory structure relative to the root directory of the bucket when mounting. The default value is /, and the directory must already exist. akId specifies the AccessKey ID used for direct authorization with an AccessKey pair. akSecret specifies the AccessKey secret used for direct authorization with an AccessKey pair.
+            // - Sample format for mounting an OSS bucket: {"bucket":"xxxxx", "url":"oss-cn-heyuan-internal.aliyuncs.com","path":"/data","akId":"xxxxx","akSecret":"xxxxx"}
+            // > bucket indicates the name of the OSS bucket. url indicates the endpoint of the OSS bucket. You can log on to the OSS console and obtain the endpoint on the Overview page of the bucket. path indicates the directory structure relative to the root directory of the bucket when mounting. The default value is /, and the directory must already exist. akId indicates the AccessKey ID used for direct authorization. akSecret indicates the AccessKey secret used for direct authorization.
             shared_ptr<string> mountOptions_ {};
-            // The directory where the data volume is mounted to the task.
+            // The directory where the data volume is mounted.
             // 
-            // > The content in the mount directory will be directly overwritten by the content of the volume. Use this parameter with caution.
+            // > The content in the mount directory is directly overwritten by the content of the volume. Use this parameter with caution.
             shared_ptr<string> mountPath_ {};
             // The supported data volume types. Valid values:
-            // - alicloud/nas: Mount a NAS file system.
-            // - alicloud/oss: Mount an OSS bucket.
+            // - alicloud/nas: mounts a NAS file system.
+            // - alicloud/oss: mounts an OSS bucket.
             shared_ptr<string> volumeDriver_ {};
           };
 
@@ -259,9 +259,9 @@ namespace Models
             protected:
               // The image ID.
               shared_ptr<string> image_ {};
-              // The pre-processing script. Base64 encoding is required.
+              // The pre-processing script. The script must be Base64-encoded.
               shared_ptr<string> prologScript_ {};
-              // The script used to run the job. Base64 encoding is required.
+              // The job execution script. The script must be Base64-encoded.
               shared_ptr<string> script_ {};
             };
 
@@ -276,7 +276,7 @@ namespace Models
 
 
           protected:
-            // The ECS instance used.
+            // The ECS instance.
             shared_ptr<TaskExecutor::VM> VM_ {};
           };
 
@@ -339,7 +339,7 @@ namespace Models
 
 
             protected:
-              // The next action for the task. Valid values:
+              // The next action of the task. Valid values:
               // 
               // - Retry: The job starts a new retry when a specific exit code is matched.
               // 
@@ -441,12 +441,12 @@ namespace Models
 
 
             protected:
-              // The cloud disk size.
+              // The size of the cloud disk.
               shared_ptr<int32_t> size_ {};
               // The cloud disk type. Valid values:
               // 
-              // - System: System cloud disk.
-              // - Data: Data cloud disk.
+              // - System: system cloud disk.
+              // - Data: data cloud disk.
               shared_ptr<string> type_ {};
             };
 
@@ -503,15 +503,15 @@ namespace Models
             shared_ptr<float> cores_ {};
             // The cloud disk array.
             shared_ptr<vector<Resource::Disks>> disks_ {};
-            // Specifies whether to enable hyper-threading for the runtime environment. Default value: true.
+            // Specifies whether to enable hyper-threading in the runtime environment. Default value: true.
             shared_ptr<bool> enableHT_ {};
-            // The hostname prefix of the runtime environment. The limits are as follows:
+            // The hostname prefix of the runtime environment. The following limits apply:
             // 
-            // - A period (.) and a hyphen (-) cannot be used as the first or last character, and cannot be used consecutively.
-            // - Windows environment: The length cannot exceed 10 characters. Periods (.) are not supported, and the name cannot contain only digits. Uppercase and lowercase letters, digits, and hyphens (-) are allowed.
-            // - Linux environment: The length cannot exceed 32 characters. Multiple periods (.) are supported. The string between periods is considered a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).
+            // - Periods (.) and hyphens (-) cannot be used as the first or last character, and cannot be used consecutively.
+            // - Windows environment: The length cannot exceed 10 characters. Periods (.) are not supported, and the name cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).
+            // - Linux environment: The length cannot exceed 32 characters. Multiple periods (.) are supported. The string between two periods is a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).
             shared_ptr<string> hostNamePrefix_ {};
-            // The instance types of the runtime environment. A maximum of 5 instance types are supported.
+            // The instance types of the runtime environment. A maximum of five instance types are supported.
             shared_ptr<vector<string>> instanceTypes_ {};
             // The total amount of memory resources. Unit: GiB.
             shared_ptr<int32_t> memory_ {};
@@ -642,11 +642,11 @@ namespace Models
         protected:
           // The sub-job ID.
           shared_ptr<int32_t> arrayId_ {};
-          // The time when the job was created. The example uses the YYYY-MM-DD HH:mm:ss format.
+          // The time when the job was created. The time is in the YYYY-MM-DD HH:mm:ss format.
           shared_ptr<string> createTime_ {};
-          // The time when the job ended. The example uses the YYYY-MM-DD HH:mm:ss format.
+          // The time when the job ended. The time is in the YYYY-MM-DD HH:mm:ss format.
           shared_ptr<string> endTime_ {};
-          // The time when the job started. The example uses the YYYY-MM-DD HH:mm:ss format.
+          // The time when the job started. The time is in the YYYY-MM-DD HH:mm:ss format.
           shared_ptr<string> startTime_ {};
           // The job status.
           shared_ptr<string> status_ {};
@@ -722,12 +722,12 @@ namespace Models
 
 
           protected:
-            // The end value of the array job index. Valid values: 0 to 4999. The value must be greater than or equal to the value of IndexStart.
+            // The end value of the array job index. Valid values: 0 to 4999. The value must be greater than or equal to IndexStart.
             shared_ptr<int32_t> indexEnd_ {};
             // The start value of the array job index. Valid values: 0 to 4999.
             shared_ptr<int32_t> indexStart_ {};
             // The step size of the array job index.
-            // > If the array job attributes are IndexStart=1, IndexEnd=5, and IndexStep=2, the array job contains three subtasks with indexes 1, 3, and 5.
+            // > For example, if IndexStart is 1, IndexEnd is 5, and IndexStep is 2, the array job contains three subtasks with indexes 1, 3, and 5.
             shared_ptr<int32_t> indexStep_ {};
           };
 
@@ -815,9 +815,11 @@ namespace Models
       class SecurityPolicy : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const SecurityPolicy& obj) { 
+          DARABONBA_PTR_TO_JSON(FireWallPolicy, fireWallPolicy_);
           DARABONBA_PTR_TO_JSON(SecurityGroup, securityGroup_);
         };
         friend void from_json(const Darabonba::Json& j, SecurityPolicy& obj) { 
+          DARABONBA_PTR_FROM_JSON(FireWallPolicy, fireWallPolicy_);
           DARABONBA_PTR_FROM_JSON(SecurityGroup, securityGroup_);
         };
         SecurityPolicy() = default ;
@@ -865,7 +867,51 @@ namespace Models
           shared_ptr<vector<string>> securityGroupIds_ {};
         };
 
-        virtual bool empty() const override { return this->securityGroup_ == nullptr; };
+        class FireWallPolicy : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const FireWallPolicy& obj) { 
+            DARABONBA_PTR_TO_JSON(FirewallPolicyIds, firewallPolicyIds_);
+          };
+          friend void from_json(const Darabonba::Json& j, FireWallPolicy& obj) { 
+            DARABONBA_PTR_FROM_JSON(FirewallPolicyIds, firewallPolicyIds_);
+          };
+          FireWallPolicy() = default ;
+          FireWallPolicy(const FireWallPolicy &) = default ;
+          FireWallPolicy(FireWallPolicy &&) = default ;
+          FireWallPolicy(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~FireWallPolicy() = default ;
+          FireWallPolicy& operator=(const FireWallPolicy &) = default ;
+          FireWallPolicy& operator=(FireWallPolicy &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->firewallPolicyIds_ == nullptr; };
+          // firewallPolicyIds Field Functions 
+          bool hasFirewallPolicyIds() const { return this->firewallPolicyIds_ != nullptr;};
+          void deleteFirewallPolicyIds() { this->firewallPolicyIds_ = nullptr;};
+          inline const vector<string> & getFirewallPolicyIds() const { DARABONBA_PTR_GET_CONST(firewallPolicyIds_, vector<string>) };
+          inline vector<string> getFirewallPolicyIds() { DARABONBA_PTR_GET(firewallPolicyIds_, vector<string>) };
+          inline FireWallPolicy& setFirewallPolicyIds(const vector<string> & firewallPolicyIds) { DARABONBA_PTR_SET_VALUE(firewallPolicyIds_, firewallPolicyIds) };
+          inline FireWallPolicy& setFirewallPolicyIds(vector<string> && firewallPolicyIds) { DARABONBA_PTR_SET_RVALUE(firewallPolicyIds_, firewallPolicyIds) };
+
+
+        protected:
+          // The firewall policy array.
+          shared_ptr<vector<string>> firewallPolicyIds_ {};
+        };
+
+        virtual bool empty() const override { return this->fireWallPolicy_ == nullptr
+        && this->securityGroup_ == nullptr; };
+        // fireWallPolicy Field Functions 
+        bool hasFireWallPolicy() const { return this->fireWallPolicy_ != nullptr;};
+        void deleteFireWallPolicy() { this->fireWallPolicy_ = nullptr;};
+        inline const SecurityPolicy::FireWallPolicy & getFireWallPolicy() const { DARABONBA_PTR_GET_CONST(fireWallPolicy_, SecurityPolicy::FireWallPolicy) };
+        inline SecurityPolicy::FireWallPolicy getFireWallPolicy() { DARABONBA_PTR_GET(fireWallPolicy_, SecurityPolicy::FireWallPolicy) };
+        inline SecurityPolicy& setFireWallPolicy(const SecurityPolicy::FireWallPolicy & fireWallPolicy) { DARABONBA_PTR_SET_VALUE(fireWallPolicy_, fireWallPolicy) };
+        inline SecurityPolicy& setFireWallPolicy(SecurityPolicy::FireWallPolicy && fireWallPolicy) { DARABONBA_PTR_SET_RVALUE(fireWallPolicy_, fireWallPolicy) };
+
+
         // securityGroup Field Functions 
         bool hasSecurityGroup() const { return this->securityGroup_ != nullptr;};
         void deleteSecurityGroup() { this->securityGroup_ = nullptr;};
@@ -876,6 +922,8 @@ namespace Models
 
 
       protected:
+        // The firewall policy.
+        shared_ptr<SecurityPolicy::FireWallPolicy> fireWallPolicy_ {};
         // The security group.
         shared_ptr<SecurityPolicy::SecurityGroup> securityGroup_ {};
       };
@@ -958,11 +1006,13 @@ namespace Models
           friend void to_json(Darabonba::Json& j, const Network& obj) { 
             DARABONBA_PTR_TO_JSON(EnableENIMapping, enableENIMapping_);
             DARABONBA_PTR_TO_JSON(EnableExternalIpAddress, enableExternalIpAddress_);
+            DARABONBA_PTR_TO_JSON(VpcConnectionId, vpcConnectionId_);
             DARABONBA_PTR_TO_JSON(Vswitch, vswitch_);
           };
           friend void from_json(const Darabonba::Json& j, Network& obj) { 
             DARABONBA_PTR_FROM_JSON(EnableENIMapping, enableENIMapping_);
             DARABONBA_PTR_FROM_JSON(EnableExternalIpAddress, enableExternalIpAddress_);
+            DARABONBA_PTR_FROM_JSON(VpcConnectionId, vpcConnectionId_);
             DARABONBA_PTR_FROM_JSON(Vswitch, vswitch_);
           };
           Network() = default ;
@@ -977,7 +1027,7 @@ namespace Models
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
           virtual bool empty() const override { return this->enableENIMapping_ == nullptr
-        && this->enableExternalIpAddress_ == nullptr && this->vswitch_ == nullptr; };
+        && this->enableExternalIpAddress_ == nullptr && this->vpcConnectionId_ == nullptr && this->vswitch_ == nullptr; };
           // enableENIMapping Field Functions 
           bool hasEnableENIMapping() const { return this->enableENIMapping_ != nullptr;};
           void deleteEnableENIMapping() { this->enableENIMapping_ = nullptr;};
@@ -992,6 +1042,13 @@ namespace Models
           inline Network& setEnableExternalIpAddress(bool enableExternalIpAddress) { DARABONBA_PTR_SET_VALUE(enableExternalIpAddress_, enableExternalIpAddress) };
 
 
+          // vpcConnectionId Field Functions 
+          bool hasVpcConnectionId() const { return this->vpcConnectionId_ != nullptr;};
+          void deleteVpcConnectionId() { this->vpcConnectionId_ = nullptr;};
+          inline string getVpcConnectionId() const { DARABONBA_PTR_GET_DEFAULT(vpcConnectionId_, "") };
+          inline Network& setVpcConnectionId(string vpcConnectionId) { DARABONBA_PTR_SET_VALUE(vpcConnectionId_, vpcConnectionId) };
+
+
           // vswitch Field Functions 
           bool hasVswitch() const { return this->vswitch_ != nullptr;};
           void deleteVswitch() { this->vswitch_ = nullptr;};
@@ -1002,14 +1059,16 @@ namespace Models
 
 
         protected:
-          // Specifies whether the resource is created in the zone corresponding to the specified vSwitch parameter. Valid values:
+          // Specifies whether to create the resource in the zone corresponding to the passed vSwitch parameter. Valid values:
           // 
-          // - true: The resource is created in the zone corresponding to the specified vSwitch parameter.
+          // - true: The resource is created in the zone corresponding to the passed vSwitch parameter.
           // 
           // - false: The resource is created in any zone with available resources.
           shared_ptr<bool> enableENIMapping_ {};
           // Specifies whether to create a public IP address.
           shared_ptr<bool> enableExternalIpAddress_ {};
+          // The VPC connection ID.
+          shared_ptr<string> vpcConnectionId_ {};
           // The vSwitch array.
           shared_ptr<vector<string>> vswitch_ {};
         };
@@ -1063,11 +1122,11 @@ namespace Models
 
 
       protected:
-        // The resource type. Currently, only Dedicated is supported. You must be added to the whitelist to use this feature.
+        // The resource type. Currently, only Dedicated is supported. To use this value, you must apply to be added to the whitelist.
         shared_ptr<string> allocationSpec_ {};
         // The computing power level. Valid values:
-        // - General: General-purpose.
-        // - Performance: Performance-optimized.
+        // - General: general-purpose.
+        // - Performance: high-performance.
         // 
         // Default value: General.
         shared_ptr<string> level_ {};
@@ -1141,12 +1200,10 @@ namespace Models
           // The job ID.
           shared_ptr<string> jobId_ {};
           // The dependency type. Valid values:
-          // 
           // - AfterSucceeded: All subtasks of the dependent job or array job run successfully (the exit code is 0).
           // - AfterFailed: Any subtask of the dependent job or array job fails (the exit code is not 0).
           // - AfterAny: The dependent job finishes running, regardless of success or failure.
           // - AfterCorresponding: The corresponding subtask of the dependent array job runs successfully (the exit code is 0).
-          // 
           // Default value: AfterSucceeded.
           shared_ptr<string> type_ {};
         };
@@ -1270,15 +1327,15 @@ namespace Models
 
 
     protected:
-      // The additional application information.
+      // The additional information about the application.
       shared_ptr<string> appExtraInfo_ {};
-      // The time when the job was submitted. The example uses the YYYY-MM-DD HH:mm:ss format.
+      // The time when the job was submitted. The time is in the YYYY-MM-DD HH:mm:ss format.
       shared_ptr<string> createTime_ {};
       // The dependency policy.
       shared_ptr<JobInfo::DependencyPolicy> dependencyPolicy_ {};
       // The resource deployment policy.
       shared_ptr<JobInfo::DeploymentPolicy> deploymentPolicy_ {};
-      // The time when the job ended. The example uses the YYYY-MM-DD HH:mm:ss format.
+      // The time when the job ended. The time is in the YYYY-MM-DD HH:mm:ss format.
       shared_ptr<string> endTime_ {};
       // The job description.
       shared_ptr<string> jobDescription_ {};
@@ -1289,23 +1346,22 @@ namespace Models
       shared_ptr<string> jobScheduler_ {};
       // The security policy.
       shared_ptr<JobInfo::SecurityPolicy> securityPolicy_ {};
-      // The time when the job started. The example uses the YYYY-MM-DD HH:mm:ss format.
+      // The time when the job started. The time is in the YYYY-MM-DD HH:mm:ss format.
       shared_ptr<string> startTime_ {};
       // The job status. Valid values:
-      // 
       // - Pending: The job is queued.
       // - Initing: The job is being initialized.
-      // - Succeed: The job ran successfully.
-      // - Failed: The job failed to run.
+      // - Succeed: The job completed successfully.
+      // - Failed: The job failed.
       // - Running: The job is running.
       // - Exception: A scheduling exception occurred.
       // - Retrying: The job is being retried.
       // - Expired: The job timed out.
       // - Deleted: The job is deleted.
-      // - Suspended: The job is hibernated.
+      // - Suspended: The job is suspended.
       // - Restarting: The job is being restarted.
       shared_ptr<string> status_ {};
-      // The task list. Currently, only one task is supported.
+      // The list of tasks. Currently, only one task is supported.
       shared_ptr<vector<JobInfo::Tasks>> tasks_ {};
     };
 
