@@ -91,9 +91,37 @@ namespace Models
 
 
     protected:
+      // Detects the facial attributes of the primary face in the input image. The primary face is the one closest to the camera, with the largest facial area, and in clear focus. The detection result is returned as a string for downstream decision-making.
+      // 
+      // The returned fields are defined as follows:
+      // 
+      // **gender**: the gender of the primary person. A value of 1 indicates male, and a value of 0 indicates female.
+      // 
+      // **glasses**: whether the primary person is wearing glasses. A value of 1 indicates that glasses are detected, and a value of 0 indicates that no glasses are detected.
+      // 
+      // **hat**: whether the primary person is wearing a hat, including scenarios with headscarves or veils. A value of 1 indicates that a hat is detected, and a value of 0 indicates that no hat is detected.
+      // 
+      // **mask**: whether the primary person is wearing a mask. A value of 1 indicates that a mask is detected, and a value of 0 indicates that no mask is detected.
+      // 
+      // **tattoo**: whether the primary person has visible tattoos. A value of 1 indicates that visible tattoos are detected, and a value of 0 indicates that no visible tattoos are detected.
+      // 
+      // **smoking**: whether the primary person is smoking. A value of 1 indicates that smoking is detected, and a value of 0 indicates that no smoking is detected.
+      // 
+      // **others**: whether other people appear in the image besides the primary person. A value of 1 indicates that other people are detected, and a value of 0 indicates that no other people are detected.
+      // 
+      // **env**: the environment where the primary person is located, such as an office, factory, hospital, or inside a vehicle. Valid values: office, hospital, factory, vehical, and other.
+      // 
+      // **expression**: whether the primary person has an exaggerated expression, which refers to a strong facial expression that is significantly different from a natural or calm state. A value of 1 indicates that an exaggerated expression is detected, and a value of 0 indicates that no exaggerated expression is detected.
+      // 
+      // **age**: the actual age in years of the primary person.
       shared_ptr<string> faceAttributeInfo_ {};
+      // Indicates whether the authentication passed. Valid values:
+      // - Y: Passed.
+      // - N: Failed.
       shared_ptr<string> passed_ {};
+      // The description of the authentication result.
       shared_ptr<string> subCode_ {};
+      // The unique identifier of the authentication request.
       shared_ptr<string> transactionId_ {};
     };
 
@@ -130,9 +158,13 @@ namespace Models
 
 
   protected:
+    // The return code.
     shared_ptr<string> code_ {};
+    // The returned message.
     shared_ptr<string> message_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // The returned result.
     shared_ptr<FaceAttributeCheckResponseBody::Result> result_ {};
   };
 

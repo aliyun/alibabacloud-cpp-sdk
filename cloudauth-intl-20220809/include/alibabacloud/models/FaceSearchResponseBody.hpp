@@ -127,10 +127,15 @@ namespace Models
 
 
       protected:
+        // The overall quality score.
         shared_ptr<double> faceQualityScore_ {};
+        // The illumination score.
         shared_ptr<double> illuminationScore_ {};
+        // The key area occlusion score.
         shared_ptr<double> kaOcclusionScore_ {};
+        // The occlusion score.
         shared_ptr<double> occlusionScore_ {};
+        // The sharpness score.
         shared_ptr<double> sharpnessScore_ {};
       };
 
@@ -174,10 +179,25 @@ namespace Models
 
 
     protected:
+      // The duplicate face search result. This parameter is returned when a similar face is retrieved.
+      // 
+      // The following fields are returned:
+      // 
+      // - faceGroupCode: the code of the face database to which the similar face belongs.
+      // - faceId: the ID of the similar face.
+      // - merchantUserId: the unique user ID of the similar face.
+      // - score: the similarity score of the similar face.
       shared_ptr<string> duplicateFace_ {};
+      // The related result information.
       shared_ptr<Result::ExtFaceInfo> extFaceInfo_ {};
+      // Indicates whether the authentication is passed. Valid values:
+      // 
+      // - Y: passed
+      // - N: failed
       shared_ptr<string> passed_ {};
+      // The description of the authentication result.
       shared_ptr<string> subCode_ {};
+      // The unique identifier of the authentication request.
       shared_ptr<string> transactionId_ {};
     };
 
@@ -214,9 +234,13 @@ namespace Models
 
 
   protected:
+    // The return code.
     shared_ptr<string> code_ {};
+    // The returned message.
     shared_ptr<string> message_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // The returned result.
     shared_ptr<FaceSearchResponseBody::Result> result_ {};
   };
 

@@ -125,10 +125,15 @@ namespace Models
 
 
       protected:
+        // The overall quality score.
         shared_ptr<double> faceQualityScore_ {};
+        // The illumination score.
         shared_ptr<double> illuminationScore_ {};
+        // The key area occlusion score.
         shared_ptr<double> kaOcclusionScore_ {};
+        // The occlusion score.
         shared_ptr<double> occlusionScore_ {};
+        // The sharpness score.
         shared_ptr<double> sharpnessScore_ {};
       };
 
@@ -165,9 +170,15 @@ namespace Models
 
 
     protected:
+      // The related result information.
       shared_ptr<Result::ExtFaceInfo> extFaceInfo_ {};
+      // Indicates whether the verification is passed. Valid values:
+      // - Y: Passed.
+      // - N: Failed.
       shared_ptr<string> passed_ {};
+      // The description of the verification result.
       shared_ptr<string> subCode_ {};
+      // The unique identifier of the verification request.
       shared_ptr<string> transactionId_ {};
     };
 
@@ -204,9 +215,13 @@ namespace Models
 
 
   protected:
+    // The return code.
     shared_ptr<string> code_ {};
+    // The return message.
     shared_ptr<string> message_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // The return result.
     shared_ptr<FaceQualityCheckResponseBody::Result> result_ {};
   };
 

@@ -66,9 +66,13 @@ namespace Models
 
 
   protected:
+    // The custom user ID or another identifier that identifies a specific user, such as a phone number or email address. Mask the value of this field in advance, such as by hashing the value.
     shared_ptr<string> merchantUserId_ {};
+    // The Base64-encoded image. If you pass the face image by using Base64 encoding, check the image size and do not pass oversized images.
     shared_ptr<string> sourceFacePicture_ {};
+    // The portrait image, transmitted as a file stream.
     shared_ptr<Darabonba::IStream> sourceFacePictureFileObject_ {};
+    // The URL of the portrait image, which must be an HTTP or HTTPS link accessible over the Internet.
     shared_ptr<string> sourceFacePictureUrl_ {};
   };
 

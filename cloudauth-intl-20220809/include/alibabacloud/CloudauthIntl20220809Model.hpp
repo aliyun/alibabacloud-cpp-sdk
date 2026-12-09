@@ -12,6 +12,9 @@
 #include <alibabacloud/models/AddressVerifyIntlRequest.hpp>
 #include <alibabacloud/models/AddressVerifyIntlResponseBody.hpp>
 #include <alibabacloud/models/AddressVerifyIntlResponse.hpp>
+#include <alibabacloud/models/AddressVerifyProRequest.hpp>
+#include <alibabacloud/models/AddressVerifyProResponseBody.hpp>
+#include <alibabacloud/models/AddressVerifyProResponse.hpp>
 #include <alibabacloud/models/AddressVerifyV2IntlRequest.hpp>
 #include <alibabacloud/models/AddressVerifyV2IntlResponseBody.hpp>
 #include <alibabacloud/models/AddressVerifyV2IntlResponse.hpp>

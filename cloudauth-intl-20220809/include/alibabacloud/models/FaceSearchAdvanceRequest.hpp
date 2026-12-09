@@ -94,13 +94,26 @@ namespace Models
 
 
   protected:
+    // The codes of the face databases created in the console. You can query up to 10 face databases at a time. Separate multiple face database codes with commas.
+    // 
     // This parameter is required.
     shared_ptr<string> faceGroupCodes_ {};
+    // Specifies whether to enable the face quality check feature. By default, this feature is disabled. Valid values:
+    // 
+    // - N: disabled
+    // - Y: enabled
     shared_ptr<string> faceQualityCheck_ {};
+    // The custom user identifier defined by the merchant, or other identifiers that can identify the user, such as a phone number or email address. Desensitize or hash this field in advance.
     shared_ptr<string> merchantUserId_ {};
+    // The number of faces to return when multiple faces exceed the matching threshold.
+    // - Default value: 1.
+    // - Maximum value: 5.
     shared_ptr<string> returnFaces_ {};
+    // The Base64-encoded string of the image. If you pass the face image as a Base64-encoded string, check the image size and do not upload oversized images.
     shared_ptr<string> sourceFacePicture_ {};
+    // The file stream of the face image.
     shared_ptr<Darabonba::IStream> sourceFacePictureFileObject_ {};
+    // The URL of the face image. The URL must be a publicly accessible HTTPS link.
     shared_ptr<string> sourceFacePictureUrl_ {};
   };
 

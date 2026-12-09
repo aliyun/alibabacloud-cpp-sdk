@@ -433,6 +433,60 @@ AddressVerifyIntlResponse Client::addressVerifyIntl(const AddressVerifyIntlReque
 }
 
 /**
+ * @summary 地址核验
+ *
+ * @description 基于设备相关信息判断当前设备是否位于允许的国家
+ *
+ * @param request AddressVerifyProRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return AddressVerifyProResponse
+ */
+AddressVerifyProResponse Client::addressVerifyProWithOptions(const AddressVerifyProRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAllowedCountry()) {
+    body["AllowedCountry"] = request.getAllowedCountry();
+  }
+
+  if (!!request.hasDeviceToken()) {
+    body["DeviceToken"] = request.getDeviceToken();
+  }
+
+  if (!!request.hasProductCode()) {
+    body["ProductCode"] = request.getProductCode();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "AddressVerifyPro"},
+    {"version" , "2022-08-09"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<AddressVerifyProResponse>();
+}
+
+/**
+ * @summary 地址核验
+ *
+ * @description 基于设备相关信息判断当前设备是否位于允许的国家
+ *
+ * @param request AddressVerifyProRequest
+ * @return AddressVerifyProResponse
+ */
+AddressVerifyProResponse Client::addressVerifyPro(const AddressVerifyProRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return addressVerifyProWithOptions(request, runtime);
+}
+
+/**
  * @summary Verifies an address.
  *
  * @param request AddressVerifyV2IntlRequest
@@ -2820,7 +2874,9 @@ EkycVerifyV2Response Client::ekycVerifyV2Advance(const EkycVerifyV2AdvanceReques
 }
 
 /**
- * @summary 人脸属性检查
+ * @summary Checks face attributes.
+ *
+ * @description Accepts a face image and returns the attribute fields of the primary face, which is the closest to the camera, has the largest facial area, and is clear.
  *
  * @param request FaceAttributeCheckRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2863,7 +2919,9 @@ FaceAttributeCheckResponse Client::faceAttributeCheckWithOptions(const FaceAttri
 }
 
 /**
- * @summary 人脸属性检查
+ * @summary Checks face attributes.
+ *
+ * @description Accepts a face image and returns the attribute fields of the primary face, which is the closest to the camera, has the largest facial area, and is clear.
  *
  * @param request FaceAttributeCheckRequest
  * @return FaceAttributeCheckResponse
@@ -3713,7 +3771,9 @@ FaceLivenessV2Response Client::faceLivenessV2Advance(const FaceLivenessV2Advance
 }
 
 /**
- * @summary 人脸质量检查
+ * @summary Checks the quality of a face.
+ *
+ * @description Submits a face image and returns the quality score and qualification result.
  *
  * @param request FaceQualityCheckRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3756,7 +3816,9 @@ FaceQualityCheckResponse Client::faceQualityCheckWithOptions(const FaceQualityCh
 }
 
 /**
- * @summary 人脸质量检查
+ * @summary Checks the quality of a face.
+ *
+ * @description Submits a face image and returns the quality score and qualification result.
  *
  * @param request FaceQualityCheckRequest
  * @return FaceQualityCheckResponse
@@ -3853,7 +3915,9 @@ FaceQualityCheckResponse Client::faceQualityCheckAdvance(const FaceQualityCheckA
 }
 
 /**
- * @summary 人脸检索
+ * @summary Searches for a face.
+ *
+ * @description Submits a face image to perform a 1:N search in specified face databases and determines whether the person already exists.
  *
  * @param request FaceSearchRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3908,7 +3972,9 @@ FaceSearchResponse Client::faceSearchWithOptions(const FaceSearchRequest &reques
 }
 
 /**
- * @summary 人脸检索
+ * @summary Searches for a face.
+ *
+ * @description Submits a face image to perform a 1:N search in specified face databases and determines whether the person already exists.
  *
  * @param request FaceSearchRequest
  * @return FaceSearchResponse
