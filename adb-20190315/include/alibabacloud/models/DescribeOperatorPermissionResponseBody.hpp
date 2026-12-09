@@ -75,13 +75,13 @@ namespace Models
 
 
   protected:
-    // The time when the permissions take effect.
+    // The effective period of the authorization.
     shared_ptr<string> createdTime_ {};
-    // The cluster ID.
+    // The instance ID.
     shared_ptr<string> DBClusterId_ {};
-    // The time when the permissions expire.
+    // The expiration time of the authorization.
     shared_ptr<string> expiredTime_ {};
-    // The types of the permissions. Valid values: Control and Data.
+    // The granted authorization types. Valid values: Control and Data.
     shared_ptr<string> privileges_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

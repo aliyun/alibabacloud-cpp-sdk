@@ -342,72 +342,70 @@ namespace Models
 
 
     protected:
-      // The IP address of the SQL client that commits the SQL pattern.
+      // The IP address of the client that submitted the SQL statement related to the pattern.
       shared_ptr<string> accessIp_ {};
-      // The average execution duration of the SQL pattern within the query time range. Unit: milliseconds.
+      // The average time taken to execute the pattern within the query time range. Unit: milliseconds.
       shared_ptr<double> averageExecutionTime_ {};
-      // The average operation duration.
+      // The average CPU cost. Unit: milliseconds.
       shared_ptr<double> averageOperatorCost_ {};
-      // The average peak memory usage of the SQL pattern within the query time range. Unit: bytes.
+      // The average peak memory usage of the pattern within the query time range. Unit: bytes.
       shared_ptr<double> averagePeakMemory_ {};
-      // The average total amount of time consumed by the SQL pattern within the query time range. Unit: milliseconds.
+      // The average total time consumed by the pattern within the query time range. Unit: milliseconds.
       shared_ptr<double> averageQueryTime_ {};
-      // The average scan duration.
+      // The average CPU cost for table scans. Unit: milliseconds.
       shared_ptr<double> averageScanCost_ {};
-      // The average amount of data scanned based on the SQL pattern within the query time range. Unit: bytes.
+      // The average amount of data scanned by the pattern within the query time range. Unit: bytes.
       shared_ptr<double> averageScanSize_ {};
-      // Indicates whether the execution of the SQL pattern can be blocked. Valid values:
-      // 
-      // *   **true**
-      // *   **false**
-      // 
-      // > Only SELECT and INSERT statements can be blocked.
+      // Specifies whether the execution of the current SQL pattern can be blocked. Valid values:
+      // * **true**: The execution can be blocked.
+      // * **false**: The execution cannot be blocked.
+      // > Currently, AnalyticDB for MySQL only supports blocking SELECT and INSERT statements.
       shared_ptr<bool> blockable_ {};
-      // The number of failed queries executed in association with the SQL pattern within the query time range.
+      // The number of failures of the pattern within the query time range.
       shared_ptr<int64_t> failedCount_ {};
-      // The maximum execution duration of the SQL pattern within the query time range. Unit: milliseconds.
+      // The maximum time taken to execute the pattern within the query time range. Unit: milliseconds.
       shared_ptr<int64_t> maxExecutionTime_ {};
-      // The maximum operation duration.
+      // The maximum CPU cost. Unit: milliseconds.
       shared_ptr<double> maxOperatorCost_ {};
-      // The maximum peak memory usage of the SQL pattern within the query time range. Unit: bytes.
+      // The maximum peak memory usage of the pattern within the query time range. Unit: bytes.
       shared_ptr<int64_t> maxPeakMemory_ {};
-      // The maximum total amount of time consumed by the SQL pattern within the query time range. Unit: milliseconds.
+      // The maximum total time consumed by the pattern within the query time range. Unit: milliseconds.
       shared_ptr<int64_t> maxQueryTime_ {};
-      // The maximum scan duration.
+      // The maximum CPU cost for table scans. Unit: milliseconds.
       shared_ptr<double> maxScanCost_ {};
-      // The maximum amount of data scanned based on the SQL pattern within the query time range. Unit: bytes.
+      // The maximum amount of data scanned by the pattern within the query time range. Unit: bytes.
       shared_ptr<int64_t> maxScanSize_ {};
-      // The operation duration percentage.
+      // The percentage of the total CPU cost. Unit: %.
       shared_ptr<double> operatorCostPercentage_ {};
-      // The total operation duration.
+      // The total CPU cost. Unit: milliseconds.
       shared_ptr<double> operatorCostSum_ {};
-      // The earliest commit time of the SQL pattern within the query time range. Unit: milliseconds.
+      // The earliest submission time of the pattern within the query time range. Unit: milliseconds.
       shared_ptr<string> patternCreationTime_ {};
       // The ID of the SQL pattern.
       shared_ptr<string> patternId_ {};
-      // The peak memory percentage.
+      // The percentage of the total peak memory usage. Unit: %.
       shared_ptr<double> peakMemoryPercentage_ {};
-      // The total peak memory.
+      // The total peak memory usage. Unit: bytes.
       shared_ptr<double> peakMemorySum_ {};
-      // The number of queries executed in association with the SQL pattern within the query time range.
+      // The number of executions of the pattern within the query time range.
       shared_ptr<int64_t> queryCount_ {};
-      // The queue duration of the SQL statement. Unit: milliseconds.
+      // The percentage of the total time consumed by a single pattern within the query time range out of the total time consumed by all patterns. Unit: %.
       shared_ptr<double> queryTimePercentage_ {};
-      // The total query duration.
+      // The total time consumed. Unit: milliseconds.
       shared_ptr<double> queryTimeSum_ {};
-      // The statement of the SQL pattern.
+      // The specific statement of the SQL pattern.
       shared_ptr<string> SQLPattern_ {};
-      // The scan duration percentage.
+      // The percentage of the total data scan cost. Unit: %.
       shared_ptr<double> scanCostPercentage_ {};
-      // The total scan duration.
+      // The total data scan cost. Unit: bytes.
       shared_ptr<double> scanCostSum_ {};
-      // The amount of time consumed to scan data from a data source in the task. Unit: milliseconds.
+      // The percentage of the total amount of data scanned. Unit: %.
       shared_ptr<double> scanSizePercentage_ {};
-      // Total total scan size.
+      // The total amount of data scanned. Unit: bytes.
       shared_ptr<double> scanSizeSum_ {};
-      // The tables scanned based on the SQL pattern.
+      // The names of the database tables scanned by the SQL pattern.
       shared_ptr<string> tables_ {};
-      // The database username that is used to commit the SQL pattern.
+      // The database username that submitted the SQL statement related to the pattern.
       shared_ptr<string> user_ {};
     };
 
@@ -453,13 +451,13 @@ namespace Models
   protected:
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page.
+    // The number of entries on the current page.
     shared_ptr<int32_t> pageSize_ {};
-    // The queried SQL patterns.
+    // The detailed information of the SQL patterns.
     shared_ptr<vector<DescribeSQLPatternsResponseBody::PatternDetails>> patternDetails_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

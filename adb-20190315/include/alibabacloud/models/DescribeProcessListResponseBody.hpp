@@ -225,13 +225,13 @@ namespace Models
 
   protected:
     shared_ptr<DescribeProcessListResponseBody::Items> items_ {};
-    // The page number of the returned page.
+    // The page number.
     shared_ptr<string> pageNumber_ {};
-    // The total number of pages returned.
+    // The total number of pages.
     shared_ptr<string> pageSize_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<string> totalCount_ {};
   };
 

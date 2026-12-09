@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The cluster ID.
+    // The cluster IDs.
     shared_ptr<string> ids_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

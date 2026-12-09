@@ -94,20 +94,21 @@ namespace Models
 
 
   protected:
-    // The status of SQL audit. Valid values:
+    // The status of the SQL audit feature. Valid values:
     // 
-    // *   **on**: SQL audit is enabled.
-    // *   **off**: SQL audit is disabled.
+    // - **on**: Enable SQL audit.
+    // 
+    // - **off**: Disable SQL audit.
     // 
     // This parameter is required.
     shared_ptr<string> auditLogStatus_ {};
-    // The ID of the cluster.
+    // The cluster ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The ID of the region. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to view available region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

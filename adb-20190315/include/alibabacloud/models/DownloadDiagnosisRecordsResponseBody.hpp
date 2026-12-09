@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The ID of the download task.
+    // The download ID.
     shared_ptr<int32_t> downloadId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

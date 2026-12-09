@@ -102,7 +102,7 @@ namespace Models
 
 
     protected:
-      // The value of the log keyword.
+      // The value that corresponds to the keyword.
       // 
       // This parameter is required.
       shared_ptr<string> fieldKey_ {};
@@ -246,46 +246,41 @@ namespace Models
 
 
   protected:
-    // Specifies whether to create the log shipping job.
+    // Specifies whether to create the rule.
     // 
     // This parameter is required.
     shared_ptr<bool> create_ {};
     // The cluster ID.
     // 
-    // >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.
+    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of AnalyticDB for MySQL clusters in your account.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The name of the log shipping job.
+    // The delivery name.
     // 
     // This parameter is required.
     shared_ptr<string> deliverName_ {};
-    // The shipping time.
+    // The delivery time.
     // 
     // This parameter is required.
     shared_ptr<string> deliverTime_ {};
-    // The description of the log shipping job.
+    // The description.
     // 
     // This parameter is required.
     shared_ptr<string> description_ {};
     // Specifies whether to filter dirty data.
-    // 
-    // Valid values:
-    // 
-    // *   true
-    // *   false
     shared_ptr<bool> filterDirtyData_ {};
-    // The log keywords.
+    // An array of field mappings.
     // 
     // This parameter is required.
     shared_ptr<vector<OperateLogHubRequest::LogHubStores>> logHubStores_ {};
-    // The name of the Logstore.
+    // The name of the Simple Log Service (SLS) Logstore.
     // 
     // This parameter is required.
     shared_ptr<string> logStoreName_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The password of the database account.
+    // The password.
     // 
     // This parameter is required.
     shared_ptr<string> password_ {};
@@ -293,19 +288,19 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};
-    // The channel of the log shipping job.
+    // The provider.
     shared_ptr<string> provider_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The name of the database.
+    // The database name.
     // 
     // This parameter is required.
     shared_ptr<string> schemaName_ {};
-    // The name of the table.
+    // The table name.
     // 
     // This parameter is required.
     shared_ptr<string> tableName_ {};
-    // The name of the database account.
+    // The username.
     // 
     // This parameter is required.
     shared_ptr<string> userName_ {};

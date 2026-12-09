@@ -109,7 +109,7 @@ namespace Models
       shared_ptr<string> instanceName_ {};
       // The date when the table was used.
       shared_ptr<string> reportDate_ {};
-      // The name of the table.
+      // The table name.
       shared_ptr<string> tableName_ {};
       // The database to which the table belongs.
       shared_ptr<string> tableSchema_ {};
@@ -155,13 +155,13 @@ namespace Models
 
 
   protected:
-    // Details about the table usage.
+    // The table usage details.
     shared_ptr<vector<DescribeTableAccessCountResponseBody::Items>> items_ {};
-    // The page number of the returned page.
+    // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries returned on the current page.
+    // The number of entries on the current page.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};

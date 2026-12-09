@@ -186,31 +186,37 @@ namespace Models
 
 
   protected:
-    // Specifies whether the O\\&M task can be canceled. Valid values:
+    // Specifies whether the event can be canceled. Valid values:
     // 
-    // *   \\-1: yes for all O\\&M tasks.
-    // *   0: no.
-    // *   1: yes.
+    // - -1: allows canceling all O&M events
+    // 
+    // - 0: not allowed
+    // 
+    // - 1: allowed
     shared_ptr<int32_t> allowCancel_ {};
-    // Specifies whether the execution time of the O\\&M task can be changed. Valid values:
+    // Specifies whether the time can be modified. Valid values:
     // 
-    // *   \\-1: yes for all O\\&M tasks.
-    // *   0: no.
-    // *   1: yes.
+    // - -1: allows modifying the time of all O&M events
+    // 
+    // - 0: not allowed
+    // 
+    // - 1: allowed
     shared_ptr<int32_t> allowChange_ {};
-    // The trigger level of the O\\&M task. Default value: all. Valid values:
+    // The change level. Default value: all. Valid values:
     // 
-    // *   all: all task levels.
-    // *   S0: exception fixing.
-    // *   S1: system O\\&M.
+    // - all: all exception recovery and system O&M levels
+    // 
+    // - S0: exception recovery
+    // 
+    // - S1: system O&M
     shared_ptr<string> changeLevel_ {};
     // The database type.
     shared_ptr<string> dbType_ {};
-    // The name of the cluster.
+    // The instance name.
     shared_ptr<string> insName_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The page number. Pages start from page 1. Default value: 1.
+    // The page number. The value must be greater than 0. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Default value: 25.
     shared_ptr<int32_t> pageSize_ {};
@@ -223,13 +229,15 @@ namespace Models
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     shared_ptr<string> securityToken_ {};
-    // The status of the O\\&M task. Valid values:
+    // The task status. Valid values:
     // 
-    // *   \\-1: all statuses.
-    // *   3: pending.
-    // *   4: executing.
+    // - -1: all pending and running tasks
+    // 
+    // - 3: pending
+    // 
+    // - 4: running
     shared_ptr<int32_t> status_ {};
-    // The type of the O\\&M tasks that you want to query. Set the value to all to query all O\\&M tasks configured by the Alibaba Cloud account.
+    // The task type. Set the value to all to query all tasks under the current user.
     shared_ptr<string> taskType_ {};
   };
 

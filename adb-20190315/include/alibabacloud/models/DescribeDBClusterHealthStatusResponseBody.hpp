@@ -106,13 +106,12 @@ namespace Models
       shared_ptr<int64_t> activeCount_ {};
       // The total number of storage node groups.
       shared_ptr<int64_t> expectedCount_ {};
-      // The number of risky storage node groups.
+      // The number of at-risk storage node groups.
       shared_ptr<int64_t> riskCount_ {};
-      // The health state of storage node groups. Valid values:
-      // 
-      // *   **RISK**: risky
-      // *   **NORMAL**: healthy
-      // *   **UNAVAILABLE**: unavailable
+      // The health status of the storage node group. Valid values:
+      // - **RISK**: at risk
+      // - **NORMAL**: healthy
+      // - **UNAVAILABLE**: unavailable
       shared_ptr<string> status_ {};
       // The number of unavailable storage node groups.
       shared_ptr<int64_t> unavailableCount_ {};
@@ -187,13 +186,12 @@ namespace Models
       shared_ptr<int64_t> activeCount_ {};
       // The total number of compute node groups.
       shared_ptr<int64_t> expectedCount_ {};
-      // The number of risky compute node groups.
+      // The number of at-risk compute node groups.
       shared_ptr<int64_t> riskCount_ {};
-      // The health state of compute node groups. Valid values:
-      // 
-      // *   **RISK**: risky
-      // *   **NORMAL**: healthy
-      // *   **UNAVAILABLE**: unavailable
+      // The health status of the compute node group. Valid values:
+      // - **RISK**: at risk
+      // - **NORMAL**: healthy
+      // - **UNAVAILABLE**: unavailable
       shared_ptr<string> status_ {};
       // The number of unavailable compute node groups.
       shared_ptr<int64_t> unavailableCount_ {};
@@ -264,19 +262,18 @@ namespace Models
 
 
     protected:
-      // The number of healthy access nodes.
+      // The number of healthy nodes.
       shared_ptr<int64_t> activeCount_ {};
       // The total number of access nodes.
       shared_ptr<int64_t> expectedCount_ {};
-      // The number of risky access nodes.
+      // The number of at-risk nodes.
       shared_ptr<int64_t> riskCount_ {};
-      // The health state of access nodes. Valid values:
-      // 
-      // *   **RISK**: risky
-      // *   **NORMAL**: healthy
-      // *   **UNAVAILABLE**: unavailable
+      // The status of the instance access node. Valid values:
+      // - **RISK**: at risk
+      // - **NORMAL**: healthy
+      // - **UNAVAILABLE**: unavailable
       shared_ptr<string> status_ {};
-      // The number of unavailable access nodes.
+      // The number of unavailable nodes.
       shared_ptr<int64_t> unavailableCount_ {};
     };
 
@@ -324,23 +321,19 @@ namespace Models
 
 
   protected:
-    // Health state details of access nodes.
+    // The list of instance access node statuses.
     shared_ptr<DescribeDBClusterHealthStatusResponseBody::CS> CS_ {};
-    // Health state details of compute node groups.
+    // The list of compute node group health statuses.
     shared_ptr<DescribeDBClusterHealthStatusResponseBody::Executor> executor_ {};
-    // The health state of the cluster. Valid values:
-    // 
-    // *   **RISK**: risky
-    // 
-    // *   **NORMAL**: healthy
-    // 
-    // *   **UNAVAILABLE**: unavailable
-    // 
-    // > If the health states of access nodes, compute node groups, and storage node groups are all **healthy** and the cluster is detected to be alive, the health state of the cluster is **healthy**. If the preceding three health states include **risky**, the health state of the cluster is **risky**. If the preceding three health states include **unavailable**, the health state of the cluster is **unavailable**.
+    // The health status of the cluster. Valid values:
+    // - **RISK**: at risk
+    // - **NORMAL**: healthy
+    // - **UNAVAILABLE**: unavailable
+    // >If the instance access node status, compute node group health status, and storage node group health status are all **healthy** and the instance health check succeeds, the cluster health status is **healthy**. If any of the three statuses is **at risk**, the cluster health status is **at risk**. If any of the three statuses is **unavailable**, the cluster health status is **unavailable**.
     shared_ptr<string> instanceStatus_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Health state details of storage node groups.
+    // The list of storage node group health statuses.
     shared_ptr<DescribeDBClusterHealthStatusResponseBody::Worker> worker_ {};
   };
 

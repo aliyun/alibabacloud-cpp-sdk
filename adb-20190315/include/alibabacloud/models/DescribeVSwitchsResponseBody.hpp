@@ -171,25 +171,29 @@ namespace Models
 
 
       protected:
-        // The ID of the Resource Access Management (RAM) user.
+        // The user ID.
         shared_ptr<string> aliUid_ {};
-        // The ID of the user channel.
+        // The user channel ID.
         shared_ptr<string> bid_ {};
         // The IPv4 CIDR block of the vSwitch.
         shared_ptr<string> cidrBlock_ {};
-        // The time when the vSwitch was created.
+        // The creation time of the vSwitch.
         shared_ptr<string> gmtCreate_ {};
-        // The time when the vSwitch was modified.
+        // The update time of the vSwitch.
         shared_ptr<string> gmtModified_ {};
-        // Indicates whether the vSwitch is the default vSwitch. Valid values: **true**: The vSwitch is the default vSwitch. **false**: The vSwitch is not the default vSwitch.
+        // Indicates whether the vSwitch is the default vSwitch. Valid values:
+        // **true**: The vSwitch is the default vSwitch.
+        // **false**: The vSwitch is not the default vSwitch.
         shared_ptr<bool> isDefault_ {};
-        // The zone ID of the vSwitch.
+        // The zone ID.
         shared_ptr<string> izNo_ {};
-        // The region ID of the vSwitch.
+        // The ID of the region to which the vSwitch belongs.
         shared_ptr<string> regionNo_ {};
-        // The state of the vSwitch. Valid values: **Pending**: the vSwitch is being configured. **Available**: the vSwitch is available.
+        // The status of the vSwitch. Valid values:
+        // **Pending**: Configuring.
+        // **Available**: Available.
         shared_ptr<string> status_ {};
-        // The vSwitch ID.
+        // The ID of the vSwitch.
         shared_ptr<string> vSwitchId_ {};
         // The name of the vSwitch.
         shared_ptr<string> vSwitchName_ {};
@@ -206,7 +210,7 @@ namespace Models
 
 
     protected:
-      // The queried vSwitch.
+      // The details of the vSwitches.
       shared_ptr<vector<VSwitches::VSwitch>> vSwitch_ {};
     };
 
@@ -231,7 +235,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The queried vSwitches.
+    // The details of the vSwitches.
     shared_ptr<DescribeVSwitchsResponseBody::VSwitches> vSwitches_ {};
   };
 

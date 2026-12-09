@@ -198,9 +198,9 @@ namespace Models
 
 
               protected:
-                // The maximum number of compute nodes.
+                // The maximum value.
                 shared_ptr<string> maxCount_ {};
-                // The minimum number of compute nodes.
+                // The minimum value.
                 shared_ptr<string> minCount_ {};
                 // The step size.
                 shared_ptr<string> step_ {};
@@ -227,9 +227,9 @@ namespace Models
 
 
             protected:
-              // The number of the supported compute nodes.
+              // The supported number of nodes.
               shared_ptr<SupportedNodeCountList::NodeCount> nodeCount_ {};
-              // The support storage capacity. Unit: GB.
+              // The supported storage size. Unit: GB.
               shared_ptr<vector<string>> storageSize_ {};
             };
 
@@ -299,11 +299,11 @@ namespace Models
 
 
               protected:
-                // A reserved parameter.
+                // Not applicable.
                 shared_ptr<string> maxCount_ {};
-                // A reserved parameter.
+                // Not applicable.
                 shared_ptr<string> minCount_ {};
-                // A reserved parameter.
+                // Not applicable.
                 shared_ptr<string> step_ {};
               };
 
@@ -318,7 +318,7 @@ namespace Models
 
 
             protected:
-              // The information about the supported compute nodes.
+              // The details of the node count.
               shared_ptr<SupportedExecutorList::NodeCount> nodeCount_ {};
             };
 
@@ -359,9 +359,9 @@ namespace Models
           protected:
             // The supported instance type.
             shared_ptr<string> instanceClass_ {};
-            // A reserved parameter.
+            // Not applicable.
             shared_ptr<vector<SupportedInstanceClassList::SupportedExecutorList>> supportedExecutorList_ {};
-            // The supported compute nodes.
+            // The supported number of compute nodes.
             shared_ptr<vector<SupportedInstanceClassList::SupportedNodeCountList>> supportedNodeCountList_ {};
             // The description of the instance type.
             shared_ptr<string> tips_ {};
@@ -439,9 +439,9 @@ namespace Models
 
 
             protected:
-              // The maximum amount of elastic I/O resources.
+              // The maximum value.
               shared_ptr<string> maxCount_ {};
-              // The minimum amount of elastic I/O resources.
+              // The minimum value.
               shared_ptr<string> minCount_ {};
               // The step size.
               shared_ptr<string> step_ {};
@@ -484,12 +484,11 @@ namespace Models
 
 
           protected:
-            // The disk storage type. Valid values:
-            // 
-            // *   **hdd**
-            // *   **ssd**
+            // The disk type. Valid values:
+            // - **hdd**: hard disk drive
+            // - **ssd**: solid state disk
             shared_ptr<string> storageType_ {};
-            // The supported computing resources.
+            // The supported compute resources.
             shared_ptr<vector<string>> supportedComputeResource_ {};
             // The supported elastic I/O resources.
             shared_ptr<SupportedFlexibleResource::SupportedElasticIOResource> supportedElasticIOResource_ {};
@@ -526,14 +525,13 @@ namespace Models
 
         protected:
           // The supported edition. Valid values:
-          // 
-          // *   **basic**: Basic Edition.
-          // *   **cluster**: Cluster Edition.
-          // *   **mixed_storage**: elastic mode for Cluster Edition.
+          // - **basic**: basic edition
+          // - **cluster**: cluster edition
+          // - **mixed_storage**: cluster edition (new version)
           shared_ptr<string> serial_ {};
-          // The supported resources in elastic mode.
+          // The list of resources supported in elastic mode.
           shared_ptr<vector<SupportedSerialList::SupportedFlexibleResource>> supportedFlexibleResource_ {};
-          // The supported resources in reserved mode.
+          // The list of resources supported in reserved mode.
           shared_ptr<vector<SupportedSerialList::SupportedInstanceClassList>> supportedInstanceClassList_ {};
         };
 
@@ -557,11 +555,10 @@ namespace Models
 
       protected:
         // The supported mode. Valid values:
-        // 
-        // *   **flexible**: elastic mode.
-        // *   **reserver**: reserved mode.
+        // - **flexible**: elastic mode
+        // - **reserver**: reserved mode
         shared_ptr<string> mode_ {};
-        // The supported editions.
+        // The list of supported editions.
         shared_ptr<vector<SupportedMode::SupportedSerialList>> supportedSerialList_ {};
       };
 
@@ -609,15 +606,15 @@ namespace Models
 
 
     protected:
-      // A reserved parameter.
+      // Not applicable.
       shared_ptr<vector<string>> supportedComputeResource_ {};
-      // The supported modes.
+      // The list of supported modes.
       shared_ptr<vector<AvailableZoneList::SupportedMode>> supportedMode_ {};
-      // A reserved parameter.
+      // Not applicable.
       shared_ptr<vector<string>> supportedStorageResource_ {};
       // The zone ID.
       shared_ptr<string> zoneId_ {};
-      // The name of the zone.
+      // The zone name.
       shared_ptr<string> zoneName_ {};
     };
 
@@ -647,7 +644,7 @@ namespace Models
 
 
   protected:
-    // The supported zones.
+    // The list of supported zones.
     shared_ptr<vector<DescribeAvailableResourceResponseBody::AvailableZoneList>> availableZoneList_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};

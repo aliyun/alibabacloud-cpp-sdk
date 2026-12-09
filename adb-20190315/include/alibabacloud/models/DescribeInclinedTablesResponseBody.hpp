@@ -152,19 +152,19 @@ namespace Models
 
 
       protected:
-        // Indicates whether data is skewed in the table.
+        // Indicates whether the table is skewed.
         shared_ptr<string> isIncline_ {};
-        // The name of the table.
+        // The name.
         shared_ptr<string> name_ {};
         // The number of rows in the table.
         shared_ptr<int64_t> rowCount_ {};
         // The name of the database.
         shared_ptr<string> schema_ {};
-        // The number of rows in the table.
+        // The size of the table and the number of rows.
         shared_ptr<string> size_ {};
-        // The percentage of the table size.
+        // The space ratio.
         shared_ptr<double> spaceRatio_ {};
-        // The total data size of the table.
+        // The total size.
         shared_ptr<int64_t> totalSize_ {};
         // The column type.
         shared_ptr<string> type_ {};
@@ -181,7 +181,7 @@ namespace Models
 
 
     protected:
-      // The queried table.
+      // The list of database tables.
       shared_ptr<vector<Items::Table>> table_ {};
     };
 
@@ -232,11 +232,11 @@ namespace Models
 
 
     protected:
-      // The message of the detection result.
+      // The check result message.
       shared_ptr<string> message_ {};
-      // The name of the detection item.
+      // The name of the check item.
       shared_ptr<string> name_ {};
-      // The severity level of the detection result. Valid values:
+      // The status of the check result. Valid values:
       // 
       // - NORMAL
       // - WARNING
@@ -293,17 +293,17 @@ namespace Models
 
 
   protected:
-    // The queried detection items and detection results.
+    // The list of check items and check results.
     shared_ptr<vector<DescribeInclinedTablesResponseBody::DetectionItems>> detectionItems_ {};
-    // The queried tables.
+    // The list of tables.
     shared_ptr<DescribeInclinedTablesResponseBody::Items> items_ {};
     // The page number.
     shared_ptr<string> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<string> pageSize_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<string> totalCount_ {};
   };
 

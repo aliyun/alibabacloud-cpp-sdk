@@ -93,17 +93,11 @@ namespace Models
 
 
     protected:
-      // The ID of the source instance or cluster. Separate multiple IDs with commas (,).
+      // The cluster IDs. Separate multiple IDs with commas (,).
       shared_ptr<string> clusterIds_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The database type of the source instance or cluster.
-      // 
-      // Valid values:
-      // 
-      // *   rds: ApsaraDB RDS.
-      // *   sls: Simple Log Service.
-      // *   polardb: PolarDB.
+      // The source instance type.
       shared_ptr<string> type_ {};
     };
 
@@ -180,11 +174,6 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     // The query type.
     // 
-    // Valid values:
-    // 
-    // *   Target
-    // *   Source
-    // 
     // This parameter is required.
     shared_ptr<string> queryType_ {};
     // The region ID.
@@ -195,7 +184,7 @@ namespace Models
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The source instances or clusters.
+    // The list of key-value pairs for source instances.
     shared_ptr<vector<DescribeSyncAvailableDBClusterListRequest::SourceDBCluster>> sourceDBCluster_ {};
     // The synchronization platform.
     shared_ptr<string> syncPlatform_ {};

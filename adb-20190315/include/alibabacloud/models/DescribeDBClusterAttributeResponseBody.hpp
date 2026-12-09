@@ -3,6 +3,7 @@
 #define ALIBABACLOUD_MODELS_DESCRIBEDBCLUSTERATTRIBUTERESPONSEBODY_HPP_
 #include <darabonba/Core.hpp>
 #include <vector>
+#include <map>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -87,6 +88,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(LockMode, lockMode_);
           DARABONBA_PTR_TO_JSON(LockReason, lockReason_);
           DARABONBA_PTR_TO_JSON(MaintainTime, maintainTime_);
+          DARABONBA_PTR_TO_JSON(McpAccessEnabled, mcpAccessEnabled_);
           DARABONBA_PTR_TO_JSON(Mode, mode_);
           DARABONBA_PTR_TO_JSON(PayType, payType_);
           DARABONBA_PTR_TO_JSON(Port, port_);
@@ -100,6 +102,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(SecondaryVSwitchId, secondaryVSwitchId_);
           DARABONBA_PTR_TO_JSON(SecondaryZoneId, secondaryZoneId_);
           DARABONBA_PTR_TO_JSON(StorageResource, storageResource_);
+          DARABONBA_PTR_TO_JSON(SupportedFeatures, supportedFeatures_);
           DARABONBA_PTR_TO_JSON(Tags, tags_);
           DARABONBA_PTR_TO_JSON(TaskInfo, taskInfo_);
           DARABONBA_PTR_TO_JSON(UserENIStatus, userENIStatus_);
@@ -142,6 +145,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(LockMode, lockMode_);
           DARABONBA_PTR_FROM_JSON(LockReason, lockReason_);
           DARABONBA_PTR_FROM_JSON(MaintainTime, maintainTime_);
+          DARABONBA_PTR_FROM_JSON(McpAccessEnabled, mcpAccessEnabled_);
           DARABONBA_PTR_FROM_JSON(Mode, mode_);
           DARABONBA_PTR_FROM_JSON(PayType, payType_);
           DARABONBA_PTR_FROM_JSON(Port, port_);
@@ -155,6 +159,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(SecondaryVSwitchId, secondaryVSwitchId_);
           DARABONBA_PTR_FROM_JSON(SecondaryZoneId, secondaryZoneId_);
           DARABONBA_PTR_FROM_JSON(StorageResource, storageResource_);
+          DARABONBA_PTR_FROM_JSON(SupportedFeatures, supportedFeatures_);
           DARABONBA_PTR_FROM_JSON(Tags, tags_);
           DARABONBA_PTR_FROM_JSON(TaskInfo, taskInfo_);
           DARABONBA_PTR_FROM_JSON(UserENIStatus, userENIStatus_);
@@ -435,11 +440,11 @@ namespace Models
         && this->diskType_ == nullptr && this->dtsJobId_ == nullptr && this->elasticIOResource_ == nullptr && this->elasticIOResourceSize_ == nullptr && this->enableAirflow_ == nullptr
         && this->enableSpark_ == nullptr && this->engine_ == nullptr && this->engineVersion_ == nullptr && this->executorCount_ == nullptr && this->expireTime_ == nullptr
         && this->expired_ == nullptr && this->innerIp_ == nullptr && this->innerPort_ == nullptr && this->kmsId_ == nullptr && this->lockMode_ == nullptr
-        && this->lockReason_ == nullptr && this->maintainTime_ == nullptr && this->mode_ == nullptr && this->payType_ == nullptr && this->port_ == nullptr
-        && this->productForm_ == nullptr && this->productVersion_ == nullptr && this->rdsInstanceId_ == nullptr && this->regionId_ == nullptr && this->reservedNodeCount_ == nullptr
-        && this->reservedNodeSize_ == nullptr && this->resourceGroupId_ == nullptr && this->secondaryVSwitchId_ == nullptr && this->secondaryZoneId_ == nullptr && this->storageResource_ == nullptr
-        && this->tags_ == nullptr && this->taskInfo_ == nullptr && this->userENIStatus_ == nullptr && this->VPCCloudInstanceId_ == nullptr && this->VPCId_ == nullptr
-        && this->vSwitchId_ == nullptr && this->zoneId_ == nullptr; };
+        && this->lockReason_ == nullptr && this->maintainTime_ == nullptr && this->mcpAccessEnabled_ == nullptr && this->mode_ == nullptr && this->payType_ == nullptr
+        && this->port_ == nullptr && this->productForm_ == nullptr && this->productVersion_ == nullptr && this->rdsInstanceId_ == nullptr && this->regionId_ == nullptr
+        && this->reservedNodeCount_ == nullptr && this->reservedNodeSize_ == nullptr && this->resourceGroupId_ == nullptr && this->secondaryVSwitchId_ == nullptr && this->secondaryZoneId_ == nullptr
+        && this->storageResource_ == nullptr && this->supportedFeatures_ == nullptr && this->tags_ == nullptr && this->taskInfo_ == nullptr && this->userENIStatus_ == nullptr
+        && this->VPCCloudInstanceId_ == nullptr && this->VPCId_ == nullptr && this->vSwitchId_ == nullptr && this->zoneId_ == nullptr; };
         // category Field Functions 
         bool hasCategory() const { return this->category_ != nullptr;};
         void deleteCategory() { this->category_ = nullptr;};
@@ -671,6 +676,13 @@ namespace Models
         inline DBCluster& setMaintainTime(string maintainTime) { DARABONBA_PTR_SET_VALUE(maintainTime_, maintainTime) };
 
 
+        // mcpAccessEnabled Field Functions 
+        bool hasMcpAccessEnabled() const { return this->mcpAccessEnabled_ != nullptr;};
+        void deleteMcpAccessEnabled() { this->mcpAccessEnabled_ = nullptr;};
+        inline bool getMcpAccessEnabled() const { DARABONBA_PTR_GET_DEFAULT(mcpAccessEnabled_, false) };
+        inline DBCluster& setMcpAccessEnabled(bool mcpAccessEnabled) { DARABONBA_PTR_SET_VALUE(mcpAccessEnabled_, mcpAccessEnabled) };
+
+
         // mode Field Functions 
         bool hasMode() const { return this->mode_ != nullptr;};
         void deleteMode() { this->mode_ = nullptr;};
@@ -762,6 +774,15 @@ namespace Models
         inline DBCluster& setStorageResource(string storageResource) { DARABONBA_PTR_SET_VALUE(storageResource_, storageResource) };
 
 
+        // supportedFeatures Field Functions 
+        bool hasSupportedFeatures() const { return this->supportedFeatures_ != nullptr;};
+        void deleteSupportedFeatures() { this->supportedFeatures_ = nullptr;};
+        inline const map<string, string> & getSupportedFeatures() const { DARABONBA_PTR_GET_CONST(supportedFeatures_, map<string, string>) };
+        inline map<string, string> getSupportedFeatures() { DARABONBA_PTR_GET(supportedFeatures_, map<string, string>) };
+        inline DBCluster& setSupportedFeatures(const map<string, string> & supportedFeatures) { DARABONBA_PTR_SET_VALUE(supportedFeatures_, supportedFeatures) };
+        inline DBCluster& setSupportedFeatures(map<string, string> && supportedFeatures) { DARABONBA_PTR_SET_RVALUE(supportedFeatures_, supportedFeatures) };
+
+
         // tags Field Functions 
         bool hasTags() const { return this->tags_ != nullptr;};
         void deleteTags() { this->tags_ = nullptr;};
@@ -849,6 +870,8 @@ namespace Models
         shared_ptr<string> lockMode_ {};
         shared_ptr<string> lockReason_ {};
         shared_ptr<string> maintainTime_ {};
+        // 部署在 ASI 上的普通实例返回 MCP 访问开关。true 表示已开启，false 表示已关闭。
+        shared_ptr<bool> mcpAccessEnabled_ {};
         shared_ptr<string> mode_ {};
         shared_ptr<string> payType_ {};
         shared_ptr<int32_t> port_ {};
@@ -862,6 +885,8 @@ namespace Models
         shared_ptr<string> secondaryVSwitchId_ {};
         shared_ptr<string> secondaryZoneId_ {};
         shared_ptr<string> storageResource_ {};
+        // 实例支持的功能。McpAccess 与 AutoMC、ClickhouseEngine 取值格式相同。true 表示该普通实例部署在 ASI 上，支持 MCP；false 表示不支持。当前开关状态见 McpAccessEnabled。
+        shared_ptr<map<string, string>> supportedFeatures_ {};
         shared_ptr<DBCluster::Tags> tags_ {};
         shared_ptr<DBCluster::TaskInfo> taskInfo_ {};
         shared_ptr<bool> userENIStatus_ {};

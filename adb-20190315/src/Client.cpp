@@ -2,11 +2,13 @@
 #include <alibabacloud/Adb20190315.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using namespace AlibabaCloud::Adb20190315::Models;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
@@ -17,6 +19,9 @@ namespace Adb20190315
 {
 
 AlibabaCloud::Adb20190315::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "adb";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   this->_endpointMap = json({
     {"cn-qingdao" , "adb.aliyuncs.com"},
@@ -82,7 +87,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Applies for a public endpoint for an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+ * @summary Applies for a public endpoint for a Data Warehouse Edition cluster.
  *
  * @param request AllocateClusterPublicConnectionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -133,7 +138,7 @@ AllocateClusterPublicConnectionResponse Client::allocateClusterPublicConnectionW
 }
 
 /**
- * @summary Applies for a public endpoint for an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+ * @summary Applies for a public endpoint for a Data Warehouse Edition cluster.
  *
  * @param request AllocateClusterPublicConnectionRequest
  * @return AllocateClusterPublicConnectionResponse
@@ -144,7 +149,7 @@ AllocateClusterPublicConnectionResponse Client::allocateClusterPublicConnection(
 }
 
 /**
- * @summary Applies an optimization suggestion.
+ * @summary Invokes the ApplyAdviceById operation to apply optimization suggestions.
  *
  * @param request ApplyAdviceByIdRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -195,7 +200,7 @@ ApplyAdviceByIdResponse Client::applyAdviceByIdWithOptions(const ApplyAdviceById
 }
 
 /**
- * @summary Applies an optimization suggestion.
+ * @summary Invokes the ApplyAdviceById operation to apply optimization suggestions.
  *
  * @param request ApplyAdviceByIdRequest
  * @return ApplyAdviceByIdResponse
@@ -206,9 +211,10 @@ ApplyAdviceByIdResponse Client::applyAdviceById(const ApplyAdviceByIdRequest &re
 }
 
 /**
- * @summary 打通用户ENI
+ * @summary Creates elastic network interfaces (ENIs), a type of virtual network interface controller (NIC), for a Data Warehouse Edition cluster to create a VPC network connection and enable network access from ADB nodes to the user VPC.
  *
- * @description You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition.
+ * @description ### Usage notes
+ * This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version).
  *
  * @param request AttachUserENIRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -255,9 +261,10 @@ AttachUserENIResponse Client::attachUserENIWithOptions(const AttachUserENIReques
 }
 
 /**
- * @summary 打通用户ENI
+ * @summary Creates elastic network interfaces (ENIs), a type of virtual network interface controller (NIC), for a Data Warehouse Edition cluster to create a VPC network connection and enable network access from ADB nodes to the user VPC.
  *
- * @description You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition.
+ * @description ### Usage notes
+ * This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version).
  *
  * @param request AttachUserENIRequest
  * @return AttachUserENIResponse
@@ -268,7 +275,7 @@ AttachUserENIResponse Client::attachUserENI(const AttachUserENIRequest &request)
 }
 
 /**
- * @summary Applies multiple optimization suggestions at a time.
+ * @summary Applies multiple optimization suggestions in batches.
  *
  * @param request BatchApplyAdviceByIdListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -319,7 +326,7 @@ BatchApplyAdviceByIdListResponse Client::batchApplyAdviceByIdListWithOptions(con
 }
 
 /**
- * @summary Applies multiple optimization suggestions at a time.
+ * @summary Applies multiple optimization suggestions in batches.
  *
  * @param request BatchApplyAdviceByIdListRequest
  * @return BatchApplyAdviceByIdListResponse
@@ -330,11 +337,11 @@ BatchApplyAdviceByIdListResponse Client::batchApplyAdviceByIdList(const BatchApp
 }
 
 /**
- * @summary Associates a resource group of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster with a database account.
+ * @summary Binds a database account to a resource group in a Data Warehouse Edition cluster.
  *
- * @description ## Precautions
- * *   This operation is applicable only for elastic clusters of 32 cores or more.
- * *   The default resource group USER_DEFAULT cannot be associated with a database account.
+ * @description ### Precautions
+ * - This operation is applicable only to elastic mode Cluster Edition (new version) clusters with 32 or more cores.
+ * - The default resource group USER_DEFAULT does not support binding database accounts.
  *
  * @param request BindDBResourceGroupWithUserRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -393,11 +400,11 @@ BindDBResourceGroupWithUserResponse Client::bindDBResourceGroupWithUserWithOptio
 }
 
 /**
- * @summary Associates a resource group of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster with a database account.
+ * @summary Binds a database account to a resource group in a Data Warehouse Edition cluster.
  *
- * @description ## Precautions
- * *   This operation is applicable only for elastic clusters of 32 cores or more.
- * *   The default resource group USER_DEFAULT cannot be associated with a database account.
+ * @description ### Precautions
+ * - This operation is applicable only to elastic mode Cluster Edition (new version) clusters with 32 or more cores.
+ * - The default resource group USER_DEFAULT does not support binding database accounts.
  *
  * @param request BindDBResourceGroupWithUserRequest
  * @return BindDBResourceGroupWithUserResponse
@@ -408,10 +415,11 @@ BindDBResourceGroupWithUserResponse Client::bindDBResourceGroupWithUser(const Bi
 }
 
 /**
- * @summary Associates a resource group with a database account. You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition clusters in elastic mode for Cluster Edition.
+ * @summary Binds a resource group to a database user.
  *
- * @description *   This operation is available only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition that have 32 cores or more.
- * *   The default resource group USER_DEFAULT cannot be associated with a database account.
+ * @description ### Precautions
+ * - This operation is applicable only to Elastic mode Cluster Edition (new version) clusters with 32 or more cores.
+ * - The default resource group USER_DEFAULT does not support binding database accounts.
  *
  * @param request BindDBResourcePoolWithUserRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -470,10 +478,11 @@ BindDBResourcePoolWithUserResponse Client::bindDBResourcePoolWithUserWithOptions
 }
 
 /**
- * @summary Associates a resource group with a database account. You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition clusters in elastic mode for Cluster Edition.
+ * @summary Binds a resource group to a database user.
  *
- * @description *   This operation is available only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition that have 32 cores or more.
- * *   The default resource group USER_DEFAULT cannot be associated with a database account.
+ * @description ### Precautions
+ * - This operation is applicable only to Elastic mode Cluster Edition (new version) clusters with 32 or more cores.
+ * - The default resource group USER_DEFAULT does not support binding database accounts.
  *
  * @param request BindDBResourcePoolWithUserRequest
  * @return BindDBResourcePoolWithUserResponse
@@ -484,7 +493,7 @@ BindDBResourcePoolWithUserResponse Client::bindDBResourcePoolWithUser(const Bind
 }
 
 /**
- * @summary Cancels O\\\\\\&M events.
+ * @summary Cancels O&M events.
  *
  * @param request CancelActiveOperationTasksRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -539,7 +548,7 @@ CancelActiveOperationTasksResponse Client::cancelActiveOperationTasksWithOptions
 }
 
 /**
- * @summary Cancels O\\\\\\&M events.
+ * @summary Cancels O&M events.
  *
  * @param request CancelActiveOperationTasksRequest
  * @return CancelActiveOperationTasksResponse
@@ -550,7 +559,7 @@ CancelActiveOperationTasksResponse Client::cancelActiveOperationTasks(const Canc
 }
 
 /**
- * @summary Checks whether a service-linked role is created.
+ * @summary Checks whether the service-linked role has been created.
  *
  * @param request CheckServiceLinkedRoleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -601,7 +610,7 @@ CheckServiceLinkedRoleResponse Client::checkServiceLinkedRoleWithOptions(const C
 }
 
 /**
- * @summary Checks whether a service-linked role is created.
+ * @summary Checks whether the service-linked role has been created.
  *
  * @param request CheckServiceLinkedRoleRequest
  * @return CheckServiceLinkedRoleResponse
@@ -612,7 +621,7 @@ CheckServiceLinkedRoleResponse Client::checkServiceLinkedRole(const CheckService
 }
 
 /**
- * @summary Creates a database account for an AnalyticDB for MySQL cluster.
+ * @summary Creates an account.
  *
  * @param tmpReq CreateAccountRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -685,7 +694,7 @@ CreateAccountResponse Client::createAccountWithOptions(const CreateAccountReques
 }
 
 /**
- * @summary Creates a database account for an AnalyticDB for MySQL cluster.
+ * @summary Creates an account.
  *
  * @param request CreateAccountRequest
  * @return CreateAccountResponse
@@ -696,9 +705,11 @@ CreateAccountResponse Client::createAccount(const CreateAccountRequest &request)
 }
 
 /**
- * @summary Creates an AnalyticDB for MySQL Data Warehouse Edition cluster.
+ * @summary Creates a Data Warehouse Edition cluster.
  *
- * @description After you create a cluster, you are billed for the cluster specifications that you select. For more information about the billable items and pricing for Data Warehouse Edition  clusters, see [Billable items of Data Warehouse Edition](https://help.aliyun.com/document_detail/303131.html) and [Pricing for Data Warehouse Edition](https://help.aliyun.com/document_detail/135229.html).
+ * @description ### Precautions
+ * - After a cluster is created, you are billed based on the cluster specifications that you selected. For more information about the billable items and pricing of Data Warehouse Edition clusters, see [Billable items of Data Warehouse Edition](https://help.aliyun.com/document_detail/303131.html) and [Pricing of Data Warehouse Edition](https://help.aliyun.com/document_detail/135229.html).
+ * - <props="china">Data Warehouse Edition is no longer available for new purchases. You can purchase Enterprise Edition or Basic Edition. Enterprise Edition, Basic Edition, and Data Lakehouse Edition share the same features. For more information, see [Product editions](https://help.aliyun.com/document_detail/205001.html).
  *
  * @param request CreateDBClusterRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -861,9 +872,11 @@ CreateDBClusterResponse Client::createDBClusterWithOptions(const CreateDBCluster
 }
 
 /**
- * @summary Creates an AnalyticDB for MySQL Data Warehouse Edition cluster.
+ * @summary Creates a Data Warehouse Edition cluster.
  *
- * @description After you create a cluster, you are billed for the cluster specifications that you select. For more information about the billable items and pricing for Data Warehouse Edition  clusters, see [Billable items of Data Warehouse Edition](https://help.aliyun.com/document_detail/303131.html) and [Pricing for Data Warehouse Edition](https://help.aliyun.com/document_detail/135229.html).
+ * @description ### Precautions
+ * - After a cluster is created, you are billed based on the cluster specifications that you selected. For more information about the billable items and pricing of Data Warehouse Edition clusters, see [Billable items of Data Warehouse Edition](https://help.aliyun.com/document_detail/303131.html) and [Pricing of Data Warehouse Edition](https://help.aliyun.com/document_detail/135229.html).
+ * - <props="china">Data Warehouse Edition is no longer available for new purchases. You can purchase Enterprise Edition or Basic Edition. Enterprise Edition, Basic Edition, and Data Lakehouse Edition share the same features. For more information, see [Product editions](https://help.aliyun.com/document_detail/205001.html).
  *
  * @param request CreateDBClusterRequest
  * @return CreateDBClusterResponse
@@ -874,13 +887,13 @@ CreateDBClusterResponse Client::createDBCluster(const CreateDBClusterRequest &re
 }
 
 /**
- * @summary Creates a resource group for an AnalyticDB for MySQL cluster.
+ * @summary Creates a resource group for a cluster.
  *
- * @description This operation is suitable for the following editions:
- * *   **Enterprise Edition**.
- * *   **Basic Edition**.
- * *   **Data Lakehouse Edition**.
- * *   **Data Warehouse Edition in elastic mode**: 32 cores and 128 GB or more.
+ * @description Applicable editions:
+ * - **Enterprise Edition**.
+ * - **Basic Edition**.
+ * - **Data Lakehouse Edition**.
+ * - **Data Warehouse Edition in elastic mode**: The specifications must be at least 32 cores and 128 GB.
  *
  * @param tmpReq CreateDBResourceGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -981,13 +994,13 @@ CreateDBResourceGroupResponse Client::createDBResourceGroupWithOptions(const Cre
 }
 
 /**
- * @summary Creates a resource group for an AnalyticDB for MySQL cluster.
+ * @summary Creates a resource group for a cluster.
  *
- * @description This operation is suitable for the following editions:
- * *   **Enterprise Edition**.
- * *   **Basic Edition**.
- * *   **Data Lakehouse Edition**.
- * *   **Data Warehouse Edition in elastic mode**: 32 cores and 128 GB or more.
+ * @description Applicable editions:
+ * - **Enterprise Edition**.
+ * - **Basic Edition**.
+ * - **Data Lakehouse Edition**.
+ * - **Data Warehouse Edition in elastic mode**: The specifications must be at least 32 cores and 128 GB.
  *
  * @param request CreateDBResourceGroupRequest
  * @return CreateDBResourceGroupResponse
@@ -998,9 +1011,10 @@ CreateDBResourceGroupResponse Client::createDBResourceGroup(const CreateDBResour
 }
 
 /**
- * @summary 创建资源组
+ * @summary Creates a resource group. This operation is applicable only to AnalyticDB for MySQL Elastic Mode Cluster Edition (New Version) clusters.
  *
- * @description This operation is applicable only for elastic clusters of 32 cores or more.
+ * @description ### Precautions
+ * This operation is applicable only to Elastic Mode Cluster Edition (New Version) clusters with 32 or more cores.
  *
  * @param request CreateDBResourcePoolRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1059,9 +1073,10 @@ CreateDBResourcePoolResponse Client::createDBResourcePoolWithOptions(const Creat
 }
 
 /**
- * @summary 创建资源组
+ * @summary Creates a resource group. This operation is applicable only to AnalyticDB for MySQL Elastic Mode Cluster Edition (New Version) clusters.
  *
- * @description This operation is applicable only for elastic clusters of 32 cores or more.
+ * @description ### Precautions
+ * This operation is applicable only to Elastic Mode Cluster Edition (New Version) clusters with 32 or more cores.
  *
  * @param request CreateDBResourcePoolRequest
  * @return CreateDBResourcePoolResponse
@@ -1072,10 +1087,10 @@ CreateDBResourcePoolResponse Client::createDBResourcePool(const CreateDBResource
 }
 
 /**
- * @summary Creates a scheduled scaling plan. This operation can be used only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition.
+ * @summary Creates a time-based elastic plan. This operation applies only to Data Warehouse Edition clusters in elastic mode (new version).
  *
- * @description ###
- * You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition that have 32 cores or more.
+ * @description ### Usage notes
+ * This operation applies only to Data Warehouse Edition clusters in elastic mode (new version) with 32 or more cores.
  *
  * @param request CreateElasticPlanRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1170,10 +1185,10 @@ CreateElasticPlanResponse Client::createElasticPlanWithOptions(const CreateElast
 }
 
 /**
- * @summary Creates a scheduled scaling plan. This operation can be used only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition.
+ * @summary Creates a time-based elastic plan. This operation applies only to Data Warehouse Edition clusters in elastic mode (new version).
  *
- * @description ###
- * You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition that have 32 cores or more.
+ * @description ### Usage notes
+ * This operation applies only to Data Warehouse Edition clusters in elastic mode (new version) with 32 or more cores.
  *
  * @param request CreateElasticPlanRequest
  * @return CreateElasticPlanResponse
@@ -1246,7 +1261,7 @@ CreateServiceLinkedRoleResponse Client::createServiceLinkedRole(const CreateServ
 }
 
 /**
- * @summary 删除高权限帐号
+ * @summary Deletes a database account.
  *
  * @param request DeleteAccountRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1301,7 +1316,7 @@ DeleteAccountResponse Client::deleteAccountWithOptions(const DeleteAccountReques
 }
 
 /**
- * @summary 删除高权限帐号
+ * @summary Deletes a database account.
  *
  * @param request DeleteAccountRequest
  * @return DeleteAccountResponse
@@ -1358,11 +1373,11 @@ DeleteBackupsResponse Client::deleteBackups(const DeleteBackupsRequest &request)
 }
 
 /**
- * @summary Deletes an AnalyticDB for MySQL cluster.
+ * @summary Deletes a Data Warehouse Edition cluster.
  *
- * @description *   You cannot delete subscription clusters by calling API operations. After expiration, subscription clusters are automatically released. If you no longer need a cluster, you can unsubscribe from the cluster in the Expenses and Costs console. For information about cluster refunds, see [Refund policy](https://help.aliyun.com/document_detail/471477.html).
- * *   After you delete a cluster, resources of the cluster are immediately released, and data of the cluster is no longer retained and cannot be restored. Proceed with caution.
- * *   The cluster that you want to delete must be in the Running state.
+ * @description - Subscription clusters cannot be deleted by calling the API operation and are automatically released upon expiration. If you confirm that a cluster is no longer needed, you can apply for an unsubscription on the Expenses and Costs page. For more information about cluster refunds, see [Refund policy](https://help.aliyun.com/document_detail/471477.html).
+ * - After a cluster is deleted, its resources are immediately released. Data is not retained and cannot be recovered. Proceed with caution.
+ * - The cluster must be in the Running state.
  *
  * @param request DeleteDBClusterRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1409,11 +1424,11 @@ DeleteDBClusterResponse Client::deleteDBClusterWithOptions(const DeleteDBCluster
 }
 
 /**
- * @summary Deletes an AnalyticDB for MySQL cluster.
+ * @summary Deletes a Data Warehouse Edition cluster.
  *
- * @description *   You cannot delete subscription clusters by calling API operations. After expiration, subscription clusters are automatically released. If you no longer need a cluster, you can unsubscribe from the cluster in the Expenses and Costs console. For information about cluster refunds, see [Refund policy](https://help.aliyun.com/document_detail/471477.html).
- * *   After you delete a cluster, resources of the cluster are immediately released, and data of the cluster is no longer retained and cannot be restored. Proceed with caution.
- * *   The cluster that you want to delete must be in the Running state.
+ * @description - Subscription clusters cannot be deleted by calling the API operation and are automatically released upon expiration. If you confirm that a cluster is no longer needed, you can apply for an unsubscription on the Expenses and Costs page. For more information about cluster refunds, see [Refund policy](https://help.aliyun.com/document_detail/471477.html).
+ * - After a cluster is deleted, its resources are immediately released. Data is not retained and cannot be recovered. Proceed with caution.
+ * - The cluster must be in the Running state.
  *
  * @param request DeleteDBClusterRequest
  * @return DeleteDBClusterResponse
@@ -1626,7 +1641,7 @@ DeleteElasticPlanResponse Client::deleteElasticPlan(const DeleteElasticPlanReque
 }
 
 /**
- * @summary Queries abnormal SQL patterns within a time range.
+ * @summary Detects patterns with abnormal execution metrics within a specified time range.
  *
  * @param request DescribeAbnormalPatternDetectionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1689,7 +1704,7 @@ DescribeAbnormalPatternDetectionResponse Client::describeAbnormalPatternDetectio
 }
 
 /**
- * @summary Queries abnormal SQL patterns within a time range.
+ * @summary Detects patterns with abnormal execution metrics within a specified time range.
  *
  * @param request DescribeAbnormalPatternDetectionRequest
  * @return DescribeAbnormalPatternDetectionResponse
@@ -1700,7 +1715,7 @@ DescribeAbnormalPatternDetectionResponse Client::describeAbnormalPatternDetectio
 }
 
 /**
- * @summary Queries a list of database accounts for an AnalyticDB for MySQL cluster.
+ * @summary Describes the database accounts of an AnalyticDB for MySQL cluster.
  *
  * @param request DescribeAccountsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1759,7 +1774,7 @@ DescribeAccountsResponse Client::describeAccountsWithOptions(const DescribeAccou
 }
 
 /**
- * @summary Queries a list of database accounts for an AnalyticDB for MySQL cluster.
+ * @summary Describes the database accounts of an AnalyticDB for MySQL cluster.
  *
  * @param request DescribeAccountsRequest
  * @return DescribeAccountsResponse
@@ -1770,7 +1785,7 @@ DescribeAccountsResponse Client::describeAccounts(const DescribeAccountsRequest 
 }
 
 /**
- * @summary Queries the configuration information about O\\\\\\&M tasks.
+ * @summary Queries proactive O&M configurations.
  *
  * @param request DescribeActiveOperationMaintainConfRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1829,7 +1844,7 @@ DescribeActiveOperationMaintainConfResponse Client::describeActiveOperationMaint
 }
 
 /**
- * @summary Queries the configuration information about O\\\\\\&M tasks.
+ * @summary Queries proactive O&M configurations.
  *
  * @param request DescribeActiveOperationMaintainConfRequest
  * @return DescribeActiveOperationMaintainConfResponse
@@ -1840,7 +1855,7 @@ DescribeActiveOperationMaintainConfResponse Client::describeActiveOperationMaint
 }
 
 /**
- * @summary Queries the information about O\\&M tasks.
+ * @summary Retrieves O&M events.
  *
  * @param request DescribeActiveOperationTasksRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1935,7 +1950,7 @@ DescribeActiveOperationTasksResponse Client::describeActiveOperationTasksWithOpt
 }
 
 /**
- * @summary Queries the information about O\\&M tasks.
+ * @summary Retrieves O&M events.
  *
  * @param request DescribeActiveOperationTasksRequest
  * @return DescribeActiveOperationTasksResponse
@@ -1946,7 +1961,7 @@ DescribeActiveOperationTasksResponse Client::describeActiveOperationTasks(const 
 }
 
 /**
- * @summary Queries whether the suggestion feature is enabled for an AnalyticDB for MySQL cluster.
+ * @summary Queries whether the advice service is enabled.
  *
  * @param request DescribeAdviceServiceEnabledRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1981,7 +1996,7 @@ DescribeAdviceServiceEnabledResponse Client::describeAdviceServiceEnabledWithOpt
 }
 
 /**
- * @summary Queries whether the suggestion feature is enabled for an AnalyticDB for MySQL cluster.
+ * @summary Queries whether the advice service is enabled.
  *
  * @param request DescribeAdviceServiceEnabledRequest
  * @return DescribeAdviceServiceEnabledResponse
@@ -2050,7 +2065,7 @@ DescribeAllAccountsResponse Client::describeAllAccounts(const DescribeAllAccount
 }
 
 /**
- * @summary Queries a list of databases, tables, and columns in a cluster.
+ * @summary Enumerates all databases, tables, and columns in a specified cluster.
  *
  * @param request DescribeAllDataSourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2105,7 +2120,7 @@ DescribeAllDataSourceResponse Client::describeAllDataSourceWithOptions(const Des
 }
 
 /**
- * @summary Queries a list of databases, tables, and columns in a cluster.
+ * @summary Enumerates all databases, tables, and columns in a specified cluster.
  *
  * @param request DescribeAllDataSourceRequest
  * @return DescribeAllDataSourceResponse
@@ -2116,7 +2131,7 @@ DescribeAllDataSourceResponse Client::describeAllDataSource(const DescribeAllDat
 }
 
 /**
- * @summary Queries the applied optimization suggestions for an AnalyticDB for MySQL cluster.
+ * @summary Queries the applied optimization suggestions.
  *
  * @param request DescribeAppliedAdvicesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2187,7 +2202,7 @@ DescribeAppliedAdvicesResponse Client::describeAppliedAdvicesWithOptions(const D
 }
 
 /**
- * @summary Queries the applied optimization suggestions for an AnalyticDB for MySQL cluster.
+ * @summary Queries the applied optimization suggestions.
  *
  * @param request DescribeAppliedAdvicesRequest
  * @return DescribeAppliedAdvicesResponse
@@ -2198,7 +2213,7 @@ DescribeAppliedAdvicesResponse Client::describeAppliedAdvices(const DescribeAppl
 }
 
 /**
- * @summary Queries the SQL audit settings of an AnalyticDB for MySQL cluster.
+ * @summary Queries the audit log settings of a cluster.
  *
  * @param request DescribeAuditLogConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2249,7 +2264,7 @@ DescribeAuditLogConfigResponse Client::describeAuditLogConfigWithOptions(const D
 }
 
 /**
- * @summary Queries the SQL audit settings of an AnalyticDB for MySQL cluster.
+ * @summary Queries the audit log settings of a cluster.
  *
  * @param request DescribeAuditLogConfigRequest
  * @return DescribeAuditLogConfigResponse
@@ -2260,10 +2275,10 @@ DescribeAuditLogConfigResponse Client::describeAuditLogConfig(const DescribeAudi
 }
 
 /**
- * @summary Queries the SQL audit logs of an AnalyticDB for MySQL cluster.
+ * @summary Queries the SQL audit logs of a Data Warehouse Edition cluster.
  *
- * @description Before you call the DescribeAuditLogRecords operation to query the SQL audit logs of an AnalyticDB for MySQL cluster, you must enable SQL audit for the cluster. You can call the [DescribeAuditLogConfig](https://help.aliyun.com/document_detail/190628.html) operation to query the status of SQL audit. If SQL audit is disabled, you can call the [ModifyAuditLogConfig](https://help.aliyun.com/document_detail/190629.html) operation to enable SQL audit.
- * SQL audit logs can be queried only when SQL audit is enabled. Only SQL audit logs within the last 30 days can be queried. If SQL audit was disabled and re-enabled, only SQL audit logs from the time when SQL audit was re-enabled can be queried. The following operations are not recorded in SQL audit logs: **INSERT INTO VALUES**, **REPLACE INTO VALUES**, and **UPSERT INTO VALUES**.
+ * @description Before invoking this operation to view the SQL audit logs of an AnalyticDB for MySQL cluster, enable SQL audit. You can invoke the [DescribeAuditLogConfig](https://help.aliyun.com/document_detail/190628.html) operation to query the enabling status of SQL audit. If SQL audit is not enabled, invoke the [ModifyAuditLogConfig](https://help.aliyun.com/document_detail/190629.html) operation to enable it.
+ * SQL audit logs can be queried only when SQL audit is enabled, and only logs within the last 30 days are supported. If you shutdown SQL audit midway and then re-enable it, only the logs generated after it is re-enabled can be queried. SQL audit logs do not record **INSERT INTO VALUES**, **REPLACE INTO VALUES**, and **UPSERT INTO VALUES** operations.
  *
  * @param request DescribeAuditLogRecordsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2310,6 +2325,10 @@ DescribeAuditLogRecordsResponse Client::describeAuditLogRecordsWithOptions(const
 
   if (!!request.hasPageSize()) {
     query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasProcessId()) {
+    query["ProcessId"] = request.getProcessId();
   }
 
   if (!!request.hasQueryKeyword()) {
@@ -2362,10 +2381,10 @@ DescribeAuditLogRecordsResponse Client::describeAuditLogRecordsWithOptions(const
 }
 
 /**
- * @summary Queries the SQL audit logs of an AnalyticDB for MySQL cluster.
+ * @summary Queries the SQL audit logs of a Data Warehouse Edition cluster.
  *
- * @description Before you call the DescribeAuditLogRecords operation to query the SQL audit logs of an AnalyticDB for MySQL cluster, you must enable SQL audit for the cluster. You can call the [DescribeAuditLogConfig](https://help.aliyun.com/document_detail/190628.html) operation to query the status of SQL audit. If SQL audit is disabled, you can call the [ModifyAuditLogConfig](https://help.aliyun.com/document_detail/190629.html) operation to enable SQL audit.
- * SQL audit logs can be queried only when SQL audit is enabled. Only SQL audit logs within the last 30 days can be queried. If SQL audit was disabled and re-enabled, only SQL audit logs from the time when SQL audit was re-enabled can be queried. The following operations are not recorded in SQL audit logs: **INSERT INTO VALUES**, **REPLACE INTO VALUES**, and **UPSERT INTO VALUES**.
+ * @description Before invoking this operation to view the SQL audit logs of an AnalyticDB for MySQL cluster, enable SQL audit. You can invoke the [DescribeAuditLogConfig](https://help.aliyun.com/document_detail/190628.html) operation to query the enabling status of SQL audit. If SQL audit is not enabled, invoke the [ModifyAuditLogConfig](https://help.aliyun.com/document_detail/190629.html) operation to enable it.
+ * SQL audit logs can be queried only when SQL audit is enabled, and only logs within the last 30 days are supported. If you shutdown SQL audit midway and then re-enable it, only the logs generated after it is re-enabled can be queried. SQL audit logs do not record **INSERT INTO VALUES**, **REPLACE INTO VALUES**, and **UPSERT INTO VALUES** operations.
  *
  * @param request DescribeAuditLogRecordsRequest
  * @return DescribeAuditLogRecordsResponse
@@ -2450,7 +2469,7 @@ DescribeAutoRenewAttributeResponse Client::describeAutoRenewAttribute(const Desc
 }
 
 /**
- * @summary Queries the available suggestions for cluster optimization.
+ * @summary Queries available optimization suggestions.
  *
  * @param request DescribeAvailableAdvicesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2517,7 +2536,7 @@ DescribeAvailableAdvicesResponse Client::describeAvailableAdvicesWithOptions(con
 }
 
 /**
- * @summary Queries the available suggestions for cluster optimization.
+ * @summary Queries available optimization suggestions.
  *
  * @param request DescribeAvailableAdvicesRequest
  * @return DescribeAvailableAdvicesResponse
@@ -2528,7 +2547,7 @@ DescribeAvailableAdvicesResponse Client::describeAvailableAdvices(const Describe
 }
 
 /**
- * @summary Queries the resources of clusters within zones of a region.
+ * @summary Queries the resources available in a specified zone.
  *
  * @param request DescribeAvailableResourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2591,7 +2610,7 @@ DescribeAvailableResourceResponse Client::describeAvailableResourceWithOptions(c
 }
 
 /**
- * @summary Queries the resources of clusters within zones of a region.
+ * @summary Queries the resources available in a specified zone.
  *
  * @param request DescribeAvailableResourceRequest
  * @return DescribeAvailableResourceResponse
@@ -2660,7 +2679,7 @@ DescribeBackupPolicyResponse Client::describeBackupPolicy(const DescribeBackupPo
 }
 
 /**
- * @summary Queries a list of backup sets for an AnalyticDB for MySQL cluster.
+ * @summary Queries the backup list of a cluster.
  *
  * @param request DescribeBackupsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2739,7 +2758,7 @@ DescribeBackupsResponse Client::describeBackupsWithOptions(const DescribeBackups
 }
 
 /**
- * @summary Queries a list of backup sets for an AnalyticDB for MySQL cluster.
+ * @summary Queries the backup list of a cluster.
  *
  * @param request DescribeBackupsRequest
  * @return DescribeBackupsResponse
@@ -2750,7 +2769,7 @@ DescribeBackupsResponse Client::describeBackups(const DescribeBackupsRequest &re
 }
 
 /**
- * @summary Queries the bad SQL statements that affect cluster stability within a time range.
+ * @summary Queries bad SQL statements that affect instance stability within a specified time range.
  *
  * @param request DescribeBadSqlDetectionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2813,7 +2832,7 @@ DescribeBadSqlDetectionResponse Client::describeBadSqlDetectionWithOptions(const
 }
 
 /**
- * @summary Queries the bad SQL statements that affect cluster stability within a time range.
+ * @summary Queries bad SQL statements that affect instance stability within a specified time range.
  *
  * @param request DescribeBadSqlDetectionRequest
  * @return DescribeBadSqlDetectionResponse
@@ -2824,7 +2843,7 @@ DescribeBadSqlDetectionResponse Client::describeBadSqlDetection(const DescribeBa
 }
 
 /**
- * @summary Queries a list of columns in a table within an AnalyticDB for MySQL cluster.
+ * @summary Enumerates the columns of a specified table in an instance.
  *
  * @param request DescribeColumnsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2879,7 +2898,7 @@ DescribeColumnsResponse Client::describeColumnsWithOptions(const DescribeColumns
 }
 
 /**
- * @summary Queries a list of columns in a table within an AnalyticDB for MySQL cluster.
+ * @summary Enumerates the columns of a specified table in an instance.
  *
  * @param request DescribeColumnsRequest
  * @return DescribeColumnsResponse
@@ -2964,7 +2983,7 @@ DescribeComputeResourceResponse Client::describeComputeResource(const DescribeCo
 }
 
 /**
- * @summary Queries the current number of connections to an AnalyticDB for MySQL cluster.
+ * @summary Returns the current number of connections to the specified AnalyticDB for MySQL cluster.
  *
  * @param request DescribeConnectionCountRecordsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3015,7 +3034,7 @@ DescribeConnectionCountRecordsResponse Client::describeConnectionCountRecordsWit
 }
 
 /**
- * @summary Queries the current number of connections to an AnalyticDB for MySQL cluster.
+ * @summary Returns the current number of connections to the specified AnalyticDB for MySQL cluster.
  *
  * @param request DescribeConnectionCountRecordsRequest
  * @return DescribeConnectionCountRecordsResponse
@@ -3026,7 +3045,7 @@ DescribeConnectionCountRecordsResponse Client::describeConnectionCountRecords(co
 }
 
 /**
- * @summary Queries the diagnostic results of the access layer.
+ * @summary Retrieves the access layer diagnostic results.
  *
  * @param request DescribeControllerDetectionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3089,7 +3108,7 @@ DescribeControllerDetectionResponse Client::describeControllerDetectionWithOptio
 }
 
 /**
- * @summary Queries the diagnostic results of the access layer.
+ * @summary Retrieves the access layer diagnostic results.
  *
  * @param request DescribeControllerDetectionRequest
  * @return DescribeControllerDetectionResponse
@@ -3100,7 +3119,7 @@ DescribeControllerDetectionResponse Client::describeControllerDetection(const De
 }
 
 /**
- * @summary Queries a list of IP address whitelists for an AnalyticDB for MySQL cluster.
+ * @summary Queries the IP address whitelists of a cluster.
  *
  * @param request DescribeDBClusterAccessWhiteListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3151,7 +3170,7 @@ DescribeDBClusterAccessWhiteListResponse Client::describeDBClusterAccessWhiteLis
 }
 
 /**
- * @summary Queries a list of IP address whitelists for an AnalyticDB for MySQL cluster.
+ * @summary Queries the IP address whitelists of a cluster.
  *
  * @param request DescribeDBClusterAccessWhiteListRequest
  * @return DescribeDBClusterAccessWhiteListResponse
@@ -3162,7 +3181,7 @@ DescribeDBClusterAccessWhiteListResponse Client::describeDBClusterAccessWhiteLis
 }
 
 /**
- * @summary Queries the information about an AnalyticDB for MySQL cluster.
+ * @summary Queries the details of a specified AnalyticDB for MySQL cluster.
  *
  * @param request DescribeDBClusterAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3213,7 +3232,7 @@ DescribeDBClusterAttributeResponse Client::describeDBClusterAttributeWithOptions
 }
 
 /**
- * @summary Queries the information about an AnalyticDB for MySQL cluster.
+ * @summary Queries the details of a specified AnalyticDB for MySQL cluster.
  *
  * @param request DescribeDBClusterAttributeRequest
  * @return DescribeDBClusterAttributeResponse
@@ -3224,7 +3243,7 @@ DescribeDBClusterAttributeResponse Client::describeDBClusterAttribute(const Desc
 }
 
 /**
- * @summary Queries the health status of an AnalyticDB for MySQL Data Warehouse Edition cluster.
+ * @summary Queries the health status of a Data Warehouse Edition cluster.
  *
  * @param request DescribeDBClusterHealthStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3259,7 +3278,7 @@ DescribeDBClusterHealthStatusResponse Client::describeDBClusterHealthStatusWithO
 }
 
 /**
- * @summary Queries the health status of an AnalyticDB for MySQL Data Warehouse Edition cluster.
+ * @summary Queries the health status of a Data Warehouse Edition cluster.
  *
  * @param request DescribeDBClusterHealthStatusRequest
  * @return DescribeDBClusterHealthStatusResponse
@@ -3270,7 +3289,7 @@ DescribeDBClusterHealthStatusResponse Client::describeDBClusterHealthStatus(cons
 }
 
 /**
- * @summary Queries the network information about an AnalyticDB for MySQL cluster.
+ * @summary Call the DescribeDBClusterNetInfo API to retrieve network information about an ADB cluster.
  *
  * @param request DescribeDBClusterNetInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3325,7 +3344,7 @@ DescribeDBClusterNetInfoResponse Client::describeDBClusterNetInfoWithOptions(con
 }
 
 /**
- * @summary Queries the network information about an AnalyticDB for MySQL cluster.
+ * @summary Call the DescribeDBClusterNetInfo API to retrieve network information about an ADB cluster.
  *
  * @param request DescribeDBClusterNetInfoRequest
  * @return DescribeDBClusterNetInfoResponse
@@ -3336,9 +3355,9 @@ DescribeDBClusterNetInfoResponse Client::describeDBClusterNetInfo(const Describe
 }
 
 /**
- * @summary Queries the performance data of an AnalyticDB for MySQL cluster.
+ * @summary Queries the performance data of a specified cluster.
  *
- * @description You can call this operation to query the performance data of a cluster over a time range based on its performance metrics. The data is collected every 30 seconds. This operation allows you to query information about slow queries, such as the SQL query duration, number of scanned rows, and amount of scanned data.
+ * @description Queries the performance monitoring data of a specified cluster within a specific time range based on performance parameters. The collection granularity is 30 seconds. This operation supports querying slow SQL statements and provides monitoring metrics such as SQL query duration, number of scanned rows, and scanned data volume.
  *
  * @param request DescribeDBClusterPerformanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3405,9 +3424,9 @@ DescribeDBClusterPerformanceResponse Client::describeDBClusterPerformanceWithOpt
 }
 
 /**
- * @summary Queries the performance data of an AnalyticDB for MySQL cluster.
+ * @summary Queries the performance data of a specified cluster.
  *
- * @description You can call this operation to query the performance data of a cluster over a time range based on its performance metrics. The data is collected every 30 seconds. This operation allows you to query information about slow queries, such as the SQL query duration, number of scanned rows, and amount of scanned data.
+ * @description Queries the performance monitoring data of a specified cluster within a specific time range based on performance parameters. The collection granularity is 30 seconds. This operation supports querying slow SQL statements and provides monitoring metrics such as SQL query duration, number of scanned rows, and scanned data volume.
  *
  * @param request DescribeDBClusterPerformanceRequest
  * @return DescribeDBClusterPerformanceResponse
@@ -3558,7 +3577,7 @@ DescribeDBClusterSSLResponse Client::describeDBClusterSSL(const DescribeDBCluste
 }
 
 /**
- * @summary Queries the number of shards in an AnalyticDB for MySQL cluster.
+ * @summary Retrieves the number of shards for an instance.
  *
  * @param request DescribeDBClusterShardNumberRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3609,7 +3628,7 @@ DescribeDBClusterShardNumberResponse Client::describeDBClusterShardNumberWithOpt
 }
 
 /**
- * @summary Queries the number of shards in an AnalyticDB for MySQL cluster.
+ * @summary Retrieves the number of shards for an instance.
  *
  * @param request DescribeDBClusterShardNumberRequest
  * @return DescribeDBClusterShardNumberResponse
@@ -3620,7 +3639,7 @@ DescribeDBClusterShardNumberResponse Client::describeDBClusterShardNumber(const 
 }
 
 /**
- * @summary Queries the storage overview information of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster, such as the total data size, hot data size, cold data size, and data growth.
+ * @summary Retrieves the storage overview of an instance, including the total data volume, hot data volume, cold data volume, and data growth.
  *
  * @param request DescribeDBClusterSpaceSummaryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3655,7 +3674,7 @@ DescribeDBClusterSpaceSummaryResponse Client::describeDBClusterSpaceSummaryWithO
 }
 
 /**
- * @summary Queries the storage overview information of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster, such as the total data size, hot data size, cold data size, and data growth.
+ * @summary Retrieves the storage overview of an instance, including the total data volume, hot data volume, cold data volume, and data growth.
  *
  * @param request DescribeDBClusterSpaceSummaryRequest
  * @return DescribeDBClusterSpaceSummaryResponse
@@ -3724,7 +3743,7 @@ DescribeDBClusterStatusResponse Client::describeDBClusterStatus(const DescribeDB
 }
 
 /**
- * @summary Queries a list of AnalyticDB for MySQL clusters within a region.
+ * @summary Queries the list of Data Warehouse Edition clusters.
  *
  * @param request DescribeDBClustersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3807,7 +3826,7 @@ DescribeDBClustersResponse Client::describeDBClustersWithOptions(const DescribeD
 }
 
 /**
- * @summary Queries a list of AnalyticDB for MySQL clusters within a region.
+ * @summary Queries the list of Data Warehouse Edition clusters.
  *
  * @param request DescribeDBClustersRequest
  * @return DescribeDBClustersResponse
@@ -3818,13 +3837,13 @@ DescribeDBClustersResponse Client::describeDBClusters(const DescribeDBClustersRe
 }
 
 /**
- * @summary Queries the information about a resource group for an AnalyticDB for MySQL cluster.
+ * @summary Queries the resource group information of a cluster.
  *
- * @description This operation is suitable for the following editions:
- * *   **Enterprise Edition**.
- * *   **Basic Edition**.
- * *   **Data Lakehouse Edition**.
- * *   **Data Warehouse Edition in elastic mode**: 32 cores and 128 GB or more.
+ * @description Applicable editions:
+ * - **Enterprise Edition**.
+ * - **Basic Edition**.
+ * - **Data Lakehouse Edition**.
+ * - **Data Warehouse Edition in elastic mode**: The specifications must be 32 cores and 128 GB or higher.
  *
  * @param request DescribeDBResourceGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3875,13 +3894,13 @@ DescribeDBResourceGroupResponse Client::describeDBResourceGroupWithOptions(const
 }
 
 /**
- * @summary Queries the information about a resource group for an AnalyticDB for MySQL cluster.
+ * @summary Queries the resource group information of a cluster.
  *
- * @description This operation is suitable for the following editions:
- * *   **Enterprise Edition**.
- * *   **Basic Edition**.
- * *   **Data Lakehouse Edition**.
- * *   **Data Warehouse Edition in elastic mode**: 32 cores and 128 GB or more.
+ * @description Applicable editions:
+ * - **Enterprise Edition**.
+ * - **Basic Edition**.
+ * - **Data Lakehouse Edition**.
+ * - **Data Warehouse Edition in elastic mode**: The specifications must be 32 cores and 128 GB or higher.
  *
  * @param request DescribeDBResourceGroupRequest
  * @return DescribeDBResourceGroupResponse
@@ -3958,7 +3977,7 @@ DescribeDBResourcePoolResponse Client::describeDBResourcePool(const DescribeDBRe
 }
 
 /**
- * @summary Queries the deduplicated statistics of SQL statements that meet a condition of the resource group, database, username, and source IP address in an AnalyticDB for MySQL cluster.
+ * @summary Queries the deduplicated statistics information of SQL statements that match the specified conditional retrieve conditions across dimensions such as resource group, database name, username, and access source address.
  *
  * @param request DescribeDiagnosisDimensionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4009,7 +4028,7 @@ DescribeDiagnosisDimensionsResponse Client::describeDiagnosisDimensionsWithOptio
 }
 
 /**
- * @summary Queries the deduplicated statistics of SQL statements that meet a condition of the resource group, database, username, and source IP address in an AnalyticDB for MySQL cluster.
+ * @summary Queries the deduplicated statistics information of SQL statements that match the specified conditional retrieve conditions across dimensions such as resource group, database name, username, and access source address.
  *
  * @param request DescribeDiagnosisDimensionsRequest
  * @return DescribeDiagnosisDimensionsResponse
@@ -4020,7 +4039,7 @@ DescribeDiagnosisDimensionsResponse Client::describeDiagnosisDimensions(const De
 }
 
 /**
- * @summary Queries the monitoring information about queries within a time range.
+ * @summary Queries the execution start time and end time of queries within a specified time range.
  *
  * @param request DescribeDiagnosisMonitorPerformanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4071,7 +4090,7 @@ DescribeDiagnosisMonitorPerformanceResponse Client::describeDiagnosisMonitorPerf
 }
 
 /**
- * @summary Queries the monitoring information about queries within a time range.
+ * @summary Queries the execution start time and end time of queries within a specified time range.
  *
  * @param request DescribeDiagnosisMonitorPerformanceRequest
  * @return DescribeDiagnosisMonitorPerformanceResponse
@@ -4082,7 +4101,7 @@ DescribeDiagnosisMonitorPerformanceResponse Client::describeDiagnosisMonitorPerf
 }
 
 /**
- * @summary Queries the diagnostic information about SQL statements that meet a condition in an AnalyticDB for MySQL cluster.
+ * @summary Queries the summary information of SQL statements that meet the specified search conditions in the destination AnalyticDB for MySQL cluster.
  *
  * @param request DescribeDiagnosisRecordsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4185,7 +4204,7 @@ DescribeDiagnosisRecordsResponse Client::describeDiagnosisRecordsWithOptions(con
 }
 
 /**
- * @summary Queries the diagnostic information about SQL statements that meet a condition in an AnalyticDB for MySQL cluster.
+ * @summary Queries the summary information of SQL statements that meet the specified search conditions in the destination AnalyticDB for MySQL cluster.
  *
  * @param request DescribeDiagnosisRecordsRequest
  * @return DescribeDiagnosisRecordsResponse
@@ -4196,7 +4215,7 @@ DescribeDiagnosisRecordsResponse Client::describeDiagnosisRecords(const Describe
 }
 
 /**
- * @summary Queries the execution information about an SQL statement, including the execution plan, execution information, resource usage, and self-diagnostics results.
+ * @summary Retrieves the execution details of an SQL statement, including the execution plan, runtime information, resource usage, and self-diagnostic results.
  *
  * @param request DescribeDiagnosisSQLInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4223,7 +4242,7 @@ DescribeDiagnosisSQLInfoResponse Client::describeDiagnosisSQLInfoWithOptions(con
 }
 
 /**
- * @summary Queries the execution information about an SQL statement, including the execution plan, execution information, resource usage, and self-diagnostics results.
+ * @summary Retrieves the execution details of an SQL statement, including the execution plan, runtime information, resource usage, and self-diagnostic results.
  *
  * @param request DescribeDiagnosisSQLInfoRequest
  * @return DescribeDiagnosisSQLInfoResponse
@@ -4234,7 +4253,7 @@ DescribeDiagnosisSQLInfoResponse Client::describeDiagnosisSQLInfo(const Describe
 }
 
 /**
- * @summary Queries the execution information about distributed tasks in a stage of a query.
+ * @summary Retrieves the execution details of distributed subtasks for a specified query ID and stage ID.
  *
  * @param request DescribeDiagnosisTasksRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4261,7 +4280,7 @@ DescribeDiagnosisTasksResponse Client::describeDiagnosisTasksWithOptions(const D
 }
 
 /**
- * @summary Queries the execution information about distributed tasks in a stage of a query.
+ * @summary Retrieves the execution details of distributed subtasks for a specified query ID and stage ID.
  *
  * @param request DescribeDiagnosisTasksRequest
  * @return DescribeDiagnosisTasksResponse
@@ -4322,7 +4341,7 @@ DescribeDownloadRecordsResponse Client::describeDownloadRecords(const DescribeDo
 }
 
 /**
- * @summary Queries the range for the number of elastic I/O units (EIUs) for an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+ * @summary Invokes the DescribeEIURange operation to query the range of available elastic I/O resource counts for a Data Warehouse Edition cluster.
  *
  * @param request DescribeEIURangeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4405,7 +4424,7 @@ DescribeEIURangeResponse Client::describeEIURangeWithOptions(const DescribeEIURa
 }
 
 /**
- * @summary Queries the range for the number of elastic I/O units (EIUs) for an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+ * @summary Invokes the DescribeEIURange operation to query the range of available elastic I/O resource counts for a Data Warehouse Edition cluster.
  *
  * @param request DescribeEIURangeRequest
  * @return DescribeEIURangeResponse
@@ -4416,9 +4435,10 @@ DescribeEIURangeResponse Client::describeEIURange(const DescribeEIURangeRequest 
 }
 
 /**
- * @summary 查看日资源弹性
+ * @summary You can call DescribeElasticDailyPlan to query the execution information of a daily time-based scaling plan. This operation applies only to new-version Data Warehouse Edition clusters in elastic mode.
  *
- * @description This operation is available only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition that have 32 cores or more.
+ * @description ### Usage notes
+ * This operation applies only to new-version Data Warehouse Edition clusters in elastic mode with 32 or more cores.
  *
  * @param request DescribeElasticDailyPlanRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4481,9 +4501,10 @@ DescribeElasticDailyPlanResponse Client::describeElasticDailyPlanWithOptions(con
 }
 
 /**
- * @summary 查看日资源弹性
+ * @summary You can call DescribeElasticDailyPlan to query the execution information of a daily time-based scaling plan. This operation applies only to new-version Data Warehouse Edition clusters in elastic mode.
  *
- * @description This operation is available only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition that have 32 cores or more.
+ * @description ### Usage notes
+ * This operation applies only to new-version Data Warehouse Edition clusters in elastic mode with 32 or more cores.
  *
  * @param request DescribeElasticDailyPlanRequest
  * @return DescribeElasticDailyPlanResponse
@@ -4494,10 +4515,10 @@ DescribeElasticDailyPlanResponse Client::describeElasticDailyPlan(const Describe
 }
 
 /**
- * @summary Queries scaling plans of an AnalyticDB for MySQL cluster. This operation can be used only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition.
+ * @summary Queries elastic plans. This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version).
  *
- * @description ###
- * You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition that have 32 cores or more.
+ * @description ### Usage notes
+ * This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version) with 32 or more cores.
  *
  * @param request DescribeElasticPlanRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4556,10 +4577,10 @@ DescribeElasticPlanResponse Client::describeElasticPlanWithOptions(const Describ
 }
 
 /**
- * @summary Queries scaling plans of an AnalyticDB for MySQL cluster. This operation can be used only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition.
+ * @summary Queries elastic plans. This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version).
  *
- * @description ###
- * You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition that have 32 cores or more.
+ * @description ### Usage notes
+ * This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version) with 32 or more cores.
  *
  * @param request DescribeElasticPlanRequest
  * @return DescribeElasticPlanResponse
@@ -4730,7 +4751,7 @@ DescribeExecutorDetectionResponse Client::describeExecutorDetection(const Descri
 }
 
 /**
- * @summary Queries the information about historical events in the event center.
+ * @summary Queries the historical events in Time Center.
  *
  * @param request DescribeHistoryEventsStatRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4797,7 +4818,7 @@ DescribeHistoryEventsStatResponse Client::describeHistoryEventsStatWithOptions(c
 }
 
 /**
- * @summary Queries the information about historical events in the event center.
+ * @summary Queries the historical events in Time Center.
  *
  * @param request DescribeHistoryEventsStatRequest
  * @return DescribeHistoryEventsStatResponse
@@ -4810,7 +4831,7 @@ DescribeHistoryEventsStatResponse Client::describeHistoryEventsStat(const Descri
 /**
  * @summary Queries the disk usage of all storage nodes.
  *
- * @description For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeInclinedNodesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4867,7 +4888,7 @@ DescribeInclinedNodesResponse Client::describeInclinedNodesWithOptions(const Des
 /**
  * @summary Queries the disk usage of all storage nodes.
  *
- * @description For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeInclinedNodesRequest
  * @return DescribeInclinedNodesResponse
@@ -4878,7 +4899,7 @@ DescribeInclinedNodesResponse Client::describeInclinedNodes(const DescribeInclin
 }
 
 /**
- * @summary Queries the information about skewed tables for an AnalyticDB for MySQL cluster.
+ * @summary Queries the monitoring information of tables.
  *
  * @param request DescribeInclinedTablesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4949,7 +4970,7 @@ DescribeInclinedTablesResponse Client::describeInclinedTablesWithOptions(const D
 }
 
 /**
- * @summary Queries the information about skewed tables for an AnalyticDB for MySQL cluster.
+ * @summary Queries the monitoring information of tables.
  *
  * @param request DescribeInclinedTablesRequest
  * @return DescribeInclinedTablesResponse
@@ -4960,7 +4981,7 @@ DescribeInclinedTablesResponse Client::describeInclinedTables(const DescribeIncl
 }
 
 /**
- * @summary Queries the information about the minor version of an AnalyticDB for MySQL cluster.
+ * @summary Queries the kernel version information of a specified Data Warehouse Edition cluster.
  *
  * @param request DescribeKernelVersionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5011,7 +5032,7 @@ DescribeKernelVersionResponse Client::describeKernelVersionWithOptions(const Des
 }
 
 /**
- * @summary Queries the information about the minor version of an AnalyticDB for MySQL cluster.
+ * @summary Queries the kernel version information of a specified Data Warehouse Edition cluster.
  *
  * @param request DescribeKernelVersionRequest
  * @return DescribeKernelVersionResponse
@@ -5022,7 +5043,7 @@ DescribeKernelVersionResponse Client::describeKernelVersion(const DescribeKernel
 }
 
 /**
- * @summary Queries a list of Key Management Service (KMS) keys.
+ * @summary Queries the list of user KMS keys.
  *
  * @param request DescribeKmsKeysRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5073,7 +5094,7 @@ DescribeKmsKeysResponse Client::describeKmsKeysWithOptions(const DescribeKmsKeys
 }
 
 /**
- * @summary Queries a list of Key Management Service (KMS) keys.
+ * @summary Queries the list of user KMS keys.
  *
  * @param request DescribeKmsKeysRequest
  * @return DescribeKmsKeysResponse
@@ -5084,9 +5105,9 @@ DescribeKmsKeysResponse Client::describeKmsKeys(const DescribeKmsKeysRequest &re
 }
 
 /**
- * @summary Queries the information about asynchronous import and export tasks of an AnalyticDB for MySQL cluster.
+ * @summary Queries the details of asynchronous import and export tasks.
  *
- * @description For information about how to asynchronously submit import and export tasks, see [Asynchronously submit an import or export task](https://help.aliyun.com/document_detail/160291.html).
+ * @description For more information about asynchronous commit import and export tasks, refer to [Asynchronous commit import and export tasks](https://help.aliyun.com/document_detail/160291.html).
  *
  * @param request DescribeLoadTasksRecordsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5165,9 +5186,9 @@ DescribeLoadTasksRecordsResponse Client::describeLoadTasksRecordsWithOptions(con
 }
 
 /**
- * @summary Queries the information about asynchronous import and export tasks of an AnalyticDB for MySQL cluster.
+ * @summary Queries the details of asynchronous import and export tasks.
  *
- * @description For information about how to asynchronously submit import and export tasks, see [Asynchronously submit an import or export task](https://help.aliyun.com/document_detail/160291.html).
+ * @description For more information about asynchronous commit import and export tasks, refer to [Asynchronous commit import and export tasks](https://help.aliyun.com/document_detail/160291.html).
  *
  * @param request DescribeLoadTasksRecordsRequest
  * @return DescribeLoadTasksRecordsResponse
@@ -5178,7 +5199,7 @@ DescribeLoadTasksRecordsResponse Client::describeLoadTasksRecords(const Describe
 }
 
 /**
- * @summary Queries the information about a log shipping job.
+ * @summary Queries the details of an SLS link.
  *
  * @param request DescribeLogHubAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5241,7 +5262,7 @@ DescribeLogHubAttributeResponse Client::describeLogHubAttributeWithOptions(const
 }
 
 /**
- * @summary Queries the information about a log shipping job.
+ * @summary Queries the details of an SLS link.
  *
  * @param request DescribeLogHubAttributeRequest
  * @return DescribeLogHubAttributeResponse
@@ -5252,7 +5273,7 @@ DescribeLogHubAttributeResponse Client::describeLogHubAttribute(const DescribeLo
 }
 
 /**
- * @summary Queries a list of log keywords in a Logstore.
+ * @summary Queries keywords in a log store.
  *
  * @param request DescribeLogStoreKeysRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5307,7 +5328,7 @@ DescribeLogStoreKeysResponse Client::describeLogStoreKeysWithOptions(const Descr
 }
 
 /**
- * @summary Queries a list of log keywords in a Logstore.
+ * @summary Queries keywords in a log store.
  *
  * @param request DescribeLogStoreKeysRequest
  * @return DescribeLogStoreKeysResponse
@@ -5318,7 +5339,7 @@ DescribeLogStoreKeysResponse Client::describeLogStoreKeys(const DescribeLogStore
 }
 
 /**
- * @summary Queries the log collection information.
+ * @summary Queries the details of log collection.
  *
  * @param request DescribeLoghubDetailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5377,7 +5398,7 @@ DescribeLoghubDetailResponse Client::describeLoghubDetailWithOptions(const Descr
 }
 
 /**
- * @summary Queries the log collection information.
+ * @summary Queries the details of log collection.
  *
  * @param request DescribeLoghubDetailRequest
  * @return DescribeLoghubDetailResponse
@@ -5388,7 +5409,7 @@ DescribeLoghubDetailResponse Client::describeLoghubDetail(const DescribeLoghubDe
 }
 
 /**
- * @summary Queries the information about O\\&M events.
+ * @summary Queries the details of O&M events.
  *
  * @param request DescribeMaintenanceActionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5455,7 +5476,7 @@ DescribeMaintenanceActionResponse Client::describeMaintenanceActionWithOptions(c
 }
 
 /**
- * @summary Queries the information about O\\&M events.
+ * @summary Queries the details of O&M events.
  *
  * @param request DescribeMaintenanceActionRequest
  * @return DescribeMaintenanceActionResponse
@@ -5466,7 +5487,7 @@ DescribeMaintenanceActionResponse Client::describeMaintenanceAction(const Descri
 }
 
 /**
- * @summary Queries the details of the permissions granted to the service account of an AnalyticDB for MySQL cluster.
+ * @summary Queries the authorization details of the cluster service account.
  *
  * @param request DescribeOperatorPermissionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5513,7 +5534,7 @@ DescribeOperatorPermissionResponse Client::describeOperatorPermissionWithOptions
 }
 
 /**
- * @summary Queries the details of the permissions granted to the service account of an AnalyticDB for MySQL cluster.
+ * @summary Queries the authorization details of the cluster service account.
  *
  * @param request DescribeOperatorPermissionRequest
  * @return DescribeOperatorPermissionResponse
@@ -5524,7 +5545,7 @@ DescribeOperatorPermissionResponse Client::describeOperatorPermission(const Desc
 }
 
 /**
- * @summary Queries the information about oversized non-partitioned tables in an AnalyticDB for MySQL cluster.
+ * @summary Queries information about oversized non-partitioned tables.
  *
  * @param request DescribeOversizeNonPartitionTableInfosRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5599,7 +5620,7 @@ DescribeOversizeNonPartitionTableInfosResponse Client::describeOversizeNonPartit
 }
 
 /**
- * @summary Queries the information about oversized non-partitioned tables in an AnalyticDB for MySQL cluster.
+ * @summary Queries information about oversized non-partitioned tables.
  *
  * @param request DescribeOversizeNonPartitionTableInfosRequest
  * @return DescribeOversizeNonPartitionTableInfosResponse
@@ -5610,7 +5631,7 @@ DescribeOversizeNonPartitionTableInfosResponse Client::describeOversizeNonPartit
 }
 
 /**
- * @summary Queries the metrics of an SQL pattern such as the query duration and average memory usage within a period of time.
+ * @summary Queries the details of various metrics, such as query time and average memory consumption, for an SQL pattern within a specified time period.
  *
  * @param request DescribePatternPerformanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5657,7 +5678,7 @@ DescribePatternPerformanceResponse Client::describePatternPerformanceWithOptions
 }
 
 /**
- * @summary Queries the metrics of an SQL pattern such as the query duration and average memory usage within a period of time.
+ * @summary Queries the details of various metrics, such as query time and average memory consumption, for an SQL pattern within a specified time period.
  *
  * @param request DescribePatternPerformanceRequest
  * @return DescribePatternPerformanceResponse
@@ -5668,7 +5689,7 @@ DescribePatternPerformanceResponse Client::describePatternPerformance(const Desc
 }
 
 /**
- * @summary Queries the queries that are being executed on a cluster.
+ * @summary Retrieves the running queries of an instance.
  *
  * @param request DescribeProcessListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5743,7 +5764,7 @@ DescribeProcessListResponse Client::describeProcessListWithOptions(const Describ
 }
 
 /**
- * @summary Queries the queries that are being executed on a cluster.
+ * @summary Retrieves the running queries of an instance.
  *
  * @param request DescribeProcessListRequest
  * @return DescribeProcessListResponse
@@ -5960,7 +5981,9 @@ DescribeRegionsMixedResponse Client::describeRegionsMixed(const DescribeRegionsM
 }
 
 /**
- * @summary 查询Resubmit配置
+ * @summary Query resubmission configuration
+ *
+ * @description > 调用本接口时需指定地域ID（RegionId），用于选择就近接入点；未指定地域时请求可能被发送到错误的接入点，导致连接失败。
  *
  * @param request DescribeResubmitConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6015,7 +6038,9 @@ DescribeResubmitConfigResponse Client::describeResubmitConfigWithOptions(const D
 }
 
 /**
- * @summary 查询Resubmit配置
+ * @summary Query resubmission configuration
+ *
+ * @description > 调用本接口时需指定地域ID（RegionId），用于选择就近接入点；未指定地域时请求可能被发送到错误的接入点，导致连接失败。
  *
  * @param request DescribeResubmitConfigRequest
  * @return DescribeResubmitConfigResponse
@@ -6026,7 +6051,7 @@ DescribeResubmitConfigResponse Client::describeResubmitConfig(const DescribeResu
 }
 
 /**
- * @summary Queries the short query acceleration (SQA) configuration of an AnalyticDB for MySQL cluster.
+ * @summary Queries the short query acceleration (SQA) configuration of a cluster.
  *
  * @param request DescribeSQAConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6085,7 +6110,7 @@ DescribeSQAConfigResponse Client::describeSQAConfigWithOptions(const DescribeSQA
 }
 
 /**
- * @summary Queries the short query acceleration (SQA) configuration of an AnalyticDB for MySQL cluster.
+ * @summary Queries the short query acceleration (SQA) configuration of a cluster.
  *
  * @param request DescribeSQAConfigRequest
  * @return DescribeSQAConfigResponse
@@ -6096,7 +6121,11 @@ DescribeSQAConfigResponse Client::describeSQAConfig(const DescribeSQAConfigReque
 }
 
 /**
- * @summary Queries a list of SQL patterns for an AnalyticDB for MySQL cluster within a period of time.
+ * @summary Queries the SQL patterns in an AnalyticDB for MySQL cluster within a specified date range.
+ *
+ * @description - The global public endpoint: `adb.aliyuncs.com`.
+ * - The regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+ * - The regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
  *
  * @param request DescribeSQLPatternsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6167,7 +6196,11 @@ DescribeSQLPatternsResponse Client::describeSQLPatternsWithOptions(const Describ
 }
 
 /**
- * @summary Queries a list of SQL patterns for an AnalyticDB for MySQL cluster within a period of time.
+ * @summary Queries the SQL patterns in an AnalyticDB for MySQL cluster within a specified date range.
+ *
+ * @description - The global public endpoint: `adb.aliyuncs.com`.
+ * - The regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+ * - The regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
  *
  * @param request DescribeSQLPatternsRequest
  * @return DescribeSQLPatternsResponse
@@ -6178,7 +6211,11 @@ DescribeSQLPatternsResponse Client::describeSQLPatterns(const DescribeSQLPattern
 }
 
 /**
- * @summary Queries the plan information about an SQL statement such as a query statement or an extract-transform-load (ETL) task statement.
+ * @summary Queries the execution plan information of a target SQL statement, such as a query statement or an Extract, Transform, Load (ETL) task statement.
+ *
+ * @description ### 使用说明
+ * - 本接口仅适用于V3.0数仓版集群（集群ID以am-开头），不支持V5.0集群（集群ID以amv-开头）。
+ * - 数仓版集群已停止新购，未持有存量V3.0数仓版集群的用户无法创建新集群使用本接口。
  *
  * @param request DescribeSQLPlanRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6229,7 +6266,11 @@ DescribeSQLPlanResponse Client::describeSQLPlanWithOptions(const DescribeSQLPlan
 }
 
 /**
- * @summary Queries the plan information about an SQL statement such as a query statement or an extract-transform-load (ETL) task statement.
+ * @summary Queries the execution plan information of a target SQL statement, such as a query statement or an Extract, Transform, Load (ETL) task statement.
+ *
+ * @description ### 使用说明
+ * - 本接口仅适用于V3.0数仓版集群（集群ID以am-开头），不支持V5.0集群（集群ID以amv-开头）。
+ * - 数仓版集群已停止新购，未持有存量V3.0数仓版集群的用户无法创建新集群使用本接口。
  *
  * @param request DescribeSQLPlanRequest
  * @return DescribeSQLPlanResponse
@@ -6240,7 +6281,7 @@ DescribeSQLPlanResponse Client::describeSQLPlan(const DescribeSQLPlanRequest &re
 }
 
 /**
- * @summary Queries the information about a task.
+ * @summary Queries task information.
  *
  * @param request DescribeSQLPlanTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6295,7 +6336,7 @@ DescribeSQLPlanTaskResponse Client::describeSQLPlanTaskWithOptions(const Describ
 }
 
 /**
- * @summary Queries the information about a task.
+ * @summary Queries task information.
  *
  * @param request DescribeSQLPlanTaskRequest
  * @return DescribeSQLPlanTaskResponse
@@ -6364,7 +6405,7 @@ DescribeSchemasResponse Client::describeSchemas(const DescribeSchemasRequest &re
 }
 
 /**
- * @summary 查看慢日志
+ * @summary Queries the details of slow query logs for an AnalyticDB for MySQL cluster.
  *
  * @param request DescribeSlowLogRecordsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6447,7 +6488,7 @@ DescribeSlowLogRecordsResponse Client::describeSlowLogRecordsWithOptions(const D
 }
 
 /**
- * @summary 查看慢日志
+ * @summary Queries the details of slow query logs for an AnalyticDB for MySQL cluster.
  *
  * @param request DescribeSlowLogRecordsRequest
  * @return DescribeSlowLogRecordsResponse
@@ -6458,7 +6499,7 @@ DescribeSlowLogRecordsResponse Client::describeSlowLogRecords(const DescribeSlow
 }
 
 /**
- * @summary Queries a list of SQL patterns for an AnalyticDB for MySQL cluster within a time range.
+ * @summary Queries the details of SQL patterns in an AnalyticDB for MySQL cluster for a specified date.
  *
  * @param request DescribeSqlPatternRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6517,7 +6558,7 @@ DescribeSqlPatternResponse Client::describeSqlPatternWithOptions(const DescribeS
 }
 
 /**
- * @summary Queries a list of SQL patterns for an AnalyticDB for MySQL cluster within a time range.
+ * @summary Queries the details of SQL patterns in an AnalyticDB for MySQL cluster for a specified date.
  *
  * @param request DescribeSqlPatternRequest
  * @return DescribeSqlPatternResponse
@@ -6528,7 +6569,7 @@ DescribeSqlPatternResponse Client::describeSqlPattern(const DescribeSqlPatternRe
 }
 
 /**
- * @summary Queries a list of instances or clusters that are available for data synchronization.
+ * @summary Queries the list of instances available for synchronization links.
  *
  * @param request DescribeSyncAvailableDBClusterListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6591,7 +6632,7 @@ DescribeSyncAvailableDBClusterListResponse Client::describeSyncAvailableDBCluste
 }
 
 /**
- * @summary Queries a list of instances or clusters that are available for data synchronization.
+ * @summary Queries the list of instances available for synchronization links.
  *
  * @param request DescribeSyncAvailableDBClusterListRequest
  * @return DescribeSyncAvailableDBClusterListResponse
@@ -6602,7 +6643,7 @@ DescribeSyncAvailableDBClusterListResponse Client::describeSyncAvailableDBCluste
 }
 
 /**
- * @summary Queries a list of synchronization jobs in an AnalyticDB for MySQL cluster.
+ * @summary Queries the list of cluster synchronization jobs.
  *
  * @param request DescribeSyncJobListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6677,7 +6718,7 @@ DescribeSyncJobListResponse Client::describeSyncJobListWithOptions(const Describ
 }
 
 /**
- * @summary Queries a list of synchronization jobs in an AnalyticDB for MySQL cluster.
+ * @summary Queries the list of cluster synchronization jobs.
  *
  * @param request DescribeSyncJobListRequest
  * @return DescribeSyncJobListResponse
@@ -6688,7 +6729,7 @@ DescribeSyncJobListResponse Client::describeSyncJobList(const DescribeSyncJobLis
 }
 
 /**
- * @summary 查询表访问统计信息
+ * @summary Queries the number of accesses to a specified table or all tables in an AnalyticDB for MySQL cluster on a specified date.
  *
  * @param request DescribeTableAccessCountRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6743,7 +6784,7 @@ DescribeTableAccessCountResponse Client::describeTableAccessCountWithOptions(con
 }
 
 /**
- * @summary 查询表访问统计信息
+ * @summary Queries the number of accesses to a specified table or all tables in an AnalyticDB for MySQL cluster on a specified date.
  *
  * @param request DescribeTableAccessCountRequest
  * @return DescribeTableAccessCountResponse
@@ -6754,7 +6795,7 @@ DescribeTableAccessCountResponse Client::describeTableAccessCount(const Describe
 }
 
 /**
- * @summary Queries the distribution of data in a table among partitions.
+ * @summary Queries the data distribution of a table across shards.
  *
  * @param request DescribeTableDetailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6813,7 +6854,7 @@ DescribeTableDetailResponse Client::describeTableDetailWithOptions(const Describ
 }
 
 /**
- * @summary Queries the distribution of data in a table among partitions.
+ * @summary Queries the data distribution of a table across shards.
  *
  * @param request DescribeTableDetailRequest
  * @return DescribeTableDetailResponse
@@ -6902,7 +6943,9 @@ DescribeTablePartitionDiagnoseResponse Client::describeTablePartitionDiagnose(co
 }
 
 /**
- * @summary Queries the information about table statistics for an AnalyticDB for MySQL cluster.
+ * @summary Queries the details of table statistics in a specified AnalyticDB for MySQL cluster.
+ *
+ * @description > For more information about table statistics, see [Monitoring information](https://help.aliyun.com/document_detail/188721.html).
  *
  * @param request DescribeTableStatisticsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6973,7 +7016,9 @@ DescribeTableStatisticsResponse Client::describeTableStatisticsWithOptions(const
 }
 
 /**
- * @summary Queries the information about table statistics for an AnalyticDB for MySQL cluster.
+ * @summary Queries the details of table statistics in a specified AnalyticDB for MySQL cluster.
+ *
+ * @description > For more information about table statistics, see [Monitoring information](https://help.aliyun.com/document_detail/188721.html).
  *
  * @param request DescribeTableStatisticsRequest
  * @return DescribeTableStatisticsResponse
@@ -7050,7 +7095,7 @@ DescribeTablesResponse Client::describeTables(const DescribeTablesRequest &reque
 }
 
 /**
- * @summary Queries the information about a task.
+ * @summary Queries the progress of related management task flows.
  *
  * @param request DescribeTaskInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7105,7 +7150,7 @@ DescribeTaskInfoResponse Client::describeTaskInfoWithOptions(const DescribeTaskI
 }
 
 /**
- * @summary Queries the information about a task.
+ * @summary Queries the progress of related management task flows.
  *
  * @param request DescribeTaskInfoRequest
  * @return DescribeTaskInfoResponse
@@ -7190,7 +7235,7 @@ DescribeVSwitchesResponse Client::describeVSwitches(const DescribeVSwitchesReque
 }
 
 /**
- * @summary Queries a list of available vSwitches.
+ * @summary Queries the information about available networks. Internal networks are organized by vSwitch.
  *
  * @param request DescribeVSwitchsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7249,7 +7294,7 @@ DescribeVSwitchsResponse Client::describeVSwitchsWithOptions(const DescribeVSwit
 }
 
 /**
- * @summary Queries a list of available vSwitches.
+ * @summary Queries the information about available networks. Internal networks are organized by vSwitch.
  *
  * @param request DescribeVSwitchsRequest
  * @return DescribeVSwitchsResponse
@@ -7260,7 +7305,7 @@ DescribeVSwitchsResponse Client::describeVSwitchs(const DescribeVSwitchsRequest 
 }
 
 /**
- * @summary Queries a list of available virtual private clouds (VPCs).
+ * @summary Queries the available VPCs in a specified region.
  *
  * @param request DescribeVpcsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7319,7 +7364,7 @@ DescribeVpcsResponse Client::describeVpcsWithOptions(const DescribeVpcsRequest &
 }
 
 /**
- * @summary Queries a list of available virtual private clouds (VPCs).
+ * @summary Queries the available VPCs in a specified region.
  *
  * @param request DescribeVpcsRequest
  * @return DescribeVpcsResponse
@@ -7512,7 +7557,7 @@ DisableAdviceServiceResponse Client::disableAdviceService(const DisableAdviceSer
 }
 
 /**
- * @summary Downloads the diagnostic information about SQL statements that meet a condition for an AnalyticDB for MySQL cluster.
+ * @summary Downloads the summary information of SQL queries that meet specified conditions in the target AnalyticDB for MySQL cluster.
  *
  * @param request DownloadDiagnosisRecordsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7599,7 +7644,7 @@ DownloadDiagnosisRecordsResponse Client::downloadDiagnosisRecordsWithOptions(con
 }
 
 /**
- * @summary Downloads the diagnostic information about SQL statements that meet a condition for an AnalyticDB for MySQL cluster.
+ * @summary Downloads the summary information of SQL queries that meet specified conditions in the target AnalyticDB for MySQL cluster.
  *
  * @param request DownloadDiagnosisRecordsRequest
  * @return DownloadDiagnosisRecordsResponse
@@ -7802,7 +7847,7 @@ GrantOperatorPermissionResponse Client::grantOperatorPermission(const GrantOpera
 }
 
 /**
- * @summary Terminates an ongoing query.
+ * @summary Terminates a running task.
  *
  * @param request KillProcessRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7853,7 +7898,7 @@ KillProcessResponse Client::killProcessWithOptions(const KillProcessRequest &req
 }
 
 /**
- * @summary Terminates an ongoing query.
+ * @summary Terminates a running task.
  *
  * @param request KillProcessRequest
  * @return KillProcessResponse
@@ -7864,7 +7909,7 @@ KillProcessResponse Client::killProcess(const KillProcessRequest &request) {
 }
 
 /**
- * @summary Queries the tags that are added to AnalyticDB for MySQL clusters, or the AnalyticDB for MySQL clusters that have tags added.
+ * @summary Queries the tags bound to one or more AnalyticDB for MySQL clusters, or the AnalyticDB for MySQL clusters bound to one or more tags.
  *
  * @param request ListTagResourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7927,7 +7972,7 @@ ListTagResourcesResponse Client::listTagResourcesWithOptions(const ListTagResour
 }
 
 /**
- * @summary Queries the tags that are added to AnalyticDB for MySQL clusters, or the AnalyticDB for MySQL clusters that have tags added.
+ * @summary Queries the tags bound to one or more AnalyticDB for MySQL clusters, or the AnalyticDB for MySQL clusters bound to one or more tags.
  *
  * @param request ListTagResourcesRequest
  * @return ListTagResourcesResponse
@@ -7938,7 +7983,7 @@ ListTagResourcesResponse Client::listTagResources(const ListTagResourcesRequest 
 }
 
 /**
- * @summary Migrates data from a Data Warehouse Edition cluster to a Data Lakehouse Edition or Enterprise Edition cluster in AnalyticDB for MySQL.
+ * @summary Migrates a Data Warehouse Edition cluster to a Data Lakehouse Edition or Enterprise Edition cluster.
  *
  * @param request MigrateDBClusterRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8029,7 +8074,7 @@ MigrateDBClusterResponse Client::migrateDBClusterWithOptions(const MigrateDBClus
 }
 
 /**
- * @summary Migrates data from a Data Warehouse Edition cluster to a Data Lakehouse Edition or Enterprise Edition cluster in AnalyticDB for MySQL.
+ * @summary Migrates a Data Warehouse Edition cluster to a Data Lakehouse Edition or Enterprise Edition cluster.
  *
  * @param request MigrateDBClusterRequest
  * @return MigrateDBClusterResponse
@@ -8106,7 +8151,7 @@ ModifyAccountDescriptionResponse Client::modifyAccountDescription(const ModifyAc
 }
 
 /**
- * @summary Changes the time configuration of O\\\\\\&M events.
+ * @summary Updates the time configuration for O&M events.
  *
  * @param request ModifyActiveOperationMaintainConfRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8177,7 +8222,7 @@ ModifyActiveOperationMaintainConfResponse Client::modifyActiveOperationMaintainC
 }
 
 /**
- * @summary Changes the time configuration of O\\\\\\&M events.
+ * @summary Updates the time configuration for O&M events.
  *
  * @param request ModifyActiveOperationMaintainConfRequest
  * @return ModifyActiveOperationMaintainConfResponse
@@ -8262,7 +8307,7 @@ ModifyActiveOperationTasksResponse Client::modifyActiveOperationTasks(const Modi
 }
 
 /**
- * @summary 修改审计日志设置
+ * @summary You can call the ModifyAuditLogConfig operation to modify the audit log settings.
  *
  * @param request ModifyAuditLogConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8317,7 +8362,7 @@ ModifyAuditLogConfigResponse Client::modifyAuditLogConfigWithOptions(const Modif
 }
 
 /**
- * @summary 修改审计日志设置
+ * @summary You can call the ModifyAuditLogConfig operation to modify the audit log settings.
  *
  * @param request ModifyAuditLogConfigRequest
  * @return ModifyAuditLogConfigResponse
@@ -8550,7 +8595,7 @@ ModifyClusterConnectionStringResponse Client::modifyClusterConnectionString(cons
 }
 
 /**
- * @summary Changes the specifications of an AnalyticDB for MySQL cluster.
+ * @summary Upgrades or downgrades a Data Warehouse Edition cluster.
  *
  * @param request ModifyDBClusterRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8649,7 +8694,7 @@ ModifyDBClusterResponse Client::modifyDBClusterWithOptions(const ModifyDBCluster
 }
 
 /**
- * @summary Changes the specifications of an AnalyticDB for MySQL cluster.
+ * @summary Upgrades or downgrades a Data Warehouse Edition cluster.
  *
  * @param request ModifyDBClusterRequest
  * @return ModifyDBClusterResponse
@@ -8858,7 +8903,7 @@ ModifyDBClusterMaintainTimeResponse Client::modifyDBClusterMaintainTime(const Mo
 }
 
 /**
- * @summary Changes the billing method of an AnalyticDB for MySQL cluster.
+ * @summary Modifies the billing method of an AnalyticDB for MySQL cluster.
  *
  * @param request ModifyDBClusterPayTypeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8905,7 +8950,7 @@ ModifyDBClusterPayTypeResponse Client::modifyDBClusterPayTypeWithOptions(const M
 }
 
 /**
- * @summary Changes the billing method of an AnalyticDB for MySQL cluster.
+ * @summary Modifies the billing method of an AnalyticDB for MySQL cluster.
  *
  * @param request ModifyDBClusterPayTypeRequest
  * @return ModifyDBClusterPayTypeResponse
@@ -9048,7 +9093,7 @@ ModifyDBClusterSSLResponse Client::modifyDBClusterSSL(const ModifyDBClusterSSLRe
 }
 
 /**
- * @summary Changes the number of shards for an AnalyticDB for MySQL cluster.
+ * @summary Modifies the number of shards for an instance.
  *
  * @param request ModifyDBClusterShardNumberRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9119,7 +9164,7 @@ ModifyDBClusterShardNumberResponse Client::modifyDBClusterShardNumberWithOptions
 }
 
 /**
- * @summary Changes the number of shards for an AnalyticDB for MySQL cluster.
+ * @summary Modifies the number of shards for an instance.
  *
  * @param request ModifyDBClusterShardNumberRequest
  * @return ModifyDBClusterShardNumberResponse
@@ -9204,13 +9249,13 @@ ModifyDBClusterVipResponse Client::modifyDBClusterVip(const ModifyDBClusterVipRe
 }
 
 /**
- * @summary Modifies the number of nodes or the query execution mode for a resource group of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+ * @summary Modifies the number of nodes or the query mode of a resource group in a Data Warehouse Edition cluster.
  *
- * @description This operation is suitable for the following editions:
- * *   **Enterprise Edition**.
- * *   **Basic Edition**.
- * *   **Data Lakehouse Edition**.
- * *   **Data Warehouse Edition in elastic mode**: 32 cores and 128 GB or more. The number of nodes cannot be modified for the default resource group USER_DEFAULT.
+ * @description Applicable editions:
+ * - **Enterprise Edition**.
+ * - **Basic Edition**.
+ * - **Data Lakehouse Edition**.
+ * - **Data Warehouse Edition Elastic Mode**: The specification must be 32 cores and 128 GB or higher. Modifying the number of nodes for the default resource group USER_DEFAULT is not supported.
  *
  * @param tmpReq ModifyDBResourceGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9315,13 +9360,13 @@ ModifyDBResourceGroupResponse Client::modifyDBResourceGroupWithOptions(const Mod
 }
 
 /**
- * @summary Modifies the number of nodes or the query execution mode for a resource group of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+ * @summary Modifies the number of nodes or the query mode of a resource group in a Data Warehouse Edition cluster.
  *
- * @description This operation is suitable for the following editions:
- * *   **Enterprise Edition**.
- * *   **Basic Edition**.
- * *   **Data Lakehouse Edition**.
- * *   **Data Warehouse Edition in elastic mode**: 32 cores and 128 GB or more. The number of nodes cannot be modified for the default resource group USER_DEFAULT.
+ * @description Applicable editions:
+ * - **Enterprise Edition**.
+ * - **Basic Edition**.
+ * - **Data Lakehouse Edition**.
+ * - **Data Warehouse Edition Elastic Mode**: The specification must be 32 cores and 128 GB or higher. Modifying the number of nodes for the default resource group USER_DEFAULT is not supported.
  *
  * @param request ModifyDBResourceGroupRequest
  * @return ModifyDBResourceGroupResponse
@@ -9590,7 +9635,7 @@ ModifyLogBackupPolicyResponse Client::modifyLogBackupPolicy(const ModifyLogBacku
 }
 
 /**
- * @summary Changes the status of a log shipping job.
+ * @summary Modifies the Simple Log Service (SLS) link status.
  *
  * @param request ModifyLogHubStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9653,7 +9698,7 @@ ModifyLogHubStatusResponse Client::modifyLogHubStatusWithOptions(const ModifyLog
 }
 
 /**
- * @summary Changes the status of a log shipping job.
+ * @summary Modifies the Simple Log Service (SLS) link status.
  *
  * @param request ModifyLogHubStatusRequest
  * @return ModifyLogHubStatusResponse
@@ -9734,7 +9779,7 @@ ModifyMaintenanceActionResponse Client::modifyMaintenanceAction(const ModifyMain
 }
 
 /**
- * @summary 修改Resubmit配置
+ * @summary Modifies the Resubmit configuration.
  *
  * @param tmpReq ModifyResubmitConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9795,7 +9840,7 @@ ModifyResubmitConfigResponse Client::modifyResubmitConfigWithOptions(const Modif
 }
 
 /**
- * @summary 修改Resubmit配置
+ * @summary Modifies the Resubmit configuration.
  *
  * @param request ModifyResubmitConfigRequest
  * @return ModifyResubmitConfigResponse
@@ -9806,7 +9851,7 @@ ModifyResubmitConfigResponse Client::modifyResubmitConfig(const ModifyResubmitCo
 }
 
 /**
- * @summary 修改SQA配置
+ * @summary Modifies the Short Query Acceleration (SQA) configuration.
  *
  * @param request ModifySQAConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9865,7 +9910,7 @@ ModifySQAConfigResponse Client::modifySQAConfigWithOptions(const ModifySQAConfig
 }
 
 /**
- * @summary 修改SQA配置
+ * @summary Modifies the Short Query Acceleration (SQA) configuration.
  *
  * @param request ModifySQAConfigRequest
  * @return ModifySQAConfigResponse
@@ -9946,7 +9991,7 @@ ModifySyncJobResponse Client::modifySyncJob(const ModifySyncJobRequest &request)
 }
 
 /**
- * @summary 修改LogHub投递规则
+ * @summary Modifies a LogHub delivery rule.
  *
  * @param request OperateLogHubRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10045,7 +10090,7 @@ OperateLogHubResponse Client::operateLogHubWithOptions(const OperateLogHubReques
 }
 
 /**
- * @summary 修改LogHub投递规则
+ * @summary Modifies a LogHub delivery rule.
  *
  * @param request OperateLogHubRequest
  * @return OperateLogHubResponse
@@ -10242,7 +10287,7 @@ RevokeOperatorPermissionResponse Client::revokeOperatorPermission(const RevokeOp
 }
 
 /**
- * @summary Adds tags to an AnalyticDB for MySQL cluster.
+ * @summary Attaches tags to one or more AnalyticDB for MySQL clusters.
  *
  * @param request TagResourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10301,7 +10346,7 @@ TagResourcesResponse Client::tagResourcesWithOptions(const TagResourcesRequest &
 }
 
 /**
- * @summary Adds tags to an AnalyticDB for MySQL cluster.
+ * @summary Attaches tags to one or more AnalyticDB for MySQL clusters.
  *
  * @param request TagResourcesRequest
  * @return TagResourcesResponse
@@ -10312,7 +10357,7 @@ TagResourcesResponse Client::tagResources(const TagResourcesRequest &request) {
 }
 
 /**
- * @summary Disassociates a resource group of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster from a database account.
+ * @summary Call the UnbindDBResourceGroupWithUser operation to detach a database account from a resource group in a Data Warehouse Edition cluster.
  *
  * @param request UnbindDBResourceGroupWithUserRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10371,7 +10416,7 @@ UnbindDBResourceGroupWithUserResponse Client::unbindDBResourceGroupWithUserWithO
 }
 
 /**
- * @summary Disassociates a resource group of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster from a database account.
+ * @summary Call the UnbindDBResourceGroupWithUser operation to detach a database account from a resource group in a Data Warehouse Edition cluster.
  *
  * @param request UnbindDBResourceGroupWithUserRequest
  * @return UnbindDBResourceGroupWithUserResponse
@@ -10382,7 +10427,11 @@ UnbindDBResourceGroupWithUserResponse Client::unbindDBResourceGroupWithUser(cons
 }
 
 /**
- * @summary Disassociates a database account from a resource group. This operation can be called only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition.
+ * @summary The UnbindDBResourcePoolWithUser operation detaches a database account from a resource group. This operation applies only to Data Warehouse Edition (V3.0) clusters in elastic mode.
+ *
+ * @description ### 使用说明
+ * - 调用本接口前，需先通过CreateDBResourcePool接口创建自定义资源池，并通过BindDBResourcePoolWithUser接口为资源池绑定用户。
+ * - 默认资源池user_default不支持解绑操作，仅支持对自定义资源池执行解绑。
  *
  * @param request UnbindDBResourcePoolWithUserRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10441,7 +10490,11 @@ UnbindDBResourcePoolWithUserResponse Client::unbindDBResourcePoolWithUserWithOpt
 }
 
 /**
- * @summary Disassociates a database account from a resource group. This operation can be called only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition.
+ * @summary The UnbindDBResourcePoolWithUser operation detaches a database account from a resource group. This operation applies only to Data Warehouse Edition (V3.0) clusters in elastic mode.
+ *
+ * @description ### 使用说明
+ * - 调用本接口前，需先通过CreateDBResourcePool接口创建自定义资源池，并通过BindDBResourcePoolWithUser接口为资源池绑定用户。
+ * - 默认资源池user_default不支持解绑操作，仅支持对自定义资源池执行解绑。
  *
  * @param request UnbindDBResourcePoolWithUserRequest
  * @return UnbindDBResourcePoolWithUserResponse
@@ -10526,7 +10579,7 @@ UntagResourcesResponse Client::untagResources(const UntagResourcesRequest &reque
 }
 
 /**
- * @summary Updates the minor version of an AnalyticDB for MySQL cluster.
+ * @summary Upgrades the kernel version of the target AnalyticDB for MySQL cluster.
  *
  * @param request UpgradeKernelVersionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10581,7 +10634,7 @@ UpgradeKernelVersionResponse Client::upgradeKernelVersionWithOptions(const Upgra
 }
 
 /**
- * @summary Updates the minor version of an AnalyticDB for MySQL cluster.
+ * @summary Upgrades the kernel version of the target AnalyticDB for MySQL cluster.
  *
  * @param request UpgradeKernelVersionRequest
  * @return UpgradeKernelVersionResponse

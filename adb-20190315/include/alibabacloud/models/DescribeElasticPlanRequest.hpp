@@ -103,31 +103,26 @@ namespace Models
 
 
   protected:
-    // The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
-    // 
-    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+    // The ID of the Data Warehouse Edition cluster.
+    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition clusters in the specified region.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // Specifies whether the scaling plan takes effect. Valid values:
-    // 
-    // *   **true** (default)
-    // *   **false**
+    // Specifies whether the elastic plan is enabled. Valid values:
+    // - **true** (default): The elastic plan is enabled.
+    // - **false**: The elastic plan is disabled.
     shared_ptr<bool> elasticPlanEnable_ {};
-    // The name of the scaling plan.
-    // 
-    // *   The name must be 2 to 30 characters in length.
-    // *   The name can contain letters, digits, and underscores (_).
-    // 
-    // > If you do not specify this parameter, the information about all scaling plans for the specified cluster is returned.
+    // The name of the elastic plan. Valid values:
+    // - The name must be 2 to 30 characters in length.
+    // - The name can contain uppercase letters, lowercase letters, digits, and underscores (_).
+    // > If you do not specify this parameter, the details of all elastic plans in the specified cluster are returned.
     shared_ptr<string> elasticPlanName_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The name of the resource group.
-    // 
-    // > You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/466685.html) operation to query the resource group name.
+    // > - You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/466685.html) operation to query the name of the resource group.
     shared_ptr<string> resourcePoolName_ {};
   };
 

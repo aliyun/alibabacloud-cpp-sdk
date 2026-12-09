@@ -48,12 +48,11 @@ namespace Models
 
 
   protected:
-    // The message returned for the operation. Valid values:
-    // 
-    // *   **SUCCESS** is returned if the operation is successful.
-    // *   An error message is returned if the operation fails.
+    // The execution result of applying the suggestion. Value description:
+    // - If the request is normal, **SUCCESS** is returned. 
+    // - If the request is abnormal, the specific error message is returned.
     shared_ptr<string> message_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

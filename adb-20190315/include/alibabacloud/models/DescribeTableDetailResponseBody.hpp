@@ -91,9 +91,9 @@ namespace Models
 
 
       protected:
-        // The partition ID. Only the numeric part of the partition name is returned.
+        // The shard ID. Only the numeric part of the shard name is returned.
         shared_ptr<int32_t> id_ {};
-        // The number of rows in the partition.
+        // The table size, measured in the number of rows.
         shared_ptr<int64_t> size_ {};
       };
 
@@ -108,7 +108,7 @@ namespace Models
 
 
     protected:
-      // The queried shards.
+      // The list of shards.
       shared_ptr<vector<Items::Shard>> shard_ {};
     };
 
@@ -138,9 +138,9 @@ namespace Models
 
 
   protected:
-    // The average number of rows in partitions.
+    // The average number of rows per shard.
     shared_ptr<int64_t> avgSize_ {};
-    // The queried shard.
+    // The list of shards.
     shared_ptr<DescribeTableDetailResponseBody::Items> items_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

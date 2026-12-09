@@ -133,21 +133,21 @@ namespace Models
 
 
     protected:
-      // The start time of the task. The time is accurate to milliseconds. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ss.SSSZ* format. The time is displayed in UTC.
+      // The start time of the task, accurate to milliseconds. Format: <i>yyyy-MM-ddTHH:mm:ss.SSSZ</i>.
       shared_ptr<string> createTime_ {};
-      // The name of the database that is involved in the import or export task.
+      // The name of the database involved in the import and export task.
       shared_ptr<string> DBName_ {};
       // The task ID.
       shared_ptr<string> jobName_ {};
       // The process ID.
       shared_ptr<string> processID_ {};
-      // The number of rows that are processed in the asynchronous import or export task.
+      // The number of data rows processed by the asynchronous import and export task.
       shared_ptr<int64_t> processRows_ {};
-      // The SQL statement that is used in the asynchronous import or export task.
+      // The details of the SQL statement used in the asynchronous import and export task.
       shared_ptr<string> sql_ {};
-      // The state of the task.
+      // The task status.
       shared_ptr<string> state_ {};
-      // The time when the task state was updated. The time is accurate to milliseconds. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ss.SSSZ* format. The time is displayed in UTC.
+      // The time when the task status was updated, accurate to milliseconds. Format: <i>yyyy-MM-ddTHH:mm:ss.SSSZ</i>.
       shared_ptr<string> updateTime_ {};
     };
 
@@ -200,15 +200,15 @@ namespace Models
   protected:
     // The cluster ID.
     shared_ptr<string> DBClusterId_ {};
-    // The queried asynchronous import and export tasks.
+    // The list of task information.
     shared_ptr<vector<DescribeLoadTasksRecordsResponseBody::LoadTasksRecords>> loadTasksRecords_ {};
     // The page number.
     shared_ptr<string> pageNumber_ {};
-    // The number of entries per page.
+    // The number of entries on the current page.
     shared_ptr<string> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of tasks.
     shared_ptr<string> totalCount_ {};
   };
 

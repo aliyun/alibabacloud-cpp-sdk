@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // Indicates whether an SLR is created.
+    // Indicates whether the service-linked role exists.
     shared_ptr<bool> hasServiceLinkedRole_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

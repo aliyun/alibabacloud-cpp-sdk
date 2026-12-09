@@ -163,23 +163,23 @@ namespace Models
 
 
       protected:
-        // The IP address of the SQL client that submits the SQL pattern.
+        // The IP address of the SQL client that submitted the pattern.
         shared_ptr<string> accessIp_ {};
-        // The details about the detection report of the SQL pattern.
+        // The details of the detection report for the current pattern.
         shared_ptr<string> detail_ {};
-        // The number of failed SQL patterns within the time range.
+        // The number of failures of the pattern within the queried time range.
         shared_ptr<int64_t> failedCount_ {};
-        // The SQL pattern ID.
+        // The ID of the SQL pattern.
         shared_ptr<string> patternId_ {};
-        // The number of executed SQL patterns within the time range.
+        // The number of executions of the pattern within the queried time range.
         shared_ptr<int64_t> queryCount_ {};
-        // The metrics related to the SQL pattern.
+        // The metrics related to the pattern.
         shared_ptr<string> relatedMetrics_ {};
-        // The SQL statement that represents the SQL pattern.
+        // The specific statement of the SQL pattern.
         shared_ptr<string> SQLPattern_ {};
-        // The names of tables.
+        // The table name.
         shared_ptr<string> tables_ {};
-        // The name of the database account that is used to submit the query.
+        // The username of the user who submitted the query pattern.
         shared_ptr<string> user_ {};
       };
 
@@ -216,17 +216,17 @@ namespace Models
 
 
     protected:
-      // The description of the detection result.
+      // The detection result information.
       shared_ptr<string> message_ {};
       // The name of the detection item.
       shared_ptr<string> name_ {};
-      // The detection result.
+      // The detection results.
       shared_ptr<vector<DetectionItems::Results>> results_ {};
-      // The severity level of the detection result. Valid values:
+      // The status of the detection result. Valid values:
       // 
-      // *   NORMAL
-      // *   WARNING
-      // *   CRITICAL
+      // - NORMAL
+      // - WARNING
+      // - CRITICAL
       shared_ptr<string> status_ {};
     };
 
@@ -265,11 +265,11 @@ namespace Models
   protected:
     // The cluster ID.
     shared_ptr<string> DBClusterId_ {};
-    // The queried detection items and detection results.
+    // The list of detection items and detection results.
     shared_ptr<vector<DescribeAbnormalPatternDetectionResponseBody::DetectionItems>> detectionItems_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of records.
     shared_ptr<string> totalCount_ {};
   };
 

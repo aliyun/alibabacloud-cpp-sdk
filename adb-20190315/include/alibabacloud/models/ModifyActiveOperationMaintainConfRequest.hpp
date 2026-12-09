@@ -130,13 +130,13 @@ namespace Models
 
 
   protected:
-    // The days on which you want to execute O\\&M events. Valid values: 1 to 7.
+    // The day of the week. Valid values: 1 to 7.
     shared_ptr<string> cycleTime_ {};
-    // The unit of the O\\&M cycle. Set the value to Week.
+    // The cycle type. Valid values: Week.
     shared_ptr<string> cycleType_ {};
-    // The end time of the maintenance window.
+    // The end time. Format: HH:mm:ssZ.
     shared_ptr<string> maintainEndTime_ {};
-    // The start time of the maintenance window.
+    // The start time. Format: HH:mm:ssZ.
     shared_ptr<string> maintainStartTime_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
@@ -145,10 +145,11 @@ namespace Models
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     shared_ptr<string> securityToken_ {};
-    // Specifies whether to enable O\\&M events.
+    // Specifies whether the feature is enabled. Valid values:
     // 
-    // *   1: yes.
-    // *   0: no.
+    // - 1: Enabled.
+    // 
+    // - 0: Disabled.
     shared_ptr<int32_t> status_ {};
   };
 

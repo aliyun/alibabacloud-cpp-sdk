@@ -112,12 +112,12 @@ namespace Models
 
 
   protected:
-    // The ID of the O\\&M event.
+    // The ID of the O\&M event.
     shared_ptr<string> ids_ {};
-    // Specifies whether to immediately execute the O\\&M event. Valid values:
+    // Specifies whether to immediately execute the O\&M event. Valid values:
     // 
-    // *   1: immediately executes the O\\&M event.
-    // *   0: executes the O\\&M event at a specific point in time.
+    // *   1: immediately executes the O\&M event.
+    // *   0: executes the O\&M event at a specific point in time.
     shared_ptr<int32_t> immediateStart_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
@@ -126,7 +126,7 @@ namespace Models
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     shared_ptr<string> securityToken_ {};
-    // The time from which you want to execute the O\\&M event.
+    // The time from which you want to execute the O\&M event.
     shared_ptr<string> switchTime_ {};
   };
 

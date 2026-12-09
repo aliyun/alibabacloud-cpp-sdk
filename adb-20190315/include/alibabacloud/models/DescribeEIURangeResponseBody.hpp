@@ -131,19 +131,21 @@ namespace Models
 
 
     protected:
+      // Reserved parameter. Not applicable.
       shared_ptr<string> defaultReservedNodeSize_ {};
-      // The suggested value for the number of EIUs.
+      // The recommended elastic I/O resource count.
       shared_ptr<string> defaultValue_ {};
-      // The queried range for the number of EIUs.
+      // The list of valid ranges for the elastic I/O resource count.
       shared_ptr<vector<int64_t>> EIURange_ {};
-      // A reserved parameter.
+      // Reserved parameter. Not applicable.
       shared_ptr<string> maxValue_ {};
-      // A reserved parameter.
+      // Reserved parameter. Not applicable.
       shared_ptr<string> minValue_ {};
+      // Reserved parameter. Not applicable.
       shared_ptr<vector<string>> reservedNodeSizeRange_ {};
-      // A reserved parameter.
+      // Reserved parameter. Not applicable.
       shared_ptr<string> step_ {};
-      // A reserved parameter.
+      // Reserved parameter. Not applicable.
       shared_ptr<vector<string>> storageResourceRange_ {};
     };
 
@@ -166,7 +168,7 @@ namespace Models
 
 
   protected:
-    // The queried information about the number of EIUs.
+    // The list of elastic I/O resource quantities.
     shared_ptr<DescribeEIURangeResponseBody::EIUInfo> EIUInfo_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

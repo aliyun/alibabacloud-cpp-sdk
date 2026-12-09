@@ -112,31 +112,27 @@ namespace Models
 
 
   protected:
-    // The language of query results. Valid values:
-    // 
-    // *   **zh-CN** (default): Chinese.
-    // *   **en-US**: English.
+    // The language of the response. Valid values:
+    // - **zh-CN** (default): Chinese
+    // - **en-US**: English
     shared_ptr<string> acceptLanguage_ {};
     // The billing method. Valid values:
-    // 
-    // *   **PrePaid**: subscription.
-    // *   **PostPaid**: pay-as-you-go.
+    // - **PrePaid**: subscription
+    // - **PostPaid**: pay-as-you-go
     shared_ptr<string> chargeType_ {};
-    // The version of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+    // The cluster version of the Data Warehouse Edition.
     shared_ptr<string> DBClusterVersion_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The region ID.
-    // 
-    // >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query regions.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The zone ID.
-    // 
-    // >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent zone list.
+    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query zones.
     shared_ptr<string> zoneId_ {};
   };
 

@@ -97,13 +97,13 @@ namespace Models
 
 
     protected:
-      // The description of the instance or cluster.
+      // The description of the cluster.
       shared_ptr<string> DBClusterDescription_ {};
-      // The instance or cluster ID.
+      // The instance ID.
       shared_ptr<string> DBClusterId_ {};
-      // The database type of the instance or cluster.
+      // The instance type.
       shared_ptr<string> DBType_ {};
-      // The storage size.
+      // The storage space.
       shared_ptr<float> storageSize_ {};
       // The number of tables.
       shared_ptr<int32_t> tableNumber_ {};
@@ -130,7 +130,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The queried instances or clusters.
+    // The list of available clusters.
     shared_ptr<vector<DescribeSyncAvailableDBClusterListResponseBody::SyncAvailableDBClusters>> syncAvailableDBClusters_ {};
   };
 

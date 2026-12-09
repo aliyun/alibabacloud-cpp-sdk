@@ -160,29 +160,29 @@ namespace Models
 
 
     protected:
-      // This parameter is unavailable.
+      // This parameter is invalid.
       shared_ptr<string> connId_ {};
-      // The name of the database on which the SQL statement was executed.
+      // The name of the database where the target SQL statement is executed.
       shared_ptr<string> DBName_ {};
-      // The start time of the execution of the SQL statement. The time is displayed in the ISO 8601 standard in the yyyy-MM-dd HH:mm:ss format. The time must be in UTC.
+      // The start time of the target SQL statement execution. The time is in the local time zone and follows the yyyy-MM-dd HH:mm:ss format.
       shared_ptr<string> executeTime_ {};
+      // The start time of the target SQL statement execution. The value is a millisecond timestamp.
       shared_ptr<int64_t> executeTimestamp_ {};
-      // The IP address and port number of the client that is used to execute the SQL statement.
+      // The IP address and port number of the client that executed the target SQL statement.
       shared_ptr<string> hostAddress_ {};
       // The task ID.
       shared_ptr<string> processID_ {};
-      // Details of the SQL statement.
+      // The details of the SQL statement.
       shared_ptr<string> SQLText_ {};
-      // The type of the SQL statement.
+      // The type of the target SQL statement.
       shared_ptr<string> SQLType_ {};
-      // Indicates whether the SQL statement was successfully executed. Valid values:
-      // 
-      // *   **true**
-      // *   **false**
+      // Indicates whether the target SQL statement was executed successfully. Valid values:
+      // - **true**: The execution was successful.
+      // - **false**: The execution failed.
       shared_ptr<string> succeed_ {};
-      // The amount of time that is consumed to execute the SQL statement. Unit: milliseconds.
+      // The execution duration of the target SQL statement. Unit: milliseconds.
       shared_ptr<string> totalTime_ {};
-      // The name of the user who executed the SQL statement.
+      // The username of the user who executed the target SQL statement.
       shared_ptr<string> user_ {};
     };
 
@@ -235,15 +235,15 @@ namespace Models
   protected:
     // The cluster ID.
     shared_ptr<string> DBClusterId_ {};
-    // The queried SQL audit logs.
+    // The details of the SQL audit logs.
     shared_ptr<vector<DescribeAuditLogRecordsResponseBody::Items>> items_ {};
-    // The page number of the returned page.
+    // The page number.
     shared_ptr<string> pageNumber_ {};
-    // The number of entries returned per page.
+    // The number of entries per page.
     shared_ptr<string> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<string> totalCount_ {};
   };
 

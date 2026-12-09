@@ -96,23 +96,23 @@ namespace Models
 
 
     protected:
-      // The start time of the task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+      // The start time. Format: yyyy-MM-ddTHH:mm:ssZ.
       shared_ptr<string> beginTime_ {};
-      // The end time of the task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+      // The end time. Format: yyyy-MM-ddTHH:mm:ssZ.
       shared_ptr<string> finishTime_ {};
-      // The progress of the task. Unit: %.
+      // The progress. Unit: percentage (%).
       shared_ptr<string> progress_ {};
       // The status. Valid values:
       // 
-      // *   Waiting
-      // *   Running
-      // *   Finished
-      // *   Failed
-      // *   Closed
-      // *   Cancel
-      // *   Retry
-      // *   Pause
-      // *   Stop
+      // - Waiting: waiting
+      // - Running: running
+      // - Finished: finished
+      // - Failed: failed
+      // - Closed: closed
+      // - Cancel: canceled
+      // - Retry: retry
+      // - Pause: paused
+      // - Stop: interrupted
       shared_ptr<string> status_ {};
       // The task ID.
       shared_ptr<int32_t> taskId_ {};
@@ -139,7 +139,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The queried task.
+    // The task information.
     shared_ptr<DescribeTaskInfoResponseBody::TaskInfo> taskInfo_ {};
   };
 

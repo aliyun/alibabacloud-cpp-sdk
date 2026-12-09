@@ -94,26 +94,23 @@ namespace Models
 
 
   protected:
-    // The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
-    // 
-    // >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/612241.html) operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+    // The ID of the Data Warehouse Edition cluster.
+    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/612241.html) operation to query the IDs of all Data Warehouse Edition clusters in the specified region.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The minor version to which you want to update.
-    // 
-    // >  You can call the **DescribeKernelVersion** operation to query the supported minor versions.
+    // The target Milvus version.
+    // > You can call the **DescribeKernelVersion** operation to query the Milvus versions supported by the cluster.
     shared_ptr<string> DBVersion_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The time when to perform the update. Valid values:
+    // The execution time. Valid values:
+    // * **0**: Immediately. This is the default value.
+    // * **1**: Within the maintenance window.
     // 
-    // *   **0** (default): immediately performs the update.
-    // *   **1**: performs the update during the maintenance window.
-    // 
-    // >  You can call the [ModifyDBClusterMaintainTime](https://help.aliyun.com/document_detail/612236.html) operation to modify the maintenance window of an AnalyticDB for MySQL cluster.
+    // > You can call the [ModifyDBClusterMaintainTime](https://help.aliyun.com/document_detail/612236.html) operation to modify the maintenance window of the cluster.
     shared_ptr<int32_t> switchMode_ {};
   };
 

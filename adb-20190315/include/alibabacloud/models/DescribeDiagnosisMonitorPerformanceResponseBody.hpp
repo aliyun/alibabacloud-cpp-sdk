@@ -138,29 +138,27 @@ namespace Models
 
 
     protected:
-      // The total execution duration. Unit: milliseconds.
-      // 
-      // >  This value is the cumulative value of the `QueuedTime`, `TotalPlanningTime`, and `ExecutionTime` parameters.
+      // The total execution duration of the query. Unit: milliseconds.
+      // > This metric is the sum of QueuedTime, TotalPlanningTime, and ExecutionTime.
       shared_ptr<int64_t> cost_ {};
-      // The peak memory of the query. Unit: bytes.
+      // The peak memory usage of the query. Unit: bytes.
       shared_ptr<int64_t> peakMemory_ {};
-      // The query ID.
+      // The task ID.
       shared_ptr<string> processId_ {};
-      // The IP address of the AnalyticDB for MySQL frontend node on which the SQL statement is executed.
+      // The IP address of the AnalyticDB for MySQL frontend node that executes the SQL statement.
       shared_ptr<string> rcHost_ {};
-      // The number of rows scanned.
+      // The number of scanned rows.
       shared_ptr<int64_t> scanRows_ {};
       // The amount of scanned data. Unit: bytes.
       shared_ptr<int64_t> scanSize_ {};
-      // The execution start time of the SQL statement. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+      // The execution start time of the SQL statement. The time is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> startTime_ {};
       // The status of the SQL statement. Valid values:
-      // 
-      // *   **running**
-      // *   **finished**
-      // *   **failed**
+      // - **running**: The SQL statement is running.
+      // - **finished**: The SQL statement is completed.
+      // - **failed**: The SQL statement failed.
       shared_ptr<string> status_ {};
-      // The database account that is used to submit the query.
+      // The username used to submit the query.
       shared_ptr<string> userName_ {};
     };
 
@@ -197,16 +195,16 @@ namespace Models
 
 
   protected:
-    // The monitoring information about queries displayed in Gantt charts.
+    // The data list used to draw the Gantt chart.
     shared_ptr<vector<DescribeDiagnosisMonitorPerformanceResponseBody::Performances>> performances_ {};
-    // The threshold for the number of queries displayed in a Gantt chart. Default value: 10000.
+    // The threshold for the number of queries used to draw a Gantt chart. Default value: 10000.
     // 
-    // >  Up to 10,000 queries can be displayed in a Gantt chart even if more queries exist.
+    // > Even if the actual number of queries exceeds 10,000, only 10,000 queries are used to draw the Gantt chart.
     shared_ptr<int32_t> performancesThreshold_ {};
-    // Indicates whether all queries are returned. Valid values:
+    // Indicates whether the returned queries include all queries. Valid values:
     // 
-    // *   true
-    // *   false
+    // - true: The returned queries include all queries.
+    // - false: The number of returned queries is limited by the backend, which means the returned queries do not include all queries.
     shared_ptr<bool> performancesTruncated_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

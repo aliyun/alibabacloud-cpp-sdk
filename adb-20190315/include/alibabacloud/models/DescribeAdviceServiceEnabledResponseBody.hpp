@@ -57,17 +57,15 @@ namespace Models
 
 
   protected:
-    // The returned message.
-    // 
-    // *   If the request was successful, **Success** is returned.
-    // *   If the request failed, an error message is returned.
+    // The message about the call result. Valid values:
+    // - **Success**: The request is successful. 
+    // - Other values: The specific error message returned when an exception occurs.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the suggestion feature is enabled. Valid values:
-    // 
-    // *   **True**
-    // *   **False**
+    // Indicates whether the advice service is enabled. Valid values:
+    // - **True**: Enabled. 
+    // - **False**: Disabled.
     shared_ptr<bool> result_ {};
   };
 

@@ -189,16 +189,18 @@ namespace Models
           shared_ptr<string> gmtCreate_ {};
           // The time when the vSwitch was modified.
           shared_ptr<string> gmtModified_ {};
-          // Indicates whether the vSwitch is the default vSwitch. Valid values: **true** **false**
+          // Indicates whether the vSwitch is the default vSwitch. Valid values:
+          // **true**: The vSwitch is the default vSwitch.
+          // **false**: The vSwitch is not the default vSwitch.
           shared_ptr<bool> isDefault_ {};
           // The zone ID of the vSwitch.
           shared_ptr<string> izNo_ {};
-          // The status of the vSwitch. Valid values:
+          // The status of the VPC. Valid values:
           // 
-          // *   Pending
-          // *   Available
+          // - Pending: The VPC is being configured.
+          // - Available: The VPC is available.
           shared_ptr<string> status_ {};
-          // The vSwitch ID.
+          // The IDs of the vSwitches.
           shared_ptr<string> vSwitchId_ {};
           // The name of the vSwitch.
           shared_ptr<string> vSwitchName_ {};
@@ -287,7 +289,7 @@ namespace Models
 
 
       protected:
-        // The ID of the Alibaba Cloud account.
+        // The Alibaba Cloud account ID.
         shared_ptr<string> aliUid_ {};
         // The user channel ID.
         shared_ptr<string> bid_ {};
@@ -299,17 +301,17 @@ namespace Models
         shared_ptr<string> gmtModified_ {};
         // Indicates whether the VPC is the default VPC in the region. Valid values:
         // 
-        // *   true
-        // *   false
+        // - true: The VPC is the default VPC in the region.
+        // - false: The VPC is not the default VPC in the region.
         shared_ptr<bool> isDefault_ {};
-        // The region in which the VPC resides.
+        // The region where the VPC is located.
         shared_ptr<string> regionNo_ {};
         // The status of the VPC. Valid values:
         // 
-        // *   Pending
-        // *   Available
+        // - Pending: The VPC is being configured.
+        // - Available: The VPC is available.
         shared_ptr<string> status_ {};
-        // The vSwitches in the VPC.
+        // The IDs of the vSwitches.
         shared_ptr<vector<Vpc::VSwitchs>> vSwitchs_ {};
         // The ID of the VPC.
         shared_ptr<string> vpcId_ {};
@@ -328,7 +330,7 @@ namespace Models
 
 
     protected:
-      // The queried VPC.
+      // The details of the VPCs.
       shared_ptr<vector<Vpcs::Vpc>> vpc_ {};
     };
 
@@ -353,7 +355,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The queried VPCs.
+    // The details of the VPCs.
     shared_ptr<DescribeVpcsResponseBody::Vpcs> vpcs_ {};
   };
 

@@ -90,7 +90,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The name of the service.
+    // The service name.
     shared_ptr<string> serviceName_ {};
   };
 

@@ -132,37 +132,33 @@ namespace Models
   protected:
     // The cluster ID.
     // 
-    // >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query a list of cluster IDs.
+    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The keyword that is used to query information by table name.
+    // The search keyword. Fuzzy match by table name is supported.
     shared_ptr<string> keyword_ {};
-    // The order in which to sort the queried information. Specify this parameter as an ordered JSON array that consists of the `Field` and `Type` fields. Example: `[{ "Field":"TableName", "Type":"Asc" }]`.
-    // 
-    // *   `Field` specifies the field that is used to sort the queried information. The following fields are supported: `TableName`, ColdDataSize, DataSize, PrimaryKeyIndexSize, RowCount, IndexSize, SchemaName, and PartitionCount.
-    // 
-    // *   `Type` specifies the sorting order. Valid values (case-insensitive):
-    // 
-    //     *   **Desc**: descending order.
-    //     *   **Asc**: ascending order.
+    // The sorting rule based on specified fields. The value is in JSON format and is an ordered JSON array. Composite sorting is performed in the sequence of the input array. The value contains the Field and Type fields. Example: `[{"Field":"TableName", "Type":"Asc"}]`. Details:
+    // * Field: the name of the field to sort by. Valid values: TableName, ColdDataSize, DataSize, PrimaryKeyIndexSize, RowCount, IndexSize, SchemaName, and PartitionCount.
+    // * Type: the sorting order. Valid values (case-insensitive):
+    //     * **Desc**: descending order.
+    //     * **Asc**: ascending order.
     shared_ptr<string> order_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The page number. Pages start from page 1. Default value: **1**.
+    // The page number. The value must be a positive integer greater than 0. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Valid values:
-    // 
-    // *   **30** (default)
-    // *   **50**
-    // *   **100**
+    // - **30** (default)
+    // - **50**
+    // - **100**
     shared_ptr<int32_t> pageSize_ {};
-    // The region ID of the cluster.
-    // 
-    // >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+    // The region ID.
+    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region ID.
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
+    // The database name.
     shared_ptr<string> schemaName_ {};
   };
 

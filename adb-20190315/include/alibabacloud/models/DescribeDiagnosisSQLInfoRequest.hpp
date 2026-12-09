@@ -94,48 +94,38 @@ namespace Models
 
 
   protected:
-    // The ID of the cluster.
-    // 
-    // >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a specific region.
+    // The cluster ID.
+    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the ID of an AnalyticDB for MySQL Data Warehouse Edition cluster in a specified region.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The language of file titles and error messages. Valid values:
-    // 
-    // *   **zh**: simplified Chinese
-    // *   **en**: English
-    // *   **ja**: Japanese
-    // *   **zh-tw**: traditional Chinese
+    // The language of the downloaded file title and some error messages. Valid values:
+    // - **zh**: Simplified Chinese.
+    // - **en**: English.
+    // - **ja**: Japanese.
+    // - **zh-tw**: Traditional Chinese.
     // 
     // This parameter is required.
     shared_ptr<string> lang_ {};
-    // The ID of the query.
-    // 
-    // >  You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL summary information of a specified AnalyticDB for MySQL cluster, including the query ID.
+    // The query ID.
+    // > You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL statement summary of a specified AnalyticDB for MySQL cluster, including the query ID.
     // 
     // This parameter is required.
     shared_ptr<string> processId_ {};
-    // The IP address and port number of the AnalyticDB for MySQL frontend node on which the SQL statement is executed.
-    // 
-    // >  You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL summary information of a specified AnalyticDB for MySQL cluster, including the IP address and port number of the frontend node.
+    // The IP address and port of the AnalyticDB for MySQL frontend node that executes the SQL statement.
+    // > You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL statement summary of a specified AnalyticDB for MySQL cluster, including the IP address and port of the frontend node.
     shared_ptr<string> processRcHost_ {};
-    // The execution start time of the SQL statement. Specify the time in the UNIX timestamp format. Unit: milliseconds.
-    // 
-    // >  You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL summary information of a specified AnalyticDB for MySQL cluster, including the execution start time of the SQL statement.
+    // The start time of the SQL statement execution. The time is a UNIX timestamp in milliseconds.
+    // > You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL statement summary of a specified AnalyticDB for MySQL cluster, including the start time of the SQL statement execution.
     shared_ptr<int64_t> processStartTime_ {};
-    // The state of the SQL statement. Valid values:
-    // 
-    // *   **running**
-    // 
-    // *   **finished**
-    // 
-    // *   **failed**
-    // 
-    // > You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL summary information of a specified AnalyticDB for MySQL cluster, including the state of the SQL statement.
+    // The status of the SQL statement. Valid values:
+    // - **running**: Running.
+    // - **finished**: Completed.
+    // - **failed**: Failed.
+    // > You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL statement summary of a specified AnalyticDB for MySQL cluster, including the status of the SQL statement.
     shared_ptr<string> processState_ {};
-    // The region ID of the cluster.
-    // 
-    // >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+    // The region ID.
+    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region IDs supported by AnalyticDB for MySQL.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

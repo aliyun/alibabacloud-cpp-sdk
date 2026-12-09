@@ -140,35 +140,31 @@ namespace Models
 
 
   protected:
-    // The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
-    // 
-    // >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.
+    // The ID of the Data Warehouse Edition cluster.
+    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition clusters in the specified region.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // Specifies whether to obtain details about the source instance or cluster.
+    // Specifies whether to retrieve the details of the source instance.
     shared_ptr<bool> getSourceDetail_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The page number. Pages start from page 1. Default value: 1.
+    // The page number. Valid values: an integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
     // The region ID.
-    // 
-    // >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query information about supported regions and zones, including region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The description of the source cluster.
+    // The description of the source instance.
     shared_ptr<string> sourceDBClusterDescription_ {};
-    // The ID of the source cluster. You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/170879.html) operation to query backup set IDs.
-    // 
-    // >  If you want to restore the data of an ApsaraDB for ClickHouse cluster, this parameter is required.
+    // The source instance ID.
     shared_ptr<string> sourceDBClusterId_ {};
-    // The source database type.
+    // The type of the source database.
     shared_ptr<string> sourceDBType_ {};
   };
 

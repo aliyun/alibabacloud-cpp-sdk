@@ -158,30 +158,30 @@ namespace Models
 
 
   protected:
-    // The specifications of computing resources.
-    // 
-    // >  You can call the [DescribeComputeResource](https://help.aliyun.com/document_detail/469002.html) operation to query the specifications of computing resources.
+    // The compute resource specifications.
+    // >You can call the [DescribeComputeResource](https://help.aliyun.com/document_detail/469002.html) operation to query the compute resource specifications.
     shared_ptr<string> computeResource_ {};
-    // The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
-    // 
-    // *   This parameter can be left empty when **Operation** is set to **Buy**.
-    // *   This parameter must be specified when **Operation** is set to **Upgrade** or **Downgrade**.
-    // 
-    // >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+    // The ID of the Data Warehouse Edition cluster.
+    // - If **Operation** is **Buy**, this parameter can be left empty.
+    // - If **Operation** is **Upgrade** or **Downgrade**, this parameter is required.
+    // >You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the ID of the Data Warehouse Edition cluster.
     shared_ptr<string> DBClusterId_ {};
-    // The version of the AnalyticDB for MySQL Data Warehouse Edition cluster. Set the value to **3.0**.
+    // The cluster version. Valid values:
+    // - **3.0** (default): Data Warehouse Edition.
+    // - **5.0**: includes Data Lakehouse Edition, Enterprise Edition, and Basic Edition.
     shared_ptr<string> DBClusterVersion_ {};
-    // The type of the operation. Valid values:
-    // 
-    // *   **Buy**: purchases a cluster.
-    // *   **Modify**: changes configurations of a cluster.
+    // The operation type. Valid values:
+    // - **Buy**: creates a cluster.
+    // - **Modify**: modifies the specifications of a cluster.
     shared_ptr<string> operation_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
+    // The product edition. Valid values:
+    // - **EnterpriseVersion**: Enterprise Edition.
+    // - **BasicVersion**: Basic Edition.
     shared_ptr<string> productVersion_ {};
-    // The region ID of the cluster.
-    // 
-    // >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+    // The region ID.
+    // >You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region ID of the cluster.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
@@ -189,20 +189,17 @@ namespace Models
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The specifications of storage resources. Default value: **8ACU**. Valid values:
-    // 
-    // *   **8ACU**
-    // *   **12ACU**
-    // *   **16ACU**
+    // The storage resource specifications. Default value: **8ACU**. Valid values:
+    // - **8ACU**
+    // - **12ACU**
+    // - **16ACU**
     shared_ptr<string> storageSize_ {};
-    // The type of the sub-operation. Valid values:
-    // 
-    // *   **Upgrade**: upgrades a cluster.
-    // *   **Downgrade**: downgrades a cluster.
+    // The sub-operation type. Valid values:
+    // - **Upgrade**: upgrades the specifications of a cluster.
+    // - **Downgrade**: downgrades the specifications of a cluster.
     shared_ptr<string> subOperation_ {};
-    // The zone ID of the cluster.
-    // 
-    // >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/612293.html) operation to query the most recent zone list.
+    // The zone ID.
+    // >You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/612293.html) operation to query the zone ID of the cluster.
     shared_ptr<string> zoneId_ {};
   };
 

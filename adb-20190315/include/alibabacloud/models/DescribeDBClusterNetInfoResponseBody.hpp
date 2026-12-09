@@ -186,10 +186,10 @@ namespace Models
 
 
   protected:
-    // The network type of the cluster.
+    // Cluster network type.
     shared_ptr<string> clusterNetworkType_ {};
     shared_ptr<DescribeDBClusterNetInfoResponseBody::Items> items_ {};
-    // The request ID.
+    // Request ID.
     shared_ptr<string> requestId_ {};
   };
 

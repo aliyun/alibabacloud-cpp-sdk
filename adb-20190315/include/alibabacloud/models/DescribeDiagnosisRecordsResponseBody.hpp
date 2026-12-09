@@ -335,68 +335,62 @@ namespace Models
     protected:
       // The source IP address.
       shared_ptr<string> clientIp_ {};
-      // The total execution duration. Unit: milliseconds.
-      // 
-      // >  This value is the cumulative value of the `QueuedTime`, `TotalPlanningTime`, and `ExecutionTime` parameters.
+      // The total execution duration of the query. Unit: milliseconds.
+      // > This duration metric is the sum of the `QueuedTime`, `TotalPlanningTime`, and `ExecutionTime` metrics.
       shared_ptr<int64_t> cost_ {};
-      // The name of the database on which the SQL statement is executed.
+      // The name of the database in which the SQL statement was executed.
       shared_ptr<string> database_ {};
-      // The number of rows written to the table by an extract, transform, and load (ETL) task.
+      // The number of rows written to the table by the ETL task.
       shared_ptr<int64_t> etlWriteRows_ {};
-      // The execution duration. Unit: milliseconds.
+      // The execution duration of the query. Unit: milliseconds.
       shared_ptr<int64_t> executionTime_ {};
       // The amount of returned data. Unit: bytes.
       shared_ptr<int64_t> outputDataSize_ {};
-      // The number of rows returned.
+      // The number of returned rows.
       shared_ptr<int64_t> outputRows_ {};
-      // The SQL pattern ID.
-      // 
-      // >  You can call the [DescribePatternPerformance](https://help.aliyun.com/document_detail/612503.html) operation to query the performance metrics of an SQL pattern within a time range.
+      // The ID of the SQL pattern.
+      // > You can call the [DescribePatternPerformance](https://help.aliyun.com/document_detail/612503.html) operation to query the detailed metrics of the SQL pattern executed within a specified time period.
       shared_ptr<string> patternId_ {};
-      // The peak memory. Unit: bytes.
+      // The peak memory usage. Unit: bytes.
       shared_ptr<int64_t> peakMemory_ {};
       // The query ID.
       shared_ptr<string> processId_ {};
-      // The query properties.
+      // The property key-value descriptions.
       shared_ptr<vector<Querys::QueryProperties>> queryProperties_ {};
-      // The amount of time that is consumed for queuing. Unit: milliseconds.
+      // The queue time. Unit: milliseconds.
       shared_ptr<int64_t> queueTime_ {};
-      // The IP address and port number of the AnalyticDB for MySQL frontend node on which the SQL statement is executed.
+      // The IP address and port of the AnalyticDB for MySQL frontend node that executed the SQL statement.
       shared_ptr<string> rcHost_ {};
-      // The execution duration rank of operators that are used in the SQL statement.
-      // 
-      // > This field is returned only for SQL statements that have the `Status` parameter set to `running`.
+      // The execution duration ranking of internal operators in the SQL statement.
+      // > This field is returned only for SQL statements that are running, which means the `Status` field is set to `running`.
       shared_ptr<int32_t> resourceCostRank_ {};
-      // The resource group to which the SQL statement belongs.
+      // The resource pool to which the SQL statement belongs.
       shared_ptr<string> resourceGroup_ {};
-      // The SQL statement.
-      // 
-      // > For performance considerations, an SQL statement cannot exceed 5,120 characters in length. Otherwise, the SQL statement is truncated. You can call the [DownloadDiagnosisRecords](https://help.aliyun.com/document_detail/308212.html) operation to download the diagnostic information about SQL statements that meet a condition in an AnalyticDB for MySQL cluster, including the complete SQL statements.
+      // The details of the SQL statement.
+      // > For performance considerations, a maximum of 5,120 characters can be displayed for an SQL statement. SQL statements that exceed this limit are truncated. You can call the [DownloadDiagnosisRecords](https://help.aliyun.com/document_detail/308212.html) operation to download the summary information of SQL statements that meet the specified conditions, including the complete SQL statements.
       shared_ptr<string> SQL_ {};
-      // Indicates whether the SQL statement is truncated. Valid values:
-      // 
-      // *   **true**
-      // *   **false**
+      // Specifies whether the length of the query result exceeds the threshold and is truncated. Valid values:
+      // - **true**: The length of the query result exceeds the threshold.
+      // - **false**: The length of the query result does not exceed the threshold.
       shared_ptr<bool> SQLTruncated_ {};
-      // The maximum length of the SQL statement. 5120 is returned. Unit: character. SQL statements that exceed this limit are truncated.
+      // The truncation threshold for the SQL statement. The value is fixed at 5,120 characters. SQL statements that exceed this length are truncated.
       shared_ptr<int64_t> SQLTruncatedThreshold_ {};
-      // The number of entries scanned.
+      // The number of scanned rows.
       shared_ptr<int64_t> scanRows_ {};
       // The amount of scanned data. Unit: bytes.
       shared_ptr<int64_t> scanSize_ {};
-      // The beginning of the time range in which the SQL statement is executed. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+      // The execution start time of the SQL statement. The time is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> startTime_ {};
-      // The state of the SQL statement. Valid values:
-      // 
-      // *   **running**
-      // *   **finished**
-      // *   **failed**
+      // The status of the SQL statement. Valid values:
+      // - **running**: The SQL statement is running.
+      // - **finished**: The SQL statement is finished.
+      // - **failed**: The SQL statement failed.
       shared_ptr<string> status_ {};
-      // The amount of time that is consumed to generate an execution plan. Unit: milliseconds.
+      // The time taken to generate the execution plan. Unit: milliseconds.
       shared_ptr<int64_t> totalPlanningTime_ {};
-      // The total number of stages generated.
+      // The total number of stages generated by the query.
       shared_ptr<int32_t> totalStages_ {};
-      // The username that is used to execute the SQL statement.
+      // The username that executed the SQL statement.
       shared_ptr<string> userName_ {};
     };
 
@@ -442,13 +436,13 @@ namespace Models
   protected:
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page.
+    // The number of entries on the current page.
     shared_ptr<int32_t> pageSize_ {};
-    // The queried SQL statements.
+    // The list of SQL statement details.
     shared_ptr<vector<DescribeDiagnosisRecordsResponseBody::Querys>> querys_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+    // The ID of the Data Warehouse Edition cluster.
     shared_ptr<string> DBClusterId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

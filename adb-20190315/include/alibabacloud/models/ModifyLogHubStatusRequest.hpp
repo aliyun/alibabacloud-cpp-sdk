@@ -112,17 +112,16 @@ namespace Models
 
 
   protected:
-    // The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
-    // 
-    // >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.
+    // The ID of the Data Warehouse Edition cluster.
+    // >You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the ID of the Data Warehouse Edition cluster.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The name of the log shipping job.
+    // The name of the delivery task.
     // 
     // This parameter is required.
     shared_ptr<string> deliverName_ {};
-    // The name of the Logstore.
+    // The name of the Simple Log Service Logstore.
     // 
     // This parameter is required.
     shared_ptr<string> logStoreName_ {};
@@ -134,13 +133,7 @@ namespace Models
     shared_ptr<string> projectName_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The status of the log shipping job.
-    // 
-    // Valid values:
-    // 
-    // *   Delete
-    // *   Pause
-    // *   Restart
+    // The SLS status.
     // 
     // This parameter is required.
     shared_ptr<string> status_ {};

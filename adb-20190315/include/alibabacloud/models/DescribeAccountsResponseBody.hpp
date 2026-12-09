@@ -233,6 +233,7 @@ namespace Models
 
 
   protected:
+    // The information about the database accounts.
     shared_ptr<DescribeAccountsResponseBody::AccountList> accountList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

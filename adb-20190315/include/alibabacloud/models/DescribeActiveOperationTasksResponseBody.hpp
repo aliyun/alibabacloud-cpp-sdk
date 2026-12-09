@@ -317,70 +317,73 @@ namespace Models
 
 
     protected:
-      // Indicates whether the O\\&M task can be canceled. Valid values:
+      // Specifies whether the event can be canceled. Valid values:
       // 
-      // *   0: no.
-      // *   1: yes.
+      // - 0: no
+      // 
+      // - 1: yes
       shared_ptr<string> allowCancel_ {};
-      // Indicates whether the execution time of the O\\&M task can be changed. Valid values:
+      // Specifies whether the time can be modified. Valid values:
       // 
-      // *   0: no.
-      // *   1: yes.
+      // - 0: no
+      // 
+      // - 1: yes
       shared_ptr<string> allowChange_ {};
-      // The trigger level of the O\\&M task.
+      // The change level.
       shared_ptr<string> changeLevel_ {};
-      // The trigger level of the O\\&M task.
+      // The change level in English.
       shared_ptr<string> changeLevelEn_ {};
-      // The trigger level of the O\\&M task in Chinese.
+      // The change level in Chinese.
       shared_ptr<string> changeLevelZh_ {};
-      // The time when the O\\&M task was created.
+      // The creation time.
       shared_ptr<string> createdTime_ {};
-      // The zone ID.
+      // The current availability zone.
       shared_ptr<string> currentAVZ_ {};
       // The database type.
       shared_ptr<string> dbType_ {};
       // The database version.
       shared_ptr<string> dbVersion_ {};
-      // The end time of the O\\&M task.
+      // The deadline.
       shared_ptr<string> deadline_ {};
-      // The O\\&M task ID.
+      // The task ID.
       shared_ptr<int32_t> id_ {};
-      // The impact of the O\\&M task.
+      // The impact.
       shared_ptr<string> impact_ {};
-      // The impact of the O\\&M task.
+      // The impact description in English.
       shared_ptr<string> impactEn_ {};
-      // The impact of the O\\&M task in Chinese.
+      // The impact description in Chinese.
       shared_ptr<string> impactZh_ {};
-      // The description of the O\\&M task.
+      // The description.
       shared_ptr<string> insComment_ {};
-      // The name of the cluster.
+      // The cluster name.
       shared_ptr<string> insName_ {};
-      // The time when the O\\&M task was modified.
+      // The modification time.
       shared_ptr<string> modifiedTime_ {};
-      // The preparation time period for the O\\&M task.
+      // The preparation interval.
       shared_ptr<string> prepareInterval_ {};
-      // The region ID.
+      // The region.
       shared_ptr<string> region_ {};
-      // The response message.
+      // The result information.
       shared_ptr<string> resultInfo_ {};
-      // The start time of the O\\&M task.
+      // The start time.
       shared_ptr<string> startTime_ {};
-      // The status of the O\\&M task. Valid values:
+      // The status. Valid values:
       // 
-      // *   3: pending.
-      // *   4: executing.
+      // - 3: pending
+      // 
+      // - 4: running
       shared_ptr<int32_t> status_ {};
-      // The child instance IDs.
+      // The list of sub-instances.
       shared_ptr<vector<string>> subInsNames_ {};
-      // The time when the switchover was performed.
+      // The switchover time.
       shared_ptr<string> switchTime_ {};
-      // The parameters of the O\\&M task.
+      // The task parameters.
       shared_ptr<string> taskParams_ {};
-      // The type of the O\\&M task.
+      // The task type.
       shared_ptr<string> taskType_ {};
-      // The type of the O\\&M task.
+      // The task type in English.
       shared_ptr<string> taskTypeEn_ {};
-      // The type of the O\\&M task in Chinese.
+      // The task type in Chinese.
       shared_ptr<string> taskTypeZh_ {};
     };
 
@@ -424,7 +427,7 @@ namespace Models
 
 
   protected:
-    // The queried O\\&M tasks.
+    // The list of items.
     shared_ptr<vector<DescribeActiveOperationTasksResponseBody::Items>> items_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
@@ -432,7 +435,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int32_t> totalRecordCount_ {};
   };
 

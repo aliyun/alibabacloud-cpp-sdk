@@ -76,7 +76,7 @@ namespace Models
     protected:
       // The number of connections.
       shared_ptr<int64_t> count_ {};
-      // The username of the database account.
+      // The username.
       shared_ptr<string> user_ {};
     };
 
@@ -118,7 +118,7 @@ namespace Models
 
 
     protected:
-      // The IP address of the client.
+      // The client IP address.
       shared_ptr<string> accessIp_ {};
       // The number of connections.
       shared_ptr<int64_t> count_ {};
@@ -159,13 +159,13 @@ namespace Models
 
 
   protected:
-    // The queried client IP addresses.
+    // The client IP address information.
     shared_ptr<vector<DescribeConnectionCountRecordsResponseBody::AccessIpRecords>> accessIpRecords_ {};
     // The cluster ID.
     shared_ptr<string> DBClusterId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The queried database accounts.
+    // The list of user information.
     shared_ptr<vector<DescribeConnectionCountRecordsResponseBody::UserRecords>> userRecords_ {};
   };
 

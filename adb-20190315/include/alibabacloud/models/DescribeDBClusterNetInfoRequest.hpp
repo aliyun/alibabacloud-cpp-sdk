@@ -94,10 +94,11 @@ namespace Models
 
 
   protected:
-    // The cluster ID.
+    // Cluster ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
+    // Database engine.
     shared_ptr<string> engine_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};

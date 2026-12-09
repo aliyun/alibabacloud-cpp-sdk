@@ -202,42 +202,41 @@ namespace Models
 
 
     protected:
-      // The average `CPU Time` value on each compute node in the stage. Unit: milliseconds.
+      // The average CPU time of the stage across all compute nodes, in milliseconds.
       shared_ptr<int64_t> CPUTimeAvg_ {};
-      // The maximum `CPU Time` value on each compute node in the stage. Unit: milliseconds.
+      // The maximum CPU time of the stage across all compute nodes, in milliseconds.
       shared_ptr<int64_t> CPUTimeMax_ {};
-      // The minimum `CPU Time` value on each compute node in the stage. Unit: milliseconds.
+      // The minimum CPU time of the stage across all compute nodes, in milliseconds.
       shared_ptr<int64_t> CPUTimeMin_ {};
-      // The average amount of input data on each compute node in the stage. Unit: bytes.
+      // The average input data size across all compute nodes for the stage, in bytes.
       shared_ptr<int64_t> inputSizeAvg_ {};
-      // The maximum amount of input data on each compute node in the stage. Unit: byte.
+      // The maximum input data size across all compute nodes for the stage, in bytes.
       shared_ptr<int64_t> inputSizeMax_ {};
-      // The minimum amount of input data on each compute node in the stage. Unit: bytes.
+      // The minimum input data size across all compute nodes for the stage, in bytes.
       shared_ptr<int64_t> inputSizeMin_ {};
-      // The total CPU time consumed by all operators in the stage, which is equivalent to the total CPU time of the stage. You can use this parameter to determine which parts of the stage consume a large amount of computing resources. Unit: milliseconds.
+      // The total operator duration within the stage, which is equivalent to the CPU time of the stage and is active in identifying which parts of the query consume more compute resources, in milliseconds.
       shared_ptr<int64_t> operatorCost_ {};
-      // The maximum memory usage when the SQL statement is executed. Unit: bytes.
+      // The peak memory usage when the target SQL statement is executed, in bytes.
       shared_ptr<int64_t> peakMemory_ {};
-      // The average amount of data scanned by a scan operator on each storage node in the stage. Unit: bytes.
+      // The average scanned data size across all storage nodes for stages with data scan operators, in bytes.
       shared_ptr<int64_t> scanSizeAvg_ {};
-      // The maximum amount of data scanned by a scan operator on each storage node in the stage. Unit: bytes.
+      // The maximum scanned data size across all storage nodes for stages with data scan operators, in bytes.
       shared_ptr<int64_t> scanSizeMax_ {};
-      // The minimum amount of data scanned by a scan operator on each storage node in the stage. Unit: bytes.
+      // The minimum scanned data size across all storage nodes for stages with data scan operators, in bytes.
       shared_ptr<int64_t> scanSizeMin_ {};
-      // The average amount of time consumed by a scan operator to read data on each storage node in the stage. Unit: milliseconds.
+      // The average time consumed to read data across all storage nodes for stages with data scan operators, in milliseconds.
       shared_ptr<int64_t> scanTimeAvg_ {};
-      // The maximum amount of time consumed by a scan operator to read data on each storage node in the stage. Unit: milliseconds.
+      // The maximum time consumed to read data across all storage nodes for stages with data scan operators, in milliseconds.
       shared_ptr<int64_t> scanTimeMax_ {};
-      // The minimum amount of time consumed by a scan operator to read data on each storage node in the stage. Unit: milliseconds.
+      // The minimum time consumed to read data across all storage nodes for stages with data scan operators, in milliseconds.
       shared_ptr<int64_t> scanTimeMin_ {};
       // The stage ID.
       shared_ptr<int32_t> stageId_ {};
-      // The final execution state of the stage. Valid values:
-      // 
-      // *   FINISHED
-      // *   CANCELED
-      // *   ABORTED
-      // *   FAILED
+      // The final execution state of the plan stage. Valid values:
+      // * FINISHED: completed
+      // * CANCELED: canceled
+      // * ABORTED: aborted
+      // * FAILED: failed
       shared_ptr<string> state_ {};
     };
 
@@ -398,38 +397,37 @@ namespace Models
 
 
     protected:
-      // The total CPU time consumed by all operators on multithreaded servers when the SQL statement is executed. Unit: milliseconds.
+      // The total time consumed by operators to process data units when the target SQL statement is executed. This value is accumulated across multiple servers and threads, in milliseconds.
       shared_ptr<int64_t> CPUTime_ {};
-      // The IP address of the client that is used to execute the SQL statement.
+      // The IP address of the client that submitted the target SQL statement.
       shared_ptr<string> clientIP_ {};
-      // The name of the database on which the SQL statement was executed.
+      // The name of the database where the target SQL statement is executed.
       shared_ptr<string> database_ {};
-      // The total number of rows generated by the SQL statement.
+      // The total number of output rows of the target SQL statement.
       shared_ptr<int64_t> outputRows_ {};
-      // The total amount of data generated by the SQL statement. Unit: bytes.
+      // The total output data size of the target SQL statement, in bytes.
       shared_ptr<int64_t> outputSize_ {};
-      // The maximum memory usage when the SQL statement is executed. Unit: bytes.
+      // The peak memory usage when the target SQL statement is executed, in bytes.
       shared_ptr<int64_t> peakMemory_ {};
-      // The amount of time consumed to generate the execution plan of the SQL statement. Unit: milliseconds.
+      // The time consumed to generate the execution plan for the target SQL statement, in milliseconds.
       shared_ptr<int64_t> planningTime_ {};
-      // The amount of time consumed to queue the SQL statement. Unit: milliseconds.
+      // The queuing time for executing the target SQL statement, in milliseconds.
       shared_ptr<int64_t> queuedTime_ {};
       // The SQL statement.
       shared_ptr<string> SQL_ {};
-      // The execution start time of the SQL statement. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+      // The start time of the execution of the target SQL statement. The value is a UNIX timestamp in milliseconds.
       shared_ptr<string> startTime_ {};
-      // The final execution state of the SQL statement. Valid values:
-      // 
-      // *   FINISHED
-      // *   FAILED
+      // The final execution state of the target SQL statement. Valid values:
+      // * FINISHED: completed
+      // * FAILED: failed
       shared_ptr<string> state_ {};
-      // The total number of stages in the SQL statement.
+      // The total number of stages included in the target SQL statement.
       shared_ptr<int64_t> totalStage_ {};
-      // The total number of tasks in the SQL statement.
+      // The total number of tasks included in the target SQL statement.
       shared_ptr<int64_t> totalTask_ {};
-      // The total amount of time consumed to execute the SQL statement. Unit: milliseconds.
+      // The total execution time of the target SQL statement, in milliseconds.
       shared_ptr<int64_t> totalTime_ {};
-      // The name of the user who submitted the SQL statement.
+      // The username of the user who submitted the target SQL statement.
       shared_ptr<string> user_ {};
     };
 
@@ -468,13 +466,13 @@ namespace Models
 
 
   protected:
-    // The execution information about the SQL statement.
+    // The detailed execution information of the target SQL statement.
     shared_ptr<DescribeSQLPlanResponseBody::Detail> detail_ {};
-    // The original information about the SQL statement.
+    // The detailed raw data of the SQL plan.
     shared_ptr<string> originInfo_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The queried plan in different stages.
+    // The list of plan stage information.
     shared_ptr<vector<DescribeSQLPlanResponseBody::StageList>> stageList_ {};
   };
 

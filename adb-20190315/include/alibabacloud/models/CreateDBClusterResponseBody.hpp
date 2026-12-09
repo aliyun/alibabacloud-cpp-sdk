@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
+    // The ID of the Data Warehouse Edition cluster.
     shared_ptr<string> DBClusterId_ {};
-    // The ID of the order.
+    // The order ID.
     shared_ptr<string> orderId_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The ID of the resource group to which the cluster belongs.
+    // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
   };
 

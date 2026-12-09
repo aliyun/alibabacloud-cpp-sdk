@@ -83,15 +83,15 @@ namespace Models
 
 
     protected:
-      // The information about the detection result.
+      // The detection result message.
       shared_ptr<string> message_ {};
       // The name of the detection item.
       shared_ptr<string> name_ {};
-      // The severity level of the detection result. Valid values:
+      // The status of the detection result. Valid values:
       // 
-      // *   NORMAL
-      // *   WARNING
-      // *   CRITICAL
+      // - NORMAL
+      // - WARNING
+      // - CRITICAL
       shared_ptr<string> status_ {};
     };
 
@@ -130,11 +130,11 @@ namespace Models
   protected:
     // The cluster ID.
     shared_ptr<string> DBClusterId_ {};
-    // The queried detection items and detection results.
+    // The list of detection items and their detection results.
     shared_ptr<vector<DescribeControllerDetectionResponseBody::DetectionItems>> detectionItems_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The number of detection result records, which is determined by the actual results of the detection items.
     shared_ptr<string> totalCount_ {};
   };
 

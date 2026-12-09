@@ -151,39 +151,34 @@ namespace Models
   protected:
     // The ID of the backup set.
     shared_ptr<string> backupId_ {};
-    // The Resource Access Management (RAM) role of the Alibaba Cloud account to which the backup set belongs.
-    // 
-    // >  This parameter must be specified only when cross-account backup operations are performed.
+    // The name of the RAM role under the Alibaba Cloud account that owns the backup set in cross-account backup scenarios. 
+    // > Specify this parameter only for cross-account backups.
     shared_ptr<string> crossRole_ {};
-    // The Alibaba Cloud account to which the backup set belongs.
-    // 
-    // >  This parameter must be specified only when cross-account backup operations are performed.
+    // The Alibaba Cloud account that owns the backup set in cross-account backup scenarios. 
+    // > Specify this parameter only for cross-account backups.
     shared_ptr<string> crossUid_ {};
-    // The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
-    // 
-    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.
+    // The ID of the Data Warehouse Edition cluster.
+    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of Data Warehouse Edition clusters in a specified region.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The end of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC. The end time must be later than the start time.
+    // The end time of the query. The end time must be later than the start time. Format: yyyy-MM-ddTHH:mmZ.
     shared_ptr<string> endTime_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The page number. Pages start from page 1. Default value: 1.
+    // The page number. Valid values: positive integers that are greater than 0 and do not exceed the maximum value of the Integer data type. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Valid values:
-    // 
-    // *   **30** (default)
-    // *   **50**
-    // *   **100**
+    // - **30** (default)
+    // - **50**
+    // - **100**
     shared_ptr<int32_t> pageSize_ {};
     // The region ID.
-    // 
-    // >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
+    // The start time of the query. Format: yyyy-MM-ddTHH:mmZ.
     shared_ptr<string> startTime_ {};
   };
 

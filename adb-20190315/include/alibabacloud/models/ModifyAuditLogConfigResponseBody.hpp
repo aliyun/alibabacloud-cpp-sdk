@@ -48,12 +48,13 @@ namespace Models
 
 
   protected:
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the status of SQL audit is updated. Valid values:
+    // Indicates whether the status of the SQL audit feature is updated. Valid values:
     // 
-    // *   **true**: The status of SQL audit is updated.
-    // *   **false**: The status of SQL audit is not updated.
+    // - **true**: The status is updated.
+    // 
+    // - **false**: The status failed to be updated.
     shared_ptr<bool> updateSucceed_ {};
   };
 

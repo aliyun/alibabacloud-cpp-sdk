@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The O\\&M event IDs that are separated by commas (,).
+    // The O\&M event IDs that are separated by commas (,).
     shared_ptr<string> ids_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

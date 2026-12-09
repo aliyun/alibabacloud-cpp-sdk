@@ -82,13 +82,11 @@ namespace Models
 
 
     protected:
-      // The key of the tag. If you want to add multiple tags to a single cluster at a time, click **Add** and enter tag keys and values.
-      // 
-      // > You can add up to 20 tags at a time.
+      // The tag key. To add multiple tags to the target cluster at a time, click **Add** and enter the tag key and the corresponding tag value.
+      // > You can add up to 20 tag pairs at a time.
       shared_ptr<string> key_ {};
-      // The value of the tag. If you want to add multiple tags to a single cluster at a time, click **Add** and enter tag keys and values.
-      // 
-      // > You can add up to 20 tags at a time.
+      // The tag value. To add multiple tags to the target cluster at a time, click **Add** and enter the tag key and the corresponding tag value.
+      // > You can add up to 20 tag pairs at a time.
       shared_ptr<string> value_ {};
     };
 
@@ -158,27 +156,23 @@ namespace Models
   protected:
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The region ID of the cluster. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query available region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the cluster to which to add a tag. If you want to add a tag to multiple clusters, click **Add** and enter the cluster IDs.
-    // 
-    // > 
-    // 
-    // *   You can add tags to up to 50 clusters at a time.
-    // 
-    // *   You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the information about all AnalyticDB for MySQL clusters within a region, including cluster IDs.
+    // The ID of the cluster to which you want to attach tags. To attach tags to multiple clusters at a time, click **Add** and enter the cluster IDs.
+    // > - You can attach tags to up to 50 clusters at a time.
+    // > - You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL clusters in the target region, including cluster IDs.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> resourceId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The type of the cluster. Set the value to **ALIYUN::ADB::CLUSTER**.
+    // The resource type. Valid values: **ALIYUN::ADB::CLUSTER**.
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};
-    // The tags to add to the cluster.
+    // The tags.
     // 
     // This parameter is required.
     shared_ptr<vector<TagResourcesRequest::Tag>> tag_ {};

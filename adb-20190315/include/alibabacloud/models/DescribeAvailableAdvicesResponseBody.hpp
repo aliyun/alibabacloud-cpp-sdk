@@ -170,35 +170,34 @@ namespace Models
 
 
     protected:
-      // The time when the suggestion was generated. The time follows the ISO 8601 standard in the yyyyMMdd format. The time is displayed in UTC.
+      // The time when the suggestion was generated, in the yyyyMMdd format (UTC).
       shared_ptr<string> adviceDate_ {};
       // The suggestion ID.
       shared_ptr<string> adviceId_ {};
       // The type of the suggestion. Valid values:
-      // 
-      // *   **Index**: index optimization.
-      // *   **Tiering**: hot and cold data optimization.
+      // - **Index**: Index optimization.
+      // - **Tiering**: Hot and cold data optimization.
       shared_ptr<string> adviceType_ {};
       // The benefit of the suggestion.
       shared_ptr<string> benefit_ {};
+      // The index fields.
       shared_ptr<string> indexFields_ {};
-      // The page number. Pages start from 1. Default value: 1.
+      // The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
       shared_ptr<int64_t> pageNumber_ {};
       // The number of entries per page. Valid values:
-      // 
-      // *   **30** (default)
-      // *   **50**
-      // *   **100**
+      // - **30** (default)
+      // - **50**
+      // - **100**
       shared_ptr<int64_t> pageSize_ {};
-      // The reason why the suggestion was generated.
+      // The reason for generating optimization suggestions.
       shared_ptr<string> reason_ {};
-      // The SQL statement that is used to apply the suggestion.
+      // The SQL statement used to apply the suggestion.
       shared_ptr<string> SQL_ {};
-      // The name of the schema.
+      // The database name.
       shared_ptr<string> schemaName_ {};
-      // The name of the table.
+      // The table name.
       shared_ptr<string> tableName_ {};
-      // The total number of entries returned. Minimum value: 0. Default value: 0.
+      // The total number of returned suggestions. The value is greater than or equal to 0 and less than or equal to the maximum value of the Integer data type. Default value: 0.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -251,21 +250,20 @@ namespace Models
 
 
   protected:
-    // The queried suggestions.
+    // The details.
     shared_ptr<vector<DescribeAvailableAdvicesResponseBody::Items>> items_ {};
-    // The page number of the returned page. The value must be an integer that is greater than 0. Default value: 1.
+    // The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of entries returned per page. Default value: 30. Valid values:
-    // 
-    // *   **30**
-    // *   **50**
-    // *   **100**
+    // The number of entries per page. Valid values:
+    // - **30** (default)
+    // - **50**
+    // - **100**
     shared_ptr<int64_t> pageSize_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The name of the table in the DatabaseName.TableName format.
+    // The list of concatenated strings of database names and table names.
     shared_ptr<vector<string>> schemaTableNames_ {};
-    // The total number of entries returned. The value must be an integer that is greater than or equal to 0. Default value: 0.
+    // The total number of returned results. The value is greater than or equal to 0 and less than or equal to the maximum value of the Integer data type. Default value: 0.
     shared_ptr<int64_t> totalCount_ {};
   };
 

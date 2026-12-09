@@ -103,13 +103,13 @@ namespace Models
 
 
   protected:
-    // The supported numbers of shards, including the number of current shards and the number of desired shards.
+    // The list of all supported shard counts, including the current shard count and the target shard counts to which the instance can be changed.
     shared_ptr<vector<DescribeDBClusterShardNumberResponseBody::AvailableShardNumberList>> availableShardNumberList_ {};
-    // The number of desired shards, excluding the number of current shards.
+    // The target shard counts to which the instance can be changed, excluding the current shard count.
     shared_ptr<vector<int32_t>> availableShardNumbers_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The number of shards that you want to change during the data migration.
+    // The number of shards for the instance.
     shared_ptr<int32_t> shardNumber_ {};
   };
 

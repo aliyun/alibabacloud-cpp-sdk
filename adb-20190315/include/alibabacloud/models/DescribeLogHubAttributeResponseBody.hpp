@@ -287,24 +287,24 @@ namespace Models
     protected:
       // The cluster ID.
       shared_ptr<string> DBClusterId_ {};
-      // The database type.
+      // The instance type.
       shared_ptr<string> DBType_ {};
-      // The synchronization latency, which is the latency between the latest update time of the synchronization job and the current system time. Unit: seconds.
+      // The synchronization latency, which is the delay between the latest update time of the synchronization task and the current system time. Unit: seconds.
       shared_ptr<int64_t> delay_ {};
-      // The name of the log shipping job.
+      // The delivery name.
       shared_ptr<string> deliverName_ {};
-      // The log shipping time.
+      // The delivery time.
       shared_ptr<string> deliverTime_ {};
       // The description.
       shared_ptr<string> description_ {};
-      // Indicates whether dirty data is filtered.
+      // Specifies whether to filter out dirty data.
       shared_ptr<bool> filterDirtyData_ {};
       shared_ptr<LoghubInfo::LogHubStores> logHubStores_ {};
       // The name of the Logstore.
       shared_ptr<string> logStoreName_ {};
-      // The returned message.
+      // The additional information about the call result.
       shared_ptr<string> message_ {};
-      // The name of the Simple Log Service project.
+      // The name of the log project.
       shared_ptr<string> projectName_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
@@ -312,9 +312,9 @@ namespace Models
       shared_ptr<string> schemaName_ {};
       // The synchronization status.
       shared_ptr<string> syncStatus_ {};
-      // The name of the table.
+      // The name of the data table.
       shared_ptr<string> tableName_ {};
-      // The name of the database account.
+      // The username.
       shared_ptr<string> userName_ {};
       // The zone ID.
       shared_ptr<string> zoneId_ {};

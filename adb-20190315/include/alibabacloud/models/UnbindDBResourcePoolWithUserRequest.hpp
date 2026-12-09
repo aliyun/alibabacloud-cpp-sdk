@@ -103,10 +103,11 @@ namespace Models
 
 
   protected:
+    // The client token that is used to ensure the idempotence of the request. Make sure that the client token is unique for each request. The token can be up to 64 ASCII characters in length and is case-sensitive.
     shared_ptr<string> clientToken_ {};
-    // The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+    // The ID of the Data Warehouse Edition (V3.0) cluster.
     // 
-    // >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+    // > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition (V3.0) clusters in the destination region.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
@@ -116,7 +117,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> poolName_ {};
-    // The database account with which the resource group is associated.
+    // The database account to detach.
     // 
     // This parameter is required.
     shared_ptr<string> poolUser_ {};

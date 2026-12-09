@@ -133,21 +133,19 @@ namespace Models
 
 
     protected:
-      // The ID of the Spark job.
+      // The ID of the synchronization job.
       shared_ptr<string> jobId_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The description of the source instance or cluster.
+      // The description of the source instance.
       shared_ptr<string> sourceDBClusterDescription_ {};
-      // The ID of the source cluster. You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/170879.html) operation to query backup set IDs.
-      // 
-      // >  If you want to restore the data of an ApsaraDB for ClickHouse cluster, this parameter is required.
+      // The source instance ID.
       shared_ptr<string> sourceDBClusterId_ {};
-      // The database type of the source instance or cluster.
+      // The database type of the source instance.
       shared_ptr<string> sourceDBType_ {};
-      // The storage size of the source instance or cluster.
+      // The source instance storage size.
       shared_ptr<int32_t> sourceStorageSize_ {};
-      // The number of tables in the source instance or cluster.
+      // The number of tables in the source instance.
       shared_ptr<int32_t> sourceTableNumber_ {};
       // The synchronization platform.
       shared_ptr<string> syncPlatform_ {};
@@ -208,9 +206,9 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The queried synchronization jobs.
+    // The list of synchronization jobs.
     shared_ptr<vector<DescribeSyncJobListResponseBody::SyncJobs>> syncJobs_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

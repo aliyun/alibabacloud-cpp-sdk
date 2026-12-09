@@ -94,19 +94,18 @@ namespace Models
 
 
   protected:
-    // The name of the Logstore.
+    // The name of the Log Service LogStore.
     // 
     // This parameter is required.
     shared_ptr<string> logStoreName_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The name of the Simple Log Service project.
+    // The name of the log project.
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};
     // The region ID.
-    // 
-    // >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+    // >You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

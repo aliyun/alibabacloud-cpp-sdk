@@ -103,13 +103,13 @@ namespace Models
 
 
   protected:
-    // The name of the log shipping job.
+    // The name of the Simple Log Service delivery task.
     // 
     // This parameter is required.
     shared_ptr<string> exportName_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The name of the Simple Log Service project.
+    // The name of the log project.
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};

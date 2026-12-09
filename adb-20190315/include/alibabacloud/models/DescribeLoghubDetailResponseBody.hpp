@@ -268,30 +268,30 @@ namespace Models
     protected:
       // The cluster ID.
       shared_ptr<string> DBClusterId_ {};
-      // The database type.
+      // The instance type.
       shared_ptr<string> DBType_ {};
-      // The name of the log shipping job.
+      // The delivery name.
       shared_ptr<string> deliverName_ {};
-      // The log shipping time.
+      // The delivery time.
       shared_ptr<string> deliverTime_ {};
       // The description.
       shared_ptr<string> description_ {};
-      // The endpoint.
+      // The domain name.
       shared_ptr<string> domainUrl_ {};
       // Indicates whether dirty data is filtered.
       shared_ptr<bool> filterDirtyData_ {};
       shared_ptr<LoghubInfo::LogHubStores> logHubStores_ {};
-      // The name of the Logstore.
+      // The name of the Simple Log Service Logstore.
       shared_ptr<string> logStoreName_ {};
-      // The name of the Simple Log Service project.
+      // The name of the log project.
       shared_ptr<string> projectName_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The name of the database.
+      // The database name.
       shared_ptr<string> schemaName_ {};
-      // The name of the table.
+      // The table name.
       shared_ptr<string> tableName_ {};
-      // The name of the database account.
+      // The username.
       shared_ptr<string> userName_ {};
       // The zone ID.
       shared_ptr<string> zoneId_ {};
@@ -316,7 +316,7 @@ namespace Models
 
 
   protected:
-    // The queried log collection information.
+    // The log collection information.
     shared_ptr<DescribeLoghubDetailResponseBody::LoghubInfo> loghubInfo_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

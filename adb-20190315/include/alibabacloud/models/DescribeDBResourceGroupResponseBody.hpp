@@ -241,71 +241,67 @@ namespace Models
 
 
     protected:
-      // The working mode of the resource group. Valid values:
+      // The resource group mode. Valid values:
       // 
-      // *   **Disable** (default)
-      // *   **AutoScale**
+      // - **Disable** (default): standard mode
+      // - **AutoScale**: auto scaling mode
       shared_ptr<string> clusterMode_ {};
-      // The resource specifications of a single compute cluster. Unit: ACU.
+      // The resource specifications of a single cluster, in ACUs.
       shared_ptr<string> clusterSizeResource_ {};
       // The endpoint of the resource group.
       // 
-      // >  This parameter is returned only when the value of Engine is SparkWarehouse.
+      // > This parameter is returned only when Engine is set to SparkWarehouse.
       shared_ptr<string> connectionString_ {};
-      // The time when the resource group was created.
+      // The creation time.
       shared_ptr<string> createTime_ {};
-      // The minimum amount of elastic computing resources. Unit: ACU.
+      // The minimum elastic computing resources, in ACUs.
       shared_ptr<string> elasticMinComputeResource_ {};
-      // The engine of the resource group. Valid values:
+      // The resource group engine. Valid values:
       // 
-      // *   **AnalyticDB** (default)
-      // *   **SparkWarehouse**
+      // - **AnalyticDB** (default): AnalyticDB for MySQL engine
+      // - **SparkWarehouse**: SparkWarehouse engine
       shared_ptr<string> engine_ {};
-      // The Spark application configuration parameters that can be applied to all Spark jobs executed in the resource group. If you want to configure parameters for a specific Spark job, you can specify values for the parameters in the code editor when you submit the job.
+      // The configuration parameters for Spark applications, which apply to all Spark jobs executed in this resource group. To configure parameters for a specific Spark job, you can set them in the code when submitting the job.
       Darabonba::Json engineParams_ {};
       // The name of the resource group.
       shared_ptr<string> groupName_ {};
-      // The query execution mode. Valid values:
-      // 
-      // *   **interactive** (default)
-      // *   **batch**
-      // *   **job**
+      // The query type. Valid values:
+      // - **interactive** (default): interactive query mode
+      // - **batch**: batch query mode
+      // - **Job**: offline query mode
       shared_ptr<string> groupType_ {};
-      // The database accounts that are associated with the resource group.
+      // The list of database accounts bound to the resource group.
       shared_ptr<vector<string>> groupUserList_ {};
-      // The database accounts that are associated with the resource group. Multiple database accounts are separated by commas (,).
+      // The list of database accounts bound to the resource group. Multiple accounts are separated by commas (,).
       shared_ptr<string> groupUsers_ {};
-      // The maximum number of compute clusters that are allowed in the resource group. Maximum value: 10.
+      // The maximum number of clusters that can run in the resource group. The maximum value is 10.
       shared_ptr<int32_t> maxClusterCount_ {};
-      // The maximum amount of reserved computing resources, which refers to the amount of resources that are not allocated in the cluster. Unit: ACU.
-      // 
-      // *   If the value of GroupType is **interactive**, the amount of reserved computing resources that are not allocated in the cluster is returned in increments of 16ACU.
-      // *   If the value of GroupType is **job**, the amount of reserved computing resources that are not allocated in the cluster is returned in increments of 8ACU.
+      // The maximum reserved computing resources, in ACUs.
+      // - When GroupType is set to **Interactive**, the maximum reserved computing resources is the currently unallocated resources of the cluster, and the step size is 16 ACUs.
+      // - When GroupType is set to **Job**, the maximum reserved computing resources is the currently unallocated resources of the cluster, and the step size is 8 ACUs.
       shared_ptr<string> maxComputeResource_ {};
-      // The minimum number of compute clusters that are required in the resource group. Minimum value: 1.
+      // The minimum number of clusters that must run in the resource group. The minimum value is 1.
       shared_ptr<int32_t> minClusterCount_ {};
-      // The minimum amount of reserved computing resources. Unit: AnalyticDB compute unit (ACU).
-      // 
-      // *   If the value of GroupType is **interactive**, 16ACU is returned.
-      // *   If the value of GroupType is **job**, 0ACU is returned.
+      // The minimum reserved computing resources, in ACUs.
+      // - When GroupType is set to **Interactive**, the minimum reserved computing resources is 16 ACUs.
+      // - When GroupType is set to **Job**, the minimum reserved computing resources is 0 ACUs.
       shared_ptr<string> minComputeResource_ {};
-      // The number of nodes. Each node provides 16 cores and 64 GB memory.
+      // The number of nodes. Each node provides 16 cores and 64 GB of resources.
       shared_ptr<int32_t> nodeNum_ {};
       // The port number of the resource group.
       // 
-      // >  This parameter is returned only when the value of Engine is SparkWarehouse.
+      // > This parameter is returned only when Engine is set to SparkWarehouse.
       shared_ptr<string> port_ {};
-      // The number of compute clusters running in the resource group.
+      // The number of running clusters in the resource group.
       shared_ptr<int32_t> runningClusterCount_ {};
       // The status of the resource group. Valid values:
-      // 
-      // *   **Pending**
-      // *   **Running**
-      // *   **Scaling**
-      // *   **Deleting**
-      // *   **Deleted**
+      // - **Pending**: creating
+      // - **Running**: running
+      // - **Scaling**: scaling
+      // - **Deleting**: deleting
+      // - **Deleted**: deleted
       shared_ptr<string> status_ {};
-      // The time when the resource group was updated.
+      // The update time.
       shared_ptr<string> updateTime_ {};
     };
 
@@ -337,7 +333,7 @@ namespace Models
   protected:
     // The cluster ID.
     shared_ptr<string> DBClusterId_ {};
-    // The queried resource group.
+    // The list of resource group information.
     shared_ptr<vector<DescribeDBResourceGroupResponseBody::GroupsInfo>> groupsInfo_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -186,47 +186,42 @@ namespace Models
 
 
     protected:
-      // The time when the O\\&M event was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+      // The creation time of the O&M event. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format (UTC time).
       shared_ptr<string> createdTime_ {};
-      // The ID of the cluster that is involved in the O\\&M event.
+      // The ID of the cluster involved in the O&M event.
       shared_ptr<string> DBClusterId_ {};
-      // The database engine.
+      // The engine type of the database.
       shared_ptr<string> DBType_ {};
-      // The version of the database engine.
+      // The database engine version number.
       shared_ptr<string> DBVersion_ {};
-      // The deadline before which the event can be executed. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+      // The latest time within the adjustable range for the execution time of the O&M event. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format (UTC time).
       shared_ptr<string> deadline_ {};
-      // The ID of the O\\&M event.
+      // The ID of the O&M event.
       shared_ptr<int32_t> id_ {};
-      // The point in time at which the switchover time of the O\\&M event was modified. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+      // The time when the switchover time of the O&M event is modified. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format (UTC time).
       shared_ptr<string> modifiedTime_ {};
-      // The preparation time that is required before the pending O\\&M event can be switched. The time is in the `HH:mm:ss` format.
+      // The preparation time required before the switchover of the O&M event. The time is in the `HH:mm:ss` format.
       shared_ptr<string> prepareInterval_ {};
-      // The ID of the region where the O\\&M event occurs.
+      // The region ID of the region where the O&M event occurs.
       shared_ptr<string> region_ {};
-      // The execution result of the O\\&M event.
-      // 
-      // > This parameter is returned only when the value of `Status` is **FAILED** or **CANCEL**.
+      // The execution result of the O&M event.
+      // > This parameter is returned only when the value of `Status` is **FAILED** (the event is completed but the execution failed) or **CANCEL** (the event is canceled).
       shared_ptr<string> resultInfo_ {};
-      // The time when the task was executed in the backend. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+      // The time when the O&M event is executed in the background. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format (UTC time).
       shared_ptr<string> startTime_ {};
-      // The state of the event.
-      // 
-      // *   If you set `IsHistory` to **0**, the state of the pending O\\&M event is returned. Valid values:
-      // 
-      //     *   **WAITING_MODIFY**: The start time of the O\\&M event is waiting to be set.
-      //     *   **WAITING**: The O\\&M event is waiting to be processed.
-      //     *   **PROCESSING**: The O\\&M event is being processed. The switchover time of an event in this state cannot be changed.
-      // 
-      // *   If you set `IsHistory` to **1**, the state of the historical O\\&M event is returned. Valid values:
-      // 
-      //     *   **SUCCESS**: The event ended and the execution succeeded.
-      //     *   **FAILED**: The event ended but the execution failed.
-      //     *   **CANCEL**: The event was canceled.
+      // The status of the event.
+      // - If you set `IsHistory` to **0**, the status details of pending O&M events are returned. Valid values:
+      //     - **WAITING_MODIFY**: waiting for the user to set the start time of the O&M event
+      //     - **WAITING**: the O&M event is waiting to be processed
+      //     - **PROCESSING**: the O&M event is being processed (you cannot modify the switchover time of an event in this state)
+      // - If you set `IsHistory` to **1**, the status details of historical O&M events are returned. Valid values:
+      //      - **SUCCESS**: the event is completed and executed successfully
+      //      - **FAILED**: the event is completed but the execution failed
+      //      - **CANCEL**: the event is canceled
       shared_ptr<string> status_ {};
-      // The time when the pending O\\&M event is switched. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+      // The expected switchover time of the O&M event. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format (UTC time).
       shared_ptr<string> switchTime_ {};
-      // The type of the O\\&M event.
+      // The type of the O&M event.
       shared_ptr<string> taskType_ {};
     };
 
@@ -270,7 +265,7 @@ namespace Models
 
 
   protected:
-    // The queried O\\&M events.
+    // The list of events.
     shared_ptr<vector<DescribeMaintenanceActionResponseBody::Items>> items_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
@@ -278,7 +273,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int32_t> totalRecordCount_ {};
   };
 

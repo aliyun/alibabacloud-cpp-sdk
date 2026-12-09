@@ -23,6 +23,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(OwnerId, ownerId_);
       DARABONBA_PTR_TO_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ProcessId, processId_);
       DARABONBA_PTR_TO_JSON(QueryKeyword, queryKeyword_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
@@ -43,6 +44,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(OwnerId, ownerId_);
       DARABONBA_PTR_FROM_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ProcessId, processId_);
       DARABONBA_PTR_FROM_JSON(QueryKeyword, queryKeyword_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
@@ -65,9 +67,9 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->DBClusterId_ == nullptr
         && this->DBName_ == nullptr && this->endTime_ == nullptr && this->hostAddress_ == nullptr && this->order_ == nullptr && this->orderType_ == nullptr
-        && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->queryKeyword_ == nullptr
-        && this->regionId_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->sqlType_ == nullptr && this->startTime_ == nullptr
-        && this->succeed_ == nullptr && this->user_ == nullptr; };
+        && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->processId_ == nullptr
+        && this->queryKeyword_ == nullptr && this->regionId_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->sqlType_ == nullptr
+        && this->startTime_ == nullptr && this->succeed_ == nullptr && this->user_ == nullptr; };
     // DBClusterId Field Functions 
     bool hasDBClusterId() const { return this->DBClusterId_ != nullptr;};
     void deleteDBClusterId() { this->DBClusterId_ = nullptr;};
@@ -138,6 +140,13 @@ namespace Models
     inline DescribeAuditLogRecordsRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // processId Field Functions 
+    bool hasProcessId() const { return this->processId_ != nullptr;};
+    void deleteProcessId() { this->processId_ = nullptr;};
+    inline string getProcessId() const { DARABONBA_PTR_GET_DEFAULT(processId_, "") };
+    inline DescribeAuditLogRecordsRequest& setProcessId(string processId) { DARABONBA_PTR_SET_VALUE(processId_, processId) };
+
+
     // queryKeyword Field Functions 
     bool hasQueryKeyword() const { return this->queryKeyword_ != nullptr;};
     void deleteQueryKeyword() { this->queryKeyword_ = nullptr;};
@@ -195,88 +204,79 @@ namespace Models
 
 
   protected:
-    // The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
-    // 
-    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+    // The ID of the Data Warehouse Edition cluster.
+    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view the IDs of all Data Warehouse Edition clusters in the target region.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The name of the database on which you want to execute the SQL statement.
+    // The name of the database where the SQL statement is executed.
     shared_ptr<string> DBName_ {};
-    // The end of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
+    // The end time of the query. The time is in UTC and follows the yyyy-MM-ddTHH:mmZ format.
     // 
     // > - The end time must be later than the start time.
-    // > - The maximum time range that can be specified is 24 hours.
+    // > - The interval between the start time and the end time cannot exceed 24 hours.
     shared_ptr<string> endTime_ {};
-    // The IP address and port number of the client that is used to execute the SQL statement.
+    // The IP address and port number of the client that executed the target SQL statement.
     shared_ptr<string> hostAddress_ {};
-    // The order in which specified fields are sorted. Specify this parameter as an ordered JSON array that consists of the Field and Type fields.
-    // 
-    // *   Field specifies the field that is used to sort the retrieved entries. Valid values:
-    // 
-    //     *   HostAddress: the IP address of the client that is used to connect to the database.
-    //     *   Succeed: specifies whether the SQL statement is successfully executed.
-    //     *   TotalTime: the total amount of time that is consumed to execute the SQL statement.
-    //     *   DBName: the name of the database on which the SQL statement is executed.
-    //     *   SQLType: the type of the SQL statement.
-    //     *   User: the username that is used to execute the SQL statement.
-    //     *   ExecuteTime: the time to start executing the SQL statement.
-    // 
-    // *   Type specifies the sorting order. Valid values:
-    // 
-    //     *   Desc: descending order.
-    //     *   Asc: ascending order.
+    // The sorting criteria based on specified fields. The value is a JSON array that defines a composite sort order based on the sequence of the input array. It contains the Field and Type fields.
+    // - Field: the name of the field to sort by. Valid values:
+    //     - HostAddress: the address of the client connected to the database.
+    //     - Succeed: whether the target SQL statement was executed successfully.
+    //     - TotalTime: the total execution duration of the target SQL statement.
+    //     - DBName: the name of the database where the target SQL statement is executed.
+    //     - SQLType: the SQL statement type.
+    //     - User: the username of the user who executed the target SQL statement.
+    //     - ExecuteTime: the start time of the target SQL statement execution.
+    // - Type: the sort order. Valid values:
+    //     - Desc: descending order.
+    //     - Asc: ascending order.
     shared_ptr<string> order_ {};
-    // The sorting order of the retrieved entries. Valid values:
-    // 
-    // *   **asc**: sorts the retrieved entries by time in ascending order.
-    // *   **desc**: sorts the retrieved entries by time in descending order.
+    // The sort order of SQL statements by execution time. Valid values:
+    // * **asc**: ascending order.
+    // * **desc**: descending order.
     shared_ptr<string> orderType_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The number of the page to return. The value is an integer that is greater than 0. Default value: **1**.
+    // The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Valid values:
-    // 
-    // *   **10**
-    // *   **30**
-    // *   **50**
-    // *   **100**
-    // 
-    // >  If you leave this parameter empty, the value 10 is used.
+    // - **10**
+    // - **30**
+    // - **50**
+    // - **100**
+    // > If you do not specify this parameter, the default value is 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The keywords that are included in the SQL statement to query.
+    // The process ID of the SQL query, used to filter audit logs for a specified process.
+    shared_ptr<string> processId_ {};
+    // The keyword used to query SQL statements that contain the specified keyword.
     shared_ptr<string> queryKeyword_ {};
-    // The region ID of the cluster.
-    // 
-    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+    // The region ID.
+    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The type of the SQL statement. Valid values:
+    // The SQL statement type. Valid values:
+    // - **DELETE**
+    // - **SELECT**
+    // - **UPDATE**
+    // - **INSERT_INTO_SELECT**
+    // - **ALTER**
+    // - **DROP**
+    // - **CREATE**
     // 
-    // *   **DELETE**
-    // *   **SELECT**
-    // *   **UPDATE**
-    // *   **INSERT_INTO_SELECT**
-    // *   **ALTER**
-    // *   **DROP**
-    // *   **CREATE**
     // 
-    // > You can query only a single type of SQL statements at a time. If you leave this parameter empty, the **SELECT** statements are queried.
+    // > Only one type can be specified per query. If this parameter is left empty, all types are queried by default.
     shared_ptr<string> sqlType_ {};
-    // The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
-    // 
-    // > SQL audit logs can be queried only when SQL audit is enabled. Only SQL audit logs within the last 30 days can be queried. If SQL audit was disabled and re-enabled, only SQL audit logs from the time when SQL audit was re-enabled can be queried.
+    // The start time of the query. The time is in UTC and follows the yyyy-MM-ddTHH:mmZ format.
+    // > SQL audit logs can be queried only when SQL audit is enabled, and only logs within the last 30 days are supported. If SQL audit is disabled and then re-enabled, only the logs generated after it is re-enabled can be queried.
     shared_ptr<string> startTime_ {};
-    // Specifies whether the execution of the SQL statement succeeds. Valid values:
-    // 
-    // *   **true**
-    // *   **false**
+    // Specifies whether the target SQL statement was executed successfully. Valid values:
+    // * **true**: The execution was successful.
+    // * **false**: The execution failed.
     shared_ptr<string> succeed_ {};
-    // The name of the user who executed the SQL statement.
+    // The username of the user who executed the target SQL statement.
     shared_ptr<string> user_ {};
   };
 

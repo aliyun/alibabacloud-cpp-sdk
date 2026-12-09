@@ -112,11 +112,11 @@ namespace Models
 
 
   protected:
-    // The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
+    // The ID of the Data Warehouse Edition cluster.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The name of the log shipping job.
+    // The delivery name.
     // 
     // This parameter is required.
     shared_ptr<string> deliverName_ {};
@@ -126,7 +126,7 @@ namespace Models
     shared_ptr<string> logStoreName_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The name of the Simple Log Service project.
+    // The name of the log project.
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};

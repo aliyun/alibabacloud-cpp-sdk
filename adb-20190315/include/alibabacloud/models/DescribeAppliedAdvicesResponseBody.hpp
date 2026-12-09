@@ -188,42 +188,42 @@ namespace Models
 
 
     protected:
-      // The suggestion ID.
+      // The ID of the suggestion.
       shared_ptr<string> adviceId_ {};
       // The benefit of the suggestion.
       shared_ptr<string> benefit_ {};
-      // The SQL statement that is used to execute the BUILD job.
+      // The SQL statement used to execute the build task.
       shared_ptr<string> buildSQL_ {};
+      // The index fields.
       shared_ptr<string> indexFields_ {};
-      // The state of the suggestion execution job. Valid values:
-      // 
-      // *   **SUCCEED**
-      // *   **FAILED**
+      // The status of the task that executes the suggestion.
+      // Valid values:
+      // - **SUCCEED**: The task succeeded.
+      // - **FAILED**: The task failed.
       shared_ptr<string> jobStatus_ {};
-      // The page number. Pages start from 1. Default value: 1.
+      // The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
       shared_ptr<int64_t> pageNumber_ {};
       // The number of entries per page. Valid values:
-      // 
-      // *   **30** (default)
-      // *   **50**
-      // *   **100**
+      // - **30** (default)
+      // - **50**
+      // - **100**
       shared_ptr<int64_t> pageSize_ {};
-      // The SQL statement that is used to roll back the suggestion.
+      // The SQL statement used to roll back the suggestion.
       shared_ptr<string> rollbackSQL_ {};
-      // The SQL statement that is used to apply the suggestion.
+      // The SQL statement used to apply the suggestion.
       shared_ptr<string> SQL_ {};
-      // The name of the database.
+      // The database name.
       shared_ptr<string> schemaName_ {};
-      // The submission state of the suggestion. Valid values:
-      // 
-      // *   **SUCCEED**
-      // *   **FAILED**
+      // The delivery status of the suggestion.
+      // Valid values:
+      // - **SUCCEED**: The delivery succeeded.
+      // - **FAILED**: The delivery failed.
       shared_ptr<string> submitStatus_ {};
-      // The time when the suggestion was submitted. The time follows the ISO 8601 standard in the yyMMddHHmm format. The time is displayed in UTC.
+      // The time when the suggestion was delivered. The format is yyMMddHHmm (UTC).
       shared_ptr<string> submitTime_ {};
-      // The name of the table.
+      // The table name.
       shared_ptr<string> tableName_ {};
-      // The total number of entries returned. Minimum value: 0. Default value: 0.
+      // The total number of returned suggestions. The value is greater than or equal to 0 and less than or equal to the maximum value of the Integer data type. Default value: 0.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -276,21 +276,20 @@ namespace Models
 
 
   protected:
-    // The queried suggestions.
+    // The details.
     shared_ptr<vector<DescribeAppliedAdvicesResponseBody::Items>> items_ {};
-    // The page number. Pages start from page 1. Default value: 1.
+    // The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
     shared_ptr<int64_t> pageNumber_ {};
     // The number of entries per page. Valid values:
-    // 
-    // *   **30** (default)
-    // *   **50**
-    // *   **100**
+    // - **30** (default)
+    // - **50**
+    // - **100**
     shared_ptr<int64_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The names of the tables in the DatabaseName.TableName format.
+    // The list of concatenated strings of database names and table names.
     shared_ptr<vector<string>> schemaTableNames_ {};
-    // The total number of entries returned. The value is an integer that is greater than or equal to 0. Default value: 0.
+    // The total number of returned results. The value is greater than or equal to 0 and less than or equal to the maximum value of the Integer data type. Default value: 0.
     shared_ptr<int64_t> totalCount_ {};
   };
 

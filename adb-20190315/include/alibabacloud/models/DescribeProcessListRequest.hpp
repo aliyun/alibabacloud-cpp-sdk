@@ -140,39 +140,36 @@ namespace Models
 
 
   protected:
-    // The ID of the cluster.
+    // The cluster ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The keyword in an SQL statement, which is used to filter queries. Set the value to **SELECT**.
+    // The filter keyword. Currently, only **SELECT** is supported.
     shared_ptr<string> keyword_ {};
-    // The order in which queries are sorted based on the specified fields. Specify this parameter as an ordered JSON array in the `[{"Field":"Time","Type":"Desc" },{ "Field":"User", "Type":"Asc" }]` format.
-    // 
-    // *   **Field** specifies the field used to sort queries. Valid values: Time, User, Host, and DB.
-    // *   **Type** specifies the sorting sequence. Valid values: **Desc** and **Asc**.
+    // The sorting rule in JSON format. Example: `[{"Field":"Time","Type":"Desc" },{ "Field":"User", "Type":"Asc" }]`. Parameters:
+    // - **Field**: The name of the field by which to sort. Valid values: Time, User, Host, and DB.
+    // - **Type**: The sort order. **Desc** indicates descending order, and **Asc** indicates ascending order.
     shared_ptr<string> order_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The number of the page to return. The value must be an integer that is greater than 0. Default value: 1.
+    // The page number. Valid values: integers greater than 0 and up to the maximum value of the Integer data type. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Valid values:
-    // 
-    // *   **30** (default)
-    // *   **50**
-    // *   **100**
+    // - **30** (default)
+    // - **50**
+    // - **100**
     shared_ptr<int32_t> pageSize_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The execution duration used to filter queries. Queries that take a longer time than the specified execution duration are displayed. Unit: seconds.
+    // Filters queries by running time and displays queries whose running time is greater than the specified value. Unit: seconds.
     shared_ptr<int32_t> runningTime_ {};
-    // Specifies whether to show a complete SQL statement. Valid values:
+    // Specifies whether to display the complete SQL statement. Valid values:
+    // - **True**: Displays the complete SQL statement.
+    // - **False**: Displays only the first 100 characters of the SQL statement.
     // 
-    // *   **True**: shows a complete SQL statement.
-    // *   **False**: shows only the first 100 characters of an SQL statement.
-    // 
-    // >  The default value is False.
+    // > Default value: false.
     shared_ptr<bool> showFull_ {};
-    // The name of the user used to filter queries.
+    // Filters queries by username.
     shared_ptr<string> user_ {};
   };
 

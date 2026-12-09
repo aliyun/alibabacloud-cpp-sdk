@@ -136,23 +136,23 @@ namespace Models
 
 
     protected:
-      // The total amount of input data in the stage. Unit: bytes.
+      // The total amount of input data for the stage, in bytes.
       shared_ptr<int64_t> inputDataSize_ {};
-      // The total number of input rows in the stage.
+      // The total number of input rows for the stage.
       shared_ptr<int64_t> inputRows_ {};
-      // The total amount of time consumed by all operators in the stage. Unit: milliseconds.
+      // The cumulative execution duration of operators in the stage, in milliseconds.
       shared_ptr<int64_t> operatorCost_ {};
-      // The total amount of output data in the stage. Unit: bytes.
+      // The total amount of output data for the stage, in bytes.
       shared_ptr<int64_t> outputDataSize_ {};
-      // The total number of output rows in the stage.
+      // The total number of output rows for the stage.
       shared_ptr<int64_t> outputRows_ {};
-      // The total peak memory of the stage. Unit: bytes.
+      // The peak memory usage for the stage, in bytes.
       shared_ptr<int64_t> peakMemory_ {};
       // The execution progress of the stage.
       shared_ptr<double> progress_ {};
-      // The ID of the stage.
+      // The stage ID.
       shared_ptr<string> stageId_ {};
-      // The state of the stage.
+      // The status of the stage.
       shared_ptr<string> state_ {};
     };
 
@@ -182,11 +182,11 @@ namespace Models
 
 
   protected:
-    // Execution details of the SQL statement, including the SQL statement text, statistics, execution plan, and operator information.
+    // The execute details of the SQL statement, including the detailed SQL statement, statistics information, execute plan, and operator information.
     shared_ptr<string> diagnosisSQLInfo_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Execution details of the query by stage.
+    // The stage execution information of the query.
     shared_ptr<vector<DescribeDiagnosisSQLInfoResponseBody::StageInfos>> stageInfos_ {};
   };
 

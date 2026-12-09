@@ -66,12 +66,11 @@ namespace Models
 
 
   protected:
-    // The details about the access denial. This parameter is returned only if Resource Access Management (RAM) permission verification failed.
+    // The details of the access denial. This field is returned only when RAM authentication fails.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The status of SQL audit. Valid values:
-    // 
-    // *   **on**: SQL audit is enabled.
-    // *   **off**: SQL audit is disabled.
+    // The enabling status of SQL audit. Valid values:
+    // - **on**: SQL audit is enabled.
+    // - **off**: SQL audit is disabled.
     shared_ptr<string> auditLogStatus_ {};
     // The cluster ID.
     shared_ptr<string> DBClusterId_ {};

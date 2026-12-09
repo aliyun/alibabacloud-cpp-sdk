@@ -94,19 +94,19 @@ namespace Models
 
 
   protected:
-    // The cluster ID.
+    // The instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The task ID.
+    // The ID of the query task.
     // 
     // This parameter is required.
     shared_ptr<string> processId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The stage of the task.
+    // The stage to which the task belongs.
     // 
     // This parameter is required.
     shared_ptr<string> stageId_ {};

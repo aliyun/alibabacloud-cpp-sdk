@@ -107,15 +107,15 @@ namespace Models
 
 
     protected:
-      // Specifies whether to configure out-of-memory (OOM) check.
+      // Specifies whether to configure a memory overflow exception.
       shared_ptr<bool> exceedMemoryException_ {};
       // The name of the source resource group.
       shared_ptr<string> groupName_ {};
       // The peak memory usage.
       shared_ptr<string> peakMemory_ {};
-      // The duration of the SQL statement. Unit: milliseconds.
+      // The execution duration of the SQL statement. Unit: milliseconds (ms).
       shared_ptr<string> queryTime_ {};
-      // The name of the destination resource group.
+      // The name of the target resource group.
       shared_ptr<string> targetGroupName_ {};
     };
 
@@ -176,7 +176,7 @@ namespace Models
   protected:
     // The cluster ID.
     // 
-    // >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the information about all AnalyticDB for MySQL clusters within a region, including cluster IDs.
+    // > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view the details of all AnalyticDB for MySQL clusters in the destination region. The details include the cluster ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
@@ -186,7 +186,7 @@ namespace Models
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The job resubmission rules.
+    // The job delivery rules.
     // 
     // This parameter is required.
     shared_ptr<vector<ModifyResubmitConfigRequest::Rules>> rules_ {};

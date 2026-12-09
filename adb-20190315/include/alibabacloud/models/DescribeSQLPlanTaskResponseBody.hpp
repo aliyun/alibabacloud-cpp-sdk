@@ -162,34 +162,33 @@ namespace Models
 
 
     protected:
-      // The time elapsed from when the task was created to when the task was complete. Unit: milliseconds.
+      // The time elapsed from the creation to the completion of the task. Unit: milliseconds.
       shared_ptr<int64_t> elapsedTime_ {};
-      // The number of input rows in the task.
+      // The number of input data rows for the task.
       shared_ptr<int64_t> inputRows_ {};
-      // The amount of input data in the task. Unit: bytes.
+      // The amount of input data for the task. Unit: bytes.
       shared_ptr<int64_t> inputSize_ {};
-      // The total amount of time consumed by all operators in the task on a specific node. This parameter can be used to determine whether long tails occur in computing. Unit: milliseconds.
+      // The total time consumed by operators of the task on a specific node. This is an accumulated value across multiple threads and can be used to determine whether long-tail computing exists. Unit: milliseconds.
       shared_ptr<int64_t> operatorCost_ {};
-      // The number of output rows in the task.
+      // The number of output data rows for the task.
       shared_ptr<int64_t> outputRows_ {};
-      // The amount of output data in the task. Unit: bytes.
+      // The amount of output data for the task. Unit: bytes.
       shared_ptr<int64_t> outputSize_ {};
-      // The peak memory of the task on a specific node. Unit: bytes.
+      // The peak memory usage of the task on a specific node. Unit: bytes.
       shared_ptr<int64_t> peakMemory_ {};
-      // The amount of time consumed to scan data from a data source in the task. Unit: milliseconds.
+      // The time consumed to scan data for tasks with data sources. Unit: milliseconds.
       shared_ptr<int64_t> scanCost_ {};
-      // The number of rows scanned from a data source in the task.
+      // The number of scanned data rows for tasks with data sources.
       shared_ptr<int64_t> scanRows_ {};
-      // The amount of data scanned from a data source in the task. Unit: bytes.
+      // The amount of scanned data for tasks with data sources. Unit: bytes.
       shared_ptr<int64_t> scanSize_ {};
-      // The final execution status of the task. Valid values:
-      // 
-      // *   FINISHED
-      // *   CANCELED
-      // *   ABORTED
-      // *   FAILED
+      // The final execution state of the task. Valid values:
+      // - FINISHED: The task is completed.
+      // - CANCELED: The task is canceled.
+      // - ABORTED: The task is aborted.
+      // - FAILED: The task failed.
       shared_ptr<string> state_ {};
-      // The task ID.
+      // The ID of the task.
       shared_ptr<int32_t> taskId_ {};
     };
 
@@ -212,9 +211,9 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The queried task.
+    // The list of tasks.
     shared_ptr<vector<DescribeSQLPlanTaskResponseBody::TaskList>> taskList_ {};
   };
 

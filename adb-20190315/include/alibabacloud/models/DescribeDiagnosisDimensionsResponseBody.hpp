@@ -84,15 +84,15 @@ namespace Models
 
 
   protected:
-    // The source IP addresses.
+    // The list of source IP addresses.
     shared_ptr<vector<string>> clientIps_ {};
-    // The databases.
+    // The list of databases.
     shared_ptr<vector<string>> databases_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The resource groups.
+    // The list of resource groups.
     shared_ptr<vector<string>> resourceGroups_ {};
-    // The usernames.
+    // The list of usernames.
     shared_ptr<vector<string>> userNames_ {};
   };
 

@@ -121,38 +121,34 @@ namespace Models
 
 
   protected:
-    // Specifies whether to return the information about pending or historical O\\&M events. Valid values:
+    // Specifies whether to return the details of pending or historical O&M events. Valid values:
+    // * **0**: returns the details of pending O&M events
+    // * **1**: returns the details of historical O&M events
     // 
-    // *   **0**: returns the information about pending O\\&M event.
-    // *   **1**: returns the information about historical O\\&M event.
-    // 
-    // If you do not specify this parameter, the information about pending O\\&M event are returned.
+    // If this parameter is left empty, the details of pending O&M events are returned by default.
     shared_ptr<int32_t> isHistory_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The page number. Pages start from page 1. Default value: **1**.
+    // The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Valid values: **30**, **50**, and **100**. Default value: 30.
+    // The number of entries per page. Valid values: **30** (default), **50**, and **100**.
     shared_ptr<int32_t> pageSize_ {};
-    // The region ID. Valid values:
-    // 
-    // *   The ID of the region where the O\\&M event occurs. Example: `cn-hangzhou`. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
-    // *   You can also set Region to `all` to query the O\\&M events in all regions. If you set `Region` to `all`, you must set `TaskType` to `all`.
+    // The region. Valid values:
+    // * The region ID of the region where the O&M event occurs, such as `cn-hangzhou`. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
+    // * You can also enter `all` to view all O&M events in all regions under the current account. When `Region` is set to `all`, `TaskType` must also be set to `all`.
     // 
     // This parameter is required.
     shared_ptr<string> region_ {};
-    // The ID of the region where the O\\&M event occurs.
-    // 
-    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+    // The region ID of the region where the O&M event occurs.
+    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The type of the O\\&M event. Valid values:
-    // 
-    // *   **rds_apsaradb_upgrade**: database software upgrades.
-    // *   **all**: all the O\\&M events in all regions within the current account. If you set `Region` to `all`, you must set `TaskType` to `all`.
+    // The type of the O&M event. Valid values:
+    // * **rds_apsaradb_upgrade**: database software upgrade
+    // * **all**: all O&M events in all regions under the current account. When `Region` is set to `all`, `TaskType` must also be set to `all`.
     // 
     // This parameter is required.
     shared_ptr<string> taskType_ {};

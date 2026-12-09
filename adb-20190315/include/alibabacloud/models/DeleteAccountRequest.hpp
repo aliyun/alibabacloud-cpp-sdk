@@ -94,14 +94,15 @@ namespace Models
 
 
   protected:
-    // The account of the database.
+    // The database account name.
     // 
     // This parameter is required.
     shared_ptr<string> accountName_ {};
-    // *   Normal: standard account
-    // *   Super: privileged account
+    // Valid values:
+    // - Normal: standard account
+    // - Super: privileged account
     shared_ptr<string> accountType_ {};
-    // The ID of the cluster.
+    // The instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};

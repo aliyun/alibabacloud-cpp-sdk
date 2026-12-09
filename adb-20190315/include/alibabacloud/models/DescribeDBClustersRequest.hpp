@@ -94,13 +94,13 @@ namespace Models
 
 
     protected:
-      // The key of tag N that is added to the cluster. You can use tags to filter clusters. A tag is a key-value pair. You can specify up to 20 tags in one request. The letter N specifies the sequence number of each key-value pair and must be unique. The values of N must be consecutive integers that start from 1. Each value of `Tag.N.Key` is paired with a value of `Tag.N.Value`.
+      // The tag key. You can filter the cluster list by tag. You can specify up to 20 tag key-value pairs. The number N in each tag key-value pair must be unique and must be a consecutive integer starting from 1. The value of `Tag.N.Key` corresponds to the value of `Tag.N.Value`.
       // 
       // > The tag key can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
       shared_ptr<string> key_ {};
-      // The value of tag N that is added to the cluster. You can use tags to filter clusters. A tag is a key-value pair. You can specify up to 20 tags in one request. The letter N specifies the sequence number of each key-value pair and must be unique. The values of N must be consecutive integers that start from 1. Each value of `Tag.N.Key` is paired with a value of `Tag.N.Value`.
+      // The tag value. You can filter the cluster list by tag. You can specify up to 20 tag key-value pairs. The number N in each tag key-value pair must be unique and must be a consecutive integer starting from 1. The value of `Tag.N.Key` corresponds to the value of `Tag.N.Value`.
       // 
-      // > The tag key can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
+      // > The tag value can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
       shared_ptr<string> value_ {};
     };
 
@@ -209,50 +209,49 @@ namespace Models
 
 
   protected:
-    // The description of the cluster.
-    // 
-    // *   The description cannot start with `http://` or `https://`.
-    // *   The description must be 2 to 256 characters in length
+    // The cluster description.
+    // - It cannot start with `http://` or `https://`.
+    // - It must be 2 to 256 characters in length.
     shared_ptr<string> DBClusterDescription_ {};
-    // The cluster IDs.
-    // 
-    // > You can specify the ID of one cluster or IDs of more clusters within the preceding region.
+    // The cluster ID.
+    // > You can enter the ID of any cluster in the specified region.
     shared_ptr<string> DBClusterIds_ {};
-    // The state of the cluster. Valid values:
-    // 
-    // *   **Preparing**: The cluster is being prepared.
-    // *   **Creating**: The cluster is being created.
-    // *   **Restoring**: The cluster is being restored from a backup.
-    // *   **Running**: The cluster is running.
-    // *   **Deleting**: The cluster is being deleted.
-    // *   **ClassChanging**: The cluster specifications are being changed.
-    // *   **NetAddressCreating**: A network connection is being created.
-    // *   **NetAddressDeleting**: A network connection is being deleted.
+    // The cluster status. Valid values:
+    // - **Preparing**: Preparing.
+    // - **Creating**: Creating.
+    // - **Restoring**: Restoring from a backup.
+    // - **Running**: Running.
+    // - **Deleting**: Deleting.
+    // - **ClassChanging**: Changing specifications.
+    // - **NetAddressCreating**: Creating a network.
+    // - **NetAddressDeleting**: Deleting a network.
     shared_ptr<string> DBClusterStatus_ {};
+    // The cluster version. Valid values:
+    // - **3.0**: Data Warehouse Edition.
+    // - **5.0** (default): Data Lakehouse Edition, Enterprise Edition, and Basic Edition.
+    // - **All**: All editions, including Data Warehouse Edition, Data Lakehouse Edition, Enterprise Edition, and Basic Edition.
     shared_ptr<string> DBClusterVersion_ {};
-    // The version of the cluster. Set the value to **3.0**.
+    // The cluster version. Set the value to **3.0**.
     shared_ptr<string> DBVersion_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The page number. Pages start from page 1. Default value: **1**.
+    // The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Valid values:
-    // 
-    // *   **30** (default)
-    // *   **50**
-    // *   **100**
+    // - **30** (default)
+    // - **50**
+    // - **100**
     shared_ptr<int32_t> pageSize_ {};
-    // The region ID of the clusters.
-    // 
-    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+    // The region ID.
+    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region IDs of available regions.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the resource group.
+    // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The tags that are added to the cluster.
+    // The list of tags.
     shared_ptr<vector<DescribeDBClustersRequest::Tag>> tag_ {};
   };
 

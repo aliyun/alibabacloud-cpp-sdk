@@ -144,38 +144,33 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The end of the time range to query. Specify the time in the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ* format. The time must be in UTC.
+    // The end time of the query. The time is in UTC. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i>.
     shared_ptr<string> endTime_ {};
-    // The language of file titles and error messages. Valid values:
-    // 
-    // *   **zh**: simplified Chinese.
-    // *   **en**: English.
-    // *   **ja**: Japanese.
-    // *   **zh-tw**: traditional Chinese.
+    // The language of the file title for downloaded files and specific error messages. Valid values:
+    // - **zh**: Simplified Chinese.
+    // - **en**: English.
+    // - **ja**: Japanese.
+    // - **zh-tw**: Traditional Chinese.
     shared_ptr<string> lang_ {};
-    // The order by which to sort query results. Specify the parameter value in the JSON format. Example: `[{"Field":"SchemaName","Type":"Desc"}]`.
+    // Sorts the query results by a specified field. The value is a JSON string. Example: `[{"Field":"SchemaName","Type":"Desc"}]`. Parameters:
+    // - `Field`: the field by which to sort the query results. Valid values:
+    //     - `SchemaName`: the name of the database to which the table belongs.
+    //     - `RowCount`: the number of rows in the table.
+    //     - `IndexSize`: the amount of normal index data.
+    //     - `PrimaryKeySize`: the amount of primary key index data.
+    //     - `DataSize`: the amount of table record data.
+    //     - `LocalDataSize`: the amount of hot data.
+    //     - `RemoteDataSize`: the amount of cold data.
+    //     - `SpaceRatio`: the storage space usage ratio.
+    // - `Type`: the sort order. Valid values:
+    //     - `Asc`: ascending order.
+    //     - `Desc`: descending order.
     // 
-    // *   `Field` specifies the field by which to sort the query results. Valid values:
-    // 
-    //     *   `SchemaName`: the name of the database to which the table belongs.
-    //     *   `TableName`: the name of the table.
-    //     *   `IndexSize`: the data size of regular indexes.
-    //     *   `PrimaryKeySize`: the data size of the primary key index.
-    //     *   `DataSize`: the data size of table records.
-    //     *   `LocalDataSize`: the size of hot data.
-    //     *   `RemoteDataSize`: the size of cold data.
-    //     *   `SpaceRatio`: the storage percentage of the table.
-    // 
-    // *   `Type` specifies the sorting order. Valid values:
-    // 
-    //     *   `Asc`: ascending order.
-    //     *   `Desc`: descending order.
-    // 
-    // >  If you do not specify this parameter, the query results are sorted by the total data size of each table in descending order.
+    // > If this parameter is not specified, the results are sorted in descending order of the total data size of the target tables by default.
     shared_ptr<string> order_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The page number. Pages start from page 1.
+    // The page number.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
@@ -185,7 +180,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+    // The start time of the query. The time is in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
     shared_ptr<string> startTime_ {};
   };
 

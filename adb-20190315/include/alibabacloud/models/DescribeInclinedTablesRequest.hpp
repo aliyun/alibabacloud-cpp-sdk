@@ -130,17 +130,15 @@ namespace Models
 
 
   protected:
-    // The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
+    // The ID of the Data Warehouse Edition cluster.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The language in which you want to send requests and receive messages. Default value: zh. Valid values:
-    // - **zh**: Chinese.
-    // - **en**: English.
+    // The language of the request and response. Default value: **zh**. Valid values:
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The order by which to sort query results. Specify the parameter value in the JSON format.
-    // 
-    // Example:
+    // The sort order of the results. The value must be an ordered JSON array. Specify the fields and the sort order in sequence. Example:
     // 
     // ```
     // [
@@ -156,13 +154,14 @@ namespace Models
     // ]
     // ```
     // 
-    // Field specifies the field by which to sort the query results. Set the value to Name. Type specifies the sorting order. Valid values: Desc and Asc.
+    // Field: the name of the field by which to sort the results. Only the Name field is supported.
+    // Type: the sort order. Valid values: Desc for descending order, and Asc for ascending order.
     // 
-    // Field and Type are case-insensitive.
+    // The values are not case-sensitive.
     shared_ptr<string> order_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The page number. Pages start from page 1. Default value: 1.
+    // The page number. The value must be a positive integer that does not exceed the maximum value of the INTEGER data type. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Valid values:
     // 
@@ -173,16 +172,13 @@ namespace Models
     // Default value: 30.
     shared_ptr<int32_t> pageSize_ {};
     // The region ID.
-    // 
-    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The type of the table. Valid values:
-    // 
-    // 
-    // - **FactTable**: the partitioned table.
-    // - **DimensionTable**: the dimension table.
+    // The table type. Valid values:
+    // - **FactTable**: partitioned table
+    // - **DimensionTable**: dimension table
     // 
     // This parameter is required.
     shared_ptr<string> tableType_ {};

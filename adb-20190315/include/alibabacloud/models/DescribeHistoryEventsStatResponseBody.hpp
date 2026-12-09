@@ -71,13 +71,12 @@ namespace Models
 
     protected:
       // The system event category. Valid values:
-      // 
-      // *   Exception
-      // *   Optimize
-      // *   Notification
-      // *   Maintenance
+      // - Exception: Exception events.
+      // - Optimize: Optimization events.
+      // - Notification: Notification events.
+      // - Maintenance: Scheduled O&M events.
       shared_ptr<string> eventCategory_ {};
-      // The total number of entries returned.
+      // The total number of records.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -100,7 +99,7 @@ namespace Models
 
 
   protected:
-    // The queried events.
+    // The list of events.
     shared_ptr<vector<DescribeHistoryEventsStatResponseBody::Items>> items_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

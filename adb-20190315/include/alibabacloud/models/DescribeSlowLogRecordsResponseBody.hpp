@@ -328,13 +328,13 @@ namespace Models
     // The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
     shared_ptr<string> DBClusterId_ {};
     shared_ptr<DescribeSlowLogRecordsResponseBody::Items> items_ {};
-    // The page number of the returned page.
+    // The page number.
     shared_ptr<string> pageNumber_ {};
-    // The number of entries returned on the current page.
+    // The number of entries on the current page.
     shared_ptr<string> pageSize_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<string> totalCount_ {};
   };
 

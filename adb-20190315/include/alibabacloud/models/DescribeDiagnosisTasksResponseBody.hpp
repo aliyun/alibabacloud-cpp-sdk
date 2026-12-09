@@ -219,44 +219,44 @@ namespace Models
 
 
     protected:
-      // The compute time ratio, which can be used to determine whether the task is really time-consuming. This parameter can be calculated by using the following formula: OperatorCost/Drivers/ElapsedTime. A greater value indicates that the task was executed for computing for most of the task time. A less value indicates that the task was waiting for scheduling or blocked due to other reasons for most of the task time.
+      // The ratio of the accumulated time consumed by all operators of the task divided by the task parallelism to the ElapsedTime. This ratio can be used to determine whether the task is genuinely time-consuming. A larger ratio indicates that the task spends most of its time actually executing computing tasks. A smaller ratio indicates that the task spends most of its time waiting to be scheduled or being blocked for other reasons.
       shared_ptr<string> computeTimeRatio_ {};
-      // The number of tasks that can be executed concurrently.
+      // The parallelism of the task execution.
       shared_ptr<string> drivers_ {};
-      // The amount of time that elapsed from when the task was created to when the task was completed. Unit: milliseconds.
+      // The duration from the creation to the completion of the task. Unit: milliseconds.
       shared_ptr<int64_t> elapsedTime_ {};
-      // The amount of input data in the task. Unit: bytes.
+      // The amount of input data for the task. Unit: bytes.
       shared_ptr<int64_t> inputDataSize_ {};
-      // The number of input rows in the task.
+      // The number of input data rows for the task.
       shared_ptr<int64_t> inputRows_ {};
-      // The total amount of time that is consumed by all operators in the task on a node. This parameter can be used to determine whether long tails occur in computing. Unit: milliseconds.
+      // The total time consumed by operators of the task on a specific node. This is the accumulated value across multiple threads and can be used to determine whether long-tail computing exists. Unit: milliseconds.
       shared_ptr<int64_t> operatorCost_ {};
-      // The amount of output data in the task. Unit: bytes.
+      // The amount of output data for the task. Unit: bytes.
       shared_ptr<int64_t> outputDataSize_ {};
-      // The number of output rows in the task.
+      // The number of output data rows for the task.
       shared_ptr<int64_t> outputRows_ {};
-      // The peak memory of the task. Unit: bytes.
+      // The peak memory usage of the task. Unit: bytes.
       shared_ptr<int64_t> peakMemory_ {};
-      // The queuing duration of the task. Unit: milliseconds.
+      // The queuing time before the task is executed. Unit: milliseconds.
       shared_ptr<string> queuedTime_ {};
-      // The amount of time that is consumed to scan data from a data source in the task. Unit: milliseconds.
+      // The time consumed to scan data for tasks with data sources. Unit: milliseconds.
       shared_ptr<int64_t> scanCost_ {};
-      // The amount of scanned data in the task. Unit: bytes.
+      // The amount of scanned data for the task. Unit: bytes.
       shared_ptr<int64_t> scanDataSize_ {};
-      // The number of rows that are scanned from a data source in the task.
+      // The number of scanned data rows for tasks with data sources.
       shared_ptr<int64_t> scanRows_ {};
-      // The final execution state of the task. Valid values:
+      // The final execution status of the task. Valid values:
       // 
-      // *   FINISHED
-      // *   CANCELED
-      // *   ABORTED
-      // *   FAILED
+      // - FINISHED: The task is completed.
+      // - CANCELED: The task is canceled.
+      // - ABORTED: The task is aborted.
+      // - FAILED: The task failed.
       shared_ptr<string> state_ {};
       // The timestamp when the task was created.
       shared_ptr<int64_t> taskCreateTime_ {};
-      // The timestamp when the task ends.
+      // The timestamp when the task actually ended.
       shared_ptr<int64_t> taskEndTime_ {};
-      // The IP address of the host where the task was executed.
+      // The IP address of the machine where the task is executed.
       shared_ptr<string> taskHost_ {};
       // The task ID.
       shared_ptr<string> taskId_ {};
@@ -290,9 +290,9 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The queried tasks.
+    // The subtask list.
     shared_ptr<vector<DescribeDiagnosisTasksResponseBody::TaskList>> taskList_ {};
-    // The total number of tasks in the stage.
+    // The total number of tasks in a specific stage.
     shared_ptr<int32_t> totalCount_ {};
   };
 

@@ -70,10 +70,9 @@ namespace Models
     shared_ptr<string> DBClusterId_ {};
     // The order ID.
     shared_ptr<string> orderId_ {};
-    // The billing method of the cluster. Valid values:
-    // 
-    // *   **Postpaid**: pay-as-you-go
-    // *   **Prepaid**: subscription
+    // The billing method. Valid values:
+    // - **Postpaid**: pay-as-you-go.
+    // - **Prepaid**: subscription.
     shared_ptr<string> payType_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
