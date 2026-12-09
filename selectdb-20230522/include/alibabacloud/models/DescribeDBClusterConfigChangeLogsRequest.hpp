@@ -94,7 +94,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
-    // The end time to query change records. Format: yyyy-MM-dd HH:mm:ss.
+    // The end time of the query for change records. Format: yyyy-MM-dd HH:mm:ss.
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
@@ -102,7 +102,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The start time to query change records. Format: yyyy-MM-dd HH:mm:ss.
+    // The start time of the query for change records. Format: yyyy-MM-dd HH:mm:ss.
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};

@@ -107,7 +107,7 @@ namespace Models
       shared_ptr<string> aecurityIPType_ {};
       // The name of the whitelist group.
       shared_ptr<string> groupName_ {};
-      // The group tag.
+      // The tag of the group.
       shared_ptr<string> groupTag_ {};
       // The IP addresses in the whitelist of the instance. Separate multiple IP addresses with commas (,).
       shared_ptr<string> securityIPList_ {};

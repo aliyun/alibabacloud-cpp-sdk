@@ -635,13 +635,13 @@ namespace Models
 
 
     protected:
-      // The edition of the instance. Default value: basic.
+      // The instance edition. Default value: basic.
       shared_ptr<string> category_ {};
       // The billing method of the instance. Valid values:
       // 
-      // - **Postpaid**: pay-as-you-go
+      // - **Postpaid**: pay-as-you-go.
       // 
-      // - **Prepaid**: subscription
+      // - **Prepaid**: subscription.
       shared_ptr<string> chargeType_ {};
       // The total number of clusters.
       shared_ptr<int32_t> clusterCount_ {};
@@ -649,8 +649,8 @@ namespace Models
       shared_ptr<string> DBInstanceId_ {};
       // The deployment mode of the instance. Valid values:
       // 
-      // - multi_az: zone-redundant
-      // - single_az: locally redundant
+      // - multi_az: zone-redundant.
+      // - single_az: locally redundant.
       shared_ptr<string> deployScheme_ {};
       // The description of the instance.
       shared_ptr<string> description_ {};
@@ -660,22 +660,22 @@ namespace Models
       shared_ptr<string> engineMinorVersion_ {};
       // The database engine version.
       shared_ptr<string> engineVersion_ {};
-      // The expiration time of the cluster. The time is displayed in ISO 8601 format and includes the time zone.
+      // The expiration time of the cluster. The time follows the ISO 8601 standard and includes time zone information.
       // > This parameter is returned only for clusters whose billing method is **Prepaid** (subscription). For clusters whose billing method is **Postpaid** (pay-as-you-go), an empty value is returned.
       shared_ptr<string> expireTime_ {};
-      // The FE cluster list.
+      // The list of FE clusters.
       shared_ptr<vector<Items::FEClusterList>> FEClusterList_ {};
       // The time when the task was created (GMT).
       shared_ptr<string> gmtCreated_ {};
       // The time when the task was modified (GMT).
       shared_ptr<string> gmtModified_ {};
-      // The usage type of the instance.
+      // The instance usage type.
       shared_ptr<string> instanceUsedType_ {};
       // Indicates whether the instance is deleted. Valid values:
       // 
-      // - **true**: deleted
+      // - **true**: The instance is deleted.
       // 
-      // - **fasle**: not deleted
+      // - **fasle**: The instance is not deleted.
       shared_ptr<bool> isDeleted_ {};
       // The lock mode of the instance.
       shared_ptr<int64_t> lockMode_ {};
@@ -683,11 +683,11 @@ namespace Models
       shared_ptr<string> lockReason_ {};
       // The end timestamp of the maintenance window.
       shared_ptr<string> maintainEndTimeStr_ {};
-      // Reserved parameter. Not returned. Therefore, the time format does not apply.
+      // A reserved parameter. It is not returned at the moment, so the time format does not apply.
       shared_ptr<string> maintainEndtime_ {};
       // The start timestamp of the maintenance window.
       shared_ptr<string> maintainStartTimeStr_ {};
-      // Reserved parameter. Not returned. Therefore, the time format does not apply.
+      // A reserved parameter. It is not returned at the moment, so the time format does not apply.
       shared_ptr<string> maintainStarttime_ {};
       // The multi-zone configuration.
       shared_ptr<vector<Items::MultiZone>> multiZone_ {};
@@ -703,23 +703,23 @@ namespace Models
       shared_ptr<string> resourceGroupId_ {};
       // The memory resources.
       shared_ptr<int64_t> resourceMemory_ {};
-      // The maximum value of the automatic scaling range for the RDS Capacity Unit (RCU) of the instance.
+      // The maximum number of RDS capacity units (RCUs) for automatic scaling of the instance.
       shared_ptr<int64_t> scaleMax_ {};
-      // The minimum value of the automatic scaling range for the RDS Capacity Unit (RCU) of the instance.
+      // The minimum number of RDS capacity units (RCUs) for automatic scaling of the instance.
       shared_ptr<int64_t> scaleMin_ {};
-      // The redundant field.
+      // A redundant field.
       shared_ptr<int64_t> scaleReplica_ {};
       // Indicates whether the instance is a serverless instance.
       shared_ptr<bool> serverless_ {};
       // The status of the instance. Valid values:
-      // - **CREATING**: Creating.
-      // - **ACTIVATION**: Running.
-      // - **RESOURCE_CHANGING**: Changing specifications.
-      // - **ORDER_PREPARING**: Confirming order.
-      // - **READONLY_RESOURCE_CHANGING**: Changing resources (the instance is locked for write operations).
-      // - **DELETING**: Deleting.
+      // - **CREATING**: The instance is being created.
+      // - **ACTIVATION**: The instance is running.
+      // - **RESOURCE_CHANGING**: The instance specifications are being changed.
+      // - **ORDER_PREPARING**: The order is being confirmed.
+      // - **READONLY_RESOURCE_CHANGING**: The instance resources are being changed and the instance is locked for writes.
+      // - **DELETING**: The instance is being deleted.
       shared_ptr<string> status_ {};
-      // The storage space size.
+      // The storage capacity.
       shared_ptr<int64_t> storageSize_ {};
       // The instance storage type.
       shared_ptr<string> storageType_ {};
@@ -739,7 +739,7 @@ namespace Models
       shared_ptr<string> vswitchId_ {};
       // The zone ID.
       shared_ptr<string> zoneId_ {};
-      // The connection endpoint.
+      // The endpoint.
       shared_ptr<string> connectionString_ {};
     };
 
@@ -786,7 +786,7 @@ namespace Models
     // The list of instance details.
     shared_ptr<vector<DescribeDBInstancesResponseBody::Items>> items_ {};
     // The number of entries per page. Valid values:
-    // - **30**: Default value.
+    // - **30** (default)
     // - **50**
     // - **100**
     shared_ptr<int64_t> pageNumber_ {};

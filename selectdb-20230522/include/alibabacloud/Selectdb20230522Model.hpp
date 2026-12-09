@@ -17,6 +17,9 @@
 #include <alibabacloud/models/CheckServiceLinkedRoleRequest.hpp>
 #include <alibabacloud/models/CheckServiceLinkedRoleResponseBody.hpp>
 #include <alibabacloud/models/CheckServiceLinkedRoleResponse.hpp>
+#include <alibabacloud/models/CreateAIResourceRequest.hpp>
+#include <alibabacloud/models/CreateAIResourceResponseBody.hpp>
+#include <alibabacloud/models/CreateAIResourceResponse.hpp>
 #include <alibabacloud/models/CreateDBClusterRequest.hpp>
 #include <alibabacloud/models/CreateDBClusterResponseBody.hpp>
 #include <alibabacloud/models/CreateDBClusterResponse.hpp>
@@ -51,6 +54,9 @@
 #include <alibabacloud/models/DeleteVirtualClusterRequest.hpp>
 #include <alibabacloud/models/DeleteVirtualClusterResponseBody.hpp>
 #include <alibabacloud/models/DeleteVirtualClusterResponse.hpp>
+#include <alibabacloud/models/DescribeAIResourceRequest.hpp>
+#include <alibabacloud/models/DescribeAIResourceResponseBody.hpp>
+#include <alibabacloud/models/DescribeAIResourceResponse.hpp>
 #include <alibabacloud/models/DescribeAllDBInstanceClassRequest.hpp>
 #include <alibabacloud/models/DescribeAllDBInstanceClassResponseBody.hpp>
 #include <alibabacloud/models/DescribeAllDBInstanceClassResponse.hpp>
@@ -124,6 +130,9 @@
 #include <alibabacloud/models/ModifyElasticRuleRequest.hpp>
 #include <alibabacloud/models/ModifyElasticRuleResponseBody.hpp>
 #include <alibabacloud/models/ModifyElasticRuleResponse.hpp>
+#include <alibabacloud/models/ModifyFEClusterRequest.hpp>
+#include <alibabacloud/models/ModifyFEClusterResponseBody.hpp>
+#include <alibabacloud/models/ModifyFEClusterResponse.hpp>
 #include <alibabacloud/models/ModifySecurityIPListRequest.hpp>
 #include <alibabacloud/models/ModifySecurityIPListResponseBody.hpp>
 #include <alibabacloud/models/ModifySecurityIPListResponse.hpp>

@@ -106,6 +106,23 @@ namespace Selectdb20230522
       Models::CheckServiceLinkedRoleResponse checkServiceLinkedRole(const Models::CheckServiceLinkedRoleRequest &request);
 
       /**
+       * @summary Enables the AI function and creates built-in AI resources.
+       *
+       * @param request CreateAIResourceRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateAIResourceResponse
+       */
+      Models::CreateAIResourceResponse createAIResourceWithOptions(const Models::CreateAIResourceRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Enables the AI function and creates built-in AI resources.
+       *
+       * @param request CreateAIResourceRequest
+       * @return CreateAIResourceResponse
+       */
+      Models::CreateAIResourceResponse createAIResource(const Models::CreateAIResourceRequest &request);
+
+      /**
        * @summary Creates a cluster for a specified ApsaraDB for SelectDB instance.
        *
        * @description >Warning: You can only create pay-as-you-go clusters for pay-as-you-go instances. You can create clusters of either billing method for subscription instances.
@@ -327,6 +344,23 @@ namespace Selectdb20230522
       Models::DeleteVirtualClusterResponse deleteVirtualCluster(const Models::DeleteVirtualClusterRequest &request);
 
       /**
+       * @summary Retrieves AI resources.
+       *
+       * @param request DescribeAIResourceRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeAIResourceResponse
+       */
+      Models::DescribeAIResourceResponse describeAIResourceWithOptions(const Models::DescribeAIResourceRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves AI resources.
+       *
+       * @param request DescribeAIResourceRequest
+       * @return DescribeAIResourceResponse
+       */
+      Models::DescribeAIResourceResponse describeAIResource(const Models::DescribeAIResourceRequest &request);
+
+      /**
        * @summary Retrieves information about all instance types.
        *
        * @param request DescribeAllDBInstanceClassRequest
@@ -344,7 +378,7 @@ namespace Selectdb20230522
       Models::DescribeAllDBInstanceClassResponse describeAllDBInstanceClass(const Models::DescribeAllDBInstanceClassRequest &request);
 
       /**
-       * @summary Queries the cluster configuration.
+       * @summary Queries the configurations of a cluster.
        *
        * @param request DescribeDBClusterConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -353,7 +387,7 @@ namespace Selectdb20230522
       Models::DescribeDBClusterConfigResponse describeDBClusterConfigWithOptions(const Models::DescribeDBClusterConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the cluster configuration.
+       * @summary Queries the configurations of a cluster.
        *
        * @param request DescribeDBClusterConfigRequest
        * @return DescribeDBClusterConfigResponse
@@ -397,7 +431,7 @@ namespace Selectdb20230522
       /**
        * @summary Queries the details of an instance.
        *
-       * @description Subscription instances cannot be deleted.
+       * @description You cannot delete subscription instances.
        *
        * @param request DescribeDBInstanceAttributeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -408,7 +442,7 @@ namespace Selectdb20230522
       /**
        * @summary Queries the details of an instance.
        *
-       * @description Subscription instances cannot be deleted.
+       * @description You cannot delete subscription instances.
        *
        * @param request DescribeDBInstanceAttributeRequest
        * @return DescribeDBInstanceAttributeResponse
@@ -416,7 +450,7 @@ namespace Selectdb20230522
       Models::DescribeDBInstanceAttributeResponse describeDBInstanceAttribute(const Models::DescribeDBInstanceAttributeRequest &request);
 
       /**
-       * @summary Queries the network information of a specified ApsaraDB for SelectDB instance.
+       * @summary Queries the network information of a specified ApsaraDB for SelectDB database instance.
        *
        * @param request DescribeDBInstanceNetInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -425,7 +459,7 @@ namespace Selectdb20230522
       Models::DescribeDBInstanceNetInfoResponse describeDBInstanceNetInfoWithOptions(const Models::DescribeDBInstanceNetInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the network information of a specified ApsaraDB for SelectDB instance.
+       * @summary Queries the network information of a specified ApsaraDB for SelectDB database instance.
        *
        * @param request DescribeDBInstanceNetInfoRequest
        * @return DescribeDBInstanceNetInfoResponse
@@ -450,7 +484,7 @@ namespace Selectdb20230522
       Models::DescribeDBInstancesResponse describeDBInstances(const Models::DescribeDBInstancesRequest &request);
 
       /**
-       * @summary Queries the time-based elastic rules.
+       * @summary Queries time-based elastic rules.
        *
        * @param request DescribeElasticRulesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -459,7 +493,7 @@ namespace Selectdb20230522
       Models::DescribeElasticRulesResponse describeElasticRulesWithOptions(const Models::DescribeElasticRulesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the time-based elastic rules.
+       * @summary Queries time-based elastic rules.
        *
        * @param request DescribeElasticRulesRequest
        * @return DescribeElasticRulesResponse
@@ -649,7 +683,7 @@ namespace Selectdb20230522
       Models::GetCreateBEClusterInquiryResponse getCreateBEClusterInquiry(const Models::GetCreateBEClusterInquiryRequest &request);
 
       /**
-       * @summary Retrieves the pricing information for creating a cluster in a specified ApsaraDB for SelectDB instance.
+       * @summary Queries the pricing information for creating a cluster in a specified ApsaraDB for SelectDB instance.
        *
        * @param request GetModifyBEClusterInquiryRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -658,7 +692,7 @@ namespace Selectdb20230522
       Models::GetModifyBEClusterInquiryResponse getModifyBEClusterInquiryWithOptions(const Models::GetModifyBEClusterInquiryRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the pricing information for creating a cluster in a specified ApsaraDB for SelectDB instance.
+       * @summary Queries the pricing information for creating a cluster in a specified ApsaraDB for SelectDB instance.
        *
        * @param request GetModifyBEClusterInquiryRequest
        * @return GetModifyBEClusterInquiryResponse
@@ -751,6 +785,23 @@ namespace Selectdb20230522
       Models::ModifyElasticRuleResponse modifyElasticRule(const Models::ModifyElasticRuleRequest &request);
 
       /**
+       * @summary Scales the FE cluster of a specified ApsaraDB for SelectDB instance.
+       *
+       * @param request ModifyFEClusterRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ModifyFEClusterResponse
+       */
+      Models::ModifyFEClusterResponse modifyFEClusterWithOptions(const Models::ModifyFEClusterRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Scales the FE cluster of a specified ApsaraDB for SelectDB instance.
+       *
+       * @param request ModifyFEClusterRequest
+       * @return ModifyFEClusterResponse
+       */
+      Models::ModifyFEClusterResponse modifyFECluster(const Models::ModifyFEClusterRequest &request);
+
+      /**
        * @summary Modifies the IP addresses in the whitelist of a specified ApsaraDB for SelectDB instance.
        *
        * @param request ModifySecurityIPListRequest
@@ -795,7 +846,7 @@ namespace Selectdb20230522
       Models::ModifyVirtualClusterResponse modifyVirtualCluster(const Models::ModifyVirtualClusterRequest &request);
 
       /**
-       * @summary Releases the public endpoint of an ApsaraDB for SelectDB instance.
+       * @summary Releases the public endpoint of a specified ApsaraDB for SelectDB instance.
        *
        * @param request ReleaseInstancePublicConnectionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -804,7 +855,7 @@ namespace Selectdb20230522
       Models::ReleaseInstancePublicConnectionResponse releaseInstancePublicConnectionWithOptions(const Models::ReleaseInstancePublicConnectionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Releases the public endpoint of an ApsaraDB for SelectDB instance.
+       * @summary Releases the public endpoint of a specified ApsaraDB for SelectDB instance.
        *
        * @param request ReleaseInstancePublicConnectionRequest
        * @return ReleaseInstancePublicConnectionResponse

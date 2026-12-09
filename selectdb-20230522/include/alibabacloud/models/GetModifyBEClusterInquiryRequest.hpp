@@ -186,7 +186,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> pricingCycle_ {};
-    // The coupon ID.
+    // The coupon code.
     shared_ptr<string> promotionOptionNo_ {};
     // The quantity.
     // 

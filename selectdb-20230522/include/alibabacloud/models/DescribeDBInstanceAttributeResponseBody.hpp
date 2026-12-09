@@ -212,15 +212,15 @@ namespace Models
       shared_ptr<string> activeClusterId_ {};
       // The name of the primary cluster.
       shared_ptr<string> activeClusterName_ {};
-      // The creation time in ISO 8601 format with time zone information.
+      // The time when the instance was created, in ISO 8601 format with time zone information.
       shared_ptr<string> createdTime_ {};
       // The cluster ID.
       shared_ptr<string> dbClusterId_ {};
       // The cluster name.
       shared_ptr<string> dbClusterName_ {};
-      // The ID of the standby cluster.
+      // The ID of the secondary cluster.
       shared_ptr<string> standbyClusterId_ {};
-      // The name of the standby cluster.
+      // The name of the secondary cluster.
       shared_ptr<string> standbyClusterName_ {};
       // The status of the instance. Valid values:
       // 
@@ -271,7 +271,7 @@ namespace Models
     protected:
       // The key of the tag.
       shared_ptr<string> tagKey_ {};
-      // The tag value.
+      // The value of the tag.
       shared_ptr<string> tagValue_ {};
     };
 
@@ -335,9 +335,9 @@ namespace Models
     protected:
       // The number of available IP addresses in the zone.
       shared_ptr<int64_t> availableIpCount_ {};
-      // The CIDR block information of the prefix list entry.
+      // The Classless Inter-Domain Routing block information of the prefix list entry.
       shared_ptr<string> cidr_ {};
-      // The list of vSwitch IDs.
+      // The IDs of the vSwitches.
       shared_ptr<vector<string>> vSwitchIds_ {};
       // The zone ID.
       shared_ptr<string> zoneId_ {};
@@ -414,7 +414,7 @@ namespace Models
       shared_ptr<int64_t> nodeCount_ {};
       // The number of CPU cores per node in the FE cluster.
       shared_ptr<int64_t> singleNodeCpuCores_ {};
-      // The memory size per node in the FE cluster. Unit: GB.
+      // The memory per node in the FE cluster, in GB.
       shared_ptr<int64_t> singleNodeMemoryInGB_ {};
       // The status of the FE cluster.
       shared_ptr<string> status_ {};
@@ -657,49 +657,35 @@ namespace Models
       shared_ptr<string> cacheStorageType_ {};
       // The billing method of the cluster. Valid values:
       // 
-      // - **Postpaid**: pay-as-you-go.
+      // - **Postpaid**: Pay-as-you-go.
       // 
-      // - **Prepaid**: subscription.
+      // - **Prepaid**: Subscription.
       shared_ptr<string> chargeType_ {};
       // The bound target cluster.
       shared_ptr<string> clusterBinding_ {};
-      // The number of nodes in the cluster. This parameter takes effect only in serverless mode.
+      // The number of cluster nodes. This parameter takes effect only in serverless mode.
       shared_ptr<int32_t> clusterNodeCount_ {};
-      // The node type of the cluster. This parameter takes effect only in serverless mode.
+      // The cluster node type. This parameter takes effect only in serverless mode.
       shared_ptr<string> clusterNodeType_ {};
       // The number of CPU cores.
       shared_ptr<int64_t> cpuCores_ {};
-      // The creation time of the cluster in ISO 8601 format with time zone information.
+      // The time when the cluster was created. The time is displayed in the ISO 8601 format and includes time zone information.
       shared_ptr<string> createdTime_ {};
       // The cluster specifications. Valid values:
-      // 
-      // - **selectdb.xlarge**: 4 cores and 16 GB memory
-      // 
-      // - **selectdb.2xlarge**: 8 cores and 32 GB memory
-      // 
-      // - **selectdb.4xlarge**: 16 cores and 64 GB memory
-      // 
-      // - **selectdb.8xlarge**: 32 cores and 128 GB memory
-      // 
-      // - **selectdb.16xlarge**: 64 cores and 256 GB memory
-      // 
-      // - **selectdb.24xlarge**: 96 cores and 384 GB memory
-      // 
-      // - **selectdb.32xlarge**: 128 cores and 512 GB memory
-      // 
-      // - **selectdb.g.xlarge**: 4 cores and 16 GB memory
-      // 
-      // - **selectdb.g.2xlarge**: 8 cores and 32 GB memory
-      // 
-      // - **selectdb.g.4xlarge**: 16 cores and 64 GB memory
-      // 
-      // - **selectdb.g.8xlarge**: 32 cores and 128 GB memory
-      // 
-      // - **selectdb.g.16xlarge**: 64 cores and 256 GB memory
-      // 
-      // - **selectdb.g.24xlarge**: 96 cores and 384 GB memory
-      // 
-      // - **selectdb.g.32xlarge**: 128 cores and 512 GB memory
+      // - **selectdb.xlarge**: 4 cores, 16 GB.
+      // - **selectdb.2xlarge**: 8 cores, 32 GB.
+      // - **selectdb.4xlarge**: 16 cores, 64 GB.
+      // - **selectdb.8xlarge**: 32 cores, 128 GB.
+      // - **selectdb.16xlarge**: 64 cores, 256 GB.
+      // - **selectdb.24xlarge**: 96 cores, 384 GB.
+      // - **selectdb.32xlarge**: 128 cores, 512 GB.
+      // - **selectdb.g.xlarge**: 4 cores, 16 GB.
+      // - **selectdb.g.2xlarge**: 8 cores, 32 GB.
+      // - **selectdb.g.4xlarge**: 16 cores, 64 GB.
+      // - **selectdb.g.8xlarge**: 32 cores, 128 GB.
+      // - **selectdb.g.16xlarge**: 64 cores, 256 GB.
+      // - **selectdb.g.24xlarge**: 96 cores, 384 GB.
+      // - **selectdb.g.32xlarge**: 128 cores, 512 GB.
       shared_ptr<string> dbClusterClass_ {};
       // The cluster ID.
       shared_ptr<string> dbClusterId_ {};
@@ -709,31 +695,30 @@ namespace Models
       shared_ptr<string> dbInstanceName_ {};
       // The memory size.
       shared_ptr<int64_t> memory_ {};
-      // The modification time in ISO 8601 format with time zone information.
+      // The modification time. The time is displayed in the ISO 8601 format and includes time zone information.
       shared_ptr<string> modifiedTime_ {};
       // The performance level (PL).
       shared_ptr<string> performanceLevel_ {};
-      // The maximum number of RDS Capacity Units (RCUs) for auto-scaling.
+      // The maximum value of the auto-scaling range for the instance RDS Capacity Unit (RCU).
       shared_ptr<double> scaleMax_ {};
-      // The minimum number of RDS Capacity Units (RCUs) for auto-scaling.
+      // The minimum value of the auto-scaling range for the instance RDS Capacity Unit (RCU).
       shared_ptr<double> scaleMin_ {};
-      // Specifies whether the time-based elastic policy is enabled.
+      // Indicates whether the time-based elastic policy is enabled.
       shared_ptr<bool> scalingRulesEnable_ {};
-      // The start time of the cluster in ISO 8601 format with time zone information.
+      // The time when the cluster was started. The time is displayed in the ISO 8601 format and includes time zone information.
       shared_ptr<string> startTime_ {};
-      // The status of the cluster. Valid values:
+      // The cluster status. Valid values:
+      // - **CREATING**: Creating.
       // 
-      // - **CREATING**: The cluster is being created.
+      // - **ACTIVATION**: Running.
       // 
-      // - **ACTIVATION**: The cluster is running.
+      // - **RESOURCE_CHANGING**: Changing specifications.
       // 
-      // - **RESOURCE_CHANGING**: The cluster specifications are being changed.
+      // - **ORDER_PREPARING**: Confirming order.
       // 
-      // - **ORDER_PREPARING**: The order is being confirmed.
+      // - **READONLY_RESOURCE_CHANGING**: Changing resources (the instance is locked for write operations).
       // 
-      // - **READONLY_RESOURCE_CHANGING**: The cluster resources are being changed and the instance is locked for writes.
-      // 
-      // - **DELETING**: The cluster is being deleted.
+      // - **DELETING**: Deleting.
       shared_ptr<string> status_ {};
       // The subdomain.
       shared_ptr<string> subDomain_ {};
@@ -1071,21 +1056,21 @@ namespace Models
 
 
   protected:
-    // The community versions corresponding to the upgradable versions.
+    // The community editions corresponding to the upgradable versions.
     shared_ptr<map<string, string>> canUpgradeVersionCommunityMap_ {};
-    // The list of upgradable versions.
+    // The versions to which the instance can be upgraded.
     shared_ptr<vector<string>> canUpgradeVersions_ {};
     // The billing method of the instance. Valid values:
     // 
-    // - **Postpaid**: pay-as-you-go.
+    // - **Postpaid**: Pay-as-you-go.
     // 
-    // - **Prepaid**: subscription.
+    // - **Prepaid**: Subscription.
     shared_ptr<string> chargeType_ {};
     // The community version corresponding to the current version.
     shared_ptr<string> communityVersion_ {};
     // The configuration template applied to the instance.
     shared_ptr<string> configPatternType_ {};
-    // The creation time in ISO 8601 format with time zone information.
+    // The time when the instance was created, in ISO 8601 format with time zone information.
     shared_ptr<string> createTime_ {};
     // The list of clusters to which the instance belongs.
     shared_ptr<vector<DescribeDBInstanceAttributeResponseBody::DBClusterList>> DBClusterList_ {};
@@ -1099,34 +1084,37 @@ namespace Models
     shared_ptr<string> engine_ {};
     // The minor engine version of the instance.
     shared_ptr<string> engineMinorVersion_ {};
-    // The database version.
+    // The database engine version.
     shared_ptr<string> engineVersion_ {};
     // The time when the instance expires, in ISO 8601 format with time zone information.
     shared_ptr<string> expireTime_ {};
-    // The list of FE clusters.
+    // The FE cluster list.
     shared_ptr<vector<DescribeDBInstanceAttributeResponseBody::FEClusterList>> FEClusterList_ {};
-    // The time when the instance was modified, such as restart or public network application. The time is in the yyyy-MM-ddTHH:mmZ format (UTC time).
+    // The time when the instance was modified, such as restart or public network application. The format is yyyy-MM-ddTHH:mmZ (UTC time).
     shared_ptr<string> gmtModified_ {};
     // The list of Langfuse instance IDs associated with the SelectDB instance.
     shared_ptr<vector<string>> langfuseInstanceIds_ {};
-    // The lock mode of the instance. A value of **lock** indicates that the instance is locked due to expiration or overdue payment.
+    // The instance lock mode. The instance is locked when it expires. Valid values:
+    // - **0**: Unlocked.
+    // 
+    // - **1**: Locked.
     shared_ptr<int64_t> lockMode_ {};
     // The reason why the instance is locked.
     shared_ptr<string> lockReason_ {};
-    // The service status of the MCP Server.
+    // The MCP Server service status.
     shared_ptr<string> MCPServerServiceStatus_ {};
-    // Reserved parameter. This parameter is not returned and does not apply to the time format.
+    // A reserved parameter. It is not returned and does not apply to the time format.
     shared_ptr<string> maintainEndtime_ {};
-    // Reserved parameter. This parameter is not returned and does not apply to the time format.
+    // A reserved parameter. It is not returned and does not apply to the time format.
     shared_ptr<string> maintainStarttime_ {};
-    // The multi-zone configuration.
+    // The multi-zone configurations.
     // 
     // > 
-    // > - This parameter is valid when DeployScheme is set to multi_az.
+    // > - This parameter is valid only when DeployScheme is set to multi_az.
     shared_ptr<vector<DescribeDBInstanceAttributeResponseBody::MultiZone>> multiZone_ {};
     // The OTel collector bearer token.
     shared_ptr<string> OTelBearerToken_ {};
-    // The service status of the OTel collector and Grafana.
+    // The status of the OTel collector and Grafana services.
     shared_ptr<string> OTelGrafanaServiceStatus_ {};
     // The storage space.
     shared_ptr<int64_t> objectStoreSize_ {};
@@ -1134,33 +1122,33 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The number of CPU cores.
+    // The number of CPUs for the resource.
     shared_ptr<int64_t> resourceCpu_ {};
     // The ID of the resource group to which the instance belongs.
     shared_ptr<string> resourceGroupId_ {};
-    // Indicates whether the port direct connection feature is enabled for the VPC where the current instance resides.
+    // Indicates whether the port direct connection feature is enabled for the VPC where the instance is deployed.
     // 
-    // - A value of true indicates that the feature is enabled.
-    // - A value of false indicates that the feature is disabled.
+    // - true: The port direct connection feature is enabled.
+    // - false: The port direct connection feature is disabled.
     shared_ptr<string> secGroupConnValid_ {};
-    // Indicates whether the serverless feature is enabled for the current instance.
+    // Indicates whether the Serverless feature is enabled for the instance.
     // 
-    // - A value of true indicates that the feature is enabled.
-    // - A value of false indicates that the feature is disabled.
+    // - true: The Serverless feature is enabled.
+    // - false: The Serverless feature is disabled.
     shared_ptr<bool> serverless_ {};
-    // The status of the instance. Valid values:
+    // The instance status. Valid values:
     // 
-    // - **CREATING**: The instance is being created.
+    // - **CREATING**: Creating.
     // 
-    // - **ACTIVE**: The instance is running.
+    // - **ACTIVE**: Running.
     // 
-    // - **RESOURCE_CHANGING**: The instance specifications are being changed.
+    // - **RESOURCE_CHANGING**: Changing specifications.
     // 
-    // - **ORDER_PREPARING**: The order is being confirmed.
+    // - **ORDER_PREPARING**: Confirming order.
     // 
-    // - **READONLY_RESOURCE_CHANGING**: The resources are being changed and the instance is locked for writes.
+    // - **READONLY_RESOURCE_CHANGING**: Changing resources (the instance is locked for write operations).
     // 
-    // - **DELETING**: The instance is being deleted.
+    // - **DELETING**: Deleting.
     shared_ptr<string> status_ {};
     // The size of the storage space.
     shared_ptr<int64_t> storageSize_ {};
@@ -1176,11 +1164,11 @@ namespace Models
     shared_ptr<string> tdeMode_ {};
     // The vSwitch ID.
     shared_ptr<string> vSwitchId_ {};
-    // The list of virtual clusters.
+    // The virtual clusters.
     shared_ptr<vector<DescribeDBInstanceAttributeResponseBody::VirtualClusterList>> virtualClusterList_ {};
-    // The VPC ID of the instance.
+    // The ID of the virtual private cloud (VPC) where the instance is deployed.
     shared_ptr<string> vpcId_ {};
-    // The zone ID of the instance.
+    // The ID of the zone where the instance is deployed.
     shared_ptr<string> zoneId_ {};
   };
 

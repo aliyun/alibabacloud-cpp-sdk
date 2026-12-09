@@ -2,11 +2,13 @@
 #include <alibabacloud/Selectdb20230522.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
 using namespace AlibabaCloud::OpenApi::Utils::Models;
@@ -17,6 +19,9 @@ namespace Selectdb20230522
 {
 
 AlibabaCloud::Selectdb20230522::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "selectdb";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   this->_endpointMap = json({
     {"ap-southeast-3" , "selectdb.aliyuncs.com"},
@@ -342,6 +347,56 @@ CheckServiceLinkedRoleResponse Client::checkServiceLinkedRoleWithOptions(const C
 CheckServiceLinkedRoleResponse Client::checkServiceLinkedRole(const CheckServiceLinkedRoleRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return checkServiceLinkedRoleWithOptions(request, runtime);
+}
+
+/**
+ * @summary Enables the AI function and creates built-in AI resources.
+ *
+ * @param request CreateAIResourceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateAIResourceResponse
+ */
+CreateAIResourceResponse Client::createAIResourceWithOptions(const CreateAIResourceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDBInstanceId()) {
+    query["DBInstanceId"] = request.getDBInstanceId();
+  }
+
+  if (!!request.hasProduct()) {
+    query["Product"] = request.getProduct();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateAIResource"},
+    {"version" , "2023-05-22"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateAIResourceResponse>();
+}
+
+/**
+ * @summary Enables the AI function and creates built-in AI resources.
+ *
+ * @param request CreateAIResourceRequest
+ * @return CreateAIResourceResponse
+ */
+CreateAIResourceResponse Client::createAIResource(const CreateAIResourceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createAIResourceWithOptions(request, runtime);
 }
 
 /**
@@ -1163,6 +1218,56 @@ DeleteVirtualClusterResponse Client::deleteVirtualCluster(const DeleteVirtualClu
 }
 
 /**
+ * @summary Retrieves AI resources.
+ *
+ * @param request DescribeAIResourceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeAIResourceResponse
+ */
+DescribeAIResourceResponse Client::describeAIResourceWithOptions(const DescribeAIResourceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDBInstanceId()) {
+    query["DBInstanceId"] = request.getDBInstanceId();
+  }
+
+  if (!!request.hasProduct()) {
+    query["Product"] = request.getProduct();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeAIResource"},
+    {"version" , "2023-05-22"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeAIResourceResponse>();
+}
+
+/**
+ * @summary Retrieves AI resources.
+ *
+ * @param request DescribeAIResourceRequest
+ * @return DescribeAIResourceResponse
+ */
+DescribeAIResourceResponse Client::describeAIResource(const DescribeAIResourceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeAIResourceWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves information about all instance types.
  *
  * @param request DescribeAllDBInstanceClassRequest
@@ -1213,7 +1318,7 @@ DescribeAllDBInstanceClassResponse Client::describeAllDBInstanceClass(const Desc
 }
 
 /**
- * @summary Queries the cluster configuration.
+ * @summary Queries the configurations of a cluster.
  *
  * @param request DescribeDBClusterConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1256,7 +1361,7 @@ DescribeDBClusterConfigResponse Client::describeDBClusterConfigWithOptions(const
 }
 
 /**
- * @summary Queries the cluster configuration.
+ * @summary Queries the configurations of a cluster.
  *
  * @param request DescribeDBClusterConfigRequest
  * @return DescribeDBClusterConfigResponse
@@ -1381,7 +1486,7 @@ DescribeDBClusterStorageLimitationResponse Client::describeDBClusterStorageLimit
 /**
  * @summary Queries the details of an instance.
  *
- * @description Subscription instances cannot be deleted.
+ * @description You cannot delete subscription instances.
  *
  * @param request DescribeDBInstanceAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1422,7 +1527,7 @@ DescribeDBInstanceAttributeResponse Client::describeDBInstanceAttributeWithOptio
 /**
  * @summary Queries the details of an instance.
  *
- * @description Subscription instances cannot be deleted.
+ * @description You cannot delete subscription instances.
  *
  * @param request DescribeDBInstanceAttributeRequest
  * @return DescribeDBInstanceAttributeResponse
@@ -1433,7 +1538,7 @@ DescribeDBInstanceAttributeResponse Client::describeDBInstanceAttribute(const De
 }
 
 /**
- * @summary Queries the network information of a specified ApsaraDB for SelectDB instance.
+ * @summary Queries the network information of a specified ApsaraDB for SelectDB database instance.
  *
  * @param request DescribeDBInstanceNetInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1472,7 +1577,7 @@ DescribeDBInstanceNetInfoResponse Client::describeDBInstanceNetInfoWithOptions(c
 }
 
 /**
- * @summary Queries the network information of a specified ApsaraDB for SelectDB instance.
+ * @summary Queries the network information of a specified ApsaraDB for SelectDB database instance.
  *
  * @param request DescribeDBInstanceNetInfoRequest
  * @return DescribeDBInstanceNetInfoResponse
@@ -1563,7 +1668,7 @@ DescribeDBInstancesResponse Client::describeDBInstances(const DescribeDBInstance
 }
 
 /**
- * @summary Queries the time-based elastic rules.
+ * @summary Queries time-based elastic rules.
  *
  * @param request DescribeElasticRulesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1590,7 +1695,7 @@ DescribeElasticRulesResponse Client::describeElasticRulesWithOptions(const Descr
 }
 
 /**
- * @summary Queries the time-based elastic rules.
+ * @summary Queries time-based elastic rules.
  *
  * @param request DescribeElasticRulesRequest
  * @return DescribeElasticRulesResponse
@@ -2137,7 +2242,7 @@ GetCreateBEClusterInquiryResponse Client::getCreateBEClusterInquiry(const GetCre
 }
 
 /**
- * @summary Retrieves the pricing information for creating a cluster in a specified ApsaraDB for SelectDB instance.
+ * @summary Queries the pricing information for creating a cluster in a specified ApsaraDB for SelectDB instance.
  *
  * @param request GetModifyBEClusterInquiryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2164,7 +2269,7 @@ GetModifyBEClusterInquiryResponse Client::getModifyBEClusterInquiryWithOptions(c
 }
 
 /**
- * @summary Retrieves the pricing information for creating a cluster in a specified ApsaraDB for SelectDB instance.
+ * @summary Queries the pricing information for creating a cluster in a specified ApsaraDB for SelectDB instance.
  *
  * @param request GetModifyBEClusterInquiryRequest
  * @return GetModifyBEClusterInquiryResponse
@@ -2517,6 +2622,68 @@ ModifyElasticRuleResponse Client::modifyElasticRule(const ModifyElasticRuleReque
 }
 
 /**
+ * @summary Scales the FE cluster of a specified ApsaraDB for SelectDB instance.
+ *
+ * @param request ModifyFEClusterRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ModifyFEClusterResponse
+ */
+ModifyFEClusterResponse Client::modifyFEClusterWithOptions(const ModifyFEClusterRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDBInstanceId()) {
+    query["DBInstanceId"] = request.getDBInstanceId();
+  }
+
+  if (!!request.hasFEClassCode()) {
+    query["FEClassCode"] = request.getFEClassCode();
+  }
+
+  if (!!request.hasFEClusterId()) {
+    query["FEClusterId"] = request.getFEClusterId();
+  }
+
+  if (!!request.hasFENodeCount()) {
+    query["FENodeCount"] = request.getFENodeCount();
+  }
+
+  if (!!request.hasProduct()) {
+    query["Product"] = request.getProduct();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ModifyFECluster"},
+    {"version" , "2023-05-22"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ModifyFEClusterResponse>();
+}
+
+/**
+ * @summary Scales the FE cluster of a specified ApsaraDB for SelectDB instance.
+ *
+ * @param request ModifyFEClusterRequest
+ * @return ModifyFEClusterResponse
+ */
+ModifyFEClusterResponse Client::modifyFECluster(const ModifyFEClusterRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return modifyFEClusterWithOptions(request, runtime);
+}
+
+/**
  * @summary Modifies the IP addresses in the whitelist of a specified ApsaraDB for SelectDB instance.
  *
  * @param request ModifySecurityIPListRequest
@@ -2647,7 +2814,7 @@ ModifyVirtualClusterResponse Client::modifyVirtualCluster(const ModifyVirtualClu
 }
 
 /**
- * @summary Releases the public endpoint of an ApsaraDB for SelectDB instance.
+ * @summary Releases the public endpoint of a specified ApsaraDB for SelectDB instance.
  *
  * @param request ReleaseInstancePublicConnectionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2690,7 +2857,7 @@ ReleaseInstancePublicConnectionResponse Client::releaseInstancePublicConnectionW
 }
 
 /**
- * @summary Releases the public endpoint of an ApsaraDB for SelectDB instance.
+ * @summary Releases the public endpoint of a specified ApsaraDB for SelectDB instance.
  *
  * @param request ReleaseInstancePublicConnectionRequest
  * @return ReleaseInstancePublicConnectionResponse

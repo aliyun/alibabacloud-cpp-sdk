@@ -198,7 +198,7 @@ namespace Models
       //                               
       // - **PUBLIC**: Internet.
       shared_ptr<string> netType_ {};
-      // The ports.
+      // The port objects.
       shared_ptr<vector<DBInstanceNetInfos::PortList>> portList_ {};
       // Indicates whether the network information is visible to users. Valid values:
       // 
@@ -208,7 +208,7 @@ namespace Models
       shared_ptr<bool> userVisible_ {};
       // The VPC ID.
       shared_ptr<string> vpcId_ {};
-      // The VPC instance ID.
+      // The VPC-connected instance ID.
       shared_ptr<string> vpcInstanceId_ {};
       // The vSwitch ID.
       shared_ptr<string> vswitchId_ {};
@@ -287,7 +287,7 @@ namespace Models
 
 
       protected:
-        // The connection port number.
+        // The connection port number. Example values include 9030 and 8080.
         shared_ptr<int32_t> port_ {};
         // The port type.
         shared_ptr<string> protocol_ {};
@@ -370,13 +370,13 @@ namespace Models
       shared_ptr<string> ip_ {};
       // The network type.
       shared_ptr<string> netType_ {};
-      // The ports.
+      // The port list.
       shared_ptr<vector<DBClustersNetInfos::PortList>> portList_ {};
-      // Indicates whether the network information is visible to users.
+      // Indicates whether the network information is visible to users. Example values include true and false.
       shared_ptr<bool> userVisible_ {};
       // The VPC ID.
       shared_ptr<string> vpcId_ {};
-      // The VPC instance ID.
+      // The VPC-connected instance ID.
       shared_ptr<string> vpcInstanceId_ {};
       // The vSwitch ID.
       shared_ptr<string> vswitchId_ {};
@@ -410,7 +410,7 @@ namespace Models
 
 
   protected:
-    // The network information of the BE instances.
+    // The network list of BE instances.
     shared_ptr<vector<DescribeDBInstanceNetInfoResponseBody::DBClustersNetInfos>> DBClustersNetInfos_ {};
     // The network information of the instance.
     shared_ptr<vector<DescribeDBInstanceNetInfoResponseBody::DBInstanceNetInfos>> DBInstanceNetInfos_ {};

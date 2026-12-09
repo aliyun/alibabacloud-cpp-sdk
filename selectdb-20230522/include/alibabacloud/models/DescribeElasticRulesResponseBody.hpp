@@ -111,7 +111,7 @@ namespace Models
 
 
       protected:
-        // The target compute resource rule of the cluster.
+        // The target compute resource rule for the cluster.
         shared_ptr<string> clusterClass_ {};
         // The start time of the time-based elastic rule, in the HH:mm format.
         shared_ptr<string> elasticRuleStartTime_ {};

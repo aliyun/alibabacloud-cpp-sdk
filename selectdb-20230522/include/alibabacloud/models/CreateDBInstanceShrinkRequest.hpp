@@ -306,8 +306,8 @@ namespace Models
 
   protected:
     // Specifies whether to add the VPC CIDR block to the whitelist. Valid values:
-    // - 1: yes
-    // - 0: no
+    // - 1: yes.
+    // - 0: no.
     shared_ptr<string> addVPCIPs_ {};
     // The reserved cache size.
     // 
@@ -315,9 +315,9 @@ namespace Models
     shared_ptr<int32_t> cacheSize_ {};
     // The billing method of the instance. Valid values:
     // 
-    // - **Postpaid**: pay-as-you-go
+    // - **Postpaid**: pay-as-you-go.
     // 
-    // - **Prepaid**: subscription
+    // - **Prepaid**: subscription.
     // 
     // This parameter is required.
     shared_ptr<string> chargeType_ {};
@@ -349,19 +349,19 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> engineVersion_ {};
-    // The node specifications of a single node in the frontend (FE) cluster. This parameter takes effect only when you create a pay-as-you-go or subscription instance. Default value: selectdb_fe.xlarge16.
+    // The single node specifications of the FE cluster. This parameter takes effect only when you create a pay-as-you-go or subscription instance. Default value: selectdb_fe.xlarge16.
     shared_ptr<string> FEClassCode_ {};
-    // The number of nodes in the FE cluster. This parameter takes effect only when you create a pay-as-you-go or subscription instance. Default value: 3. Valid values: 1 to 11. The value must be an odd number.
+    // The number of FE cluster nodes. This parameter takes effect only when you create a pay-as-you-go or subscription instance. Default value: 3. Valid values: 1 to 11, and the value must be an odd number.
     shared_ptr<string> FENodeCount_ {};
     // The multi-zone configuration.
     // 
     // > 
     // > - This parameter takes effect and is required when DeployScheme is set to multi_az.
     shared_ptr<string> multiZoneShrink_ {};
-    // Specifies the billing cycle of the subscription cluster. Valid values:
+    // The subscription period unit of the subscription cluster. Valid values:
     // 
-    // - **Year**: yearly.
-    // - **Month**: monthly.
+    // - **Year**: yearly subscription.
+    // - **Month**: monthly subscription.
     // > This parameter takes effect and is required only when **ChargeType** is set to **Prepaid**.
     shared_ptr<string> period_ {};
     // The region ID.
@@ -377,15 +377,15 @@ namespace Models
     shared_ptr<double> scaleMin_ {};
     // The IP address whitelist of the instance. Separate multiple IP addresses with commas (,).
     shared_ptr<string> securityIPList_ {};
-    // The tag list information of the instance.
+    // The instance label list information.
     shared_ptr<string> tagShrink_ {};
-    // Specifies whether to enable TDE on the instance.
+    // Specifies whether to enable TDE for the instance.
     shared_ptr<string> tdeEnabled_ {};
-    // The mode for enabling Transparent Data Encryption (TDE) on the instance.
+    // The specific mode for enabling TDE on the instance.
     shared_ptr<string> tdeMode_ {};
-    // The subscription duration of the instance. The unit is specified by the Period parameter. Year indicates years, and Month indicates months. Valid values:
-    // - If Period is set to Year, valid values are 1, 2, 3, 4, and 5.
-    // - If Period is set to Month, valid values are 1 to 12.
+    // The subscription duration of the subscription instance. The unit is specified by the Period parameter. Year indicates years, and Month indicates months. Valid values:
+    // - If Period is set to Year, valid values of UsedTime are 1, 2, 3, 4, and 5.
+    // - If Period is set to Month, valid values of UsedTime are 1 to 12.
     // > This parameter takes effect and is required only when **ChargeType** is set to **Prepaid**.
     shared_ptr<int32_t> usedTime_ {};
     // The vSwitch ID.

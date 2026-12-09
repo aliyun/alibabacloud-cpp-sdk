@@ -162,9 +162,9 @@ namespace Models
         shared_ptr<string> comment_ {};
         // The default value of the parameter.
         shared_ptr<string> defaultValue_ {};
-        // Specifies whether the parameter takes effect dynamically without a restart.
+        // Indicates whether the parameter takes effect dynamically without a restart.
         shared_ptr<int32_t> isDynamic_ {};
-        // Specifies whether users are allowed to modify the parameter.
+        // Indicates whether the parameter can be modified by users.
         shared_ptr<int32_t> isUserModifiable_ {};
         // The name of the configuration item.
         shared_ptr<string> name_ {};

@@ -146,13 +146,13 @@ namespace Models
 
 
       protected:
-        // The zone description.
+        // The description of the zone.
         shared_ptr<string> description_ {};
         // Indicates whether the zone is disabled.
         shared_ptr<bool> disabled_ {};
         // The label.
         shared_ptr<string> label_ {};
-        // The zone name.
+        // The name of the zone.
         shared_ptr<string> name_ {};
         // The region ID.
         shared_ptr<string> regionId_ {};
@@ -208,7 +208,7 @@ namespace Models
 
 
   protected:
-    // The list of region data.
+    // The list of regions.
     shared_ptr<vector<DescribeRegionsResponseBody::RegionModelList>> regionModelList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

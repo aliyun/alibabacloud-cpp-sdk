@@ -261,9 +261,9 @@ namespace Models
     shared_ptr<string> accessDeniedDetail_ {};
     // The returned data.
     shared_ptr<DescribeDBClusterConfigChangeLogsResponseBody::Data> data_ {};
-    // The dynamic code. This parameter is not in use and can be ignored.
+    // The dynamic code. This parameter is not used and can be ignored.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic message. This parameter is not in use and can be ignored.
+    // The dynamic message. This parameter is not used and can be ignored.
     shared_ptr<string> dynamicMessage_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
