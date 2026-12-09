@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The data ingestion ID.
+    // The ID of the data ingestion.
     shared_ptr<string> dataIngestionId_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

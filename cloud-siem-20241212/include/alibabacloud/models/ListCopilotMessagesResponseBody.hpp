@@ -133,9 +133,9 @@ namespace Models
     protected:
       // The client message ID.
       shared_ptr<string> clientMessageId_ {};
-      // The sent content.
+      // The content of the message.
       shared_ptr<string> content_ {};
-      // The creation time.
+      // The creation time in ISO 8601 format and UTC time zone.
       shared_ptr<string> createdAt_ {};
       // The message ID.
       shared_ptr<string> messageId_ {};
@@ -190,13 +190,12 @@ namespace Models
 
   protected:
     // The API version.
-    // > You can call the [DescribeGroupProductions](~~DescribeGroupProductions~~) operation to obtain this parameter.
     shared_ptr<string> apiVersion_ {};
-    // The list of session messages.
+    // The list of conversation messages.
     shared_ptr<vector<ListCopilotMessagesResponseBody::Items>> items_ {};
-    // The maximum amount of data read in the current request.
+    // The maximum number of results returned in the current query.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the start of the next query.
+    // The token that specifies the starting position for the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

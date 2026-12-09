@@ -402,7 +402,7 @@ namespace Models
     shared_ptr<string> alertTacticId_ {};
     // The alert threshold count.
     shared_ptr<int32_t> alertThresholdCount_ {};
-    // The list of alert threshold fields, separated by commas.
+    // The list of alert threshold fields, separated by commas (,).
     shared_ptr<string> alertThresholdGroup_ {};
     // The length of the alert threshold period.
     shared_ptr<string> alertThresholdPeriod_ {};
@@ -441,10 +441,10 @@ namespace Models
     shared_ptr<string> incidentAggregationExpression_ {};
     // The event summaries type. Valid values:
     // - none: No events are generated.
-    // - graph_compute: graph computing (supported by predefined rules)
+    // - graph_compute: graph computing (supported by preset rules)
     // - expert: expert rule
     // - passthrough: alerting pass-through (one-to-one)
-    // - window: similar aggregation (window)
+    // - window: homogeneous aggregation (window)
     shared_ptr<string> incidentAggregationType_ {};
     // The language of the response message. Valid values:
     // - **zh** (default): Chinese.
@@ -454,17 +454,17 @@ namespace Models
     shared_ptr<string> logCategoryId_ {};
     // The ID of the log normalization schema.
     shared_ptr<string> logSchemaId_ {};
-    // The custom parameters for the playbook.
+    // The custom parameters of the playbook.
     shared_ptr<string> playbookParameters_ {};
     // The UUID of the playbook.
     shared_ptr<string> playbookUuid_ {};
-    // The region where the data management center of Threat Analysis is deployed. Select the region based on the region where your assets are deployed. Valid values:
+    // The region where the data management center of Threat Analysis is deployed. You must select the region of the management center based on the region where your assets are deployed. Valid values:
     // - cn-hangzhou: Assets are deployed in the Chinese mainland.
     // - ap-southeast-1: Assets are deployed outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
-    // The ID of the user whose perspective the administrator switches to.
+    // The ID of the user whose view the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};
-    // The start time of the scheduling. The value is a 13-digit timestamp.
+    // The start time of the schedule. The value is a 13-digit timestamp.
     shared_ptr<int64_t> scheduleBeginTime_ {};
     // The cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
     shared_ptr<string> scheduleExpression_ {};

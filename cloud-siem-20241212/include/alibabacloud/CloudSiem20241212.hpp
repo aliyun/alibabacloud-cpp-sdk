@@ -139,8 +139,8 @@ namespace CloudSiem20241212
       /**
        * @summary Creates a data ingestion policy.
        *
-       * @description Creates a data ingestion policy to ingest log data from a data source into threat analysis.
-       * Prerequisites:
+       * @description Creates a data ingestion policy to ingest log data from data sources into threat analysis.
+       * Before you begin:
        * 1. Call the CreateDataSource operation to create a data source and obtain the data source ID (DataSourceId).
        * 2. Call the CreateNormalizationRule operation to create a normalization rule and obtain the normalization rule ID (NormalizationRuleId).
        *
@@ -153,8 +153,8 @@ namespace CloudSiem20241212
       /**
        * @summary Creates a data ingestion policy.
        *
-       * @description Creates a data ingestion policy to ingest log data from a data source into threat analysis.
-       * Prerequisites:
+       * @description Creates a data ingestion policy to ingest log data from data sources into threat analysis.
+       * Before you begin:
        * 1. Call the CreateDataSource operation to create a data source and obtain the data source ID (DataSourceId).
        * 2. Call the CreateNormalizationRule operation to create a normalization rule and obtain the normalization rule ID (NormalizationRuleId).
        *
@@ -280,7 +280,7 @@ namespace CloudSiem20241212
       /**
        * @summary Creates a data source.
        *
-       * @description The input parameter JsonConfig is a complex JSON configuration. We provide a supporting utility class to help with specific configuration examples. For more information, refer to the [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter involves highly complex JSON configurations. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request CreateNormalizationSchemaRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -291,7 +291,7 @@ namespace CloudSiem20241212
       /**
        * @summary Creates a data source.
        *
-       * @description The input parameter JsonConfig is a complex JSON configuration. We provide a supporting utility class to help with specific configuration examples. For more information, refer to the [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter involves highly complex JSON configurations. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request CreateNormalizationSchemaRequest
        * @return CreateNormalizationSchemaResponse
@@ -851,9 +851,9 @@ namespace CloudSiem20241212
       Models::GetDataBatchIngestionResponse getDataBatchIngestion(const Models::GetDataBatchIngestionRequest &request);
 
       /**
-       * @summary Queries the details of user logs in log management.
+       * @summary Queries the details of user logs in Log Management.
        *
-       * @description Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before you update the multi-account configuration, retrieve Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API unchanged. The capacity is measured in GB, and the TTL is measured in days. The account UID in DeliverySettings is specified as a string. If the system fails to read the optional delivery settings, the cause is returned in DeliverySettingsError, and other storage information is still returned.
+       * @description Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API operation unchanged. Capacity is measured in GB, and TTL is measured in days. Account UIDs in DeliverySettings are strings. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, while other storage information is still returned.
        *
        * @param request GetDataStorageRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -862,9 +862,9 @@ namespace CloudSiem20241212
       Models::GetDataStorageResponse getDataStorageWithOptions(const Models::GetDataStorageRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of user logs in log management.
+       * @summary Queries the details of user logs in Log Management.
        *
-       * @description Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before you update the multi-account configuration, retrieve Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API unchanged. The capacity is measured in GB, and the TTL is measured in days. The account UID in DeliverySettings is specified as a string. If the system fails to read the optional delivery settings, the cause is returned in DeliverySettingsError, and other storage information is still returned.
+       * @description Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API operation unchanged. Capacity is measured in GB, and TTL is measured in days. Account UIDs in DeliverySettings are strings. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, while other storage information is still returned.
        *
        * @param request GetDataStorageRequest
        * @return GetDataStorageResponse
@@ -1002,9 +1002,9 @@ namespace CloudSiem20241212
       Models::GetNormalizationRuleResponse getNormalizationRule(const Models::GetNormalizationRuleRequest &request);
 
       /**
-       * @summary Retrieves the information about a standardization rule version.
+       * @summary Retrieves the version information of a normalization rule.
        *
-       * @description The request parameter JsonConfig is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter involves highly complex JSON Configurations. To help you configure it, we provide a supporting utility class with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request GetNormalizationRuleVersionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1013,9 +1013,9 @@ namespace CloudSiem20241212
       Models::GetNormalizationRuleVersionResponse getNormalizationRuleVersionWithOptions(const Models::GetNormalizationRuleVersionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the information about a standardization rule version.
+       * @summary Retrieves the version information of a normalization rule.
        *
-       * @description The request parameter JsonConfig is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter involves highly complex JSON Configurations. To help you configure it, we provide a supporting utility class with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request GetNormalizationRuleVersionRequest
        * @return GetNormalizationRuleVersionResponse
@@ -1090,7 +1090,7 @@ namespace CloudSiem20241212
       /**
        * @summary Retrieves a list of alert groups.
        *
-       * @description The JsonConfig request parameter is a highly complex JSON configuration. To simplify this, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter involves complex JSON configurations. We provide a supporting utility class to assist with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request ListAlertAggregationsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1101,7 +1101,7 @@ namespace CloudSiem20241212
       /**
        * @summary Retrieves a list of alert groups.
        *
-       * @description The JsonConfig request parameter is a highly complex JSON configuration. To simplify this, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter involves complex JSON configurations. We provide a supporting utility class to assist with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request ListAlertAggregationsRequest
        * @return ListAlertAggregationsResponse
@@ -1155,9 +1155,9 @@ namespace CloudSiem20241212
       Models::ListAutoDisposeEntitiesResponse listAutoDisposeEntities(const Models::ListAutoDisposeEntitiesRequest &request);
 
       /**
-       * @summary Performs a paging query on the persisted visible messages in a specified security operations agent session, and allows you to control the sorting direction.
+       * @summary Performs a paged query to retrieve persisted visible messages in a specified security operations agent session, allowing control over the sorting direction during paging.
        *
-       * @description Queries the list of messages in a specified security operations agent session.
+       * @description Queries the message list of a specified security operations agent conversation.
        *
        * @param request ListCopilotMessagesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1166,9 +1166,9 @@ namespace CloudSiem20241212
       Models::ListCopilotMessagesResponse listCopilotMessagesWithOptions(const Models::ListCopilotMessagesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paging query on the persisted visible messages in a specified security operations agent session, and allows you to control the sorting direction.
+       * @summary Performs a paged query to retrieve persisted visible messages in a specified security operations agent session, allowing control over the sorting direction during paging.
        *
-       * @description Queries the list of messages in a specified security operations agent session.
+       * @description Queries the message list of a specified security operations agent conversation.
        *
        * @param request ListCopilotMessagesRequest
        * @return ListCopilotMessagesResponse
@@ -1313,10 +1313,9 @@ namespace CloudSiem20241212
       Models::ListDataSourcesResponse listDataSources(const Models::ListDataSourcesRequest &request);
 
       /**
-       * @summary Queries a list of detection rules.
+       * @summary Retrieves a list of detection rules.
        *
-       * @description Notification delivery is subject to frequency and time limits.
-       * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+       * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
        *
        * @param tmpReq ListDetectionRulesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1325,10 +1324,9 @@ namespace CloudSiem20241212
       Models::ListDetectionRulesResponse listDetectionRulesWithOptions(const Models::ListDetectionRulesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of detection rules.
+       * @summary Retrieves a list of detection rules.
        *
-       * @description Notification delivery is subject to frequency and time limits.
-       * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+       * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
        *
        * @param request ListDetectionRulesRequest
        * @return ListDetectionRulesResponse
@@ -1336,9 +1334,9 @@ namespace CloudSiem20241212
       Models::ListDetectionRulesResponse listDetectionRules(const Models::ListDetectionRulesRequest &request);
 
       /**
-       * @summary Retrieves a list of incidents.
+       * @summary Retrieves a list of events.
        *
-       * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+       * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
        *
        * @param tmpReq ListIncidentsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1347,9 +1345,9 @@ namespace CloudSiem20241212
       Models::ListIncidentsResponse listIncidentsWithOptions(const Models::ListIncidentsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of incidents.
+       * @summary Retrieves a list of events.
        *
-       * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+       * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
        *
        * @param request ListIncidentsRequest
        * @return ListIncidentsResponse
@@ -1485,9 +1483,9 @@ namespace CloudSiem20241212
       Models::ListNormalizationRuleCapacitiesResponse listNormalizationRuleCapacities(const Models::ListNormalizationRuleCapacitiesRequest &request);
 
       /**
-       * @summary Retrieves the list of normalization rule versions.
+       * @summary Retrieves a list of normalization rule versions.
        *
-       * @description The request parameter JsonConfig is a highly complex JSON configuration. To simplify this, we provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to assist with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request ListNormalizationRuleVersionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1496,9 +1494,9 @@ namespace CloudSiem20241212
       Models::ListNormalizationRuleVersionsResponse listNormalizationRuleVersionsWithOptions(const Models::ListNormalizationRuleVersionsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the list of normalization rule versions.
+       * @summary Retrieves a list of normalization rule versions.
        *
-       * @description The request parameter JsonConfig is a highly complex JSON configuration. To simplify this, we provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to assist with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request ListNormalizationRuleVersionsRequest
        * @return ListNormalizationRuleVersionsResponse
@@ -1571,9 +1569,9 @@ namespace CloudSiem20241212
       Models::ListNormalizationSecurityDomainsResponse listNormalizationSecurityDomains(const Models::ListNormalizationSecurityDomainsRequest &request);
 
       /**
-       * @summary List products
+       * @summary Queries the list of products.
        *
-       * @description The JsonConfig parameter in the request is a complex JSON configuration. We provide a helper utility class for configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter involves complex JSON configurations. We provide a supporting utility class with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param tmpReq ListProductsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1582,9 +1580,9 @@ namespace CloudSiem20241212
       Models::ListProductsResponse listProductsWithOptions(const Models::ListProductsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary List products
+       * @summary Queries the list of products.
        *
-       * @description The JsonConfig parameter in the request is a complex JSON configuration. We provide a helper utility class for configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter involves complex JSON configurations. We provide a supporting utility class with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request ListProductsRequest
        * @return ListProductsResponse
@@ -2128,7 +2126,7 @@ namespace CloudSiem20241212
       /**
        * @summary Updates a detection rule.
        *
-       * @description The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request UpdateDetectionRuleRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2139,7 +2137,7 @@ namespace CloudSiem20241212
       /**
        * @summary Updates a detection rule.
        *
-       * @description The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request UpdateDetectionRuleRequest
        * @return UpdateDetectionRuleResponse

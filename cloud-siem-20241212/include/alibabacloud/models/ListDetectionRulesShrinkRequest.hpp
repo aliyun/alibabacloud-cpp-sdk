@@ -265,18 +265,18 @@ namespace Models
     // The status of the detection rule.
     shared_ptr<string> detectionRuleStatus_ {};
     // The type of the detection rule. Valid values:
-    // - preset: Preset detection rules.
-    // - custom: Custom detection rules.
-    // - custom_template: Rule templates.
+    // - preset: Preset detection rule.
+    // - custom: Custom detection rule.
+    // - custom_template: Rule template.
     shared_ptr<string> detectionRuleType_ {};
     // The event summaries type. Valid values:
     // - none: No events are generated.
-    // - graph_compute: Graph computing (supported by preset rules).
+    // - graph_compute: Graph computing. Supported by preset rules.
     // - expert: Expert rules.
-    // - passthrough: Alerting pass-through (one-to-one).
-    // - window: Same-type aggregation (window).
+    // - passthrough: alerting pass-through (one-to-one).
+    // - window: Similar event aggregation (window).
     shared_ptr<string> incidentAggregationType_ {};
-    // The language of the response message. Valid values:
+    // The language of the returned message. Valid values:
     // - **zh** (default): Chinese.
     // - **en**: English.
     // 
@@ -286,13 +286,14 @@ namespace Models
     shared_ptr<string> logCategoryId_ {};
     // The ID of the log normalization schema.
     shared_ptr<string> logSchemaId_ {};
-    // The collection of log schema IDs. Matches any schema by its full ID. If this parameter is not provided, this condition is not added. If an explicit empty array is passed, zero records are returned. If this parameter and LogSchemaId are passed together, the intersection is used.
+    // Filters detection rules by log schema IDs. You can specify multiple log schema IDs.
     shared_ptr<string> logSchemaIdsShrink_ {};
-    // The maximum number of results to return in this request.
+    // The maximum number of entries to return in the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next query.
+    // The token used to start the next query.
     shared_ptr<string> nextToken_ {};
-    // The sorting direction. Valid values:
+    // The sort order. Valid values:
+    // 
     // - **asc**: Ascending order. This is the default value.
     // - **desc**: Descending order.
     shared_ptr<string> orderDirection_ {};
@@ -302,13 +303,13 @@ namespace Models
     shared_ptr<string> orderFieldName_ {};
     // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page.
+    // The number of entries to return on each page.
     shared_ptr<int32_t> pageSize_ {};
-    // The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
-    // - cn-hangzhou: The assets are located in the Chinese mainland.
-    // - ap-southeast-1: The assets are located outside the Chinese mainland.
+    // The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets reside. Valid values:
+    // - cn-hangzhou: Assets reside in the Chinese mainland.
+    // - ap-southeast-1: Assets reside outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
-    // The ID of the user whose view the administrator switches to.
+    // The ID of the user whose perspective the administrator assumes.
     shared_ptr<int64_t> roleFor_ {};
   };
 

@@ -94,7 +94,7 @@ namespace Models
 
 
   protected:
-    // Used together with the SortingField parameter. A value of **true** specifies ascending order, and a value of **false** specifies descending order.
+    // Used in conjunction with the SortingField parameter. A value of **true** indicates ascending order, and a value of **false** indicates descending order.
     shared_ptr<bool> ascending_ {};
     // The conversation ID.
     // 
@@ -104,15 +104,15 @@ namespace Models
     // - **zh** (default): Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The maximum number of results to return per page when you use the NextToken parameter for pagination. Valid values: 1 to 100. Default value: 50.
+    // The maximum number of results returned per page when you use the NextToken parameter for pagination. Valid values: 1 to 100. Default value: 50.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that specifies the starting position of the current read operation. If this parameter is left empty, the read operation starts from the beginning.
+    // The token that specifies the starting position for the current query. If this parameter is left empty, the query starts from the beginning.
     shared_ptr<string> nextToken_ {};
-    // The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+    // The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
     // - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
     // - ap-southeast-1: Assets are located outside China.
     shared_ptr<string> regionId_ {};
-    // The trace ID, which is used to precisely query call information.
+    // The trace ID used to accurately query call information.
     shared_ptr<string> traceId_ {};
   };
 

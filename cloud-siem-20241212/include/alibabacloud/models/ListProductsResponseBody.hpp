@@ -186,37 +186,37 @@ namespace Models
 
 
     protected:
-      // The number of abnormal data ingestion entries.
+      // The number of abnormal data ingestion records.
       shared_ptr<int32_t> abnormalDataIngestionCount_ {};
       // The activation time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> activeTime_ {};
-      // Indicates whether data ingestion can be added.
+      // Indicates whether data collection can be added.
       shared_ptr<bool> allowAddDataIngestion_ {};
       // The creation time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
       // The data ingestion status. Valid values:
-      // - enabled: enabled.
-      // - disabled: disabled.
+      // - enabled: Enabled.
+      // - disabled: Disabled.
       shared_ptr<bool> dataIngestionStatus_ {};
-      // The number of enabled data ingestion entries.
+      // The number of enabled data ingestion records.
       shared_ptr<int32_t> enabledDataIngestionCount_ {};
-      // The product alias.
+      // The alias of the product.
       shared_ptr<string> productAlias_ {};
       // The product ID.
       shared_ptr<string> productId_ {};
-      // This parameter is deprecated. You can ignore this parameter.
+      // **[Deprecated]** This parameter is deprecated and can be ignored.
       shared_ptr<string> productName_ {};
       // The product type. Valid values:
       // - preset
       // - custom
       shared_ptr<string> productType_ {};
-      // The total number of data ingestion entries.
+      // The total number of data ingestion records.
       shared_ptr<int32_t> totalDataIngestionCount_ {};
       // The update time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> updateTime_ {};
       // The vendor ID.
       shared_ptr<string> vendorId_ {};
-      // The vendor name.
+      // The name of the vendor.
       shared_ptr<string> vendorName_ {};
     };
 
@@ -262,11 +262,11 @@ namespace Models
   protected:
     // The maximum number of entries to return in the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next query. Valid values: If this is the first query or no subsequent query exists, you do not need to specify this parameter. If a subsequent query exists, set this parameter to the NextToken value returned in the previous API call.
+    // The token used to query the next page of results. You do not need to specify this parameter for the first query or when no subsequent queries are required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
     shared_ptr<string> nextToken_ {};
     // The list of products.
     shared_ptr<vector<ListProductsResponseBody::Products>> products_ {};
-    // The request message ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The total number of records.
     shared_ptr<int32_t> totalCount_ {};

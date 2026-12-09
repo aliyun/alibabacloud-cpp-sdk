@@ -578,10 +578,10 @@ namespace Models
       // The alert name. You can use $$ to reference query output fields.
       shared_ptr<string> alertName_ {};
       // The ID of the alert template for the detection rule. Valid values:
-      // - ALERT_ACTIVITY: other alerts
-      // - EDR_ALERT_ACTIVITY: endpoint detection and response (EDR) alerts
-      // - FIREWALL_ALERT_ACTIVITY: firewall alerts
-      // - WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts
+      // - ALERT_ACTIVITY: Other alerts.
+      // - EDR_ALERT_ACTIVITY: Endpoint detection and response alerts.
+      // - FIREWALL_ALERT_ACTIVITY: Firewall alerts.
+      // - WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts.
       shared_ptr<string> alertSchemaId_ {};
       // The tactic phase of the alert.
       shared_ptr<string> alertTacticId_ {};
@@ -608,29 +608,29 @@ namespace Models
       // The name of the detection rule.
       shared_ptr<string> detectionRuleName_ {};
       // The status of the detection rule. Valid values:
-      // - enabled: enabled
-      // - disabled: disabled
-      // - testing: testing
+      // - enabled: Enabled.
+      // - disabled: Disabled.
+      // - testing: Testing.
       shared_ptr<string> detectionRuleStatus_ {};
       // The ID of the detection rule template.
       shared_ptr<string> detectionRuleTemplateId_ {};
       // The version of the detection rule template.
       shared_ptr<string> detectionRuleTemplateVersion_ {};
       // The type of the detection rule. Valid values:
-      // - preset: preset detection rule
-      // - custom: custom detection rule
-      // - custom_template: rule template
+      // - preset: Preset detection rule.
+      // - custom: Custom detection rule.
+      // - custom_template: Rule template.
       shared_ptr<string> detectionRuleType_ {};
       // The entity mapping configuration.
       shared_ptr<vector<DetectionRules::EntityMappings>> entityMappings_ {};
-      // The incident aggregation period configuration.
+      // The event aggregation period configuration.
       shared_ptr<string> incidentAggregationExpression_ {};
-      // The incident aggregation type. Valid values:
-      // - none: no event generated
-      // - graph_compute: graph computing (supported by preset rules)
-      // - expert: expert rule
-      // - passthrough: alerting pass-through (one-to-one)
-      // - window: homogeneous aggregation (window)
+      // The event aggregation type. Valid values:
+      // - none: No events are generated.
+      // - graph_compute: Graph computing (supported by predefined rules).
+      // - expert: Expert rule.
+      // - passthrough: Alerting pass-through (one-to-one).
+      // - window: Same-type aggregation (window).
       shared_ptr<string> incidentAggregationType_ {};
       // The ID of the log normalization category.
       shared_ptr<string> logCategoryId_ {};
@@ -642,17 +642,17 @@ namespace Models
       shared_ptr<string> playbookParameters_ {};
       // The UUID of the playbook.
       shared_ptr<string> playbookUuid_ {};
-      // The start time of the schedule. The value is a 13-digit UNIX timestamp.
+      // The start time of the scheduling. The value is a 13-digit UNIX timestamp.
       shared_ptr<int64_t> scheduleBeginTime_ {};
-      // The cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
+      // The Cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
       shared_ptr<string> scheduleExpression_ {};
       // The maximum number of retries after a timeout. Valid values: 1 to 100.
       shared_ptr<int32_t> scheduleMaxRetries_ {};
       // The maximum timeout period in seconds. Valid values: 60 to 1800.
       shared_ptr<int32_t> scheduleMaxTimeout_ {};
       // The scheduling type. Valid values:
-      // - fixed_rate: fixed interval
-      // - cron: cron expression
+      // - fixed_rate: Fixed interval.
+      // - cron: Cron expression.
       shared_ptr<string> scheduleType_ {};
       // The length of the scheduling window.
       shared_ptr<string> scheduleWindow_ {};
@@ -717,13 +717,13 @@ namespace Models
   protected:
     // The list of detection rules.
     shared_ptr<vector<ListDetectionRulesResponseBody::DetectionRules>> detectionRules_ {};
-    // The maximum number of results to return in this request.
+    // The maximum number of entries to return in the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next query.
+    // The token used to start the next query.
     shared_ptr<string> nextToken_ {};
     // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page.
+    // The number of entries to return on each page.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

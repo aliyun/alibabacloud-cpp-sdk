@@ -290,11 +290,12 @@ namespace Models
 
 
     protected:
-      // The list of account display values involved in the aggregation group, which corresponds one-to-one with the order of AccountIds. If the username is valid and different from the account ID, the format is "Username/Account ID". Otherwise, only the account ID is returned.
+      // The list of display values for the accounts involved in the aggregation group. The order corresponds to the AccountIds list one by one. If the username is valid and different from the account ID, the format is \"username/account ID\". Otherwise, only the account ID is returned.
       shared_ptr<vector<string>> accountDisplayValues_ {};
-      // The list of IDs of member accounts for which the report is generated. Note: This parameter is required only when you generate a multi-account report and want to generate the report for a specified range of accounts.
+      // The list of IDs of the member accounts for which the report is generated.
+      // Note: You only need to specify this parameter when you generate a multi-account report and want to generate the report for a specific range of accounts.
       shared_ptr<vector<string>> accountIds_ {};
-      // The unique identifier of the aggregation group. It is concatenated by AggregationType, PrimaryValue, and SecondaryValue with colons (:). If no secondary aggregation value exists, the last segment is empty.
+      // The unique identifier of the aggregation group. It is concatenated by AggregationType, PrimaryValue, and SecondaryValue with colons (:). If there is no secondary aggregation value, the last segment is empty.
       shared_ptr<string> aggregationKey_ {};
       // The aggregation method.
       shared_ptr<string> aggregationType_ {};
@@ -302,22 +303,23 @@ namespace Models
       shared_ptr<int64_t> alertCount_ {};
       // The collection of MITRE ATT&CK attack techniques associated with the alerts in the aggregation group. Each element is a JSON array string.
       shared_ptr<vector<string>> attackStages_ {};
-      // The distribution of the number of alerts in the aggregation group, counted by defense action. Name is the value of the action field, and Value is the corresponding number of alerts.
+      // The distribution of alerts by defense action in the aggregation group. Name is the value of the action field, and Value is the corresponding number of alerts.
       shared_ptr<vector<AlertAggregations::DefenseActionCounts>> defenseActionCounts_ {};
-      // The time of the first access. The value is a UNIX timestamp accurate to seconds.
+      // The first access time. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> firstTime_ {};
-      // The time when the attack event last occurred.
+      // The time when the attack event last occurred. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> latestTime_ {};
-      // The display text of the primary aggregation value. For account aggregation, "Username/Account ID" is returned. If no valid username exists, only the account ID is returned. For event summaries, the event name is returned based on Lang. If the name is missing, the event UUID is returned.
+      // The display text of the primary aggregation value. For account aggregation, it returns \"username/account ID\". If there is no valid username, it returns only the account ID. For event summaries, it returns the event name based on the Lang parameter. If the name is missing, it returns the event UUID.
       shared_ptr<string> primaryDisplayValue_ {};
       // The value corresponding to the primary query condition.
       shared_ptr<string> primaryValue_ {};
       // The value corresponding to the secondary query condition.
       shared_ptr<string> secondaryValue_ {};
       // The collection of event source codes.
+      // 
       // > Example: [\\\"MRM\\\"]
       shared_ptr<vector<string>> sourceCodes_ {};
-      // The distribution of the number of alerts in the aggregation group, counted by alert status. Name is the alert status value, and Value is the corresponding number of alerts.
+      // The distribution of alerts by alert status in the aggregation group. Name is the alert status value, and Value is the corresponding number of alerts.
       shared_ptr<vector<AlertAggregations::StatusCounts>> statusCounts_ {};
     };
 
@@ -376,19 +378,19 @@ namespace Models
 
 
   protected:
-    // The list of alert groups returned based on the specified aggregation method, sorted in descending order of the number of alerts.
+    // The list of alert groups returned based on the specified aggregation method. The alert groups are sorted in descending order of the number of alerts.
     shared_ptr<vector<ListAlertAggregationsResponseBody::AlertAggregations>> alertAggregations_ {};
-    // The maximum number of entries returned for this request.
+    // The maximum number of entries returned in this request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next query.
+    // The pagination token for the next query.
     shared_ptr<string> nextToken_ {};
-    // The page number.
+    // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page.
+    // The number of entries to return on each page.
     shared_ptr<int32_t> pageSize_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of entries.
+    // The total number of records.
     shared_ptr<int32_t> totalCount_ {};
   };
 

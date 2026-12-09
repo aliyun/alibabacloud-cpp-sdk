@@ -383,42 +383,42 @@ namespace Models
     shared_ptr<string> alertAttCk_ {};
     // The MITRE ATT&CK technique mapping.
     shared_ptr<string> alertAttCkMapping_ {};
-    // The description of the alert. You can use $$ to reference query output fields.
+    // The alert description. You can use $$ to reference query output fields.
     shared_ptr<string> alertDescription_ {};
     // The threat level of the alert. Valid values:
-    // - 5: critical.
-    // - 4: high.
-    // - 3: medium.
-    // - 2: low.
-    // - 1: informational.
+    // - 5: critical
+    // - 4: high
+    // - 3: medium
+    // - 2: low
+    // - 1: informational
     shared_ptr<string> alertLevel_ {};
     // The alert level mapping.
     shared_ptr<string> alertLevelMapping_ {};
-    // The name of the alert. You can use $$ to reference query output fields.
+    // The alert name. You can use $$ to reference query output fields.
     shared_ptr<string> alertName_ {};
     // The ID of the alert template for the detection rule. Valid values:
-    // - ALERT_ACTIVITY: other alerts.
-    // - EDR_ALERT_ACTIVITY: endpoint detection and response (EDR) alerts.
-    // - FIREWALL_ALERT_ACTIVITY: firewall alerts.
-    // - WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts.
+    // - ALERT_ACTIVITY: other alerts
+    // - EDR_ALERT_ACTIVITY: endpoint detection and response (EDR) alerts
+    // - FIREWALL_ALERT_ACTIVITY: firewall alerts
+    // - WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts
     shared_ptr<string> alertSchemaId_ {};
     // The tactic phase of the alert.
     shared_ptr<string> alertTacticId_ {};
     // The alert threshold count.
     shared_ptr<int32_t> alertThresholdCount_ {};
-    // The list of fields for the alert threshold. Separate multiple fields with commas (,).
+    // The list of alert threshold fields, separated by commas.
     shared_ptr<string> alertThresholdGroup_ {};
-    // The period length of the alert threshold.
+    // The length of the alert threshold period.
     shared_ptr<string> alertThresholdPeriod_ {};
-    // The alert type.
+    // The alerting type.
     shared_ptr<string> alertType_ {};
-    // The alert type mapping.
+    // The alerting type mapping.
     shared_ptr<string> alertTypeMapping_ {};
     // The expression content of the detection rule.
     shared_ptr<string> detectionExpressionContent_ {};
     // The expression type of the detection rule. Valid values:
-    // - sql: SQL.
-    // - playbook: playbook.
+    // - sql: SQL
+    // - playbook: playbook
     shared_ptr<string> detectionExpressionType_ {};
     // The description of the detection rule.
     shared_ptr<string> detectionRuleDescription_ {};
@@ -431,22 +431,22 @@ namespace Models
     // The version of the detection rule template.
     shared_ptr<string> detectionRuleTemplateVersion_ {};
     // The type of the detection rule. Valid values:
-    // - preset: preset detection rule.
-    // - custom: custom detection rule.
-    // - custom_template: rule template.
+    // - preset: preset detection rule
+    // - custom: custom detection rule
+    // - custom_template: rule template
     shared_ptr<string> detectionRuleType_ {};
     // The list of detection rule conditions.
     shared_ptr<string> detectionRules_ {};
     // The entity mapping configuration.
     shared_ptr<string> entityMappings_ {};
-    // The event aggregation period configuration.
+    // The configuration of the event aggregation period.
     shared_ptr<string> incidentAggregationExpression_ {};
     // The event aggregation type. Valid values:
-    // - none: no event is generated.
-    // - graph_compute: graph computing, supported by predefined rules.
-    // - expert: expert rules.
-    // - passthrough: alert pass-through (one-to-one).
-    // - window: homogeneous aggregation (window).
+    // - none: No events are generated.
+    // - graph_compute: graph computing, supported by predefined rules
+    // - expert: expert rules
+    // - passthrough: alerting pass-through, one-to-one mapping
+    // - window: homogeneous aggregation within a window
     shared_ptr<string> incidentAggregationType_ {};
     // The language of the response message. Valid values:
     // - **zh** (default): Chinese.
@@ -458,11 +458,11 @@ namespace Models
     shared_ptr<string> logCategoryId_ {};
     // The ID of the log normalization schema.
     shared_ptr<string> logSchemaId_ {};
-    // The custom parameters of the playbook.
+    // The custom parameters for the playbook.
     shared_ptr<string> playbookParameters_ {};
     // The UUID of the playbook.
     shared_ptr<string> playbookUuid_ {};
-    // The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+    // The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
     // - cn-hangzhou: The assets are located in the Chinese mainland.
     // - ap-southeast-1: The assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
@@ -477,8 +477,8 @@ namespace Models
     // The maximum timeout period. Unit: seconds. Valid values: 60 to 1800.
     shared_ptr<int32_t> scheduleMaxTimeout_ {};
     // The scheduling type. Valid values:
-    // - fixed_rate: fixed interval.
-    // - cron: cron expression.
+    // - fixed_rate: fixed interval
+    // - cron: cron expression
     shared_ptr<string> scheduleType_ {};
     // The length of the scheduling window.
     shared_ptr<string> scheduleWindow_ {};

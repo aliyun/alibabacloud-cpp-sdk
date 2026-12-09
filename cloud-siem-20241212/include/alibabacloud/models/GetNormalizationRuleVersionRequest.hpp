@@ -81,13 +81,13 @@ namespace Models
     // 
     // Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
     shared_ptr<string> lang_ {};
-    // The ID of the standardization rule.
+    // The ID of the normalization rule.
     shared_ptr<string> normalizationRuleId_ {};
-    // The version of the standardization rule.
+    // The version of the normalization rule.
     shared_ptr<int32_t> normalizationRuleVersion_ {};
     // The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
-    // - cn-hangzhou: The assets are located in the Chinese mainland.
-    // - ap-southeast-1: The assets are located outside the Chinese mainland.
+    // - cn-hangzhou: Assets are located in the Chinese mainland.
+    // - ap-southeast-1: Assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
     // The ID of the user whose perspective the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};

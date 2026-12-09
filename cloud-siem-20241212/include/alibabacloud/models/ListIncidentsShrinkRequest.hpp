@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AlertUuid, alertUuid_);
       DARABONBA_PTR_TO_JSON(DetectionRuleIds, detectionRuleIds_);
       DARABONBA_PTR_TO_JSON(EndTime, endTime_);
+      DARABONBA_PTR_TO_JSON(Flow, flow_);
       DARABONBA_PTR_TO_JSON(IncidentName, incidentName_);
       DARABONBA_PTR_TO_JSON(IncidentStatus, incidentStatus_);
       DARABONBA_PTR_TO_JSON(IncidentStatusList, incidentStatusList_);
@@ -35,6 +36,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RelateEntityId, relateEntityId_);
       DARABONBA_PTR_TO_JSON(RoleFor, roleFor_);
       DARABONBA_PTR_TO_JSON(RoleType, roleType_);
+      DARABONBA_PTR_TO_JSON(SnapshotId, snapshotId_);
       DARABONBA_PTR_TO_JSON(StartTime, startTime_);
       DARABONBA_PTR_TO_JSON(ThreatLevel, threatLevel_);
     };
@@ -42,6 +44,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(AlertUuid, alertUuid_);
       DARABONBA_PTR_FROM_JSON(DetectionRuleIds, detectionRuleIds_);
       DARABONBA_PTR_FROM_JSON(EndTime, endTime_);
+      DARABONBA_PTR_FROM_JSON(Flow, flow_);
       DARABONBA_PTR_FROM_JSON(IncidentName, incidentName_);
       DARABONBA_PTR_FROM_JSON(IncidentStatus, incidentStatus_);
       DARABONBA_PTR_FROM_JSON(IncidentStatusList, incidentStatusList_);
@@ -60,6 +63,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RelateEntityId, relateEntityId_);
       DARABONBA_PTR_FROM_JSON(RoleFor, roleFor_);
       DARABONBA_PTR_FROM_JSON(RoleType, roleType_);
+      DARABONBA_PTR_FROM_JSON(SnapshotId, snapshotId_);
       DARABONBA_PTR_FROM_JSON(StartTime, startTime_);
       DARABONBA_PTR_FROM_JSON(ThreatLevel, threatLevel_);
     };
@@ -75,11 +79,11 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->alertUuid_ == nullptr
-        && this->detectionRuleIds_ == nullptr && this->endTime_ == nullptr && this->incidentName_ == nullptr && this->incidentStatus_ == nullptr && this->incidentStatusList_ == nullptr
-        && this->incidentTags_ == nullptr && this->incidentUuidsShrink_ == nullptr && this->lang_ == nullptr && this->maxResults_ == nullptr && this->nextToken_ == nullptr
-        && this->orderDirection_ == nullptr && this->orderFieldName_ == nullptr && this->owners_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr
-        && this->regionId_ == nullptr && this->relateAssetId_ == nullptr && this->relateEntityId_ == nullptr && this->roleFor_ == nullptr && this->roleType_ == nullptr
-        && this->startTime_ == nullptr && this->threatLevel_ == nullptr; };
+        && this->detectionRuleIds_ == nullptr && this->endTime_ == nullptr && this->flow_ == nullptr && this->incidentName_ == nullptr && this->incidentStatus_ == nullptr
+        && this->incidentStatusList_ == nullptr && this->incidentTags_ == nullptr && this->incidentUuidsShrink_ == nullptr && this->lang_ == nullptr && this->maxResults_ == nullptr
+        && this->nextToken_ == nullptr && this->orderDirection_ == nullptr && this->orderFieldName_ == nullptr && this->owners_ == nullptr && this->pageNumber_ == nullptr
+        && this->pageSize_ == nullptr && this->regionId_ == nullptr && this->relateAssetId_ == nullptr && this->relateEntityId_ == nullptr && this->roleFor_ == nullptr
+        && this->roleType_ == nullptr && this->snapshotId_ == nullptr && this->startTime_ == nullptr && this->threatLevel_ == nullptr; };
     // alertUuid Field Functions 
     bool hasAlertUuid() const { return this->alertUuid_ != nullptr;};
     void deleteAlertUuid() { this->alertUuid_ = nullptr;};
@@ -101,6 +105,13 @@ namespace Models
     void deleteEndTime() { this->endTime_ = nullptr;};
     inline int64_t getEndTime() const { DARABONBA_PTR_GET_DEFAULT(endTime_, 0L) };
     inline ListIncidentsShrinkRequest& setEndTime(int64_t endTime) { DARABONBA_PTR_SET_VALUE(endTime_, endTime) };
+
+
+    // flow Field Functions 
+    bool hasFlow() const { return this->flow_ != nullptr;};
+    void deleteFlow() { this->flow_ = nullptr;};
+    inline string getFlow() const { DARABONBA_PTR_GET_DEFAULT(flow_, "") };
+    inline ListIncidentsShrinkRequest& setFlow(string flow) { DARABONBA_PTR_SET_VALUE(flow_, flow) };
 
 
     // incidentName Field Functions 
@@ -233,6 +244,13 @@ namespace Models
     inline ListIncidentsShrinkRequest& setRoleType(int32_t roleType) { DARABONBA_PTR_SET_VALUE(roleType_, roleType) };
 
 
+    // snapshotId Field Functions 
+    bool hasSnapshotId() const { return this->snapshotId_ != nullptr;};
+    void deleteSnapshotId() { this->snapshotId_ = nullptr;};
+    inline string getSnapshotId() const { DARABONBA_PTR_GET_DEFAULT(snapshotId_, "") };
+    inline ListIncidentsShrinkRequest& setSnapshotId(string snapshotId) { DARABONBA_PTR_SET_VALUE(snapshotId_, snapshotId) };
+
+
     // startTime Field Functions 
     bool hasStartTime() const { return this->startTime_ != nullptr;};
     void deleteStartTime() { this->startTime_ = nullptr;};
@@ -256,36 +274,38 @@ namespace Models
     shared_ptr<vector<string>> detectionRuleIds_ {};
     // The timestamp of the end time, accurate to milliseconds.
     shared_ptr<int64_t> endTime_ {};
+    // The drill-down filter for the operations panorama. The value format is flow:domain:<id> or flow:source:<id>.
+    shared_ptr<string> flow_ {};
     // The name of the incident.
     shared_ptr<string> incidentName_ {};
     // The status of the incident. Valid values:
     // - 0: Unhandled.
     // - 1: Processing.
-    // - 5: Processing failed.
+    // - 5: Failed.
     // - 10: Handled.
     shared_ptr<int32_t> incidentStatus_ {};
     // The list of incident statuses.
     shared_ptr<vector<string>> incidentStatusList_ {};
     // The tags of the incident.
     shared_ptr<string> incidentTags_ {};
-    // The UUIDs of the incidents. Separate multiple UUIDs with commas (,).
+    // The list of incident UUIDs. Separate multiple UUIDs with commas.
     shared_ptr<string> incidentUuidsShrink_ {};
-    // The language of the response message. Valid values:
+    // The language of the returned message. Valid values:
     // - **zh** (default): Chinese.
     // - **en**: English.
     // 
-    // Note: This parameter is required for actual API calls. If it is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly specify the language code.
+    // Note: This parameter is required in actual calls. If it is not provided, the service returns a 400 error "The specified Lang can not be empty.". Explicitly pass the language code.
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return in this request.
+    // The maximum number of entries to return in this call.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the value of NextToken returned by the previous API call.
+    // The token used to retrieve the next page of results. If this is the first call or no subsequent calls are required, leave this parameter empty. If a subsequent call is required, set this parameter to the value of NextToken returned in the previous API call.
     shared_ptr<string> nextToken_ {};
     // The sort direction. Valid values:
     // - **desc** (default): Descending order.
     // - **asc**: Ascending order.
     shared_ptr<string> orderDirection_ {};
-    // The field used to sort the list. Valid values:
-    // - GmtModified: The time when the incident was updated (default).
+    // The name of the field used to sort the list. Valid values:
+    // - GmtModified: The time when the incident was updated. This is the default value.
     // - ThreatScore: The threat score.
     shared_ptr<string> orderFieldName_ {};
     // The UIDs of the accounts of the incident owners.
@@ -294,13 +314,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page.
+    // The number of entries per page.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // The region of the data management center for Threat Analysis. Select the region based on the location of your assets. Valid values:
-    // - cn-hangzhou: Assets are located in the Chinese mainland.
-    // - ap-southeast-1: Assets are located outside the Chinese mainland.
+    // The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+    // - cn-hangzhou: The assets are located in the Chinese mainland.
+    // - ap-southeast-1: The assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
     // The ID of the asset associated with the incident.
     shared_ptr<string> relateAssetId_ {};
@@ -312,6 +332,8 @@ namespace Models
     // - 0: The view of the current Alibaba Cloud account.
     // - 1: The view of all accounts in the enterprise.
     shared_ptr<int32_t> roleType_ {};
+    // The snapshot ID returned by the operations panorama. It is used together with Flow for incident drill-down.
+    shared_ptr<string> snapshotId_ {};
     // The timestamp of the start time, accurate to milliseconds.
     shared_ptr<int64_t> startTime_ {};
     // The threat level. Valid values:

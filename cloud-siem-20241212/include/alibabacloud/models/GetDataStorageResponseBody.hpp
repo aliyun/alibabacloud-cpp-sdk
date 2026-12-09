@@ -246,17 +246,15 @@ namespace Models
 
 
         protected:
-          // The UID of the source Alibaba Cloud account for the log. This field is an int64 number.
+          // The UID of the source account.
           shared_ptr<int64_t> accountId_ {};
-          // The display name of the source account. If the name is not obtained, the account UID string is used.
+          // The name of the member account.
           shared_ptr<string> accountName_ {};
-          // Indicates whether the account is the current management or target account. A value of true indicates the current account. A value of false indicates a member source account.
+          // Indicates whether the account is a delegated administrator (DA) or the main account.
           shared_ptr<bool> isDaAccount_ {};
-          // The recorded delivery status of the source account. Valid values:
-          // - enable: Enabled.
-          // - disable: Disabled.
+          // The status of the delivery switch: enable or disable.
           shared_ptr<string> logDeliveryStatus_ {};
-          // The last update time of the delivery status for the source account. This field is empty or not returned if no record is generated.
+          // The last update time of the delivery status.
           // 
           // Use the UTC time format: yyyy-MM-ddTHH:mmZ
           shared_ptr<string> logDeliveryUpdateTime_ {};
@@ -360,9 +358,9 @@ namespace Models
 
 
       protected:
-        // The delivery records of this log type expanded by source account, including the current account and member accounts with existing records.
+        // The multi-account SAS log delivery details.
         shared_ptr<vector<SasLogStores::AccountDeliveries>> accountDeliveries_ {};
-        // Indicates whether automatic index discovery is enabled for the full-text index of the Logstore in Simple Log Service. This field is returned only when WithAutoKeyDetect=true is specified in the request. It is not returned if the read operation fails.
+        // The status of the automatic index discovery switch for the Logstore. This parameter is queried only when the WithAutoKeyDetect request parameter is set to true. If it cannot be read, null is returned.
         shared_ptr<bool> autoKeyDetect_ {};
         // The log code.
         shared_ptr<string> logCode_ {};
@@ -370,23 +368,23 @@ namespace Models
         // - host: Host logs.
         // - security: Security logs.
         shared_ptr<string> logDeliveryGroup_ {};
-        // Indicates whether you are allowed to toggle the log delivery switch. Log delivery is unavailable if the service is not purchased. Valid values:
+        // Specifies whether you are allowed to toggle the log delivery switch. Delivery is unavailable if the service is not purchased. Valid values:
         // - allow: Allowed.
         // - deny: Not allowed.
         shared_ptr<string> logDeliveryPermission_ {};
         // The log delivery status. Valid values:
-        // - enable: Log delivery is enabled.
-        // - disable: Log delivery is disabled.
+        // - enable: Delivery is enabled for the log.
+        // - disable: Delivery is disabled for the log.
         shared_ptr<string> logDeliveryStatus_ {};
-        // The time when the log delivery was last modified. The time is in the YYYY-MM-DDTHH:mm:ss format.
+        // The time of the last log delivery operation. The format is YYYY-MM-DDTHH:mm:ss.
         shared_ptr<string> logDeliveryUpdateTime_ {};
         // The log name.
         shared_ptr<string> logName_ {};
-        // The default query conditions for the log. When multiple logs are stored in the same Logstore, you must use query conditions to perform a log query for a specific log.
+        // The default log query conditions. When multiple logs are stored in a single Logstore, you must use log query conditions to query a specific log.
         shared_ptr<string> logSearchConditions_ {};
         // Indicates whether the Logstore where the log is stored exists. Valid values:
-        // - true: The Logstore exists.
-        // - false: The Logstore does not exist.
+        // - true: Exists.
+        // - false: Does not exist.
         shared_ptr<bool> logStoreExisted_ {};
         // The name of the Logstore where the log is stored.
         shared_ptr<string> logStoreName_ {};
@@ -546,13 +544,13 @@ namespace Models
 
 
       protected:
-        // The log type of normalized logs.
+        // The log type of the normalized log.
         shared_ptr<string> activityName_ {};
-        // The category of normalized logs.
+        // The category of the normalized log.
         shared_ptr<string> categoryName_ {};
-        // The number of times the normalized dataset is referenced in Threat Analysis.
+        // The number of times the normalized dataset is referenced in the Threat Analysis integration center.
         shared_ptr<int32_t> detectionRuleReferenceCount_ {};
-        // The list of products that reference the normalized dataset in Threat Analysis.
+        // The list of products that reference the normalized dataset in the Threat Analysis integration center.
         shared_ptr<vector<string>> detectionRuleReferenceProductIds_ {};
         // The query statement used to query log types in the normalized dataset.
         shared_ptr<string> logSearchConditions_ {};
@@ -631,13 +629,13 @@ namespace Models
 
 
       protected:
-        // Indicates whether automatic index discovery is enabled for the full-text index of the Logstore in Simple Log Service. This field is returned only when WithAutoKeyDetect=true is specified in the request. It is not returned if the read operation fails.
+        // The status of the automatic index discovery switch for the Logstore. This parameter is queried only when the WithAutoKeyDetect request parameter is set to true. If it cannot be read, null is returned.
         shared_ptr<bool> autoKeyDetect_ {};
-        // Indicates whether the corresponding Logstore in Simple Log Service exists. A value of true indicates that the Logstore exists. A value of false indicates that the Logstore is not created and log delivery is not enabled. In this case, you cannot configure automatic index discovery. This field is returned only when WithAutoKeyDetect=true is specified in the request.
+        // Indicates whether the normalized Logstore exists.
         shared_ptr<bool> logStoreExisted_ {};
         // The name of the Logstore that stores normalized data.
         shared_ptr<string> logStoreName_ {};
-        // The storage duration of normalized data.
+        // The storage duration for normalized data.
         shared_ptr<int32_t> logStoreTtl_ {};
         // The used capacity of hot storage.
         shared_ptr<double> usedCapacity_ {};
@@ -763,13 +761,13 @@ namespace Models
 
 
           protected:
-            // The UID of the source account for this delivery record, represented as a decimal string.
+            // The Alibaba Cloud account ID of the source account.
             shared_ptr<string> accountId_ {};
-            // A reserved compatibility field. The current implementation does not populate historical execution error codes. This field is usually empty or not returned. If execution fails, read the error code returned by the corresponding write API operation.
+            // A reserved field. The cause of historical delivery failures is not returned.
             shared_ptr<string> errorCode_ {};
-            // The recorded delivery status. Valid values: RUNNING: Recorded as enabled after the last successful operation. STOPPED: Recorded as disabled. This field does not indicate real-time log arrival.
+            // The last successfully saved log delivery status of the source account. RUNNING indicates running, and STOPPED indicates stopped. This status does not represent the real-time arrival of current logs.
             shared_ptr<string> status_ {};
-            // The last update time of the delivery status, in Unix milliseconds. This field is empty or not returned if the record has no update time.
+            // The update time of the last successfully saved delivery status for the source account. The value is a UNIX timestamp in milliseconds.
             shared_ptr<int64_t> updateTime_ {};
           };
 
@@ -808,13 +806,13 @@ namespace Models
 
 
         protected:
-          // Indicates whether to automatically add subsequent new and available managed members to the selection scope for this log type.
+          // Specifies whether to automatically include newly managed accounts in the delivery scope of this log type.
           shared_ptr<bool> autoIncludeNewAccounts_ {};
-          // The list of statuses for existing source delivery records of this log type.
+          // The list of delivery statuses returned by source account for this log type.
           shared_ptr<vector<Types::Executions>> executions_ {};
-          // The unique identifier of the log type, which corresponds to UpdateDataStorageDelivery.LogCode.
+          // The code of the Security Center native log type.
           shared_ptr<string> logCode_ {};
-          // The array of UIDs of the selected source accounts for this log type, including the current account. The response is a JSON string array. When you write an array(simple) request, you must serialize it into comma-separated values.
+          // The list of account IDs selected for delivery of this log type.
           shared_ptr<vector<string>> selectedAccountIds_ {};
         };
 
@@ -874,13 +872,13 @@ namespace Models
 
 
         protected:
-          // The UID of the source cloud account, represented as a decimal string.
+          // The Alibaba Cloud account ID of the account.
           shared_ptr<string> accountId_ {};
-          // The display name of the account. If the name is missing, the UID string is returned.
+          // The name of the account.
           shared_ptr<string> accountName_ {};
-          // Indicates whether the account currently has the authorization required for log delivery. This value must be true when you add a selected member.
+          // Indicates whether the account is authorized.
           shared_ptr<bool> authorized_ {};
-          // Indicates whether the account is the current management and delivery target account, which is the current account.
+          // Indicates whether the account is a management account.
           shared_ptr<bool> daAccount_ {};
         };
 
@@ -969,27 +967,27 @@ namespace Models
 
 
       protected:
-        // The account directory of the current account and managed members.
+        // The list of accounts available for multi-account log delivery.
         shared_ptr<vector<DeliverySettings::Accounts>> accounts_ {};
-        // Indicates whether the current account meets the conditions for delivery settings operations. This is determined based on authorization, target project availability, capacity orders, and the current account identity. The PrerequisiteEnabled condition must also be met.
+        // Indicates whether the current account can configure multi-account log delivery.
         shared_ptr<bool> canConfigure_ {};
-        // The current version of the delivery settings. When you modify multi-account configurations or specify member delivery, pass this value back as ConfigurationVersion. You must query this value again after each modification and cannot use a fixed sample value.
+        // The configuration version of the multi-account delivery settings.
         shared_ptr<int64_t> configurationVersion_ {};
-        // The UID of the current management and delivery target account, represented as a decimal string. This is also the current account that is permanently retained in the account selection list.
+        // The Alibaba Cloud account ID of the management account.
         shared_ptr<string> daAccountId_ {};
-        // The master switch for the saved multi-account centralized delivery. A value of true indicates that it is enabled. A value of false indicates that it is disabled.
+        // Indicates whether the master switch for multi-account log delivery is enabled.
         shared_ptr<bool> enabled_ {};
-        // Indicates whether the initialization of the account scope and auto-inclusion settings during the first enablement is complete.
+        // Indicates whether the multi-account log delivery settings are initialized.
         shared_ptr<bool> initialized_ {};
-        // Indicates whether the prerequisite for multi-account security management in Security Center is enabled.
+        // Indicates whether the prerequisite for account management required for multi-account delivery is enabled.
         shared_ptr<bool> prerequisiteEnabled_ {};
-        // The name of the current Simple Log Service (SLS) project for centralized delivery. When you modify multi-account settings or specify member delivery, pass this value back as the TargetProject request parameter.
+        // The destination Simple Log Service project for multi-account log delivery.
         shared_ptr<string> targetProject_ {};
-        // The region ID of the current target project for centralized delivery.
+        // The destination region ID for multi-account log delivery.
         shared_ptr<string> targetRegion_ {};
-        // The account selection, auto-inclusion settings, and existing delivery status categorized by log type.
+        // The list of delivery scopes and delivery statuses configured by log type.
         shared_ptr<vector<DeliverySettings::Types>> types_ {};
-        // The reason code for why the configuration is unavailable. Valid values: DA_UNAUTHORIZED: The management account is not authorized. TARGET_PROJECT_UNAVAILABLE: The target project is unavailable. LOG_CAPACITY_UNAVAILABLE: No valid capacity order exists. NOT_CURRENT_ACCOUNT: The operation is not performed by the current account. This field is empty or not returned when the conditions are met.
+        // The reason why multi-account log delivery cannot be configured.
         shared_ptr<string> unavailableReason_ {};
       };
 
@@ -1130,41 +1128,41 @@ namespace Models
 
 
     protected:
-      // The used capacity of cold storage for user logs.
+      // The amount of cold storage used for user logs.
       shared_ptr<double> coldStorageUsedCapacity_ {};
       // The storage region for user-side logs.
       shared_ptr<string> dataStorageRegionId_ {};
-      // Indicates whether the storage region can be modified. By default, the storage region cannot be modified. You can contact the product manager to reset the region, and the region can be reset only once. Valid values:
-      // - allow: The storage region can be modified.
-      // - deny: The storage region cannot be modified.
+      // Specifies whether the storage region can be modified. By default, the region cannot be modified. To reset the region, contact the product manager. The region can be reset only once. Valid values:
+      // - allow: The region can be modified.
+      // - deny: The region cannot be modified.
       shared_ptr<string> dataStorageRegionPermission_ {};
-      // The storage capacity purchased for subscription resources.
+      // The storage capacity purchased in subscription scenarios.
       shared_ptr<int64_t> dataStorageTotalCapacity_ {};
       // The storage capacity used in user log management.
       shared_ptr<double> dataStorageUsedCapacity_ {};
-      // The storage usage details of the user in log management.
+      // The storage usage details for the log management user.
       shared_ptr<string> dataStorageUsedCapacityDetail_ {};
-      // The multi-account delivery settings for the current storage resource. Returned when the query succeeds. If the read operation fails, see DeliverySettingsError.
+      // The multi-account delivery settings for Security Center native logs and the delivery status of each source account.
       shared_ptr<Data::DeliverySettings> deliverySettings_ {};
-      // The read error code for optional multi-account delivery settings. If the read operation fails, DELIVERY_SETTINGS_UNAVAILABLE is returned. If the read operation succeeds, this field is empty or not returned and does not affect other storage fields.
+      // The cause of the failure to read the multi-account delivery settings.
       shared_ptr<string> deliverySettingsError_ {};
       // The name of the Simple Log Service project that stores user logs.
       shared_ptr<string> logProject_ {};
-      // The log project state.
+      // The status of the log project.
       shared_ptr<string> logProjectState_ {};
-      // Indicates whether the log project state can be changed.
+      // Indicates whether the status of the log project can be changed.
       shared_ptr<bool> logProjectStateChangeAllowed_ {};
       // Indicates whether Simple Log Service is disabled.
       shared_ptr<bool> logServiceDisabled_ {};
-      // The Logstore details of normalized data.
+      // The Logstore details for normalized data.
       shared_ptr<vector<Data::NormalizationLogStores>> normalizationLogStores_ {};
       // The details of normalized datasets.
       shared_ptr<vector<Data::NormalizationLogViews>> normalizationLogViews_ {};
-      // The list of Record Logstores.
+      // The list of record Logstores.
       shared_ptr<vector<Data::RecordLogStores>> recordLogStores_ {};
       // The storage details of raw logs in Security Center.
       shared_ptr<vector<Data::SasLogStores>> sasLogStores_ {};
-      // The list of legacy SIEM V1 Logstores.
+      // The list of SIEM V1 legacy Logstores.
       shared_ptr<vector<Data::UnusedLogStores>> unusedLogStores_ {};
     };
 
@@ -1187,7 +1185,7 @@ namespace Models
 
 
   protected:
-    // The detailed response data.
+    // The detailed content of the response.
     shared_ptr<GetDataStorageResponseBody::Data> data_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

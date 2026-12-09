@@ -155,15 +155,15 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries returned for this request.
+    // The maximum number of entries returned for the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next query. Valid values: Leave this parameter empty for the first query and when no subsequent query is required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
+    // The pagination token for the next query. You do not need to specify this parameter for the first query or when no subsequent query is required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
     shared_ptr<string> nextToken_ {};
     // The list of normalization rule versions.
     shared_ptr<vector<ListNormalizationRuleVersionsResponseBody::NormalizationRuleVersions>> normalizationRuleVersions_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of records. The current operation response does not return this field.
+    // The total number of records. This field is not returned in the response of the current API operation.
     shared_ptr<int32_t> totalCount_ {};
   };
 

@@ -179,21 +179,21 @@ namespace Models
 
 
       protected:
-        // The description of the key for the JSON normalization field.
+        // The description of the key for a JSON-type normalization field.
         shared_ptr<string> normalizationFieldDescription_ {};
-        // The example of the key for the JSON normalization field.
+        // The example of the key for a JSON-type normalization field.
         shared_ptr<string> normalizationFieldExample_ {};
-        // The source of the key for the JSON normalization field.
+        // The source of the key for a JSON-type normalization field.
         shared_ptr<string> normalizationFieldFrom_ {};
-        // The name of the key for the JSON normalization field.
+        // The name of the key for a JSON-type normalization field.
         // 
         // This parameter is required.
         shared_ptr<string> normalizationFieldName_ {};
-        // Specifies whether the key for the JSON normalization field is required.
+        // Specifies whether the key for a JSON-type normalization field is required.
         shared_ptr<bool> normalizationFieldRequired_ {};
-        // Specifies whether the key for the JSON normalization field is tokenized.
+        // Specifies whether the key for a JSON-type normalization field is tokenized.
         shared_ptr<bool> normalizationFieldTokenize_ {};
-        // The type of the key for the JSON normalization field. Valid values: text, long, double, and json.
+        // The type of the key for a JSON-type normalization field. Valid values: text, long, double, and json.
         // 
         // This parameter is required.
         shared_ptr<string> normalizationFieldType_ {};
@@ -286,11 +286,11 @@ namespace Models
       shared_ptr<string> normalizationFieldDescription_ {};
       // The example of the normalization field.
       shared_ptr<string> normalizationFieldExample_ {};
-      // The source of the key for the JSON normalization field.
+      // The source of the key for a JSON-type normalization field.
       shared_ptr<string> normalizationFieldFrom_ {};
-      // Specifies whether to create indexes for all keys of the JSON normalization field.
+      // Specifies whether indexes are created for all keys of a JSON-type normalization field.
       shared_ptr<bool> normalizationFieldJsonIndexAll_ {};
-      // The list of keys for the JSON normalization field.
+      // The list of keys for a JSON-type normalization field.
       shared_ptr<vector<NormalizationFields::NormalizationFieldJsonKeys>> normalizationFieldJsonKeys_ {};
       // The name of the normalization field.
       // 
@@ -419,7 +419,7 @@ namespace Models
     // - **zh** (default): Chinese.
     // - **en**: English.
     // 
-    // Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error "The specified Lang can not be empty.". Explicitly pass the language code.
+    // Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
     shared_ptr<string> lang_ {};
     // The ID of the normalization category.
     shared_ptr<string> normalizationCategoryId_ {};
@@ -429,7 +429,7 @@ namespace Models
     shared_ptr<vector<CreateNormalizationSchemaRequest::NormalizationFields>> normalizationFields_ {};
     // The description of the normalization schema.
     shared_ptr<string> normalizationSchemaDescription_ {};
-    // The ID of the normalization schema. When you create a custom schema, the ID must start with custom- and can contain only lowercase letters, digits, and hyphens. Example: custom-my-log-schema.
+    // The ID of the normalization schema. When you create a custom schema, the ID must start with `custom-` and can contain only lowercase letters, digits, and hyphens (-). Example: custom-my-log-schema.
     // 
     // This parameter is required.
     shared_ptr<string> normalizationSchemaId_ {};
@@ -449,11 +449,11 @@ namespace Models
     shared_ptr<string> productId_ {};
     // The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
     // - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
-    // - ap-southeast-1: Assets are located in regions outside China.
+    // - ap-southeast-1: Assets are located outside China.
     shared_ptr<string> regionId_ {};
     // The ID of the user whose perspective the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};
-    // The Logstore of Simple Log Service.
+    // The name of the destination Logstore used by the custom normalization schema. The name must start with `custom-`, be up to 64 characters in length, and can contain lowercase letters, digits, underscores (_), and hyphens (-).
     // 
     // This parameter is required.
     shared_ptr<string> targetLogStore_ {};
