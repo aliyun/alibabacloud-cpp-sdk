@@ -521,150 +521,153 @@ namespace Models
 
 
     protected:
-      // The instance resource to which the EIP is bound.
-      //    - This field is returned only when Internet Shared Bandwidth metric analysis is queried.
+      // The instance resource attached to the EIP.
+      //    - This field is returned only when you query Internet Shared Bandwidth metric analysis.
       shared_ptr<string> bindingResourceId_ {};
-      // The type of the instance resource to which the EIP is attached.
-      //    - This field is returned only when Internet Shared Bandwidth metric analysis is queried.
+      // The type of the instance resource attached to the EIP.
+      //    - This field is returned only when you query Internet Shared Bandwidth metric analysis.
       //    - Valid values:
-      //       - EIP_ECS: Elastic Compute Service (ECS) instance type.
-      //       - EIP_ENI: Server Load Balancer (SLB) instance type.
-      //       - EIP_NAT: NAT gateway instance type.
-      //       - EIP_SLB: elastic network interface (ENI) instance type.
-      //       - HAVIP_ECS: high availability (HA) virtual IP address type.
-      //       - TARGET_IP: IP address type.
+      //       - EIP_ECS: ECS instance
+      //       - EIP_ENI: Server Load Balancer (SLB) instance
+      //       - EIP_NAT: NAT gateway
+      //       - EIP_SLB: elastic network interface controller (NIC) instance
+      //       - HAVIP_ECS: high-availability (active) virtual IP
+      //       - TARGET_IP: IP address
       shared_ptr<string> bindingResourceType_ {};
       // The bandwidth.
-      //    - This field is returned for VPC, TR, or Internet Shared Bandwidth analysis.
+      //    - This field is returned for VPC, TR, and Internet Shared Bandwidth analysis.
       shared_ptr<double> bytes_ {};
-      // The bandwidth increase.
-      //    - This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is BytesIncrease or BytesIncreaseRatio.
+      // The bandwidth increment.
+      //    - This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is set to BytesIncrease or BytesIncreaseRatio.
       shared_ptr<double> bytesIncrease_ {};
-      // The bandwidth increase ratio.
-      //    - This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is BytesIncrease or BytesIncreaseRatio.
+      // The bandwidth growth rate.
+      //    - This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is set to BytesIncrease or BytesIncreaseRatio.
       shared_ptr<double> bytesIncreaseRatio_ {};
       // The traffic proportion.
-      //    - This field is returned only when TR or VPC flow log analysis is performed.
+      //    - This field is returned only for TR and VPC flow log analysis.
       shared_ptr<double> bytesRate_ {};
-      // The CEN instance ID.
+      // The Cloud Enterprise Network (CEN) instance ID.
       shared_ptr<string> cenId_ {};
-      // The autonomous system number.
-      //   - This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.
+      // The autonomous system number (ASN).
+      //   - This field is returned only in the VPC public network scenario of VPC flow log analysis.
       shared_ptr<string> clientAsn_ {};
-      // The city where the client is located.
-      //   - This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.
+      // The city of the client.
+      //   - This field is returned only in the VPC public network scenario of VPC flow log analysis.
       shared_ptr<string> clientCity_ {};
-      // The country where the client is located.
-      //   - This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.
+      // The country or region of the client.
+      //   - This field is returned only in the VPC public network scenario of VPC flow log analysis.
       shared_ptr<string> clientCountry_ {};
-      // The network service provider.
-      //   - This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.
+      // The Internet service provider (ISP).
+      //   - This field is returned only in the VPC public network scenario of VPC flow log analysis.
       shared_ptr<string> clientIsp_ {};
-      // The province where the client is located.
-      //   - This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.
+      // The province of the client.
+      //   - This field is returned only in the VPC public network scenario of VPC flow log analysis.
       shared_ptr<string> clientProvince_ {};
       // The destination IP address.
-      //    - This field is returned only when 2-tuple analysis is performed for TR or VPC flow log analysis.
+      //    - This field is returned only when 2-tuple statistics are collected for TR and VPC flow log analysis.
       shared_ptr<string> destinationIp_ {};
       // The destination port.
-      //    - This field is returned only when 5-tuple analysis is performed for TR or VPC flow log analysis.
+      //    - This field is returned only when 5-tuple statistics are collected for TR and VPC flow log analysis.
       shared_ptr<string> destinationPort_ {};
       // The destination region ID.
-      //    - This field is returned only when TR flow log analysis is performed.
+      //    - This field is returned only for TR flow log analysis.
       shared_ptr<string> destinationRegionNo_ {};
       // The traffic direction based on the Alibaba Cloud network resource instance. Valid values:
-      // - **in**: inbound traffic.
-      // - **out**: outbound traffic.
+      // - **in**: Inbound traffic.
+      // - **out**: Outbound traffic.
       shared_ptr<string> direction_ {};
-      // The Differentiated Services Code Point (DSCP) value.
-      //    - This field is returned only when TR flow log analysis is performed.
+      // The differentiated services code point (DSCP).
+      //    - This field is returned only for TR flow log analysis.
       shared_ptr<string> dscp_ {};
-      // The ECS instance ID of the management node.
+      // The management node ECS instance ID.
       //    - This field is returned only when VPC flow log analysis is performed.
       shared_ptr<string> ecsId_ {};
-      // The EIP ID associated with the Internet Shared Bandwidth instance.
-      //    - This field is returned only when Internet Shared Bandwidth metric analysis is queried.
+      // The EIP ID attached to the Internet Shared Bandwidth.
+      //    - This field is returned only when you query Internet Shared Bandwidth metric analysis.
       shared_ptr<string> instanceId_ {};
-      // The elastic network interface (ENI) ID.
+      // The elastic network interface controller (NIC) ID.
       //    - This field is returned only when VPC flow log analysis is performed.
       shared_ptr<string> networkInterfaceId_ {};
       // The number of packets.
-      //    - This field is returned for VPC, TR, or CBWP flow log analysis.
+      //    - This field is returned for VPC, TR, and Common Bandwidth Package (CBWP) flow log analysis.
       shared_ptr<double> packets_ {};
+      // The packet count increment.
       shared_ptr<double> packetsIncrease_ {};
+      // The packet count growth rate.
       shared_ptr<double> packetsIncreaseRatio_ {};
-      // The number of packets dropped due to blackhole routing.
-      //    - This field is returned only when TR flow log analysis is performed.
+      // The packet loss count due to blackhole routing.
+      //    - This field is returned only for TR flow log analysis.
       shared_ptr<double> packetsLostBlackhole_ {};
       // The number of packets dropped due to no route.
-      //    - This field is returned only when TR flow log analysis is performed.
+      //    - This field is returned only for TR flow log analysis.
       shared_ptr<double> packetsLostNoRoute_ {};
       // The number of packets dropped due to TTL expiration.
-      //    - This field is returned only when TR flow log analysis is performed.
+      //    - This field is returned only for TR flow log analysis.
       shared_ptr<double> packetsLostTTLExpired_ {};
       // The network protocol.
-      //    - This field is returned only when 5-tuple analysis is performed for TR or VPC flow log analysis.
+      //    - This field is returned only when 5-tuple statistics are collected for TR and VPC flow log analysis.
       shared_ptr<string> protocol_ {};
-      // The public IP address of the associated EIP.
-      //    - This field is returned only when Internet Shared Bandwidth metric analysis is queried.
+      // The public IP address of the attached EIP.
+      //    - This field is returned only when you query Internet Shared Bandwidth metric analysis.
       shared_ptr<string> publicIpAddress_ {};
-      // The region where the flow log resides.
+      // The region of the flow log.
       //   - This field is returned only when VPC flow log analysis is performed.
       shared_ptr<string> regionId_ {};
-      // The TCP RTT.
-      //    - This field is returned only when VPC flow log analysis is performed.
+      // The TCP round-trip time (RTT).
+      //    - This field is returned only for VPC flow log analysis.
       shared_ptr<double> roundTripTime_ {};
+      // The round-trip time (RTT) increment.
       shared_ptr<double> roundTripTimeIncrease_ {};
       // The source IP address.
-      //    - This field is returned only when 2-tuple analysis is performed for TR or VPC flow log analysis.
+      //    - This field is returned only when 2-tuple statistics are collected for transit router (TR) and VPC flow log analysis.
       shared_ptr<string> sourceIp_ {};
       // The source port.
-      //    - This field is returned only when 5-tuple analysis is performed for TR or VPC flow log analysis.
+      //    - This field is returned only when 5-tuple statistics are collected for TR and VPC flow log analysis.
       shared_ptr<string> sourcePort_ {};
       // The source region ID.
-      //    - This field is returned only when TR flow log analysis is performed.
+      //    - This field is returned only for TR flow log analysis.
       shared_ptr<string> sourceRegionNo_ {};
       // The traffic path.
-      //    - This field is returned only when 2-tuple or 5-tuple analysis is performed for VPC flow log analysis.
+      //    - This field is returned only when 2-tuple and 5-tuple statistics are collected for VPC flow log analysis.
       shared_ptr<string> trafficPath_ {};
       // The network instance connection ID.
-      //    - This field is returned only when TR flow log analysis is performed.
+      //    - This field is returned only for TR flow log analysis.
       shared_ptr<string> transitRouterAttachmentId_ {};
       // The account ID of the destination cloud resource instance connected to the transit router.
-      //    - This field is returned only when TR flow log analysis is performed.
+      //    - This field is returned only for TR flow log analysis.
       shared_ptr<string> transitRouterDestinationAccountId_ {};
-      // The zone of the destination resource connected to the transit router.
-      //    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+      // The zone ID of the destination resource connected to the transit router.
+      //    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
       shared_ptr<string> transitRouterDestinationAvailableZone_ {};
-      // The ENI ID of the destination resource connected to the transit router.
-      //    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+      // The elastic network interface controller (NIC) ID of the destination resource connected to the transit router used for forward routing.
+      //    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
       shared_ptr<string> transitRouterDestinationNetworkInterface_ {};
       // The ID of the destination cloud resource instance connected to the transit router.
-      //    - This field is returned only when TR flow log analysis is performed.
+      //    - This field is returned only for TR flow log analysis.
       shared_ptr<string> transitRouterDestinationResourceId_ {};
       // The vSwitch ID of the destination resource connected to the transit router.
-      //    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+      //    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
       shared_ptr<string> transitRouterDestinationVSwitchId_ {};
-      // The transit router instance ID.
-      //    - This field is returned only when TR flow log analysis is performed.
+      // The ID of the transit router instance used for forward routing.
+      //    - This field is returned only for TR flow log analysis.
       shared_ptr<string> transitRouterId_ {};
-      // The transit router peering connection instance ID.
-      //    - This field is returned only when TR flow log analysis is performed.
+      // The ID of the transit router peering connection.
+      //    - This field is returned only for TR flow log analysis.
       shared_ptr<string> transitRouterPairAttachmentId_ {};
       // The account ID of the source cloud resource instance connected to the transit router.
-      //    - This field is returned only when TR flow log analysis is performed.
+      //    - This field is returned only for TR flow log analysis.
       shared_ptr<string> transitRouterSourceAccountId_ {};
-      // The zone of the source resource connected to the transit router.
-      //    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+      // The zone ID of the source resource connected to the transit router.
+      //    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
       shared_ptr<string> transitRouterSourceAvailableZone_ {};
-      // The ENI ID of the source resource connected to the transit router.
-      //    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+      // The elastic network interface controller (NIC) ID of the source resource connected to the transit router used for forward routing.
+      //    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
       shared_ptr<string> transitRouterSourceNetworkInterface_ {};
       // The ID of the source cloud resource instance connected to the transit router.
-      //    - This field is returned only when TR flow log analysis is performed.
+      //    - This field is returned only for TR flow log analysis.
       shared_ptr<string> transitRouterSourceResourceId_ {};
       // The vSwitch ID of the source resource connected to the transit router.
-      //    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+      //    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
       shared_ptr<string> transitRouterSourceVSwitchId_ {};
       // The vSwitch ID.
       //    - This field is returned only when VPC flow log analysis is performed.
@@ -739,9 +742,9 @@ namespace Models
     shared_ptr<string> nisTrafficRankingId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The task running status.
+    // The status of the task.
     shared_ptr<string> status_ {};
-    // The total number of entries returned.
+    // The total number of returned entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

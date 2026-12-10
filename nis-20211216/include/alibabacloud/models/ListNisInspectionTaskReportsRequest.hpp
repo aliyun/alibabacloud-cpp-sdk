@@ -61,9 +61,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> inspectionTaskId_ {};
-    // The number of entries to return on each page. Valid values: 1 to 100. Default value: 20.
+    // The number of entries per page. Valid values: 1 to 100. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that is used to retrieve the next page of results. You do not need to specify this parameter for the first query.
+    // The pagination token returned from the previous request. Do not specify this parameter for the first request.
     shared_ptr<string> nextToken_ {};
   };
 

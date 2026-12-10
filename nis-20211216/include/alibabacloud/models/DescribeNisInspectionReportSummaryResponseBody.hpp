@@ -123,7 +123,7 @@ namespace Models
 
 
       protected:
-        // The number of resources associated with the risk.
+        // The resource count associated with the risk.
         shared_ptr<int32_t> resourceCount_ {};
         // The number of risks.
         shared_ptr<int32_t> riskCount_ {};
@@ -173,7 +173,7 @@ namespace Models
       protected:
         // The pass rate.
         shared_ptr<double> passRate_ {};
-        // The scope of the pass rate.
+        // The pass rate scope.
         shared_ptr<string> passRateScope_ {};
       };
 
@@ -214,7 +214,7 @@ namespace Models
     protected:
       // The number of inspection items.
       shared_ptr<int32_t> checkItemCount_ {};
-      // The number of inspected resources.
+      // The inspected resource count.
       shared_ptr<int32_t> checkResourceCount_ {};
       // The pass rate summary.
       shared_ptr<vector<Summary::PassRateSummary>> passRateSummary_ {};
@@ -277,7 +277,7 @@ namespace Models
 
 
   protected:
-    // The end time.
+    // The end time. The time is in the yyyy-MM-ddTHH:mm:ssZ format.
     shared_ptr<string> endTime_ {};
     // The ID of the inspection report.
     shared_ptr<string> inspectionReportId_ {};
@@ -285,17 +285,17 @@ namespace Models
     shared_ptr<string> inspectionTaskId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The start time.
+    // The start time. The time is in the yyyy-MM-ddTHH:mm:ssZ format.
     shared_ptr<string> startTime_ {};
-    // The status of the task. Valid values:
+    // The running status of the task. Valid values:
     // 
-    // - Creating
+    // Creating: The task is being created.
     // 
-    // - Active
+    // Active: The task is enabled.
     // 
-    // - Running
+    // Running: The task is running.
     // 
-    // - Inactive
+    // Inactive: The task is disabled.
     shared_ptr<string> status_ {};
     // The summary information.
     shared_ptr<DescribeNisInspectionReportSummaryResponseBody::Summary> summary_ {};

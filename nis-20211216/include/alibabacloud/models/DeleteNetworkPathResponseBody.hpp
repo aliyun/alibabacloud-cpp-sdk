@@ -48,11 +48,7 @@ namespace Models
 
 
   protected:
-    // Result of operation.
-    // 
-    // - **true**: Delete Success.
-    // 
-    // - **false**: Delete Fail.
+    // The deletion result. A value of true indicates that the deletion was successful. A value of false indicates that the deletion failed.
     shared_ptr<bool> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

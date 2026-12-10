@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The ID of the task for analyzing network reachability.
+    // The ID of the network reachability analysis task.
     shared_ptr<string> networkReachableAnalysisId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

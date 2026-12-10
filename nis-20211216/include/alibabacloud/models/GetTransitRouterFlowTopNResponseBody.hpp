@@ -184,29 +184,29 @@ namespace Models
       shared_ptr<string> accountId_ {};
       // The ID of the CEN bandwidth plan.
       shared_ptr<string> bandwithPackageId_ {};
-      // The total volume of traffic in the specified time range.
+      // The total traffic volume within the specified time period.
       shared_ptr<double> bytes_ {};
       // The CEN instance ID.
       shared_ptr<string> cenId_ {};
-      // The end of the time range that you queried. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The end time.
       shared_ptr<string> endTime_ {};
-      // The remote IP address.
+      // The peer IP address.
       shared_ptr<string> otherIp_ {};
-      // The remote port.
+      // The peer port number.
       shared_ptr<string> otherPort_ {};
-      // The remote region where the **remote IP address** resides.
+      // The destination region, which is the region where **OtherIp** is located.
       shared_ptr<string> otherRegion_ {};
-      // The total number of packets in the specified time range.
+      // The total number of packets within the specified time period.
       shared_ptr<double> packets_ {};
       // The protocol number.
       shared_ptr<string> protocol_ {};
-      // The beginning of the time range that you queried. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The start time.
       shared_ptr<string> startTime_ {};
       // The local IP address.
       shared_ptr<string> thisIp_ {};
-      // The local port.
+      // The local port number.
       shared_ptr<string> thisPort_ {};
-      // The local region where the **local IP address** resides.
+      // The local region, which is the region where **ThisIp** is located.
       shared_ptr<string> thisRegion_ {};
     };
 
@@ -231,7 +231,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The ranking result of inter-region traffic data.
+    // The ranking list of cross-region traffic details.
     shared_ptr<vector<GetTransitRouterFlowTopNResponseBody::TransitRouterFlowTopN>> transitRouterFlowTopN_ {};
   };
 

@@ -377,9 +377,9 @@ namespace Models
       shared_ptr<double> activeSessionCount_ {};
       // The autonomous system number (ASN) of the client ISP.
       shared_ptr<string> asn_ {};
-      // The transit router attachment ID.
+      // The ID of the transit router attachment.
       shared_ptr<string> attachmentId_ {};
-      // The bandwidth package instance ID.
+      // The bandwidth plan instance ID.
       shared_ptr<string> bandwidthPackageId_ {};
       // The traffic volume in bytes.
       shared_ptr<double> byteCount_ {};
@@ -397,32 +397,35 @@ namespace Models
       shared_ptr<string> destinationRegionNo_ {};
       // The destination zone for probing.
       shared_ptr<string> destinationZone_ {};
+      // The global country code.
       shared_ptr<string> globalCountryCode_ {};
+      // The global province code.
       shared_ptr<string> globalProvinceCode_ {};
       // The IP address.
       shared_ptr<string> IP_ {};
-      // The inbound bandwidth. Unit: bit/s.
+      // The inbound bandwidth, in bit/s.
       shared_ptr<double> inBps_ {};
-      // The inbound packet rate. Unit: packets per second.
+      // The inbound packet rate, in packets per second.
       shared_ptr<double> inPps_ {};
-      // The cloud resource instance ID corresponding to each scenario. For example, in the cross-region network traffic analysis scenario, this represents the CEN ID. In the public network scenario, this represents the EIP ID, ECS instance ID, or CLB ID.
+      // The corresponding cloud resource instance ID in each scenario. For example, it represents the CEN instance ID in the cross-domain network traffic analysis scenario, and the EIP instance ID, ECS instance ID, or CLB instance ID in the public network scenario.
       shared_ptr<string> instanceId_ {};
       // The ISP of the client.
       shared_ptr<string> isp_ {};
+      // The line type.
       shared_ptr<string> lineType_ {};
       // The number of new connections per second.
       shared_ptr<double> newSessionPerSecond_ {};
-      // The outbound bandwidth. Unit: bit/s.
+      // The outbound bandwidth, in bit/s.
       shared_ptr<double> outBps_ {};
-      // The outbound packet rate. Unit: packets per second.
+      // The outbound packet rate, in packets per second.
       shared_ptr<double> outPps_ {};
-      // The number of traffic packets.
+      // The number of packets.
       shared_ptr<double> packetCount_ {};
       // The network protocol.
       shared_ptr<string> protocol_ {};
       // The province or state where the client is located.
       shared_ptr<string> province_ {};
-      // The latency. Unit: ms.
+      // The latency, in **ms**.
       shared_ptr<double> RTT_ {};
       // The Alibaba Cloud region ID.
       shared_ptr<string> regionNo_ {};
@@ -430,14 +433,15 @@ namespace Models
       shared_ptr<double> retransmitRate_ {};
       // The source IP address.
       shared_ptr<string> sourceIp_ {};
-      // The source Internet Service Provider (ISP).
+      // The source ISP.
       shared_ptr<string> sourceIsp_ {};
       // The source port.
       shared_ptr<string> sourcePort_ {};
+      // The source region.
       shared_ptr<string> sourceRegion_ {};
       // The source zone for probing.
       shared_ptr<string> sourceZone_ {};
-      // The instance ID of the virtual border router (VBR).
+      // The virtual border routing device (VBR) instance ID.
       shared_ptr<string> vbrId_ {};
     };
 

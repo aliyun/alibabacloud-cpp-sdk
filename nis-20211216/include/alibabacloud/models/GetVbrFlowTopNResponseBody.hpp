@@ -154,25 +154,25 @@ namespace Models
     protected:
       // The account ID.
       shared_ptr<string> accountId_ {};
-      // The CEN connection ID.
+      // The ID of the CEN connection.
       shared_ptr<string> attachmentId_ {};
-      // The total volume of traffic in the specified time range.
+      // The total traffic volume within the specified time period.
       shared_ptr<double> bytes_ {};
-      // The local IP address.
+      // The cloud IP address.
       shared_ptr<string> cloudIp_ {};
-      // The local port.
+      // The cloud port.
       shared_ptr<string> cloudPort_ {};
-      // The local region where the local IP address resides.
+      // The cloud region corresponding to the cloud IP address.
       shared_ptr<string> cloudRegion_ {};
-      // The remote IP address.
+      // The data center IP address.
       shared_ptr<string> otherIp_ {};
-      // The remote port.
+      // The data center port.
       shared_ptr<string> otherPort_ {};
-      // The total number of packets in the specified time range.
+      // The total number of packets sent within the specified time period.
       shared_ptr<double> packets_ {};
       // The protocol number.
       shared_ptr<string> protocol_ {};
-      // The ID of the VBR that is associated with the Express Connect circuit.
+      // The ID of the Virtual Border Router (VBR).
       shared_ptr<string> virtualBorderRouterId_ {};
     };
 
@@ -197,7 +197,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The ranking result of hybrid cloud traffic data.
+    // The list of hybrid cloud traffic detail rankings.
     shared_ptr<vector<GetVbrFlowTopNResponseBody::VirtualBorderRouterFlowlogTopN>> virtualBorderRouterFlowlogTopN_ {};
   };
 

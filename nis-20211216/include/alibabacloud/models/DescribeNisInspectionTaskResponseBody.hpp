@@ -88,9 +88,9 @@ namespace Models
 
 
     protected:
-      // The inspection rule.
+      // The inspection rules.
       shared_ptr<string> checkScope_ {};
-      // The resource type.
+      // The type of the resource.
       shared_ptr<string> resourceType_ {};
     };
 
@@ -177,35 +177,35 @@ namespace Models
 
 
   protected:
-    // The configuration of the inspected resources.
+    // The resource configurations for the inspection.
     shared_ptr<vector<DescribeNisInspectionTaskResponseBody::CheckResourceList>> checkResourceList_ {};
-    // The time when the task was created.
+    // The creation time. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
     shared_ptr<string> createTime_ {};
-    // The inspection interval. The unit is **day**.
+    // The execution interval of the inspection. Unit: **days**.
     shared_ptr<string> inspectionInterval_ {};
     // The name of the inspection task.
     shared_ptr<string> inspectionName_ {};
-    // The type of inspection plan for the task. Valid values: basic and customized.
+    // The category of the inspection plan used by the inspection task. Valid values: basic and customized.
     shared_ptr<string> inspectionProject_ {};
     // The ID of the inspection task.
     shared_ptr<string> inspectionTaskId_ {};
-    // The time when the inspection task was triggered.
+    // The time when the inspection task is triggered. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
     shared_ptr<string> inspectionTriggerTime_ {};
     // The ID of the latest report.
     shared_ptr<string> lastUpdateReportId_ {};
-    // The time when the task was last updated.
+    // The time of the last update. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
     shared_ptr<string> lastUpdateTime_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The running status of the task.
+    // The running status of the task. Valid values:
     // 
-    // Creating
+    // - Creating: The task is being created.
     // 
-    // Active
+    // - Active: The task is enabled.
     // 
-    // Running
+    // - Running: The task is running.
     // 
-    // Inactive
+    // - Inactive: The task is disabled.
     shared_ptr<string> status_ {};
   };
 

@@ -235,94 +235,76 @@ namespace Models
 
 
   protected:
-    // The IDs of member accounts.
+    // The list of IDs of the member accounts.
     shared_ptr<vector<int64_t>> accountIds_ {};
-    // The beginning of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+    // The start time of the query. The value is a UNIX timestamp in milliseconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> beginTime_ {};
-    // The local IP address.
+    // The IP address on the Alibaba Cloud side.
     shared_ptr<string> cloudIp_ {};
-    // The local IP addresses for filtering.
+    // The list of cloud IP addresses for batch filtering.
     shared_ptr<string> cloudIpListShrink_ {};
-    // The local Internet service provider (ISP).
-    // 
-    // >  In most cases, the value is Alibaba or Alibaba Cloud.
+    // The ISP on the Alibaba Cloud side.
+    // > Typically, the value is Alibaba or Alibaba Cloud.
     shared_ptr<string> cloudIsp_ {};
-    // The local port.
-    // 
-    // >  This parameter is required only if you set GroupBy to CloudPort.
+    // The port on the Alibaba Cloud side. 
+    // > This parameter is required only when **TupleType** is set to **5**.
     shared_ptr<string> cloudPort_ {};
-    // The direction of the Internet traffic that you want to query. Valid values:
+    // The traffic direction to query. Valid values:
     // 
-    // *   **in**: inbound
-    // *   **out**: outbound
+    // - **in**: inbound traffic to Alibaba Cloud.
+    // - **out**: outbound traffic from Alibaba Cloud.
     // 
     // This parameter is required.
     shared_ptr<string> direction_ {};
-    // The end of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+    // The end time of the query. The value is a UNIX timestamp in milliseconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> endTime_ {};
-    // The ID of the Alibaba Cloud instance.
+    // The instance ID on the Alibaba Cloud side.
     shared_ptr<string> instanceId_ {};
-    // The instance IDs for filtering.
+    // The list of instance IDs for batch filtering.
     shared_ptr<string> instanceListShrink_ {};
-    // The metric for data ranking. Default value: **ByteCount**. This value indicates that Internet traffic data is ranked by traffic volume.
-    // 
-    // Valid values:
-    // 
-    // *   Rtt
-    // *   ByteCount
-    // *   PacketCount
-    // *   RetransmitRate
+    // The metric by which to sort the data. Default value: **ByteCount**, which indicates sorting by traffic volume.
     shared_ptr<string> orderBy_ {};
-    // The remote city.
-    // 
-    // >  This parameter is required only if you set **TupleType** to **2** or **5**.
+    // The city of the peer.
+    // > This parameter is required only when **TupleType** is set to **2** or **5**.
     shared_ptr<string> otherCity_ {};
-    // The remote country.
-    // 
-    // >  This parameter is required only if you set **TupleType** to **2** or **5**.
+    // The country of the peer.
+    // > This parameter is required only when **TupleType** is set to **2** or **5**.
     shared_ptr<string> otherCountry_ {};
-    // The remote IP address.
-    // 
-    // > This parameter is required only when you set **TupleType** to **2** or **5**.
+    // The IP address of the peer.
+    //  > This parameter is required only when **TupleType** is set to **2** or **5**.
     shared_ptr<string> otherIp_ {};
-    // The remote ISP.
-    // 
-    // > This parameter is required if you want to view the information about the remote ISP.
+    // The ISP of the peer. 
+    // > Specify this parameter when you want to view ISP information.
     shared_ptr<string> otherIsp_ {};
-    // The remote port.
-    // 
-    // > This parameter is required only when you set **TupleType** to **5**.
+    // The port of the peer.
+    //  > This parameter is required only when **TupleType** is set to **5**.
     shared_ptr<string> otherPort_ {};
-    // The protocol number.
-    // 
-    // > All protocols are supported. This parameter is required only when you set **TupleType** to **5**.
+    // The protocol number. All protocols are supported. 
+    // > This parameter is required only when **TupleType** is set to **5**.
     shared_ptr<string> protocol_ {};
-    // The ID of the region for which you want to query the Internet traffic.
+    // The region ID of the public network traffic to query.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The order in which instances are ranked by Internet traffic. Valid values:
-    // 
-    // *   **desc**: the descending order
-    // *   **asc**: the ascending order
+    // The sort order of the traffic data. Valid values: 
+    // - **desc**: descending order. 
+    // - **asc**: ascending order.
     shared_ptr<string> sort_ {};
-    // Specifies top-N traffic data to display. Default value: **10**. This value specifies to display top-10 traffic data by default. Max value: **100**.
+    // The number of top-ranked entries to display. Default value: **10**, which indicates that the top 10 entries are displayed. Maximum value: **100**.
     shared_ptr<int32_t> topN_ {};
-    // The type of the tuple. Valid values:
-    // 
-    // *   **1**: 1-tuple
-    // *   **2**: 2-tuple
-    // *   **5**: 5-tuple
+    // The tuple type to query. Valid values: 
+    // - **1**: 1-tuple. 
+    // - **2**: 2-tuple. 
+    // - **5**: 5-tuple.
     // 
     // This parameter is required.
     shared_ptr<int32_t> tupleType_ {};
-    // Specifies whether to enable the multi-account management feature. Default value: **false**. This value specifies that the multi-account management feature is disabled.
-    // 
-    // >  By default, the multi-account management feature is not available. If you want to use this feature, contact your account manager to apply for permissions.
+    // Specifies whether to use the multi-account management feature. Default value: **false**, which indicates that the feature is not used. 
+    // > The multi-account management feature is disabled by default. To use this feature, contact your account manager to apply for permissions.
     shared_ptr<bool> useMultiAccount_ {};
   };
 

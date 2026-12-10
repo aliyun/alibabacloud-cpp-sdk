@@ -112,25 +112,25 @@ namespace Models
 
 
     protected:
-      // The time when the task was created.
+      // The creation time.
       shared_ptr<string> createTime_ {};
-      // The name of the network inspection task.
+      // The name of the inspection task.
       shared_ptr<string> inspectionName_ {};
-      // The type of inspection solution that the network inspection task uses. Valid values: basic and customized.
+      // The category of the inspection plan used by the inspection task. Valid values: basic and customized.
       shared_ptr<string> inspectionProject_ {};
-      // The ID of the network inspection task.
+      // The ID of the inspection task.
       shared_ptr<string> inspectionTaskId_ {};
       // The ID of the latest report.
       shared_ptr<string> lastUpdateReportId_ {};
       // The running status of the task. Valid values:
       // 
-      // Creating: The task is being created.
+      // - Creating: The task is being created.
       // 
-      // - Active
+      // - Active: The task is enabled.
       // 
-      // - Running
+      // - Running: The task is running.
       // 
-      // - Inactive
+      // - Inactive: The task is disabled.
       shared_ptr<string> status_ {};
     };
 
@@ -174,15 +174,15 @@ namespace Models
 
 
   protected:
-    // The list of network inspection tasks.
+    // The list of inspection tasks.
     shared_ptr<vector<ListNisInspectionTasksResponseBody::InspectionTaskList>> inspectionTaskList_ {};
     // The number of entries per page. Valid values: 1 to 100. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The token to retrieve the next page of results. If the value of this parameter is not empty, it indicates that there are more results to retrieve. If this parameter is empty, all results have been returned.
+    // Indicates whether a token for the next query is available. If NextToken is empty, no subsequent query is available. If NextToken returns a value, the value indicates the token used to start the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of returned entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

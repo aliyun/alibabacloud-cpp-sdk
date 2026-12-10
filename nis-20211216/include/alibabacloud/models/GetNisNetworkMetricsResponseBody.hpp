@@ -116,7 +116,7 @@ namespace Models
 
 
     protected:
-      // The collection of metric trends data.
+      // The metric trends collection.
       shared_ptr<vector<Data::Metrics>> metrics_ {};
       // The unit.
       shared_ptr<string> unit_ {};

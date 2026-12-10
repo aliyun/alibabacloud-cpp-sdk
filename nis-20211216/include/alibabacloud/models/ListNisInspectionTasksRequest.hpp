@@ -84,25 +84,25 @@ namespace Models
 
 
   protected:
-    // The name of the network inspection task.
+    // The name of the inspection task.
     shared_ptr<string> inspectionName_ {};
-    // The type of inspection solution that the network inspection task uses. Valid values: basic and customized.
+    // The category of the inspection plan used by the inspection task. Valid values: basic and customized.
     shared_ptr<string> inspectionProject_ {};
-    // The ID of the network inspection task.
+    // The ID of the inspection task.
     shared_ptr<string> inspectionTaskId_ {};
     // The number of entries per page. Valid values: 1 to 100. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that is used to retrieve the next page of results. Set this parameter to the NextToken value returned from a previous call.
+    // The query token. The value is the NextToken value returned by the previous API call.
     shared_ptr<string> nextToken_ {};
     // The running status of the task. Valid values:
     // 
-    // - Creating
+    // - Creating: The task is being created.
     // 
-    // - Active
+    // - Active: The task is enabled.
     // 
-    // - Running
+    // - Running: The task is running.
     // 
-    // - Inactive
+    // - Inactive: The task is disabled.
     shared_ptr<string> status_ {};
   };
 

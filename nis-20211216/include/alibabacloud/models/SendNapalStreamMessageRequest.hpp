@@ -144,17 +144,17 @@ namespace Models
 
 
       protected:
-        // The structured data, used to pass JSON-formatted structured content.
+        // The structured data used to pass JSON-formatted structured content.
         Darabonba::Json data_ {};
         // The file name.
         shared_ptr<string> filename_ {};
         // The media type.
         shared_ptr<string> mediaType_ {};
-        // The raw content, used to pass non-text data.
+        // The raw content used to pass non-text data.
         shared_ptr<string> raw_ {};
         // The text content. The natural language instruction entered by the user, such as a diagnostic request or question consultation.
         shared_ptr<string> text_ {};
-        // The file URL, used to pass file-type content.
+        // The file URL used to pass file-type content.
         shared_ptr<string> url_ {};
       };
 
@@ -226,21 +226,21 @@ namespace Models
 
 
     protected:
-      // The session context ID. Do not specify this parameter for the first conversation. The server creates a new session. For multi-turn conversations, pass the contextId from the previous response to maintain context continuity.
+      // The conversation context ID. Do not specify this parameter for the first conversation. The server creates a new conversation. For multi-turn conversations, specify the contextId from the previous response to maintain context continuity.
       shared_ptr<string> contextId_ {};
       // The list of extension information.
       shared_ptr<vector<string>> extensions_ {};
       // The message ID. If not specified, the server automatically generates one.
       shared_ptr<string> messageId_ {};
-      // The extended metadata, used to pass additional context information.
+      // The extended metadata used to pass additional context information.
       Darabonba::Json metadata_ {};
       // The list of message content parts. Multiple parts are supported.
       shared_ptr<vector<Message::Parts>> parts_ {};
-      // The list of referenced historical task IDs, used for context association.
+      // The list of referenced historical task IDs used for context association.
       shared_ptr<vector<string>> referenceTaskIds_ {};
       // The message role.
       shared_ptr<string> role_ {};
-      // The task ID. Pass the ID of the previous task in follow-up conversation scenarios.
+      // The task ID. Specify the ID of the previous task for follow-up conversations.
       shared_ptr<string> taskId_ {};
     };
 
@@ -295,10 +295,9 @@ namespace Models
     protected:
       // The accepted output modes. Default value: ["text/event-stream"], which indicates that SSE streaming responses are accepted.
       shared_ptr<vector<string>> acceptedOutputModes_ {};
-      // The history message length. Controls the number of historical messages carried in multi-turn conversations. Default value: 20.
+      // The history message length. Controls the number of historical messages carried during multi-turn conversations. Default value: 20.
       shared_ptr<int32_t> historyLength_ {};
       // Specifies whether to return immediately. Valid values:
-      // 
       // - false (default): Returns responses in streaming mode.
       // - true: Returns the task ID immediately and processes the request asynchronously.
       shared_ptr<bool> returnImmediately_ {};
@@ -336,7 +335,7 @@ namespace Models
   protected:
     // The request configuration object.
     shared_ptr<SendNapalStreamMessageRequest::Configuration> configuration_ {};
-    // The message object that contains user input and session context information.
+    // The message body object that contains user input and conversation context information.
     shared_ptr<SendNapalStreamMessageRequest::Message> message_ {};
     // The additional request information.
     shared_ptr<map<string, string>> metadata_ {};

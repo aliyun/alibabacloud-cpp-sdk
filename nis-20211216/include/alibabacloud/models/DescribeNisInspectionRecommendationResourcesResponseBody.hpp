@@ -87,9 +87,9 @@ namespace Models
 
 
     protected:
-      // The details of the abnormal item.
+      // The details of the exception information.
       shared_ptr<string> analysisData_ {};
-      // The ID of the abnormal instance.
+      // The instance ID.
       shared_ptr<string> resourceId_ {};
       // The name of the instance.
       shared_ptr<string> resourceName_ {};
@@ -144,9 +144,9 @@ namespace Models
   protected:
     // The ID of the inspection report.
     shared_ptr<string> inspectionReportId_ {};
-    // The maximum number of entries returned on each page. Maximum value: 100. Default value: 20.
+    // The maximum number of entries per page for a paged query. Maximum value: 100. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The token to start the next query.
+    // The token used to start the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

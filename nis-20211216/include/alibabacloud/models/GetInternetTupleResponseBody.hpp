@@ -346,74 +346,72 @@ namespace Models
 
 
     protected:
-      // The access point of Alibaba Cloud.
-      // 
-      // >  This parameter is valid only if you set **InstanceId** to the instance ID of an Anycast elastic IP address (EIP).
+      // The access point where traffic enters Alibaba Cloud. 
+      // > This parameter is valid only when **InstanceId** is an Anycast elastic IP address.
       shared_ptr<string> accessRegion_ {};
-      // The beginning of the time range that you queried. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+      // The data timestamp in milliseconds.
       shared_ptr<string> beginTime_ {};
-      // The traffic volume. Unit: bytes.
+      // The traffic volume in bytes.
       shared_ptr<double> byteCount_ {};
-      // The local city.
+      // The city on the Alibaba Cloud side.
       shared_ptr<string> cloudCity_ {};
-      // The local country or region.
+      // The country or region on the Alibaba Cloud side.
       shared_ptr<string> cloudCountry_ {};
-      // The local IP address.
+      // The IP address on the Alibaba Cloud side.
       shared_ptr<string> cloudIp_ {};
-      // The local ISP.
+      // The Internet service provider (ISP) on the Alibaba Cloud side.
       shared_ptr<string> cloudIsp_ {};
-      // The local port.
+      // The port on the Alibaba Cloud side.
       shared_ptr<string> cloudPort_ {};
-      // The service code of the instance to which the local IP address belongs.
+      // The product code of the instance associated with the Alibaba Cloud IP address.
       shared_ptr<string> cloudProduct_ {};
-      // The local province.
+      // The province on the Alibaba Cloud side.
       shared_ptr<string> cloudProvince_ {};
-      // The direction of Internet traffic. Valid values:
-      // 
-      // *   **in**: inbound
-      // *   **out**: outbound
+      // The traffic direction. Valid values:
+      // - **in**: Inbound traffic to Alibaba Cloud. 
+      // - **out**: Outbound traffic from Alibaba Cloud.
       shared_ptr<string> direction_ {};
-      // The inbound traffic volume. Unit: bytes.
+      // The inbound traffic volume to Alibaba Cloud. Unit: bytes.
       shared_ptr<double> inByteCount_ {};
-      // The number of inbound disordered packets.
+      // The number of inbound out-of-order packets to Alibaba Cloud.
       shared_ptr<double> inOutOrderCount_ {};
-      // The number of inbound packets.
+      // The number of inbound traffic packets to Alibaba Cloud.
       shared_ptr<double> inPacketCount_ {};
-      // The number of inbound repeated packets.
+      // The number of inbound retransmitted packets to Alibaba Cloud.
       shared_ptr<double> inRetranCount_ {};
-      // The ID of the instance to which the local IP address belongs.
+      // The instance ID associated with the Alibaba Cloud IP address.
       shared_ptr<string> instanceId_ {};
-      // The remote city. In most cases, this parameter is empty if you set **OtherCountry** to a country except China.
+      // The peer city. This value is mostly empty when **OtherCountry** is outside China.
       shared_ptr<string> otherCity_ {};
-      // The remote country or region.
+      // The peer country or region.
       shared_ptr<string> otherCountry_ {};
-      // The remote IP address.
+      // The peer IP address.
       shared_ptr<string> otherIp_ {};
-      // The remote ISP.
+      // The peer ISP.
       shared_ptr<string> otherIsp_ {};
-      // The remote port.
+      // The peer port.
       shared_ptr<string> otherPort_ {};
-      // The service code of the instance to which the remote IP address belongs. If the IP address is not on the cloud, this parameter is empty.
+      // The product associated with the peer IP address. This value is empty if the IP address is not on Alibaba Cloud.
       shared_ptr<string> otherProduct_ {};
-      // The remote province. In most cases, this parameter is empty if you set **OtherCountry** to a country except China.
+      // The peer province. This value is mostly empty when **OtherCountry** is outside China.
       shared_ptr<string> otherProvince_ {};
-      // The outbound traffic volume. Unit: bytes.
+      // The outbound traffic volume from Alibaba Cloud. Unit: bytes.
       shared_ptr<double> outByteCount_ {};
-      // The number of disordered packets.
+      // The number of out-of-order packets.
       shared_ptr<double> outOrderCount_ {};
-      // The number of outbound disordered packets.
+      // The number of outbound out-of-order packets from Alibaba Cloud.
       shared_ptr<double> outOutOrderCount_ {};
-      // The number of outbound packets.
+      // The number of outbound traffic packets from Alibaba Cloud.
       shared_ptr<double> outPacketCount_ {};
-      // The number of outbound repeated packets.
+      // The number of outbound retransmitted packets from Alibaba Cloud.
       shared_ptr<double> outRetranCount_ {};
-      // The number of packets.
+      // The number of traffic packets.
       shared_ptr<double> packetCount_ {};
       // The protocol number.
       shared_ptr<string> protocol_ {};
       // The retransmission rate of TCP packets.
       shared_ptr<double> retransmitRate_ {};
-      // The round-trip time (RTT). Unit: milliseconds.
+      // The round-trip time (RTT). Unit: us.
       shared_ptr<double> rtt_ {};
     };
 
@@ -436,7 +434,7 @@ namespace Models
 
 
   protected:
-    // The ranking result of Internet traffic data.
+    // The ranked list of Internet traffic details.
     shared_ptr<vector<GetInternetTupleResponseBody::Data>> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

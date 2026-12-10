@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The inspection report ID.
+    // The ID of the inspection report.
     shared_ptr<string> inspectionReportId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

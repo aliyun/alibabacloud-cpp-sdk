@@ -136,23 +136,23 @@ namespace Models
 
 
     protected:
-      // The number of concurrent connections. Unit: connections.
+      // The number of Concurrent Connections.
       shared_ptr<float> activeSessionCount_ {};
-      // The inbound data transfer. Unit: bit/s.
+      // The inbound traffic. Unit: bit/s.
       shared_ptr<float> inBps_ {};
-      // This field is reserved and not in use.
+      // A reserved field. Not currently in use.
       shared_ptr<float> inFlowPerMinute_ {};
-      // The inbound packet forwarding rate. Unit: packets per second.
+      // The inbound packet rate. Unit: packets per second.
       shared_ptr<float> inPps_ {};
       // The IP address.
       shared_ptr<string> ip_ {};
-      // The new connection creation rate. Unit: connections per second.
+      // The number of New Connections. Unit: connections per second.
       shared_ptr<float> newSessionPerSecond_ {};
-      // The outbound data transfer. Unit: bit/s.
+      // The outbound traffic. Unit: bit/s.
       shared_ptr<float> outBps_ {};
-      // This field is reserved and not in use.
+      // A reserved field. Not currently in use.
       shared_ptr<float> outFlowPerMinute_ {};
-      // The outbound packet forwarding rate. Unit: packets per second.
+      // The outbound packet rate. Unit: packets per second.
       shared_ptr<float> outPps_ {};
     };
 
@@ -182,14 +182,13 @@ namespace Models
 
 
   protected:
-    // Indicates whether Network Intelligence Service (NIS) is activated. The NatGatewayTopN parameter returns an empty array when NIS is not activated.
-    // 
-    // *   **true**: activated
-    // *   **false**: not activated
+    // Indicates whether the Network Intelligence Service (NIS) feature is enabled. If the feature is not enabled, NatGatewayTopN returns empty.
+    // - **true**: Enabled.
+    // - **false**: Not enabled.
     shared_ptr<bool> isTopNOpen_ {};
-    // An array of statistics about real-time SNAT performance ranking.
+    // The array of real-time SNAT forwarding data rankings for the NAT gateway.
     shared_ptr<vector<GetNatTopNResponseBody::NatGatewayTopN>> natGatewayTopN_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

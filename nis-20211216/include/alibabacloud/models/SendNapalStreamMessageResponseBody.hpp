@@ -263,11 +263,7 @@ namespace Models
       protected:
         // The message body object.
         shared_ptr<Status::Message> message_ {};
-        // The task status. Valid values:
-        // - TASK_STATE_WORKING: The task is running.
-        // - TASK_STATE_COMPLETED: The task is completed.
-        // - TASK_STATE_FAILED: The task has failed.
-        // - TASK_STATE_CANCELED: The task is canceled.
+        // The task status. Valid values: TASK_STATE_WORKING (running), TASK_STATE_COMPLETED (completed), TASK_STATE_FAILED (failed), TASK_STATE_CANCELED (canceled).
         shared_ptr<string> state_ {};
         // The status timestamp in ISO 8601 format.
         shared_ptr<string> timestamp_ {};
@@ -389,7 +385,7 @@ namespace Models
 
 
         protected:
-          // The execution duration of the step. Unit: milliseconds.
+          // The execution duration of the step. Unit: milliseconds (ms).
           shared_ptr<int64_t> costTime_ {};
           // The unique identifier of the step.
           shared_ptr<string> id_ {};
@@ -403,7 +399,7 @@ namespace Models
           Darabonba::Json result_ {};
           // The number of retries.
           shared_ptr<int64_t> retryCount_ {};
-          // The content displayed on the frontend.
+          // The frontend display content.
           shared_ptr<string> uiContent_ {};
         };
 
@@ -464,9 +460,9 @@ namespace Models
 
 
     protected:
-      // The session context ID.
+      // The conversation context ID.
       shared_ptr<string> contextId_ {};
-      // Indicates whether this is a final event. A value of true indicates that the task has ended (completed or failed) and no more events will be pushed after this.
+      // Indicates whether this is a desired state event. A value of true indicates that the task has ended (completed or failed) and no more events will be pushed.
       shared_ptr<bool> final_ {};
       // The metadata object that contains step execution information.
       shared_ptr<TaskStatusUpdate::Metadata> metadata_ {};
@@ -538,6 +534,7 @@ namespace Models
             DARABONBA_ANY_TO_JSON(Data, data_);
             DARABONBA_PTR_TO_JSON(Filename, filename_);
             DARABONBA_PTR_TO_JSON(MediaType, mediaType_);
+            DARABONBA_PTR_TO_JSON(Metadata, metadata_);
             DARABONBA_PTR_TO_JSON(Raw, raw_);
             DARABONBA_PTR_TO_JSON(Text, text_);
             DARABONBA_PTR_TO_JSON(Url, url_);
@@ -546,6 +543,7 @@ namespace Models
             DARABONBA_ANY_FROM_JSON(Data, data_);
             DARABONBA_PTR_FROM_JSON(Filename, filename_);
             DARABONBA_PTR_FROM_JSON(MediaType, mediaType_);
+            DARABONBA_PTR_FROM_JSON(Metadata, metadata_);
             DARABONBA_PTR_FROM_JSON(Raw, raw_);
             DARABONBA_PTR_FROM_JSON(Text, text_);
             DARABONBA_PTR_FROM_JSON(Url, url_);
@@ -561,8 +559,41 @@ namespace Models
           };
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          class Metadata : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const Metadata& obj) { 
+              DARABONBA_PTR_TO_JSON(Thought, thought_);
+            };
+            friend void from_json(const Darabonba::Json& j, Metadata& obj) { 
+              DARABONBA_PTR_FROM_JSON(Thought, thought_);
+            };
+            Metadata() = default ;
+            Metadata(const Metadata &) = default ;
+            Metadata(Metadata &&) = default ;
+            Metadata(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~Metadata() = default ;
+            Metadata& operator=(const Metadata &) = default ;
+            Metadata& operator=(Metadata &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            virtual bool empty() const override { return this->thought_ == nullptr; };
+            // thought Field Functions 
+            bool hasThought() const { return this->thought_ != nullptr;};
+            void deleteThought() { this->thought_ = nullptr;};
+            inline bool getThought() const { DARABONBA_PTR_GET_DEFAULT(thought_, false) };
+            inline Metadata& setThought(bool thought) { DARABONBA_PTR_SET_VALUE(thought_, thought) };
+
+
+          protected:
+            // Indicates whether the content is a thinking process.
+            shared_ptr<bool> thought_ {};
+          };
+
           virtual bool empty() const override { return this->data_ == nullptr
-        && this->filename_ == nullptr && this->mediaType_ == nullptr && this->raw_ == nullptr && this->text_ == nullptr && this->url_ == nullptr; };
+        && this->filename_ == nullptr && this->mediaType_ == nullptr && this->metadata_ == nullptr && this->raw_ == nullptr && this->text_ == nullptr
+        && this->url_ == nullptr; };
           // data Field Functions 
           bool hasData() const { return this->data_ != nullptr;};
           void deleteData() { this->data_ = nullptr;};
@@ -584,6 +615,15 @@ namespace Models
           void deleteMediaType() { this->mediaType_ = nullptr;};
           inline string getMediaType() const { DARABONBA_PTR_GET_DEFAULT(mediaType_, "") };
           inline Parts& setMediaType(string mediaType) { DARABONBA_PTR_SET_VALUE(mediaType_, mediaType) };
+
+
+          // metadata Field Functions 
+          bool hasMetadata() const { return this->metadata_ != nullptr;};
+          void deleteMetadata() { this->metadata_ = nullptr;};
+          inline const Parts::Metadata & getMetadata() const { DARABONBA_PTR_GET_CONST(metadata_, Parts::Metadata) };
+          inline Parts::Metadata getMetadata() { DARABONBA_PTR_GET(metadata_, Parts::Metadata) };
+          inline Parts& setMetadata(const Parts::Metadata & metadata) { DARABONBA_PTR_SET_VALUE(metadata_, metadata) };
+          inline Parts& setMetadata(Parts::Metadata && metadata) { DARABONBA_PTR_SET_RVALUE(metadata_, metadata) };
 
 
           // raw Field Functions 
@@ -614,6 +654,8 @@ namespace Models
           shared_ptr<string> filename_ {};
           // Reserved field. This parameter is not returned by the current operation.
           shared_ptr<string> mediaType_ {};
+          // Metadata
+          shared_ptr<Parts::Metadata> metadata_ {};
           // Reserved field. This parameter is not returned by the current operation.
           shared_ptr<string> raw_ {};
           // The report text fragment.
@@ -727,11 +769,11 @@ namespace Models
 
 
     protected:
-      // Indicates whether the content is appended. A value of `true` indicates that the current Text is appended to the end of the existing report content. A value of `false` indicates that the existing content is overwritten.
+      // Specifies whether the content is appended. A value of `true` indicates that the Text in this update is appended to the end of the existing report content. A value of `false` indicates that the existing content is overwritten.
       shared_ptr<bool> append_ {};
       // The artifact object.
       shared_ptr<TaskArtifactUpdate::Artifact> artifact_ {};
-      // The session context ID.
+      // The conversation context ID.
       shared_ptr<string> contextId_ {};
       // Indicates whether this is the last chunk. A value of `true` indicates that the report content has been fully pushed and no more events will follow.
       shared_ptr<bool> lastChunk_ {};
@@ -964,12 +1006,12 @@ namespace Models
 
 
       protected:
-        // The message object defined by the A2A protocol. It contains the sender role, one or more content parts, and optional session and task context. When returned as a top-level field, it indicates a direct reply from the agent and is mutually exclusive with Task, TaskStatusUpdate, and TaskArtifactUpdate. The stream closes immediately after this message is returned. When returned as Status.Message, it represents a descriptive message associated with the task status. This API does not currently return a top-level Message. This field is reserved for protocol compatibility only.
+        // The message object defined by the A2A protocol. It contains the sender role, one or more content parts, and optional session and task context. When returned as a top-level field, it indicates a direct reply from the agent and is mutually exclusive with Task, TaskStatusUpdate, and TaskArtifactUpdate. The stream closes immediately after this field is returned. When returned as Status.Message, it represents a descriptive message associated with the task status. This operation currently does not return a top-level Message. This field is reserved for protocol compatibility only.
         shared_ptr<Status::Message> message_ {};
-        // The task state. Valid values:
-        // - TASK_STATE_SUBMITTED: The task has been submitted.
+        // The task status. Valid values:
+        // - TASK_STATE_SUBMITTED: The task is submitted.
         // - TASK_STATE_WORKING: The task is being executed.
-        // - TASK_STATE_COMPLETED: The task has been completed.
+        // - TASK_STATE_COMPLETED: The task is completed.
         // - TASK_STATE_FAILED: The task has failed.
         shared_ptr<string> state_ {};
         // The status timestamp in ISO 8601 format.
@@ -1167,7 +1209,7 @@ namespace Models
 
 
       protected:
-        // The session context ID.
+        // The conversation context ID.
         shared_ptr<string> contextId_ {};
         // Reserved field. This parameter is not returned by the current operation.
         shared_ptr<vector<string>> extensions_ {};
@@ -1424,13 +1466,13 @@ namespace Models
     protected:
       // The list of task artifacts.
       shared_ptr<vector<Task::Artifacts>> artifacts_ {};
-      // The session context ID. Used to maintain context continuity in multi-turn conversations.
+      // The conversation context ID. This ID is used to maintain context continuity across multi-turn conversations.
       shared_ptr<string> contextId_ {};
       // The list of historical messages.
       shared_ptr<vector<Task::History>> history_ {};
       // The task ID.
       shared_ptr<string> id_ {};
-      // The extended metadata, used to pass additional context information.
+      // The extended metadata used to pass additional context information.
       Darabonba::Json metadata_ {};
       // The task status object.
       shared_ptr<Task::Status> status_ {};
@@ -1627,7 +1669,7 @@ namespace Models
 
 
     protected:
-      // The session context ID.
+      // The conversation context ID.
       shared_ptr<string> contextId_ {};
       // Reserved field. This parameter is not returned by the current operation.
       shared_ptr<vector<string>> extensions_ {};
@@ -1641,7 +1683,7 @@ namespace Models
       shared_ptr<vector<string>> referenceTaskIds_ {};
       // The message role.
       shared_ptr<string> role_ {};
-      // Reserved field. A directly returned Message does not create a task, so this field is empty. This API does not currently return a top-level Message.
+      // Reserved field. A directly returned Message does not create a task, so this field is empty. This operation currently does not return a top-level Message.
       shared_ptr<string> taskId_ {};
     };
 
@@ -1691,7 +1733,7 @@ namespace Models
 
 
   protected:
-    // This field is mutually exclusive with Task, TaskStatusUpdate, and TaskArtifactUpdate. When this field is returned, no task is created, and the stream closes after sending one Message. This API does not currently return this type. This field is reserved for protocol compatibility only.
+    // This field is mutually exclusive with Task, TaskStatusUpdate, and TaskArtifactUpdate. When this field is returned, no task is created, and the stream closes after sending one Message. This field is currently not returned by this operation and is reserved for protocol compatibility.
     shared_ptr<SendNapalStreamMessageResponseBody::Message> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -19,15 +19,18 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Protocol, protocol_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
+      DARABONBA_PTR_TO_JSON(SourceAliUid, sourceAliUid_);
       DARABONBA_PTR_TO_JSON(SourceId, sourceId_);
       DARABONBA_PTR_TO_JSON(SourceIpAddress, sourceIpAddress_);
       DARABONBA_PTR_TO_JSON(SourcePort, sourcePort_);
       DARABONBA_PTR_TO_JSON(SourceType, sourceType_);
       DARABONBA_PTR_TO_JSON(Tag, tag_);
+      DARABONBA_PTR_TO_JSON(TargetAliUid, targetAliUid_);
       DARABONBA_PTR_TO_JSON(TargetId, targetId_);
       DARABONBA_PTR_TO_JSON(TargetIpAddress, targetIpAddress_);
       DARABONBA_PTR_TO_JSON(TargetPort, targetPort_);
       DARABONBA_PTR_TO_JSON(TargetType, targetType_);
+      DARABONBA_PTR_TO_JSON(UseMultiAccount, useMultiAccount_);
     };
     friend void from_json(const Darabonba::Json& j, CreateNetworkPathRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(NetworkPathDescription, networkPathDescription_);
@@ -35,15 +38,18 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Protocol, protocol_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
+      DARABONBA_PTR_FROM_JSON(SourceAliUid, sourceAliUid_);
       DARABONBA_PTR_FROM_JSON(SourceId, sourceId_);
       DARABONBA_PTR_FROM_JSON(SourceIpAddress, sourceIpAddress_);
       DARABONBA_PTR_FROM_JSON(SourcePort, sourcePort_);
       DARABONBA_PTR_FROM_JSON(SourceType, sourceType_);
       DARABONBA_PTR_FROM_JSON(Tag, tag_);
+      DARABONBA_PTR_FROM_JSON(TargetAliUid, targetAliUid_);
       DARABONBA_PTR_FROM_JSON(TargetId, targetId_);
       DARABONBA_PTR_FROM_JSON(TargetIpAddress, targetIpAddress_);
       DARABONBA_PTR_FROM_JSON(TargetPort, targetPort_);
       DARABONBA_PTR_FROM_JSON(TargetType, targetType_);
+      DARABONBA_PTR_FROM_JSON(UseMultiAccount, useMultiAccount_);
     };
     CreateNetworkPathRequest() = default ;
     CreateNetworkPathRequest(const CreateNetworkPathRequest &) = default ;
@@ -94,20 +100,21 @@ namespace Models
 
 
     protected:
-      // The key of tag N to add to the resource. The tag key can be up to 128 characters in length and cannot contain `http://` or `https://`. The tag key cannot start with `acs:` or `aliyun`.
+      // The tag key. The key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
       // 
-      // You can add up to 20 tags in each call.
+      // You can add up to 20 tags in a single call.
       shared_ptr<string> key_ {};
-      // The value of tag N to add to the resource. You can specify up to 20 tag values. The tag value can be an empty string.
+      // The tag value. You can specify up to 20 tag values. The value can be an empty string.
       // 
-      // The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`. The tag value cannot start with `aliyun` or `acs:`.
+      // The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
     };
 
     virtual bool empty() const override { return this->networkPathDescription_ == nullptr
-        && this->networkPathName_ == nullptr && this->protocol_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->sourceId_ == nullptr
-        && this->sourceIpAddress_ == nullptr && this->sourcePort_ == nullptr && this->sourceType_ == nullptr && this->tag_ == nullptr && this->targetId_ == nullptr
-        && this->targetIpAddress_ == nullptr && this->targetPort_ == nullptr && this->targetType_ == nullptr; };
+        && this->networkPathName_ == nullptr && this->protocol_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->sourceAliUid_ == nullptr
+        && this->sourceId_ == nullptr && this->sourceIpAddress_ == nullptr && this->sourcePort_ == nullptr && this->sourceType_ == nullptr && this->tag_ == nullptr
+        && this->targetAliUid_ == nullptr && this->targetId_ == nullptr && this->targetIpAddress_ == nullptr && this->targetPort_ == nullptr && this->targetType_ == nullptr
+        && this->useMultiAccount_ == nullptr; };
     // networkPathDescription Field Functions 
     bool hasNetworkPathDescription() const { return this->networkPathDescription_ != nullptr;};
     void deleteNetworkPathDescription() { this->networkPathDescription_ = nullptr;};
@@ -141,6 +148,13 @@ namespace Models
     void deleteResourceGroupId() { this->resourceGroupId_ = nullptr;};
     inline string getResourceGroupId() const { DARABONBA_PTR_GET_DEFAULT(resourceGroupId_, "") };
     inline CreateNetworkPathRequest& setResourceGroupId(string resourceGroupId) { DARABONBA_PTR_SET_VALUE(resourceGroupId_, resourceGroupId) };
+
+
+    // sourceAliUid Field Functions 
+    bool hasSourceAliUid() const { return this->sourceAliUid_ != nullptr;};
+    void deleteSourceAliUid() { this->sourceAliUid_ = nullptr;};
+    inline int64_t getSourceAliUid() const { DARABONBA_PTR_GET_DEFAULT(sourceAliUid_, 0L) };
+    inline CreateNetworkPathRequest& setSourceAliUid(int64_t sourceAliUid) { DARABONBA_PTR_SET_VALUE(sourceAliUid_, sourceAliUid) };
 
 
     // sourceId Field Functions 
@@ -180,6 +194,13 @@ namespace Models
     inline CreateNetworkPathRequest& setTag(vector<CreateNetworkPathRequest::Tag> && tag) { DARABONBA_PTR_SET_RVALUE(tag_, tag) };
 
 
+    // targetAliUid Field Functions 
+    bool hasTargetAliUid() const { return this->targetAliUid_ != nullptr;};
+    void deleteTargetAliUid() { this->targetAliUid_ = nullptr;};
+    inline int64_t getTargetAliUid() const { DARABONBA_PTR_GET_DEFAULT(targetAliUid_, 0L) };
+    inline CreateNetworkPathRequest& setTargetAliUid(int64_t targetAliUid) { DARABONBA_PTR_SET_VALUE(targetAliUid_, targetAliUid) };
+
+
     // targetId Field Functions 
     bool hasTargetId() const { return this->targetId_ != nullptr;};
     void deleteTargetId() { this->targetId_ = nullptr;};
@@ -208,25 +229,33 @@ namespace Models
     inline CreateNetworkPathRequest& setTargetType(string targetType) { DARABONBA_PTR_SET_VALUE(targetType_, targetType) };
 
 
+    // useMultiAccount Field Functions 
+    bool hasUseMultiAccount() const { return this->useMultiAccount_ != nullptr;};
+    void deleteUseMultiAccount() { this->useMultiAccount_ = nullptr;};
+    inline bool getUseMultiAccount() const { DARABONBA_PTR_GET_DEFAULT(useMultiAccount_, false) };
+    inline CreateNetworkPathRequest& setUseMultiAccount(bool useMultiAccount) { DARABONBA_PTR_SET_VALUE(useMultiAccount_, useMultiAccount) };
+
+
   protected:
     // The description of the network path.
     shared_ptr<string> networkPathDescription_ {};
-    // The name of the network path.
+    // The name of the path.
     // 
     // This parameter is required.
     shared_ptr<string> networkPathName_ {};
     // The protocol type. Valid values:
+    // - **tcp**: Transmission Control Protocol (TCP).
+    // - **udp**: User Datagram Protocol (UDP).
+    // - **icmp**: Internet Control Message Protocol (ICMP).
     // 
-    // - **tcp**: Transmission Control Protocol (TCP)
-    // 
-    // - **udp**: User Datagram Protocol (UDP)
-    // 
-    // - **icmp**: Internet Control Message Protocol (ICMP)
+    // > You must specify the Protocol parameter when you call this operation.
     shared_ptr<string> protocol_ {};
-    // The region ID of the network path that you want to create.
+    // The ID of the region where the network analysis path is created.
     shared_ptr<string> regionId_ {};
-    // The resource group ID.
+    // The resource group to which the path belongs.
     shared_ptr<string> resourceGroupId_ {};
+    // The UID of the Alibaba Cloud account to which the source resource belongs. This parameter takes effect only when the multi-account mode is enabled. If you do not specify this parameter, the UID of the caller\"s Alibaba Cloud account is used.
+    shared_ptr<int64_t> sourceAliUid_ {};
     // The ID of the source resource.
     // 
     // This parameter is required.
@@ -236,41 +265,37 @@ namespace Models
     // The source port.
     shared_ptr<int32_t> sourcePort_ {};
     // The type of the source resource. Valid values:
-    // 
-    // - **ecs**: the Elastic Compute Service (ECS) instance
-    // 
-    // - **internetIp**: the public IP address
-    // 
-    // - **vsw**: the vSwitch
-    // 
-    // - **vpn**: the VPN gateway
-    // 
-    // - **vbr**: the virtual border router (VBR)
+    // - **ecs**: Elastic Compute Service (ECS) instance.
+    // - **internetIp**: public IP address.
+    // - **vsw**: vSwitch.
+    // - **vpn**: VPN gateway.
+    // - **vbr**: Virtual Border Router (VBR).
     // 
     // This parameter is required.
     shared_ptr<string> sourceType_ {};
-    // The tags to add to the resource.
+    // The list of tags.
     shared_ptr<vector<CreateNetworkPathRequest::Tag>> tag_ {};
+    // The UID of the Alibaba Cloud account to which the destination resource belongs. This parameter takes effect only when the multi-account mode is enabled. If you do not specify this parameter, the UID of the caller\"s Alibaba Cloud account is used.
+    shared_ptr<int64_t> targetAliUid_ {};
     // The ID of the destination resource.
+    // > You must specify the TargetId parameter when you call this operation.
     shared_ptr<string> targetId_ {};
     // The destination IP address.
     shared_ptr<string> targetIpAddress_ {};
     // The destination port.
     shared_ptr<int32_t> targetPort_ {};
     // The type of the destination resource. Valid values:
+    // - **ecs**: Elastic Compute Service (ECS) instance. 
+    // - **internetIp**: public IP address.
+    // - **vsw**: vSwitch.
+    // - **vpn**: VPN gateway.
+    // - **vbr**: Virtual Border Router (VBR).
+    // - **clb**: Classic Load Balancer (CLB) instance.
     // 
-    // - **ecs**: the ECS instance
-    // 
-    // - **internetIp**: the public IP address
-    // 
-    // - **vsw**: the vSwitch
-    // 
-    // - **vpn**: the VPN gateway
-    // 
-    // - **vbr**: the VBR
-    // 
-    // - **clb**: the Classic Load Balancer (CLB) instance
+    // > You must specify the TargetType parameter when you call this operation.
     shared_ptr<string> targetType_ {};
+    // Specifies whether to use the multi-account mode. If you set this parameter to true, the management account of the resource directory or the delegated administrator of Network Intelligence Service (NIS) can specify the source and destination accounts within its management scope. Default value: false.
+    shared_ptr<bool> useMultiAccount_ {};
   };
 
   } // namespace Models

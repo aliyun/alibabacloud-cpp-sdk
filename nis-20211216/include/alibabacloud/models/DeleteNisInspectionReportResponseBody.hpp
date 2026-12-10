@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The result of the deletion.
+    // The deletion result.
     shared_ptr<bool> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

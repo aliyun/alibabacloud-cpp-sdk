@@ -130,7 +130,7 @@ namespace Models
 
 
   protected:
-    // The ID of the task for analyzing network reachability that you initiated.
+    // The ID of the initiated network reachability analysis task.
     shared_ptr<string> networkReachableAnalysisId_ {};
     // The protocol type.
     shared_ptr<string> protocol_ {};
@@ -142,7 +142,7 @@ namespace Models
     shared_ptr<string> sourceIpAddress_ {};
     // The source port.
     shared_ptr<string> sourcePort_ {};
-    // The type of the source resource.
+    // The source resource type.
     shared_ptr<string> sourceType_ {};
     // The ID of the destination resource.
     shared_ptr<string> targetId_ {};
@@ -150,7 +150,7 @@ namespace Models
     shared_ptr<string> targetIpAddress_ {};
     // The destination port.
     shared_ptr<string> targetPort_ {};
-    // The type of the destination resource.
+    // The destination resource type.
     shared_ptr<string> targetType_ {};
   };
 

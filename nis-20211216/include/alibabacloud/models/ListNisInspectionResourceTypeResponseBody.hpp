@@ -83,9 +83,9 @@ namespace Models
 
 
   protected:
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The resource types for inspection.
+    // The inspection resource types.
     shared_ptr<vector<ListNisInspectionResourceTypeResponseBody::ResourceTypeList>> resourceTypeList_ {};
   };
 

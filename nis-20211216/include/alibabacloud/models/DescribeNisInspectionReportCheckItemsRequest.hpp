@@ -105,15 +105,15 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> inspectionReportId_ {};
-    // The language of the content. Valid values: zh-CN and en-US.
+    // The language. Valid values: zh-CN and en-US.
     shared_ptr<string> language_ {};
-    // The maximum number of entries to return on each page. Maximum value: 100. Default value: 20.
+    // The maximum number of entries per page for a paged query. Maximum value: 100. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token that is used in the next request to retrieve a new page of results. Set this parameter to the NextToken value returned from the previous call.
+    // The query token. The value is the NextToken parameter value returned by the previous API call.
     shared_ptr<string> nextToken_ {};
     // The resource type.
     shared_ptr<vector<string>> resourceType_ {};
-    // A collection of risk levels.
+    // The risk levels.
     shared_ptr<vector<string>> riskLevel_ {};
   };
 

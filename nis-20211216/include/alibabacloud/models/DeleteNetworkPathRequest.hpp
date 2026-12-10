@@ -51,11 +51,11 @@ namespace Models
 
 
   protected:
-    // The IDs of network paths.
+    // The collection of network analysis paths.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> networkPathIds_ {};
-    // The region ID of the network path that you want to delete.
+    // The region ID of the network analysis path to delete.
     shared_ptr<string> regionId_ {};
   };
 

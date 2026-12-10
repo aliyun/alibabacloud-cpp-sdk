@@ -79,13 +79,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> inspectionReportId_ {};
-    // The language to use.
+    // The language.
     shared_ptr<string> language_ {};
-    // The maximum number of entries to return on each page. Maximum value: 100. Default value: 20.
+    // The maximum number of entries per page for a paged query. Maximum value: 100. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that is used to query the next page of results. Set this parameter to the NextToken value returned from the last API call.
+    // The query token. The value is the NextToken parameter value returned by the previous API call.
     shared_ptr<string> nextToken_ {};
-    // The recommendation code for the abnormal item.
+    // The exception recommendation code.
     // 
     // This parameter is required.
     shared_ptr<string> recommendationCode_ {};

@@ -112,33 +112,27 @@ namespace Models
 
 
   protected:
-    // The unique ID (UID) of the Alibaba Cloud account.
+    // The user UID.
     shared_ptr<int64_t> aliUid_ {};
-    // The time when the network path was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+    // The creation time in ISO 8601 format (UTC).
     shared_ptr<string> createTime_ {};
-    // The network path ID.
+    // The path ID of the created network instance.
     shared_ptr<string> networkPathId_ {};
-    // The parameters of the network path.
+    // The detailed parameters of the network path.
     shared_ptr<string> networkPathParameter_ {};
-    // The ID of the task for analyzing network reachability.
+    // The ID of the network reachability analysis task.
     shared_ptr<string> networkReachableAnalysisId_ {};
-    // The result of network reachability analysis, which includes the network topology, error codes of network unreachability, and rules of network unreachability.
+    // The network reachability analysis result, including the network path topology, network unreachable error codes, and network unreachable rules.
     shared_ptr<string> networkReachableAnalysisResult_ {};
-    // The state of the task for analyzing network reachability. Valid values:
-    // 
-    // - **init**: The task is in progress.
-    // 
-    // - **finish**: The task is complete.
-    // 
-    // - **error**: An analysis error occurred.
-    // 
-    // - **timeout**: The task timed out.
+    // The status of the network reachability analysis task. Valid values:
+    // - **init**: initializing.
+    // - **finish**: complete.
+    // - **error**: analysis error.
+    // - **timeout**: timed out.
     shared_ptr<string> networkReachableAnalysisStatus_ {};
     // Indicates whether the network path is reachable. Valid values:
-    // 
-    // - **true**: The network path is reachable.
-    // 
-    // - **false**: The network path is unreachable.
+    // - **true**: reachable.
+    // - **false**: not reachable.
     shared_ptr<bool> reachable_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

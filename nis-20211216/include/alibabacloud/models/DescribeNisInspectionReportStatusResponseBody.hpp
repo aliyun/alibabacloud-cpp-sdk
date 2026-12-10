@@ -103,9 +103,9 @@ namespace Models
 
 
   protected:
-    // The end time.
+    // The end time in the yyyy-MM-ddTHH:mm:ssZ format, which follows the ISO 8601 standard in UTC.
     shared_ptr<string> endTime_ {};
-    // The type of inspection plan used for the task.
+    // The category of the inspection plan used by the inspection task.
     shared_ptr<string> inspectionProject_ {};
     // The ID of the inspection report.
     shared_ptr<string> inspectionReportId_ {};
@@ -113,9 +113,9 @@ namespace Models
     shared_ptr<string> inspectionTaskId_ {};
     // The name of the inspection task.
     shared_ptr<string> inspectionTaskName_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The start time.
+    // The start time in the yyyy-MM-ddTHH:mm:ssZ format, which follows the ISO 8601 standard in UTC.
     shared_ptr<string> startTime_ {};
     // The status of the inspection report.
     shared_ptr<string> status_ {};

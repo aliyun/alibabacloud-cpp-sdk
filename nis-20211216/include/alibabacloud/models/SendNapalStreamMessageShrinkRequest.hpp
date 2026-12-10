@@ -59,7 +59,7 @@ namespace Models
   protected:
     // The request configuration object.
     shared_ptr<string> configurationShrink_ {};
-    // The message object that contains user input and session context information.
+    // The message body object that contains user input and conversation context information.
     shared_ptr<string> messageShrink_ {};
     // The additional request information.
     shared_ptr<string> metadataShrink_ {};
