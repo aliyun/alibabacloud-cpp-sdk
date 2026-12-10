@@ -88,9 +88,9 @@ namespace Models
     shared_ptr<string> instanceId_ {};
     // The node ID.
     // 
-    // > For an ApsaraDB RDS for MySQL Cluster Edition instance or a PolarDB for MySQL cluster, you must specify the node ID.
+    // > For an ApsaraDB RDS for MySQL Cluster Edition instance or a PolarDB for MySQL cluster, the node ID is required.
     shared_ptr<string> nodeId_ {};
-    // The SQL ID.
+    // The SQL statement ID.
     shared_ptr<string> sqlId_ {};
     // The start time of the query. The time is a UNIX timestamp in milliseconds.
     // 

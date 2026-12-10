@@ -582,7 +582,7 @@ namespace Models
       shared_ptr<Data::List> list_ {};
       // The page number.
       shared_ptr<int32_t> pageNo_ {};
-      // The maximum number of records per page.
+      // The maximum number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of results.
       shared_ptr<int64_t> total_ {};
@@ -630,17 +630,17 @@ namespace Models
   protected:
     // The returned status code.
     shared_ptr<string> code_ {};
-    // The detailed information list, including the total number of entries and error codes.
+    // The list of detailed information, including the total number of entries and error codes.
     shared_ptr<DescribeCloudBenchTasksResponseBody::Data> data_ {};
     // The returned message.
     // >If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful. Valid values:
+    // Indicates whether the request was successful. Valid values:
     // 
-    // - **true**: The request is successful.
-    // - **false**: The request fails.
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<string> success_ {};
   };
 

@@ -358,7 +358,7 @@ namespace Models
       shared_ptr<int32_t> createTmpTables_ {};
       // The database name.
       shared_ptr<string> db_ {};
-      // The end event ID. This parameter is NULL by default when the event starts and is updated to the current event ID of the thread when the event ends.
+      // The end event ID. This parameter defaults to NULL at the start of an event and is updated to the current event ID of the thread at the end of the event.
       shared_ptr<int32_t> endEventId_ {};
       // The number of errors in the SQL statement.
       shared_ptr<int32_t> errors_ {};
@@ -395,20 +395,20 @@ namespace Models
       // The number of rows returned by the SQL statement.
       shared_ptr<int32_t> rowsSent_ {};
       // The number of joins that perform table scans without using indexes.
-      // >Notice: This parameter counts the joins that do not use indexes during a join query. If the value is not 0, check the table indexes.
+      // >Notice: This parameter counts the number of joins that do not use indexes. If the value is not 0, carefully check the table indexes.
       shared_ptr<int32_t> selectFullJoin_ {};
       // The number of joins that use a range search on a reference table.
       shared_ptr<int32_t> selectFullRangeJoin_ {};
       // The number of joins that use a range on the first table.
       shared_ptr<int32_t> selectRange_ {};
       // The number of joins without keys that check for key usage after each row.
-      // >Notice: This parameter counts the joins that do not use indexes during a join query. If the value is not 0, check the table indexes.
+      // >Notice: This parameter counts the number of joins that do not use indexes. If the value is not 0, carefully check the table indexes.
       shared_ptr<int32_t> selectRangeCheck_ {};
       // The number of scans.
       shared_ptr<int32_t> selectScan_ {};
       // The number of merge passes that the sort algorithm must perform.
       shared_ptr<int32_t> sortMergePasses_ {};
-      // The number of sorts that use a range.
+      // The number of sorts performed using a range.
       shared_ptr<int32_t> sortRange_ {};
       // The number of sorted rows.
       shared_ptr<int32_t> sortRows_ {};
@@ -416,7 +416,7 @@ namespace Models
       shared_ptr<int32_t> sortScan_ {};
       // The SQL sample.
       shared_ptr<string> sql_ {};
-      // The SQL ID.
+      // The SQL statement ID.
       shared_ptr<string> sqlId_ {};
       // The thread ID.
       shared_ptr<int32_t> threadId_ {};
@@ -468,7 +468,7 @@ namespace Models
 
 
   protected:
-    // The returned status code.
+    // The status code returned.
     shared_ptr<int64_t> code_ {};
     // The returned SQL sample data.
     shared_ptr<vector<GetPfsSqlSampleResponseBody::Data>> data_ {};

@@ -80,7 +80,11 @@ namespace Models
 
 
     protected:
+      // The filter key, which must be the same as the returned field name.
+      // * For hotkey, exact match filtering is supported for tableName, rowKey, and operation, and integer range filtering is supported for qpsMin, qpsMax, throughputMin, throughputMax, rtMin, and rtMax.
+      // * For bigcall, exact match filtering is supported for tableName and method, and integer range filtering is supported for blocksReadMin and blocksReadMax.
       shared_ptr<string> key_ {};
+      // The filter value. Exact match filtering performs exact string matching. Range filtering requires integers, and the lower limit cannot be greater than the upper limit.
       shared_ptr<string> value_ {};
     };
 
@@ -139,15 +143,28 @@ namespace Models
 
 
   protected:
+    // The end time of the query. It is a UNIX timestamp in milliseconds. It must be at least 1 second later than StartTime, and the interval between it and StartTime cannot exceed 7 days.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> endTime_ {};
+    // The list of optional filter conditions. The key must be the same as the returned field name, and the value is the filter value. Keys irrelevant to the current type are ignored.
     shared_ptr<vector<DescribeTopKeysRequest::Filters>> filters_ {};
+    // The ID of the Lindorm instance.
+    // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
+    // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
+    // The number of entries to return on each page. Default value: 10. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
+    // The start time of the query. It is a UNIX timestamp in milliseconds. The earliest time can be traced back to 30 days before the current time.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> startTime_ {};
+    // The detail type. Valid values:
+    // * hotkey: hotkey details
+    // * bigcall: big call details
+    // 
     // This parameter is required.
     shared_ptr<string> type_ {};
   };

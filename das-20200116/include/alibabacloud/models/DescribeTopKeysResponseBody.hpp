@@ -211,19 +211,33 @@ namespace Models
 
 
       protected:
+        // The number of data blocks read by the big call detail.
         shared_ptr<int64_t> blocksRead_ {};
+        // The client address of the big call detail.
         shared_ptr<string> clientAddress_ {};
+        // The client version of the big call detail.
         shared_ptr<string> clientVersion_ {};
+        // The UTC time string of the time when the event occurred. The format follows RFC 3339, such as 2026-12-06T10:13:20Z.
         shared_ptr<string> executeTime_ {};
+        // The request method of the big call detail.
         shared_ptr<string> method_ {};
+        // The operation type of the hotkey detail.
         shared_ptr<string> operation_ {};
+        // The time when the event occurred. It is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> originTime_ {};
+        // The primary key-value information of the hotkey detail.
         shared_ptr<string> primaryKeys_ {};
+        // The number of accesses per second for the hotkey detail.
         shared_ptr<double> qps_ {};
+        // The request content of the big call detail.
         shared_ptr<string> request_ {};
+        // The row primary key value of the hotkey detail. This field is not returned for big call details.
         shared_ptr<string> rowKey_ {};
+        // The response time of the hotkey detail, in milliseconds.
         shared_ptr<double> rt_ {};
+        // The name of the data table, in the format of namespace.table.
         shared_ptr<string> tableName_ {};
+        // The throughput of the hotkey detail, in KB/s.
         shared_ptr<double> throughput_ {};
       };
 
@@ -260,9 +274,13 @@ namespace Models
 
 
     protected:
+      // The detail list, sorted in descending order of the time when the events occurred.
       shared_ptr<vector<Data::List>> list_ {};
+      // The current page number.
       shared_ptr<int32_t> pageNo_ {};
+      // The number of entries returned on each page.
       shared_ptr<int32_t> pageSize_ {};
+      // The total number of details that meet the filter conditions.
       shared_ptr<int32_t> total_ {};
     };
 
@@ -306,10 +324,15 @@ namespace Models
 
 
   protected:
+    // The response code.
     shared_ptr<string> code_ {};
+    // The TopKey detail query result, which includes the total number of entries, pagination information, and the detail list.
     shared_ptr<DescribeTopKeysResponseBody::Data> data_ {};
+    // The response message.
     shared_ptr<string> message_ {};
+    // The request ID, which is used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request is successful. The value is true if the request is successful.
     shared_ptr<string> success_ {};
   };
 

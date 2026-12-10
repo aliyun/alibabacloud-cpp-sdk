@@ -369,7 +369,7 @@ namespace Models
           protected:
             // The execution time. The time is in the UNIX timestamp format. Unit: milliseconds.
             shared_ptr<int64_t> timestamp_ {};
-            // The value of the filter key.
+            // The value of the filter parameter.
             Darabonba::Json value_ {};
           };
 
@@ -421,9 +421,10 @@ namespace Models
 
           protected:
             // The remarks.
-            // The remarks must be 1 to 300 characters in length.
+            // 
+            // The value must be 1 to 300 characters in length.
             shared_ptr<string> comments_ {};
-            // The SQL ID.
+            // The SQL statement ID.
             shared_ptr<string> sqlId_ {};
             // The comma-separated tags.
             shared_ptr<string> tags_ {};
@@ -703,7 +704,7 @@ namespace Models
             shared_ptr<vector<int64_t>> maxRowsExamined_ {};
             // The maximum number of returned rows.
             shared_ptr<vector<int64_t>> maxRowsSent_ {};
-            // The maximum RT. Unit: milliseconds.
+            // The maximum response time. Unit: milliseconds.
             shared_ptr<vector<double>> maxRt_ {};
             // The total number of scanned rows.
             // > Databases that support this field: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
@@ -1457,49 +1458,51 @@ namespace Models
         protected:
           // The database account.
           shared_ptr<string> accountName_ {};
-          // **[Deprecated]**
+          // The average CPU time, in milliseconds.
+          // > Supported only by ApsaraDB RDS for SQL Server instances.
           shared_ptr<double> avgCPUTime_ {};
           // The average CPU query time, in seconds.
           shared_ptr<double> avgCPUTimeSeconds_ {};
           // The average number of documents scanned.
-          // > This parameter is supported only by ApsaraDB for MongoDB instances.
+          // > Supported only by ApsaraDB for MongoDB instances.
           shared_ptr<double> avgDocExamined_ {};
           // The average number of pulled rows.
           shared_ptr<double> avgFrows_ {};
           // The average number of I/O writes.
-          // > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+          // > Supported only by ApsaraDB RDS for SQL Server instances.
           shared_ptr<double> avgIOWrites_ {};
           // The average number of index entries scanned.
-          // > This parameter is supported only by ApsaraDB for MongoDB instances.
+          // > Supported only by ApsaraDB for MongoDB instances.
           shared_ptr<double> avgKeysExamined_ {};
           // The average number of rows affected by the last statement.
-          // > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+          // > Supported only by ApsaraDB RDS for SQL Server instances.
           shared_ptr<double> avgLastRowsCountAffected_ {};
-          // **[Deprecated]**
+          // The average lock wait time, in milliseconds.
+          // > Supported only by MySQL and PostgreSQL editions.
           shared_ptr<double> avgLockTime_ {};
           // The average lock wait time. Unit: seconds.
           shared_ptr<double> avgLockTimeSeconds_ {};
           // The average number of logical reads.
-          // > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+          // > Supported only by ApsaraDB RDS for SQL Server instances.
           shared_ptr<double> avgLogicalIOReads_ {};
           // The average number of physical reads.
-          // > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+          // > Supported only by ApsaraDB RDS for SQL Server instances.
           shared_ptr<double> avgPhysicalIOReads_ {};
-          // **[Deprecated]**
+          // The average query time. Unit: milliseconds.
           shared_ptr<double> avgQueryTime_ {};
           // The average query duration, in seconds.
           shared_ptr<double> avgQueryTimeSeconds_ {};
-          // The average size of the request, in bytes (valid only for Redis).
+          // The average size of the request, in bytes. This parameter is valid only for Redis.
           shared_ptr<double> avgRequestSize_ {};
-          // The average response size, in bytes (valid only for Redis).
+          // The average response size, in bytes. This parameter is valid only for Redis.
           shared_ptr<double> avgResponseSize_ {};
           // The average number of returned rows.
-          // > This parameter is supported only by ApsaraDB for MongoDB instances.
+          // > Supported only by ApsaraDB for MongoDB instances.
           shared_ptr<double> avgReturnNum_ {};
           // The average number of rows.
           shared_ptr<double> avgRows_ {};
           // The average number of affected rows.
-          // > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+          // > Supported only by ApsaraDB RDS for SQL Server instances.
           shared_ptr<double> avgRowsCountAffected_ {};
           // The average number of scanned rows.
           shared_ptr<double> avgRowsExamined_ {};
@@ -1509,17 +1512,19 @@ namespace Models
           shared_ptr<double> avgRt_ {};
           // The average number of requests.
           shared_ptr<double> avgScnt_ {};
-          // **[Deprecated]**
+          // The CPU time, in milliseconds.
+          // > Supported only by ApsaraDB RDS for SQL Server instances.
           shared_ptr<double> CPUTime_ {};
           // The CPU query time, in seconds.
-          // > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+          // 
+          // > Supported only by ApsaraDB RDS for SQL Server instances.
           shared_ptr<double> CPUTimeSeconds_ {};
-          // The client IP address in the query.
+          // The IP address of the client in the query.
           shared_ptr<string> clientIp_ {};
-          // The executed command (valid only for Redis).
+          // The executed command. This parameter is valid only for Redis.
           shared_ptr<string> cmd_ {};
           // The slow query statement.
-          // > This parameter is supported only by ApsaraDB for Tair (Redis OSS-Compatible) database instances.
+          // > Supported only by ApsaraDB for Tair (Redis OSS-compatible) database instances.
           shared_ptr<string> command_ {};
           // The number of elements in the key.
           shared_ptr<int64_t> count_ {};
@@ -1529,89 +1534,91 @@ namespace Models
           shared_ptr<string> DBName_ {};
           // The database name.
           shared_ptr<string> database_ {};
-          // The database ID (valid only for Redis).
+          // The database ID. This parameter is valid only for Redis.
           shared_ptr<string> dbId_ {};
           // The instance ID.
           shared_ptr<string> dbInstanceName_ {};
           // The number of documents scanned.
-          // > This parameter is supported only by ApsaraDB for MongoDB instances.
+          // > Supported only by ApsaraDB for MongoDB instances.
           shared_ptr<int64_t> docExamined_ {};
-          // The number of documents scanned when the MongoDB operation is executed.
+          // The number of documents scanned when the MongoDB operation was executed.
           shared_ptr<int64_t> docsExamined_ {};
-          // The number of rows pulled by the compute node (CN) of the PolarDB-X 2.0 instance.
+          // The number of rows pulled by the compute node (CN) of the PolarDB-X 2.0 database.
           // 
-          // > This parameter is supported only by ApsaraDB for PolarDB-X 2.0 database instances.
+          // > Supported only by ApsaraDB for PolarDB-X 2.0 instances.
           shared_ptr<int64_t> frows_ {};
-          // The trend chart data.
+          // The trend chart data. This parameter is assigned a value only when `doFillTrend=true` is explicitly passed in the filters. This parameter is not recommended.
           shared_ptr<Logs::Histogram> histogram_ {};
           // The IP address of the client.
           shared_ptr<string> hostAddress_ {};
           // The ID of the host instance.
-          // > This parameter is supported only by ApsaraDB for MongoDB instances.
+          // > Supported only by ApsaraDB for MongoDB instances.
           shared_ptr<string> hostInsId_ {};
           // The number of I/O writes.
-          // > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+          // > Supported only by ApsaraDB RDS for SQL Server instances.
           shared_ptr<int64_t> IOWrites_ {};
           // The name of the shard.
           shared_ptr<string> insName_ {};
-          // The role of the instance.
-          // > This parameter is supported only by ApsaraDB for MongoDB instances.
+          // The instance role.
+          // > Supported only by ApsaraDB for MongoDB instances.
           shared_ptr<string> insRole_ {};
           // The number of index entries scanned in MongoDB.
           shared_ptr<int64_t> keysExamined_ {};
           // The number of rows affected by the last statement.
-          // > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+          // > Supported only by ApsaraDB RDS for SQL Server instances.
           shared_ptr<int64_t> lastRowsCountAffected_ {};
-          // **[Deprecated]**
+          // The lock wait time, in milliseconds.
+          // > Supported only by MySQL and PostgreSQL editions.
           shared_ptr<double> lockTime_ {};
           // The lock wait time, in seconds.
           shared_ptr<double> lockTimeSeconds_ {};
           // The number of logical reads.
-          // > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+          // > Supported only by ApsaraDB RDS for SQL Server instances.
           shared_ptr<int64_t> logicalIOReads_ {};
-          // **[Deprecated]**
+          // The maximum CPU time, in milliseconds.
+          // > Supported only by ApsaraDB RDS for SQL Server instances.
           shared_ptr<double> maxCPUTime_ {};
           // The maximum CPU query time, in seconds.
           shared_ptr<double> maxCPUTimeSeconds_ {};
           // The maximum number of documents scanned.
-          // > This parameter is supported only by ApsaraDB for MongoDB instances.
+          // > Supported only by ApsaraDB for MongoDB instances.
           shared_ptr<int64_t> maxDocExamined_ {};
           // The maximum number of pulled rows.
           shared_ptr<int64_t> maxFrows_ {};
           // The maximum number of I/O writes.
-          // > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+          // > Supported only by ApsaraDB RDS for SQL Server instances.
           shared_ptr<int64_t> maxIOWrites_ {};
           // The maximum number of index entries scanned.
-          // > This parameter is supported only by ApsaraDB for MongoDB instances.
+          // > Supported only by ApsaraDB for MongoDB instances.
           shared_ptr<int64_t> maxKeysExamined_ {};
           // The maximum number of rows affected by the last statement.
-          // > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+          // > Supported only by ApsaraDB RDS for SQL Server instances.
           shared_ptr<int64_t> maxLastRowsCountAffected_ {};
-          // **[Deprecated]**
+          // The maximum lock wait time. Unit: milliseconds.
           shared_ptr<double> maxLockTime_ {};
           // The maximum lock wait time. Unit: seconds.
           shared_ptr<double> maxLockTimeSeconds_ {};
           // The maximum number of logical reads.
-          // > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+          // > Supported only by ApsaraDB RDS for SQL Server instances.
           shared_ptr<int64_t> maxLogicalIOReads_ {};
           // The maximum number of physical reads.
-          // > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+          // > Supported only by ApsaraDB RDS for SQL Server instances.
           shared_ptr<int64_t> maxPhysicalIOReads_ {};
-          // **[Deprecated]**
+          // The maximum query time. Unit: milliseconds.
           shared_ptr<double> maxQueryTime_ {};
           // The maximum query duration, in seconds.
           shared_ptr<double> maxQueryTimeSeconds_ {};
-          // The maximum size of the request, in bytes (valid only for Redis).
+          // The maximum size of the request, in bytes. This parameter is valid only for Redis.
           shared_ptr<double> maxRequestSize_ {};
-          // The maximum response size, in bytes (valid only for Redis).
+          // The maximum response size, in bytes. This parameter is valid only for Redis.
           shared_ptr<double> maxResponseSize_ {};
           // The maximum number of returned rows.
-          // > This parameter is supported only by ApsaraDB for MongoDB instances.
+          // > Supported only by ApsaraDB for MongoDB instances.
           shared_ptr<int64_t> maxReturnNum_ {};
           // The maximum number of rows.
           shared_ptr<int64_t> maxRows_ {};
           // The maximum number of affected rows.
-          // > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+          // > Supported only by ApsaraDB RDS for SQL Server instances.
           shared_ptr<int64_t> maxRowsCountAffected_ {};
           // The maximum number of scanned rows.
           shared_ptr<int64_t> maxRowsExamined_ {};
@@ -1622,43 +1629,43 @@ namespace Models
           // The maximum number of requests.
           shared_ptr<int64_t> maxScnt_ {};
           // The namespace.
-          // > This parameter is supported only by ApsaraDB for MongoDB instances.
+          // > Supported only by ApsaraDB for MongoDB instances.
           shared_ptr<string> namespace_ {};
           // The node type.
-          // > This field is currently supported by ApsaraDB for MongoDB and Tair (Redis OSS-Compatible).
+          // > Databases that support this field: ApsaraDB for MongoDB and Tair (Redis OSS-compatible).
           shared_ptr<string> nodeType_ {};
           // The operation type.
-          // > This parameter is supported only by ApsaraDB for MongoDB instances.
+          // > Supported only by ApsaraDB for MongoDB instances.
           shared_ptr<string> opType_ {};
           // The source alias.
           shared_ptr<string> originAlias_ {};
           // The number of physical reads.
-          // > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+          // > Supported only by ApsaraDB RDS for SQL Server instances.
           shared_ptr<int64_t> physicalIOReads_ {};
           // The SQL template.
           shared_ptr<string> psql_ {};
           // The query ID.
-          // > This parameter is supported only by ApsaraDB for MongoDB instances.
+          // > Supported only by ApsaraDB for MongoDB instances.
           shared_ptr<string> queryId_ {};
-          // The start time of the query. Format: yyyy-MM-dd hh:mm:ss (UTC).
+          // The time when the query started. Format: yyyy-MM-dd hh:mm:ss (UTC).
           shared_ptr<string> queryStartTime_ {};
-          // The execution time threshold of the query, in milliseconds.
+          // The query execution time threshold, in milliseconds.
           shared_ptr<int64_t> queryTime_ {};
-          // The proportion of query duration.
+          // The proportion of query time.
           shared_ptr<double> queryTimeRate_ {};
           // The query duration, in seconds.
           shared_ptr<double> queryTimeSeconds_ {};
           // The number of returned items.
           shared_ptr<string> returnItemNumbers_ {};
           // The number of returned rows.
-          // > This parameter is supported only by ApsaraDB for MongoDB instances.
+          // > Supported only by ApsaraDB for MongoDB instances.
           shared_ptr<int64_t> returnNum_ {};
           // The total number of rows updated or returned by the compute node of the PolarDB-X 2.0 database instance.
           // 
-          // > This parameter is supported only by ApsaraDB for PolarDB-X 2.0 database instances.
+          // > Supported only by ApsaraDB for PolarDB-X 2.0 instances.
           shared_ptr<int64_t> rows_ {};
           // The number of affected rows.
-          // > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+          // > Supported only by ApsaraDB RDS for SQL Server instances.
           shared_ptr<int64_t> rowsCountAffected_ {};
           // The total number of scanned rows.
           // > Databases that support this field: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
@@ -1671,25 +1678,25 @@ namespace Models
           shared_ptr<string> SQLText_ {};
           // The scheme, such as HTTP or HTTPS.
           shared_ptr<string> scheme_ {};
-          // The number of data node (DN) requests made by the compute node (CN) of the PolarDB-X 2.0 instance.
+          // The number of data node (DN) requests from the compute node (CN) of the PolarDB-X 2.0 database.
           // 
-          // > This parameter is supported only by ApsaraDB for PolarDB-X 2.0 database instances.
+          // > Supported only by ApsaraDB for PolarDB-X 2.0 instances.
           shared_ptr<int64_t> scnt_ {};
-          // The SQL ID.
+          // The SQL statement ID.
           shared_ptr<string> sqlId_ {};
           // The tag.
           shared_ptr<Logs::SqlTag> sqlTag_ {};
           // The type of the SQL statement.
           shared_ptr<string> sqlType_ {};
-          // The child instance ID.
+          // The sub-instance ID.
           shared_ptr<string> subInstanceId_ {};
           // The name of the table.
           shared_ptr<string> tableName_ {};
-          // The thread ID. This parameter is available only for PolarDB for MySQL.
+          // The thread ID. This field is available only for PolarDB for MySQL.
           shared_ptr<string> threadId_ {};
           // The execution time. The time is in the UNIX timestamp format. Unit: milliseconds.
           shared_ptr<int64_t> timestamp_ {};
-          // The total number of records (valid only for the Redis engine).
+          // The total number of records. This parameter is valid only for the Redis engine.
           shared_ptr<int64_t> totalCount_ {};
           // The slow log trends.
           shared_ptr<vector<Logs::Trend>> trend_ {};
@@ -1778,21 +1785,24 @@ namespace Models
         // The instance ID.
         shared_ptr<string> dbInstanceName_ {};
         // The end time of the query task. The time is in the UNIX timestamp format. Unit: milliseconds.
-        // > The end time of the query task must be later than the start time.
+        // > The end time of the query task must be later than the start time of the query task.
         shared_ptr<string> endTime_ {};
         // The number of items in the log list on the current page.
         shared_ptr<int64_t> itemsNumbers_ {};
         // The name of the operation object.
         shared_ptr<vector<DataItem::Logs>> logs_ {};
-        // The maximum number of records per page for paging. Valid values: 5 to 100.
+        // The maximum number of records per page for the paged query. Valid values: 5 to 100.
         shared_ptr<int32_t> maxRecordsPerPage_ {};
         // The node ID.
-        // For an ApsaraDB for MongoDB instance, you can specify a node for storage analysis by using this parameter. You can call the [DescribeRoleZoneInfo](https://help.aliyun.com/document_detail/123802.html) operation to query the details of each node in the ApsaraDB for MongoDB instance.
-        // - If you specify the **InsName** (node ID) of the target node, such as `d-bp1872fa24d5****`, the operation analyzes the corresponding hidden node.
-        // - If you specify the `InsName#RoleId` of the target node, such as `d-bp1872fa24d5****#299****5`, the operation analyzes the specified node.
-        // >Notice: If you do not specify this parameter for an ApsaraDB for MongoDB replica set instance, the operation analyzes the only hidden node by default. For an ApsaraDB for MongoDB sharded cluster instance, we recommend that you specify this parameter to identify the target node.</notice>
+        // 
+        // For ApsaraDB for MongoDB instances, you can specify a node for storage analysis by using this parameter. You can call the [DescribeRoleZoneInfo](https://help.aliyun.com/document_detail/123802.html) operation to query the details of each node in an ApsaraDB for MongoDB instance.
+        // 
+        // - If you specify the **InsName** (node ID) of the destination node, such as `d-bp1872fa24d5****`, the operation analyzes the corresponding hidden node.
+        // - If you specify the `InsName#RoleId` of the destination node, such as `d-bp1872fa24d5****#299****5`, the operation analyzes the specified node.
+        // 
+        // >Notice: For an ApsaraDB for MongoDB replica set instance, if you do not specify this parameter, the operation analyzes the only hidden node by default. For an ApsaraDB for MongoDB sharded cluster instance, specify this parameter to analyze the destination node.</notice>
         shared_ptr<string> nodeId_ {};
-        // The page number for paging. Pages start from 1. Default value: 1.
+        // The page number for the paged query. Pages start from 1. Default value: 1.
         shared_ptr<int32_t> pageNumbers_ {};
         // The start time. The time is in the UNIX timestamp format. Unit: milliseconds.
         shared_ptr<string> startTime_ {};
@@ -1875,11 +1885,14 @@ namespace Models
       // The result ID.
       shared_ptr<string> resultId_ {};
       // The current state. Valid values:
-      // - **RUNNING**: Running.
-      // - **SUCCESS**: Successful.
-      // - **FAIL**: Failed.
+      // 
+      // - **RUNNING**: The task is running.
+      // 
+      // - **SUCCESS**: The task was successful.
+      // 
+      // - **FAIL**: The task failed.
       shared_ptr<string> state_ {};
-      // The request time, in the format of a UNIX timestamp in milliseconds.
+      // The request time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> timestamp_ {};
     };
 
@@ -1925,14 +1938,16 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // AsyncResult<DBLogRecords<SlowLogStat>>
+    // The returned slow query log statistics.
     shared_ptr<DescribeSlowLogStatisticResponseBody::Data> data_ {};
-    // The returned message.
-    // > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
+    // The response message.
+    // 
+    // > If the request is successful, the value **Successful** is returned. If the request fails, an error message such as an error code is returned.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
+    // 
     // - **true**: The request was successful.
     // - **false**: The request failed.
     shared_ptr<string> success_ {};

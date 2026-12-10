@@ -180,32 +180,32 @@ namespace Models
       protected:
         // The error code returned by the internal scaling task. Valid values:
         // 
-        // - **Insufficient_Balance**: The account balance is insufficient or there are unpaid orders.
-        // - **REACH_SPEC_UPPERBOUND**: The upper limit of the instance specification has been reached.
-        // - **Control_Error_Timeout_Msg**: The control task timed out.
-        // - **Invoke_Rds_Api_Error_Msg**: Failed to call the RDS API.
+        // - **Insufficient_Balance**: The account balance is insufficient or unpaid orders exist.
+        // - **REACH_SPEC_UPPERBOUND**: The upper limit of the instance specifications is reached.
+        // - **Control_Error_Timeout_Msg**: The management and control task timed out.
+        // - **Invoke_Rds_Api_Error_Msg**: Failed to call the ApsaraDB RDS API.
         shared_ptr<string> errorCode_ {};
         // The number of CPU cores of the original instance.
         shared_ptr<int32_t> originCore_ {};
-        // The original instance type.
+        // The original instance type code.
         shared_ptr<string> originInstanceClass_ {};
         // The memory size of the original instance. Unit: GB.
         shared_ptr<double> originMemory_ {};
-        // The type of the automatic performance extension task. Valid values:
-        // - **SCALE_UP**: Automatic specification extension.
-        // - **SCALE_DOWN**: Automatic specification scale-down.
+        // The task type for automatic scaling for performance optimization. Valid values:
+        // - **SCALE_UP**: Automatic scale-up.
+        // - **SCALE_DOWN**: Automatic scale-down.
         shared_ptr<string> scaleType_ {};
         // The number of CPU cores of the target instance.
         shared_ptr<int32_t> targetCore_ {};
-        // The target instance type.
+        // The target instance type code.
         shared_ptr<string> targetInstanceClass_ {};
         // The memory size of the target instance. Unit: GB.
         shared_ptr<double> targetMemory_ {};
-        // The task execution status. Valid values:
-        // - **true**: The task was executed successfully.
-        // - **false**: The task failed.
+        // The execution status of the task. Valid values:
+        // - **true**: The execution was successful.
+        // - **false**: The execution failed.
         shared_ptr<bool> taskExcuteStatus_ {};
-        // The task execution time. The value is a UNIX timestamp. Unit: milliseconds.
+        // The task execution time. The time is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> taskTime_ {};
       };
 
@@ -264,17 +264,17 @@ namespace Models
 
 
     protected:
-      // The Redis bandwidth elastic scaling history records. This parameter is not supported.
+      // The Redis bandwidth elastic scaling history. This feature is not supported.
       shared_ptr<vector<Darabonba::Json>> bandwidth_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
-      // The Redis resource scaling history records. This parameter is not supported.
+      // The Redis resource scaling history. This feature is not supported.
       shared_ptr<vector<Darabonba::Json>> resource_ {};
-      // The Redis automatic shard scaling history records. This parameter is not supported.
+      // The Redis automatic shard scaling history. This feature is not supported.
       shared_ptr<vector<Darabonba::Json>> shard_ {};
-      // The automatic performance extension history records.
+      // The history of automatic scaling for performance optimization.
       shared_ptr<vector<Data::SpecHistory>> specHistory_ {};
-      // The storage expansion history records. This parameter is not supported.
+      // The storage expansion history. This feature is not supported.
       shared_ptr<vector<Darabonba::Json>> storage_ {};
     };
 
@@ -320,9 +320,9 @@ namespace Models
   protected:
     // The status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The elastic scaling history records.
+    // The elastic scaling history.
     shared_ptr<DescribeAutoScalingHistoryResponseBody::Data> data_ {};
-    // The returned message.
+    // The message returned by the request.
     // > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
     shared_ptr<string> message_ {};
     // The request ID.

@@ -272,21 +272,21 @@ namespace Models
         shared_ptr<string> accountName_ {};
         // The name of the database.
         shared_ptr<string> DBName_ {};
-        // The execution time in UTC. Format: `yyyy-MM-ddTHH:mm:ssZ`.
+        // The execution time. The time is in the UTC format: `yyyy-MM-ddTHH:mm:ssZ`.
         shared_ptr<string> executeTime_ {};
         // The extended information field. This is a reserved parameter.
         shared_ptr<string> ext_ {};
         // The IP address of the client.
         shared_ptr<string> hostAddress_ {};
-        // The execution duration, in microseconds.
+        // The execution duration. Unit: microseconds.
         shared_ptr<int64_t> latancy_ {};
-        // The lock wait time, in microseconds.
+        // The lock wait time. Unit: microseconds.
         shared_ptr<int64_t> lockTime_ {};
         // The number of logical reads.
         shared_ptr<int64_t> logicRead_ {};
         // The node ID.
         shared_ptr<string> nodeId_ {};
-        // The execution time in UTC. Format: `yyyy-MM-ddTHH:mm:ss.SSSZ`.
+        // The execution time. The time is in the UTC format: `yyyy-MM-ddTHH:mm:ss.SSSZ`.
         shared_ptr<string> originTime_ {};
         // The number of physical asynchronous reads.
         shared_ptr<int64_t> physicAsyncRead_ {};
@@ -407,14 +407,14 @@ namespace Models
 
 
   protected:
-    // The returned status code.
+    // The returned HTTP status code.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<GetDasSQLLogHotDataResponseBody::Data> data_ {};
     // The returned message.
-    // > If the request is successful, **Successful** is returned. If the request fails, an error message, such as an error code, is returned.
+    // > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
     shared_ptr<string> message_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
     // 

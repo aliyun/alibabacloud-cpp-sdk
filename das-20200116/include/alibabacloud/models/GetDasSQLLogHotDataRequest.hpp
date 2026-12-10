@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_GETDASSQLLOGHOTDATAREQUEST_HPP_
 #define ALIBABACLOUD_MODELS_GETDASSQLLOGHOTDATAREQUEST_HPP_
 #include <darabonba/Core.hpp>
+#include <vector>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -18,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(DBName, DBName_);
       DARABONBA_PTR_TO_JSON(End, end_);
       DARABONBA_PTR_TO_JSON(Fail, fail_);
+      DARABONBA_PTR_TO_JSON(Filters, filters_);
       DARABONBA_PTR_TO_JSON(HostAddress, hostAddress_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(LogicalOperator, logicalOperator_);
@@ -48,6 +50,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(DBName, DBName_);
       DARABONBA_PTR_FROM_JSON(End, end_);
       DARABONBA_PTR_FROM_JSON(Fail, fail_);
+      DARABONBA_PTR_FROM_JSON(Filters, filters_);
       DARABONBA_PTR_FROM_JSON(HostAddress, hostAddress_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(LogicalOperator, logicalOperator_);
@@ -83,13 +86,57 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    class Filters : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const Filters& obj) { 
+        DARABONBA_PTR_TO_JSON(Key, key_);
+        DARABONBA_PTR_TO_JSON(Value, value_);
+      };
+      friend void from_json(const Darabonba::Json& j, Filters& obj) { 
+        DARABONBA_PTR_FROM_JSON(Key, key_);
+        DARABONBA_PTR_FROM_JSON(Value, value_);
+      };
+      Filters() = default ;
+      Filters(const Filters &) = default ;
+      Filters(Filters &&) = default ;
+      Filters(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~Filters() = default ;
+      Filters& operator=(const Filters &) = default ;
+      Filters& operator=(Filters &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->key_ == nullptr
+        && this->value_ == nullptr; };
+      // key Field Functions 
+      bool hasKey() const { return this->key_ != nullptr;};
+      void deleteKey() { this->key_ = nullptr;};
+      inline string getKey() const { DARABONBA_PTR_GET_DEFAULT(key_, "") };
+      inline Filters& setKey(string key) { DARABONBA_PTR_SET_VALUE(key_, key) };
+
+
+      // value Field Functions 
+      bool hasValue() const { return this->value_ != nullptr;};
+      void deleteValue() { this->value_ = nullptr;};
+      inline string getValue() const { DARABONBA_PTR_GET_DEFAULT(value_, "") };
+      inline Filters& setValue(string value) { DARABONBA_PTR_SET_VALUE(value_, value) };
+
+
+    protected:
+      // The key of the filter condition. The key is not case-sensitive. Examples: sqlType and state.
+      shared_ptr<string> key_ {};
+      // The value of the filter condition. The value must match the corresponding key.
+      shared_ptr<string> value_ {};
+    };
+
     virtual bool empty() const override { return this->accountName_ == nullptr
-        && this->childDBInstanceIDs_ == nullptr && this->DBName_ == nullptr && this->end_ == nullptr && this->fail_ == nullptr && this->hostAddress_ == nullptr
-        && this->instanceId_ == nullptr && this->logicalOperator_ == nullptr && this->maxLatancy_ == nullptr && this->maxRecordsPerPage_ == nullptr && this->maxRows_ == nullptr
-        && this->maxScanRows_ == nullptr && this->maxSpillCnt_ == nullptr && this->minLatancy_ == nullptr && this->minRows_ == nullptr && this->minScanRows_ == nullptr
-        && this->minSpillCnt_ == nullptr && this->pageNumbers_ == nullptr && this->queryKeyword_ == nullptr && this->role_ == nullptr && this->sortKey_ == nullptr
-        && this->sortMethod_ == nullptr && this->sqlType_ == nullptr && this->start_ == nullptr && this->state_ == nullptr && this->threadID_ == nullptr
-        && this->traceId_ == nullptr && this->transactionId_ == nullptr; };
+        && this->childDBInstanceIDs_ == nullptr && this->DBName_ == nullptr && this->end_ == nullptr && this->fail_ == nullptr && this->filters_ == nullptr
+        && this->hostAddress_ == nullptr && this->instanceId_ == nullptr && this->logicalOperator_ == nullptr && this->maxLatancy_ == nullptr && this->maxRecordsPerPage_ == nullptr
+        && this->maxRows_ == nullptr && this->maxScanRows_ == nullptr && this->maxSpillCnt_ == nullptr && this->minLatancy_ == nullptr && this->minRows_ == nullptr
+        && this->minScanRows_ == nullptr && this->minSpillCnt_ == nullptr && this->pageNumbers_ == nullptr && this->queryKeyword_ == nullptr && this->role_ == nullptr
+        && this->sortKey_ == nullptr && this->sortMethod_ == nullptr && this->sqlType_ == nullptr && this->start_ == nullptr && this->state_ == nullptr
+        && this->threadID_ == nullptr && this->traceId_ == nullptr && this->transactionId_ == nullptr; };
     // accountName Field Functions 
     bool hasAccountName() const { return this->accountName_ != nullptr;};
     void deleteAccountName() { this->accountName_ = nullptr;};
@@ -123,6 +170,15 @@ namespace Models
     void deleteFail() { this->fail_ = nullptr;};
     inline string getFail() const { DARABONBA_PTR_GET_DEFAULT(fail_, "") };
     inline GetDasSQLLogHotDataRequest& setFail(string fail) { DARABONBA_PTR_SET_VALUE(fail_, fail) };
+
+
+    // filters Field Functions 
+    bool hasFilters() const { return this->filters_ != nullptr;};
+    void deleteFilters() { this->filters_ = nullptr;};
+    inline const vector<GetDasSQLLogHotDataRequest::Filters> & getFilters() const { DARABONBA_PTR_GET_CONST(filters_, vector<GetDasSQLLogHotDataRequest::Filters>) };
+    inline vector<GetDasSQLLogHotDataRequest::Filters> getFilters() { DARABONBA_PTR_GET(filters_, vector<GetDasSQLLogHotDataRequest::Filters>) };
+    inline GetDasSQLLogHotDataRequest& setFilters(const vector<GetDasSQLLogHotDataRequest::Filters> & filters) { DARABONBA_PTR_SET_VALUE(filters_, filters) };
+    inline GetDasSQLLogHotDataRequest& setFilters(vector<GetDasSQLLogHotDataRequest::Filters> && filters) { DARABONBA_PTR_SET_RVALUE(filters_, filters) };
 
 
     // hostAddress Field Functions 
@@ -293,20 +349,22 @@ namespace Models
     shared_ptr<string> accountName_ {};
     // The node ID.
     // 
-    // > For PolarDB for MySQL instances, you must specify the node ID.
+    // > For a PolarDB for MySQL instance, you must specify the node ID.
     shared_ptr<string> childDBInstanceIDs_ {};
     // The database name.
     // 
     // > You can specify multiple database names for a combined query. Separate multiple names with spaces. Example: `DB1 DB2 DB3`.
     shared_ptr<string> DBName_ {};
-    // The end time of the query. The time is a UNIX timestamp in milliseconds.
+    // The end time of the query. The time is in the UNIX timestamp format. Unit: milliseconds.
     // 
     // > The end time must be later than the start time, and the interval between the start time and the end time cannot exceed 1 day.
     // 
     // This parameter is required.
     shared_ptr<int64_t> end_ {};
-    // The error code returned for the SQL execution. You can call the [GetAsyncErrorRequestStatByCode](https://help.aliyun.com/document_detail/409804.html) operation to obtain the error code.
+    // The error code of the SQL execution. You can call the [GetAsyncErrorRequestStatByCode](https://help.aliyun.com/document_detail/409804.html) operation to obtain the error code.
     shared_ptr<string> fail_ {};
+    // The list of filter conditions that use the same criteria as DescribeSqlLogRecords. The keys are not case-sensitive. If this parameter and flat filter parameters are specified at the same time, the flat filter parameters take precedence.
+    shared_ptr<vector<GetDasSQLLogHotDataRequest::Filters>> filters_ {};
     // The IP address of the client.
     // 
     // > You can specify multiple client IP addresses for a combined query. Separate multiple IP addresses with spaces. Example: `IP1 IP2 IP3`.
@@ -320,9 +378,9 @@ namespace Models
     // - **or**: OR.
     // - **and**: AND.
     shared_ptr<string> logicalOperator_ {};
-    // The maximum execution duration, in microseconds. This parameter is used to query SQL statements whose execution duration is less than the specified value.
+    // The maximum execution duration. Unit: microseconds. This parameter is used to query SQL statements whose execution duration is less than the specified value.
     shared_ptr<int64_t> maxLatancy_ {};
-    // The maximum number of records per page for the paging query. Valid values: 5 to 100.
+    // The maximum number of records per page for the paged query. Valid values: 5 to 100.
     shared_ptr<int64_t> maxRecordsPerPage_ {};
     // The reserved parameter. This parameter is not supported.
     shared_ptr<int64_t> maxRows_ {};
@@ -330,7 +388,7 @@ namespace Models
     shared_ptr<int64_t> maxScanRows_ {};
     // The reserved parameter. This parameter is not supported.
     shared_ptr<int64_t> maxSpillCnt_ {};
-    // The minimum execution duration, in microseconds. This parameter is used to query SQL statements whose execution duration is greater than or equal to the specified value.
+    // The minimum execution duration. Unit: microseconds. This parameter is used to query SQL statements whose execution duration is greater than or equal to the specified value.
     shared_ptr<int64_t> minLatancy_ {};
     // The reserved parameter. This parameter is not supported.
     shared_ptr<int64_t> minRows_ {};
@@ -338,11 +396,11 @@ namespace Models
     shared_ptr<int64_t> minScanRows_ {};
     // The reserved parameter. This parameter is not supported.
     shared_ptr<int64_t> minSpillCnt_ {};
-    // The page number for the paging query. Pages start from 1. Default value: 1.
+    // The page number for the paged query. Pages start from 1. Default value: 1.
     shared_ptr<int64_t> pageNumbers_ {};
     // The keyword.
     // 
-    // > Fuzzy queries are supported. You can specify a maximum of 10 keywords for a combined query. Separate multiple keywords with spaces. Example: a1 b2 c3.
+    // > Fuzzy match is supported. You can specify a maximum of 10 keywords for a combined query. Separate multiple keywords with spaces. Example: a1 b2 c3.
     shared_ptr<string> queryKeyword_ {};
     // The reserved parameter. This parameter is not supported.
     shared_ptr<string> role_ {};
@@ -363,13 +421,13 @@ namespace Models
     // - **update**
     // - **delete**
     shared_ptr<string> sqlType_ {};
-    // The start time of the query. The time is a UNIX timestamp in milliseconds.
+    // The start time of the query. The time is in the UNIX timestamp format. Unit: milliseconds.
     // 
     // > You can only query data generated after DAS Enterprise Edition is enabled. The start time cannot be earlier than 7 days before the current time.
     // 
     // This parameter is required.
     shared_ptr<int64_t> start_ {};
-    // The execution result. Enter **0** to query SQL statements that were successfully executed. You can also enter a specific error code to query the corresponding SQL statements.
+    // The execution result. Enter **0** to query successfully executed SQL statements. You can also enter a specific error code to query the corresponding SQL statements.
     shared_ptr<string> state_ {};
     // The thread ID.
     // 

@@ -272,7 +272,7 @@ namespace Models
     shared_ptr<string> asyncRequestId_ {};
     // The IP address of the client that sends the request.
     shared_ptr<string> clientIp_ {};
-    // The client type.
+    // The type of the client.
     shared_ptr<string> clientUa_ {};
     // The current page number.
     shared_ptr<int32_t> currentPage_ {};
@@ -292,13 +292,14 @@ namespace Models
     // 
     // - **aliyun**: Alibaba Cloud services.
     shared_ptr<string> ipType_ {};
-    // The language type of the request and response messages. Default value: zh_cn. Valid values:
+    // The language of the request and response. Default value: zh_cn. Valid values:
     // 
     // - zh_cn: Chinese.
     // - en_us: English.
     shared_ptr<string> lang_ {};
     // Specifies whether to load the whitelist status.
     shared_ptr<bool> loadWhiteList_ {};
+    // The search conditions.
     shared_ptr<string> logQueryOpJson_ {};
     // The data source.
     shared_ptr<string> logSource_ {};
@@ -308,9 +309,9 @@ namespace Models
     shared_ptr<string> ossObjectKey_ {};
     // The maximum number of entries per page. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The name of the product to which the data asset belongs. Valid values include **RDS**, **PolarDB**, and **PolarDB-X 2.0**.
+    // The name of the service to which the data asset belongs, such as **RDS**, **PolarDB**, or **PolarDB-X 2.0**.
     shared_ptr<string> productCode_ {};
-    // The ID of the product to which the data object belongs. Valid values:
+    // The ID of the service to which the data object belongs. Valid values:
     // 
     // - 3: ADB-MYSQL
     // - 5: RDS
@@ -320,7 +321,7 @@ namespace Models
     // - 11: MongoDB
     // - 25: Redis
     shared_ptr<int64_t> productId_ {};
-    // Specifies whether to perform an aggregate query.
+    // Specifies whether it is an aggregate query for aggregation.
     shared_ptr<bool> ruleAggQuery_ {};
     // The rule type.
     shared_ptr<string> ruleCategory_ {};

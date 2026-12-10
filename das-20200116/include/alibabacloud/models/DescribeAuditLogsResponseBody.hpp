@@ -358,7 +358,7 @@ namespace Models
       shared_ptr<string> clientIp_ {};
       // The port number of the client in the query.
       shared_ptr<string> clientPort_ {};
-      // The client type.
+      // The type of the client.
       shared_ptr<string> clientUa_ {};
       // The column name.
       shared_ptr<string> columnName_ {};
@@ -368,7 +368,10 @@ namespace Models
       shared_ptr<string> databaseName_ {};
       // The number of affected rows.
       shared_ptr<int64_t> effectRow_ {};
-      // The execution status. Valid values: 0: Failed. 1: Successful.
+      // The execution status. Valid values:
+      // 
+      // - 0: Failed.
+      // - 1: Succeeded.
       shared_ptr<int32_t> executeStatus_ {};
       // The execution duration. Unit: milliseconds.
       shared_ptr<int64_t> executeTime_ {};
@@ -376,33 +379,33 @@ namespace Models
       shared_ptr<int64_t> id_ {};
       // Indicates whether the alert is in the whitelist.
       shared_ptr<bool> inWhiteList_ {};
-      // The instance audit status.
+      // The audit status of the instance.
       shared_ptr<string> instanceAuditStatus_ {};
       // The description of the data asset instance.
       shared_ptr<string> instanceDescription_ {};
-      // The instance alias.
+      // The alias of the instance.
       shared_ptr<string> instanceName_ {};
       // The network type. Valid values:
       // 
-      // **default**: Non-Alibaba Cloud services. This is the default value.
+      // - **default**: Non-Alibaba Cloud services. This is the default value.
       // 
-      // **aliyun**: Alibaba Cloud services.
+      // - **aliyun**: Alibaba Cloud services.
       shared_ptr<string> ipType_ {};
       // The data source.
       shared_ptr<string> logSource_ {};
       // The log execution time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> logTime_ {};
-      // The raw log content.
+      // The content of the raw log.
       shared_ptr<string> message_ {};
       // The operation type.
       shared_ptr<string> operateType_ {};
       // The key of the OSS object.
       shared_ptr<string> ossObjectKey_ {};
-      // The MaxCompute package name.
+      // The name of the MaxCompute package.
       shared_ptr<string> packageName_ {};
-      // The name of the product to which the data asset belongs. Valid values include RDS, PolarDB, and PolarDB-X 2.0.
+      // The name of the service to which the data asset belongs, such as RDS, PolarDB, or PolarDB-X 2.0.
       shared_ptr<string> productCode_ {};
-      // The ID of the product to which the data object belongs. Valid values:
+      // The ID of the service to which the data object belongs. Valid values:
       // 
       // - 3: ADB-MYSQL
       // - 5: RDS
@@ -414,7 +417,7 @@ namespace Models
       shared_ptr<int64_t> productId_ {};
       // The rule type.
       shared_ptr<string> ruleCategory_ {};
-      // The audit rule ID.
+      // The ID of the audit rule.
       shared_ptr<string> ruleId_ {};
       // The name of the audit rule.
       shared_ptr<string> ruleName_ {};
@@ -427,11 +430,13 @@ namespace Models
       // The username.
       shared_ptr<string> userName_ {};
       // The risk level. Valid values:
+      // 
       // - **1**: Low risk.
       // - **2**: Medium risk.
       // - **3**: High risk.
       shared_ptr<string> warnLevel_ {};
-      // The risk level name. Valid values:
+      // The name of the risk level. Valid values:
+      // 
       // - Low risk.
       // - Medium risk.
       // - High risk.
@@ -491,7 +496,7 @@ namespace Models
     shared_ptr<int32_t> currentPage_ {};
     // The IP addresses of the clients in the SQL log records.
     shared_ptr<vector<DescribeAuditLogsResponseBody::Items>> items_ {};
-    // The number of entries per page in the paged query.
+    // The number of entries per page for paging in a paged query.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
