@@ -213,13 +213,13 @@ namespace Models
 
 
   protected:
-    // Specifies whether to enable no-activity suspension. Valid values:
+    // Specifies whether to enable No-activity Suspension. Valid values:
     // 
-    // - **true**: Enables the feature.
+    // - **true**: Enabled.
     // 
-    // - **false** (default): Disables the feature.
+    // - **false** (default): Disabled.
     shared_ptr<string> allowShutDown_ {};
-    // The Cron expression.
+    // The cron expression.
     // 
     // This parameter is required.
     shared_ptr<string> cronExpression_ {};
@@ -227,7 +227,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The end time of the task. Use the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+    // The end time of the task. Specify the time in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
@@ -243,27 +243,26 @@ namespace Models
     shared_ptr<string> scaleApRoNumMax_ {};
     // The minimum number of read-only column store nodes. Valid values: 0 to 15.
     shared_ptr<string> scaleApRoNumMin_ {};
-    // The maximum number of PCUs. The value must be from 1 to 32.
+    // The maximum number of PCUs. Valid values: 1 to 32. Unit: PCU.
     shared_ptr<string> scaleMax_ {};
-    // The minimum number of PolarDB Capacity Units (PCUs). The value must be from 0.25 to 32 and must be less than or equal to the value of ScaleMax.
+    // The minimum number of PCUs. Valid values: 0.25 to 32. The minimum value must be less than or equal to the maximum value. Unit: PCU.
     shared_ptr<string> scaleMin_ {};
-    // The maximum number of read-only nodes. Valid values: 0 to 15. The value must be greater than or equal to the value of ScaleRoNumMin.
+    // The maximum number of read-only nodes for scaling. The value must be greater than or equal to the minimum number of read-only nodes. Valid values: 0 to 15.
     shared_ptr<string> scaleRoNumMax_ {};
-    // The minimum number of read-only nodes. Valid values: 0 to 15.
+    // The minimum number of read-only nodes for scaling. Valid values: 0 to 15.
     shared_ptr<string> scaleRoNumMin_ {};
-    // The period of inactivity in minutes before the cluster is automatically paused. The value must be a multiple of 5 and range from 5 to 1440.
+    // The detection duration for No-activity Suspension. Valid values: 5 to 1440. Unit: minutes. The value must be a multiple of 5.
     shared_ptr<string> secondsUntilAutoPause_ {};
-    // The CPU utilization percentage that triggers a scale-up. Valid values: 40 to 100.
+    // The CPU scale-up threshold. Valid values: 40 to 100. Unit: %.
     shared_ptr<string> serverlessRuleCpuEnlargeThreshold_ {};
-    // The CPU utilization percentage that triggers a scale-down. Valid values: 10 to 100. The value of ServerlessRuleCpuEnlargeThreshold minus the value of this parameter must be 30 or greater.
+    // The CPU scale-down threshold. Valid values: 10 to 100. Unit: %. The difference between the scale-up threshold and the scale-down threshold must be greater than or equal to 30.
     shared_ptr<string> serverlessRuleCpuShrinkThreshold_ {};
     // The scaling sensitivity. Valid values:
     // 
-    // - normal: standard
-    // 
-    // - flexible: flexible
+    // - normal: Standard.
+    // - flexible: Sensitive.
     shared_ptr<string> serverlessRuleMode_ {};
-    // The start time of the task. Use the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in Coordinated Universal Time (UTC).
+    // The start time of the task. Specify the time in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
     shared_ptr<string> startTime_ {};
   };
 

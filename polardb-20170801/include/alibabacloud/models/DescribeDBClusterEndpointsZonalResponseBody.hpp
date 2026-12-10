@@ -320,18 +320,18 @@ namespace Models
       // The advanced configurations of the cluster endpoint.
       // 
       // * **DistributedTransaction**: The transaction splitting status. Valid values:
-      //     * **on**: Transaction splitting is enabled.
-      //     * **off**: Transaction splitting is disabled.
+      //     * **on**: Enabled.
+      //     * **off**: Disabled.
       // 
       // * **ConsistLevel**: The session consistency level. Valid values:
       //     * **0**: Eventual consistency.
       //     * **1**: Session consistency.
       //     * **2**: Global consistency.
       // 
-      // *  **LoadBalanceStrategy**: The load balancing policy. Automatic scheduling based on load. The value is fixed as **load**.
+      // * **LoadBalanceStrategy**: The load balancing policy. The value is fixed to **load**, which indicates automatic scheduling based on loads.
       // 
-      // * **MasterAcceptReads**: Specifies whether the primary database accepts reads. Valid values:
-      //     * **on**: The primary database accepts reads.
+      // * **MasterAcceptReads**: Specifies whether the primary database accepts read requests. Valid values:
+      //     * **on**: The primary database accepts read requests.
       //     * **off**: Offload reads from primary node.
       shared_ptr<string> endpointConfig_ {};
       // The cluster endpoint type. Valid values:
@@ -342,7 +342,7 @@ namespace Models
       // 
       // - Custom: Custom cluster endpoint.
       shared_ptr<string> endpointType_ {};
-      // The role names of the nodes under the target endpoint. The primary node is named Writer. Because multiple read-only nodes can be added to an endpoint, a number is appended to the role name of each read-only node for distinction, such as Reader1 and Reader2.
+      // The role names of the nodes under the specified endpoint. The primary node is named Writer. Because multiple read-only nodes can be added to an endpoint, a number is appended to the role name of each read-only node for distinction, such as Reader1 and Reader2.
       shared_ptr<string> nodeWithRoles_ {};
       // The list of nodes configured for the endpoint.
       shared_ptr<string> nodes_ {};
@@ -350,13 +350,13 @@ namespace Models
       // 
       // - 0: Sends the request to the primary node.
       // 
-      // - 2: Downgrades upon timeout. If a global consistency read times out, the query is automatically downgraded to regular requests, and the client does not receive an error message.
+      // - 2: Timeout degradation. When a global consistency read times out, the current query is automatically degraded to regular requests, and the client does not receive an error message.
       shared_ptr<string> polarSccTimeoutAction_ {};
       // The global consistency timeout period.
       shared_ptr<string> polarSccWaitTimeout_ {};
-      // The read/write mode. Valid values:
+      // The read/write pattern. Valid values:
       // 
-      // - ReadWrite: Read and write (automatic read/write splitting).
+      // - ReadWrite: Readable and writable (automatic read/write splitting).
       // 
       // - ReadOnly: Read-only.
       shared_ptr<string> readWriteMode_ {};
@@ -387,7 +387,7 @@ namespace Models
 
 
   protected:
-    // The cluster endpoint details.
+    // The details of the cluster endpoints.
     shared_ptr<vector<DescribeDBClusterEndpointsZonalResponseBody::Items>> items_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

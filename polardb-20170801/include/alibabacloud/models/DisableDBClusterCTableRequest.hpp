@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the cluster.
+    // The ID of the database cluster.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};

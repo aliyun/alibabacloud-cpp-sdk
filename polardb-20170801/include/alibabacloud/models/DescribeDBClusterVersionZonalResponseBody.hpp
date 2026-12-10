@@ -115,7 +115,7 @@ namespace Models
       // The release notes.
       shared_ptr<string> releaseNote_ {};
       // The release type. Valid values:
-      // * **LTS**: Long-term support version.
+      // * **LTS**: Long-Term Support (LTS) version.
       // * **BETA**: Preview version.
       shared_ptr<string> releaseType_ {};
       // The revision version code of the PolarProxy engine, which is used to specify the target version for the upgrade.
@@ -190,7 +190,7 @@ namespace Models
       shared_ptr<string> releaseType_ {};
       // The revision version code of the database engine, which is used to specify the target version for the upgrade.
       shared_ptr<string> revisionVersionCode_ {};
-      // The revision version number of the database engine.
+      // The revision version of the database engine.
       shared_ptr<string> revisionVersionName_ {};
     };
 
@@ -303,27 +303,27 @@ namespace Models
   protected:
     // The cluster ID.
     shared_ptr<string> DBClusterId_ {};
-    // The latest version of the database kernel engine.
+    // The latest database engine version.
     shared_ptr<string> DBLatestVersion_ {};
-    // The minor version number of the database engine.
-    // * If `DBVersion` is **8.0**, valid values are:
+    // The minor version of the database engine.
+    // * When `DBVersion` is **8.0**, valid values are:
     //     * **8.0.2**
     //     * **8.0.1**
-    // * If `DBVersion` is **5.7**, the value is **5.7.28**.
+    // * When `DBVersion` is **5.7**, the value is **5.7.28**.
     // 
-    // * If `DBVersion` is **5.6**, the value is **5.6.16**.
+    // * When `DBVersion` is **5.6**, the value is **5.6.16**.
     shared_ptr<string> DBMinorVersion_ {};
-    // The revision version number of the database engine.
+    // The revision version of the database engine.
     shared_ptr<string> DBRevisionVersion_ {};
     // The list of upgradable versions.
     shared_ptr<vector<DescribeDBClusterVersionZonalResponseBody::DBRevisionVersionList>> DBRevisionVersionList_ {};
-    // The major version number of the database engine. Valid values:
+    // The major version of the database engine. Valid values:
     // 
-    // - 8.0
+    // - 8.0.
     // 
-    // - 5.7
+    // - 5.7.
     // 
-    // - 5.6
+    // - 5.6.
     shared_ptr<string> DBVersion_ {};
     // The status of the current database minor version. Valid values:
     // 
@@ -335,21 +335,21 @@ namespace Models
     // 
     // - Beta: The current version is a beta release.
     shared_ptr<string> DBVersionStatus_ {};
-    // Indicates whether the current database kernel engine version is the latest version. Valid values:
+    // Indicates whether the current database engine version is the latest version. Valid values:
     // 
-    // - true
+    // - true.
     // 
-    // - false
+    // - false.
     shared_ptr<string> isLatestVersion_ {};
-    // Indicates whether the current database kernel engine version is the latest version. Valid values:
+    // Indicates whether the current database engine version is the latest version. Valid values:
     // 
-    // - true
+    // - true.
     // 
-    // - false
+    // - false.
     shared_ptr<string> isProxyLatestVersion_ {};
-    // The latest version of PolarProxy.
+    // The latest PolarProxy version.
     shared_ptr<string> proxyLatestVersion_ {};
-    // The version of PolarProxy.
+    // The PolarProxy version.
     shared_ptr<string> proxyRevisionVersion_ {};
     // The release status of the PolarProxy version. Valid values:
     // 

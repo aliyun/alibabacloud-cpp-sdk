@@ -113,7 +113,7 @@ namespace Models
     protected:
       // The capacity. Unit: bytes.
       shared_ptr<int64_t> capacity_ {};
-      // The inode quota of the file system.
+      // The file system inode quota.
       shared_ptr<int64_t> inodes_ {};
       // The directory path.
       shared_ptr<string> path_ {};
@@ -243,9 +243,9 @@ namespace Models
 
 
     protected:
-      // The time-to-live (TTL) for the access time. Unit: seconds.
+      // The time-to-live (TTL) corresponding to the access time. Unit: seconds.
       shared_ptr<int64_t> accessTTL_ {};
-      // The time-to-live (TTL) for the change time. Unit: seconds.
+      // The TTL corresponding to the change time. Unit: seconds.
       shared_ptr<int64_t> changeTTL_ {};
       // The rule description.
       shared_ptr<string> description_ {};
@@ -253,22 +253,22 @@ namespace Models
       // - **true**: New events take effect immediately on new transactions. This is the default value.
       // - **false**: New events do not take effect on new transactions.
       shared_ptr<bool> enabled_ {};
-      // The matching rule for excluding specific paths.
-      // - Path patterns starting with `/` (supports glob syntax such as `*`, `?`, and `**`).
+      // The matching rules for excluding specific paths.
+      // - Path patterns starting with `/` (supports `*`, `?`, and `**` glob syntax).
       shared_ptr<string> exclude_ {};
       // The limit on the number of files for users in the directory.
       shared_ptr<int64_t> fileCountLimit_ {};
       // The rule ID.
       shared_ptr<int64_t> id_ {};
       // The wildcard pattern for matching paths.
-      // - Path patterns starting with `/` (supports glob syntax such as `*`, `?`, and `**`).
+      // - Path patterns starting with `/` (supports `*`, `?`, and `**` glob syntax).
       shared_ptr<string> include_ {};
       // The rule name.
       shared_ptr<string> name_ {};
       // The priority of the quota rule.
       shared_ptr<int32_t> priority_ {};
       // The total capacity limit for files in the directory. Unit: GB.
-      // - Note: The value must be at least 1 GB.
+      // - Note: Not less than 1 GB.
       shared_ptr<int64_t> sizeLimit_ {};
     };
 

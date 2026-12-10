@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
       DARABONBA_PTR_TO_JSON(ResourceAvailable, resourceAvailable_);
       DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
+      DARABONBA_PTR_TO_JSON(UseModelSpace, useModelSpace_);
     };
     friend void from_json(const Darabonba::Json& j, CreateApplicationResponseBody& obj) { 
       DARABONBA_PTR_FROM_JSON(ApplicationId, applicationId_);
@@ -30,6 +31,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
       DARABONBA_PTR_FROM_JSON(ResourceAvailable, resourceAvailable_);
       DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
+      DARABONBA_PTR_FROM_JSON(UseModelSpace, useModelSpace_);
     };
     CreateApplicationResponseBody() = default ;
     CreateApplicationResponseBody(const CreateApplicationResponseBody &) = default ;
@@ -76,7 +78,7 @@ namespace Models
 
     virtual bool empty() const override { return this->applicationId_ == nullptr
         && this->components_ == nullptr && this->description_ == nullptr && this->orderId_ == nullptr && this->requestId_ == nullptr && this->resourceAvailable_ == nullptr
-        && this->resourceGroupId_ == nullptr; };
+        && this->resourceGroupId_ == nullptr && this->useModelSpace_ == nullptr; };
     // applicationId Field Functions 
     bool hasApplicationId() const { return this->applicationId_ != nullptr;};
     void deleteApplicationId() { this->applicationId_ = nullptr;};
@@ -128,6 +130,13 @@ namespace Models
     inline CreateApplicationResponseBody& setResourceGroupId(string resourceGroupId) { DARABONBA_PTR_SET_VALUE(resourceGroupId_, resourceGroupId) };
 
 
+    // useModelSpace Field Functions 
+    bool hasUseModelSpace() const { return this->useModelSpace_ != nullptr;};
+    void deleteUseModelSpace() { this->useModelSpace_ = nullptr;};
+    inline bool getUseModelSpace() const { DARABONBA_PTR_GET_DEFAULT(useModelSpace_, false) };
+    inline CreateApplicationResponseBody& setUseModelSpace(bool useModelSpace) { DARABONBA_PTR_SET_VALUE(useModelSpace_, useModelSpace) };
+
+
   protected:
     // The application ID.
     shared_ptr<string> applicationId_ {};
@@ -135,14 +144,16 @@ namespace Models
     shared_ptr<vector<CreateApplicationResponseBody::Components>> components_ {};
     // The application description.
     shared_ptr<string> description_ {};
-    // The ID of the generated order.
+    // The generated order ID.
     shared_ptr<string> orderId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the resources are sufficient. This parameter is returned only when `DryRun` is set to `true`.
     shared_ptr<bool> resourceAvailable_ {};
-    // The ID of the resource group.
+    // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
+    // Indicates whether the model space is used. This parameter is returned when DryRun is set to true.
+    shared_ptr<bool> useModelSpace_ {};
   };
 
   } // namespace Models

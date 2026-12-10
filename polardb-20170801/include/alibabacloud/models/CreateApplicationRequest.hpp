@@ -50,6 +50,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(SecurityIPArrayName, securityIPArrayName_);
       DARABONBA_PTR_TO_JSON(SecurityIPList, securityIPList_);
       DARABONBA_PTR_TO_JSON(SecurityIPType, securityIPType_);
+      DARABONBA_PTR_TO_JSON(ShouldUseModelSpace, shouldUseModelSpace_);
       DARABONBA_PTR_TO_JSON(SkillTemplateId, skillTemplateId_);
       DARABONBA_PTR_TO_JSON(Storages, storages_);
       DARABONBA_PTR_TO_JSON(Tag, tag_);
@@ -97,6 +98,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(SecurityIPArrayName, securityIPArrayName_);
       DARABONBA_PTR_FROM_JSON(SecurityIPList, securityIPList_);
       DARABONBA_PTR_FROM_JSON(SecurityIPType, securityIPType_);
+      DARABONBA_PTR_FROM_JSON(ShouldUseModelSpace, shouldUseModelSpace_);
       DARABONBA_PTR_FROM_JSON(SkillTemplateId, skillTemplateId_);
       DARABONBA_PTR_FROM_JSON(Storages, storages_);
       DARABONBA_PTR_FROM_JSON(Tag, tag_);
@@ -255,21 +257,21 @@ namespace Models
 
 
     protected:
-      // The mount path inside the container.
+      // The mount path in the container.
       shared_ptr<string> containerMountPath_ {};
-      // The ID of the storage endpoint.
+      // The storage endpoint ID.
       shared_ptr<string> endpointId_ {};
-      // The mount path of the storage.
+      // The storage mount path.
       shared_ptr<string> mountPath_ {};
       // The storage capacity.
       shared_ptr<string> storageCapacity_ {};
-      // The access endpoint of the storage.
+      // The storage access endpoint.
       shared_ptr<string> storageEndpoint_ {};
-      // The ID of the storage instance.
+      // The storage instance ID.
       shared_ptr<string> storageInstanceId_ {};
       // The storage performance level.
       shared_ptr<string> storagePerformanceLevel_ {};
-      // The type of the storage.
+      // The storage type.
       shared_ptr<string> storageType_ {};
     };
 
@@ -311,9 +313,9 @@ namespace Models
 
 
     protected:
-      // The name of the parameter.
+      // The parameter name.
       shared_ptr<string> parameterName_ {};
-      // The value of the parameter.
+      // The parameter value.
       shared_ptr<string> parameterValue_ {};
     };
 
@@ -513,19 +515,19 @@ namespace Models
 
 
     protected:
-      // The database name.
+      // The name of the database.
       shared_ptr<string> dbName_ {};
       // The password.
       shared_ptr<string> dbPassword_ {};
       // The username.
       shared_ptr<string> dbUser_ {};
-      // Required for mem0 applications. The name of the embedder model, such as text-embedding-v4.
+      // The name of the embedder model, such as text-embedding-v4. This parameter is required for mem0 applications.
       shared_ptr<string> embedderModel_ {};
       // The vector dimensions.
       shared_ptr<int32_t> embedderModelDimension_ {};
       // The graph LLM model.
       shared_ptr<string> graphLlmModel_ {};
-      // Required for mem0 applications. The name of the LLM model, such as qwen3-max.
+      // The name of the LLM model, such as qwen3-max. This parameter is required for mem0 applications.
       shared_ptr<string> llmModel_ {};
       // The memory type, such as multimodal.
       shared_ptr<string> memoryType_ {};
@@ -537,17 +539,17 @@ namespace Models
       shared_ptr<string> polarAILlmInstanceId_ {};
       // The instance ID of the PolarAI reranker model.
       shared_ptr<string> polarAIRerankerInstanceId_ {};
-      // The project name, which corresponds to the schema in the database where project data is stored.
+      // The name of the project, which corresponds to the schema used to store project data in the database.
       shared_ptr<string> projectName_ {};
-      // Required for mem0 applications. The name of the reranker model, such as qwen3-rerank.
+      // The name of the reranker model, such as qwen3-rerank. This parameter is required for mem0 applications.
       shared_ptr<string> rerankerModel_ {};
-      // The number of shards.
+      // The number of table shards.
       shared_ptr<int32_t> shard_ {};
       // The name of the visual embedder model.
       shared_ptr<string> visualEmbedderModel_ {};
-      // The vector dimensions of the visual embedder.
+      // The vector dimensions of the visual embedder model.
       shared_ptr<int32_t> visualEmbedderModelDimension_ {};
-      // The list of modalities for the visual LLM, such as image.
+      // The list of visual LLM modalities, such as image.
       shared_ptr<vector<string>> visualLlmModalities_ {};
       // The name of the visual LLM model.
       shared_ptr<string> visualLlmModel_ {};
@@ -637,11 +639,11 @@ namespace Models
 
 
     protected:
-      // The dashboard password.
+      // The password for the dashboard.
       shared_ptr<string> dashboardPassword_ {};
       // The password.
       shared_ptr<string> dbPassword_ {};
-      // Required for knowledge applications. The name of the LLM model, such as qwen3-max.
+      // The name of the LLM model, such as qwen3-max. This parameter is required for knowledge applications.
       shared_ptr<string> llmModel_ {};
       // The instance ID of the PolarAI embedding model.
       shared_ptr<string> polarAIEmbedderInstanceId_ {};
@@ -693,7 +695,7 @@ namespace Models
     protected:
       // The description of the service endpoint.
       shared_ptr<string> description_ {};
-      // The type of the service endpoint. Set the value to Primary.
+      // The service endpoint type. Set the value to Primary.
       shared_ptr<string> endpointType_ {};
     };
 
@@ -735,7 +737,7 @@ namespace Models
 
 
     protected:
-      // The frontend port. This parameter is optional. By default, the system automatically assigns a port, avoiding ports already occupied by the gateway. You can call the DescribeApplicationAttribute operation to query the assigned port.
+      // The frontend port. This parameter is optional. By default, the system automatically assigns a port and avoids ports already occupied by the gateway. You can query the assigned port by calling the DescribeApplicationAttribute operation.
       shared_ptr<int32_t> frontPort_ {};
       // The port name. Valid values: webui, hermesagent, dashboard, and ssh.
       shared_ptr<string> portName_ {};
@@ -854,30 +856,36 @@ namespace Models
     protected:
       // The specifications of the application subcomponent.
       shared_ptr<string> componentClass_ {};
-      // The maximum number of application subcomponents of the same specifications. Default value: the value of ComponentReplica. This parameter is supported only for raycluster.
+      // The maximum number of application subcomponents of the same specifications. Default value: the value of ComponentReplica.
+      // 
+      // This parameter is supported only for raycluster.
       shared_ptr<int64_t> componentMaxReplica_ {};
       // The number of replicas for the application subcomponent. Default value: 1.
       shared_ptr<int64_t> componentReplica_ {};
       // The type of the application subcomponent.
+      // 
       // Valid values for supabase:
+      // 
       // - gateway
       // - backend
+      // 
       // Valid values for raycluster:
+      // 
       // - head
       // - worker
       // - gpuworker
       shared_ptr<string> componentType_ {};
-      // The upper limit for scaling the component.
+      // The maximum number of instances for component scaling.
       shared_ptr<string> scaleMax_ {};
-      // The lower limit for scaling the component.
+      // The minimum number of instances for component scaling.
       shared_ptr<string> scaleMin_ {};
-      // The list of security groups for the application subcomponent. Separate multiple security group IDs with commas (,).
+      // The security groups of the application subcomponent. Separate multiple security group IDs with commas (,).
       shared_ptr<string> securityGroups_ {};
       // The name of the IP address whitelist group for the application subcomponent. Default value: default.
       shared_ptr<string> securityIPArrayName_ {};
-      // The IP addresses in the whitelist for the application subcomponent. Separate multiple IP addresses with commas (,).
+      // The IP addresses in the whitelist of the application subcomponent. Separate multiple IP addresses with commas (,).
       shared_ptr<string> securityIPList_ {};
-      // The type of the IP addresses in the whitelist for the application subcomponent. Default value: ipv4.
+      // The type of the IP addresses in the whitelist of the application subcomponent. Default value: ipv4.
       shared_ptr<string> securityIPType_ {};
     };
 
@@ -955,17 +963,17 @@ namespace Models
 
 
     protected:
-      // The ID of the AgenticDB branch.
+      // The AgenticDB branch ID.
       shared_ptr<string> branchId_ {};
-      // The ID of the AgenticDB cluster.
+      // The AgenticDB cluster ID.
       shared_ptr<string> DBClusterId_ {};
-      // The ID of the source application.
+      // The source application ID.
       shared_ptr<string> forkFromApplicationId_ {};
       // Specifies whether to create the application based on a specified AgenticDB branch.
       shared_ptr<bool> forkFromBranch_ {};
-      // The ID of the AgenticDB project.
+      // The AgenticDB project ID.
       shared_ptr<string> projectId_ {};
-      // The ID of the AgenticDB tenant.
+      // The AgenticDB tenant ID.
       shared_ptr<string> tenantId_ {};
     };
 
@@ -977,8 +985,8 @@ namespace Models
         && this->modelApiKey_ == nullptr && this->modelBaseUrl_ == nullptr && this->modelFrom_ == nullptr && this->modelName_ == nullptr && this->parameters_ == nullptr
         && this->payType_ == nullptr && this->period_ == nullptr && this->polarFSInstanceId_ == nullptr && this->promotionCode_ == nullptr && this->regionId_ == nullptr
         && this->resourceGroupId_ == nullptr && this->securityGroupId_ == nullptr && this->securityIPArrayName_ == nullptr && this->securityIPList_ == nullptr && this->securityIPType_ == nullptr
-        && this->skillTemplateId_ == nullptr && this->storages_ == nullptr && this->tag_ == nullptr && this->targetVersion_ == nullptr && this->usedTime_ == nullptr
-        && this->vSwitchId_ == nullptr && this->vpcId_ == nullptr && this->vpcNatGatewayId_ == nullptr && this->zoneId_ == nullptr; };
+        && this->shouldUseModelSpace_ == nullptr && this->skillTemplateId_ == nullptr && this->storages_ == nullptr && this->tag_ == nullptr && this->targetVersion_ == nullptr
+        && this->usedTime_ == nullptr && this->vSwitchId_ == nullptr && this->vpcId_ == nullptr && this->vpcNatGatewayId_ == nullptr && this->zoneId_ == nullptr; };
     // AIDBClusterId Field Functions 
     bool hasAIDBClusterId() const { return this->AIDBClusterId_ != nullptr;};
     void deleteAIDBClusterId() { this->AIDBClusterId_ = nullptr;};
@@ -1245,6 +1253,13 @@ namespace Models
     inline CreateApplicationRequest& setSecurityIPType(string securityIPType) { DARABONBA_PTR_SET_VALUE(securityIPType_, securityIPType) };
 
 
+    // shouldUseModelSpace Field Functions 
+    bool hasShouldUseModelSpace() const { return this->shouldUseModelSpace_ != nullptr;};
+    void deleteShouldUseModelSpace() { this->shouldUseModelSpace_ = nullptr;};
+    inline bool getShouldUseModelSpace() const { DARABONBA_PTR_GET_DEFAULT(shouldUseModelSpace_, false) };
+    inline CreateApplicationRequest& setShouldUseModelSpace(bool shouldUseModelSpace) { DARABONBA_PTR_SET_VALUE(shouldUseModelSpace_, shouldUseModelSpace) };
+
+
     // skillTemplateId Field Functions 
     bool hasSkillTemplateId() const { return this->skillTemplateId_ != nullptr;};
     void deleteSkillTemplateId() { this->skillTemplateId_ = nullptr;};
@@ -1315,19 +1330,21 @@ namespace Models
   protected:
     // The ID of the associated existing model operator instance. This parameter takes effect only when ApplicationType is set to polarclaw.
     shared_ptr<string> AIDBClusterId_ {};
-    // The specifications of the AgenticDB branch.
+    // The AgenticDB branch specifications.
     shared_ptr<CreateApplicationRequest::AgenticDBBranchSpec> agenticDBBranchSpec_ {};
-    // The ID of the AgenticDB cluster.
+    // The AgenticDB cluster ID.
     shared_ptr<string> agenticDBClusterId_ {};
     // The application type. Valid values:
-    // - supabase: Specify this value to create a managed Supabase application.
-    // - raycluster: Specify this value to create a managed Ray Cluster application.
-    // - polarclaw: Specify this value to create a managed PolarClaw application.
-    // - mem0: Specify this value to create a memory service application. The ApplicationId of this application type can be used in CreateApplicationPrompt. When you create this type of application, you must also configure the VPC, security group, and model or instance parameters as required.
+    // 
+    // - supabase: Create a managed Supabase application.
+    // - raycluster: Create a managed Ray Cluster application.
+    // - polarclaw: Create a managed PolarClaw application.
+    // - mem0: Create a memory service application. The ApplicationId of this type of application can be used for CreateApplicationPrompt. When creating the application, you must also configure the VPC, security group, and model or instance parameters as required.
     // 
     // This parameter is required.
     shared_ptr<string> applicationType_ {};
     // The CPU architecture. Valid values:
+    // 
     // - x86
     // 
     // This parameter is required.
@@ -1336,46 +1353,46 @@ namespace Models
     shared_ptr<string> authProvider_ {};
     // The authentication provider configuration.
     shared_ptr<string> authProviderConfig_ {};
-    // Specifies whether automatic creation is enabled and whether to attach and associate with an EIP.
+    // Specifies whether an EIP is automatically created and attached.
     shared_ptr<bool> autoAllocatePublicEip_ {};
-    // Specifies whether to automatically create a Polarlakebase cold storage instance. Valid values:
-    // * false: Does not automatically create the instance. This is the default value.
-    // * true: Automatically creates the instance.
+    // Specifies whether to automatically create a PolarLakebase cold storage instance. Valid values:
+    // * false (default): Do not automatically create.
+    // * true: Automatically create.
     shared_ptr<bool> autoCreatePolarFs_ {};
     // Specifies whether to enable auto-renewal.
     shared_ptr<bool> autoRenew_ {};
     // Specifies whether to automatically use a coupon. Valid values:
-    // - true: Uses the coupon. This is the default value.
-    // - false: Does not use the coupon.
+    // - true (default): Use a coupon.
+    // - false: Do not use a coupon.
     shared_ptr<bool> autoUseCoupon_ {};
     // The list of custom application subcomponents.
     shared_ptr<vector<CreateApplicationRequest::Components>> components_ {};
-    // The ID of the PolarDB instance on which the application depends.
+    // The ID of the PolarDB instance that the application depends on.
     shared_ptr<string> DBClusterId_ {};
     // The description or remark of the application.
     shared_ptr<string> description_ {};
-    // The expected list of DNAT entries. This parameter must be specified together with VpcNatGatewayId. You can leave this parameter empty to indicate that no DNAT entries are created.
+    // The expected list of DNAT entries for NAT mapping. Specify this parameter together with VpcNatGatewayId. This parameter can be left empty, which indicates that no DNAT entries are created.
     shared_ptr<vector<CreateApplicationRequest::DnatEntries>> dnatEntries_ {};
-    // The dedicated NAT IP address allocated for DNAT, which is separate from the SNAT IP address. The IP address must belong to the NAT gateway, be in the available state, and the vSwitch where the gateway resides must belong to a primary CIDR block reachable from the office network. This parameter must be specified together with VpcNatGatewayId. Prerequisite: An SNAT entry is associated with the vSwitch where the application resides.
+    // The dedicated DNAT IP address allocated by the customer for NAT mapping, which is separate from the SNAT IP address. The IP address must belong to the NAT gateway, be in the available state, and the vSwitch where the gateway resides must belong to the primary CIDR block reachable from the office network. Specify this parameter together with VpcNatGatewayId. Prerequisite: An SNAT entry is bound to the vSwitch where the application resides.
     shared_ptr<string> dnatIpAddress_ {};
-    // Specifies whether to perform a dry run. Default value: false. If you set this parameter to true, only parameter and resource validations are performed, and no resources are actually created.
+    // Specifies whether to perform a dry run. Default value: `false`. If you set this parameter to `true`, only parameter and resource validation is performed, and no resources are actually created.
     shared_ptr<bool> dryRun_ {};
     // The list of custom service endpoints. By default, a VPC endpoint is created.
     shared_ptr<vector<CreateApplicationRequest::Endpoints>> endpoints_ {};
-    // The required parameters for knowledge applications.
+    // The required parameters for the knowledge application.
     shared_ptr<CreateApplicationRequest::KnowledgeApplicationSpec> knowledgeApplicationSpec_ {};
-    // The required parameters for mem0 applications.
+    // The required parameters for the mem0 application.
     shared_ptr<CreateApplicationRequest::MemApplicationSpec> memApplicationSpec_ {};
     // The API of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
     shared_ptr<string> modelApi_ {};
     // The API key of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
     shared_ptr<string> modelApiKey_ {};
-    // The endpoint of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
+    // The base URL of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
     shared_ptr<string> modelBaseUrl_ {};
-    // The model source. Valid values:
-    // * bailian: Model Studio model.
-    // * custom: Custom model.
-    // * maas: PolarDB model operator.
+    // The source of the model. Valid values:
+    // - bailian: Model Studio models.
+    // - custom: Custom models.
+    // - maas: PolarDB model operator.
     shared_ptr<string> modelFrom_ {};
     // The name of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
     shared_ptr<string> modelName_ {};
@@ -1385,7 +1402,9 @@ namespace Models
     shared_ptr<string> payType_ {};
     // The subscription period unit.
     shared_ptr<string> period_ {};
-    // The ID of the Polarlakebase cold storage or high-performance instance. By default, this parameter is empty. If you specify this parameter, the corresponding storage is mounted to the application. This parameter is supported only for the following applications:
+    // The instance ID of the PolarLakebase cold storage or high-performance instance. Default value: empty. If you specify this parameter, the corresponding storage is mounted to the application.
+    // 
+    // This parameter is supported only for the following applications:
     // - supabase
     // - raycluster
     shared_ptr<string> polarFSInstanceId_ {};
@@ -1393,31 +1412,33 @@ namespace Models
     shared_ptr<string> promotionCode_ {};
     // The region ID. Default value: the region of the instance.
     shared_ptr<string> regionId_ {};
-    // The ID of the resource group.
+    // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
     // The ID of the security group.
     shared_ptr<string> securityGroupId_ {};
-    // The name of the IP address whitelist group. Default value: default.
+    // The name of the IP address whitelist group. Default value: `default`.
     shared_ptr<string> securityIPArrayName_ {};
-    // The IP address whitelist. If you do not specify this parameter, the default value 127.0.0.1 is used.
+    // The IP address whitelist. If you do not specify this parameter, the default value `127.0.0.1` is used.
     shared_ptr<string> securityIPList_ {};
     // The type of the IP address.
     shared_ptr<string> securityIPType_ {};
-    // The ID of the skill template.
+    // Specifies whether to apply for the use of model space. This parameter takes effect only for Mem0 applications. The final admission is determined by the server.
+    shared_ptr<bool> shouldUseModelSpace_ {};
+    // The skill template ID.
     shared_ptr<string> skillTemplateId_ {};
-    // The list of storage resources for the application.
+    // The list of application storages.
     shared_ptr<vector<CreateApplicationRequest::Storages>> storages_ {};
-    // The tags.
+    // The tag.
     shared_ptr<vector<CreateApplicationRequest::Tag>> tag_ {};
     // The target version.
     shared_ptr<string> targetVersion_ {};
-    // The subscription duration.
+    // The subscription period.
     shared_ptr<string> usedTime_ {};
-    // The vSwitch ID. Default value: the current vSwitch in the primary zone of the instance.
+    // The vSwitch ID. Default value: the vSwitch in the primary zone of the instance.
     shared_ptr<string> vSwitchId_ {};
-    // The ID of the virtual private cloud (VPC).
+    // The VPC ID.
     shared_ptr<string> vpcId_ {};
-    // The VPC NAT gateway ID of the self-managed VPC NAT gateway for NAT mapping. If you specify this parameter, NAT mapping is enabled when the instance is created. The NAT gateway must be in the same VPC as the application, be of the private network (intranet) type, and be in the active state.
+    // The NAT gateway ID of the customer-managed VPC NAT gateway for NAT mapping. If you specify this parameter, NAT mapping is enabled when the instance is created. The NAT gateway must be in the same VPC as the application, use the private network type (intranet), and be in the active state.
     shared_ptr<string> vpcNatGatewayId_ {};
     // The zone ID. Default value: the primary zone of the instance.
     shared_ptr<string> zoneId_ {};

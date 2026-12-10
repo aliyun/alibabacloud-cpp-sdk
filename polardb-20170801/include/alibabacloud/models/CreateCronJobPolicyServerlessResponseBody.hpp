@@ -112,27 +112,26 @@ namespace Models
 
 
   protected:
-    // The action of the scheduled task. The value is fixed as `ModifyDBClusterServerlessConf`.
+    // The system-defined parameter. Valid value: **ModifyDBClusterServerlessConf**.
     shared_ptr<string> action_ {};
-    // The Cron expression.
+    // The cron expression.
     shared_ptr<string> cronExpression_ {};
     // The cluster ID.
     shared_ptr<string> DBClusterId_ {};
-    // The end time of the task. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format and in UTC.
+    // The end time of the task. Specify the time in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
     shared_ptr<string> endTime_ {};
     // The ID of the scheduled task.
     shared_ptr<string> jobId_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};
-    // The request ID.
+    // Id of the request
     shared_ptr<string> requestId_ {};
-    // The start time of the task. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format and in UTC.
+    // The start time of the task. Specify the time in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
     shared_ptr<string> startTime_ {};
-    // The status of the task. Valid values:
+    // The task status. Valid values:
     // 
-    // - `working`: The scheduled task is running.
-    // 
-    // - `finish`: The scheduled task is complete.
+    // * **working**: The periodic task is in effect.
+    // * **finish**: The periodic task is completed.
     shared_ptr<string> status_ {};
   };
 

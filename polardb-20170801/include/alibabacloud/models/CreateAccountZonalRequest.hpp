@@ -164,11 +164,11 @@ namespace Models
     // 
     // - It must be 2 to 256 characters in length.
     shared_ptr<string> accountDescription_ {};
-    // The name of the account. The name must meet the following requirements:
+    // The account name. The name must meet the following requirements:
     // 
     // - It must start with a lowercase letter and end with a letter or a digit.
     // 
-    // - It can contain lowercase letters, digits, and underscores (_).
+    // - It can contain only lowercase letters, digits, and underscores (_).
     // 
     // - It must be 2 to 16 characters in length.
     // 
@@ -176,7 +176,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> accountName_ {};
-    // The password of the account. The password must meet the following requirements:
+    // The account password. The password must meet the following requirements:
     // 
     // - It must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
     // 
@@ -188,27 +188,27 @@ namespace Models
     shared_ptr<string> accountPassword_ {};
     // The permissions of the account. Valid values:
     // 
-    // - ReadWrite: read and write permissions
+    // - ReadWrite: Read and write permissions.
     // 
-    // - ReadOnly: read-only permissions
+    // - ReadOnly: Read-only permissions.
     // 
-    // - DMLOnly: DML-only permissions
+    // - DMLOnly: DML-only permissions.
     // 
-    // - DDLOnly: DDL-only permissions
+    // - DDLOnly: DDL-only permissions.
     // 
-    // - ReadIndex: read and index permissions
+    // - ReadIndex: Read and index permissions.
     shared_ptr<string> accountPrivilege_ {};
-    // The type of the account. Valid values:
+    // The account type. Valid values:
     // 
-    // - Normal: standard account
+    // - Normal: Standard account.
     // 
-    // - Super: privileged account
+    // - Super: Privileged account.
     shared_ptr<string> accountType_ {};
     // The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and is case-sensitive. It can contain a maximum of 64 ASCII characters.
     shared_ptr<string> clientToken_ {};
     // The cluster ID.
     // 
-    // > Note: Only edge cluster (Zonal) IDs are supported. You can query them by calling the DescribeDBClustersZonal operation. Standard PolarDB cluster IDs returned by DescribeDBClusters cannot be used for this API operation.
+    // > Note: Only edge cluster (Zonal) IDs are supported. You can query them by calling the DescribeDBClustersZonal operation. Standard PolarDB cluster IDs returned by DescribeDBClusters cannot be used for this operation.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
@@ -218,11 +218,11 @@ namespace Models
     shared_ptr<string> nodeType_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // Specifies whether to grant the account permissions on all existing databases and all databases to be created in the cluster. Valid values:
+    // Specifies whether to grant permissions on all existing and future databases in the cluster. Valid values:
     // 
-    // - 0 or empty: no
+    // - 0 or empty: Does not grant permissions.
     // 
-    // - 1: yes
+    // - 1: Grants permissions.
     shared_ptr<string> privForAllDB_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};

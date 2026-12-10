@@ -112,13 +112,13 @@ namespace Models
 
 
   protected:
-    // Specifies whether to immediately start execution scheduling.
+    // Specifies whether to immediately enter the execution scheduling phase.
     // 
     // - 0: No (default).
     // - 1: Yes.
     // 
-    // >- If the value is 0, the SwitchTime parameter is required.
-    // >- If the value is 1, the SwitchTime parameter does not take effect. The event start time is set to the current time, and the switchover time is automatically calculated based on the new start time. The event immediately enters execution scheduling (not an immediate switchover) and begins pre-switchover preparations. The switchover is performed after the preparations are complete. You can call the DescribeActiveOperationTasks operation and obtain the preparation time from the PrepareInterval response parameter.
+    // > - If the value is 0, SwitchTime is required.
+    // > - If the value is 1, SwitchTime does not take effect. The event start time is set to the current time, and the switchover time is automatically calculated based on the new start time. The event immediately enters the execution scheduling phase (but does not switch over immediately). Preparations for the switchover are performed, and the switchover is executed after the preparations are complete. You can call the DescribeActiveOperationTasks operation and obtain the preparation time from the value of the PrepareInterval response parameter.
     shared_ptr<int32_t> immediateStart_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
@@ -130,11 +130,11 @@ namespace Models
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     shared_ptr<string> securityToken_ {};
-    // The planned switchover time to set. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+    // The scheduled switchover time to set. The time must be in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
     // 
     // > 
     // > - The time cannot be later than the deadline.
-    // > - You can call the DescribeActiveOperationTasks operation and obtain the deadline from the Deadline response parameter.
+    // > - You can call the DescribeActiveOperationTasks operation and obtain the deadline from the value of the Deadline response parameter.
     shared_ptr<string> switchTime_ {};
     // The list of task IDs.
     // 

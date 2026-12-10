@@ -76,7 +76,7 @@ namespace Models
     // * false
     // * true
     shared_ptr<bool> enableStrictCalculate_ {};
-    // The directory.
+    // The directory path.
     shared_ptr<string> path_ {};
     // The PolarFS instance ID.
     // 

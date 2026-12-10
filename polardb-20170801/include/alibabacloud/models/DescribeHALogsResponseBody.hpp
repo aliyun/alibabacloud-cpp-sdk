@@ -111,19 +111,19 @@ namespace Models
 
 
     protected:
-      // The switchover cause code.
+      // The cause code of the switchover.
       shared_ptr<string> switchCauseCode_ {};
-      // The switchover cause.
+      // The cause of the switchover.
       shared_ptr<string> switchCauseDetail_ {};
       // The end time of the switchover.
       // 
-      // The time is in ISO 8601 format in UTC (format: YYYY-MM-DDTHH:mm:ssZ).
+      // The time is displayed in the ISO 8601 standard in the `YYYY-MM-DDTHH:mm:ssZ` format. The time is in UTC.
       shared_ptr<string> switchFinishTime_ {};
       // The ID of the primary/secondary switchover log.
       shared_ptr<string> switchId_ {};
       // The start time of the switchover.
       // 
-      // The time is in ISO 8601 format in UTC (format: YYYY-MM-DDTHH:mm:ssZ).
+      // The time is displayed in the ISO 8601 standard in the `YYYY-MM-DDTHH:mm:ssZ` format. The time is in UTC.
       shared_ptr<string> switchStartTime_ {};
     };
 
@@ -203,15 +203,15 @@ namespace Models
     // - **polardb_mysql_ro**: read-only instance.
     // - **polardb_mysql_standby**: standby instance.
     shared_ptr<string> DBInstanceType_ {};
-    // The list of primary/secondary switchover logs.
+    // The primary/secondary switchover log list.
     shared_ptr<vector<DescribeHALogsResponseBody::HaLogItems>> haLogItems_ {};
     // Indicates whether primary/secondary switchover records exist. Valid values:
-    // - **1**: No records exist.
-    // - **0**: Records exist.
+    // - **1**: The records do not exist.
+    // - **0**: The records exist.
     shared_ptr<int32_t> haStatus_ {};
     // The number of items in the log list on the current page.
     shared_ptr<int32_t> itemsNumbers_ {};
-    // The page number. The value is a positive integer that does not exceed the maximum value of the Integer data type. Default value: 1.
+    // The page number. The value must be a positive integer that does not exceed the maximum value of the INTEGER data type. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Valid values: 30 to 100. Default value: 30.
     shared_ptr<int32_t> pageSize_ {};

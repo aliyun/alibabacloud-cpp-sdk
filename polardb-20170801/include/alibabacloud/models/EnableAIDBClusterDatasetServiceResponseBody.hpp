@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The instance ID of the dataset management service.
+    // The dataset management service instance ID.
     shared_ptr<string> DBClusterId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

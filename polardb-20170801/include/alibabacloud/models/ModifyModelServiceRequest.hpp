@@ -132,9 +132,9 @@ namespace Models
   protected:
     // The API key of the model service.
     shared_ptr<string> apiKey_ {};
-    // The upstream service URL.
+    // The address of the upstream service.
     shared_ptr<string> baseUrl_ {};
-    // The gateway cluster ID. You can obtain this ID from the GwClusterId parameter returned by the CreateGateway operation.
+    // The gateway instance ID. You can obtain this ID from the GwClusterId parameter returned by the CreateGateway operation.
     // 
     // This parameter is required.
     shared_ptr<string> gwClusterId_ {};
@@ -144,11 +144,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> modelCategory_ {};
-    // The model service ID. You can obtain this ID from the ModelServiceId parameter returned by the CreateModelService operation.
+    // The model service ID. You can obtain this ID from the ModelServiceId parameter returned by the CreateModelService operation. This parameter, along with GwClusterId and Name, is used to locate the model service to be modified.
     // 
     // This parameter is required.
     shared_ptr<string> modelServiceId_ {};
-    // The model service name.
+    // The model service name. This parameter and GwClusterId are used together to locate the model service to be modified. You must specify the current service name of the target service instead of a new service name. This operation does not support renaming the service by using this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};

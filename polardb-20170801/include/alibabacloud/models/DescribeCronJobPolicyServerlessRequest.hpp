@@ -112,7 +112,7 @@ namespace Models
 
 
   protected:
-    // The ID of the serverless cluster.
+    // The ID of the Serverless cluster.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
@@ -120,15 +120,12 @@ namespace Models
     shared_ptr<string> jobId_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The page number. Default value: 1.
+    // The page number for paging in a paged query. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of records to return on each page. Valid values:
-    // 
-    // - **30**
-    // 
-    // - **50**
-    // 
-    // - **100**
+    // The number of entries per page. Valid values:
+    // * **30**
+    // * **50**
+    // * **100**
     // 
     // Default value: **30**.
     shared_ptr<int32_t> pageSize_ {};

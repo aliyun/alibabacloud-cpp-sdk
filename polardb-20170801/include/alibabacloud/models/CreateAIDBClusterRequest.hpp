@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_CREATEAIDBCLUSTERREQUEST_HPP_
 #define ALIBABACLOUD_MODELS_CREATEAIDBCLUSTERREQUEST_HPP_
 #include <darabonba/Core.hpp>
+#include <map>
 #include <vector>
 using namespace std;
 using json = nlohmann::json;
@@ -19,10 +20,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AutoUseCoupon, autoUseCoupon_);
       DARABONBA_PTR_TO_JSON(Capacity, capacity_);
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
+      DARABONBA_PTR_TO_JSON(ContainerEnv, containerEnv_);
       DARABONBA_PTR_TO_JSON(CreatePublicEndpoint, createPublicEndpoint_);
       DARABONBA_PTR_TO_JSON(DBClusterDescription, DBClusterDescription_);
       DARABONBA_PTR_TO_JSON(DBClusterId, DBClusterId_);
       DARABONBA_PTR_TO_JSON(DBNodeClass, DBNodeClass_);
+      DARABONBA_PTR_TO_JSON(DeployForm, deployForm_);
+      DARABONBA_PTR_TO_JSON(DirectCommand, directCommand_);
+      DARABONBA_PTR_TO_JSON(DisplayModelName, displayModelName_);
       DARABONBA_PTR_TO_JSON(Extension, extension_);
       DARABONBA_PTR_TO_JSON(InferenceEngine, inferenceEngine_);
       DARABONBA_PTR_TO_JSON(KubeClusterId, kubeClusterId_);
@@ -57,10 +62,14 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(AutoUseCoupon, autoUseCoupon_);
       DARABONBA_PTR_FROM_JSON(Capacity, capacity_);
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
+      DARABONBA_PTR_FROM_JSON(ContainerEnv, containerEnv_);
       DARABONBA_PTR_FROM_JSON(CreatePublicEndpoint, createPublicEndpoint_);
       DARABONBA_PTR_FROM_JSON(DBClusterDescription, DBClusterDescription_);
       DARABONBA_PTR_FROM_JSON(DBClusterId, DBClusterId_);
       DARABONBA_PTR_FROM_JSON(DBNodeClass, DBNodeClass_);
+      DARABONBA_PTR_FROM_JSON(DeployForm, deployForm_);
+      DARABONBA_PTR_FROM_JSON(DirectCommand, directCommand_);
+      DARABONBA_PTR_FROM_JSON(DisplayModelName, displayModelName_);
       DARABONBA_PTR_FROM_JSON(Extension, extension_);
       DARABONBA_PTR_FROM_JSON(InferenceEngine, inferenceEngine_);
       DARABONBA_PTR_FROM_JSON(KubeClusterId, kubeClusterId_);
@@ -145,13 +154,14 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->ackAdmin_ == nullptr
-        && this->autoRenew_ == nullptr && this->autoUseCoupon_ == nullptr && this->capacity_ == nullptr && this->clientToken_ == nullptr && this->createPublicEndpoint_ == nullptr
-        && this->DBClusterDescription_ == nullptr && this->DBClusterId_ == nullptr && this->DBNodeClass_ == nullptr && this->extension_ == nullptr && this->inferenceEngine_ == nullptr
-        && this->kubeClusterId_ == nullptr && this->kubeConfig_ == nullptr && this->kubeManagement_ == nullptr && this->kubeType_ == nullptr && this->kubernetesConfig_ == nullptr
-        && this->managementMode_ == nullptr && this->modelName_ == nullptr && this->modelSpace_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr
-        && this->password_ == nullptr && this->payType_ == nullptr && this->period_ == nullptr && this->promotionCode_ == nullptr && this->regionId_ == nullptr
-        && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->securityGroupId_ == nullptr && this->storageSpace_ == nullptr && this->storageType_ == nullptr
-        && this->timeSlices_ == nullptr && this->usedTime_ == nullptr && this->VPCId_ == nullptr && this->vSwitchId_ == nullptr && this->zoneId_ == nullptr; };
+        && this->autoRenew_ == nullptr && this->autoUseCoupon_ == nullptr && this->capacity_ == nullptr && this->clientToken_ == nullptr && this->containerEnv_ == nullptr
+        && this->createPublicEndpoint_ == nullptr && this->DBClusterDescription_ == nullptr && this->DBClusterId_ == nullptr && this->DBNodeClass_ == nullptr && this->deployForm_ == nullptr
+        && this->directCommand_ == nullptr && this->displayModelName_ == nullptr && this->extension_ == nullptr && this->inferenceEngine_ == nullptr && this->kubeClusterId_ == nullptr
+        && this->kubeConfig_ == nullptr && this->kubeManagement_ == nullptr && this->kubeType_ == nullptr && this->kubernetesConfig_ == nullptr && this->managementMode_ == nullptr
+        && this->modelName_ == nullptr && this->modelSpace_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->password_ == nullptr
+        && this->payType_ == nullptr && this->period_ == nullptr && this->promotionCode_ == nullptr && this->regionId_ == nullptr && this->resourceOwnerAccount_ == nullptr
+        && this->resourceOwnerId_ == nullptr && this->securityGroupId_ == nullptr && this->storageSpace_ == nullptr && this->storageType_ == nullptr && this->timeSlices_ == nullptr
+        && this->usedTime_ == nullptr && this->VPCId_ == nullptr && this->vSwitchId_ == nullptr && this->zoneId_ == nullptr; };
     // ackAdmin Field Functions 
     bool hasAckAdmin() const { return this->ackAdmin_ != nullptr;};
     void deleteAckAdmin() { this->ackAdmin_ = nullptr;};
@@ -187,6 +197,15 @@ namespace Models
     inline CreateAIDBClusterRequest& setClientToken(string clientToken) { DARABONBA_PTR_SET_VALUE(clientToken_, clientToken) };
 
 
+    // containerEnv Field Functions 
+    bool hasContainerEnv() const { return this->containerEnv_ != nullptr;};
+    void deleteContainerEnv() { this->containerEnv_ = nullptr;};
+    inline const map<string, string> & getContainerEnv() const { DARABONBA_PTR_GET_CONST(containerEnv_, map<string, string>) };
+    inline map<string, string> getContainerEnv() { DARABONBA_PTR_GET(containerEnv_, map<string, string>) };
+    inline CreateAIDBClusterRequest& setContainerEnv(const map<string, string> & containerEnv) { DARABONBA_PTR_SET_VALUE(containerEnv_, containerEnv) };
+    inline CreateAIDBClusterRequest& setContainerEnv(map<string, string> && containerEnv) { DARABONBA_PTR_SET_RVALUE(containerEnv_, containerEnv) };
+
+
     // createPublicEndpoint Field Functions 
     bool hasCreatePublicEndpoint() const { return this->createPublicEndpoint_ != nullptr;};
     void deleteCreatePublicEndpoint() { this->createPublicEndpoint_ = nullptr;};
@@ -213,6 +232,27 @@ namespace Models
     void deleteDBNodeClass() { this->DBNodeClass_ = nullptr;};
     inline string getDBNodeClass() const { DARABONBA_PTR_GET_DEFAULT(DBNodeClass_, "") };
     inline CreateAIDBClusterRequest& setDBNodeClass(string DBNodeClass) { DARABONBA_PTR_SET_VALUE(DBNodeClass_, DBNodeClass) };
+
+
+    // deployForm Field Functions 
+    bool hasDeployForm() const { return this->deployForm_ != nullptr;};
+    void deleteDeployForm() { this->deployForm_ = nullptr;};
+    inline string getDeployForm() const { DARABONBA_PTR_GET_DEFAULT(deployForm_, "") };
+    inline CreateAIDBClusterRequest& setDeployForm(string deployForm) { DARABONBA_PTR_SET_VALUE(deployForm_, deployForm) };
+
+
+    // directCommand Field Functions 
+    bool hasDirectCommand() const { return this->directCommand_ != nullptr;};
+    void deleteDirectCommand() { this->directCommand_ = nullptr;};
+    inline string getDirectCommand() const { DARABONBA_PTR_GET_DEFAULT(directCommand_, "") };
+    inline CreateAIDBClusterRequest& setDirectCommand(string directCommand) { DARABONBA_PTR_SET_VALUE(directCommand_, directCommand) };
+
+
+    // displayModelName Field Functions 
+    bool hasDisplayModelName() const { return this->displayModelName_ != nullptr;};
+    void deleteDisplayModelName() { this->displayModelName_ = nullptr;};
+    inline string getDisplayModelName() const { DARABONBA_PTR_GET_DEFAULT(displayModelName_, "") };
+    inline CreateAIDBClusterRequest& setDisplayModelName(string displayModelName) { DARABONBA_PTR_SET_VALUE(displayModelName_, displayModelName) };
 
 
     // extension Field Functions 
@@ -418,22 +458,30 @@ namespace Models
     // 
     // > This parameter takes effect only when the **PayType** parameter is set to **Prepaid**.
     shared_ptr<string> autoRenew_ {};
-    // Specifies whether to automatically use coupons. Valid values:
-    // * true (default): uses coupons.
-    // * false: does not use coupons.
+    // Specifies whether to automatically use a coupon. Valid values:
+    // * true (default): uses a coupon.
+    // * false: does not use a coupon.
     shared_ptr<bool> autoUseCoupon_ {};
-    // The initial model capacity of the instance. The value must be a positive integer. A capacity unit of 1000 is equivalent to one L20N GPU.
+    // The initial model capacity of the instance. It must be a positive integer. A capacity unit of 1000 is equivalent to one L20N GPU.
     shared_ptr<int64_t> capacity_ {};
-    // The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. The token is generated by the client and must be unique across different requests. The token is case-sensitive and can be up to 64 ASCII characters in length.
+    // The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the token on the client side. Ensure that the token is unique across different requests. The token is case-sensitive and can be up to 64 ASCII characters in length.
     shared_ptr<string> clientToken_ {};
+    // The container environment variables for the dedicated model, configured based on the desired state.
+    shared_ptr<map<string, string>> containerEnv_ {};
     // Specifies whether to create a public endpoint.
     shared_ptr<string> createPublicEndpoint_ {};
-    // The description of the cluster. Fuzzy search is supported.
+    // The description of the cluster. Fuzzy match is supported.
     shared_ptr<string> DBClusterDescription_ {};
     // The PolarDB instance ID on which the application depends.
     shared_ptr<string> DBClusterId_ {};
-    // The node specifications. The specifications must be available in the target region and compatible with the selected model (ModelName) and GPU type. Example: polar.pg.g8.8xlarge.gu30 (the actual specifications used by AI clusters of the same product; you must still confirm availability in the target region and compatibility with ModelName and the GPU type before calling the API). If the specifications are unavailable, the P_ILLEGAL_CUSTOM_SPEC error is returned. For custom models, you can call the DescribeAvailableModels operation to query the model list. The DBInstanceClass field in Items indicates the deployment specifications registered for the custom model. For built-in models, this field may currently return a null value and cannot be used as the sole basis for discovering specifications.
+    // The node specifications. It must be active and available for sale in the target region, and compatible with the selected model (ModelName) and GPU type. Example: polar.pg.g8.8xlarge.gu30 (the actual specification used by AI clusters of the same product, and you must still confirm its availability in the target region and compatibility with the ModelName and GPU type before invoking the API). If the specification is not active, the P_ILLEGAL_CUSTOM_SPEC error is returned. For custom models, you can invoke DescribeAvailableModels to query the model list. The DBInstanceClass field in Items indicates the deployment specification registered for the custom model. For built-in models, this field may currently return a null value and cannot be used as the sole basis for specification discovery.
     shared_ptr<string> DBNodeClass_ {};
+    // The deployment mode. Valid values: shared and dedicated. If this parameter is not specified, the existing configuration is used.
+    shared_ptr<string> deployForm_ {};
+    // The complete startup command for the dedicated model.
+    shared_ptr<string> directCommand_ {};
+    // The model invocation name for clients.
+    shared_ptr<string> displayModelName_ {};
     // The extension.
     shared_ptr<string> extension_ {};
     // The inference engine.
@@ -442,7 +490,7 @@ namespace Models
     shared_ptr<string> kubeClusterId_ {};
     // The Kubernetes configuration.
     shared_ptr<string> kubeConfig_ {};
-    // The management mode of the Kubernetes cluster.
+    // The Kubernetes cluster management mode.
     shared_ptr<string> kubeManagement_ {};
     // The deployment type.
     shared_ptr<string> kubeType_ {};
@@ -465,12 +513,12 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> payType_ {};
-    // The subscription period. This parameter is required when the billing method is **Prepaid**. Specifies whether the subscription cluster is billed on a yearly or monthly basis. Valid values: 
+    // The subscription period. This parameter is required when the billing method is **Prepaid**. Specifies whether the subscription cluster is billed on a yearly or monthly basis. 
     // 
     // - **Year**: yearly.
     // - **Month**: monthly.
     shared_ptr<string> period_ {};
-    // The coupon code. If you do not specify this parameter, the default coupon is used.
+    // The coupon code. If this parameter is not specified, the default coupon is used.
     shared_ptr<string> promotionCode_ {};
     // The region ID.
     // 

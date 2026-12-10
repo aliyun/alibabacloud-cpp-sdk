@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_POLARDB20170801MODEL_HPP_
 #define ALIBABACLOUD_POLARDB20170801MODEL_HPP_
 #include <darabonba/Core.hpp>
+#include <alibabacloud/models/ItemsEngineConfigsValue.hpp>
 #include <alibabacloud/models/AbortDBClusterMigrationRequest.hpp>
 #include <alibabacloud/models/AbortDBClusterMigrationResponseBody.hpp>
 #include <alibabacloud/models/AbortDBClusterMigrationResponse.hpp>
@@ -101,6 +102,7 @@
 #include <alibabacloud/models/ContinueDBClusterMigrationResponseBody.hpp>
 #include <alibabacloud/models/ContinueDBClusterMigrationResponse.hpp>
 #include <alibabacloud/models/CreateAIDBClusterRequest.hpp>
+#include <alibabacloud/models/CreateAIDBClusterShrinkRequest.hpp>
 #include <alibabacloud/models/CreateAIDBClusterResponseBody.hpp>
 #include <alibabacloud/models/CreateAIDBClusterResponse.hpp>
 #include <alibabacloud/models/CreateAIDBClusterApiKeyRequest.hpp>
@@ -950,6 +952,9 @@
 #include <alibabacloud/models/DescribeModelApisRequest.hpp>
 #include <alibabacloud/models/DescribeModelApisResponseBody.hpp>
 #include <alibabacloud/models/DescribeModelApisResponse.hpp>
+#include <alibabacloud/models/DescribeModelClassListRequest.hpp>
+#include <alibabacloud/models/DescribeModelClassListResponseBody.hpp>
+#include <alibabacloud/models/DescribeModelClassListResponse.hpp>
 #include <alibabacloud/models/DescribeModelServicesRequest.hpp>
 #include <alibabacloud/models/DescribeModelServicesResponseBody.hpp>
 #include <alibabacloud/models/DescribeModelServicesResponse.hpp>
@@ -1254,6 +1259,7 @@
 #include <alibabacloud/models/ModifyAIDBClusterDescriptionResponseBody.hpp>
 #include <alibabacloud/models/ModifyAIDBClusterDescriptionResponse.hpp>
 #include <alibabacloud/models/ModifyAIDBClusterModelRequest.hpp>
+#include <alibabacloud/models/ModifyAIDBClusterModelShrinkRequest.hpp>
 #include <alibabacloud/models/ModifyAIDBClusterModelResponseBody.hpp>
 #include <alibabacloud/models/ModifyAIDBClusterModelResponse.hpp>
 #include <alibabacloud/models/ModifyAIDBClusterTaskRequest.hpp>

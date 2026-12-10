@@ -158,29 +158,29 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value on the client side. The value must be unique across different requests and is case-sensitive. It can contain up to 64 ASCII characters.
+    // The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, and ensure that the value is unique across different requests. The value is case-sensitive and can be up to 64 ASCII characters in length.
     shared_ptr<string> clientToken_ {};
-    // The ID of the PolarDB on ENS cluster. Only cluster IDs returned by the DescribeDBClustersZonal operation are supported. Before you call this operation, you must create an edge cluster by using ENS infrastructure. Standard PolarDB cluster IDs are not supported. Note: Only edge cluster IDs returned by DescribeDBClustersZonal are accepted, and the edge cluster must be created based on ENS.
+    // The ID of the PolarDB on ENS cluster. Only cluster IDs returned by the DescribeDBClustersZonal operation are supported. Before you call this operation, you must create an edge cluster by using Edge Node Service (ENS) infrastructure. Regular PolarDB cluster IDs are not supported. Note: Only edge cluster IDs returned by DescribeDBClustersZonal are accepted, and the edge cluster must be created based on ENS.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
     // Specifies whether to immediately execute or schedule the kernel version upgrade. Valid values:
     // 
-    // - **false** (default): Scheduled execution.
+    // - **false** (default): The upgrade is scheduled.
     // 
-    // - **true**: Immediate execution.
+    // - **true**: The upgrade is immediately executed.
     // 
     // > You do not need to specify this parameter when you invoke this operation.
     shared_ptr<bool> fromTimeService_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The latest time to start the scheduled task. The time must be in the `YYYY-MM-DDThh:mm:ssZ` format. The time must be in UTC.
+    // The latest time to start the scheduled task. Specify the time in the `YYYY-MM-DDThh:mm:ssZ` format. The time must be in UTC.
     // > * The latest time must be at least 30 minutes later than the start time.
     // > * If you specify `PlannedStartTime` but do not specify this parameter, the latest time to start the task defaults to 30 minutes after the start time. For example, if you set `PlannedStartTime` to `2021-01-14T09:00:00Z` and leave this parameter empty, the task starts at `2021-01-14T09:30:00Z` at the latest.
     shared_ptr<string> plannedEndTime_ {};
-    // The earliest time to start the scheduled Milvus version upgrade task. The time must be in the `YYYY-MM-DDThh:mm:ssZ` format. The time must be in UTC.
+    // The earliest time to start the scheduled kernel version upgrade task. Specify the time in the `YYYY-MM-DDThh:mm:ssZ` format. The time must be in UTC.
     // > * The start time must be within the next 24 hours. For example, if the current time is `2021-01-14T09:00:00Z`, the allowed start time ranges from `2021-01-14T09:00:00Z` to `2021-01-15T09:00:00Z`.
-    // > * If you leave this parameter empty, the Milvus version upgrade task is immediately executed by default.
+    // * If you leave this parameter empty, the upgrade task is immediately executed by default.
     shared_ptr<string> plannedStartTime_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
@@ -197,15 +197,15 @@ namespace Models
     // 
     // - **HOT**: Hot upgrade.
     // 
-    // - **COLD**: Cold upgrade. Only PolarDB for MySQL 8.0 Cluster Edition supports this upgrade method.
+    // - **COLD**: Cold upgrade. Currently, only PolarDB for MySQL 8.0 Cluster Edition supports this upgrade method.
     shared_ptr<string> upgradePolicy_ {};
     // The upgrade type. Valid values:
     // 
-    // - **PROXY**: Upgrades only PolarProxy.
+    // - **PROXY**: Only PolarProxy is upgraded.
     // 
-    // - **DB**: Upgrades only the database engine.
+    // - **DB**: Only the database engine is upgraded.
     // 
-    // - **ALL** (default): Upgrades both PolarProxy and the database engine.
+    // - **ALL** (default): Both PolarProxy and the database engine are upgraded.
     shared_ptr<string> upgradeType_ {};
   };
 

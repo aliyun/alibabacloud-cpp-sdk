@@ -88,15 +88,15 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> bucket_ {};
-    // The AccessKey ID of the storage bucket.
+    // The AccessKey ID of the bucket.
     // 
     // This parameter is required.
     shared_ptr<string> bucketAccessKeyId_ {};
-    // The AccessKey secret of the storage bucket.
+    // The AccessKey secret of the bucket.
     // 
     // This parameter is required.
     shared_ptr<string> bucketAccessKeySecret_ {};
-    // The cluster ID. This parameter is required. If you do not provide this parameter, the service returns InvalidDBClusterId.Malformed. You can call DescribeDBClusters to query the cluster ID in the destination region.
+    // The cluster ID. This parameter is required. If it is not provided, the service returns InvalidDBClusterId.Malformed. You can call DescribeDBClusters to query the cluster ID in the target region.
     shared_ptr<string> DBClusterId_ {};
     // The destination path.
     // 

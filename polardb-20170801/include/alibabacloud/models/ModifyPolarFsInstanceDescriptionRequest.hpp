@@ -68,13 +68,13 @@ namespace Models
   protected:
     // The cluster ID.
     // 
-    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query all clusters in the specified region, including cluster IDs.
+    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query all clusters in the target region, including cluster IDs.
     shared_ptr<string> DBClusterId_ {};
     // The description of the PolarFS instance.
     // 
     // This parameter is required.
     shared_ptr<string> polarFsInstanceDescription_ {};
-    // The PolarFS instance ID.
+    // The ID of the PolarFS instance.
     // 
     // This parameter is required.
     shared_ptr<string> polarFsInstanceId_ {};

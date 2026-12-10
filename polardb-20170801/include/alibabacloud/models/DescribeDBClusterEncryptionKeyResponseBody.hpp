@@ -156,37 +156,31 @@ namespace Models
       shared_ptr<string> aliasName_ {};
       // The UID of the Alibaba Cloud account that created the key.
       shared_ptr<string> creator_ {};
-      // The scheduled time to delete the key. The format is yyyy-MM-ddTHH:mm:ssZ (UTC).
+      // The scheduled deletion time of the key. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
       // 
-      // - This field is empty if the key is not scheduled for deletion.
+      // - If you have not scheduled the key for deletion, this field is empty.
       shared_ptr<string> deleteDate_ {};
       // The description of the key.
       shared_ptr<string> description_ {};
       // The key ID.
       shared_ptr<string> encryptionKey_ {};
       // The status of the key. Valid values:
-      // 
       // - Enabled: The key is enabled.
-      // 
-      // - Disabled: The key is not enabled.
+      // - Disabled: The key is disabled.
       shared_ptr<string> encryptionKeyStatus_ {};
       // The type of the key. Valid values:
-      // 
-      // - CMK: customer master key
-      // 
-      // - ServiceKey: service key
+      // - CMK: Customer master key.
+      // - ServiceKey: Service key.
       shared_ptr<string> keyType_ {};
-      // The purpose of the key.
+      // The usage of the key.
       shared_ptr<string> keyUsage_ {};
-      // The expiration time of the key. The format is yyyy-MM-ddTHH:mm:ssZ (UTC).
+      // The expiration time of the key material. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
       shared_ptr<string> materialExpireTime_ {};
-      // The source of the key.
+      // The origin of the key.
       shared_ptr<string> origin_ {};
-      // The service that uses the key. Valid values:
-      // 
-      // - TDE: transparent data encryption (TDE).
-      // 
-      // - DiskEncryption: disk encryption.
+      // The usage scenario of the key. Valid values:
+      // - TDE: Transparent data encryption.
+      // - DiskEncryption: Cloud disk encryption.
       shared_ptr<string> usedBy_ {};
     };
 
@@ -209,7 +203,7 @@ namespace Models
 
 
   protected:
-    // The list of keys.
+    // The list of encryption keys.
     shared_ptr<vector<DescribeDBClusterEncryptionKeyResponseBody::EncryptionKeyList>> encryptionKeyList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

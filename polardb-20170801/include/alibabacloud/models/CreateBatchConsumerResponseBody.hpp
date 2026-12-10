@@ -238,7 +238,7 @@ namespace Models
     protected:
       // Indicates whether the consumer is active.
       shared_ptr<bool> active_ {};
-      // The complete API key. This value is returned only in this response.
+      // The complete API key. This value is returned only in the current response.
       shared_ptr<string> apiKey_ {};
       // The MD5 hash of the API key.
       shared_ptr<string> apiKeyMd5_ {};
@@ -248,13 +248,13 @@ namespace Models
       shared_ptr<string> apiStatus_ {};
       // The budget limit, which is equal to the points of a single package.
       shared_ptr<int64_t> budgetLimit_ {};
-      // The ID of the budget policy. Each key has an independent budget policy.
+      // The ID of the budget policy. Each key has an independent policy.
       shared_ptr<string> budgetPolicyId_ {};
-      // The used budget.
+      // The used quota.
       shared_ptr<int64_t> budgetUsed_ {};
       // The ID of the consumer group.
       shared_ptr<string> consumerGroupId_ {};
-      // The user ID.
+      // The ID of the consumer.
       shared_ptr<string> consumerId_ {};
       // The consumer tag.
       shared_ptr<string> consumerTag_ {};
@@ -262,7 +262,7 @@ namespace Models
       shared_ptr<string> description_ {};
       // The expiration time.
       // 
-      // The time is in ISO 8601 format and UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).
+      // The time is displayed in the ISO 8601 standard in the UTC time zone. Format: YYYY-MM-DDTHH:mm:ssZ.
       shared_ptr<string> expireTime_ {};
       // Indicates whether the consumer has expired.
       shared_ptr<bool> expired_ {};
@@ -346,7 +346,7 @@ namespace Models
     // 
     // Default value: 30.
     shared_ptr<int32_t> pageSize_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The total number of pages.
     shared_ptr<int32_t> totalPages_ {};

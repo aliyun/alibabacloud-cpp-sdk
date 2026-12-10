@@ -138,7 +138,7 @@ namespace Models
   protected:
     // The PolarFS instance ID.
     shared_ptr<string> polarFsInstanceId_ {};
-    // The quota consistency check.
+    // The quota item.
     shared_ptr<CheckPolarFsQuotaConsistencyResponseBody::QuotaItem> quotaItem_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

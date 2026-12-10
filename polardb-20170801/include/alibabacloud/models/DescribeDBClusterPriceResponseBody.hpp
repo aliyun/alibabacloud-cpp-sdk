@@ -312,7 +312,7 @@ namespace Models
       shared_ptr<PriceInfo::Coupons> coupons_ {};
       // The currency unit.
       shared_ptr<string> currency_ {};
-      // The discount amount.
+      // The discount.
       shared_ptr<float> discountPrice_ {};
       // The original price.
       shared_ptr<float> originalPrice_ {};
@@ -369,12 +369,12 @@ namespace Models
     // * RENEW: renewal.
     // * CONVERT: billing method change.
     shared_ptr<string> orderType_ {};
-    // The pricing details.
+    // The detailed pricing information.
     shared_ptr<DescribeDBClusterPriceResponseBody::PriceInfo> priceInfo_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     shared_ptr<DescribeDBClusterPriceResponseBody::Rules> rules_ {};
-    // Indicates whether discounts are allowed.
+    // Specifies whether discounts are allowed.
     shared_ptr<bool> showDiscount_ {};
   };
 

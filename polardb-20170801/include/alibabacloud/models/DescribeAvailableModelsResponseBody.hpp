@@ -44,10 +44,15 @@ namespace Models
     class Items : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Items& obj) { 
+        DARABONBA_PTR_TO_JSON(BaseModelName, baseModelName_);
+        DARABONBA_PTR_TO_JSON(CommandPreview, commandPreview_);
         DARABONBA_PTR_TO_JSON(ContainerEnv, containerEnv_);
         DARABONBA_PTR_TO_JSON(CustomImageSource, customImageSource_);
         DARABONBA_PTR_TO_JSON(CustomModelName, customModelName_);
+        DARABONBA_PTR_TO_JSON(CustomOssBucketName, customOssBucketName_);
+        DARABONBA_PTR_TO_JSON(CustomOssBucketPath, customOssBucketPath_);
         DARABONBA_PTR_TO_JSON(DBInstanceClass, DBInstanceClass_);
+        DARABONBA_PTR_TO_JSON(DefaultModelInputRange, defaultModelInputRange_);
         DARABONBA_PTR_TO_JSON(DirectCommand, directCommand_);
         DARABONBA_PTR_TO_JSON(DisplayModelName, displayModelName_);
         DARABONBA_PTR_TO_JSON(GmtModified, gmtModified_);
@@ -57,19 +62,33 @@ namespace Models
         DARABONBA_PTR_TO_JSON(InferenceEngine, inferenceEngine_);
         DARABONBA_PTR_TO_JSON(MinimumCpu, minimumCpu_);
         DARABONBA_PTR_TO_JSON(MinimumMemory, minimumMemory_);
+        DARABONBA_PTR_TO_JSON(ModelId, modelId_);
+        DARABONBA_PTR_TO_JSON(ModelInputRanges, modelInputRanges_);
         DARABONBA_PTR_TO_JSON(ModelName, modelName_);
         DARABONBA_PTR_TO_JSON(ModelParams, modelParams_);
         DARABONBA_PTR_TO_JSON(ModelSeries, modelSeries_);
+        DARABONBA_PTR_TO_JSON(ModelSpec, modelSpec_);
         DARABONBA_PTR_TO_JSON(ModelType, modelType_);
         DARABONBA_PTR_TO_JSON(OssPath, ossPath_);
+        DARABONBA_PTR_TO_JSON(PfsInstanceId, pfsInstanceId_);
+        DARABONBA_PTR_TO_JSON(PfsPath, pfsPath_);
+        DARABONBA_PTR_TO_JSON(PublicWeightId, publicWeightId_);
+        DARABONBA_PTR_TO_JSON(RegionId, regionId_);
+        DARABONBA_PTR_TO_JSON(RegistrationVersion, registrationVersion_);
+        DARABONBA_PTR_TO_JSON(Source, source_);
         DARABONBA_PTR_TO_JSON(SupportedGpuModels, supportedGpuModels_);
         DARABONBA_PTR_TO_JSON(TuneArch, tuneArch_);
       };
       friend void from_json(const Darabonba::Json& j, Items& obj) { 
+        DARABONBA_PTR_FROM_JSON(BaseModelName, baseModelName_);
+        DARABONBA_PTR_FROM_JSON(CommandPreview, commandPreview_);
         DARABONBA_PTR_FROM_JSON(ContainerEnv, containerEnv_);
         DARABONBA_PTR_FROM_JSON(CustomImageSource, customImageSource_);
         DARABONBA_PTR_FROM_JSON(CustomModelName, customModelName_);
+        DARABONBA_PTR_FROM_JSON(CustomOssBucketName, customOssBucketName_);
+        DARABONBA_PTR_FROM_JSON(CustomOssBucketPath, customOssBucketPath_);
         DARABONBA_PTR_FROM_JSON(DBInstanceClass, DBInstanceClass_);
+        DARABONBA_PTR_FROM_JSON(DefaultModelInputRange, defaultModelInputRange_);
         DARABONBA_PTR_FROM_JSON(DirectCommand, directCommand_);
         DARABONBA_PTR_FROM_JSON(DisplayModelName, displayModelName_);
         DARABONBA_PTR_FROM_JSON(GmtModified, gmtModified_);
@@ -79,11 +98,20 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(InferenceEngine, inferenceEngine_);
         DARABONBA_PTR_FROM_JSON(MinimumCpu, minimumCpu_);
         DARABONBA_PTR_FROM_JSON(MinimumMemory, minimumMemory_);
+        DARABONBA_PTR_FROM_JSON(ModelId, modelId_);
+        DARABONBA_PTR_FROM_JSON(ModelInputRanges, modelInputRanges_);
         DARABONBA_PTR_FROM_JSON(ModelName, modelName_);
         DARABONBA_PTR_FROM_JSON(ModelParams, modelParams_);
         DARABONBA_PTR_FROM_JSON(ModelSeries, modelSeries_);
+        DARABONBA_PTR_FROM_JSON(ModelSpec, modelSpec_);
         DARABONBA_PTR_FROM_JSON(ModelType, modelType_);
         DARABONBA_PTR_FROM_JSON(OssPath, ossPath_);
+        DARABONBA_PTR_FROM_JSON(PfsInstanceId, pfsInstanceId_);
+        DARABONBA_PTR_FROM_JSON(PfsPath, pfsPath_);
+        DARABONBA_PTR_FROM_JSON(PublicWeightId, publicWeightId_);
+        DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
+        DARABONBA_PTR_FROM_JSON(RegistrationVersion, registrationVersion_);
+        DARABONBA_PTR_FROM_JSON(Source, source_);
         DARABONBA_PTR_FROM_JSON(SupportedGpuModels, supportedGpuModels_);
         DARABONBA_PTR_FROM_JSON(TuneArch, tuneArch_);
       };
@@ -136,17 +164,34 @@ namespace Models
 
 
       protected:
-        // The minimum number of GPUs.
+        // The minimum number of GPU cards.
         shared_ptr<string> gpuMinCount_ {};
-        // The GPU model.
+        // The GPU card type.
         shared_ptr<string> gpuModel_ {};
       };
 
-      virtual bool empty() const override { return this->containerEnv_ == nullptr
-        && this->customImageSource_ == nullptr && this->customModelName_ == nullptr && this->DBInstanceClass_ == nullptr && this->directCommand_ == nullptr && this->displayModelName_ == nullptr
+      virtual bool empty() const override { return this->baseModelName_ == nullptr
+        && this->commandPreview_ == nullptr && this->containerEnv_ == nullptr && this->customImageSource_ == nullptr && this->customModelName_ == nullptr && this->customOssBucketName_ == nullptr
+        && this->customOssBucketPath_ == nullptr && this->DBInstanceClass_ == nullptr && this->defaultModelInputRange_ == nullptr && this->directCommand_ == nullptr && this->displayModelName_ == nullptr
         && this->gmtModified_ == nullptr && this->gpuRequired_ == nullptr && this->imageImportStatus_ == nullptr && this->imageName_ == nullptr && this->inferenceEngine_ == nullptr
-        && this->minimumCpu_ == nullptr && this->minimumMemory_ == nullptr && this->modelName_ == nullptr && this->modelParams_ == nullptr && this->modelSeries_ == nullptr
-        && this->modelType_ == nullptr && this->ossPath_ == nullptr && this->supportedGpuModels_ == nullptr && this->tuneArch_ == nullptr; };
+        && this->minimumCpu_ == nullptr && this->minimumMemory_ == nullptr && this->modelId_ == nullptr && this->modelInputRanges_ == nullptr && this->modelName_ == nullptr
+        && this->modelParams_ == nullptr && this->modelSeries_ == nullptr && this->modelSpec_ == nullptr && this->modelType_ == nullptr && this->ossPath_ == nullptr
+        && this->pfsInstanceId_ == nullptr && this->pfsPath_ == nullptr && this->publicWeightId_ == nullptr && this->regionId_ == nullptr && this->registrationVersion_ == nullptr
+        && this->source_ == nullptr && this->supportedGpuModels_ == nullptr && this->tuneArch_ == nullptr; };
+      // baseModelName Field Functions 
+      bool hasBaseModelName() const { return this->baseModelName_ != nullptr;};
+      void deleteBaseModelName() { this->baseModelName_ = nullptr;};
+      inline string getBaseModelName() const { DARABONBA_PTR_GET_DEFAULT(baseModelName_, "") };
+      inline Items& setBaseModelName(string baseModelName) { DARABONBA_PTR_SET_VALUE(baseModelName_, baseModelName) };
+
+
+      // commandPreview Field Functions 
+      bool hasCommandPreview() const { return this->commandPreview_ != nullptr;};
+      void deleteCommandPreview() { this->commandPreview_ = nullptr;};
+      inline string getCommandPreview() const { DARABONBA_PTR_GET_DEFAULT(commandPreview_, "") };
+      inline Items& setCommandPreview(string commandPreview) { DARABONBA_PTR_SET_VALUE(commandPreview_, commandPreview) };
+
+
       // containerEnv Field Functions 
       bool hasContainerEnv() const { return this->containerEnv_ != nullptr;};
       void deleteContainerEnv() { this->containerEnv_ = nullptr;};
@@ -170,11 +215,32 @@ namespace Models
       inline Items& setCustomModelName(string customModelName) { DARABONBA_PTR_SET_VALUE(customModelName_, customModelName) };
 
 
+      // customOssBucketName Field Functions 
+      bool hasCustomOssBucketName() const { return this->customOssBucketName_ != nullptr;};
+      void deleteCustomOssBucketName() { this->customOssBucketName_ = nullptr;};
+      inline string getCustomOssBucketName() const { DARABONBA_PTR_GET_DEFAULT(customOssBucketName_, "") };
+      inline Items& setCustomOssBucketName(string customOssBucketName) { DARABONBA_PTR_SET_VALUE(customOssBucketName_, customOssBucketName) };
+
+
+      // customOssBucketPath Field Functions 
+      bool hasCustomOssBucketPath() const { return this->customOssBucketPath_ != nullptr;};
+      void deleteCustomOssBucketPath() { this->customOssBucketPath_ = nullptr;};
+      inline string getCustomOssBucketPath() const { DARABONBA_PTR_GET_DEFAULT(customOssBucketPath_, "") };
+      inline Items& setCustomOssBucketPath(string customOssBucketPath) { DARABONBA_PTR_SET_VALUE(customOssBucketPath_, customOssBucketPath) };
+
+
       // DBInstanceClass Field Functions 
       bool hasDBInstanceClass() const { return this->DBInstanceClass_ != nullptr;};
       void deleteDBInstanceClass() { this->DBInstanceClass_ = nullptr;};
       inline string getDBInstanceClass() const { DARABONBA_PTR_GET_DEFAULT(DBInstanceClass_, "") };
       inline Items& setDBInstanceClass(string DBInstanceClass) { DARABONBA_PTR_SET_VALUE(DBInstanceClass_, DBInstanceClass) };
+
+
+      // defaultModelInputRange Field Functions 
+      bool hasDefaultModelInputRange() const { return this->defaultModelInputRange_ != nullptr;};
+      void deleteDefaultModelInputRange() { this->defaultModelInputRange_ = nullptr;};
+      inline string getDefaultModelInputRange() const { DARABONBA_PTR_GET_DEFAULT(defaultModelInputRange_, "") };
+      inline Items& setDefaultModelInputRange(string defaultModelInputRange) { DARABONBA_PTR_SET_VALUE(defaultModelInputRange_, defaultModelInputRange) };
 
 
       // directCommand Field Functions 
@@ -242,6 +308,22 @@ namespace Models
       inline Items& setMinimumMemory(int64_t minimumMemory) { DARABONBA_PTR_SET_VALUE(minimumMemory_, minimumMemory) };
 
 
+      // modelId Field Functions 
+      bool hasModelId() const { return this->modelId_ != nullptr;};
+      void deleteModelId() { this->modelId_ = nullptr;};
+      inline int64_t getModelId() const { DARABONBA_PTR_GET_DEFAULT(modelId_, 0L) };
+      inline Items& setModelId(int64_t modelId) { DARABONBA_PTR_SET_VALUE(modelId_, modelId) };
+
+
+      // modelInputRanges Field Functions 
+      bool hasModelInputRanges() const { return this->modelInputRanges_ != nullptr;};
+      void deleteModelInputRanges() { this->modelInputRanges_ = nullptr;};
+      inline const vector<string> & getModelInputRanges() const { DARABONBA_PTR_GET_CONST(modelInputRanges_, vector<string>) };
+      inline vector<string> getModelInputRanges() { DARABONBA_PTR_GET(modelInputRanges_, vector<string>) };
+      inline Items& setModelInputRanges(const vector<string> & modelInputRanges) { DARABONBA_PTR_SET_VALUE(modelInputRanges_, modelInputRanges) };
+      inline Items& setModelInputRanges(vector<string> && modelInputRanges) { DARABONBA_PTR_SET_RVALUE(modelInputRanges_, modelInputRanges) };
+
+
       // modelName Field Functions 
       bool hasModelName() const { return this->modelName_ != nullptr;};
       void deleteModelName() { this->modelName_ = nullptr;};
@@ -265,6 +347,13 @@ namespace Models
       inline Items& setModelSeries(string modelSeries) { DARABONBA_PTR_SET_VALUE(modelSeries_, modelSeries) };
 
 
+      // modelSpec Field Functions 
+      bool hasModelSpec() const { return this->modelSpec_ != nullptr;};
+      void deleteModelSpec() { this->modelSpec_ = nullptr;};
+      inline string getModelSpec() const { DARABONBA_PTR_GET_DEFAULT(modelSpec_, "") };
+      inline Items& setModelSpec(string modelSpec) { DARABONBA_PTR_SET_VALUE(modelSpec_, modelSpec) };
+
+
       // modelType Field Functions 
       bool hasModelType() const { return this->modelType_ != nullptr;};
       void deleteModelType() { this->modelType_ = nullptr;};
@@ -277,6 +366,48 @@ namespace Models
       void deleteOssPath() { this->ossPath_ = nullptr;};
       inline string getOssPath() const { DARABONBA_PTR_GET_DEFAULT(ossPath_, "") };
       inline Items& setOssPath(string ossPath) { DARABONBA_PTR_SET_VALUE(ossPath_, ossPath) };
+
+
+      // pfsInstanceId Field Functions 
+      bool hasPfsInstanceId() const { return this->pfsInstanceId_ != nullptr;};
+      void deletePfsInstanceId() { this->pfsInstanceId_ = nullptr;};
+      inline string getPfsInstanceId() const { DARABONBA_PTR_GET_DEFAULT(pfsInstanceId_, "") };
+      inline Items& setPfsInstanceId(string pfsInstanceId) { DARABONBA_PTR_SET_VALUE(pfsInstanceId_, pfsInstanceId) };
+
+
+      // pfsPath Field Functions 
+      bool hasPfsPath() const { return this->pfsPath_ != nullptr;};
+      void deletePfsPath() { this->pfsPath_ = nullptr;};
+      inline string getPfsPath() const { DARABONBA_PTR_GET_DEFAULT(pfsPath_, "") };
+      inline Items& setPfsPath(string pfsPath) { DARABONBA_PTR_SET_VALUE(pfsPath_, pfsPath) };
+
+
+      // publicWeightId Field Functions 
+      bool hasPublicWeightId() const { return this->publicWeightId_ != nullptr;};
+      void deletePublicWeightId() { this->publicWeightId_ = nullptr;};
+      inline string getPublicWeightId() const { DARABONBA_PTR_GET_DEFAULT(publicWeightId_, "") };
+      inline Items& setPublicWeightId(string publicWeightId) { DARABONBA_PTR_SET_VALUE(publicWeightId_, publicWeightId) };
+
+
+      // regionId Field Functions 
+      bool hasRegionId() const { return this->regionId_ != nullptr;};
+      void deleteRegionId() { this->regionId_ = nullptr;};
+      inline string getRegionId() const { DARABONBA_PTR_GET_DEFAULT(regionId_, "") };
+      inline Items& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
+
+
+      // registrationVersion Field Functions 
+      bool hasRegistrationVersion() const { return this->registrationVersion_ != nullptr;};
+      void deleteRegistrationVersion() { this->registrationVersion_ = nullptr;};
+      inline string getRegistrationVersion() const { DARABONBA_PTR_GET_DEFAULT(registrationVersion_, "") };
+      inline Items& setRegistrationVersion(string registrationVersion) { DARABONBA_PTR_SET_VALUE(registrationVersion_, registrationVersion) };
+
+
+      // source Field Functions 
+      bool hasSource() const { return this->source_ != nullptr;};
+      void deleteSource() { this->source_ = nullptr;};
+      inline string getSource() const { DARABONBA_PTR_GET_DEFAULT(source_, "") };
+      inline Items& setSource(string source) { DARABONBA_PTR_SET_VALUE(source_, source) };
 
 
       // supportedGpuModels Field Functions 
@@ -296,42 +427,70 @@ namespace Models
 
 
     protected:
-      // The container startup environment variables registered for the custom model.
+      // The registered foundation model.
+      shared_ptr<string> baseModelName_ {};
+      // The preview of the full startup command for the default deployment configuration of the model. After selecting the specification and engine, use the corresponding CommandPreview in DescribeModelClassList.
+      shared_ptr<string> commandPreview_ {};
+      // The container startup environment variables of the custom model registration.
       shared_ptr<map<string, string>> containerEnv_ {};
       // The source image address registered by the customer.
       shared_ptr<string> customImageSource_ {};
       // The registration key of the custom model.
       shared_ptr<string> customModelName_ {};
-      // The deployment specifications registered for the custom model.
+      // The name of the source OSS bucket.
+      shared_ptr<string> customOssBucketName_ {};
+      // The path in the source OSS bucket.
+      shared_ptr<string> customOssBucketPath_ {};
+      // The deployment specification of the custom model registration.
       shared_ptr<string> DBInstanceClass_ {};
-      // The direct startup command registered for the custom model.
+      // The default input range code returned by the model catalog. Do not infer this value.
+      shared_ptr<string> defaultModelInputRange_ {};
+      // The direct startup command of the custom model registration.
       shared_ptr<string> directCommand_ {};
       // The display name of the model.
       shared_ptr<string> displayModelName_ {};
       // The last modification time of the registration.
       shared_ptr<string> gmtModified_ {};
-      // The supported GPU models.
+      // The supported GPU card types.
       shared_ptr<vector<Items::GpuRequired>> gpuRequired_ {};
       // The image import status. Valid values: Importing, Available, and Failed.
       shared_ptr<string> imageImportStatus_ {};
-      // The model service image address registered by the customer.
+      // The image address of the model service registered by the customer.
       shared_ptr<string> imageName_ {};
-      // The inference engine registered for the custom model.
+      // The inference engine of the custom model registration.
       shared_ptr<string> inferenceEngine_ {};
-      // The minimum CPU requirement.
+      // The minimum CPU.
       shared_ptr<int64_t> minimumCpu_ {};
-      // The minimum memory requirement.
+      // The minimum memory.
       shared_ptr<int64_t> minimumMemory_ {};
+      // The registration ID of the custom model.
+      shared_ptr<int64_t> modelId_ {};
+      // The full list of input range codes returned by the model catalog.
+      shared_ptr<vector<string>> modelInputRanges_ {};
       // The model name.
       shared_ptr<string> modelName_ {};
-      // The startup parameters registered for the custom model.
+      // The startup parameters of the custom model registration.
       shared_ptr<map<string, string>> modelParams_ {};
       // The model series.
       shared_ptr<string> modelSeries_ {};
+      // The model billing specification, which may differ from the deployed model name.
+      shared_ptr<string> modelSpec_ {};
       // The model type.
       shared_ptr<string> modelType_ {};
       // The OSS path of the custom model.
       shared_ptr<string> ossPath_ {};
+      // The ID of the AI cache instance for the PFS source.
+      shared_ptr<string> pfsInstanceId_ {};
+      // The absolute weight directory for the PFS source.
+      shared_ptr<string> pfsPath_ {};
+      // The model name in the public weight directory.
+      shared_ptr<string> publicWeightId_ {};
+      // The registered storage region.
+      shared_ptr<string> regionId_ {};
+      // The registration version fingerprint of the model-level configuration. Pass this value as is to ExpectedRegistrationVersion when modifying the model-level configuration.
+      shared_ptr<string> registrationVersion_ {};
+      // The weight source. Valid values: oss, pfs, and public.
+      shared_ptr<string> source_ {};
       // The supported GPU models.
       shared_ptr<vector<string>> supportedGpuModels_ {};
       // The model fine-tuning architecture.

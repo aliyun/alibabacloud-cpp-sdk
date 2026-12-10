@@ -84,11 +84,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> polarFsInstanceId_ {};
-    // The type of the quota to query.
+    // The type of quota to query.
     shared_ptr<string> quotaType_ {};
     // The region ID.
     // 
-    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to view all available regions under the current account, including the region IDs.
+    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to view all available regions under the current account, including region IDs.
     shared_ptr<string> regionId_ {};
   };
 

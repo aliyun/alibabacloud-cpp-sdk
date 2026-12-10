@@ -127,13 +127,13 @@ namespace Models
     shared_ptr<string> DBClusterId_ {};
     // The name of the database.
     shared_ptr<string> DBName_ {};
-    // The maximum number of entries to return in this call.
+    // The maximum number of entries to return for the current request.
     shared_ptr<int32_t> maxResults_ {};
     // The query token. Set the value to the NextToken value returned from the previous API call. If no subsequent query is required, do not specify this parameter.
     shared_ptr<string> nextToken_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The page number. Valid values: integers greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
+    // The page number. Valid values: integers greater than 0 and up to the maximum value of the Integer data type. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Valid values:
     // 

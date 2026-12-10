@@ -133,11 +133,11 @@ namespace Models
         shared_ptr<string> accountName_ {};
         // The permissions of the account. Valid values:
         // 
-        // * **ReadWrite**: read and write
-        // * **ReadOnly**: read-only 
-        // * **DMLOnly**: DML only
-        // * **DDLOnly**: DDL only
-        // * **ReadIndex**: read and index
+        // * **ReadWrite**: read and write permissions
+        // * **ReadOnly**: read-only permissions 
+        // * **DMLOnly**: DML-only permissions
+        // * **DDLOnly**: DDL-only permissions
+        // * **ReadIndex**: read-only and index permissions
         shared_ptr<string> accountPrivilege_ {};
         // The status of the account. Valid values: 
         // 
@@ -147,8 +147,8 @@ namespace Models
         shared_ptr<string> accountStatus_ {};
         // The authorization status. Valid values: 
         // 
-        // - **Empowering**: The account is being authorized.
-        // - **Empowered**: The account is authorized.
+        // - **Empowering**: The authorization is in progress.
+        // - **Empowered**: The authorization is complete.
         // - **Removing**: The permissions are being revoked.
         shared_ptr<string> privilegeStatus_ {};
       };
@@ -229,7 +229,7 @@ namespace Models
       // * **Oracle**
       // * **PostgreSQL**
       shared_ptr<string> engine_ {};
-      // The ID of the primary node that corresponds to the database in a Multi-master Cluster (Database/Table) Edition cluster.
+      // The ID of the primary node corresponding to the database in a Multi-master Cluster (Database/Table) cluster.
       shared_ptr<string> masterID_ {};
     };
 
@@ -282,7 +282,7 @@ namespace Models
   protected:
     // The details of the databases.
     shared_ptr<vector<DescribeDatabasesZonalResponseBody::Databases>> databases_ {};
-    // The maximum number of entries to return in this call.
+    // The maximum number of entries to return for the current request.
     shared_ptr<int32_t> maxResults_ {};
     // The query token. Set the value to the NextToken value returned from the previous API call. If no subsequent query is required, do not specify this parameter.
     shared_ptr<string> nextToken_ {};

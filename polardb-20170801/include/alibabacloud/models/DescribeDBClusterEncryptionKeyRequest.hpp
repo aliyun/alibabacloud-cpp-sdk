@@ -48,11 +48,10 @@ namespace Models
 
 
   protected:
-    // A client token to ensure the idempotence of the request.
+    // The client token.
     shared_ptr<string> clientToken_ {};
     // The cluster ID.
-    // 
-    // > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html)Operation to query the details of all clusters in your account, including cluster IDs.
+    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query the details of all clusters under your account, including the cluster IDs.
     shared_ptr<string> DBClusterId_ {};
   };
 

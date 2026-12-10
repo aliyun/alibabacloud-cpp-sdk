@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The error code returned when the task modification fails.
+    // The error code returned when the task update fails.
     shared_ptr<string> errorCode_ {};
-    // The ID of the task that failed to be modified.
+    // The ID of the task that failed to be updated.
     shared_ptr<string> errorTaskId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The number of successfully modified tasks.
+    // The number of tasks that were successfully updated.
     shared_ptr<string> successCount_ {};
   };
 

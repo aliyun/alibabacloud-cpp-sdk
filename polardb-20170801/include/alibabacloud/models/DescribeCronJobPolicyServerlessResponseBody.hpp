@@ -241,19 +241,19 @@ namespace Models
 
 
     protected:
-      // A system parameter. Set the value to **ModifyDBClusterServerlessConf**.
+      // The system-defined parameter. The value is **ModifyDBClusterServerlessConf**.
       shared_ptr<string> action_ {};
-      // Specifies whether to enable No-activity Suspension. Valid values:
+      // Specifies whether to enable the no-activity suspension feature. Valid values:
       // 
-      // - **true**: enabled
+      // - **true**: Enabled.
       // 
-      // - **false**: disabled (default)
+      // - **false**: Disabled (default).
       shared_ptr<string> allowShutDown_ {};
-      // The Cron expression for the scheduled task.
+      // The cron expression of the scheduled task.
       shared_ptr<string> cronExpression_ {};
       // The cluster ID.
       shared_ptr<string> DBClusterId_ {};
-      // The end time of the task. The time is in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+      // The end time of the task. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format and displayed in UTC.
       shared_ptr<string> endTime_ {};
       // The ID of the scheduled task.
       shared_ptr<string> jobId_ {};
@@ -261,37 +261,35 @@ namespace Models
       shared_ptr<string> orderId_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The maximum number of read-only IMCI nodes. Valid values: 1 to 15.
+      // The maximum number of read-only column store nodes. Valid values: 1 to 15.
       shared_ptr<string> scaleApRoNumMax_ {};
-      // The minimum number of read-only IMCI nodes. Valid values: 0 to 15.
+      // The minimum number of read-only column store nodes. Valid values: 0 to 15.
       shared_ptr<string> scaleApRoNumMin_ {};
-      // The maximum capacity. The value must be from 1 to 32. Unit: PCU.
+      // The maximum number of PCUs. Valid values: 1 to 32. Unit: PCU.
       shared_ptr<string> scaleMax_ {};
-      // The minimum capacity. The value must be from 0.25 to 32 and less than or equal to the maximum capacity. Unit: PolarDB Capacity Unit (PCU).
+      // The minimum number of PCUs. Valid values: 0.25 to 32. The minimum value must be less than or equal to the maximum value. Unit: PCU.
       shared_ptr<string> scaleMin_ {};
-      // The maximum number of read-only nodes. The value must be greater than or equal to the minimum value. Valid values: 0 to 15.
+      // The maximum number of read-only nodes for scaling. Valid values: 0 to 15.
       shared_ptr<string> scaleRoNumMax_ {};
-      // The minimum number of read-only nodes. Valid values: 0 to 15.
+      // The minimum number of read-only nodes for scaling. Valid values: 0 to 15.
       shared_ptr<string> scaleRoNumMin_ {};
-      // The detection period for No-activity Suspension. The value must be a multiple of 5. Valid values: 5 to 1440. Unit: minutes.
+      // The detection period for no-activity suspension. Valid values: 5 to 1440. Unit: minutes. The value must be a multiple of 5.
       shared_ptr<string> secondsUntilAutoPause_ {};
-      // The CPU utilization threshold for scaling up. Valid values: 40 to 100. Unit: %.
+      // The CPU scale-up threshold. Valid values: 40 to 100. Unit: %.
       shared_ptr<string> serverlessRuleCpuEnlargeThreshold_ {};
-      // The CPU utilization threshold for scaling down. Valid values: 10 to 100. Unit: %. The difference between the scale-up threshold and the scale-down threshold must be 30 or greater.
+      // The CPU scale-down threshold. Valid values: 10 to 100. Unit: %. The difference between the maximum value and the minimum value must be greater than or equal to 30.
       shared_ptr<string> serverlessRuleCpuShrinkThreshold_ {};
-      // The elasticity sensitivity. Valid values:
+      // The elastic sensitivity. Valid values:
       // 
-      // - normal: standard
-      // 
-      // - flexible: sensitive
+      // - normal: Standard.
+      // - flexible: Sensitive.
       shared_ptr<string> serverlessRuleMode_ {};
-      // The start time of the task. The time is in the `yyyy-MM-ddTHH:mmZ` format and in UTC.
+      // The start time of the task. The time is in the `yyyy-MM-ddTHH:mmZ` format and displayed in UTC.
       shared_ptr<string> startTime_ {};
       // The status of the task. Valid values:
       // 
-      // - **working**: The scheduled task is running.
-      // 
-      // - **finish**: The scheduled task is complete.
+      // * **working**: The periodic task is in effect.
+      // * **finish**: The periodic task is completed.
       shared_ptr<string> status_ {};
     };
 
@@ -339,17 +337,14 @@ namespace Models
     shared_ptr<vector<DescribeCronJobPolicyServerlessResponseBody::Items>> items_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of records on each page. Valid values:
-    // 
-    // - **30**
-    // 
-    // - **50**
-    // 
-    // - **100**
+    // The number of entries per page. Valid values:
+    // * **30**
+    // * **50**
+    // * **100**
     // 
     // Default value: **30**.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of the request.
+    // Id of the request
     shared_ptr<string> requestId_ {};
     // The total number of records.
     shared_ptr<int32_t> totalRecordCount_ {};

@@ -85,11 +85,11 @@ namespace Models
 
   protected:
     // Specifies whether to clean up data. Valid values:
-    // - **Enable**: Cleans up data.
-    // - **Disable**: Does not clean up data.
+    // - **Enable**: Enabled.
+    // - **Disable**: Disabled.
     shared_ptr<string> cleanData_ {};
-    // The cluster ID.
-    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query all clusters in the specified region, including their cluster IDs.
+    // The ID of the cluster.
+    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to view all clusters in the specified region, including the cluster ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};

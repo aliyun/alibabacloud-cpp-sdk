@@ -86,7 +86,7 @@ namespace Models
   protected:
     // The cluster ID.
     // 
-    // > Note: The DBClusterId must be the ID of a PolarDB on ENS cluster created by calling CreateDBCluster(CloudProvider=ENS, EnsRegionId=xxx).
+    // > Note: DBClusterId must be an edge (ENS) cluster ID created by calling CreateDBCluster(CloudProvider=ENS, EnsRegionId=xxx).
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};

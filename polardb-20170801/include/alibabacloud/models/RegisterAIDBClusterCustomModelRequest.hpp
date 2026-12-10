@@ -14,6 +14,7 @@ namespace Models
   class RegisterAIDBClusterCustomModelRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const RegisterAIDBClusterCustomModelRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(BaseModel, baseModel_);
       DARABONBA_PTR_TO_JSON(ContainerEnv, containerEnv_);
       DARABONBA_PTR_TO_JSON(CustomOssBucketName, customOssBucketName_);
       DARABONBA_PTR_TO_JSON(CustomOssBucketPath, customOssBucketPath_);
@@ -24,11 +25,16 @@ namespace Models
       DARABONBA_PTR_TO_JSON(InferenceEngine, inferenceEngine_);
       DARABONBA_PTR_TO_JSON(ModelName, modelName_);
       DARABONBA_PTR_TO_JSON(ModelParams, modelParams_);
+      DARABONBA_PTR_TO_JSON(PfsInstanceId, pfsInstanceId_);
+      DARABONBA_PTR_TO_JSON(PfsPath, pfsPath_);
+      DARABONBA_PTR_TO_JSON(PublicWeightId, publicWeightId_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(RegistryPassword, registryPassword_);
       DARABONBA_PTR_TO_JSON(RegistryUsername, registryUsername_);
+      DARABONBA_PTR_TO_JSON(Source, source_);
     };
     friend void from_json(const Darabonba::Json& j, RegisterAIDBClusterCustomModelRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(BaseModel, baseModel_);
       DARABONBA_PTR_FROM_JSON(ContainerEnv, containerEnv_);
       DARABONBA_PTR_FROM_JSON(CustomOssBucketName, customOssBucketName_);
       DARABONBA_PTR_FROM_JSON(CustomOssBucketPath, customOssBucketPath_);
@@ -39,9 +45,13 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(InferenceEngine, inferenceEngine_);
       DARABONBA_PTR_FROM_JSON(ModelName, modelName_);
       DARABONBA_PTR_FROM_JSON(ModelParams, modelParams_);
+      DARABONBA_PTR_FROM_JSON(PfsInstanceId, pfsInstanceId_);
+      DARABONBA_PTR_FROM_JSON(PfsPath, pfsPath_);
+      DARABONBA_PTR_FROM_JSON(PublicWeightId, publicWeightId_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(RegistryPassword, registryPassword_);
       DARABONBA_PTR_FROM_JSON(RegistryUsername, registryUsername_);
+      DARABONBA_PTR_FROM_JSON(Source, source_);
     };
     RegisterAIDBClusterCustomModelRequest() = default ;
     RegisterAIDBClusterCustomModelRequest(const RegisterAIDBClusterCustomModelRequest &) = default ;
@@ -54,10 +64,18 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->containerEnv_ == nullptr
-        && this->customOssBucketName_ == nullptr && this->customOssBucketPath_ == nullptr && this->DBInstanceClass_ == nullptr && this->directCommand_ == nullptr && this->displayModelName_ == nullptr
-        && this->imageName_ == nullptr && this->inferenceEngine_ == nullptr && this->modelName_ == nullptr && this->modelParams_ == nullptr && this->regionId_ == nullptr
-        && this->registryPassword_ == nullptr && this->registryUsername_ == nullptr; };
+    virtual bool empty() const override { return this->baseModel_ == nullptr
+        && this->containerEnv_ == nullptr && this->customOssBucketName_ == nullptr && this->customOssBucketPath_ == nullptr && this->DBInstanceClass_ == nullptr && this->directCommand_ == nullptr
+        && this->displayModelName_ == nullptr && this->imageName_ == nullptr && this->inferenceEngine_ == nullptr && this->modelName_ == nullptr && this->modelParams_ == nullptr
+        && this->pfsInstanceId_ == nullptr && this->pfsPath_ == nullptr && this->publicWeightId_ == nullptr && this->regionId_ == nullptr && this->registryPassword_ == nullptr
+        && this->registryUsername_ == nullptr && this->source_ == nullptr; };
+    // baseModel Field Functions 
+    bool hasBaseModel() const { return this->baseModel_ != nullptr;};
+    void deleteBaseModel() { this->baseModel_ = nullptr;};
+    inline string getBaseModel() const { DARABONBA_PTR_GET_DEFAULT(baseModel_, "") };
+    inline RegisterAIDBClusterCustomModelRequest& setBaseModel(string baseModel) { DARABONBA_PTR_SET_VALUE(baseModel_, baseModel) };
+
+
     // containerEnv Field Functions 
     bool hasContainerEnv() const { return this->containerEnv_ != nullptr;};
     void deleteContainerEnv() { this->containerEnv_ = nullptr;};
@@ -132,6 +150,27 @@ namespace Models
     inline RegisterAIDBClusterCustomModelRequest& setModelParams(map<string, string> && modelParams) { DARABONBA_PTR_SET_RVALUE(modelParams_, modelParams) };
 
 
+    // pfsInstanceId Field Functions 
+    bool hasPfsInstanceId() const { return this->pfsInstanceId_ != nullptr;};
+    void deletePfsInstanceId() { this->pfsInstanceId_ = nullptr;};
+    inline string getPfsInstanceId() const { DARABONBA_PTR_GET_DEFAULT(pfsInstanceId_, "") };
+    inline RegisterAIDBClusterCustomModelRequest& setPfsInstanceId(string pfsInstanceId) { DARABONBA_PTR_SET_VALUE(pfsInstanceId_, pfsInstanceId) };
+
+
+    // pfsPath Field Functions 
+    bool hasPfsPath() const { return this->pfsPath_ != nullptr;};
+    void deletePfsPath() { this->pfsPath_ = nullptr;};
+    inline string getPfsPath() const { DARABONBA_PTR_GET_DEFAULT(pfsPath_, "") };
+    inline RegisterAIDBClusterCustomModelRequest& setPfsPath(string pfsPath) { DARABONBA_PTR_SET_VALUE(pfsPath_, pfsPath) };
+
+
+    // publicWeightId Field Functions 
+    bool hasPublicWeightId() const { return this->publicWeightId_ != nullptr;};
+    void deletePublicWeightId() { this->publicWeightId_ = nullptr;};
+    inline string getPublicWeightId() const { DARABONBA_PTR_GET_DEFAULT(publicWeightId_, "") };
+    inline RegisterAIDBClusterCustomModelRequest& setPublicWeightId(string publicWeightId) { DARABONBA_PTR_SET_VALUE(publicWeightId_, publicWeightId) };
+
+
     // regionId Field Functions 
     bool hasRegionId() const { return this->regionId_ != nullptr;};
     void deleteRegionId() { this->regionId_ = nullptr;};
@@ -153,41 +192,54 @@ namespace Models
     inline RegisterAIDBClusterCustomModelRequest& setRegistryUsername(string registryUsername) { DARABONBA_PTR_SET_VALUE(registryUsername_, registryUsername) };
 
 
+    // source Field Functions 
+    bool hasSource() const { return this->source_ != nullptr;};
+    void deleteSource() { this->source_ = nullptr;};
+    inline string getSource() const { DARABONBA_PTR_GET_DEFAULT(source_, "") };
+    inline RegisterAIDBClusterCustomModelRequest& setSource(string source) { DARABONBA_PTR_SET_VALUE(source_, source) };
+
+
   protected:
-    // The startup environment variables of the container. Variable names cannot be empty or contain whitespace. Variable values can be empty strings.
+    // The foundation model. Required for new registrations. If omitted during an update, the original value is retained.
+    shared_ptr<string> baseModel_ {};
+    // The container startup environment variables. Variable names cannot be empty or contain whitespace. Variable values can be empty strings.
     shared_ptr<map<string, string>> containerEnv_ {};
-    // The name of the OSS bucket.
-    // 
-    // This parameter is required.
+    // The name of the OSS bucket. Required only when Source is set to oss.
     shared_ptr<string> customOssBucketName_ {};
-    // The path of the model in the OSS bucket.
-    // 
-    // This parameter is required.
+    // The model path in the OSS bucket. Required only when Source is set to oss. The path must start with a forward slash (/).
     shared_ptr<string> customOssBucketPath_ {};
-    // The GPU instance type used for model deployment. This parameter is required when configuring deployment parameters.
+    // The GPU instance type used for model deployment. Required when configuring deployment parameters.
     shared_ptr<string> DBInstanceClass_ {};
     // The direct startup command for the model container.
     shared_ptr<string> directCommand_ {};
-    // The display name in the candidate list and the initial client invocation name.
+    // The display name in the candidate list and the initial name for client invocation.
     shared_ptr<string> displayModelName_ {};
-    // The full reference of the custom inference image, in the format of registry/repository:tag.
+    // The full reference of the customer-owned inference image, in the format of registry/repository:tag.
     shared_ptr<string> imageName_ {};
-    // The inference engine. This parameter is required when configuring deployment parameters. Valid values: vllm and sglang.
+    // The inference engine. Required when configuring deployment parameters. Valid values: vllm and sglang.
     shared_ptr<string> inferenceEngine_ {};
-    // The registration key and directory name of the custom model.
+    // The custom model registration key and model directory name.
     // 
     // This parameter is required.
     shared_ptr<string> modelName_ {};
-    // The startup parameters of the model. Parameter keys must start with --.
+    // The model startup parameters. Parameter keys must start with --.
     shared_ptr<map<string, string>> modelParams_ {};
+    // The ID of the AI cache instance for the PFS source.
+    shared_ptr<string> pfsInstanceId_ {};
+    // The absolute weight directory for the PFS source.
+    shared_ptr<string> pfsPath_ {};
+    // The exact model name in the public weight directory.
+    shared_ptr<string> publicWeightId_ {};
     // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The password or temporary token for the image repository. This parameter is required when ImageName is specified.
+    // The password or temporary token for the customer image repository. Required when ImageName is specified. Can be omitted for anonymous images, but must be provided in pairs with the username.
     shared_ptr<string> registryPassword_ {};
-    // The username for the image repository. This parameter is required when ImageName is specified.
+    // The username for the customer image repository. Required when ImageName is specified. Can be omitted for anonymous images, but must be provided in pairs with the password.
     shared_ptr<string> registryUsername_ {};
+    // The source of the model weights. Valid values: oss, pfs, and public. If omitted, the default value is oss.
+    shared_ptr<string> source_ {};
   };
 
   } // namespace Models

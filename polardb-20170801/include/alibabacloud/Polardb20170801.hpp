@@ -214,9 +214,9 @@ namespace Polardb20170801
       Models::AnswerKnowledgeBaseResponse answerKnowledgeBase(const Models::AnswerKnowledgeBaseRequest &request);
 
       /**
-       * @summary Applies a prompt policy to an instance.
+       * @summary Applies prompt policies to an instance.
        *
-       * @description Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create a prompt, and then call this operation to apply the prompt policy.
+       * @description Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create prompts, and then call this operation to apply prompt policies.
        *
        * @param tmpReq ApplyApplicationPromptsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -225,9 +225,9 @@ namespace Polardb20170801
       Models::ApplyApplicationPromptsResponse applyApplicationPromptsWithOptions(const Models::ApplyApplicationPromptsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Applies a prompt policy to an instance.
+       * @summary Applies prompt policies to an instance.
        *
-       * @description Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create a prompt, and then call this operation to apply the prompt policy.
+       * @description Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create prompts, and then call this operation to apply prompt policies.
        *
        * @param request ApplyApplicationPromptsRequest
        * @return ApplyApplicationPromptsResponse
@@ -315,13 +315,13 @@ namespace Polardb20170801
       Models::BindPolarClawAgentResponse bindPolarClawAgent(const Models::BindPolarClawAgentRequest &request);
 
       /**
-       * @summary Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding succeeds, the target object is subject to the CPU quota limit defined by the resource control rule.
+       * @summary Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding is successful, the target object is subject to the CPU quota limits of the resource control rule.
        *
-       * @description Resource Control limits the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. This release supports creating, modifying, deleting, binding, and unbinding resource control rules. Querying Resource Control CPU usage is not supported.
-       * ### Before you begin
+       * @description Resource Control is used to limit the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, binding, and unbinding resource control rules, but does not support querying Resource Control CPU utilization.
+       * ### Limits
        * - This feature applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.
        * - The cluster kernel parameter loose_enable_resource_control must be set to ON.
-       * >Notice: This is a notice.</notice>
+       * >Notice: This is the notice content.</notice>
        *
        * @param request BindResourceControlRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -330,13 +330,13 @@ namespace Polardb20170801
       Models::BindResourceControlResponse bindResourceControlWithOptions(const Models::BindResourceControlRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding succeeds, the target object is subject to the CPU quota limit defined by the resource control rule.
+       * @summary Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding is successful, the target object is subject to the CPU quota limits of the resource control rule.
        *
-       * @description Resource Control limits the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. This release supports creating, modifying, deleting, binding, and unbinding resource control rules. Querying Resource Control CPU usage is not supported.
-       * ### Before you begin
+       * @description Resource Control is used to limit the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, binding, and unbinding resource control rules, but does not support querying Resource Control CPU utilization.
+       * ### Limits
        * - This feature applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.
        * - The cluster kernel parameter loose_enable_resource_control must be set to ON.
-       * >Notice: This is a notice.</notice>
+       * >Notice: This is the notice content.</notice>
        *
        * @param request BindResourceControlRequest
        * @return BindResourceControlResponse
@@ -490,7 +490,7 @@ namespace Polardb20170801
       Models::CheckDBNameResponse checkDBName(const Models::CheckDBNameRequest &request);
 
       /**
-       * @summary Checks the database name for ApsaraDB PolarDB on ENS.
+       * @summary Checks an ApsaraDB database name for PolarDB on ENS.
        *
        * @param request CheckDBNameZonalRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -499,7 +499,7 @@ namespace Polardb20170801
       Models::CheckDBNameZonalResponse checkDBNameZonalWithOptions(const Models::CheckDBNameZonalRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Checks the database name for ApsaraDB PolarDB on ENS.
+       * @summary Checks an ApsaraDB database name for PolarDB on ENS.
        *
        * @param request CheckDBNameZonalRequest
        * @return CheckDBNameZonalResponse
@@ -550,7 +550,7 @@ namespace Polardb20170801
        * @summary Checks the consistency status of quota settings in a PolarFS instance.
        *
        * @description ## Before you begin
-       * Before you call this operation, you must use SetPolarFsFileQuota to configure a quota for the target path specified by the Path parameter. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.
+       * Before you call this operation, you must configure a quota for the target path specified by the Path parameter by using SetPolarFsFileQuota. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.
        *
        * @param request CheckPolarFsQuotaConsistencyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -562,7 +562,7 @@ namespace Polardb20170801
        * @summary Checks the consistency status of quota settings in a PolarFS instance.
        *
        * @description ## Before you begin
-       * Before you call this operation, you must use SetPolarFsFileQuota to configure a quota for the target path specified by the Path parameter. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.
+       * Before you call this operation, you must configure a quota for the target path specified by the Path parameter by using SetPolarFsFileQuota. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.
        *
        * @param request CheckPolarFsQuotaConsistencyRequest
        * @return CheckPolarFsQuotaConsistencyResponse
@@ -679,11 +679,11 @@ namespace Polardb20170801
       /**
        * @summary Creates an AI cluster.
        *
-       * @param request CreateAIDBClusterRequest
+       * @param tmpReq CreateAIDBClusterRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return CreateAIDBClusterResponse
        */
-      Models::CreateAIDBClusterResponse createAIDBClusterWithOptions(const Models::CreateAIDBClusterRequest &request, const Darabonba::RuntimeOptions &runtime);
+      Models::CreateAIDBClusterResponse createAIDBClusterWithOptions(const Models::CreateAIDBClusterRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
        * @summary Creates an AI cluster.
@@ -1011,7 +1011,7 @@ namespace Polardb20170801
       /**
        * @summary Creates API keys in batches.
        *
-       * @description Prerequisites: Call CreateGwConsumerOrder first, providing GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken, and then call this operation to create consumers in batches. Before the call, you must also obtain a valid ConsumerGroupId by calling DescribeConsumerGroups with GwClusterId and RegionId, and explicitly pass it in.
+       * @description Prerequisites: First, call CreateGwConsumerOrder and specify GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken. Then, call this operation to create consumers in bulk. Before calling this operation, call DescribeConsumerGroups by specifying GwClusterId and RegionId to obtain a valid ConsumerGroupId and explicitly pass it in the request.
        *
        * @param request CreateBatchConsumerRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1022,7 +1022,7 @@ namespace Polardb20170801
       /**
        * @summary Creates API keys in batches.
        *
-       * @description Prerequisites: Call CreateGwConsumerOrder first, providing GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken, and then call this operation to create consumers in batches. Before the call, you must also obtain a valid ConsumerGroupId by calling DescribeConsumerGroups with GwClusterId and RegionId, and explicitly pass it in.
+       * @description Prerequisites: First, call CreateGwConsumerOrder and specify GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken. Then, call this operation to create consumers in bulk. Before calling this operation, call DescribeConsumerGroups by specifying GwClusterId and RegionId to obtain a valid ConsumerGroupId and explicitly pass it in the request.
        *
        * @param request CreateBatchConsumerRequest
        * @return CreateBatchConsumerResponse
@@ -1316,8 +1316,8 @@ namespace Polardb20170801
        * @summary Creates a database for a PolarDB cluster.
        *
        * @description The cluster must meet the following conditions. Otherwise, the creation fails:
-       * - The cluster is in the Running state.
-       * - The lock mode of the cluster is Normal.
+       * - The cluster is in the running state.
+       * - The lock mode of the cluster is normal.
        *
        * @param request CreateDatabaseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1329,8 +1329,8 @@ namespace Polardb20170801
        * @summary Creates a database for a PolarDB cluster.
        *
        * @description The cluster must meet the following conditions. Otherwise, the creation fails:
-       * - The cluster is in the Running state.
-       * - The lock mode of the cluster is Normal.
+       * - The cluster is in the running state.
+       * - The lock mode of the cluster is normal.
        *
        * @param request CreateDatabaseRequest
        * @return CreateDatabaseResponse
@@ -1338,11 +1338,11 @@ namespace Polardb20170801
       Models::CreateDatabaseResponse createDatabase(const Models::CreateDatabaseRequest &request);
 
       /**
-       * @summary Creates an ApsaraDB PolarDB edge database.
+       * @summary Creates a database in an ApsaraDB PolarDB on ENS edge cluster.
        *
-       * @description Prerequisites: The DBClusterId must be the ID of a PolarDB on ENS cluster. You can call the DescribeDBClustersZonal operation to query edge clusters in ENS dedicated regions, or call the CreateDBCluster operation with CloudProvider set to ENS to create an edge cluster, and then call CreateDatabaseZonal.
+       * @description Prerequisites: DBClusterId must be the ID of a PolarDB on ENS cluster. You can call DescribeDBClustersZonal to query edge clusters in ENS-specific regions, or create an edge cluster by specifying CloudProvider=ENS in the CreateDBCluster operation, and then call CreateDatabaseZonal.
        * ## Before you begin
-       * Append the complete dependency chain for creating an ENS cluster to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using the ENS API, then create an ENS cluster, and finally call CreateDatabaseZonal.
+       * Append the complete dependency chain description for ENS cluster creation to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using ENS product APIs, then create an ENS cluster, and finally call CreateDatabaseZonal.
        *
        * @param request CreateDatabaseZonalRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1351,11 +1351,11 @@ namespace Polardb20170801
       Models::CreateDatabaseZonalResponse createDatabaseZonalWithOptions(const Models::CreateDatabaseZonalRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates an ApsaraDB PolarDB edge database.
+       * @summary Creates a database in an ApsaraDB PolarDB on ENS edge cluster.
        *
-       * @description Prerequisites: The DBClusterId must be the ID of a PolarDB on ENS cluster. You can call the DescribeDBClustersZonal operation to query edge clusters in ENS dedicated regions, or call the CreateDBCluster operation with CloudProvider set to ENS to create an edge cluster, and then call CreateDatabaseZonal.
+       * @description Prerequisites: DBClusterId must be the ID of a PolarDB on ENS cluster. You can call DescribeDBClustersZonal to query edge clusters in ENS-specific regions, or create an edge cluster by specifying CloudProvider=ENS in the CreateDBCluster operation, and then call CreateDatabaseZonal.
        * ## Before you begin
-       * Append the complete dependency chain for creating an ENS cluster to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using the ENS API, then create an ENS cluster, and finally call CreateDatabaseZonal.
+       * Append the complete dependency chain description for ENS cluster creation to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using ENS product APIs, then create an ENS cluster, and finally call CreateDatabaseZonal.
        *
        * @param request CreateDatabaseZonalRequest
        * @return CreateDatabaseZonalResponse
@@ -2042,7 +2042,7 @@ namespace Polardb20170801
       /**
        * @summary Deletes an account for a PolarDB on ENS cluster.
        *
-       * @description Before you begin, call DescribeEdgeCloudRegion to query available edge regions and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control region. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create a PolarDB on ENS cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the PolarDB on ENS cluster ID and the account name.
+       * @description Before you begin, call DescribeEdgeCloudRegion to query available edge zones and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control zone. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create an edge cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the edge cluster ID and the account name.
        *
        * @param request DeleteAccountZonalRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2053,7 +2053,7 @@ namespace Polardb20170801
       /**
        * @summary Deletes an account for a PolarDB on ENS cluster.
        *
-       * @description Before you begin, call DescribeEdgeCloudRegion to query available edge regions and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control region. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create a PolarDB on ENS cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the PolarDB on ENS cluster ID and the account name.
+       * @description Before you begin, call DescribeEdgeCloudRegion to query available edge zones and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control zone. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create an edge cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the edge cluster ID and the account name.
        *
        * @param request DeleteAccountZonalRequest
        * @return DeleteAccountZonalResponse
@@ -2210,9 +2210,9 @@ namespace Polardb20170801
       Models::DeleteApplicationEndpointAddressResponse deleteApplicationEndpointAddress(const Models::DeleteApplicationEndpointAddressRequest &request);
 
       /**
-       * @summary Deletes the prompt policy for an application.
+       * @summary Deletes an application prompt policy.
        *
-       * @description Before you begin: Place an order on the purchase page or call CreateApplication (with MemApplicationSpec specified) to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, submit a prior application on the purchase page.
+       * @description Prerequisites: First, place an order on the buy page or call CreateApplication with MemApplicationSpec to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, complete the prerequisite application on the buy page.
        *
        * @param request DeleteApplicationPromptRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2221,9 +2221,9 @@ namespace Polardb20170801
       Models::DeleteApplicationPromptResponse deleteApplicationPromptWithOptions(const Models::DeleteApplicationPromptRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes the prompt policy for an application.
+       * @summary Deletes an application prompt policy.
        *
-       * @description Before you begin: Place an order on the purchase page or call CreateApplication (with MemApplicationSpec specified) to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, submit a prior application on the purchase page.
+       * @description Prerequisites: First, place an order on the buy page or call CreateApplication with MemApplicationSpec to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, complete the prerequisite application on the buy page.
        *
        * @param request DeleteApplicationPromptRequest
        * @return DeleteApplicationPromptResponse
@@ -2465,10 +2465,10 @@ namespace Polardb20170801
       Models::DeleteDataProcessJobTemplateResponse deleteDataProcessJobTemplate(const Models::DeleteDataProcessJobTemplateRequest &request);
 
       /**
-       * @summary Deletes a database from a PolarDB cluster.
+       * @summary Deletes a database in a PolarDB cluster.
        *
        * @description > - The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.
-       * > - The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.
+       * > - The database deletion is performed asynchronously. If the database is large, the deletion may take a long time. A successful response only indicates that the deletion request was submitted. To check whether the database is deleted, query the cluster to verify whether the database still exists.
        *
        * @param request DeleteDatabaseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2477,10 +2477,10 @@ namespace Polardb20170801
       Models::DeleteDatabaseResponse deleteDatabaseWithOptions(const Models::DeleteDatabaseRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a database from a PolarDB cluster.
+       * @summary Deletes a database in a PolarDB cluster.
        *
        * @description > - The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.
-       * > - The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.
+       * > - The database deletion is performed asynchronously. If the database is large, the deletion may take a long time. A successful response only indicates that the deletion request was submitted. To check whether the database is deleted, query the cluster to verify whether the database still exists.
        *
        * @param request DeleteDatabaseRequest
        * @return DeleteDatabaseResponse
@@ -2922,9 +2922,9 @@ namespace Polardb20170801
        * @summary Deletes PolarLakebase files. Currently, only the Basic Edition and Cold Storage Edition are supported.
        *
        * @description ## Request description
-       * - `PolarFsInstanceId` is a required parameter that specifies the PolarFS instance to operate.
+       * - The `PolarFsInstanceId` parameter is required and specifies the PolarFS instance to operate on.
        * - The `DBClusterId` parameter is optional. If provided, it indicates that the operation is associated with a specific PolarDB cluster.
-       * - The `Objects` parameter is a required array of character strings that lists all object paths to delete.
+       * - The `Objects` parameter is a required array of character strings that lists all object paths to be deleted.
        *
        * @param tmpReq DeletePolarFsObjectsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2936,9 +2936,9 @@ namespace Polardb20170801
        * @summary Deletes PolarLakebase files. Currently, only the Basic Edition and Cold Storage Edition are supported.
        *
        * @description ## Request description
-       * - `PolarFsInstanceId` is a required parameter that specifies the PolarFS instance to operate.
+       * - The `PolarFsInstanceId` parameter is required and specifies the PolarFS instance to operate on.
        * - The `DBClusterId` parameter is optional. If provided, it indicates that the operation is associated with a specific PolarDB cluster.
-       * - The `Objects` parameter is a required array of character strings that lists all object paths to delete.
+       * - The `Objects` parameter is a required array of character strings that lists all object paths to be deleted.
        *
        * @param request DeletePolarFsObjectsRequest
        * @return DeletePolarFsObjectsResponse
@@ -3972,7 +3972,7 @@ namespace Polardb20170801
       Models::DescribeAvailableCrossRegionsResponse describeAvailableCrossRegions(const Models::DescribeAvailableCrossRegionsRequest &request);
 
       /**
-       * @summary Retrieves a list of models in an AI cluster.
+       * @summary Retrieves the list of models in an AI cluster.
        *
        * @param request DescribeAvailableModelsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3981,7 +3981,7 @@ namespace Polardb20170801
       Models::DescribeAvailableModelsResponse describeAvailableModelsWithOptions(const Models::DescribeAvailableModelsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of models in an AI cluster.
+       * @summary Retrieves the list of models in an AI cluster.
        *
        * @param request DescribeAvailableModelsRequest
        * @return DescribeAvailableModelsResponse
@@ -4265,7 +4265,7 @@ namespace Polardb20170801
       Models::DescribeCostRulesResponse describeCostRules(const Models::DescribeCostRulesRequest &request);
 
       /**
-       * @summary Queries the policies for automatically triggered tasks.
+       * @summary Queries periodic task policies.
        *
        * @param request DescribeCronJobPolicyServerlessRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4274,7 +4274,7 @@ namespace Polardb20170801
       Models::DescribeCronJobPolicyServerlessResponse describeCronJobPolicyServerlessWithOptions(const Models::DescribeCronJobPolicyServerlessRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the policies for automatically triggered tasks.
+       * @summary Queries periodic task policies.
        *
        * @param request DescribeCronJobPolicyServerlessRequest
        * @return DescribeCronJobPolicyServerlessResponse
@@ -4418,12 +4418,12 @@ namespace Polardb20170801
       Models::DescribeDBClusterConnectivityResponse describeDBClusterConnectivity(const Models::DescribeDBClusterConnectivityRequest &request);
 
       /**
-       * @summary Queries the key usage details for a specified PolarDB cluster.
+       * @summary Queries the key usage details of a specified PolarDB instance.
        *
-       * @description ## Description
-       * - Query the key usage details for a PolarDB cluster, such as the key ID, status, and type.
-       * - The `DBClusterId`Parameter is required. It specifies the ID of the PolarDB cluster to query.
-       * - Before you call this operation, make sure that the required Resource Access Management (RAM) roles and policies are configured.
+       * @description ## Operation description
+       * - This operation retrieves the key usage details of a PolarDB instance, including the key ID, status, and type.
+       * - The `DBClusterId` parameter is required and specifies the PolarDB instance ID to query.
+       * - Make sure that the relevant RAM roles and policy are correctly configured before you invoke this operation.
        *
        * @param request DescribeDBClusterEncryptionKeyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4432,12 +4432,12 @@ namespace Polardb20170801
       Models::DescribeDBClusterEncryptionKeyResponse describeDBClusterEncryptionKeyWithOptions(const Models::DescribeDBClusterEncryptionKeyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the key usage details for a specified PolarDB cluster.
+       * @summary Queries the key usage details of a specified PolarDB instance.
        *
-       * @description ## Description
-       * - Query the key usage details for a PolarDB cluster, such as the key ID, status, and type.
-       * - The `DBClusterId`Parameter is required. It specifies the ID of the PolarDB cluster to query.
-       * - Before you call this operation, make sure that the required Resource Access Management (RAM) roles and policies are configured.
+       * @description ## Operation description
+       * - This operation retrieves the key usage details of a PolarDB instance, including the key ID, status, and type.
+       * - The `DBClusterId` parameter is required and specifies the PolarDB instance ID to query.
+       * - Make sure that the relevant RAM roles and policy are correctly configured before you invoke this operation.
        *
        * @param request DescribeDBClusterEncryptionKeyRequest
        * @return DescribeDBClusterEncryptionKeyResponse
@@ -4719,7 +4719,7 @@ namespace Polardb20170801
       Models::DescribeDBClusterVersionResponse describeDBClusterVersion(const Models::DescribeDBClusterVersionRequest &request);
 
       /**
-       * @summary Queries the version of a PolarDB on ENS cluster.
+       * @summary Queries the version of PolarDB on ENS.
        *
        * @param request DescribeDBClusterVersionZonalRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4728,7 +4728,7 @@ namespace Polardb20170801
       Models::DescribeDBClusterVersionZonalResponse describeDBClusterVersionZonalWithOptions(const Models::DescribeDBClusterVersionZonalRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the version of a PolarDB on ENS cluster.
+       * @summary Queries the version of PolarDB on ENS.
        *
        * @param request DescribeDBClusterVersionZonalRequest
        * @return DescribeDBClusterVersionZonalResponse
@@ -5360,7 +5360,7 @@ namespace Polardb20170801
       /**
        * @summary Queries high-availability logs of an instance.
        *
-       * @description >-  Only PolarDB for MySQL supports this operation.
+       * @description >- This operation is supported only by PolarDB for MySQL.
        *
        * @param request DescribeHALogsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5371,7 +5371,7 @@ namespace Polardb20170801
       /**
        * @summary Queries high-availability logs of an instance.
        *
-       * @description >-  Only PolarDB for MySQL supports this operation.
+       * @description >- This operation is supported only by PolarDB for MySQL.
        *
        * @param request DescribeHALogsRequest
        * @return DescribeHALogsResponse
@@ -5901,6 +5901,23 @@ namespace Polardb20170801
       Models::DescribeModelApisResponse describeModelApis(const Models::DescribeModelApisRequest &request);
 
       /**
+       * @summary Queries the available deployment specifications, inference engine configurations, and monthly subscription reference prices for a specified region and model.
+       *
+       * @param request DescribeModelClassListRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeModelClassListResponse
+       */
+      Models::DescribeModelClassListResponse describeModelClassListWithOptions(const Models::DescribeModelClassListRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the available deployment specifications, inference engine configurations, and monthly subscription reference prices for a specified region and model.
+       *
+       * @param request DescribeModelClassListRequest
+       * @return DescribeModelClassListResponse
+       */
+      Models::DescribeModelClassListResponse describeModelClassList(const Models::DescribeModelClassListRequest &request);
+
+      /**
        * @summary Queries the list of model services.
        *
        * @param request DescribeModelServicesRequest
@@ -6408,7 +6425,7 @@ namespace Polardb20170801
       Models::DescribePolarFsAttributeResponse describePolarFsAttribute(const Models::DescribePolarFsAttributeRequest &request);
 
       /**
-       * @summary Queries the PolarFS path mapping list.
+       * @summary Queries the list of PolarFS path mappings.
        *
        * @param request DescribePolarFsMappingRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6417,7 +6434,7 @@ namespace Polardb20170801
       Models::DescribePolarFsMappingResponse describePolarFsMappingWithOptions(const Models::DescribePolarFsMappingRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the PolarFS path mapping list.
+       * @summary Queries the list of PolarFS path mappings.
        *
        * @param request DescribePolarFsMappingRequest
        * @return DescribePolarFsMappingResponse
@@ -6479,8 +6496,8 @@ namespace Polardb20170801
        *
        * @description ## Request description
        * - This API operation is used to query all quota rules under a specific Polarlakebase instance. It supports fuzzy matching through the `QuotaNameMatch` and `PatternMatch` parameters.
-       * - The pagination feature is not yet public and will be available after the kernel is ready. Currently, there is no pagination limit on the returned results.
-       * - `PolarFsInstanceId` is required and is used to specify the Polarlakebase instance to query.
+       * - The pagination feature is not yet publicly available and will be enabled after the kernel is ready. Currently, there is no pagination limit on the returned results.
+       * - `PolarFsInstanceId` is a required parameter used to specify the Polarlakebase instance to query.
        * - Optional parameters such as `QuotaNameMatch` and `PatternMatch` can be used to further filter the matching quota rules.
        * - The returned data includes but is not limited to the total number of quota rules, the number of rules on the current page, and specific rule details (such as rule ID, name, description, and capacity limit).
        *
@@ -6495,8 +6512,8 @@ namespace Polardb20170801
        *
        * @description ## Request description
        * - This API operation is used to query all quota rules under a specific Polarlakebase instance. It supports fuzzy matching through the `QuotaNameMatch` and `PatternMatch` parameters.
-       * - The pagination feature is not yet public and will be available after the kernel is ready. Currently, there is no pagination limit on the returned results.
-       * - `PolarFsInstanceId` is required and is used to specify the Polarlakebase instance to query.
+       * - The pagination feature is not yet publicly available and will be enabled after the kernel is ready. Currently, there is no pagination limit on the returned results.
+       * - `PolarFsInstanceId` is a required parameter used to specify the Polarlakebase instance to query.
        * - Optional parameters such as `QuotaNameMatch` and `PatternMatch` can be used to further filter the matching quota rules.
        * - The returned data includes but is not limited to the total number of quota rules, the number of rules on the current page, and specific rule details (such as rule ID, name, description, and capacity limit).
        *
@@ -7047,12 +7064,12 @@ namespace Polardb20170801
       Models::DisableDBClusterDynamoDBResponse disableDBClusterDynamoDB(const Models::DisableDBClusterDynamoDBRequest &request);
 
       /**
-       * @summary Disables Orca for a cluster.
+       * @summary Disables the Orca feature for a cluster.
        *
        * @description ## Before you begin
-       * Cluster status constraint: The cluster must be in the Running state. After you enable Orca, wait for the status transition to complete (about 2 minutes) before you call this API operation. You can call the DescribeDBClusterAttribute operation to query the DBClusterStatus.
+       * Cluster status constraints: The cluster must be in the Running state. After Orca is enabled, you must wait for the status transition to complete (about 2 minutes) before calling this API operation. You can call the DescribeDBClusterAttribute operation to query DBClusterStatus.
        * ## Before you begin
-       * Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the link to the associated API operation.
+       * Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the associated API link.
        *
        * @param request DisableDBClusterOrcaRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -7061,12 +7078,12 @@ namespace Polardb20170801
       Models::DisableDBClusterOrcaResponse disableDBClusterOrcaWithOptions(const Models::DisableDBClusterOrcaRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Disables Orca for a cluster.
+       * @summary Disables the Orca feature for a cluster.
        *
        * @description ## Before you begin
-       * Cluster status constraint: The cluster must be in the Running state. After you enable Orca, wait for the status transition to complete (about 2 minutes) before you call this API operation. You can call the DescribeDBClusterAttribute operation to query the DBClusterStatus.
+       * Cluster status constraints: The cluster must be in the Running state. After Orca is enabled, you must wait for the status transition to complete (about 2 minutes) before calling this API operation. You can call the DescribeDBClusterAttribute operation to query DBClusterStatus.
        * ## Before you begin
-       * Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the link to the associated API operation.
+       * Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the associated API link.
        *
        * @param request DisableDBClusterOrcaRequest
        * @return DisableDBClusterOrcaResponse
@@ -7175,7 +7192,7 @@ namespace Polardb20170801
       /**
        * @summary Enables the dataset management service for a cold storage instance.
        *
-       * @description Operation description: The prerequisites section describes the resource type that DBClusterId must point to, the creation API used to obtain it, the ID format requirements, and the relationship and usage scenarios between RelativeDBClusterId and DBClusterId.
+       * @description Instructions to invoke: prerequisites section: Specifies the resource type that DBClusterId must point to, the API used to create the resource, the ID format requirements, and the relationship and Scenarios of RelativeDBClusterId and DBClusterId.
        *
        * @param request EnableAIDBClusterDatasetServiceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -7186,7 +7203,7 @@ namespace Polardb20170801
       /**
        * @summary Enables the dataset management service for a cold storage instance.
        *
-       * @description Operation description: The prerequisites section describes the resource type that DBClusterId must point to, the creation API used to obtain it, the ID format requirements, and the relationship and usage scenarios between RelativeDBClusterId and DBClusterId.
+       * @description Instructions to invoke: prerequisites section: Specifies the resource type that DBClusterId must point to, the API used to create the resource, the ID format requirements, and the relationship and Scenarios of RelativeDBClusterId and DBClusterId.
        *
        * @param request EnableAIDBClusterDatasetServiceRequest
        * @return EnableAIDBClusterDatasetServiceResponse
@@ -7194,7 +7211,7 @@ namespace Polardb20170801
       Models::EnableAIDBClusterDatasetServiceResponse enableAIDBClusterDatasetService(const Models::EnableAIDBClusterDatasetServiceRequest &request);
 
       /**
-       * @summary Enables the column store table feature for the specified PolarDB cluster.
+       * @summary Enables the column store table feature for a specified PolarDB cluster.
        *
        * @param request EnableDBClusterCTableRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -7203,7 +7220,7 @@ namespace Polardb20170801
       Models::EnableDBClusterCTableResponse enableDBClusterCTableWithOptions(const Models::EnableDBClusterCTableRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Enables the column store table feature for the specified PolarDB cluster.
+       * @summary Enables the column store table feature for a specified PolarDB cluster.
        *
        * @param request EnableDBClusterCTableRequest
        * @return EnableDBClusterCTableResponse
@@ -7370,13 +7387,13 @@ namespace Polardb20170801
       Models::EnableSQLRateLimitingRulesResponse enableSQLRateLimitingRules(const Models::EnableSQLRateLimitingRulesRequest &request);
 
       /**
-       * @summary Enables steady-state Serverless for the associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.
+       * @summary Enables steady-state Serverless for an associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.
        *
-       * @description Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
-       * You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.
+       * @description Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+       * You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs outside the defined specifications and do not include the defined specifications.
        * - If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.
        * - If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.
-       * - To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+       * - To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable Search Serverless, call DisableSearchServerless.
        * A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.
        *
        * @param request EnableSearchServerlessRequest
@@ -7386,13 +7403,13 @@ namespace Polardb20170801
       Models::EnableSearchServerlessResponse enableSearchServerlessWithOptions(const Models::EnableSearchServerlessRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Enables steady-state Serverless for the associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.
+       * @summary Enables steady-state Serverless for an associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.
        *
-       * @description Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
-       * You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.
+       * @description Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+       * You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs outside the defined specifications and do not include the defined specifications.
        * - If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.
        * - If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.
-       * - To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+       * - To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable Search Serverless, call DisableSearchServerless.
        * A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.
        *
        * @param request EnableSearchServerlessRequest
@@ -7452,11 +7469,11 @@ namespace Polardb20170801
       Models::FailoverDBClusterResponse failoverDBCluster(const Models::FailoverDBClusterRequest &request);
 
       /**
-       * @summary Performs a primary/secondary switchover.
+       * @summary Switches the primary node of an edge cluster.
        *
-       * @description Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed by using MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.
+       * @description Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.
        * ## Before you begin
-       * Complete the prerequisites. Note that this API applies only to edge clusters deployed by using MyBase or ENS. Specify the method to obtain the edge cluster ID, and note that you must use FailoverDBCluster for standard clusters.
+       * Complete the prerequisites. Note that this API applies only to edge clusters deployed through MyBase or ENS, specify the method to obtain edge clusters, and state that standard clusters should use FailoverDBCluster.
        *
        * @param request FailoverDBClusterZonalRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -7465,11 +7482,11 @@ namespace Polardb20170801
       Models::FailoverDBClusterZonalResponse failoverDBClusterZonalWithOptions(const Models::FailoverDBClusterZonalRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a primary/secondary switchover.
+       * @summary Switches the primary node of an edge cluster.
        *
-       * @description Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed by using MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.
+       * @description Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.
        * ## Before you begin
-       * Complete the prerequisites. Note that this API applies only to edge clusters deployed by using MyBase or ENS. Specify the method to obtain the edge cluster ID, and note that you must use FailoverDBCluster for standard clusters.
+       * Complete the prerequisites. Note that this API applies only to edge clusters deployed through MyBase or ENS, specify the method to obtain edge clusters, and state that standard clusters should use FailoverDBCluster.
        *
        * @param request FailoverDBClusterZonalRequest
        * @return FailoverDBClusterZonalResponse
@@ -7590,10 +7607,10 @@ namespace Polardb20170801
        * @summary Grants a standard account access to a specified database in a PolarDB cluster.
        *
        * @description >* An account can be associated with one or more databases.
-       * >* If the target account already has access permissions to the specified database, the operation directly returns a success response.
-       * >* The cluster must be in the running state. Otherwise, the operation fails.
+       * >* If the target account already has access permissions for the specified database, the request succeeds directly.
+       * >* The cluster must be in the Running state. Otherwise, the operation failed.
        * >* Only PolarDB for MySQL is supported.
-       * >* A privileged account has permissions on all databases in the cluster by default and does not require authorization.
+       * >* Privileged accounts have permissions on all databases in the cluster by default and do not require authorization.
        *
        * @param request GrantAccountPrivilegeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -7605,10 +7622,10 @@ namespace Polardb20170801
        * @summary Grants a standard account access to a specified database in a PolarDB cluster.
        *
        * @description >* An account can be associated with one or more databases.
-       * >* If the target account already has access permissions to the specified database, the operation directly returns a success response.
-       * >* The cluster must be in the running state. Otherwise, the operation fails.
+       * >* If the target account already has access permissions for the specified database, the request succeeds directly.
+       * >* The cluster must be in the Running state. Otherwise, the operation failed.
        * >* Only PolarDB for MySQL is supported.
-       * >* A privileged account has permissions on all databases in the cluster by default and does not require authorization.
+       * >* Privileged accounts have permissions on all databases in the cluster by default and do not require authorization.
        *
        * @param request GrantAccountPrivilegeRequest
        * @return GrantAccountPrivilegeResponse
@@ -7616,7 +7633,7 @@ namespace Polardb20170801
       Models::GrantAccountPrivilegeResponse grantAccountPrivilege(const Models::GrantAccountPrivilegeRequest &request);
 
       /**
-       * @summary Modifies the privileges of an account in a PolarDB on ENS cluster.
+       * @summary Modifies the account permissions of PolarDB on ENS.
        *
        * @param request GrantAccountPrivilegeZonalRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -7625,7 +7642,7 @@ namespace Polardb20170801
       Models::GrantAccountPrivilegeZonalResponse grantAccountPrivilegeZonalWithOptions(const Models::GrantAccountPrivilegeZonalRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the privileges of an account in a PolarDB on ENS cluster.
+       * @summary Modifies the account permissions of PolarDB on ENS.
        *
        * @param request GrantAccountPrivilegeZonalRequest
        * @return GrantAccountPrivilegeZonalResponse
@@ -7826,16 +7843,16 @@ namespace Polardb20170801
       Models::ModifyAIDBClusterDescriptionResponse modifyAIDBClusterDescription(const Models::ModifyAIDBClusterDescriptionRequest &request);
 
       /**
-       * @summary Modifies the AI cluster model or the customer-facing invocation name.
+       * @summary Modifies the model or display name of an AI cluster.
        *
-       * @param request ModifyAIDBClusterModelRequest
+       * @param tmpReq ModifyAIDBClusterModelRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return ModifyAIDBClusterModelResponse
        */
-      Models::ModifyAIDBClusterModelResponse modifyAIDBClusterModelWithOptions(const Models::ModifyAIDBClusterModelRequest &request, const Darabonba::RuntimeOptions &runtime);
+      Models::ModifyAIDBClusterModelResponse modifyAIDBClusterModelWithOptions(const Models::ModifyAIDBClusterModelRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the AI cluster model or the customer-facing invocation name.
+       * @summary Modifies the model or display name of an AI cluster.
        *
        * @param request ModifyAIDBClusterModelRequest
        * @return ModifyAIDBClusterModelResponse
@@ -8256,7 +8273,7 @@ namespace Polardb20170801
       Models::ModifyCostRuleResponse modifyCostRule(const Models::ModifyCostRuleRequest &request);
 
       /**
-       * @summary Modifies a scheduled task policy.
+       * @summary Modifies the policy for a scheduled task.
        *
        * @param request ModifyCronJobPolicyServerlessRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -8265,7 +8282,7 @@ namespace Polardb20170801
       Models::ModifyCronJobPolicyServerlessResponse modifyCronJobPolicyServerlessWithOptions(const Models::ModifyCronJobPolicyServerlessRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies a scheduled task policy.
+       * @summary Modifies the policy for a scheduled task.
        *
        * @param request ModifyCronJobPolicyServerlessRequest
        * @return ModifyCronJobPolicyServerlessResponse
@@ -8290,7 +8307,7 @@ namespace Polardb20170801
       Models::ModifyDBClusterResponse modifyDBCluster(const Models::ModifyDBClusterRequest &request);
 
       /**
-       * @summary Creates or modifies the whitelist of a cluster, including IP whitelists and security groups.
+       * @summary Creates or modifies the whitelist of a cluster, including IP address whitelists and security groups.
        *
        * @param request ModifyDBClusterAccessWhitelistRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -8299,7 +8316,7 @@ namespace Polardb20170801
       Models::ModifyDBClusterAccessWhitelistResponse modifyDBClusterAccessWhitelistWithOptions(const Models::ModifyDBClusterAccessWhitelistRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates or modifies the whitelist of a cluster, including IP whitelists and security groups.
+       * @summary Creates or modifies the whitelist of a cluster, including IP address whitelists and security groups.
        *
        * @param request ModifyDBClusterAccessWhitelistRequest
        * @return ModifyDBClusterAccessWhitelistResponse
@@ -8455,7 +8472,7 @@ namespace Polardb20170801
       /**
        * @summary Modifies the endpoint of PolarDB on ENS.
        *
-       * @description This operation is applicable only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation is not applicable to common PolarDB clusters.
+       * @description This operation applies only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation does not apply to common PolarDB clusters.
        *
        * @param request ModifyDBClusterEndpointZonalRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -8466,7 +8483,7 @@ namespace Polardb20170801
       /**
        * @summary Modifies the endpoint of PolarDB on ENS.
        *
-       * @description This operation is applicable only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation is not applicable to common PolarDB clusters.
+       * @description This operation applies only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation does not apply to common PolarDB clusters.
        *
        * @param request ModifyDBClusterEndpointZonalRequest
        * @return ModifyDBClusterEndpointZonalResponse
@@ -8495,7 +8512,7 @@ namespace Polardb20170801
       Models::ModifyDBClusterMaintainTimeResponse modifyDBClusterMaintainTime(const Models::ModifyDBClusterMaintainTimeRequest &request);
 
       /**
-       * @summary Switches or rolls back a migration task for the one-click upgrade from ApsaraDB RDS to PolarDB.
+       * @summary Switches or rolls back a migration task for one-click upgrade from ApsaraDB RDS to PolarDB.
        *
        * @description * If you call this operation before the switchover, a switchover is performed.
        * * If you call this operation after the switchover is completed, a rollback is performed. 
@@ -8510,7 +8527,7 @@ namespace Polardb20170801
       Models::ModifyDBClusterMigrationResponse modifyDBClusterMigrationWithOptions(const Models::ModifyDBClusterMigrationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Switches or rolls back a migration task for the one-click upgrade from ApsaraDB RDS to PolarDB.
+       * @summary Switches or rolls back a migration task for one-click upgrade from ApsaraDB RDS to PolarDB.
        *
        * @description * If you call this operation before the switchover, a switchover is performed.
        * * If you call this operation after the switchover is completed, a rollback is performed. 
@@ -9239,7 +9256,7 @@ namespace Polardb20170801
       Models::ModifyPolarFsInstanceDescriptionResponse modifyPolarFsInstanceDescription(const Models::ModifyPolarFsInstanceDescriptionRequest &request);
 
       /**
-       * @summary Modifies the bucket credentials for the PolarFS path mapping.
+       * @summary Modifies the bucket credentials for a PolarFS path mapping.
        *
        * @param request ModifyPolarFsMappingAuthRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -9248,7 +9265,7 @@ namespace Polardb20170801
       Models::ModifyPolarFsMappingAuthResponse modifyPolarFsMappingAuthWithOptions(const Models::ModifyPolarFsMappingAuthRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the bucket credentials for the PolarFS path mapping.
+       * @summary Modifies the bucket credentials for a PolarFS path mapping.
        *
        * @param request ModifyPolarFsMappingAuthRequest
        * @return ModifyPolarFsMappingAuthResponse
@@ -9424,7 +9441,7 @@ namespace Polardb20170801
       Models::ModifySecurityIpsResponse modifySecurityIps(const Models::ModifySecurityIpsRequest &request);
 
       /**
-       * @summary Modifies task information in Task Center.
+       * @summary Updates task information in the task center.
        *
        * @param request ModifyTaskInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -9433,7 +9450,7 @@ namespace Polardb20170801
       Models::ModifyTaskInfoResponse modifyTaskInfoWithOptions(const Models::ModifyTaskInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies task information in Task Center.
+       * @summary Updates task information in the task center.
        *
        * @param request ModifyTaskInfoRequest
        * @return ModifyTaskInfoResponse
@@ -9663,7 +9680,7 @@ namespace Polardb20170801
       /**
        * @summary Removes a paired PolarClaw device.
        *
-       * @description Before you call this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair. After approval, the device is added to the paired device list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app, and cannot be completed solely through API calls.
+       * @description Before calling this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair to appear in the Paired list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app and cannot be completed by using API calls alone.
        *
        * @param request RemovePolarClawDevicePairRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -9674,7 +9691,7 @@ namespace Polardb20170801
       /**
        * @summary Removes a paired PolarClaw device.
        *
-       * @description Before you call this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair. After approval, the device is added to the paired device list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app, and cannot be completed solely through API calls.
+       * @description Before calling this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair to appear in the Paired list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app and cannot be completed by using API calls alone.
        *
        * @param request RemovePolarClawDevicePairRequest
        * @return RemovePolarClawDevicePairResponse
@@ -9741,7 +9758,7 @@ namespace Polardb20170801
       Models::ResetAccountPasswordResponse resetAccountPassword(const Models::ResetAccountPasswordRequest &request);
 
       /**
-       * @summary Resets an account in a PolarDB for Xscale cluster.
+       * @summary Resets the account of a PolarDB edge cluster.
        *
        * @param request ResetAccountZonalRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -9750,7 +9767,7 @@ namespace Polardb20170801
       Models::ResetAccountZonalResponse resetAccountZonalWithOptions(const Models::ResetAccountZonalRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Resets an account in a PolarDB for Xscale cluster.
+       * @summary Resets the account of a PolarDB edge cluster.
        *
        * @param request ResetAccountZonalRequest
        * @return ResetAccountZonalResponse
@@ -9921,12 +9938,12 @@ namespace Polardb20170801
       Models::RestartDBNodeResponse restartDBNode(const Models::RestartDBNodeRequest &request);
 
       /**
-       * @summary Restarts a node of an edge cluster for PolarDB on ENS.
+       * @summary Restarts a node in a PolarDB on ENS cluster.
        *
-       * @description ## 前提条件
-       * 本接口用于重启边缘云（ENS）PolarDB 集群的节点。边缘云集群需通过 CreateDBCluster 创建，并将 CloudProvider 设置为 ENS；可通过 DescribeDBClustersZonal 查询当前账号下的边缘云集群及其节点，通过 DescribeEdgeCloudRegion 查询可用的边缘云地域、中心管控地域（CentralControlRegionId）及备用边缘云地域。
-       * ## 地域说明
-       * 本接口 spec 未声明、也不转发 RegionId 参数；但通过 SDK 或 OpenAPI 调用时仍需指定地域，请使用 DescribeEdgeCloudRegion 返回的中心管控地域 ID，以完成 endpoint 路由；未指定地域时 SDK 无法构建正确的区域化 endpoint。若研发确认该接口为非地域化接口、调用时无需地域路由，则以研发结论为准。
+       * @description ## Before you begin
+       * This operation restarts a node in a PolarDB on ENS cluster. Edge clusters must be created by calling CreateDBCluster with CloudProvider set to ENS. You can call DescribeDBClustersZonal to query edge clusters and their nodes under the current account, and call DescribeEdgeCloudRegion to query available edge cloud regions, central control regions (CentralControlRegionId), and secondary edge cloud regions.
+       * ## Region information
+       * The RegionId parameter is not declared or forwarded in the specification of this operation. However, you must still specify a region when you invoke this operation through an SDK or an API call. Use the central control region ID returned by DescribeEdgeCloudRegion to complete endpoint routing. If no region is specified, the SDK cannot construct the correct area endpoint. If the development team confirms that this is a non-regionalized operation and region routing is not required when you invoke it, follow their conclusion.
        *
        * @param request RestartDBNodeZonalRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -9935,12 +9952,12 @@ namespace Polardb20170801
       Models::RestartDBNodeZonalResponse restartDBNodeZonalWithOptions(const Models::RestartDBNodeZonalRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Restarts a node of an edge cluster for PolarDB on ENS.
+       * @summary Restarts a node in a PolarDB on ENS cluster.
        *
-       * @description ## 前提条件
-       * 本接口用于重启边缘云（ENS）PolarDB 集群的节点。边缘云集群需通过 CreateDBCluster 创建，并将 CloudProvider 设置为 ENS；可通过 DescribeDBClustersZonal 查询当前账号下的边缘云集群及其节点，通过 DescribeEdgeCloudRegion 查询可用的边缘云地域、中心管控地域（CentralControlRegionId）及备用边缘云地域。
-       * ## 地域说明
-       * 本接口 spec 未声明、也不转发 RegionId 参数；但通过 SDK 或 OpenAPI 调用时仍需指定地域，请使用 DescribeEdgeCloudRegion 返回的中心管控地域 ID，以完成 endpoint 路由；未指定地域时 SDK 无法构建正确的区域化 endpoint。若研发确认该接口为非地域化接口、调用时无需地域路由，则以研发结论为准。
+       * @description ## Before you begin
+       * This operation restarts a node in a PolarDB on ENS cluster. Edge clusters must be created by calling CreateDBCluster with CloudProvider set to ENS. You can call DescribeDBClustersZonal to query edge clusters and their nodes under the current account, and call DescribeEdgeCloudRegion to query available edge cloud regions, central control regions (CentralControlRegionId), and secondary edge cloud regions.
+       * ## Region information
+       * The RegionId parameter is not declared or forwarded in the specification of this operation. However, you must still specify a region when you invoke this operation through an SDK or an API call. Use the central control region ID returned by DescribeEdgeCloudRegion to complete endpoint routing. If no region is specified, the SDK cannot construct the correct area endpoint. If the development team confirms that this is a non-regionalized operation and region routing is not required when you invoke it, follow their conclusion.
        *
        * @param request RestartDBNodeZonalRequest
        * @return RestartDBNodeZonalResponse
@@ -10050,7 +10067,7 @@ namespace Polardb20170801
       Models::RevokeAccountPrivilegeResponse revokeAccountPrivilege(const Models::RevokeAccountPrivilegeRequest &request);
 
       /**
-       * @summary Revokes account permissions.
+       * @summary Revokes account privileges.
        *
        * @param request RevokeAccountPrivilegeZonalRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -10059,7 +10076,7 @@ namespace Polardb20170801
       Models::RevokeAccountPrivilegeZonalResponse revokeAccountPrivilegeZonalWithOptions(const Models::RevokeAccountPrivilegeZonalRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Revokes account permissions.
+       * @summary Revokes account privileges.
        *
        * @param request RevokeAccountPrivilegeZonalRequest
        * @return RevokeAccountPrivilegeZonalResponse
@@ -10277,11 +10294,11 @@ namespace Polardb20170801
       Models::UnbindPolarClawAgentResponse unbindPolarClawAgent(const Models::UnbindPolarClawAgentRequest &request);
 
       /**
-       * @summary Unbinds a specified resource control rule from a user, database, query, or connection in a PolarDB for MySQL cluster. After the unbinding is successful, the resource control rule no longer limits the CPU quota of the corresponding target object.
+       * @summary Disassociates a specified resource control rule from users, databases, queries, or connections in a PolarDB for MySQL cluster. After the disassociation succeeds, the resource control rule no longer limits the CPU quota of the corresponding target objects.
        *
-       * @description Resource Control is used to limit the CPU resources that can be used by a specified user, database, query, or connection in a PolarDB for MySQL cluster. This release provides the capabilities to create, modify, delete, attach, and unbind resource control rules. It does not provide the capability to query Resource Control CPU usage.
-       * ### Before you begin
-       * - This operation applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.
+       * @description Resource Control is used to limit the CPU resources available to specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, associating, and disassociating resource control rules, but does not support querying Resource Control CPU utilization.
+       * ### Limits
+       * - Applicable only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.
        * - The cluster kernel parameter loose_enable_resource_control must be set to ON.
        * >Notice: This is a notice.</notice>
        *
@@ -10292,11 +10309,11 @@ namespace Polardb20170801
       Models::UnbindResourceControlResponse unbindResourceControlWithOptions(const Models::UnbindResourceControlRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Unbinds a specified resource control rule from a user, database, query, or connection in a PolarDB for MySQL cluster. After the unbinding is successful, the resource control rule no longer limits the CPU quota of the corresponding target object.
+       * @summary Disassociates a specified resource control rule from users, databases, queries, or connections in a PolarDB for MySQL cluster. After the disassociation succeeds, the resource control rule no longer limits the CPU quota of the corresponding target objects.
        *
-       * @description Resource Control is used to limit the CPU resources that can be used by a specified user, database, query, or connection in a PolarDB for MySQL cluster. This release provides the capabilities to create, modify, delete, attach, and unbind resource control rules. It does not provide the capability to query Resource Control CPU usage.
-       * ### Before you begin
-       * - This operation applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.
+       * @description Resource Control is used to limit the CPU resources available to specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, associating, and disassociating resource control rules, but does not support querying Resource Control CPU utilization.
+       * ### Limits
+       * - Applicable only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.
        * - The cluster kernel parameter loose_enable_resource_control must be set to ON.
        * >Notice: This is a notice.</notice>
        *
@@ -10602,7 +10619,7 @@ namespace Polardb20170801
       Models::UpgradeDBClusterVersionResponse upgradeDBClusterVersion(const Models::UpgradeDBClusterVersionRequest &request);
 
       /**
-       * @summary Upgrades the minor engine version of a PolarDB on ENS cluster.
+       * @summary Upgrades the minor version of a PolarDB on ENS cluster.
        *
        * @param request UpgradeDBClusterVersionZonalRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -10611,7 +10628,7 @@ namespace Polardb20170801
       Models::UpgradeDBClusterVersionZonalResponse upgradeDBClusterVersionZonalWithOptions(const Models::UpgradeDBClusterVersionZonalRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Upgrades the minor engine version of a PolarDB on ENS cluster.
+       * @summary Upgrades the minor version of a PolarDB on ENS cluster.
        *
        * @param request UpgradeDBClusterVersionZonalRequest
        * @return UpgradeDBClusterVersionZonalResponse

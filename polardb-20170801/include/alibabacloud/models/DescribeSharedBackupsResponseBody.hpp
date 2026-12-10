@@ -230,8 +230,8 @@ namespace Models
       // The data backup method. Only snapshot backups are supported. The value is fixed as **Snapshot**.
       shared_ptr<string> backupMethod_ {};
       // The backup mode. Valid values: 
-      // * **Automated**: automatic backup
-      // * **Manual**: manual backup
+      // * **Automated**: automatic backup.
+      // * **Manual**: manual backup.
       shared_ptr<string> backupMode_ {};
       // The size of the backup file. Unit: bytes.
       shared_ptr<string> backupSetSize_ {};
@@ -244,8 +244,8 @@ namespace Models
       // The backup type. Only full backups are supported. The value is fixed as **FullBackup**.
       shared_ptr<string> backupType_ {};
       // The backup set level. Valid values:
-      // * **Level-1**: level-1 backup
-      // * **Level-2**: level-2 backup
+      // * **Level-1**: level-1 backup.
+      // * **Level-2**: level-2 backup.
       shared_ptr<string> backupsLevel_ {};
       // The point in time of the consistent snapshot. The value is a UNIX timestamp. Unit: seconds.
       shared_ptr<string> consistentTime_ {};
@@ -256,12 +256,12 @@ namespace Models
       // The database engine version.
       shared_ptr<string> DBVersion_ {};
       // The billing method. Valid values:
-      // * **Postpaid**: pay-as-you-go
-      // * **Prepaid**: subscription
+      // * **Postpaid**: pay-as-you-go.
+      // * **Prepaid**: subscription.
       shared_ptr<string> payType_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The Serverless type. A value of **AgileServerless** indicates that the current cluster is a Serverless cluster. An empty value indicates that the current cluster is one of the common clusters.
+      // The serverless type. A value of **AgileServerless** indicates that the current cluster is a serverless cluster. An empty value indicates that the current cluster is one of the common clusters.
       shared_ptr<string> serverlessType_ {};
       // The share type.
       shared_ptr<string> shareType_ {};

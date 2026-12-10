@@ -20,7 +20,11 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ModelName, modelName_);
       DARABONBA_PTR_TO_JSON(ModelType, modelType_);
       DARABONBA_PTR_TO_JSON(OssPath, ossPath_);
+      DARABONBA_PTR_TO_JSON(PfsInstanceId, pfsInstanceId_);
+      DARABONBA_PTR_TO_JSON(PfsPath, pfsPath_);
+      DARABONBA_PTR_TO_JSON(PublicWeightId, publicWeightId_);
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
+      DARABONBA_PTR_TO_JSON(Source, source_);
     };
     friend void from_json(const Darabonba::Json& j, RegisterAIDBClusterCustomModelResponseBody& obj) { 
       DARABONBA_PTR_FROM_JSON(Created, created_);
@@ -30,7 +34,11 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ModelName, modelName_);
       DARABONBA_PTR_FROM_JSON(ModelType, modelType_);
       DARABONBA_PTR_FROM_JSON(OssPath, ossPath_);
+      DARABONBA_PTR_FROM_JSON(PfsInstanceId, pfsInstanceId_);
+      DARABONBA_PTR_FROM_JSON(PfsPath, pfsPath_);
+      DARABONBA_PTR_FROM_JSON(PublicWeightId, publicWeightId_);
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
+      DARABONBA_PTR_FROM_JSON(Source, source_);
     };
     RegisterAIDBClusterCustomModelResponseBody() = default ;
     RegisterAIDBClusterCustomModelResponseBody(const RegisterAIDBClusterCustomModelResponseBody &) = default ;
@@ -45,7 +53,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->created_ == nullptr
         && this->displayModelName_ == nullptr && this->imageImportStatus_ == nullptr && this->modelId_ == nullptr && this->modelName_ == nullptr && this->modelType_ == nullptr
-        && this->ossPath_ == nullptr && this->requestId_ == nullptr; };
+        && this->ossPath_ == nullptr && this->pfsInstanceId_ == nullptr && this->pfsPath_ == nullptr && this->publicWeightId_ == nullptr && this->requestId_ == nullptr
+        && this->source_ == nullptr; };
     // created Field Functions 
     bool hasCreated() const { return this->created_ != nullptr;};
     void deleteCreated() { this->created_ = nullptr;};
@@ -95,6 +104,27 @@ namespace Models
     inline RegisterAIDBClusterCustomModelResponseBody& setOssPath(string ossPath) { DARABONBA_PTR_SET_VALUE(ossPath_, ossPath) };
 
 
+    // pfsInstanceId Field Functions 
+    bool hasPfsInstanceId() const { return this->pfsInstanceId_ != nullptr;};
+    void deletePfsInstanceId() { this->pfsInstanceId_ = nullptr;};
+    inline string getPfsInstanceId() const { DARABONBA_PTR_GET_DEFAULT(pfsInstanceId_, "") };
+    inline RegisterAIDBClusterCustomModelResponseBody& setPfsInstanceId(string pfsInstanceId) { DARABONBA_PTR_SET_VALUE(pfsInstanceId_, pfsInstanceId) };
+
+
+    // pfsPath Field Functions 
+    bool hasPfsPath() const { return this->pfsPath_ != nullptr;};
+    void deletePfsPath() { this->pfsPath_ = nullptr;};
+    inline string getPfsPath() const { DARABONBA_PTR_GET_DEFAULT(pfsPath_, "") };
+    inline RegisterAIDBClusterCustomModelResponseBody& setPfsPath(string pfsPath) { DARABONBA_PTR_SET_VALUE(pfsPath_, pfsPath) };
+
+
+    // publicWeightId Field Functions 
+    bool hasPublicWeightId() const { return this->publicWeightId_ != nullptr;};
+    void deletePublicWeightId() { this->publicWeightId_ = nullptr;};
+    inline string getPublicWeightId() const { DARABONBA_PTR_GET_DEFAULT(publicWeightId_, "") };
+    inline RegisterAIDBClusterCustomModelResponseBody& setPublicWeightId(string publicWeightId) { DARABONBA_PTR_SET_VALUE(publicWeightId_, publicWeightId) };
+
+
     // requestId Field Functions 
     bool hasRequestId() const { return this->requestId_ != nullptr;};
     void deleteRequestId() { this->requestId_ = nullptr;};
@@ -102,23 +132,38 @@ namespace Models
     inline RegisterAIDBClusterCustomModelResponseBody& setRequestId(string requestId) { DARABONBA_PTR_SET_VALUE(requestId_, requestId) };
 
 
+    // source Field Functions 
+    bool hasSource() const { return this->source_ != nullptr;};
+    void deleteSource() { this->source_ = nullptr;};
+    inline string getSource() const { DARABONBA_PTR_GET_DEFAULT(source_, "") };
+    inline RegisterAIDBClusterCustomModelResponseBody& setSource(string source) { DARABONBA_PTR_SET_VALUE(source_, source) };
+
+
   protected:
     // Indicates whether a new registration is created. A value of false indicates that an existing registration is updated.
     shared_ptr<bool> created_ {};
-    // The display name and the initial client invocation name.
+    // The display name and the initial name for client invocation.
     shared_ptr<string> displayModelName_ {};
-    // The import status of the image. The initial value is Importing after the image is registered.
+    // The image import status. The initial value is Importing after registration with an image.
     shared_ptr<string> imageImportStatus_ {};
-    // The ID of the model registration.
+    // The model registration ID.
     shared_ptr<int64_t> modelId_ {};
-    // The registration key of the custom model.
+    // The custom model registration key.
     shared_ptr<string> modelName_ {};
-    // The type of the model.
+    // The model type.
     shared_ptr<string> modelType_ {};
     // The normalized OSS path.
     shared_ptr<string> ossPath_ {};
-    // The ID of the request.
+    // The ID of the AI cache instance for the PFS source.
+    shared_ptr<string> pfsInstanceId_ {};
+    // The absolute weight directory for the PFS source.
+    shared_ptr<string> pfsPath_ {};
+    // The model name in the public weight directory.
+    shared_ptr<string> publicWeightId_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // The effective weight source.
+    shared_ptr<string> source_ {};
   };
 
   } // namespace Models

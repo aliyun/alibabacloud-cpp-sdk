@@ -103,7 +103,7 @@ namespace Models
 
 
   protected:
-    // The operation parameters for the task.
+    // The operation parameters of the task.
     shared_ptr<string> actionParams_ {};
     // The ID of the region where the task is located.
     // 
@@ -112,11 +112,11 @@ namespace Models
     shared_ptr<int64_t> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     shared_ptr<string> securityToken_ {};
-    // The name of the task step to modify. Usage note: These two parameters are required in actual calls. If they are not provided, the Param.Invalid error is returned.
+    // The name of the task step to be updated. This parameter is required. If you do not specify this parameter, the service returns Param.Invalid (400).
     shared_ptr<string> stepName_ {};
-    // The name of the API operation associated with the task. Usage note: These two parameters are required in actual calls. If they are not provided, the Param.Invalid error is returned. Usage note: Provide a complete list of valid values or instructions on how to obtain them (such as by calling an associated query API), and correct the current invalid example value CreateDBInstance to an actual valid TaskAction value.
+    // The name of the API operation associated with the task, which is defined by the task center. Currently, only modifySwitchTime is verified and supported. For other values, confirm with the task center or the R&D team before use. This parameter is required. If you do not specify this parameter, the service returns Param.Invalid (400). The task action names returned by operations such as DescribeTasks cannot be directly used as the TaskAction input parameter for this operation.
     shared_ptr<string> taskAction_ {};
-    // The ID of the task to modify.
+    // The ID of the task to be updated. The ID is provided by the task center. You can obtain the task ID by calling task query operations such as DescribeTasks, DescribeHistoryTasks, and DescribeScheduleTasks.
     // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};
