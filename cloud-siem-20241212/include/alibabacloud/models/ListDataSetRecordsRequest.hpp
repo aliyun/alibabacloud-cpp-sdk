@@ -14,6 +14,7 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ListDataSetRecordsRequest& obj) { 
       DARABONBA_PTR_TO_JSON(DataSetId, dataSetId_);
+      DARABONBA_PTR_TO_JSON(DataSetRecordId, dataSetRecordId_);
       DARABONBA_PTR_TO_JSON(Filter, filter_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(MaxResults, maxResults_);
@@ -27,6 +28,7 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, ListDataSetRecordsRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(DataSetId, dataSetId_);
+      DARABONBA_PTR_FROM_JSON(DataSetRecordId, dataSetRecordId_);
       DARABONBA_PTR_FROM_JSON(Filter, filter_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(MaxResults, maxResults_);
@@ -50,13 +52,21 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->dataSetId_ == nullptr
-        && this->filter_ == nullptr && this->lang_ == nullptr && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->order_ == nullptr
-        && this->orderField_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->regionId_ == nullptr && this->roleFor_ == nullptr; };
+        && this->dataSetRecordId_ == nullptr && this->filter_ == nullptr && this->lang_ == nullptr && this->maxResults_ == nullptr && this->nextToken_ == nullptr
+        && this->order_ == nullptr && this->orderField_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->regionId_ == nullptr
+        && this->roleFor_ == nullptr; };
     // dataSetId Field Functions 
     bool hasDataSetId() const { return this->dataSetId_ != nullptr;};
     void deleteDataSetId() { this->dataSetId_ = nullptr;};
     inline string getDataSetId() const { DARABONBA_PTR_GET_DEFAULT(dataSetId_, "") };
     inline ListDataSetRecordsRequest& setDataSetId(string dataSetId) { DARABONBA_PTR_SET_VALUE(dataSetId_, dataSetId) };
+
+
+    // dataSetRecordId Field Functions 
+    bool hasDataSetRecordId() const { return this->dataSetRecordId_ != nullptr;};
+    void deleteDataSetRecordId() { this->dataSetRecordId_ = nullptr;};
+    inline string getDataSetRecordId() const { DARABONBA_PTR_GET_DEFAULT(dataSetRecordId_, "") };
+    inline ListDataSetRecordsRequest& setDataSetRecordId(string dataSetRecordId) { DARABONBA_PTR_SET_VALUE(dataSetRecordId_, dataSetRecordId) };
 
 
     // filter Field Functions 
@@ -134,7 +144,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> dataSetId_ {};
-    // The JSON string for field fuzzy match. Example:
+    // The ID of the dataset record.
+    shared_ptr<string> dataSetRecordId_ {};
+    // The fuzzy match filter for fields. The value is a JSON string. Example:
     // {"field1":"value1","field2":"value2"}
     shared_ptr<string> filter_ {};
     // The language of the response message. Valid values:
@@ -146,24 +158,20 @@ namespace Models
     // The token used to start the next query.
     shared_ptr<string> nextToken_ {};
     // The sort direction. Valid values:
-    // - "desc" (default): Descending order.
-    // - "asc": Ascending order.
+    // - desc (default)
+    // - asc
     shared_ptr<string> order_ {};
-    // The field by which to sort. Valid values:
-    // - "updatetime" (default): Update time.
-    // - "createtime": Creation time.
+    // The field by which to sort the results. Valid values:
+    // - updatetime (default)
+    // - createtime
     shared_ptr<string> orderField_ {};
     // The current page number.
-    // 
-    // This parameter is required.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries to return on each page.
-    // 
-    // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+    // The region where the data management center for Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
     // - cn-hangzhou: Assets are located in the Chinese mainland.
-    // - ap-southeast-1: Assets are located outside the Chinese mainland.
+    // - ap-southeast-1: Assets are located outside China.
     shared_ptr<string> regionId_ {};
     // The ID of the user whose perspective the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};

@@ -16,6 +16,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const CreateDataSetRequest& obj) { 
       DARABONBA_PTR_TO_JSON(DataSetDescription, dataSetDescription_);
       DARABONBA_PTR_TO_JSON(DataSetFieldKeyName, dataSetFieldKeyName_);
+      DARABONBA_PTR_TO_JSON(DataSetFieldNames, dataSetFieldNames_);
       DARABONBA_PTR_TO_JSON(DataSetFileName, dataSetFileName_);
       DARABONBA_PTR_TO_JSON(DataSetName, dataSetName_);
       DARABONBA_PTR_TO_JSON(DataSetStatus, dataSetStatus_);
@@ -28,6 +29,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, CreateDataSetRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(DataSetDescription, dataSetDescription_);
       DARABONBA_PTR_FROM_JSON(DataSetFieldKeyName, dataSetFieldKeyName_);
+      DARABONBA_PTR_FROM_JSON(DataSetFieldNames, dataSetFieldNames_);
       DARABONBA_PTR_FROM_JSON(DataSetFileName, dataSetFileName_);
       DARABONBA_PTR_FROM_JSON(DataSetName, dataSetName_);
       DARABONBA_PTR_FROM_JSON(DataSetStatus, dataSetStatus_);
@@ -95,30 +97,30 @@ namespace Models
 
 
     protected:
-      // The automatic recognition status. Valid values:
+      // The status of automatic recognition. Valid values:
       // - enabled: Enabled.
       // - disabled: Disabled.
       shared_ptr<string> autoRecognizeStatus_ {};
       // The type of IP address recognized by the recognizer. Valid values:
-      // - sas_vulnerability_scanner_ip: IP addresses of the Security Center vulnerability web scanner.
-      // - waf_back_source_ip: Back-to-origin IP addresses of Web Application Firewall (WAF).
-      // - ddos_back_source_ip: Back-to-origin IP addresses of Anti-DDoS.
-      // - esa_back_source_ip: Back-to-origin node IP addresses of Edge Security Acceleration (ESA).
-      // - ecs_public_ip: Public IP addresses of cloud server instances, specifically public IP addresses of Elastic Compute Service (ECS) instances.
-      // - slb_public_ip: Public IP addresses of Server Load Balancer (SLB) instances.
-      // - vpc_eip: Elastic IP addresses (EIPs).
-      // - cdn_back_source_ip: Back-to-origin IP addresses of Content Delivery Network (CDN).
-      // - ga_back_source_ip: Back-to-origin IP addresses of Global Accelerator (GA).
+      // - sas_vulnerability_scanner_ip: the IP addresses of the Security Center vulnerability web scanner.
+      // - waf_back_source_ip: the back-to-origin IP addresses of Web Application Firewall (WAF).
+      // - ddos_back_source_ip: the back-to-origin IP addresses of Anti-DDoS.
+      // - esa_back_source_ip: the back-to-origin IP addresses of Edge Secure Acceleration (ESA) nodes.
+      // - ecs_public_ip: the public IP addresses of Elastic Compute Service (ECS) instances.
+      // - slb_public_ip: the public IP addresses of load balancing SLB instances.
+      // - vpc_eip: the elastic IP addresses (EIPs).
+      // - cdn_back_source_ip: the back-to-origin IP addresses of Alibaba Cloud Content Delivery Network (CDN).
+      // - ga_back_source_ip: the back-to-origin IP addresses of Global Accelerator (GA).
       shared_ptr<string> ipWhitelistRecognizerType_ {};
-      // The recognition scope. Valid values:
-      // - current_account: Current account only.
-      // - rd_accounts: Multiple accounts.
+      // The scope of recognition. Valid values:
+      // - current_account: Only the current account.
+      // - rd_accounts: Accounts in the resource directory.
       shared_ptr<string> recognizeScope_ {};
     };
 
     virtual bool empty() const override { return this->dataSetDescription_ == nullptr
-        && this->dataSetFieldKeyName_ == nullptr && this->dataSetFileName_ == nullptr && this->dataSetName_ == nullptr && this->dataSetStatus_ == nullptr && this->dataSetType_ == nullptr
-        && this->ipWhitelistRecognizers_ == nullptr && this->lang_ == nullptr && this->regionId_ == nullptr && this->roleFor_ == nullptr; };
+        && this->dataSetFieldKeyName_ == nullptr && this->dataSetFieldNames_ == nullptr && this->dataSetFileName_ == nullptr && this->dataSetName_ == nullptr && this->dataSetStatus_ == nullptr
+        && this->dataSetType_ == nullptr && this->ipWhitelistRecognizers_ == nullptr && this->lang_ == nullptr && this->regionId_ == nullptr && this->roleFor_ == nullptr; };
     // dataSetDescription Field Functions 
     bool hasDataSetDescription() const { return this->dataSetDescription_ != nullptr;};
     void deleteDataSetDescription() { this->dataSetDescription_ = nullptr;};
@@ -131,6 +133,13 @@ namespace Models
     void deleteDataSetFieldKeyName() { this->dataSetFieldKeyName_ = nullptr;};
     inline string getDataSetFieldKeyName() const { DARABONBA_PTR_GET_DEFAULT(dataSetFieldKeyName_, "") };
     inline CreateDataSetRequest& setDataSetFieldKeyName(string dataSetFieldKeyName) { DARABONBA_PTR_SET_VALUE(dataSetFieldKeyName_, dataSetFieldKeyName) };
+
+
+    // dataSetFieldNames Field Functions 
+    bool hasDataSetFieldNames() const { return this->dataSetFieldNames_ != nullptr;};
+    void deleteDataSetFieldNames() { this->dataSetFieldNames_ = nullptr;};
+    inline string getDataSetFieldNames() const { DARABONBA_PTR_GET_DEFAULT(dataSetFieldNames_, "") };
+    inline CreateDataSetRequest& setDataSetFieldNames(string dataSetFieldNames) { DARABONBA_PTR_SET_VALUE(dataSetFieldNames_, dataSetFieldNames) };
 
 
     // dataSetFileName Field Functions 
@@ -198,9 +207,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> dataSetFieldKeyName_ {};
+    // The JSON string array used to create an empty dataset. The array can contain up to 10 unique fields and must include DataSetFieldKeyName. This parameter is required if no file is uploaded.
+    shared_ptr<string> dataSetFieldNames_ {};
     // The name of the uploaded dataset file.
-    // 
-    // This parameter is required.
     shared_ptr<string> dataSetFileName_ {};
     // The name of the dataset.
     // 
@@ -219,9 +228,9 @@ namespace Models
     // The language of the response message. Valid values:
     // - **zh** (default): Chinese.
     // - **en**: English.
-    // Note: This parameter is actually required. If you omit this parameter, the API returns a 400 error with the message "The specified Lang can not be empty."
+    // Note: This parameter is actually required. If it is omitted, the API returns a 400 error: "The specified Lang can not be empty."
     shared_ptr<string> lang_ {};
-    // The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+    // The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
     // - cn-hangzhou: Assets are located in the Chinese mainland.
     // - ap-southeast-1: Assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};

@@ -181,6 +181,27 @@ namespace CloudSiem20241212
       Models::CreateDataSetResponse createDataSet(const Models::CreateDataSetRequest &request);
 
       /**
+       * @summary Creates a record in a specified dataset.
+       *
+       * @description Creates a record in a specified dataset.
+       *
+       * @param request CreateDataSetRecordRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateDataSetRecordResponse
+       */
+      Models::CreateDataSetRecordResponse createDataSetRecordWithOptions(const Models::CreateDataSetRecordRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a record in a specified dataset.
+       *
+       * @description Creates a record in a specified dataset.
+       *
+       * @param request CreateDataSetRecordRequest
+       * @return CreateDataSetRecordResponse
+       */
+      Models::CreateDataSetRecordResponse createDataSetRecord(const Models::CreateDataSetRecordRequest &request);
+
+      /**
        * @summary Creates a data source.
        *
        * @description The JsonConfig request parameter involves very complex JSON Configurations. We provide a supporting tool class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).

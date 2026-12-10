@@ -648,6 +648,10 @@ CreateDataSetResponse Client::createDataSetWithOptions(const CreateDataSetReques
     body["DataSetFieldKeyName"] = request.getDataSetFieldKeyName();
   }
 
+  if (!!request.hasDataSetFieldNames()) {
+    body["DataSetFieldNames"] = request.getDataSetFieldNames();
+  }
+
   if (!!request.hasDataSetFileName()) {
     body["DataSetFileName"] = request.getDataSetFileName();
   }
@@ -710,6 +714,64 @@ CreateDataSetResponse Client::createDataSetWithOptions(const CreateDataSetReques
 CreateDataSetResponse Client::createDataSet(const CreateDataSetRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return createDataSetWithOptions(request, runtime);
+}
+
+/**
+ * @summary Creates a record in a specified dataset.
+ *
+ * @description Creates a record in a specified dataset.
+ *
+ * @param request CreateDataSetRecordRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateDataSetRecordResponse
+ */
+CreateDataSetRecordResponse Client::createDataSetRecordWithOptions(const CreateDataSetRecordRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasClientToken()) {
+    body["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasDataSetId()) {
+    body["DataSetId"] = request.getDataSetId();
+  }
+
+  if (!!request.hasDataSetRecordValues()) {
+    body["DataSetRecordValues"] = request.getDataSetRecordValues();
+  }
+
+  if (!!request.hasLang()) {
+    body["Lang"] = request.getLang();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "CreateDataSetRecord"},
+    {"version" , "2024-12-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateDataSetRecordResponse>();
+}
+
+/**
+ * @summary Creates a record in a specified dataset.
+ *
+ * @description Creates a record in a specified dataset.
+ *
+ * @param request CreateDataSetRecordRequest
+ * @return CreateDataSetRecordResponse
+ */
+CreateDataSetRecordResponse Client::createDataSetRecord(const CreateDataSetRecordRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createDataSetRecordWithOptions(request, runtime);
 }
 
 /**
@@ -4292,6 +4354,10 @@ ListDataSetRecordsResponse Client::listDataSetRecordsWithOptions(const ListDataS
   json body = {};
   if (!!request.hasDataSetId()) {
     body["DataSetId"] = request.getDataSetId();
+  }
+
+  if (!!request.hasDataSetRecordId()) {
+    body["DataSetRecordId"] = request.getDataSetRecordId();
   }
 
   if (!!request.hasFilter()) {

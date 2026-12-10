@@ -23,6 +23,9 @@
 #include <alibabacloud/models/CreateDataSetRequest.hpp>
 #include <alibabacloud/models/CreateDataSetResponseBody.hpp>
 #include <alibabacloud/models/CreateDataSetResponse.hpp>
+#include <alibabacloud/models/CreateDataSetRecordRequest.hpp>
+#include <alibabacloud/models/CreateDataSetRecordResponseBody.hpp>
+#include <alibabacloud/models/CreateDataSetRecordResponse.hpp>
 #include <alibabacloud/models/CreateDataSourceRequest.hpp>
 #include <alibabacloud/models/CreateDataSourceShrinkRequest.hpp>
 #include <alibabacloud/models/CreateDataSourceResponseBody.hpp>
