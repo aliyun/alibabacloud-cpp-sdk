@@ -124,9 +124,9 @@ namespace Models
 
 
     protected:
-      // The time when the service credential was created. The time follows RFC 3339 (UTC). Example: 2026-01-01T10:05:24Z.
+      // The creation time. The time is displayed in RFC 3339 format in UTC, for example, 2026-01-01T10:05:24Z.
       shared_ptr<string> createTime_ {};
-      // The expiration time of the service credential. This field is not returned for service credentials that never expire. The time follows RFC 3339 (UTC). Example: 2026-02-01T10:05:24Z.
+      // The expiration time. This field is not returned for service credentials that never expire. The time is displayed in RFC 3339 format in UTC, for example, 2026-02-01T10:05:24Z.
       shared_ptr<string> expirationTime_ {};
       // The ID of the service credential.
       shared_ptr<string> serviceCredentialId_ {};
@@ -134,12 +134,9 @@ namespace Models
       shared_ptr<string> serviceCredentialName_ {};
       // The secret of the service credential.
       shared_ptr<string> serviceCredentialSecret_ {};
-      // The service name of the Alibaba Cloud service.
+      // The Alibaba Cloud service name.
       shared_ptr<string> serviceName_ {};
-      // The status of the service credential. Valid values:
-      // - Active: enabled.
-      // - Inactive: disabled.
-      // - Expired: expired.
+      // The status of the service credential.
       shared_ptr<string> status_ {};
       // The logon name of the RAM user.
       shared_ptr<string> userPrincipalName_ {};

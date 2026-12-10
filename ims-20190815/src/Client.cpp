@@ -2,11 +2,13 @@
 #include <alibabacloud/Ims20190815.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using namespace AlibabaCloud::Ims20190815::Models;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
@@ -17,6 +19,9 @@ namespace Ims20190815
 {
 
 AlibabaCloud::Ims20190815::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "Ims";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "central";
   checkConfig(config);
   this->_endpoint = getEndpoint("ims", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -36,10 +41,10 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Calls AddClientIdToOIDCProvider to add a specified client ID to an OIDC IdP.
+ * @summary Adds a specified client ID to an OIDC IdP.
  *
  * @description ### Usage notes
- * This topic provides an example on how to add client ID `598469743454717****` to the OIDC IdP named `TestOIDCProvider`.
+ * This topic provides an example of adding the client ID `598469743454717****` to the OIDC IdP named `TestOIDCProvider`.
  *
  * @param request AddClientIdToOIDCProviderRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -74,10 +79,10 @@ AddClientIdToOIDCProviderResponse Client::addClientIdToOIDCProviderWithOptions(c
 }
 
 /**
- * @summary Calls AddClientIdToOIDCProvider to add a specified client ID to an OIDC IdP.
+ * @summary Adds a specified client ID to an OIDC IdP.
  *
  * @description ### Usage notes
- * This topic provides an example on how to add client ID `598469743454717****` to the OIDC IdP named `TestOIDCProvider`.
+ * This topic provides an example of adding the client ID `598469743454717****` to the OIDC IdP named `TestOIDCProvider`.
  *
  * @param request AddClientIdToOIDCProviderRequest
  * @return AddClientIdToOIDCProviderResponse
@@ -88,10 +93,10 @@ AddClientIdToOIDCProviderResponse Client::addClientIdToOIDCProvider(const AddCli
 }
 
 /**
- * @summary Adds a fingerprint to an OpenID Connect (OIDC) identity provider (IdP).
+ * @summary Adds a verification fingerprint to an OIDC IdP.
  *
- * @description ###
- * This topic provides an example on how to add the fingerprint `902ef2deeb3c5b13ea4c3d5193629309e231****` to the OIDC IdP named `TestOIDCProvider`.
+ * @description ### Usage notes
+ * This topic provides an example of adding a verification fingerprint `902ef2deeb3c5b13ea4c3d5193629309e231****` to an OIDC IdP named `TestOIDCProvider`.
  *
  * @param request AddFingerprintToOIDCProviderRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -126,10 +131,10 @@ AddFingerprintToOIDCProviderResponse Client::addFingerprintToOIDCProviderWithOpt
 }
 
 /**
- * @summary Adds a fingerprint to an OpenID Connect (OIDC) identity provider (IdP).
+ * @summary Adds a verification fingerprint to an OIDC IdP.
  *
- * @description ###
- * This topic provides an example on how to add the fingerprint `902ef2deeb3c5b13ea4c3d5193629309e231****` to the OIDC IdP named `TestOIDCProvider`.
+ * @description ### Usage notes
+ * This topic provides an example of adding a verification fingerprint `902ef2deeb3c5b13ea4c3d5193629309e231****` to an OIDC IdP named `TestOIDCProvider`.
  *
  * @param request AddFingerprintToOIDCProviderRequest
  * @return AddFingerprintToOIDCProviderResponse
@@ -290,7 +295,7 @@ ChangePasswordResponse Client::changePassword(const ChangePasswordRequest &reque
 }
 
 /**
- * @summary Creates an AccessKey pair for an Alibaba Cloud account or a Resource Access Management (RAM) user.
+ * @summary Creates an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.
  *
  * @param request CreateAccessKeyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -321,7 +326,7 @@ CreateAccessKeyResponse Client::createAccessKeyWithOptions(const CreateAccessKey
 }
 
 /**
- * @summary Creates an AccessKey pair for an Alibaba Cloud account or a Resource Access Management (RAM) user.
+ * @summary Creates an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.
  *
  * @param request CreateAccessKeyRequest
  * @return CreateAccessKeyResponse
@@ -332,7 +337,7 @@ CreateAccessKeyResponse Client::createAccessKey(const CreateAccessKeyRequest &re
 }
 
 /**
- * @summary Creates an application secret for an application.
+ * @summary Creates an application secret for a specified application.
  *
  * @param request CreateAppSecretRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -363,7 +368,7 @@ CreateAppSecretResponse Client::createAppSecretWithOptions(const CreateAppSecret
 }
 
 /**
- * @summary Creates an application secret for an application.
+ * @summary Creates an application secret for a specified application.
  *
  * @param request CreateAppSecretRequest
  * @return CreateAppSecretResponse
@@ -395,12 +400,20 @@ CreateApplicationResponse Client::createApplicationWithOptions(const CreateAppli
     query["AppType"] = request.getAppType();
   }
 
+  if (!!request.hasAssignmentType()) {
+    query["AssignmentType"] = request.getAssignmentType();
+  }
+
   if (!!request.hasDisplayName()) {
     query["DisplayName"] = request.getDisplayName();
   }
 
   if (!!request.hasIsMultiTenant()) {
     query["IsMultiTenant"] = request.getIsMultiTenant();
+  }
+
+  if (!!request.hasNeedPrincipalConsent()) {
+    query["NeedPrincipalConsent"] = request.getNeedPrincipalConsent();
   }
 
   if (!!request.hasPredefinedScopes()) {
@@ -456,7 +469,57 @@ CreateApplicationResponse Client::createApplication(const CreateApplicationReque
 }
 
 /**
- * @summary Creates a Resource Access Management (RAM) user group.
+ * @summary Creates an application assignment record to assign the access permissions of a specified application to a specified principal.
+ *
+ * @param request CreateApplicationAssignmentRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateApplicationAssignmentResponse
+ */
+CreateApplicationAssignmentResponse Client::createApplicationAssignmentWithOptions(const CreateApplicationAssignmentRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAppId()) {
+    query["AppId"] = request.getAppId();
+  }
+
+  if (!!request.hasPrincipalName()) {
+    query["PrincipalName"] = request.getPrincipalName();
+  }
+
+  if (!!request.hasPrincipalType()) {
+    query["PrincipalType"] = request.getPrincipalType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateApplicationAssignment"},
+    {"version" , "2019-08-15"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateApplicationAssignmentResponse>();
+}
+
+/**
+ * @summary Creates an application assignment record to assign the access permissions of a specified application to a specified principal.
+ *
+ * @param request CreateApplicationAssignmentRequest
+ * @return CreateApplicationAssignmentResponse
+ */
+CreateApplicationAssignmentResponse Client::createApplicationAssignment(const CreateApplicationAssignmentRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createApplicationAssignmentWithOptions(request, runtime);
+}
+
+/**
+ * @summary Creates a user group.
  *
  * @param request CreateGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -495,7 +558,7 @@ CreateGroupResponse Client::createGroupWithOptions(const CreateGroupRequest &req
 }
 
 /**
- * @summary Creates a Resource Access Management (RAM) user group.
+ * @summary Creates a user group.
  *
  * @param request CreateGroupRequest
  * @return CreateGroupResponse
@@ -506,7 +569,7 @@ CreateGroupResponse Client::createGroup(const CreateGroupRequest &request) {
 }
 
 /**
- * @summary Creates a logon configuration for a Resource Access Management (RAM) user.
+ * @summary Creates a logon profile for a Resource Access Management (RAM) user.
  *
  * @param request CreateLoginProfileRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -553,7 +616,7 @@ CreateLoginProfileResponse Client::createLoginProfileWithOptions(const CreateLog
 }
 
 /**
- * @summary Creates a logon configuration for a Resource Access Management (RAM) user.
+ * @summary Creates a logon profile for a Resource Access Management (RAM) user.
  *
  * @param request CreateLoginProfileRequest
  * @return CreateLoginProfileResponse
@@ -564,16 +627,16 @@ CreateLoginProfileResponse Client::createLoginProfile(const CreateLoginProfileRe
 }
 
 /**
- * @summary Creates an OpenID Connect (OIDC) identity provider (IdP) to configure a trust relationship between Alibaba Cloud and an external IdP. This topic provides an example on how to create an IdP named TestOIDCProvider to configure a trust relationship between the external IdP Okta and Alibaba Cloud.
+ * @summary Invokes CreateOIDCProvider to create an OIDC IdP and configure the trust relationship between Alibaba Cloud and an external IdP.
  *
- * @description ### [](#)Prerequisites
- * Before you call this operation, make sure that the information such as the URL of the issuer, the fingerprints of HTTPS certificate authority (CA) certificates, and the client IDs are obtained from an external IdP, such as Google Workspace or Okta.
- * ### [](#)Limits
- * - You can create a maximum of 100 OIDC IdPs in an Alibaba Cloud account.
- * - You can add a maximum of 50 client IDs to an OIDC IdP.
- * - You can add a maximum of five fingerprints to an OIDC IdP.
- * ### [](#)Operation description
- * This topic provides an example on how to create an IdP named `TestOIDCProvider` to configure a trust relationship between the external IdP and Alibaba Cloud.
+ * @description ### Before you begin
+ * Before you call this operation, obtain the issuer URL, the verification fingerprint of the HTTPS CA certificate, and the client ID from an OIDC IdP such as Google G Suite or Okta.
+ * ### Limits
+ * - Maximum number of OIDC identity providers per Alibaba Cloud account: 100.
+ * - Maximum number of client IDs per OIDC identity provider: 50.
+ * - Maximum number of verification fingerprints per OIDC identity provider: 5.
+ * ### Usage notes
+ * This topic provides an example on how to create an identity provider named `TestOIDCProvider` and configure the trust relationship between an OIDC IdP and Alibaba Cloud.
  *
  * @param request CreateOIDCProviderRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -584,6 +647,10 @@ CreateOIDCProviderResponse Client::createOIDCProviderWithOptions(const CreateOID
   json query = {};
   if (!!request.hasClientIds()) {
     query["ClientIds"] = request.getClientIds();
+  }
+
+  if (!!request.hasCustomConditionClaims()) {
+    query["CustomConditionClaims"] = request.getCustomConditionClaims();
   }
 
   if (!!request.hasDescription()) {
@@ -624,16 +691,16 @@ CreateOIDCProviderResponse Client::createOIDCProviderWithOptions(const CreateOID
 }
 
 /**
- * @summary Creates an OpenID Connect (OIDC) identity provider (IdP) to configure a trust relationship between Alibaba Cloud and an external IdP. This topic provides an example on how to create an IdP named TestOIDCProvider to configure a trust relationship between the external IdP Okta and Alibaba Cloud.
+ * @summary Invokes CreateOIDCProvider to create an OIDC IdP and configure the trust relationship between Alibaba Cloud and an external IdP.
  *
- * @description ### [](#)Prerequisites
- * Before you call this operation, make sure that the information such as the URL of the issuer, the fingerprints of HTTPS certificate authority (CA) certificates, and the client IDs are obtained from an external IdP, such as Google Workspace or Okta.
- * ### [](#)Limits
- * - You can create a maximum of 100 OIDC IdPs in an Alibaba Cloud account.
- * - You can add a maximum of 50 client IDs to an OIDC IdP.
- * - You can add a maximum of five fingerprints to an OIDC IdP.
- * ### [](#)Operation description
- * This topic provides an example on how to create an IdP named `TestOIDCProvider` to configure a trust relationship between the external IdP and Alibaba Cloud.
+ * @description ### Before you begin
+ * Before you call this operation, obtain the issuer URL, the verification fingerprint of the HTTPS CA certificate, and the client ID from an OIDC IdP such as Google G Suite or Okta.
+ * ### Limits
+ * - Maximum number of OIDC identity providers per Alibaba Cloud account: 100.
+ * - Maximum number of client IDs per OIDC identity provider: 50.
+ * - Maximum number of verification fingerprints per OIDC identity provider: 5.
+ * ### Usage notes
+ * This topic provides an example on how to create an identity provider named `TestOIDCProvider` and configure the trust relationship between an OIDC IdP and Alibaba Cloud.
  *
  * @param request CreateOIDCProviderRequest
  * @return CreateOIDCProviderResponse
@@ -752,9 +819,7 @@ CreateServiceCredentialResponse Client::createServiceCredential(const CreateServ
 }
 
 /**
- * @summary Creates a RAM user.
- *
- * @description This topic provides an example on how to create a RAM user named `test`.
+ * @summary Creates a Resource Access Management (RAM) user.
  *
  * @param request CreateUserRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -805,9 +870,7 @@ CreateUserResponse Client::createUserWithOptions(const CreateUserRequest &reques
 }
 
 /**
- * @summary Creates a RAM user.
- *
- * @description This topic provides an example on how to create a RAM user named `test`.
+ * @summary Creates a Resource Access Management (RAM) user.
  *
  * @param request CreateUserRequest
  * @return CreateUserResponse
@@ -1040,6 +1103,56 @@ DeleteApplicationResponse Client::deleteApplication(const DeleteApplicationReque
 }
 
 /**
+ * @summary Deletes an application assignment record and revokes the permissions of a specified principal to use a specified application.
+ *
+ * @param request DeleteApplicationAssignmentRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteApplicationAssignmentResponse
+ */
+DeleteApplicationAssignmentResponse Client::deleteApplicationAssignmentWithOptions(const DeleteApplicationAssignmentRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAppId()) {
+    query["AppId"] = request.getAppId();
+  }
+
+  if (!!request.hasPrincipalName()) {
+    query["PrincipalName"] = request.getPrincipalName();
+  }
+
+  if (!!request.hasPrincipalType()) {
+    query["PrincipalType"] = request.getPrincipalType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteApplicationAssignment"},
+    {"version" , "2019-08-15"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteApplicationAssignmentResponse>();
+}
+
+/**
+ * @summary Deletes an application assignment record and revokes the permissions of a specified principal to use a specified application.
+ *
+ * @param request DeleteApplicationAssignmentRequest
+ * @return DeleteApplicationAssignmentResponse
+ */
+DeleteApplicationAssignmentResponse Client::deleteApplicationAssignment(const DeleteApplicationAssignmentRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteApplicationAssignmentWithOptions(request, runtime);
+}
+
+/**
  * @summary Deletes a Resource Access Management (RAM) user group.
  *
  * @description Before you delete a RAM user group, make sure that no policies are attached to the group and no RAM users are included in the group.
@@ -1266,8 +1379,8 @@ DeleteSAMLProviderResponse Client::deleteSAMLProvider(const DeleteSAMLProviderRe
 /**
  * @summary Deletes the service credential of a Resource Access Management (RAM) user.
  *
- * @description ### 使用说明
- * 删除服务凭证前，必须先调用 `UpdateServiceCredential` 将目标服务凭证的 `Status` 设置为 `Inactive`，再调用本接口。`Active` 状态的服务凭证不能直接删除。
+ * @description ### Usage notes
+ * Before you delete a service credential, you must call `UpdateServiceCredential` to set the `Status` of the target service credential to `Inactive`, and then call this operation. Service credentials in the `Active` state cannot be directly deleted.
  *
  * @param request DeleteServiceCredentialRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1304,8 +1417,8 @@ DeleteServiceCredentialResponse Client::deleteServiceCredentialWithOptions(const
 /**
  * @summary Deletes the service credential of a Resource Access Management (RAM) user.
  *
- * @description ### 使用说明
- * 删除服务凭证前，必须先调用 `UpdateServiceCredential` 将目标服务凭证的 `Status` 设置为 `Inactive`，再调用本接口。`Active` 状态的服务凭证不能直接删除。
+ * @description ### Usage notes
+ * Before you delete a service credential, you must call `UpdateServiceCredential` to set the `Status` of the target service credential to `Inactive`, and then call this operation. Service credentials in the `Active` state cannot be directly deleted.
  *
  * @param request DeleteServiceCredentialRequest
  * @return DeleteServiceCredentialResponse
@@ -1446,10 +1559,10 @@ DeleteVirtualMFADeviceResponse Client::deleteVirtualMFADevice(const DeleteVirtua
 }
 
 /**
- * @summary Uninstalls an external application or an internal application of the ServerApp type.
+ * @summary Uninstalls an installed external application or an internal application of the ServerApp type.
  *
- * @description If you want to call this operation to uninstall an internal application, the type of the internal application must be **ServerApp**. Otherwise, an error occurs when you call this operation.
- * > For **internal applications**, only internal applications of the ServerApp type need to be **installed or provisioned**. Therefore, only internal applications of the ServerApp type **can be uninstalled**. Internal applications of the WebApp and NativeApp types **do not need to and cannot be uninstalled**.
+ * @description When you uninstall an internal application, the application must be of the **ServerApp** type. Otherwise, the call fails.
+ * > Among **internal applications**, only applications of the ServerApp type require the **provisioning** operation. Therefore, only internal applications of the ServerApp type **can be uninstalled**. Internal applications of the WebApp and NativeApp types **do not require and cannot be uninstalled**.
  *
  * @param request DeprovisionApplicationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1480,10 +1593,10 @@ DeprovisionApplicationResponse Client::deprovisionApplicationWithOptions(const D
 }
 
 /**
- * @summary Uninstalls an external application or an internal application of the ServerApp type.
+ * @summary Uninstalls an installed external application or an internal application of the ServerApp type.
  *
- * @description If you want to call this operation to uninstall an internal application, the type of the internal application must be **ServerApp**. Otherwise, an error occurs when you call this operation.
- * > For **internal applications**, only internal applications of the ServerApp type need to be **installed or provisioned**. Therefore, only internal applications of the ServerApp type **can be uninstalled**. Internal applications of the WebApp and NativeApp types **do not need to and cannot be uninstalled**.
+ * @description When you uninstall an internal application, the application must be of the **ServerApp** type. Otherwise, the call fails.
+ * > Among **internal applications**, only applications of the ServerApp type require the **provisioning** operation. Therefore, only internal applications of the ServerApp type **can be uninstalled**. Internal applications of the WebApp and NativeApp types **do not require and cannot be uninstalled**.
  *
  * @param request DeprovisionApplicationRequest
  * @return DeprovisionApplicationResponse
@@ -1494,7 +1607,7 @@ DeprovisionApplicationResponse Client::deprovisionApplication(const DeprovisionA
 }
 
 /**
- * @summary Deletes an installed external application.
+ * @summary Uninstalls an installed external application.
  *
  * @param request DeprovisionExternalApplicationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1525,7 +1638,7 @@ DeprovisionExternalApplicationResponse Client::deprovisionExternalApplicationWit
 }
 
 /**
- * @summary Deletes an installed external application.
+ * @summary Uninstalls an installed external application.
  *
  * @param request DeprovisionExternalApplicationRequest
  * @return DeprovisionExternalApplicationResponse
@@ -1642,7 +1755,7 @@ GenerateGovernanceReportResponse Client::generateGovernanceReport() {
 }
 
 /**
- * @summary Queries information about a specific AccessKey pair of a Resource Access Management (RAM) user in the recycle bin.
+ * @summary Queries the details of a specified revoked access key that belongs to a Resource Access Management (RAM) user.
  *
  * @param request GetAccessKeyInfoInRecycleBinRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1673,7 +1786,7 @@ GetAccessKeyInfoInRecycleBinResponse Client::getAccessKeyInfoInRecycleBinWithOpt
 }
 
 /**
- * @summary Queries information about a specific AccessKey pair of a Resource Access Management (RAM) user in the recycle bin.
+ * @summary Queries the details of a specified revoked access key that belongs to a Resource Access Management (RAM) user.
  *
  * @param request GetAccessKeyInfoInRecycleBinRequest
  * @return GetAccessKeyInfoInRecycleBinResponse
@@ -1684,7 +1797,7 @@ GetAccessKeyInfoInRecycleBinResponse Client::getAccessKeyInfoInRecycleBin(const 
 }
 
 /**
- * @summary Queries the time when an AccessKey pair was used for the last time.
+ * @summary Queries the last used time of a specified access key.
  *
  * @param request GetAccessKeyLastUsedRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1719,7 +1832,7 @@ GetAccessKeyLastUsedResponse Client::getAccessKeyLastUsedWithOptions(const GetAc
 }
 
 /**
- * @summary Queries the time when an AccessKey pair was used for the last time.
+ * @summary Queries the last used time of a specified access key.
  *
  * @param request GetAccessKeyLastUsedRequest
  * @return GetAccessKeyLastUsedResponse
@@ -1730,7 +1843,7 @@ GetAccessKeyLastUsedResponse Client::getAccessKeyLastUsed(const GetAccessKeyLast
 }
 
 /**
- * @summary Queries the network access restriction policy of an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.
+ * @summary Queries the network access restriction policy of the access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.
  *
  * @param request GetAccessKeyPolicyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1765,7 +1878,7 @@ GetAccessKeyPolicyResponse Client::getAccessKeyPolicyWithOptions(const GetAccess
 }
 
 /**
- * @summary Queries the network access restriction policy of an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.
+ * @summary Queries the network access restriction policy of the access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.
  *
  * @param request GetAccessKeyPolicyRequest
  * @return GetAccessKeyPolicyResponse
@@ -1907,7 +2020,7 @@ GetAccountSummaryResponse Client::getAccountSummary() {
 }
 
 /**
- * @summary Queries the details of an application secret.
+ * @summary Queries the app secret information of a specified application.
  *
  * @param request GetAppSecretRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1942,7 +2055,7 @@ GetAppSecretResponse Client::getAppSecretWithOptions(const GetAppSecretRequest &
 }
 
 /**
- * @summary Queries the details of an application secret.
+ * @summary Queries the app secret information of a specified application.
  *
  * @param request GetAppSecretRequest
  * @return GetAppSecretResponse
@@ -1953,9 +2066,9 @@ GetAppSecretResponse Client::getAppSecret(const GetAppSecretRequest &request) {
 }
 
 /**
- * @summary Queries the configuration information of an application.
+ * @summary Queries the configuration information of a specified application.
  *
- * @description This topic provides an example on how to query the configurations of an application named `472457090344041****`.
+ * @description This topic provides an example to query the configuration information of the application `472457090344041****`.
  *
  * @param request GetApplicationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1986,9 +2099,9 @@ GetApplicationResponse Client::getApplicationWithOptions(const GetApplicationReq
 }
 
 /**
- * @summary Queries the configuration information of an application.
+ * @summary Queries the configuration information of a specified application.
  *
- * @description This topic provides an example on how to query the configurations of an application named `472457090344041****`.
+ * @description This topic provides an example to query the configuration information of the application `472457090344041****`.
  *
  * @param request GetApplicationRequest
  * @return GetApplicationResponse
@@ -2045,7 +2158,7 @@ GetApplicationProvisionInfoResponse Client::getApplicationProvisionInfo(const Ge
 }
 
 /**
- * @summary Queries the user credential reports of an Alibaba Cloud account.
+ * @summary Queries the user credential report for an Alibaba Cloud account.
  *
  * @param request GetCredentialReportRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2080,7 +2193,7 @@ GetCredentialReportResponse Client::getCredentialReportWithOptions(const GetCred
 }
 
 /**
- * @summary Queries the user credential reports of an Alibaba Cloud account.
+ * @summary Queries the user credential report for an Alibaba Cloud account.
  *
  * @param request GetCredentialReportRequest
  * @return GetCredentialReportResponse
@@ -2251,7 +2364,7 @@ GetGovernanceReportStatusResponse Client::getGovernanceReportStatus() {
 }
 
 /**
- * @summary Queries the information about a Resource Access Management (RAM) user group.
+ * @summary Queries the details of a specified user group.
  *
  * @param request GetGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2282,7 +2395,7 @@ GetGroupResponse Client::getGroupWithOptions(const GetGroupRequest &request, con
 }
 
 /**
- * @summary Queries the information about a Resource Access Management (RAM) user group.
+ * @summary Queries the details of a specified user group.
  *
  * @param request GetGroupRequest
  * @return GetGroupResponse
@@ -2293,9 +2406,9 @@ GetGroupResponse Client::getGroup(const GetGroupRequest &request) {
 }
 
 /**
- * @summary Queries the console logon settings for a Resource Access Management (RAM) user.
+ * @summary Queries the logon information of a specified Resource Access Management (RAM) user.
  *
- * @description 查询前，目标 RAM 用户必须已有控制台登录配置（`LoginProfile`）；如果尚未配置，需先调用 `CreateLoginProfile` 创建登录配置。
+ * @description Before querying, the target RAM user must have a console logon profile (LoginProfile). If the profile is not configured, call CreateLoginProfile to create a logon profile first.
  *
  * @param request GetLoginProfileRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2326,9 +2439,9 @@ GetLoginProfileResponse Client::getLoginProfileWithOptions(const GetLoginProfile
 }
 
 /**
- * @summary Queries the console logon settings for a Resource Access Management (RAM) user.
+ * @summary Queries the logon information of a specified Resource Access Management (RAM) user.
  *
- * @description 查询前，目标 RAM 用户必须已有控制台登录配置（`LoginProfile`）；如果尚未配置，需先调用 `CreateLoginProfile` 创建登录配置。
+ * @description Before querying, the target RAM user must have a console logon profile (LoginProfile). If the profile is not configured, call CreateLoginProfile to create a logon profile first.
  *
  * @param request GetLoginProfileRequest
  * @return GetLoginProfileResponse
@@ -2341,8 +2454,8 @@ GetLoginProfileResponse Client::getLoginProfile(const GetLoginProfileRequest &re
 /**
  * @summary Queries the information about an OIDC IdP.
  *
- * @description ###
- * This topic provides an example on how to query the information about an OpenID Connect (OIDC) identity provider (IdP) named `TestOIDCProvider`.
+ * @description ### Usage notes
+ * This topic provides an example of querying the information about an OIDC IdP named `TestOIDCProvider`.
  *
  * @param request GetOIDCProviderRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2375,8 +2488,8 @@ GetOIDCProviderResponse Client::getOIDCProviderWithOptions(const GetOIDCProvider
 /**
  * @summary Queries the information about an OIDC IdP.
  *
- * @description ###
- * This topic provides an example on how to query the information about an OpenID Connect (OIDC) identity provider (IdP) named `TestOIDCProvider`.
+ * @description ### Usage notes
+ * This topic provides an example of querying the information about an OIDC IdP named `TestOIDCProvider`.
  *
  * @param request GetOIDCProviderRequest
  * @return GetOIDCProviderResponse
@@ -2493,7 +2606,7 @@ GetSecurityPreferenceResponse Client::getSecurityPreference() {
 }
 
 /**
- * @summary Retrieves a specific service credential of a Resource Access Management (RAM) user.
+ * @summary Retrieves a service credential for a Resource Access Management (RAM) user.
  *
  * @param request GetServiceCredentialRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2528,7 +2641,7 @@ GetServiceCredentialResponse Client::getServiceCredentialWithOptions(const GetSe
 }
 
 /**
- * @summary Retrieves a specific service credential of a Resource Access Management (RAM) user.
+ * @summary Retrieves a service credential for a Resource Access Management (RAM) user.
  *
  * @param request GetServiceCredentialRequest
  * @return GetServiceCredentialResponse
@@ -2539,7 +2652,7 @@ GetServiceCredentialResponse Client::getServiceCredential(const GetServiceCreden
 }
 
 /**
- * @summary Queries the information about a RAM user.
+ * @summary Queries the details of a specified Resource Access Management (RAM) user.
  *
  * @param request GetUserRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2578,7 +2691,7 @@ GetUserResponse Client::getUserWithOptions(const GetUserRequest &request, const 
 }
 
 /**
- * @summary Queries the information about a RAM user.
+ * @summary Queries the details of a specified Resource Access Management (RAM) user.
  *
  * @param request GetUserRequest
  * @return GetUserResponse
@@ -2877,6 +2990,110 @@ ListAppSecretIdsResponse Client::listAppSecretIds(const ListAppSecretIdsRequest 
 }
 
 /**
+ * @summary Lists the assignment records of a specified application.
+ *
+ * @param request ListApplicationAssignmentsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListApplicationAssignmentsResponse
+ */
+ListApplicationAssignmentsResponse Client::listApplicationAssignmentsWithOptions(const ListApplicationAssignmentsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAppId()) {
+    query["AppId"] = request.getAppId();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListApplicationAssignments"},
+    {"version" , "2019-08-15"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListApplicationAssignmentsResponse>();
+}
+
+/**
+ * @summary Lists the assignment records of a specified application.
+ *
+ * @param request ListApplicationAssignmentsRequest
+ * @return ListApplicationAssignmentsResponse
+ */
+ListApplicationAssignmentsResponse Client::listApplicationAssignments(const ListApplicationAssignmentsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listApplicationAssignmentsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Lists the application assignment records for a specified principal.
+ *
+ * @param request ListApplicationAssignmentsForPrincipalRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListApplicationAssignmentsForPrincipalResponse
+ */
+ListApplicationAssignmentsForPrincipalResponse Client::listApplicationAssignmentsForPrincipalWithOptions(const ListApplicationAssignmentsForPrincipalRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasPrincipalName()) {
+    query["PrincipalName"] = request.getPrincipalName();
+  }
+
+  if (!!request.hasPrincipalType()) {
+    query["PrincipalType"] = request.getPrincipalType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListApplicationAssignmentsForPrincipal"},
+    {"version" , "2019-08-15"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListApplicationAssignmentsForPrincipalResponse>();
+}
+
+/**
+ * @summary Lists the application assignment records for a specified principal.
+ *
+ * @param request ListApplicationAssignmentsForPrincipalRequest
+ * @return ListApplicationAssignmentsForPrincipalResponse
+ */
+ListApplicationAssignmentsForPrincipalResponse Client::listApplicationAssignmentsForPrincipal(const ListApplicationAssignmentsForPrincipalRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listApplicationAssignmentsForPrincipalWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the installation information of all installed applications.
  *
  * @param request ListApplicationProvisionInfosRequest
@@ -2919,9 +3136,9 @@ ListApplicationProvisionInfosResponse Client::listApplicationProvisionInfos(cons
 }
 
 /**
- * @summary Lists the applications that you have created.
+ * @summary Lists the applications.
  *
- * @description This topic provides an example of how to query the applications in your Alibaba Cloud account. The response shows that only one application, named `myapp`, exists in the account.
+ * @description This topic provides an example of querying the applications within the current account. The response indicates that the current account has only one application named `myapp`.
  *
  * @param runtime runtime options for this request RuntimeOptions
  * @return ListApplicationsResponse
@@ -2943,9 +3160,9 @@ ListApplicationsResponse Client::listApplicationsWithOptions(const Darabonba::Ru
 }
 
 /**
- * @summary Lists the applications that you have created.
+ * @summary Lists the applications.
  *
- * @description This topic provides an example of how to query the applications in your Alibaba Cloud account. The response shows that only one application, named `myapp`, exists in the account.
+ * @description This topic provides an example of querying the applications within the current account. The response indicates that the current account has only one application named `myapp`.
  *
  * @return ListApplicationsResponse
  */
@@ -3075,10 +3292,10 @@ ListGroupsForUserResponse Client::listGroupsForUser(const ListGroupsForUserReque
 }
 
 /**
- * @summary Queries OIDC IdPs.
+ * @summary Queries the list of OIDC IdPs.
  *
- * @description ###
- * This topic provides an example on how to query all OpenID Connect (OIDC) identity providers (IdPs) within your Alibaba Cloud account. The response shows that your Alibaba Cloud account has only one OIDC IdP named `TestOIDCProvider`.
+ * @description ### Usage notes
+ * This topic provides an example to query all OIDC IdPs under the current Alibaba Cloud account. The response shows that there is only one OIDC IdP named `TestOIDCProvider`.
  *
  * @param request ListOIDCProvidersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3113,10 +3330,10 @@ ListOIDCProvidersResponse Client::listOIDCProvidersWithOptions(const ListOIDCPro
 }
 
 /**
- * @summary Queries OIDC IdPs.
+ * @summary Queries the list of OIDC IdPs.
  *
- * @description ###
- * This topic provides an example on how to query all OpenID Connect (OIDC) identity providers (IdPs) within your Alibaba Cloud account. The response shows that your Alibaba Cloud account has only one OIDC IdP named `TestOIDCProvider`.
+ * @description ### Usage notes
+ * This topic provides an example to query all OIDC IdPs under the current Alibaba Cloud account. The response shows that there is only one OIDC IdP named `TestOIDCProvider`.
  *
  * @param request ListOIDCProvidersRequest
  * @return ListOIDCProvidersResponse
@@ -3127,7 +3344,7 @@ ListOIDCProvidersResponse Client::listOIDCProviders(const ListOIDCProvidersReque
 }
 
 /**
- * @summary Queries the information about the passkeys that are bound to a Resource Access Management (RAM) user.
+ * @summary Queries the passkeys bound to a user.
  *
  * @param request ListPasskeysRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3158,7 +3375,7 @@ ListPasskeysResponse Client::listPasskeysWithOptions(const ListPasskeysRequest &
 }
 
 /**
- * @summary Queries the information about the passkeys that are bound to a Resource Access Management (RAM) user.
+ * @summary Queries the passkeys bound to a user.
  *
  * @param request ListPasskeysRequest
  * @return ListPasskeysResponse
@@ -3289,7 +3506,7 @@ ListSAMLProvidersResponse Client::listSAMLProviders(const ListSAMLProvidersReque
 }
 
 /**
- * @summary Retrieves the list of service credentials for a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.
+ * @summary Retrieves the service credentials of a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.
  *
  * @param request ListServiceCredentialsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3336,7 +3553,7 @@ ListServiceCredentialsResponse Client::listServiceCredentialsWithOptions(const L
 }
 
 /**
- * @summary Retrieves the list of service credentials for a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.
+ * @summary Retrieves the service credentials of a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.
  *
  * @param request ListServiceCredentialsRequest
  * @return ListServiceCredentialsResponse
@@ -3785,7 +4002,7 @@ ProvisionExternalApplicationResponse Client::provisionExternalApplication(const 
 }
 
 /**
- * @summary Invokes RemoveClientIdFromOIDCProvider to remove a specified client ID from an OIDC IdP.
+ * @summary Removes a specified client ID from an OIDC IdP.
  *
  * @description ### Usage notes
  * This topic provides an example on how to remove the client ID `498469743454717****` from an OIDC IdP named `TestOIDCProvider`.
@@ -3823,7 +4040,7 @@ RemoveClientIdFromOIDCProviderResponse Client::removeClientIdFromOIDCProviderWit
 }
 
 /**
- * @summary Invokes RemoveClientIdFromOIDCProvider to remove a specified client ID from an OIDC IdP.
+ * @summary Removes a specified client ID from an OIDC IdP.
  *
  * @description ### Usage notes
  * This topic provides an example on how to remove the client ID `498469743454717****` from an OIDC IdP named `TestOIDCProvider`.
@@ -3837,10 +4054,10 @@ RemoveClientIdFromOIDCProviderResponse Client::removeClientIdFromOIDCProvider(co
 }
 
 /**
- * @summary Removes a fingerprint from an OpenID Connect (OIDC) identity provider (IdP).
+ * @summary Invokes RemoveFingerprintFromOIDCProvider to remove a specified fingerprint used to authenticate from an OIDC IdP.
  *
- * @description ###
- * This topic provides an example on how to remove the fingerprint `6938fd4d98bab03faadb97b34396831e3780****` from the OIDC IdP named `TestOIDCProvider`.
+ * @description ### Usage notes
+ * This topic provides an example on how to remove the fingerprint used to authenticate `6938fd4d98bab03faadb97b34396831e3780****` from an OIDC IdP named `TestOIDCProvider`.
  *
  * @param request RemoveFingerprintFromOIDCProviderRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3875,10 +4092,10 @@ RemoveFingerprintFromOIDCProviderResponse Client::removeFingerprintFromOIDCProvi
 }
 
 /**
- * @summary Removes a fingerprint from an OpenID Connect (OIDC) identity provider (IdP).
+ * @summary Invokes RemoveFingerprintFromOIDCProvider to remove a specified fingerprint used to authenticate from an OIDC IdP.
  *
- * @description ###
- * This topic provides an example on how to remove the fingerprint `6938fd4d98bab03faadb97b34396831e3780****` from the OIDC IdP named `TestOIDCProvider`.
+ * @description ### Usage notes
+ * This topic provides an example on how to remove the fingerprint used to authenticate `6938fd4d98bab03faadb97b34396831e3780****` from an OIDC IdP named `TestOIDCProvider`.
  *
  * @param request RemoveFingerprintFromOIDCProviderRequest
  * @return RemoveFingerprintFromOIDCProviderResponse
@@ -4023,7 +4240,7 @@ RestoreUserFromRecycleBinResponse Client::restoreUserFromRecycleBin(const Restor
 }
 
 /**
- * @summary Settings the network access restriction policy for an access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.
+ * @summary Configures the network access restriction policy for the access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.
  *
  * @param request SetAccessKeyPolicyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4062,7 +4279,7 @@ SetAccessKeyPolicyResponse Client::setAccessKeyPolicyWithOptions(const SetAccess
 }
 
 /**
- * @summary Settings the network access restriction policy for an access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.
+ * @summary Configures the network access restriction policy for the access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.
  *
  * @param request SetAccessKeyPolicyRequest
  * @return SetAccessKeyPolicyResponse
@@ -4405,7 +4622,7 @@ SetUserSsoSettingsResponse Client::setUserSsoSettings(const SetUserSsoSettingsRe
 }
 
 /**
- * @summary Binds a mobile phone or email to a Resource Access Management (RAM) user.
+ * @summary Attaches a secure phone or security email address to a Resource Access Management (RAM) user.
  *
  * @param request SetVerificationInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4448,7 +4665,7 @@ SetVerificationInfoResponse Client::setVerificationInfoWithOptions(const SetVeri
 }
 
 /**
- * @summary Binds a mobile phone or email to a Resource Access Management (RAM) user.
+ * @summary Attaches a secure phone or security email address to a Resource Access Management (RAM) user.
  *
  * @param request SetVerificationInfoRequest
  * @return SetVerificationInfoResponse
@@ -4459,7 +4676,7 @@ SetVerificationInfoResponse Client::setVerificationInfo(const SetVerificationInf
 }
 
 /**
- * @summary Adds tags to resources.
+ * @summary Tags resources.
  *
  * @param request TagResourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4502,7 +4719,7 @@ TagResourcesResponse Client::tagResourcesWithOptions(const TagResourcesRequest &
 }
 
 /**
- * @summary Adds tags to resources.
+ * @summary Tags resources.
  *
  * @param request TagResourcesRequest
  * @return TagResourcesResponse
@@ -4555,7 +4772,7 @@ UnbindMFADeviceResponse Client::unbindMFADevice(const UnbindMFADeviceRequest &re
 }
 
 /**
- * @summary Unbinds a mobile phone or email from a Resource Access Management (RAM) user.
+ * @summary Unbinds a secure phone or security email address from a Resource Access Management (RAM) user.
  *
  * @param request UnbindVerificationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4598,7 +4815,7 @@ UnbindVerificationResponse Client::unbindVerificationWithOptions(const UnbindVer
 }
 
 /**
- * @summary Unbinds a mobile phone or email from a Resource Access Management (RAM) user.
+ * @summary Unbinds a secure phone or security email address from a Resource Access Management (RAM) user.
  *
  * @param request UnbindVerificationRequest
  * @return UnbindVerificationResponse
@@ -4609,7 +4826,7 @@ UnbindVerificationResponse Client::unbindVerification(const UnbindVerificationRe
 }
 
 /**
- * @summary Removes tags from a resource.
+ * @summary Removes tags from resources.
  *
  * @param request UntagResourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4656,7 +4873,7 @@ UntagResourcesResponse Client::untagResourcesWithOptions(const UntagResourcesReq
 }
 
 /**
- * @summary Removes tags from a resource.
+ * @summary Removes tags from resources.
  *
  * @param request UntagResourcesRequest
  * @return UntagResourcesResponse
@@ -4717,7 +4934,7 @@ UpdateAccessKeyResponse Client::updateAccessKey(const UpdateAccessKeyRequest &re
 }
 
 /**
- * @summary Modifies the configuration of a specified application.
+ * @summary Modifies the configuration information of a specified application.
  *
  * @param request UpdateApplicationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4734,12 +4951,20 @@ UpdateApplicationResponse Client::updateApplicationWithOptions(const UpdateAppli
     query["NewAccessTokenValidity"] = request.getNewAccessTokenValidity();
   }
 
+  if (!!request.hasNewAssignmentType()) {
+    query["NewAssignmentType"] = request.getNewAssignmentType();
+  }
+
   if (!!request.hasNewDisplayName()) {
     query["NewDisplayName"] = request.getNewDisplayName();
   }
 
   if (!!request.hasNewIsMultiTenant()) {
     query["NewIsMultiTenant"] = request.getNewIsMultiTenant();
+  }
+
+  if (!!request.hasNewNeedPrincipalConsent()) {
+    query["NewNeedPrincipalConsent"] = request.getNewNeedPrincipalConsent();
   }
 
   if (!!request.hasNewPredefinedScopes()) {
@@ -4780,7 +5005,7 @@ UpdateApplicationResponse Client::updateApplicationWithOptions(const UpdateAppli
 }
 
 /**
- * @summary Modifies the configuration of a specified application.
+ * @summary Modifies the configuration information of a specified application.
  *
  * @param request UpdateApplicationRequest
  * @return UpdateApplicationResponse
@@ -4903,10 +5128,10 @@ UpdateLoginProfileResponse Client::updateLoginProfile(const UpdateLoginProfileRe
 }
 
 /**
- * @summary Modifies the description and client IDs of an OpenID Connect (OIDC) identity provider (IdP).
+ * @summary Invokes UpdateOIDCProvider to update the description and client IDs of an OIDC IdP.
  *
- * @description ###
- * This topic provides an example on how to change the description of the OIDC IdP named `TestOIDCProvider` to `This is a new OIDC Provider.`
+ * @description ### Usage notes
+ * This topic provides an example on how to update the description of an OIDC IdP named `TestOIDCProvider` to `This is a new OIDC Provider.`.
  *
  * @param request UpdateOIDCProviderRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4917,6 +5142,10 @@ UpdateOIDCProviderResponse Client::updateOIDCProviderWithOptions(const UpdateOID
   json query = {};
   if (!!request.hasClientIds()) {
     query["ClientIds"] = request.getClientIds();
+  }
+
+  if (!!request.hasCustomConditionClaims()) {
+    query["CustomConditionClaims"] = request.getCustomConditionClaims();
   }
 
   if (!!request.hasIssuanceLimitTime()) {
@@ -4949,10 +5178,10 @@ UpdateOIDCProviderResponse Client::updateOIDCProviderWithOptions(const UpdateOID
 }
 
 /**
- * @summary Modifies the description and client IDs of an OpenID Connect (OIDC) identity provider (IdP).
+ * @summary Invokes UpdateOIDCProvider to update the description and client IDs of an OIDC IdP.
  *
- * @description ###
- * This topic provides an example on how to change the description of the OIDC IdP named `TestOIDCProvider` to `This is a new OIDC Provider.`
+ * @description ### Usage notes
+ * This topic provides an example on how to update the description of an OIDC IdP named `TestOIDCProvider` to `This is a new OIDC Provider.`.
  *
  * @param request UpdateOIDCProviderRequest
  * @return UpdateOIDCProviderResponse
@@ -5071,7 +5300,7 @@ UpdateSAMLProviderResponse Client::updateSAMLProvider(const UpdateSAMLProviderRe
 }
 
 /**
- * @summary Updates the status or name of a service credential for a Resource Access Management (RAM) user.
+ * @summary Modifies the status or name of a service credential for a Resource Access Management (RAM) user.
  *
  * @param request UpdateServiceCredentialRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5114,7 +5343,7 @@ UpdateServiceCredentialResponse Client::updateServiceCredentialWithOptions(const
 }
 
 /**
- * @summary Updates the status or name of a service credential for a Resource Access Management (RAM) user.
+ * @summary Modifies the status or name of a service credential for a Resource Access Management (RAM) user.
  *
  * @param request UpdateServiceCredentialRequest
  * @return UpdateServiceCredentialResponse

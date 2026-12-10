@@ -61,6 +61,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(Arn, arn_);
           DARABONBA_PTR_TO_JSON(ClientIds, clientIds_);
           DARABONBA_PTR_TO_JSON(CreateDate, createDate_);
+          DARABONBA_PTR_TO_JSON(CustomConditionClaims, customConditionClaims_);
           DARABONBA_PTR_TO_JSON(Description, description_);
           DARABONBA_PTR_TO_JSON(Fingerprints, fingerprints_);
           DARABONBA_PTR_TO_JSON(GmtCreate, gmtCreate_);
@@ -74,6 +75,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(Arn, arn_);
           DARABONBA_PTR_FROM_JSON(ClientIds, clientIds_);
           DARABONBA_PTR_FROM_JSON(CreateDate, createDate_);
+          DARABONBA_PTR_FROM_JSON(CustomConditionClaims, customConditionClaims_);
           DARABONBA_PTR_FROM_JSON(Description, description_);
           DARABONBA_PTR_FROM_JSON(Fingerprints, fingerprints_);
           DARABONBA_PTR_FROM_JSON(GmtCreate, gmtCreate_);
@@ -95,8 +97,9 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->arn_ == nullptr
-        && this->clientIds_ == nullptr && this->createDate_ == nullptr && this->description_ == nullptr && this->fingerprints_ == nullptr && this->gmtCreate_ == nullptr
-        && this->gmtModified_ == nullptr && this->issuanceLimitTime_ == nullptr && this->issuerUrl_ == nullptr && this->OIDCProviderName_ == nullptr && this->updateDate_ == nullptr; };
+        && this->clientIds_ == nullptr && this->createDate_ == nullptr && this->customConditionClaims_ == nullptr && this->description_ == nullptr && this->fingerprints_ == nullptr
+        && this->gmtCreate_ == nullptr && this->gmtModified_ == nullptr && this->issuanceLimitTime_ == nullptr && this->issuerUrl_ == nullptr && this->OIDCProviderName_ == nullptr
+        && this->updateDate_ == nullptr; };
         // arn Field Functions 
         bool hasArn() const { return this->arn_ != nullptr;};
         void deleteArn() { this->arn_ = nullptr;};
@@ -116,6 +119,13 @@ namespace Models
         void deleteCreateDate() { this->createDate_ = nullptr;};
         inline string getCreateDate() const { DARABONBA_PTR_GET_DEFAULT(createDate_, "") };
         inline OIDCProvider& setCreateDate(string createDate) { DARABONBA_PTR_SET_VALUE(createDate_, createDate) };
+
+
+        // customConditionClaims Field Functions 
+        bool hasCustomConditionClaims() const { return this->customConditionClaims_ != nullptr;};
+        void deleteCustomConditionClaims() { this->customConditionClaims_ = nullptr;};
+        inline string getCustomConditionClaims() const { DARABONBA_PTR_GET_DEFAULT(customConditionClaims_, "") };
+        inline OIDCProvider& setCustomConditionClaims(string customConditionClaims) { DARABONBA_PTR_SET_VALUE(customConditionClaims_, customConditionClaims) };
 
 
         // description Field Functions 
@@ -178,6 +188,7 @@ namespace Models
         shared_ptr<string> arn_ {};
         shared_ptr<string> clientIds_ {};
         shared_ptr<string> createDate_ {};
+        shared_ptr<string> customConditionClaims_ {};
         shared_ptr<string> description_ {};
         shared_ptr<string> fingerprints_ {};
         shared_ptr<string> gmtCreate_ {};
@@ -235,16 +246,16 @@ namespace Models
 
 
   protected:
-    // Indicates whether the response is truncated. Valid values:
+    // Specifies whether the response is truncated.
     // 
-    // - true
-    // 
-    // - false
+    // Valid values:
+    // - true: The response is truncated.
+    // - false: The response is not truncated.
     shared_ptr<bool> isTruncated_ {};
-    // The `marker`. This parameter is returned only if the value of `IsTruncated` is `true`. If the parameter is returned, you can call this operation again and set this parameter to obtain the truncated part.\\`\\`
+    // The marker for the next page of results. This parameter is returned only when `IsTruncated` is set to `true`. If this parameter is returned, you must call this operation again and use the `Marker` value to retrieve the remaining results.
     shared_ptr<string> marker_ {};
     shared_ptr<ListOIDCProvidersResponseBody::OIDCProviders> OIDCProviders_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

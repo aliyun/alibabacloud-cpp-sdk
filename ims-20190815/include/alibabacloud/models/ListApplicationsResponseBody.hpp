@@ -59,10 +59,12 @@ namespace Models
           DARABONBA_PTR_TO_JSON(AppId, appId_);
           DARABONBA_PTR_TO_JSON(AppName, appName_);
           DARABONBA_PTR_TO_JSON(AppType, appType_);
+          DARABONBA_PTR_TO_JSON(AssignmentType, assignmentType_);
           DARABONBA_PTR_TO_JSON(CreateDate, createDate_);
           DARABONBA_PTR_TO_JSON(DelegatedScope, delegatedScope_);
           DARABONBA_PTR_TO_JSON(DisplayName, displayName_);
           DARABONBA_PTR_TO_JSON(IsMultiTenant, isMultiTenant_);
+          DARABONBA_PTR_TO_JSON(NeedPrincipalConsent, needPrincipalConsent_);
           DARABONBA_PTR_TO_JSON(ProtocolVersion, protocolVersion_);
           DARABONBA_PTR_TO_JSON(RedirectUris, redirectUris_);
           DARABONBA_PTR_TO_JSON(RefreshTokenValidity, refreshTokenValidity_);
@@ -75,10 +77,12 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(AppId, appId_);
           DARABONBA_PTR_FROM_JSON(AppName, appName_);
           DARABONBA_PTR_FROM_JSON(AppType, appType_);
+          DARABONBA_PTR_FROM_JSON(AssignmentType, assignmentType_);
           DARABONBA_PTR_FROM_JSON(CreateDate, createDate_);
           DARABONBA_PTR_FROM_JSON(DelegatedScope, delegatedScope_);
           DARABONBA_PTR_FROM_JSON(DisplayName, displayName_);
           DARABONBA_PTR_FROM_JSON(IsMultiTenant, isMultiTenant_);
+          DARABONBA_PTR_FROM_JSON(NeedPrincipalConsent, needPrincipalConsent_);
           DARABONBA_PTR_FROM_JSON(ProtocolVersion, protocolVersion_);
           DARABONBA_PTR_FROM_JSON(RedirectUris, redirectUris_);
           DARABONBA_PTR_FROM_JSON(RefreshTokenValidity, refreshTokenValidity_);
@@ -248,9 +252,9 @@ namespace Models
         };
 
         virtual bool empty() const override { return this->accessTokenValidity_ == nullptr
-        && this->accountId_ == nullptr && this->appId_ == nullptr && this->appName_ == nullptr && this->appType_ == nullptr && this->createDate_ == nullptr
-        && this->delegatedScope_ == nullptr && this->displayName_ == nullptr && this->isMultiTenant_ == nullptr && this->protocolVersion_ == nullptr && this->redirectUris_ == nullptr
-        && this->refreshTokenValidity_ == nullptr && this->secretRequired_ == nullptr && this->updateDate_ == nullptr; };
+        && this->accountId_ == nullptr && this->appId_ == nullptr && this->appName_ == nullptr && this->appType_ == nullptr && this->assignmentType_ == nullptr
+        && this->createDate_ == nullptr && this->delegatedScope_ == nullptr && this->displayName_ == nullptr && this->isMultiTenant_ == nullptr && this->needPrincipalConsent_ == nullptr
+        && this->protocolVersion_ == nullptr && this->redirectUris_ == nullptr && this->refreshTokenValidity_ == nullptr && this->secretRequired_ == nullptr && this->updateDate_ == nullptr; };
         // accessTokenValidity Field Functions 
         bool hasAccessTokenValidity() const { return this->accessTokenValidity_ != nullptr;};
         void deleteAccessTokenValidity() { this->accessTokenValidity_ = nullptr;};
@@ -286,6 +290,13 @@ namespace Models
         inline Application& setAppType(string appType) { DARABONBA_PTR_SET_VALUE(appType_, appType) };
 
 
+        // assignmentType Field Functions 
+        bool hasAssignmentType() const { return this->assignmentType_ != nullptr;};
+        void deleteAssignmentType() { this->assignmentType_ = nullptr;};
+        inline string getAssignmentType() const { DARABONBA_PTR_GET_DEFAULT(assignmentType_, "") };
+        inline Application& setAssignmentType(string assignmentType) { DARABONBA_PTR_SET_VALUE(assignmentType_, assignmentType) };
+
+
         // createDate Field Functions 
         bool hasCreateDate() const { return this->createDate_ != nullptr;};
         void deleteCreateDate() { this->createDate_ = nullptr;};
@@ -314,6 +325,13 @@ namespace Models
         void deleteIsMultiTenant() { this->isMultiTenant_ = nullptr;};
         inline bool getIsMultiTenant() const { DARABONBA_PTR_GET_DEFAULT(isMultiTenant_, false) };
         inline Application& setIsMultiTenant(bool isMultiTenant) { DARABONBA_PTR_SET_VALUE(isMultiTenant_, isMultiTenant) };
+
+
+        // needPrincipalConsent Field Functions 
+        bool hasNeedPrincipalConsent() const { return this->needPrincipalConsent_ != nullptr;};
+        void deleteNeedPrincipalConsent() { this->needPrincipalConsent_ = nullptr;};
+        inline bool getNeedPrincipalConsent() const { DARABONBA_PTR_GET_DEFAULT(needPrincipalConsent_, false) };
+        inline Application& setNeedPrincipalConsent(bool needPrincipalConsent) { DARABONBA_PTR_SET_VALUE(needPrincipalConsent_, needPrincipalConsent) };
 
 
         // protocolVersion Field Functions 
@@ -359,10 +377,12 @@ namespace Models
         shared_ptr<string> appId_ {};
         shared_ptr<string> appName_ {};
         shared_ptr<string> appType_ {};
+        shared_ptr<string> assignmentType_ {};
         shared_ptr<string> createDate_ {};
         shared_ptr<Application::DelegatedScope> delegatedScope_ {};
         shared_ptr<string> displayName_ {};
         shared_ptr<bool> isMultiTenant_ {};
+        shared_ptr<bool> needPrincipalConsent_ {};
         shared_ptr<string> protocolVersion_ {};
         shared_ptr<Application::RedirectUris> redirectUris_ {};
         shared_ptr<int32_t> refreshTokenValidity_ {};

@@ -167,8 +167,12 @@ namespace Models
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The security email address information.
+    // 
+    // This field is returned in the response only if the user has configured the security email address verification method. Otherwise, this field is not returned.
     shared_ptr<GetVerificationInfoResponseBody::SecurityEmailDevice> securityEmailDevice_ {};
     // The secure phone information.
+    // 
+    // This field is returned in the response only if the user has configured the secure phone verification method. Otherwise, this field is not returned.
     shared_ptr<GetVerificationInfoResponseBody::SecurityPhoneDevice> securityPhoneDevice_ {};
   };
 

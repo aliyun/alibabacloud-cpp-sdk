@@ -68,19 +68,18 @@ namespace Models
   protected:
     // The email address.
     // 
-    // > If you set `VerifyType` to `email`, you must specify this parameter.
+    // > This parameter is required when `VerifyType` is set to `email`.
     shared_ptr<string> email_ {};
     // The mobile phone number.
     // 
-    // > If you set `VerifyType` to `sms`, you must specify this parameter.
+    // > This parameter is required when `VerifyType` is set to `sms`.
     shared_ptr<string> mobilePhone_ {};
-    // The logon name of the RAM user.
+    // The logon name of the Resource Access Management (RAM) user.
     shared_ptr<string> userPrincipalName_ {};
-    // The multi-factor authentication (MFA) method. Valid values:
+    // The multi-factor authentication method. Valid values:
     // 
-    // - sms: mobile phone.
-    // 
-    // - email: email.
+    // - sms: secure phone
+    // - email: security email address
     shared_ptr<string> verifyType_ {};
   };
 

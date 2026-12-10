@@ -66,15 +66,15 @@ namespace Models
 
 
   protected:
-    // The ID of the service credential.
+    // The service credential ID.
     // 
     // This parameter is required.
     shared_ptr<string> serviceCredentialId_ {};
     // The name of the service credential. The name must be 1 to 128 characters in length and can contain letters, digits, periods (.), hyphens (-), and underscores (_). You must specify at least one of Status and ServiceCredentialName.
     shared_ptr<string> serviceCredentialName_ {};
-    // The status of the service credential. Valid values: Active, Inactive. You must specify at least one of Status and ServiceCredentialName.
+    // The status of the service credential. Valid values: Active and Inactive. You must specify at least one of Status and ServiceCredentialName.
     shared_ptr<string> status_ {};
-    // The logon name of the Resource Access Management (RAM) user. If not specified, the service credential of the current invoke identity is updated.
+    // The logon name of the RAM user. If you do not specify this parameter, the service credential of the current identity used to invoke the API is modified.
     shared_ptr<string> userPrincipalName_ {};
   };
 

@@ -241,36 +241,37 @@ namespace Models
     protected:
       // The description.
       shared_ptr<string> comments_ {};
-      // The time when the RAM user was created.
+      // The time when the Resource Access Management (RAM) user was created.
+      // 
+      // The format is RFC 3339 (UTC). Example: 2020-10-12T09:12:00Z.
       shared_ptr<string> createDate_ {};
-      // The display name of the RAM user.
+      // The display name of the Resource Access Management (RAM) user.
       shared_ptr<string> displayName_ {};
-      // The email address of the RAM user.
-      // 
-      // > This parameter is valid only on the China site (aliyun.com).
+      // The electron mailbox of the Resource Access Management (RAM) user.
+      // > This parameter applies only to the China site.
       shared_ptr<string> email_ {};
-      // The last time when the RAM user logged on to the Alibaba Cloud Management Console.
+      // The time of the last console logon of the Resource Access Management (RAM) user.
+      // 
+      // The format is RFC 3339 (UTC). Example: 2020-10-12T09:12:00Z.
       shared_ptr<string> lastLoginDate_ {};
-      // The mobile phone number of the RAM user.
-      // 
-      // > This parameter is valid only on the China site (aliyun.com).
+      // The mobile phone number of the Resource Access Management (RAM) user.
+      // > This parameter applies only to the China site.
       shared_ptr<string> mobilePhone_ {};
-      // The source of the RAM user. Valid value:
-      // 
-      // - Manual: The RAM user is manually created in the RAM console.
-      // 
-      // - SCIM: The RAM user is mapped by using System for Cross-domain Identity Management (SCIM).
-      // 
-      // - CloudSSO: The RAM user is mapped from a CloudSSO user.
+      // The synchronization type. Valid values:
+      // - Manual: The Resource Access Management (RAM) user is manually created in RAM.
+      // - SCIM: The Resource Access Management (RAM) user is created through synchronization via the System for Cross-domain Identity Management protocol.
+      // - CloudSSO: The user is created through CloudSSO synchronization.
       shared_ptr<string> provisionType_ {};
       shared_ptr<User::Tags> tags_ {};
-      // The time when the information about the RAM user was updated.
+      // The time when the Resource Access Management (RAM) user was updated.
+      // 
+      // The format is RFC 3339 (UTC). Example: 2020-10-13T07:39:22Z.
       shared_ptr<string> updateDate_ {};
-      // The ID of the RAM user.
+      // The ID of the Resource Access Management (RAM) user.
       shared_ptr<string> userId_ {};
-      // The username of the RAM user, which is the prefix of the logon name of the RAM user.
+      // The name of the Resource Access Management (RAM) user, which is the prefix of the logon name.
       shared_ptr<string> userName_ {};
-      // The logon name of the RAM user.
+      // The logon name of the Resource Access Management (RAM) user.
       shared_ptr<string> userPrincipalName_ {};
     };
 
@@ -295,7 +296,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The information about the RAM user.
+    // The information about the Resource Access Management (RAM) user.
     shared_ptr<GetUserResponseBody::User> user_ {};
   };
 

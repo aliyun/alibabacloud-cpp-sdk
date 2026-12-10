@@ -69,9 +69,9 @@ namespace Models
 
 
     protected:
-      // The time when the AccessKey pair was used for the last time.
+      // The last used time. Format: RFC 3339 (UTC). Example: 2020-10-16T01:37:37Z.
       shared_ptr<string> lastUsedDate_ {};
-      // The Alibaba Cloud service that was last accessed by using the AccessKey pair.
+      // The last used cloud service.
       shared_ptr<string> serviceName_ {};
     };
 
@@ -94,7 +94,7 @@ namespace Models
 
 
   protected:
-    // The details of the time when the AccessKey pair was used for the last time.
+    // The last usage information of the access key.
     shared_ptr<GetAccessKeyLastUsedResponseBody::AccessKeyLastUsed> accessKeyLastUsed_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -87,13 +87,15 @@ namespace Models
 
 
     protected:
-      // The ID of the application.
+      // The application ID.
       shared_ptr<string> appId_ {};
-      // The ID of the application secret.
+      // The application secret ID.
       shared_ptr<string> appSecretId_ {};
-      // The content of the application secret. This value can be used as the client secret for open authorization (OAuth).
+      // The application secret content. This value can be used as the client secret for OAuth.
       shared_ptr<string> appSecretValue_ {};
       // The creation time.
+      // 
+      // Format: RFC 3339 (UTC). Example: 2020-10-26T02:52:31Z.
       shared_ptr<string> createDate_ {};
     };
 
@@ -116,7 +118,7 @@ namespace Models
 
 
   protected:
-    // The details of the application secret.
+    // The application secret information.
     shared_ptr<CreateAppSecretResponseBody::AppSecret> appSecret_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

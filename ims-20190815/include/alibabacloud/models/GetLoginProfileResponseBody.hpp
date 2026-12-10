@@ -124,41 +124,34 @@ namespace Models
 
 
     protected:
-      // Indicates whether console logon is automatically disabled if the user is inactive. This feature is enabled by default and cannot be disabled.
+      // Specifies whether console logon is automatically disabled when the idle disablement conditions are met. This feature is enabled by default and cannot be disabled.
       shared_ptr<string> autoDisableLoginStatus_ {};
-      // The time when the RAM user last logged on to the console. The time is displayed in UTC.
+      // The last console logon time in UTC.
       shared_ptr<string> lastLoginTime_ {};
-      // Indicates whether multi-factor authentication (MFA) is required for the user. Valid values:
+      // Specifies whether the user is required to enable multi-factor authentication (MFA). Valid values:
       // 
-      // - false
-      // 
-      // - true
+      // - false: MFA is not required.
+      // - true: MFA is required.
       shared_ptr<bool> MFABindRequired_ {};
-      // Indicates whether the RAM user must reset the password at the next logon. Valid values:
+      // Specifies whether the Resource Access Management (RAM) user must reset the password upon the next logon. Valid values:
       // 
-      // - false.
-      // 
-      // - true
+      // - false: The user is not required to reset the password.
+      // - true: The user must reset the password.
       shared_ptr<bool> passwordResetRequired_ {};
-      // The status of the initial password. An initial password is the password that is configured when you create a logon profile or re-enable console logon.
-      // 
-      // Valid values
+      // The status of the initial password. An initial password is the password set when console logon is newly created or re-enabled. Valid values:
       // 
       // - "NotInitial": The password is not an initial password.
-      // 
       // - "InitialValid": The initial password is valid.
-      // 
       // - "InitialExpired": The initial password has expired.
       shared_ptr<string> passwordStatus_ {};
-      // The status of console logon. Valid values:
+      // Indicates whether console logon is enabled or disabled. Valid values:
       // 
       // - Active: Console logon is enabled.
-      // 
       // - Inactive: Console logon is disabled.
       shared_ptr<string> status_ {};
-      // The time when the logon settings were last updated. The time is displayed in UTC.
+      // The update time in UTC.
       shared_ptr<string> updateDate_ {};
-      // The logon name of the RAM user.
+      // The logon name of the Resource Access Management (RAM) user.
       shared_ptr<string> userPrincipalName_ {};
     };
 
@@ -181,9 +174,9 @@ namespace Models
 
 
   protected:
-    // The console logon settings for the RAM user.
+    // The console logon profile.
     shared_ptr<GetLoginProfileResponseBody::LoginProfile> loginProfile_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

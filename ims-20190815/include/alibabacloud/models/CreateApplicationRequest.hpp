@@ -16,8 +16,10 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AccessTokenValidity, accessTokenValidity_);
       DARABONBA_PTR_TO_JSON(AppName, appName_);
       DARABONBA_PTR_TO_JSON(AppType, appType_);
+      DARABONBA_PTR_TO_JSON(AssignmentType, assignmentType_);
       DARABONBA_PTR_TO_JSON(DisplayName, displayName_);
       DARABONBA_PTR_TO_JSON(IsMultiTenant, isMultiTenant_);
+      DARABONBA_PTR_TO_JSON(NeedPrincipalConsent, needPrincipalConsent_);
       DARABONBA_PTR_TO_JSON(PredefinedScopes, predefinedScopes_);
       DARABONBA_PTR_TO_JSON(ProtocolVersion, protocolVersion_);
       DARABONBA_PTR_TO_JSON(RedirectUris, redirectUris_);
@@ -29,8 +31,10 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(AccessTokenValidity, accessTokenValidity_);
       DARABONBA_PTR_FROM_JSON(AppName, appName_);
       DARABONBA_PTR_FROM_JSON(AppType, appType_);
+      DARABONBA_PTR_FROM_JSON(AssignmentType, assignmentType_);
       DARABONBA_PTR_FROM_JSON(DisplayName, displayName_);
       DARABONBA_PTR_FROM_JSON(IsMultiTenant, isMultiTenant_);
+      DARABONBA_PTR_FROM_JSON(NeedPrincipalConsent, needPrincipalConsent_);
       DARABONBA_PTR_FROM_JSON(PredefinedScopes, predefinedScopes_);
       DARABONBA_PTR_FROM_JSON(ProtocolVersion, protocolVersion_);
       DARABONBA_PTR_FROM_JSON(RedirectUris, redirectUris_);
@@ -50,8 +54,9 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->accessTokenValidity_ == nullptr
-        && this->appName_ == nullptr && this->appType_ == nullptr && this->displayName_ == nullptr && this->isMultiTenant_ == nullptr && this->predefinedScopes_ == nullptr
-        && this->protocolVersion_ == nullptr && this->redirectUris_ == nullptr && this->refreshTokenValidity_ == nullptr && this->requiredScopes_ == nullptr && this->secretRequired_ == nullptr; };
+        && this->appName_ == nullptr && this->appType_ == nullptr && this->assignmentType_ == nullptr && this->displayName_ == nullptr && this->isMultiTenant_ == nullptr
+        && this->needPrincipalConsent_ == nullptr && this->predefinedScopes_ == nullptr && this->protocolVersion_ == nullptr && this->redirectUris_ == nullptr && this->refreshTokenValidity_ == nullptr
+        && this->requiredScopes_ == nullptr && this->secretRequired_ == nullptr; };
     // accessTokenValidity Field Functions 
     bool hasAccessTokenValidity() const { return this->accessTokenValidity_ != nullptr;};
     void deleteAccessTokenValidity() { this->accessTokenValidity_ = nullptr;};
@@ -73,6 +78,13 @@ namespace Models
     inline CreateApplicationRequest& setAppType(string appType) { DARABONBA_PTR_SET_VALUE(appType_, appType) };
 
 
+    // assignmentType Field Functions 
+    bool hasAssignmentType() const { return this->assignmentType_ != nullptr;};
+    void deleteAssignmentType() { this->assignmentType_ = nullptr;};
+    inline string getAssignmentType() const { DARABONBA_PTR_GET_DEFAULT(assignmentType_, "") };
+    inline CreateApplicationRequest& setAssignmentType(string assignmentType) { DARABONBA_PTR_SET_VALUE(assignmentType_, assignmentType) };
+
+
     // displayName Field Functions 
     bool hasDisplayName() const { return this->displayName_ != nullptr;};
     void deleteDisplayName() { this->displayName_ = nullptr;};
@@ -85,6 +97,13 @@ namespace Models
     void deleteIsMultiTenant() { this->isMultiTenant_ = nullptr;};
     inline bool getIsMultiTenant() const { DARABONBA_PTR_GET_DEFAULT(isMultiTenant_, false) };
     inline CreateApplicationRequest& setIsMultiTenant(bool isMultiTenant) { DARABONBA_PTR_SET_VALUE(isMultiTenant_, isMultiTenant) };
+
+
+    // needPrincipalConsent Field Functions 
+    bool hasNeedPrincipalConsent() const { return this->needPrincipalConsent_ != nullptr;};
+    void deleteNeedPrincipalConsent() { this->needPrincipalConsent_ = nullptr;};
+    inline bool getNeedPrincipalConsent() const { DARABONBA_PTR_GET_DEFAULT(needPrincipalConsent_, false) };
+    inline CreateApplicationRequest& setNeedPrincipalConsent(bool needPrincipalConsent) { DARABONBA_PTR_SET_VALUE(needPrincipalConsent_, needPrincipalConsent) };
 
 
     // predefinedScopes Field Functions 
@@ -138,47 +157,52 @@ namespace Models
     shared_ptr<int32_t> accessTokenValidity_ {};
     // The application name.
     // 
-    // It can be up to 64 characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-).
+    // The maximum length is 64 characters. Only letters, digits, periods (.), underscores (_), and hyphens (-) are allowed.
     shared_ptr<string> appName_ {};
-    // The type of the application. Valid values:
+    // The application type. Valid values:
     // 
-    // - WebApp: a web application that is based on browser interaction.
-    // 
-    // - NativeApp: a native application that runs on an operating system, such as a desktop or mobile operating system.
-    // 
-    // - ServerApp: an application that directly accesses Alibaba Cloud services without user logon. Currently, only applications that use the System for Cross-domain Identity Management (SCIM) protocol for user synchronization are supported.
+    // - WebApp: web applications that interact with users through browsers. 
+    // - NativeApp: native applications that run in operating systems, primarily on desktop or shift operating systems. 
+    // - ServerApp: applications that directly access Alibaba Cloud services without requiring user logons. Currently, only user synchronization applications based on the System for Cross-domain Identity Management protocol are supported.
     // 
     // This parameter is required.
     shared_ptr<string> appType_ {};
+    // The application assignment type. Valid values:
+    // 
+    // + AllowAll: assigns the application to all RAM users and roles in the account, allowing them to use the application.
+    // + OnDemand: assigns the application only to specified RAM users and roles in the account, allowing only them to use the application.
+    shared_ptr<string> assignmentType_ {};
     // The display name of the application.
     // 
-    // It can be up to 24 characters in length.
+    // Maximum length: 24 characters.
     // 
     // This parameter is required.
     shared_ptr<string> displayName_ {};
-    // Specifies whether the application can be installed by other Alibaba Cloud accounts. Valid values:
+    // Specifies whether the application can be installed by other accounts. Valid values:
     // 
-    // - true: If not specified, the default value is true for NativeApp and ServerApp applications.
-    // 
-    // - false: If not specified, the default value is false for WebApp applications.
+    // - true: For NativeApp and ServerApp applications, if this value is empty, the default value is true.
+    // - false: For WebApp applications, if this value is empty, the default value is false.
     shared_ptr<bool> isMultiTenant_ {};
-    // The scope of application permissions.
+    // Specifies whether user authorization is required. Valid values:
     // 
-    // For more information about the application permission scope, see [OAuth overview](https://help.aliyun.com/document_detail/93693.html). You can also call the [ListPredefinedScopes](https://help.aliyun.com/document_detail/187206.html) operation to obtain the scopes that are supported by different application types.
+    // + true: In addition to the authorization required during application installation, users must also authorize the application **each time** they use it for OAuth logon.
+    // + false: Authorization is required only during application installation. Users do not need additional authorization when they use the application for OAuth logon later.
+    shared_ptr<bool> needPrincipalConsent_ {};
+    // The scopes of the application.
     // 
-    // To specify multiple permissions, separate them with semicolons (;).
+    // For the valid values and descriptions of application scopes, see [OAuth scopes](https://help.aliyun.com/document_detail/93693.html). You can also call the [ListPredefinedScopes](https://help.aliyun.com/document_detail/187206.html) operation to obtain the scopes supported by different application types.
+    // 
+    // Separate multiple scopes with semicolons (;).
     shared_ptr<string> predefinedScopes_ {};
     // The OAuth protocol version of the application. Valid values:
+    // + 2.0: OAuth 2.0 protocol.
+    // + 2.1: OAuth 2.1 protocol.
     // 
-    // - `2.0`: OAuth 2.0
-    // 
-    // - `2.1`: OAuth 2.1
-    // 
-    // Default value: `2.0`.
+    // Default value: 2.0.
     shared_ptr<string> protocolVersion_ {};
-    // The redirect URL of the application.
+    // The redirect URIs.
     // 
-    // To specify multiple URLs, separate them with semicolons (;).
+    // Separate multiple URIs with semicolons (;).
     shared_ptr<string> redirectUris_ {};
     // The validity period of the refresh token.
     // 
@@ -186,27 +210,24 @@ namespace Models
     // 
     // Default value:
     // 
-    // - If not specified, the default value is 2,592,000 seconds (30 days) for NativeApp and ServerApp applications.
-    // 
-    // - If not specified, the default value is 7,776,000 seconds (90 days) for WebApp applications.
+    // - For NativeApp and ServerApp applications, if this value is empty, the default value is 2592000 seconds (30 days).
+    // - For WebApp applications, if this value is empty, the default value is 7776000 seconds (90 days).
     shared_ptr<int32_t> refreshTokenValidity_ {};
-    // The required permission.
+    // The required scopes of the application.
     // 
-    // You can specify one or more permissions for the `RequiredScopes` parameter. When a user grants permissions to the application, the scopes specified in this parameter are pre-selected and cannot be deselected.
+    // You can set one or more scopes in RequiredScopes as required. After a scope is set as required, it is selected by default and cannot be deselected when a user authorizes the application.
     // 
-    // To enter multiple scopes, separate them with semicolons (;).
+    // Separate multiple scopes with semicolons (;).
     // 
-    // > Any scope specified here must also be included in `PredefinedScopes`. Otherwise, the scope will not be set as required.
+    // > If a scope that you specify in RequiredScopes is not included in PredefinedScopes, the required scope does not take effect.
     shared_ptr<string> requiredScopes_ {};
-    // Specifies whether a secret is required. Valid values:
+    // Specifies whether an application secret is required. Valid values:
     // 
     // - true
-    // 
     // - false
     // 
-    // > * For applications of the WebApp and ServerApp types, this parameter is required and is always set to true.
-    // 
-    // - For applications of the NativeApp type, you can set this parameter to true or false. If not specified, the default value is false. Since native applications are public clients and cannot reliably protect secrets, we recommend keeping this false unless a secret is strictly required. For more information, see [Access Alibaba Cloud APIs from a native application](https://help.aliyun.com/document_detail/93697.html).
+    // > - + For WebApp and ServerApp applications, this value is forcibly set to true and cannot be modified.
+    // > - + For NativeApp applications, you can set this value to true or false. If you do not specify this value, the default value is false. Because such applications often run in untrusted environments and cannot effectively protect application secrets, do not set this value to true unless necessary. For more information, see [Log on to Alibaba Cloud from a native application](https://help.aliyun.com/document_detail/93697.html).
     shared_ptr<bool> secretRequired_ {};
   };
 

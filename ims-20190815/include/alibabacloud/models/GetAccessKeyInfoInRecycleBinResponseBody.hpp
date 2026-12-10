@@ -115,23 +115,28 @@ namespace Models
 
 
     protected:
-      // The AccessKey ID.
+      // The access key ID.
       shared_ptr<string> accessKeyId_ {};
-      // The time when the AccessKey pair was created.
+      // The time when the access key was created.
+      // 
+      // Format: RFC 3339 (UTC). Example: 2020-10-12T09:12:00Z.
       shared_ptr<string> createDate_ {};
-      // The time when the AccessKey pair will be permanently deleted from the recycle bin.
+      // The time when the access key will be permanently deleted from the recycle bin.
+      // 
+      // Format: RFC 3339 (UTC). Example: 2020-11-12T10:12:00Z.
       shared_ptr<string> deleteDate_ {};
-      // The time when the AccessKey pair was deleted and moved to the recycle bin.
+      // The time when the access key was deleted and moved to the recycle bin.
+      // 
+      // Format: RFC 3339 (UTC). Example: 2020-10-12T10:12:00Z.
       shared_ptr<string> recycleDate_ {};
-      // The ID of the RAM user.
+      // The ID of the Resource Access Management (RAM) user.
       shared_ptr<string> userId_ {};
-      // The logon name of the RAM user.
+      // The logon name of the Resource Access Management (RAM) user.
       shared_ptr<string> userPrincipalName_ {};
-      // Indicates whether the RAM user to which the AccessKey pair belongs is in the recycle bin. Valid values:
+      // Indicates whether the Resource Access Management (RAM) user to which the access key belongs is revoked. Valid values:
       // 
-      // - true
-      // 
-      // - false
+      // - true: The Resource Access Management (RAM) user is revoked.
+      // - false: The Resource Access Management (RAM) user is not revoked.
       shared_ptr<bool> userRecycled_ {};
     };
 
@@ -154,7 +159,7 @@ namespace Models
 
 
   protected:
-    // The information about the AccessKey pair.
+    // The access key information.
     shared_ptr<GetAccessKeyInfoInRecycleBinResponseBody::AccessKey> accessKey_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

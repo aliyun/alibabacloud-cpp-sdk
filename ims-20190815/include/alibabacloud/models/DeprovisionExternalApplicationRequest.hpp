@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the application.
+    // The ID of the external application installed for the current account. You can obtain the ID by calling `ListExternalApplications` or `ListApplicationProvisionInfos` (`SourceType=external`). If the application is not installed, you must call `ProvisionExternalApplication` to install it before you can call this operation to uninstall it.
     // 
     // This parameter is required.
     shared_ptr<string> appId_ {};

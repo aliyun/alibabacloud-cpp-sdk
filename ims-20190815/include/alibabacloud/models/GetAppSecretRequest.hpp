@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The ID of the application.
+    // The application ID.
     // 
     // This parameter is required.
     shared_ptr<string> appId_ {};
-    // The ID of the application secret.
+    // The app secret ID.
     // 
     // This parameter is required.
     shared_ptr<string> appSecretId_ {};

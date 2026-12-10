@@ -26,6 +26,9 @@
 #include <alibabacloud/models/CreateApplicationRequest.hpp>
 #include <alibabacloud/models/CreateApplicationResponseBody.hpp>
 #include <alibabacloud/models/CreateApplicationResponse.hpp>
+#include <alibabacloud/models/CreateApplicationAssignmentRequest.hpp>
+#include <alibabacloud/models/CreateApplicationAssignmentResponseBody.hpp>
+#include <alibabacloud/models/CreateApplicationAssignmentResponse.hpp>
 #include <alibabacloud/models/CreateGroupRequest.hpp>
 #include <alibabacloud/models/CreateGroupResponseBody.hpp>
 #include <alibabacloud/models/CreateGroupResponse.hpp>
@@ -59,6 +62,9 @@
 #include <alibabacloud/models/DeleteApplicationRequest.hpp>
 #include <alibabacloud/models/DeleteApplicationResponseBody.hpp>
 #include <alibabacloud/models/DeleteApplicationResponse.hpp>
+#include <alibabacloud/models/DeleteApplicationAssignmentRequest.hpp>
+#include <alibabacloud/models/DeleteApplicationAssignmentResponseBody.hpp>
+#include <alibabacloud/models/DeleteApplicationAssignmentResponse.hpp>
 #include <alibabacloud/models/DeleteGroupRequest.hpp>
 #include <alibabacloud/models/DeleteGroupResponseBody.hpp>
 #include <alibabacloud/models/DeleteGroupResponse.hpp>
@@ -181,6 +187,12 @@
 #include <alibabacloud/models/ListAppSecretIdsRequest.hpp>
 #include <alibabacloud/models/ListAppSecretIdsResponseBody.hpp>
 #include <alibabacloud/models/ListAppSecretIdsResponse.hpp>
+#include <alibabacloud/models/ListApplicationAssignmentsRequest.hpp>
+#include <alibabacloud/models/ListApplicationAssignmentsResponseBody.hpp>
+#include <alibabacloud/models/ListApplicationAssignmentsResponse.hpp>
+#include <alibabacloud/models/ListApplicationAssignmentsForPrincipalRequest.hpp>
+#include <alibabacloud/models/ListApplicationAssignmentsForPrincipalResponseBody.hpp>
+#include <alibabacloud/models/ListApplicationAssignmentsForPrincipalResponse.hpp>
 #include <alibabacloud/models/ListApplicationProvisionInfosRequest.hpp>
 #include <alibabacloud/models/ListApplicationProvisionInfosResponseBody.hpp>
 #include <alibabacloud/models/ListApplicationProvisionInfosResponse.hpp>

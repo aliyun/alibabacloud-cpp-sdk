@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The specified client ID.
     // 
-    // Format: letters, digits, and the special characters `.-_:/` are allowed. The value cannot start with the special characters `.-_:/`.
+    // Format: The value can contain letters, digits, and the following special characters: `.-_:/`. It cannot start with a special character.
     // 
     // Length: up to 128 characters.
     shared_ptr<string> clientId_ {};

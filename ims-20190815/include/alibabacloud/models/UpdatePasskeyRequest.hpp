@@ -58,10 +58,14 @@ namespace Models
 
   protected:
     // The ID of the passkey.
+    // 
+    // This parameter is required. If you do not specify this parameter, the call fails and returns the error code `MissingPasskeyId`.
     shared_ptr<string> passkeyId_ {};
     // The name of the passkey.
     shared_ptr<string> passkeyName_ {};
     // The logon name of the Resource Access Management (RAM) user.
+    // 
+    // This parameter is required. If you do not specify this parameter, the invoke operation failed and a 400 fault is returned.
     shared_ptr<string> userPrincipalName_ {};
   };
 

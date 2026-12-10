@@ -61,7 +61,7 @@ namespace Models
     shared_ptr<string> accessKeyId_ {};
     // The network access restriction policy.
     // 
-    // A JSON-formatted string. For more information, see the AccessKeyPolicy structure description.
+    // The value is a JSON string. For more information, see the AccessKeyPolicy structure description.
     shared_ptr<string> accessKeyPolicy_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

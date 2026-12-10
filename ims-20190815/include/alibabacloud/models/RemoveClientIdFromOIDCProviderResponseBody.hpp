@@ -37,6 +37,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Arn, arn_);
         DARABONBA_PTR_TO_JSON(ClientIds, clientIds_);
         DARABONBA_PTR_TO_JSON(CreateDate, createDate_);
+        DARABONBA_PTR_TO_JSON(CustomConditionClaims, customConditionClaims_);
         DARABONBA_PTR_TO_JSON(Description, description_);
         DARABONBA_PTR_TO_JSON(Fingerprints, fingerprints_);
         DARABONBA_PTR_TO_JSON(GmtCreate, gmtCreate_);
@@ -50,6 +51,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Arn, arn_);
         DARABONBA_PTR_FROM_JSON(ClientIds, clientIds_);
         DARABONBA_PTR_FROM_JSON(CreateDate, createDate_);
+        DARABONBA_PTR_FROM_JSON(CustomConditionClaims, customConditionClaims_);
         DARABONBA_PTR_FROM_JSON(Description, description_);
         DARABONBA_PTR_FROM_JSON(Fingerprints, fingerprints_);
         DARABONBA_PTR_FROM_JSON(GmtCreate, gmtCreate_);
@@ -71,8 +73,9 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->arn_ == nullptr
-        && this->clientIds_ == nullptr && this->createDate_ == nullptr && this->description_ == nullptr && this->fingerprints_ == nullptr && this->gmtCreate_ == nullptr
-        && this->gmtModified_ == nullptr && this->issuanceLimitTime_ == nullptr && this->issuerUrl_ == nullptr && this->OIDCProviderName_ == nullptr && this->updateDate_ == nullptr; };
+        && this->clientIds_ == nullptr && this->createDate_ == nullptr && this->customConditionClaims_ == nullptr && this->description_ == nullptr && this->fingerprints_ == nullptr
+        && this->gmtCreate_ == nullptr && this->gmtModified_ == nullptr && this->issuanceLimitTime_ == nullptr && this->issuerUrl_ == nullptr && this->OIDCProviderName_ == nullptr
+        && this->updateDate_ == nullptr; };
       // arn Field Functions 
       bool hasArn() const { return this->arn_ != nullptr;};
       void deleteArn() { this->arn_ = nullptr;};
@@ -92,6 +95,13 @@ namespace Models
       void deleteCreateDate() { this->createDate_ = nullptr;};
       inline string getCreateDate() const { DARABONBA_PTR_GET_DEFAULT(createDate_, "") };
       inline OIDCProvider& setCreateDate(string createDate) { DARABONBA_PTR_SET_VALUE(createDate_, createDate) };
+
+
+      // customConditionClaims Field Functions 
+      bool hasCustomConditionClaims() const { return this->customConditionClaims_ != nullptr;};
+      void deleteCustomConditionClaims() { this->customConditionClaims_ = nullptr;};
+      inline string getCustomConditionClaims() const { DARABONBA_PTR_GET_DEFAULT(customConditionClaims_, "") };
+      inline OIDCProvider& setCustomConditionClaims(string customConditionClaims) { DARABONBA_PTR_SET_VALUE(customConditionClaims_, customConditionClaims) };
 
 
       // description Field Functions 
@@ -157,15 +167,21 @@ namespace Models
       shared_ptr<string> clientIds_ {};
       // The creation time in UTC.
       shared_ptr<string> createDate_ {};
+      // The custom claims specified as conditions for the RAM access policy during subsequent role assumption. The value is a JSON array. Each element contains the Name (claim name) and Format (claim format, valid values: string and array) fields. You can specify up to 10 claims, and the claim names must be unique.
+      // 
+      // Claim name: The name can contain letters, digits, and the following special characters: `._-`. The name can be up to 128 characters in length. The following reserved names are not supported: iss, aud, sub, exp, iat, nbf, and nonce.
+      // 
+      // Claim format: The format can be a string (string) or a string array (array).
+      shared_ptr<string> customConditionClaims_ {};
       // The description of the OIDC IdP.
       shared_ptr<string> description_ {};
       // The verification fingerprints of the HTTPS CA certificate. Multiple fingerprints are separated by commas (,).
       shared_ptr<string> fingerprints_ {};
-      // The creation time as a UNIX timestamp.
+      // The creation timestamp.
       shared_ptr<string> gmtCreate_ {};
-      // The update time as a UNIX timestamp.
+      // The update timestamp.
       shared_ptr<string> gmtModified_ {};
-      // The earliest issuance time allowed for the external IdP to issue an ID token. If the time difference between the `iat` field in the ID token and the current time is greater than this value, the request is rejected.
+      // The earliest issuance time allowed for an external IdP to issue an ID token. If the time difference between the `iat` field in the ID token and the current time is greater than this value, the request is rejected.
       // Unit: hours. Valid values: 1 to 168.
       shared_ptr<int64_t> issuanceLimitTime_ {};
       // The issuer URL.

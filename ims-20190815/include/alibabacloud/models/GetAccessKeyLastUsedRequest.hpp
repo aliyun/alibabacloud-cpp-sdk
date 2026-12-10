@@ -48,13 +48,11 @@ namespace Models
 
 
   protected:
-    // The ID of the AccessKey pair that you want to query.
+    // The ID of the access key to query.
     // 
     // This parameter is required.
     shared_ptr<string> userAccessKeyId_ {};
-    // The logon name of the RAM user.
-    // 
-    // If you do not specify this parameter, the AccessKey pair of the current user is queried.
+    // The logon name of the Resource Access Management (RAM) user. If this parameter is left empty, the access keys of the current user are queried by default.
     shared_ptr<string> userPrincipalName_ {};
   };
 

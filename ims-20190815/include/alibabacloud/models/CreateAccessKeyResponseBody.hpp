@@ -87,17 +87,15 @@ namespace Models
 
 
     protected:
-      // The AccessKey ID.
+      // The access key ID.
       shared_ptr<string> accessKeyId_ {};
-      // The AccessKey secret.
+      // The access key.
       shared_ptr<string> accessKeySecret_ {};
-      // The time when the AccessKey pair was created.
+      // The creation time of the access key. Format: RFC 3339 (UTC). Example: 2020-10-15T08:08:54Z.
       shared_ptr<string> createDate_ {};
-      // The status of the AccessKey pair. Valid values:
-      // 
-      // - Active
-      // 
-      // - Inactive
+      // The status of the access key. Valid values:
+      // - Active: Activated.
+      // - Inactive: Disabled.
       shared_ptr<string> status_ {};
     };
 
@@ -120,7 +118,7 @@ namespace Models
 
 
   protected:
-    // The information about the AccessKey pair.
+    // The access key.
     shared_ptr<CreateAccessKeyResponseBody::AccessKey> accessKey_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -38,9 +38,7 @@ namespace Models
 
 
   protected:
-    // The logon name of the RAM user.
-    // 
-    // If this parameter is empty, an AccessKey pair is created for the current user.
+    // The logon name of the Resource Access Management (RAM) user. If this parameter is left empty, an access key is created for the current user by default.
     shared_ptr<string> userPrincipalName_ {};
   };
 

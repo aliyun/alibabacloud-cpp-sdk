@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The fingerprint of the HTTPS CA certificate.
+    // The verification fingerprint of the HTTPS CA certificate.
     // 
-    // The fingerprint can contain letters and digits.
+    // Format: Only letters and digits are allowed.
     // 
-    // The fingerprint can be up to 128 characters in length.
+    // Length: Up to 128 characters.
     shared_ptr<string> fingerprint_ {};
     // The name of the OIDC IdP.
     shared_ptr<string> OIDCProviderName_ {};

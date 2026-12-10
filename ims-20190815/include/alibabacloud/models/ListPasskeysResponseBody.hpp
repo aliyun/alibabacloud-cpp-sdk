@@ -88,9 +88,9 @@ namespace Models
 
 
     protected:
-      // The time when the passkey was created. The value is a timestamp.
+      // The creation timestamp of the passkey.
       shared_ptr<string> createDate_ {};
-      // The time when the passkey was last used. The value is a timestamp.
+      // The timestamp when the passkey was last used.
       shared_ptr<string> lastUseDate_ {};
       // The ID of the passkey.
       shared_ptr<string> passkeyId_ {};
@@ -117,7 +117,7 @@ namespace Models
 
 
   protected:
-    // The information about the passkeys.
+    // The list of passkeys.
     shared_ptr<vector<ListPasskeysResponseBody::Passkeys>> passkeys_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

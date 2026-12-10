@@ -21,10 +21,10 @@ namespace Ims20190815
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Calls AddClientIdToOIDCProvider to add a specified client ID to an OIDC IdP.
+       * @summary Adds a specified client ID to an OIDC IdP.
        *
        * @description ### Usage notes
-       * This topic provides an example on how to add client ID `598469743454717****` to the OIDC IdP named `TestOIDCProvider`.
+       * This topic provides an example of adding the client ID `598469743454717****` to the OIDC IdP named `TestOIDCProvider`.
        *
        * @param request AddClientIdToOIDCProviderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -33,10 +33,10 @@ namespace Ims20190815
       Models::AddClientIdToOIDCProviderResponse addClientIdToOIDCProviderWithOptions(const Models::AddClientIdToOIDCProviderRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Calls AddClientIdToOIDCProvider to add a specified client ID to an OIDC IdP.
+       * @summary Adds a specified client ID to an OIDC IdP.
        *
        * @description ### Usage notes
-       * This topic provides an example on how to add client ID `598469743454717****` to the OIDC IdP named `TestOIDCProvider`.
+       * This topic provides an example of adding the client ID `598469743454717****` to the OIDC IdP named `TestOIDCProvider`.
        *
        * @param request AddClientIdToOIDCProviderRequest
        * @return AddClientIdToOIDCProviderResponse
@@ -44,10 +44,10 @@ namespace Ims20190815
       Models::AddClientIdToOIDCProviderResponse addClientIdToOIDCProvider(const Models::AddClientIdToOIDCProviderRequest &request);
 
       /**
-       * @summary Adds a fingerprint to an OpenID Connect (OIDC) identity provider (IdP).
+       * @summary Adds a verification fingerprint to an OIDC IdP.
        *
-       * @description ###
-       * This topic provides an example on how to add the fingerprint `902ef2deeb3c5b13ea4c3d5193629309e231****` to the OIDC IdP named `TestOIDCProvider`.
+       * @description ### Usage notes
+       * This topic provides an example of adding a verification fingerprint `902ef2deeb3c5b13ea4c3d5193629309e231****` to an OIDC IdP named `TestOIDCProvider`.
        *
        * @param request AddFingerprintToOIDCProviderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -56,10 +56,10 @@ namespace Ims20190815
       Models::AddFingerprintToOIDCProviderResponse addFingerprintToOIDCProviderWithOptions(const Models::AddFingerprintToOIDCProviderRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds a fingerprint to an OpenID Connect (OIDC) identity provider (IdP).
+       * @summary Adds a verification fingerprint to an OIDC IdP.
        *
-       * @description ###
-       * This topic provides an example on how to add the fingerprint `902ef2deeb3c5b13ea4c3d5193629309e231****` to the OIDC IdP named `TestOIDCProvider`.
+       * @description ### Usage notes
+       * This topic provides an example of adding a verification fingerprint `902ef2deeb3c5b13ea4c3d5193629309e231****` to an OIDC IdP named `TestOIDCProvider`.
        *
        * @param request AddFingerprintToOIDCProviderRequest
        * @return AddFingerprintToOIDCProviderResponse
@@ -122,7 +122,7 @@ namespace Ims20190815
       Models::ChangePasswordResponse changePassword(const Models::ChangePasswordRequest &request);
 
       /**
-       * @summary Creates an AccessKey pair for an Alibaba Cloud account or a Resource Access Management (RAM) user.
+       * @summary Creates an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.
        *
        * @param request CreateAccessKeyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -131,7 +131,7 @@ namespace Ims20190815
       Models::CreateAccessKeyResponse createAccessKeyWithOptions(const Models::CreateAccessKeyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates an AccessKey pair for an Alibaba Cloud account or a Resource Access Management (RAM) user.
+       * @summary Creates an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.
        *
        * @param request CreateAccessKeyRequest
        * @return CreateAccessKeyResponse
@@ -139,7 +139,7 @@ namespace Ims20190815
       Models::CreateAccessKeyResponse createAccessKey(const Models::CreateAccessKeyRequest &request);
 
       /**
-       * @summary Creates an application secret for an application.
+       * @summary Creates an application secret for a specified application.
        *
        * @param request CreateAppSecretRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -148,7 +148,7 @@ namespace Ims20190815
       Models::CreateAppSecretResponse createAppSecretWithOptions(const Models::CreateAppSecretRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates an application secret for an application.
+       * @summary Creates an application secret for a specified application.
        *
        * @param request CreateAppSecretRequest
        * @return CreateAppSecretResponse
@@ -173,7 +173,24 @@ namespace Ims20190815
       Models::CreateApplicationResponse createApplication(const Models::CreateApplicationRequest &request);
 
       /**
-       * @summary Creates a Resource Access Management (RAM) user group.
+       * @summary Creates an application assignment record to assign the access permissions of a specified application to a specified principal.
+       *
+       * @param request CreateApplicationAssignmentRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateApplicationAssignmentResponse
+       */
+      Models::CreateApplicationAssignmentResponse createApplicationAssignmentWithOptions(const Models::CreateApplicationAssignmentRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates an application assignment record to assign the access permissions of a specified application to a specified principal.
+       *
+       * @param request CreateApplicationAssignmentRequest
+       * @return CreateApplicationAssignmentResponse
+       */
+      Models::CreateApplicationAssignmentResponse createApplicationAssignment(const Models::CreateApplicationAssignmentRequest &request);
+
+      /**
+       * @summary Creates a user group.
        *
        * @param request CreateGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -182,7 +199,7 @@ namespace Ims20190815
       Models::CreateGroupResponse createGroupWithOptions(const Models::CreateGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a Resource Access Management (RAM) user group.
+       * @summary Creates a user group.
        *
        * @param request CreateGroupRequest
        * @return CreateGroupResponse
@@ -190,7 +207,7 @@ namespace Ims20190815
       Models::CreateGroupResponse createGroup(const Models::CreateGroupRequest &request);
 
       /**
-       * @summary Creates a logon configuration for a Resource Access Management (RAM) user.
+       * @summary Creates a logon profile for a Resource Access Management (RAM) user.
        *
        * @param request CreateLoginProfileRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -199,7 +216,7 @@ namespace Ims20190815
       Models::CreateLoginProfileResponse createLoginProfileWithOptions(const Models::CreateLoginProfileRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a logon configuration for a Resource Access Management (RAM) user.
+       * @summary Creates a logon profile for a Resource Access Management (RAM) user.
        *
        * @param request CreateLoginProfileRequest
        * @return CreateLoginProfileResponse
@@ -207,16 +224,16 @@ namespace Ims20190815
       Models::CreateLoginProfileResponse createLoginProfile(const Models::CreateLoginProfileRequest &request);
 
       /**
-       * @summary Creates an OpenID Connect (OIDC) identity provider (IdP) to configure a trust relationship between Alibaba Cloud and an external IdP. This topic provides an example on how to create an IdP named TestOIDCProvider to configure a trust relationship between the external IdP Okta and Alibaba Cloud.
+       * @summary Invokes CreateOIDCProvider to create an OIDC IdP and configure the trust relationship between Alibaba Cloud and an external IdP.
        *
-       * @description ### [](#)Prerequisites
-       * Before you call this operation, make sure that the information such as the URL of the issuer, the fingerprints of HTTPS certificate authority (CA) certificates, and the client IDs are obtained from an external IdP, such as Google Workspace or Okta.
-       * ### [](#)Limits
-       * - You can create a maximum of 100 OIDC IdPs in an Alibaba Cloud account.
-       * - You can add a maximum of 50 client IDs to an OIDC IdP.
-       * - You can add a maximum of five fingerprints to an OIDC IdP.
-       * ### [](#)Operation description
-       * This topic provides an example on how to create an IdP named `TestOIDCProvider` to configure a trust relationship between the external IdP and Alibaba Cloud.
+       * @description ### Before you begin
+       * Before you call this operation, obtain the issuer URL, the verification fingerprint of the HTTPS CA certificate, and the client ID from an OIDC IdP such as Google G Suite or Okta.
+       * ### Limits
+       * - Maximum number of OIDC identity providers per Alibaba Cloud account: 100.
+       * - Maximum number of client IDs per OIDC identity provider: 50.
+       * - Maximum number of verification fingerprints per OIDC identity provider: 5.
+       * ### Usage notes
+       * This topic provides an example on how to create an identity provider named `TestOIDCProvider` and configure the trust relationship between an OIDC IdP and Alibaba Cloud.
        *
        * @param request CreateOIDCProviderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -225,16 +242,16 @@ namespace Ims20190815
       Models::CreateOIDCProviderResponse createOIDCProviderWithOptions(const Models::CreateOIDCProviderRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates an OpenID Connect (OIDC) identity provider (IdP) to configure a trust relationship between Alibaba Cloud and an external IdP. This topic provides an example on how to create an IdP named TestOIDCProvider to configure a trust relationship between the external IdP Okta and Alibaba Cloud.
+       * @summary Invokes CreateOIDCProvider to create an OIDC IdP and configure the trust relationship between Alibaba Cloud and an external IdP.
        *
-       * @description ### [](#)Prerequisites
-       * Before you call this operation, make sure that the information such as the URL of the issuer, the fingerprints of HTTPS certificate authority (CA) certificates, and the client IDs are obtained from an external IdP, such as Google Workspace or Okta.
-       * ### [](#)Limits
-       * - You can create a maximum of 100 OIDC IdPs in an Alibaba Cloud account.
-       * - You can add a maximum of 50 client IDs to an OIDC IdP.
-       * - You can add a maximum of five fingerprints to an OIDC IdP.
-       * ### [](#)Operation description
-       * This topic provides an example on how to create an IdP named `TestOIDCProvider` to configure a trust relationship between the external IdP and Alibaba Cloud.
+       * @description ### Before you begin
+       * Before you call this operation, obtain the issuer URL, the verification fingerprint of the HTTPS CA certificate, and the client ID from an OIDC IdP such as Google G Suite or Okta.
+       * ### Limits
+       * - Maximum number of OIDC identity providers per Alibaba Cloud account: 100.
+       * - Maximum number of client IDs per OIDC identity provider: 50.
+       * - Maximum number of verification fingerprints per OIDC identity provider: 5.
+       * ### Usage notes
+       * This topic provides an example on how to create an identity provider named `TestOIDCProvider` and configure the trust relationship between an OIDC IdP and Alibaba Cloud.
        *
        * @param request CreateOIDCProviderRequest
        * @return CreateOIDCProviderResponse
@@ -276,9 +293,7 @@ namespace Ims20190815
       Models::CreateServiceCredentialResponse createServiceCredential(const Models::CreateServiceCredentialRequest &request);
 
       /**
-       * @summary Creates a RAM user.
-       *
-       * @description This topic provides an example on how to create a RAM user named `test`.
+       * @summary Creates a Resource Access Management (RAM) user.
        *
        * @param request CreateUserRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -287,9 +302,7 @@ namespace Ims20190815
       Models::CreateUserResponse createUserWithOptions(const Models::CreateUserRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a RAM user.
-       *
-       * @description This topic provides an example on how to create a RAM user named `test`.
+       * @summary Creates a Resource Access Management (RAM) user.
        *
        * @param request CreateUserRequest
        * @return CreateUserResponse
@@ -380,6 +393,23 @@ namespace Ims20190815
        * @return DeleteApplicationResponse
        */
       Models::DeleteApplicationResponse deleteApplication(const Models::DeleteApplicationRequest &request);
+
+      /**
+       * @summary Deletes an application assignment record and revokes the permissions of a specified principal to use a specified application.
+       *
+       * @param request DeleteApplicationAssignmentRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteApplicationAssignmentResponse
+       */
+      Models::DeleteApplicationAssignmentResponse deleteApplicationAssignmentWithOptions(const Models::DeleteApplicationAssignmentRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes an application assignment record and revokes the permissions of a specified principal to use a specified application.
+       *
+       * @param request DeleteApplicationAssignmentRequest
+       * @return DeleteApplicationAssignmentResponse
+       */
+      Models::DeleteApplicationAssignmentResponse deleteApplicationAssignment(const Models::DeleteApplicationAssignmentRequest &request);
 
       /**
        * @summary Deletes a Resource Access Management (RAM) user group.
@@ -479,8 +509,8 @@ namespace Ims20190815
       /**
        * @summary Deletes the service credential of a Resource Access Management (RAM) user.
        *
-       * @description ### 使用说明
-       * 删除服务凭证前，必须先调用 `UpdateServiceCredential` 将目标服务凭证的 `Status` 设置为 `Inactive`，再调用本接口。`Active` 状态的服务凭证不能直接删除。
+       * @description ### Usage notes
+       * Before you delete a service credential, you must call `UpdateServiceCredential` to set the `Status` of the target service credential to `Inactive`, and then call this operation. Service credentials in the `Active` state cannot be directly deleted.
        *
        * @param request DeleteServiceCredentialRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -491,8 +521,8 @@ namespace Ims20190815
       /**
        * @summary Deletes the service credential of a Resource Access Management (RAM) user.
        *
-       * @description ### 使用说明
-       * 删除服务凭证前，必须先调用 `UpdateServiceCredential` 将目标服务凭证的 `Status` 设置为 `Inactive`，再调用本接口。`Active` 状态的服务凭证不能直接删除。
+       * @description ### Usage notes
+       * Before you delete a service credential, you must call `UpdateServiceCredential` to set the `Status` of the target service credential to `Inactive`, and then call this operation. Service credentials in the `Active` state cannot be directly deleted.
        *
        * @param request DeleteServiceCredentialRequest
        * @return DeleteServiceCredentialResponse
@@ -551,10 +581,10 @@ namespace Ims20190815
       Models::DeleteVirtualMFADeviceResponse deleteVirtualMFADevice(const Models::DeleteVirtualMFADeviceRequest &request);
 
       /**
-       * @summary Uninstalls an external application or an internal application of the ServerApp type.
+       * @summary Uninstalls an installed external application or an internal application of the ServerApp type.
        *
-       * @description If you want to call this operation to uninstall an internal application, the type of the internal application must be **ServerApp**. Otherwise, an error occurs when you call this operation.
-       * > For **internal applications**, only internal applications of the ServerApp type need to be **installed or provisioned**. Therefore, only internal applications of the ServerApp type **can be uninstalled**. Internal applications of the WebApp and NativeApp types **do not need to and cannot be uninstalled**.
+       * @description When you uninstall an internal application, the application must be of the **ServerApp** type. Otherwise, the call fails.
+       * > Among **internal applications**, only applications of the ServerApp type require the **provisioning** operation. Therefore, only internal applications of the ServerApp type **can be uninstalled**. Internal applications of the WebApp and NativeApp types **do not require and cannot be uninstalled**.
        *
        * @param request DeprovisionApplicationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -563,10 +593,10 @@ namespace Ims20190815
       Models::DeprovisionApplicationResponse deprovisionApplicationWithOptions(const Models::DeprovisionApplicationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Uninstalls an external application or an internal application of the ServerApp type.
+       * @summary Uninstalls an installed external application or an internal application of the ServerApp type.
        *
-       * @description If you want to call this operation to uninstall an internal application, the type of the internal application must be **ServerApp**. Otherwise, an error occurs when you call this operation.
-       * > For **internal applications**, only internal applications of the ServerApp type need to be **installed or provisioned**. Therefore, only internal applications of the ServerApp type **can be uninstalled**. Internal applications of the WebApp and NativeApp types **do not need to and cannot be uninstalled**.
+       * @description When you uninstall an internal application, the application must be of the **ServerApp** type. Otherwise, the call fails.
+       * > Among **internal applications**, only applications of the ServerApp type require the **provisioning** operation. Therefore, only internal applications of the ServerApp type **can be uninstalled**. Internal applications of the WebApp and NativeApp types **do not require and cannot be uninstalled**.
        *
        * @param request DeprovisionApplicationRequest
        * @return DeprovisionApplicationResponse
@@ -574,7 +604,7 @@ namespace Ims20190815
       Models::DeprovisionApplicationResponse deprovisionApplication(const Models::DeprovisionApplicationRequest &request);
 
       /**
-       * @summary Deletes an installed external application.
+       * @summary Uninstalls an installed external application.
        *
        * @param request DeprovisionExternalApplicationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -583,7 +613,7 @@ namespace Ims20190815
       Models::DeprovisionExternalApplicationResponse deprovisionExternalApplicationWithOptions(const Models::DeprovisionExternalApplicationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes an installed external application.
+       * @summary Uninstalls an installed external application.
        *
        * @param request DeprovisionExternalApplicationRequest
        * @return DeprovisionExternalApplicationResponse
@@ -638,7 +668,7 @@ namespace Ims20190815
       Models::GenerateGovernanceReportResponse generateGovernanceReport();
 
       /**
-       * @summary Queries information about a specific AccessKey pair of a Resource Access Management (RAM) user in the recycle bin.
+       * @summary Queries the details of a specified revoked access key that belongs to a Resource Access Management (RAM) user.
        *
        * @param request GetAccessKeyInfoInRecycleBinRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -647,7 +677,7 @@ namespace Ims20190815
       Models::GetAccessKeyInfoInRecycleBinResponse getAccessKeyInfoInRecycleBinWithOptions(const Models::GetAccessKeyInfoInRecycleBinRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries information about a specific AccessKey pair of a Resource Access Management (RAM) user in the recycle bin.
+       * @summary Queries the details of a specified revoked access key that belongs to a Resource Access Management (RAM) user.
        *
        * @param request GetAccessKeyInfoInRecycleBinRequest
        * @return GetAccessKeyInfoInRecycleBinResponse
@@ -655,7 +685,7 @@ namespace Ims20190815
       Models::GetAccessKeyInfoInRecycleBinResponse getAccessKeyInfoInRecycleBin(const Models::GetAccessKeyInfoInRecycleBinRequest &request);
 
       /**
-       * @summary Queries the time when an AccessKey pair was used for the last time.
+       * @summary Queries the last used time of a specified access key.
        *
        * @param request GetAccessKeyLastUsedRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -664,7 +694,7 @@ namespace Ims20190815
       Models::GetAccessKeyLastUsedResponse getAccessKeyLastUsedWithOptions(const Models::GetAccessKeyLastUsedRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the time when an AccessKey pair was used for the last time.
+       * @summary Queries the last used time of a specified access key.
        *
        * @param request GetAccessKeyLastUsedRequest
        * @return GetAccessKeyLastUsedResponse
@@ -672,7 +702,7 @@ namespace Ims20190815
       Models::GetAccessKeyLastUsedResponse getAccessKeyLastUsed(const Models::GetAccessKeyLastUsedRequest &request);
 
       /**
-       * @summary Queries the network access restriction policy of an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.
+       * @summary Queries the network access restriction policy of the access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.
        *
        * @param request GetAccessKeyPolicyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -681,7 +711,7 @@ namespace Ims20190815
       Models::GetAccessKeyPolicyResponse getAccessKeyPolicyWithOptions(const Models::GetAccessKeyPolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the network access restriction policy of an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.
+       * @summary Queries the network access restriction policy of the access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.
        *
        * @param request GetAccessKeyPolicyRequest
        * @return GetAccessKeyPolicyResponse
@@ -751,7 +781,7 @@ namespace Ims20190815
       Models::GetAccountSummaryResponse getAccountSummary();
 
       /**
-       * @summary Queries the details of an application secret.
+       * @summary Queries the app secret information of a specified application.
        *
        * @param request GetAppSecretRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -760,7 +790,7 @@ namespace Ims20190815
       Models::GetAppSecretResponse getAppSecretWithOptions(const Models::GetAppSecretRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of an application secret.
+       * @summary Queries the app secret information of a specified application.
        *
        * @param request GetAppSecretRequest
        * @return GetAppSecretResponse
@@ -768,9 +798,9 @@ namespace Ims20190815
       Models::GetAppSecretResponse getAppSecret(const Models::GetAppSecretRequest &request);
 
       /**
-       * @summary Queries the configuration information of an application.
+       * @summary Queries the configuration information of a specified application.
        *
-       * @description This topic provides an example on how to query the configurations of an application named `472457090344041****`.
+       * @description This topic provides an example to query the configuration information of the application `472457090344041****`.
        *
        * @param request GetApplicationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -779,9 +809,9 @@ namespace Ims20190815
       Models::GetApplicationResponse getApplicationWithOptions(const Models::GetApplicationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the configuration information of an application.
+       * @summary Queries the configuration information of a specified application.
        *
-       * @description This topic provides an example on how to query the configurations of an application named `472457090344041****`.
+       * @description This topic provides an example to query the configuration information of the application `472457090344041****`.
        *
        * @param request GetApplicationRequest
        * @return GetApplicationResponse
@@ -810,7 +840,7 @@ namespace Ims20190815
       Models::GetApplicationProvisionInfoResponse getApplicationProvisionInfo(const Models::GetApplicationProvisionInfoRequest &request);
 
       /**
-       * @summary Queries the user credential reports of an Alibaba Cloud account.
+       * @summary Queries the user credential report for an Alibaba Cloud account.
        *
        * @param request GetCredentialReportRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -819,7 +849,7 @@ namespace Ims20190815
       Models::GetCredentialReportResponse getCredentialReportWithOptions(const Models::GetCredentialReportRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the user credential reports of an Alibaba Cloud account.
+       * @summary Queries the user credential report for an Alibaba Cloud account.
        *
        * @param request GetCredentialReportRequest
        * @return GetCredentialReportResponse
@@ -895,7 +925,7 @@ namespace Ims20190815
       Models::GetGovernanceReportStatusResponse getGovernanceReportStatus();
 
       /**
-       * @summary Queries the information about a Resource Access Management (RAM) user group.
+       * @summary Queries the details of a specified user group.
        *
        * @param request GetGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -904,7 +934,7 @@ namespace Ims20190815
       Models::GetGroupResponse getGroupWithOptions(const Models::GetGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about a Resource Access Management (RAM) user group.
+       * @summary Queries the details of a specified user group.
        *
        * @param request GetGroupRequest
        * @return GetGroupResponse
@@ -912,9 +942,9 @@ namespace Ims20190815
       Models::GetGroupResponse getGroup(const Models::GetGroupRequest &request);
 
       /**
-       * @summary Queries the console logon settings for a Resource Access Management (RAM) user.
+       * @summary Queries the logon information of a specified Resource Access Management (RAM) user.
        *
-       * @description 查询前，目标 RAM 用户必须已有控制台登录配置（`LoginProfile`）；如果尚未配置，需先调用 `CreateLoginProfile` 创建登录配置。
+       * @description Before querying, the target RAM user must have a console logon profile (LoginProfile). If the profile is not configured, call CreateLoginProfile to create a logon profile first.
        *
        * @param request GetLoginProfileRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -923,9 +953,9 @@ namespace Ims20190815
       Models::GetLoginProfileResponse getLoginProfileWithOptions(const Models::GetLoginProfileRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the console logon settings for a Resource Access Management (RAM) user.
+       * @summary Queries the logon information of a specified Resource Access Management (RAM) user.
        *
-       * @description 查询前，目标 RAM 用户必须已有控制台登录配置（`LoginProfile`）；如果尚未配置，需先调用 `CreateLoginProfile` 创建登录配置。
+       * @description Before querying, the target RAM user must have a console logon profile (LoginProfile). If the profile is not configured, call CreateLoginProfile to create a logon profile first.
        *
        * @param request GetLoginProfileRequest
        * @return GetLoginProfileResponse
@@ -935,8 +965,8 @@ namespace Ims20190815
       /**
        * @summary Queries the information about an OIDC IdP.
        *
-       * @description ###
-       * This topic provides an example on how to query the information about an OpenID Connect (OIDC) identity provider (IdP) named `TestOIDCProvider`.
+       * @description ### Usage notes
+       * This topic provides an example of querying the information about an OIDC IdP named `TestOIDCProvider`.
        *
        * @param request GetOIDCProviderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -947,8 +977,8 @@ namespace Ims20190815
       /**
        * @summary Queries the information about an OIDC IdP.
        *
-       * @description ###
-       * This topic provides an example on how to query the information about an OpenID Connect (OIDC) identity provider (IdP) named `TestOIDCProvider`.
+       * @description ### Usage notes
+       * This topic provides an example of querying the information about an OIDC IdP named `TestOIDCProvider`.
        *
        * @param request GetOIDCProviderRequest
        * @return GetOIDCProviderResponse
@@ -1003,7 +1033,7 @@ namespace Ims20190815
       Models::GetSecurityPreferenceResponse getSecurityPreference();
 
       /**
-       * @summary Retrieves a specific service credential of a Resource Access Management (RAM) user.
+       * @summary Retrieves a service credential for a Resource Access Management (RAM) user.
        *
        * @param request GetServiceCredentialRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1012,7 +1042,7 @@ namespace Ims20190815
       Models::GetServiceCredentialResponse getServiceCredentialWithOptions(const Models::GetServiceCredentialRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a specific service credential of a Resource Access Management (RAM) user.
+       * @summary Retrieves a service credential for a Resource Access Management (RAM) user.
        *
        * @param request GetServiceCredentialRequest
        * @return GetServiceCredentialResponse
@@ -1020,7 +1050,7 @@ namespace Ims20190815
       Models::GetServiceCredentialResponse getServiceCredential(const Models::GetServiceCredentialRequest &request);
 
       /**
-       * @summary Queries the information about a RAM user.
+       * @summary Queries the details of a specified Resource Access Management (RAM) user.
        *
        * @param request GetUserRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1029,7 +1059,7 @@ namespace Ims20190815
       Models::GetUserResponse getUserWithOptions(const Models::GetUserRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about a RAM user.
+       * @summary Queries the details of a specified Resource Access Management (RAM) user.
        *
        * @param request GetUserRequest
        * @return GetUserResponse
@@ -1154,6 +1184,40 @@ namespace Ims20190815
       Models::ListAppSecretIdsResponse listAppSecretIds(const Models::ListAppSecretIdsRequest &request);
 
       /**
+       * @summary Lists the assignment records of a specified application.
+       *
+       * @param request ListApplicationAssignmentsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListApplicationAssignmentsResponse
+       */
+      Models::ListApplicationAssignmentsResponse listApplicationAssignmentsWithOptions(const Models::ListApplicationAssignmentsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Lists the assignment records of a specified application.
+       *
+       * @param request ListApplicationAssignmentsRequest
+       * @return ListApplicationAssignmentsResponse
+       */
+      Models::ListApplicationAssignmentsResponse listApplicationAssignments(const Models::ListApplicationAssignmentsRequest &request);
+
+      /**
+       * @summary Lists the application assignment records for a specified principal.
+       *
+       * @param request ListApplicationAssignmentsForPrincipalRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListApplicationAssignmentsForPrincipalResponse
+       */
+      Models::ListApplicationAssignmentsForPrincipalResponse listApplicationAssignmentsForPrincipalWithOptions(const Models::ListApplicationAssignmentsForPrincipalRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Lists the application assignment records for a specified principal.
+       *
+       * @param request ListApplicationAssignmentsForPrincipalRequest
+       * @return ListApplicationAssignmentsForPrincipalResponse
+       */
+      Models::ListApplicationAssignmentsForPrincipalResponse listApplicationAssignmentsForPrincipal(const Models::ListApplicationAssignmentsForPrincipalRequest &request);
+
+      /**
        * @summary Queries the installation information of all installed applications.
        *
        * @param request ListApplicationProvisionInfosRequest
@@ -1171,9 +1235,9 @@ namespace Ims20190815
       Models::ListApplicationProvisionInfosResponse listApplicationProvisionInfos(const Models::ListApplicationProvisionInfosRequest &request);
 
       /**
-       * @summary Lists the applications that you have created.
+       * @summary Lists the applications.
        *
-       * @description This topic provides an example of how to query the applications in your Alibaba Cloud account. The response shows that only one application, named `myapp`, exists in the account.
+       * @description This topic provides an example of querying the applications within the current account. The response indicates that the current account has only one application named `myapp`.
        *
        * @param runtime runtime options for this request RuntimeOptions
        * @return ListApplicationsResponse
@@ -1181,9 +1245,9 @@ namespace Ims20190815
       Models::ListApplicationsResponse listApplicationsWithOptions(const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists the applications that you have created.
+       * @summary Lists the applications.
        *
-       * @description This topic provides an example of how to query the applications in your Alibaba Cloud account. The response shows that only one application, named `myapp`, exists in the account.
+       * @description This topic provides an example of querying the applications within the current account. The response indicates that the current account has only one application named `myapp`.
        *
        * @return ListApplicationsResponse
        */
@@ -1239,10 +1303,10 @@ namespace Ims20190815
       Models::ListGroupsForUserResponse listGroupsForUser(const Models::ListGroupsForUserRequest &request);
 
       /**
-       * @summary Queries OIDC IdPs.
+       * @summary Queries the list of OIDC IdPs.
        *
-       * @description ###
-       * This topic provides an example on how to query all OpenID Connect (OIDC) identity providers (IdPs) within your Alibaba Cloud account. The response shows that your Alibaba Cloud account has only one OIDC IdP named `TestOIDCProvider`.
+       * @description ### Usage notes
+       * This topic provides an example to query all OIDC IdPs under the current Alibaba Cloud account. The response shows that there is only one OIDC IdP named `TestOIDCProvider`.
        *
        * @param request ListOIDCProvidersRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1251,10 +1315,10 @@ namespace Ims20190815
       Models::ListOIDCProvidersResponse listOIDCProvidersWithOptions(const Models::ListOIDCProvidersRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries OIDC IdPs.
+       * @summary Queries the list of OIDC IdPs.
        *
-       * @description ###
-       * This topic provides an example on how to query all OpenID Connect (OIDC) identity providers (IdPs) within your Alibaba Cloud account. The response shows that your Alibaba Cloud account has only one OIDC IdP named `TestOIDCProvider`.
+       * @description ### Usage notes
+       * This topic provides an example to query all OIDC IdPs under the current Alibaba Cloud account. The response shows that there is only one OIDC IdP named `TestOIDCProvider`.
        *
        * @param request ListOIDCProvidersRequest
        * @return ListOIDCProvidersResponse
@@ -1262,7 +1326,7 @@ namespace Ims20190815
       Models::ListOIDCProvidersResponse listOIDCProviders(const Models::ListOIDCProvidersRequest &request);
 
       /**
-       * @summary Queries the information about the passkeys that are bound to a Resource Access Management (RAM) user.
+       * @summary Queries the passkeys bound to a user.
        *
        * @param request ListPasskeysRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1271,7 +1335,7 @@ namespace Ims20190815
       Models::ListPasskeysResponse listPasskeysWithOptions(const Models::ListPasskeysRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about the passkeys that are bound to a Resource Access Management (RAM) user.
+       * @summary Queries the passkeys bound to a user.
        *
        * @param request ListPasskeysRequest
        * @return ListPasskeysResponse
@@ -1328,7 +1392,7 @@ namespace Ims20190815
       Models::ListSAMLProvidersResponse listSAMLProviders(const Models::ListSAMLProvidersRequest &request);
 
       /**
-       * @summary Retrieves the list of service credentials for a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.
+       * @summary Retrieves the service credentials of a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.
        *
        * @param request ListServiceCredentialsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1337,7 +1401,7 @@ namespace Ims20190815
       Models::ListServiceCredentialsResponse listServiceCredentialsWithOptions(const Models::ListServiceCredentialsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the list of service credentials for a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.
+       * @summary Retrieves the service credentials of a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.
        *
        * @param request ListServiceCredentialsRequest
        * @return ListServiceCredentialsResponse
@@ -1511,7 +1575,7 @@ namespace Ims20190815
       Models::ProvisionExternalApplicationResponse provisionExternalApplication(const Models::ProvisionExternalApplicationRequest &request);
 
       /**
-       * @summary Invokes RemoveClientIdFromOIDCProvider to remove a specified client ID from an OIDC IdP.
+       * @summary Removes a specified client ID from an OIDC IdP.
        *
        * @description ### Usage notes
        * This topic provides an example on how to remove the client ID `498469743454717****` from an OIDC IdP named `TestOIDCProvider`.
@@ -1523,7 +1587,7 @@ namespace Ims20190815
       Models::RemoveClientIdFromOIDCProviderResponse removeClientIdFromOIDCProviderWithOptions(const Models::RemoveClientIdFromOIDCProviderRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invokes RemoveClientIdFromOIDCProvider to remove a specified client ID from an OIDC IdP.
+       * @summary Removes a specified client ID from an OIDC IdP.
        *
        * @description ### Usage notes
        * This topic provides an example on how to remove the client ID `498469743454717****` from an OIDC IdP named `TestOIDCProvider`.
@@ -1534,10 +1598,10 @@ namespace Ims20190815
       Models::RemoveClientIdFromOIDCProviderResponse removeClientIdFromOIDCProvider(const Models::RemoveClientIdFromOIDCProviderRequest &request);
 
       /**
-       * @summary Removes a fingerprint from an OpenID Connect (OIDC) identity provider (IdP).
+       * @summary Invokes RemoveFingerprintFromOIDCProvider to remove a specified fingerprint used to authenticate from an OIDC IdP.
        *
-       * @description ###
-       * This topic provides an example on how to remove the fingerprint `6938fd4d98bab03faadb97b34396831e3780****` from the OIDC IdP named `TestOIDCProvider`.
+       * @description ### Usage notes
+       * This topic provides an example on how to remove the fingerprint used to authenticate `6938fd4d98bab03faadb97b34396831e3780****` from an OIDC IdP named `TestOIDCProvider`.
        *
        * @param request RemoveFingerprintFromOIDCProviderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1546,10 +1610,10 @@ namespace Ims20190815
       Models::RemoveFingerprintFromOIDCProviderResponse removeFingerprintFromOIDCProviderWithOptions(const Models::RemoveFingerprintFromOIDCProviderRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Removes a fingerprint from an OpenID Connect (OIDC) identity provider (IdP).
+       * @summary Invokes RemoveFingerprintFromOIDCProvider to remove a specified fingerprint used to authenticate from an OIDC IdP.
        *
-       * @description ###
-       * This topic provides an example on how to remove the fingerprint `6938fd4d98bab03faadb97b34396831e3780****` from the OIDC IdP named `TestOIDCProvider`.
+       * @description ### Usage notes
+       * This topic provides an example on how to remove the fingerprint used to authenticate `6938fd4d98bab03faadb97b34396831e3780****` from an OIDC IdP named `TestOIDCProvider`.
        *
        * @param request RemoveFingerprintFromOIDCProviderRequest
        * @return RemoveFingerprintFromOIDCProviderResponse
@@ -1608,7 +1672,7 @@ namespace Ims20190815
       Models::RestoreUserFromRecycleBinResponse restoreUserFromRecycleBin(const Models::RestoreUserFromRecycleBinRequest &request);
 
       /**
-       * @summary Settings the network access restriction policy for an access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.
+       * @summary Configures the network access restriction policy for the access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.
        *
        * @param request SetAccessKeyPolicyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1617,7 +1681,7 @@ namespace Ims20190815
       Models::SetAccessKeyPolicyResponse setAccessKeyPolicyWithOptions(const Models::SetAccessKeyPolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Settings the network access restriction policy for an access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.
+       * @summary Configures the network access restriction policy for the access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.
        *
        * @param request SetAccessKeyPolicyRequest
        * @return SetAccessKeyPolicyResponse
@@ -1710,7 +1774,7 @@ namespace Ims20190815
       Models::SetUserSsoSettingsResponse setUserSsoSettings(const Models::SetUserSsoSettingsRequest &request);
 
       /**
-       * @summary Binds a mobile phone or email to a Resource Access Management (RAM) user.
+       * @summary Attaches a secure phone or security email address to a Resource Access Management (RAM) user.
        *
        * @param request SetVerificationInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1719,7 +1783,7 @@ namespace Ims20190815
       Models::SetVerificationInfoResponse setVerificationInfoWithOptions(const Models::SetVerificationInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Binds a mobile phone or email to a Resource Access Management (RAM) user.
+       * @summary Attaches a secure phone or security email address to a Resource Access Management (RAM) user.
        *
        * @param request SetVerificationInfoRequest
        * @return SetVerificationInfoResponse
@@ -1727,7 +1791,7 @@ namespace Ims20190815
       Models::SetVerificationInfoResponse setVerificationInfo(const Models::SetVerificationInfoRequest &request);
 
       /**
-       * @summary Adds tags to resources.
+       * @summary Tags resources.
        *
        * @param request TagResourcesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1736,7 +1800,7 @@ namespace Ims20190815
       Models::TagResourcesResponse tagResourcesWithOptions(const Models::TagResourcesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds tags to resources.
+       * @summary Tags resources.
        *
        * @param request TagResourcesRequest
        * @return TagResourcesResponse
@@ -1761,7 +1825,7 @@ namespace Ims20190815
       Models::UnbindMFADeviceResponse unbindMFADevice(const Models::UnbindMFADeviceRequest &request);
 
       /**
-       * @summary Unbinds a mobile phone or email from a Resource Access Management (RAM) user.
+       * @summary Unbinds a secure phone or security email address from a Resource Access Management (RAM) user.
        *
        * @param request UnbindVerificationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1770,7 +1834,7 @@ namespace Ims20190815
       Models::UnbindVerificationResponse unbindVerificationWithOptions(const Models::UnbindVerificationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Unbinds a mobile phone or email from a Resource Access Management (RAM) user.
+       * @summary Unbinds a secure phone or security email address from a Resource Access Management (RAM) user.
        *
        * @param request UnbindVerificationRequest
        * @return UnbindVerificationResponse
@@ -1778,7 +1842,7 @@ namespace Ims20190815
       Models::UnbindVerificationResponse unbindVerification(const Models::UnbindVerificationRequest &request);
 
       /**
-       * @summary Removes tags from a resource.
+       * @summary Removes tags from resources.
        *
        * @param request UntagResourcesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1787,7 +1851,7 @@ namespace Ims20190815
       Models::UntagResourcesResponse untagResourcesWithOptions(const Models::UntagResourcesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Removes tags from a resource.
+       * @summary Removes tags from resources.
        *
        * @param request UntagResourcesRequest
        * @return UntagResourcesResponse
@@ -1812,7 +1876,7 @@ namespace Ims20190815
       Models::UpdateAccessKeyResponse updateAccessKey(const Models::UpdateAccessKeyRequest &request);
 
       /**
-       * @summary Modifies the configuration of a specified application.
+       * @summary Modifies the configuration information of a specified application.
        *
        * @param request UpdateApplicationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1821,7 +1885,7 @@ namespace Ims20190815
       Models::UpdateApplicationResponse updateApplicationWithOptions(const Models::UpdateApplicationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the configuration of a specified application.
+       * @summary Modifies the configuration information of a specified application.
        *
        * @param request UpdateApplicationRequest
        * @return UpdateApplicationResponse
@@ -1863,10 +1927,10 @@ namespace Ims20190815
       Models::UpdateLoginProfileResponse updateLoginProfile(const Models::UpdateLoginProfileRequest &request);
 
       /**
-       * @summary Modifies the description and client IDs of an OpenID Connect (OIDC) identity provider (IdP).
+       * @summary Invokes UpdateOIDCProvider to update the description and client IDs of an OIDC IdP.
        *
-       * @description ###
-       * This topic provides an example on how to change the description of the OIDC IdP named `TestOIDCProvider` to `This is a new OIDC Provider.`
+       * @description ### Usage notes
+       * This topic provides an example on how to update the description of an OIDC IdP named `TestOIDCProvider` to `This is a new OIDC Provider.`.
        *
        * @param request UpdateOIDCProviderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1875,10 +1939,10 @@ namespace Ims20190815
       Models::UpdateOIDCProviderResponse updateOIDCProviderWithOptions(const Models::UpdateOIDCProviderRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the description and client IDs of an OpenID Connect (OIDC) identity provider (IdP).
+       * @summary Invokes UpdateOIDCProvider to update the description and client IDs of an OIDC IdP.
        *
-       * @description ###
-       * This topic provides an example on how to change the description of the OIDC IdP named `TestOIDCProvider` to `This is a new OIDC Provider.`
+       * @description ### Usage notes
+       * This topic provides an example on how to update the description of an OIDC IdP named `TestOIDCProvider` to `This is a new OIDC Provider.`.
        *
        * @param request UpdateOIDCProviderRequest
        * @return UpdateOIDCProviderResponse
@@ -1924,7 +1988,7 @@ namespace Ims20190815
       Models::UpdateSAMLProviderResponse updateSAMLProvider(const Models::UpdateSAMLProviderRequest &request);
 
       /**
-       * @summary Updates the status or name of a service credential for a Resource Access Management (RAM) user.
+       * @summary Modifies the status or name of a service credential for a Resource Access Management (RAM) user.
        *
        * @param request UpdateServiceCredentialRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1933,7 +1997,7 @@ namespace Ims20190815
       Models::UpdateServiceCredentialResponse updateServiceCredentialWithOptions(const Models::UpdateServiceCredentialRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the status or name of a service credential for a Resource Access Management (RAM) user.
+       * @summary Modifies the status or name of a service credential for a Resource Access Management (RAM) user.
        *
        * @param request UpdateServiceCredentialRequest
        * @return UpdateServiceCredentialResponse

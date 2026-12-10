@@ -54,7 +54,7 @@ namespace Models
     shared_ptr<string> userAccessKeyId_ {};
     // The logon name of the RAM user. 
     // 
-    // If this parameter is left empty, the network access restriction policy of the specified access key for the current user is returned by default.
+    // If this parameter is left empty, the network access restriction policy of the specified access key for the current user is retrieved by default.
     shared_ptr<string> userPrincipalName_ {};
   };
 
