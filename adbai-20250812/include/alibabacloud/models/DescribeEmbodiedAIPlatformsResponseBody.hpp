@@ -47,6 +47,7 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const Platforms& obj) { 
         DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
         DARABONBA_PTR_TO_JSON(EapConfig, eapConfig_);
+        DARABONBA_PTR_TO_JSON(LakeCacheClusterName, lakeCacheClusterName_);
         DARABONBA_PTR_TO_JSON(OssBucketName, ossBucketName_);
         DARABONBA_PTR_TO_JSON(PlatformName, platformName_);
         DARABONBA_PTR_TO_JSON(RayConfig, rayConfig_);
@@ -56,6 +57,7 @@ namespace Models
       friend void from_json(const Darabonba::Json& j, Platforms& obj) { 
         DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
         DARABONBA_PTR_FROM_JSON(EapConfig, eapConfig_);
+        DARABONBA_PTR_FROM_JSON(LakeCacheClusterName, lakeCacheClusterName_);
         DARABONBA_PTR_FROM_JSON(OssBucketName, ossBucketName_);
         DARABONBA_PTR_FROM_JSON(PlatformName, platformName_);
         DARABONBA_PTR_FROM_JSON(RayConfig, rayConfig_);
@@ -164,8 +166,11 @@ namespace Models
 
 
           protected:
+            // The instance ID of the image repository.
             shared_ptr<string> instanceId_ {};
+            // The address of the image repository instance.
             shared_ptr<vector<string>> namespaces_ {};
+            // The namespace.
             shared_ptr<string> registry_ {};
           };
 
@@ -180,6 +185,7 @@ namespace Models
 
 
         protected:
+          // The image repository configuration.
           shared_ptr<TerminalConfig::AcrConfig> acrConfig_ {};
         };
 
@@ -230,8 +236,11 @@ namespace Models
 
 
         protected:
+          // The allocation unit.
           shared_ptr<string> allocateUnit_ {};
+          // The number of GPUs.
           shared_ptr<int64_t> count_ {};
+          // The GPU model.
           shared_ptr<string> specName_ {};
         };
 
@@ -263,8 +272,11 @@ namespace Models
 
 
       protected:
+        // The number of CPU ACUs.
         shared_ptr<int64_t> cpuAcu_ {};
+        // The list of purchased GPU types.
         shared_ptr<vector<RayTrainConfig::GpuSpecs>> gpuSpecs_ {};
+        // The development machine configuration.
         shared_ptr<RayTrainConfig::TerminalConfig> terminalConfig_ {};
       };
 
@@ -393,11 +405,11 @@ namespace Models
           shared_ptr<int32_t> maxWorkerQuantity_ {};
           // The minimum number of workers.
           shared_ptr<int32_t> minWorkerQuantity_ {};
-          // The disk size of each worker.
+          // The disk capacity per worker.
           shared_ptr<string> workerDiskCapacity_ {};
-          // The worker resource model.
+          // The resource specification of the worker.
           shared_ptr<string> workerSpecName_ {};
-          // The Ray worker resource type.
+          // The resource type of the Ray worker.
           shared_ptr<string> workerSpecType_ {};
         };
 
@@ -463,22 +475,22 @@ namespace Models
 
 
       protected:
-        // The Ray cluster type. Valid values:
+        // The type of the Ray cluster. Valid values:
         // 
-        // - BASIC: basic type without high availability.
-        // - HIGH_AVAILABILITY: high-availability type.
+        // - BASIC: Basic type, not highly available.
+        // - HIGH_AVAILABILITY: High-availability type.
         shared_ptr<string> category_ {};
-        // The disk size of the head node.
+        // The disk capacity of the head node.
         shared_ptr<string> headDiskCapacity_ {};
-        // The node specifications of the head node.
+        // The head node specifications.
         shared_ptr<string> headSpec_ {};
         // The resource type of the head node.
         shared_ptr<string> headSpecType_ {};
-        // The Ray cluster address.
+        // The address of the Ray cluster.
         shared_ptr<string> rayClusterAddress_ {};
-        // The Ray Dashboard address.
+        // The address of the Ray dashboard.
         shared_ptr<string> rayDashboardAddress_ {};
-        // The Ray Grafana address.
+        // The address of Ray Grafana.
         shared_ptr<string> rayGrafanaAddress_ {};
         // The list of Ray worker group configurations.
         shared_ptr<vector<RayConfig::WorkerGroups>> workerGroups_ {};
@@ -522,15 +534,15 @@ namespace Models
 
 
       protected:
-        // The public network access address of the platform webserver.
+        // The public network access address of the web server of the platform.
         shared_ptr<string> webserverAddress_ {};
-        // The webserver specification of the platform.
+        // The specification of the web server.
         shared_ptr<string> webserverSpecName_ {};
       };
 
       virtual bool empty() const override { return this->createTime_ == nullptr
-        && this->eapConfig_ == nullptr && this->ossBucketName_ == nullptr && this->platformName_ == nullptr && this->rayConfig_ == nullptr && this->rayTrainConfig_ == nullptr
-        && this->state_ == nullptr; };
+        && this->eapConfig_ == nullptr && this->lakeCacheClusterName_ == nullptr && this->ossBucketName_ == nullptr && this->platformName_ == nullptr && this->rayConfig_ == nullptr
+        && this->rayTrainConfig_ == nullptr && this->state_ == nullptr; };
       // createTime Field Functions 
       bool hasCreateTime() const { return this->createTime_ != nullptr;};
       void deleteCreateTime() { this->createTime_ = nullptr;};
@@ -545,6 +557,13 @@ namespace Models
       inline Platforms::EapConfig getEapConfig() { DARABONBA_PTR_GET(eapConfig_, Platforms::EapConfig) };
       inline Platforms& setEapConfig(const Platforms::EapConfig & eapConfig) { DARABONBA_PTR_SET_VALUE(eapConfig_, eapConfig) };
       inline Platforms& setEapConfig(Platforms::EapConfig && eapConfig) { DARABONBA_PTR_SET_RVALUE(eapConfig_, eapConfig) };
+
+
+      // lakeCacheClusterName Field Functions 
+      bool hasLakeCacheClusterName() const { return this->lakeCacheClusterName_ != nullptr;};
+      void deleteLakeCacheClusterName() { this->lakeCacheClusterName_ = nullptr;};
+      inline string getLakeCacheClusterName() const { DARABONBA_PTR_GET_DEFAULT(lakeCacheClusterName_, "") };
+      inline Platforms& setLakeCacheClusterName(string lakeCacheClusterName) { DARABONBA_PTR_SET_VALUE(lakeCacheClusterName_, lakeCacheClusterName) };
 
 
       // ossBucketName Field Functions 
@@ -589,14 +608,17 @@ namespace Models
     protected:
       // The creation time.
       shared_ptr<int64_t> createTime_ {};
-      // The webserver configuration of the platform.
+      // The web server configuration of the platform.
       shared_ptr<Platforms::EapConfig> eapConfig_ {};
-      // The lake storage name.
+      // The name of the bound LakeCache cluster.
+      shared_ptr<string> lakeCacheClusterName_ {};
+      // The name of the lake storage.
       shared_ptr<string> ossBucketName_ {};
-      // The platform name.
+      // The name of the platform.
       shared_ptr<string> platformName_ {};
       // The Ray specification information of the platform.
       shared_ptr<Platforms::RayConfig> rayConfig_ {};
+      // The development and training resource configuration.
       shared_ptr<Platforms::RayTrainConfig> rayTrainConfig_ {};
       // The running status.
       shared_ptr<string> state_ {};
@@ -657,15 +679,15 @@ namespace Models
 
 
   protected:
-    // Use the paged query parameters PageSize, PageNumber, and TotalCount for paging.
+    // For paging query parameters, use PageSize, PageNumber, and TotalCount.
     shared_ptr<int32_t> maxResults_ {};
-    // Use the paged query parameters PageSize, PageNumber, and TotalCount for paging.
+    // For paging query parameters, use PageSize, PageNumber, and TotalCount.
     shared_ptr<string> nextToken_ {};
     // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The list of embodied intelligence multimodal data platforms.
+    // The list of embodied AI multimodal data platforms.
     shared_ptr<vector<DescribeEmbodiedAIPlatformsResponseBody::Platforms>> platforms_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

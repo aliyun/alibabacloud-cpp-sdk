@@ -16,6 +16,8 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const CreateEmbodiedAIPlatformRequest& obj) { 
       DARABONBA_PTR_TO_JSON(DBClusterId, DBClusterId_);
       DARABONBA_PTR_TO_JSON(DeviceCount, deviceCount_);
+      DARABONBA_PTR_TO_JSON(EnableLakeCache, enableLakeCache_);
+      DARABONBA_PTR_TO_JSON(LakeCacheCapacityTB, lakeCacheCapacityTB_);
       DARABONBA_PTR_TO_JSON(PlatformName, platformName_);
       DARABONBA_PTR_TO_JSON(RayConfig, rayConfig_);
       DARABONBA_PTR_TO_JSON(RayTrainConfig, rayTrainConfig_);
@@ -25,6 +27,8 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, CreateEmbodiedAIPlatformRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(DBClusterId, DBClusterId_);
       DARABONBA_PTR_FROM_JSON(DeviceCount, deviceCount_);
+      DARABONBA_PTR_FROM_JSON(EnableLakeCache, enableLakeCache_);
+      DARABONBA_PTR_FROM_JSON(LakeCacheCapacityTB, lakeCacheCapacityTB_);
       DARABONBA_PTR_FROM_JSON(PlatformName, platformName_);
       DARABONBA_PTR_FROM_JSON(RayConfig, rayConfig_);
       DARABONBA_PTR_FROM_JSON(RayTrainConfig, rayTrainConfig_);
@@ -133,11 +137,11 @@ namespace Models
 
 
         protected:
-          // The image repository instance ID.
+          // The instance ID of the image repository.
           shared_ptr<string> instanceId_ {};
-          // The namespace list.
+          // The list of namespaces.
           shared_ptr<vector<string>> namespaces_ {};
-          // The image repository instance address.
+          // The address of the image repository instance.
           shared_ptr<string> registry_ {};
         };
 
@@ -205,7 +209,7 @@ namespace Models
       protected:
         // The allocation unit.
         shared_ptr<string> allocateUnit_ {};
-        // The number of GPU cards.
+        // The number of GPUs.
         shared_ptr<int64_t> count_ {};
         // The GPU model.
         shared_ptr<string> specName_ {};
@@ -241,7 +245,7 @@ namespace Models
     protected:
       // The number of CPU ACUs to purchase.
       shared_ptr<int64_t> cpuAcu_ {};
-      // The list of GPU model types to purchase.
+      // The list of GPU models to purchase.
       shared_ptr<vector<RayTrainConfig::GpuSpecs>> gpuSpecs_ {};
       // The development machine configuration.
       shared_ptr<RayTrainConfig::TerminalConfig> terminalConfig_ {};
@@ -356,7 +360,7 @@ namespace Models
       protected:
         // The allocation unit.
         shared_ptr<string> allocateUnit_ {};
-        // The worker group name.
+        // The name of the worker group.
         shared_ptr<string> groupName_ {};
         // The maximum number of workers.
         shared_ptr<int32_t> maxWorkerQuantity_ {};
@@ -366,7 +370,7 @@ namespace Models
         shared_ptr<string> workerDiskCapacity_ {};
         // The worker node specifications.
         shared_ptr<string> workerSpecName_ {};
-        // The worker node resource type.
+        // The resource type of the worker node.
         shared_ptr<string> workerSpecType_ {};
       };
 
@@ -396,21 +400,21 @@ namespace Models
 
 
     protected:
-      // The Ray cluster type. Valid values:
+      // The type of the Ray cluster. Valid values:
       // 
-      // - BASIC: basic type, non-high-availability.
+      // - BASIC: Basic type, non-high-availability.
       // 
-      // - HIGH_AVAILABILITY: high-availability type.
+      // - HIGH_AVAILABILITY: High-availability type.
       shared_ptr<string> category_ {};
       // The head node specifications.
       shared_ptr<string> headSpec_ {};
-      // The list of Ray worker group configurations.
+      // The list of Ray worker group configuration information.
       shared_ptr<vector<RayConfig::WorkerGroups>> workerGroups_ {};
     };
 
     virtual bool empty() const override { return this->DBClusterId_ == nullptr
-        && this->deviceCount_ == nullptr && this->platformName_ == nullptr && this->rayConfig_ == nullptr && this->rayTrainConfig_ == nullptr && this->regionId_ == nullptr
-        && this->webserverSpecName_ == nullptr; };
+        && this->deviceCount_ == nullptr && this->enableLakeCache_ == nullptr && this->lakeCacheCapacityTB_ == nullptr && this->platformName_ == nullptr && this->rayConfig_ == nullptr
+        && this->rayTrainConfig_ == nullptr && this->regionId_ == nullptr && this->webserverSpecName_ == nullptr; };
     // DBClusterId Field Functions 
     bool hasDBClusterId() const { return this->DBClusterId_ != nullptr;};
     void deleteDBClusterId() { this->DBClusterId_ = nullptr;};
@@ -423,6 +427,20 @@ namespace Models
     void deleteDeviceCount() { this->deviceCount_ = nullptr;};
     inline int32_t getDeviceCount() const { DARABONBA_PTR_GET_DEFAULT(deviceCount_, 0) };
     inline CreateEmbodiedAIPlatformRequest& setDeviceCount(int32_t deviceCount) { DARABONBA_PTR_SET_VALUE(deviceCount_, deviceCount) };
+
+
+    // enableLakeCache Field Functions 
+    bool hasEnableLakeCache() const { return this->enableLakeCache_ != nullptr;};
+    void deleteEnableLakeCache() { this->enableLakeCache_ = nullptr;};
+    inline bool getEnableLakeCache() const { DARABONBA_PTR_GET_DEFAULT(enableLakeCache_, false) };
+    inline CreateEmbodiedAIPlatformRequest& setEnableLakeCache(bool enableLakeCache) { DARABONBA_PTR_SET_VALUE(enableLakeCache_, enableLakeCache) };
+
+
+    // lakeCacheCapacityTB Field Functions 
+    bool hasLakeCacheCapacityTB() const { return this->lakeCacheCapacityTB_ != nullptr;};
+    void deleteLakeCacheCapacityTB() { this->lakeCacheCapacityTB_ = nullptr;};
+    inline int64_t getLakeCacheCapacityTB() const { DARABONBA_PTR_GET_DEFAULT(lakeCacheCapacityTB_, 0L) };
+    inline CreateEmbodiedAIPlatformRequest& setLakeCacheCapacityTB(int64_t lakeCacheCapacityTB) { DARABONBA_PTR_SET_VALUE(lakeCacheCapacityTB_, lakeCacheCapacityTB) };
 
 
     // platformName Field Functions 
@@ -465,14 +483,18 @@ namespace Models
 
 
   protected:
-    // The instance cluster ID.
+    // The cluster ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The device count.
+    // The number of embodied devices.
     shared_ptr<int32_t> deviceCount_ {};
+    // Specifies whether to enable LakeCache acceleration.
+    shared_ptr<bool> enableLakeCache_ {};
+    // The cluster capacity when LakeCache acceleration is enabled.
+    shared_ptr<int64_t> lakeCacheCapacityTB_ {};
     // The name of the embodied intelligence multimodal data platform.
-    // > The name can contain lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. The name can be up to 16 characters in length.
+    // > It must consist of lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. It can be up to 16 characters in length.
     // 
     // This parameter is required.
     shared_ptr<string> platformName_ {};
@@ -481,7 +503,6 @@ namespace Models
     // The development and training resource configuration.
     shared_ptr<CreateEmbodiedAIPlatformRequest::RayTrainConfig> rayTrainConfig_ {};
     // The region ID.
-    // 
     // > You can call the DescribeRegions operation to query the region ID of a specified Data Lakehouse Edition cluster.
     // 
     // This parameter is required.

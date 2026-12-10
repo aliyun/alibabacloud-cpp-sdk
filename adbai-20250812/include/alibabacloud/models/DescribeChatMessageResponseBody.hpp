@@ -124,13 +124,13 @@ namespace Models
 
 
     protected:
-      // The parameters of the invoked data API.
+      // The parameters of the called data API.
       shared_ptr<string> arguments_ {};
-      // The ID of the invoked data API.
+      // The ID of the called data API.
       shared_ptr<string> callId_ {};
-      // The name of the invoked data API.
+      // The name of the called data API.
       shared_ptr<string> name_ {};
-      // The output of the invoked data API.
+      // The output of the called data API.
       shared_ptr<string> output_ {};
     };
 
@@ -218,11 +218,11 @@ namespace Models
 
 
       protected:
-        // The ID of the invoked data API.
+        // The ID of the called data API.
         shared_ptr<string> callId_ {};
-        // The name of the invoked data API.
+        // The name of the called data API.
         shared_ptr<string> name_ {};
-        // The output of the invoked data API.
+        // The output of the called data API.
         shared_ptr<string> output_ {};
       };
 

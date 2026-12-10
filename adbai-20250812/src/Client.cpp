@@ -2,11 +2,13 @@
 #include <alibabacloud/ADBAI20250812.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using namespace AlibabaCloud::OpenApi::Models;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
@@ -18,6 +20,9 @@ namespace ADBAI20250812
 {
 
 AlibabaCloud::ADBAI20250812::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "ADBAI";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("adbai", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -99,7 +104,7 @@ CreateAgentPlatformResponse Client::createAgentPlatform(const CreateAgentPlatfor
 /**
  * @summary Creates an embodied intelligence multimodal data platform.
  *
- * @description Queries the actual resource amount corresponding to the backend of the instance ontology count.
+ * @description Used to view the actual resource volume corresponding to the backend of the instance device count.
  *
  * @param tmpReq CreateEmbodiedAIPlatformRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -124,6 +129,14 @@ CreateEmbodiedAIPlatformResponse Client::createEmbodiedAIPlatformWithOptions(con
 
   if (!!request.hasDeviceCount()) {
     query["DeviceCount"] = request.getDeviceCount();
+  }
+
+  if (!!request.hasEnableLakeCache()) {
+    query["EnableLakeCache"] = request.getEnableLakeCache();
+  }
+
+  if (!!request.hasLakeCacheCapacityTB()) {
+    query["LakeCacheCapacityTB"] = request.getLakeCacheCapacityTB();
   }
 
   if (!!request.hasPlatformName()) {
@@ -166,7 +179,7 @@ CreateEmbodiedAIPlatformResponse Client::createEmbodiedAIPlatformWithOptions(con
 /**
  * @summary Creates an embodied intelligence multimodal data platform.
  *
- * @description Queries the actual resource amount corresponding to the backend of the instance ontology count.
+ * @description Used to view the actual resource volume corresponding to the backend of the instance device count.
  *
  * @param request CreateEmbodiedAIPlatformRequest
  * @return CreateEmbodiedAIPlatformResponse
@@ -363,9 +376,9 @@ DeleteEmbodiedAIPlatformResponse Client::deleteEmbodiedAIPlatform(const DeleteEm
 }
 
 /**
- * @summary Deletes an ADB multimodal knowledge base.
+ * @summary Deletes an AnalyticDB for MySQL multimodal knowledge base.
  *
- * @description Deletes an ADB multimodal knowledge base.
+ * @description Deletes an AnalyticDB for MySQL multimodal knowledge base.
  *
  * @param request DeleteMultiModalKnowledgeBaseRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -404,9 +417,9 @@ DeleteMultiModalKnowledgeBaseResponse Client::deleteMultiModalKnowledgeBaseWithO
 }
 
 /**
- * @summary Deletes an ADB multimodal knowledge base.
+ * @summary Deletes an AnalyticDB for MySQL multimodal knowledge base.
  *
- * @description Deletes an ADB multimodal knowledge base.
+ * @description Deletes an AnalyticDB for MySQL multimodal knowledge base.
  *
  * @param request DeleteMultiModalKnowledgeBaseRequest
  * @return DeleteMultiModalKnowledgeBaseResponse
@@ -596,7 +609,7 @@ DescribeEapDeviceResourceAllocationResponse Client::describeEapDeviceResourceAll
 }
 
 /**
- * @summary Queries embodied intelligence multimodal data platforms.
+ * @summary Queries the embodied AI multimodal data platform.
  *
  * @param request DescribeEmbodiedAIPlatformsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -663,7 +676,7 @@ DescribeEmbodiedAIPlatformsResponse Client::describeEmbodiedAIPlatformsWithOptio
 }
 
 /**
- * @summary Queries embodied intelligence multimodal data platforms.
+ * @summary Queries the embodied AI multimodal data platform.
  *
  * @param request DescribeEmbodiedAIPlatformsRequest
  * @return DescribeEmbodiedAIPlatformsResponse

@@ -15,6 +15,8 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const CreateEmbodiedAIPlatformShrinkRequest& obj) { 
       DARABONBA_PTR_TO_JSON(DBClusterId, DBClusterId_);
       DARABONBA_PTR_TO_JSON(DeviceCount, deviceCount_);
+      DARABONBA_PTR_TO_JSON(EnableLakeCache, enableLakeCache_);
+      DARABONBA_PTR_TO_JSON(LakeCacheCapacityTB, lakeCacheCapacityTB_);
       DARABONBA_PTR_TO_JSON(PlatformName, platformName_);
       DARABONBA_PTR_TO_JSON(RayConfig, rayConfigShrink_);
       DARABONBA_PTR_TO_JSON(RayTrainConfig, rayTrainConfigShrink_);
@@ -24,6 +26,8 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, CreateEmbodiedAIPlatformShrinkRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(DBClusterId, DBClusterId_);
       DARABONBA_PTR_FROM_JSON(DeviceCount, deviceCount_);
+      DARABONBA_PTR_FROM_JSON(EnableLakeCache, enableLakeCache_);
+      DARABONBA_PTR_FROM_JSON(LakeCacheCapacityTB, lakeCacheCapacityTB_);
       DARABONBA_PTR_FROM_JSON(PlatformName, platformName_);
       DARABONBA_PTR_FROM_JSON(RayConfig, rayConfigShrink_);
       DARABONBA_PTR_FROM_JSON(RayTrainConfig, rayTrainConfigShrink_);
@@ -42,8 +46,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->DBClusterId_ == nullptr
-        && this->deviceCount_ == nullptr && this->platformName_ == nullptr && this->rayConfigShrink_ == nullptr && this->rayTrainConfigShrink_ == nullptr && this->regionId_ == nullptr
-        && this->webserverSpecName_ == nullptr; };
+        && this->deviceCount_ == nullptr && this->enableLakeCache_ == nullptr && this->lakeCacheCapacityTB_ == nullptr && this->platformName_ == nullptr && this->rayConfigShrink_ == nullptr
+        && this->rayTrainConfigShrink_ == nullptr && this->regionId_ == nullptr && this->webserverSpecName_ == nullptr; };
     // DBClusterId Field Functions 
     bool hasDBClusterId() const { return this->DBClusterId_ != nullptr;};
     void deleteDBClusterId() { this->DBClusterId_ = nullptr;};
@@ -56,6 +60,20 @@ namespace Models
     void deleteDeviceCount() { this->deviceCount_ = nullptr;};
     inline int32_t getDeviceCount() const { DARABONBA_PTR_GET_DEFAULT(deviceCount_, 0) };
     inline CreateEmbodiedAIPlatformShrinkRequest& setDeviceCount(int32_t deviceCount) { DARABONBA_PTR_SET_VALUE(deviceCount_, deviceCount) };
+
+
+    // enableLakeCache Field Functions 
+    bool hasEnableLakeCache() const { return this->enableLakeCache_ != nullptr;};
+    void deleteEnableLakeCache() { this->enableLakeCache_ = nullptr;};
+    inline bool getEnableLakeCache() const { DARABONBA_PTR_GET_DEFAULT(enableLakeCache_, false) };
+    inline CreateEmbodiedAIPlatformShrinkRequest& setEnableLakeCache(bool enableLakeCache) { DARABONBA_PTR_SET_VALUE(enableLakeCache_, enableLakeCache) };
+
+
+    // lakeCacheCapacityTB Field Functions 
+    bool hasLakeCacheCapacityTB() const { return this->lakeCacheCapacityTB_ != nullptr;};
+    void deleteLakeCacheCapacityTB() { this->lakeCacheCapacityTB_ = nullptr;};
+    inline int64_t getLakeCacheCapacityTB() const { DARABONBA_PTR_GET_DEFAULT(lakeCacheCapacityTB_, 0L) };
+    inline CreateEmbodiedAIPlatformShrinkRequest& setLakeCacheCapacityTB(int64_t lakeCacheCapacityTB) { DARABONBA_PTR_SET_VALUE(lakeCacheCapacityTB_, lakeCacheCapacityTB) };
 
 
     // platformName Field Functions 
@@ -94,14 +112,18 @@ namespace Models
 
 
   protected:
-    // The instance cluster ID.
+    // The cluster ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The device count.
+    // The number of embodied devices.
     shared_ptr<int32_t> deviceCount_ {};
+    // Specifies whether to enable LakeCache acceleration.
+    shared_ptr<bool> enableLakeCache_ {};
+    // The cluster capacity when LakeCache acceleration is enabled.
+    shared_ptr<int64_t> lakeCacheCapacityTB_ {};
     // The name of the embodied intelligence multimodal data platform.
-    // > The name can contain lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. The name can be up to 16 characters in length.
+    // > It must consist of lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. It can be up to 16 characters in length.
     // 
     // This parameter is required.
     shared_ptr<string> platformName_ {};
@@ -110,7 +132,6 @@ namespace Models
     // The development and training resource configuration.
     shared_ptr<string> rayTrainConfigShrink_ {};
     // The region ID.
-    // 
     // > You can call the DescribeRegions operation to query the region ID of a specified Data Lakehouse Edition cluster.
     // 
     // This parameter is required.

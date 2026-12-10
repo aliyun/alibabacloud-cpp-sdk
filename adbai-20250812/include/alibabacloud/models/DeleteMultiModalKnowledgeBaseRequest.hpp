@@ -59,6 +59,7 @@ namespace Models
   protected:
     // The cluster ID.
     shared_ptr<string> DBClusterId_ {};
+    // The name of the AnalyticDB for MySQL multimodal knowledge base to delete.
     shared_ptr<string> mmkbName_ {};
     // The region ID.
     // 

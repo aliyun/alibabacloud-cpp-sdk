@@ -85,6 +85,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The session ID.
     shared_ptr<string> sessionId_ {};
+    // The name of the diagnostic skill used to process the current conversation.
     shared_ptr<string> skill_ {};
     // The time zone.
     shared_ptr<string> timezone_ {};

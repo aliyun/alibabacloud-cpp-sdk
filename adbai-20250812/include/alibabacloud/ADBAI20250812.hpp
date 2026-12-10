@@ -40,7 +40,7 @@ namespace ADBAI20250812
       /**
        * @summary Creates an embodied intelligence multimodal data platform.
        *
-       * @description Queries the actual resource amount corresponding to the backend of the instance ontology count.
+       * @description Used to view the actual resource volume corresponding to the backend of the instance device count.
        *
        * @param tmpReq CreateEmbodiedAIPlatformRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -51,7 +51,7 @@ namespace ADBAI20250812
       /**
        * @summary Creates an embodied intelligence multimodal data platform.
        *
-       * @description Queries the actual resource amount corresponding to the backend of the instance ontology count.
+       * @description Used to view the actual resource volume corresponding to the backend of the instance device count.
        *
        * @param request CreateEmbodiedAIPlatformRequest
        * @return CreateEmbodiedAIPlatformResponse
@@ -114,9 +114,9 @@ namespace ADBAI20250812
       Models::DeleteEmbodiedAIPlatformResponse deleteEmbodiedAIPlatform(const Models::DeleteEmbodiedAIPlatformRequest &request);
 
       /**
-       * @summary Deletes an ADB multimodal knowledge base.
+       * @summary Deletes an AnalyticDB for MySQL multimodal knowledge base.
        *
-       * @description Deletes an ADB multimodal knowledge base.
+       * @description Deletes an AnalyticDB for MySQL multimodal knowledge base.
        *
        * @param request DeleteMultiModalKnowledgeBaseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -125,9 +125,9 @@ namespace ADBAI20250812
       Models::DeleteMultiModalKnowledgeBaseResponse deleteMultiModalKnowledgeBaseWithOptions(const Models::DeleteMultiModalKnowledgeBaseRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes an ADB multimodal knowledge base.
+       * @summary Deletes an AnalyticDB for MySQL multimodal knowledge base.
        *
-       * @description Deletes an ADB multimodal knowledge base.
+       * @description Deletes an AnalyticDB for MySQL multimodal knowledge base.
        *
        * @param request DeleteMultiModalKnowledgeBaseRequest
        * @return DeleteMultiModalKnowledgeBaseResponse
@@ -188,7 +188,7 @@ namespace ADBAI20250812
       Models::DescribeEapDeviceResourceAllocationResponse describeEapDeviceResourceAllocation(const Models::DescribeEapDeviceResourceAllocationRequest &request);
 
       /**
-       * @summary Queries embodied intelligence multimodal data platforms.
+       * @summary Queries the embodied AI multimodal data platform.
        *
        * @param request DescribeEmbodiedAIPlatformsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -197,7 +197,7 @@ namespace ADBAI20250812
       Models::DescribeEmbodiedAIPlatformsResponse describeEmbodiedAIPlatformsWithOptions(const Models::DescribeEmbodiedAIPlatformsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries embodied intelligence multimodal data platforms.
+       * @summary Queries the embodied AI multimodal data platform.
        *
        * @param request DescribeEmbodiedAIPlatformsRequest
        * @return DescribeEmbodiedAIPlatformsResponse
