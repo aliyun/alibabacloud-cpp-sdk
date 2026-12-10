@@ -132,26 +132,26 @@ namespace Models
     protected:
       // The UID of the child account.
       shared_ptr<int64_t> childUserId_ {};
-      // The end time of the account linking, in the YYYY-MM-DD format.
+      // The end time of the account linking. Format: YYYY-MM-DD.
       shared_ptr<int64_t> endTime_ {};
-      // The update time of the account linking.
+      // The time when the account linking was updated.
       shared_ptr<int64_t> gmtModified_ {};
       // The account linking ID.
       shared_ptr<int64_t> id_ {};
       // The UID of the parent account.
       shared_ptr<int64_t> parentUserId_ {};
-      // The start time of the account linking, in the YYYY-MM-DD format.
+      // The start time of the account linking. Format: YYYY-MM-DD.
       shared_ptr<int64_t> startTime_ {};
-      // The account linking status. Valid values:
-      // - RELATED: linked.
-      // - CONFIRMING: pending confirmation from the other party.
-      // - REJECTED: rejected by the other party.
-      // - CONNECTION_CANCELED: application canceled by the child account.
-      // - CONNECTION_MASTER_CANCEL: invitation canceled by the main account.
-      // - CHANGE_CONFIRMING: pending confirmation for relationship change.
-      // - INITIAL: initial status of a newly created linking.
+      // The status of the account linking. Valid values:
+      // - RELATED: The account linking is established.
+      // - CONFIRMING: The account linking is pending confirmation from the other party.
+      // - REJECTED: The account linking is rejected by the other party.
+      // - CONNECTION_CANCELED: The application is canceled by the child account.
+      // - CONNECTION_MASTER_CANCEL: The invitation is canceled by the parent account.
+      // - CHANGE_CONFIRMING: The relationship change is pending confirmation.
+      // - INITIAL: The account linking is in the initial state.
       shared_ptr<string> status_ {};
-      // The account linking type.
+      // The type of the account linking.
       shared_ptr<string> type_ {};
     };
 
@@ -195,7 +195,7 @@ namespace Models
 
 
   protected:
-    // The request status code.
+    // The status code of the request.
     shared_ptr<string> code_ {};
     // data
     shared_ptr<GetAccountRelationResponseBody::Data> data_ {};

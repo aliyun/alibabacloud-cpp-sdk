@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The Alibaba Cloud account ID.
+    // The UID of the Alibaba Cloud account.
     // 
     // This parameter is required.
     shared_ptr<int64_t> userId_ {};

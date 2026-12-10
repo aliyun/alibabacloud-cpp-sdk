@@ -104,7 +104,7 @@ namespace Models
     // 
     // - product: deducted cloud service instance
     shared_ptr<string> instanceType_ {};
-    // The language of the response. Default value: ZH. Valid values: \\`ZH\\`: Chinese. \\`EN\\`: English.
+    // The language of the response. Default value: ZH. Valid values: \`ZH\`: Chinese. \`EN\`: English.
     shared_ptr<string> locale_ {};
     // The page number.
     shared_ptr<int32_t> pageNum_ {};

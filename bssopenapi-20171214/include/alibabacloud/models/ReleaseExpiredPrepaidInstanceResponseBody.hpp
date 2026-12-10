@@ -133,7 +133,7 @@ namespace Models
 
 
     protected:
-      // **[Deprecated]** The field is deprecated.
+      // **[Deprecated]** The host ID.
       shared_ptr<string> hostId_ {};
       // The list of instance results.
       shared_ptr<vector<Data::InstanceResults>> instanceResults_ {};
@@ -188,9 +188,9 @@ namespace Models
 
 
   protected:
-    // **[Deprecated]** The field is deprecated.
+    // **[Deprecated]** The host ID.
     shared_ptr<string> class_ {};
-    // The error code returned when the call fails. For more information, see Error codes.
+    // The error code returned when the call fails. For more information, see error codes.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<ReleaseExpiredPrepaidInstanceResponseBody::Data> data_ {};

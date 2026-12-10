@@ -96,13 +96,13 @@ namespace Models
 
 
     protected:
-      // The denominator of the alert percentage. This parameter is valid when the alert type is 1.
+      // The denominator of the alert percentage. This parameter is valid when the alert type is set to 1.
       shared_ptr<int32_t> denominator_ {};
-      // The numerator of the alert percentage. This parameter is valid when the alert type is 1.
+      // The numerator of the alert percentage. This parameter is valid when the alert type is set to 1.
       shared_ptr<int32_t> numerator_ {};
-      // The alert threshold amount. This parameter is valid when the alert type is 0.
+      // The alert threshold amount. This parameter is valid when the alert type is set to 0.
       shared_ptr<string> thresholdAmount_ {};
-      // The alert type. Valid values: 0: Numerical value. 1: Percentage.
+      // The threshold type. Valid values: 0: numeric value. 1: percentage.
       shared_ptr<int32_t> thresholdType_ {};
     };
 
@@ -153,13 +153,13 @@ namespace Models
 
 
   protected:
-    // The code returned by the call. Typically, this is an error code.
+    // The code returned by the call. This is typically an error code.
     shared_ptr<string> code_ {};
-    // The total count.
+    // The total number of entries returned.
     shared_ptr<int32_t> count_ {};
     // The returned data.
     shared_ptr<vector<QueryResellerUserAlarmThresholdResponseBody::Data>> data_ {};
-    // The message returned by the call. Typically, this is an error message.
+    // The message returned by the call. This is typically an error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

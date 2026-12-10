@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The account linking ID.
     shared_ptr<int64_t> relationId_ {};
-    // The unique request ID, used to identify the request and facilitate troubleshooting.
+    // The unique identifier of the request. This identifier is used to track the request and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

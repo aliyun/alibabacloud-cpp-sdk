@@ -247,7 +247,7 @@ namespace Models
       shared_ptr<int64_t> pageNum_ {};
       // The number of entries per page.
       shared_ptr<int64_t> pageSize_ {};
-      // The total number of entries.
+      // The total number of records.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -291,7 +291,7 @@ namespace Models
 
 
   protected:
-    // The HTTP status code.
+    // The status code.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<QueryRIUtilizationDetailResponseBody::Data> data_ {};

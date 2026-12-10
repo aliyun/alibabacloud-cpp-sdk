@@ -75,9 +75,9 @@ namespace Models
 
 
     protected:
-      // The IP address of the request
+      // The source IP address of the request.
       shared_ptr<string> hostId_ {};
-      // The ID of the financial relationship.
+      // The ID of the account linking relationship.
       shared_ptr<int64_t> relationId_ {};
     };
 
@@ -121,13 +121,13 @@ namespace Models
 
 
   protected:
-    // The status code returned.
+    // The status code.
     shared_ptr<string> code_ {};
-    // The data returned.
+    // The data.
     shared_ptr<AddAccountRelationResponseBody::Data> data_ {};
-    // The message returned.
+    // The returned message.
     shared_ptr<string> message_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

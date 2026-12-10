@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The error code returned when the call fails. For more information, see Error codes.
+    // The error code returned if the call fails. For more information, see Error codes.
     shared_ptr<string> code_ {};
-    // The available quota balance information for the user.
+    // The available quota balance information of the user.
     shared_ptr<string> data_ {};
     // The additional information about the call result.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. A value of true indicates that the call was successful. A value of false indicates that an error occurred.
+    // Indicates whether the call is successful. A value of true indicates that the call is successful. A value of false indicates that an error occurred.
     shared_ptr<bool> success_ {};
   };
 

@@ -257,7 +257,7 @@ namespace Models
       // The number of entries per page.
       shared_ptr<int64_t> pageSize_ {};
       shared_ptr<Data::Redeem> redeem_ {};
-      // The total number of entries.
+      // The total number of records.
       shared_ptr<int64_t> totalCount_ {};
     };
 

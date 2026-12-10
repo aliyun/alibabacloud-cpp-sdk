@@ -57,13 +57,13 @@ namespace Models
 
 
   protected:
-    // Specifies whether the voucher is valid. Valid values:
+    // Specifies whether the cash coupon is effective. Valid values:
     // - true
     // - false
     shared_ptr<bool> effectiveOrNot_ {};
-    // The end of the expiration time range for the voucher. Format: yyyy-MM-ddTHH:mm:ssZ.
+    // The end of the expiration time range for the cash coupon. Format: yyyy-MM-ddTHH:mm:ssZ.
     shared_ptr<string> expiryTimeEnd_ {};
-    // The start of the expiration time range for the voucher. Format: yyyy-MM-ddTHH:mm:ssZ.
+    // The start of the expiration time range for the cash coupon. Format: yyyy-MM-ddTHH:mm:ssZ.
     shared_ptr<string> expiryTimeStart_ {};
   };
 

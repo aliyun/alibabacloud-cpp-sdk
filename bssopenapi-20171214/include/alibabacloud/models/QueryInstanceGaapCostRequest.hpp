@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The billing cycle, in the YYYY-MM format.
+    // The billing cycle. Format: YYYY-MM.
     // 
     // This parameter is required.
     shared_ptr<string> billingCycle_ {};
@@ -96,11 +96,9 @@ namespace Models
     shared_ptr<string> productCode_ {};
     // The product type.
     shared_ptr<string> productType_ {};
-    // The billing method. Valid values:
-    // 
-    // - `Subscription`: subscription
-    // 
-    // - `PayAsYouGo`: pay-as-you-go
+    // The subscription type. Valid values:
+    // - Subscription: subscription.
+    // - PayAsYouGo: pay-as-you-go.
     shared_ptr<string> subscriptionType_ {};
   };
 

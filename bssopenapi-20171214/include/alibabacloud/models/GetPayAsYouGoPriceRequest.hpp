@@ -87,16 +87,16 @@ namespace Models
 
 
     protected:
-      // The configuration of the Nth pricing module. Valid values of N: 1 to 50. Format: AA:aa,BB:bb, where AA and BB are the identifiers of the pricing module attributes, and aa and bb are the attribute values of the pricing module attributes.
+      // The configuration of the Nth pricing module. Valid values of N: 1 to 50. Format: AA:aa,BB:bb, where AA and BB are the attribute codes of the pricing module, and aa and bb are the attribute values of the pricing module.
       // 
-      // > You can call the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html) operation to retrieve the Module parameter.
+      // > You can obtain the Module parameter by calling the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html) operation.
       // 
       // This parameter is required.
       shared_ptr<string> config_ {};
-      // The identifier of the Nth pricing module.
+      // The module code of the Nth pricing module.
       // 
       // 
-      // > You can call the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html) operation to retrieve the Module parameter.
+      // > You can obtain the Module parameter by calling the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html) operation.
       // 
       // This parameter is required.
       shared_ptr<string> moduleCode_ {};
@@ -106,7 +106,7 @@ namespace Models
       // - Month: monthly price.
       // - Year: yearly price.
       // 
-      // > You can call the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html) operation to retrieve the Module parameter.
+      // > You can obtain the Module parameter by calling the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html) operation.
       // 
       // This parameter is required.
       shared_ptr<string> priceType_ {};
@@ -160,6 +160,8 @@ namespace Models
 
   protected:
     // The list of pricing modules.
+    // 
+    // > You can obtain the Module parameter by calling the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html) operation.
     // 
     // This parameter is required.
     shared_ptr<vector<GetPayAsYouGoPriceRequest::ModuleList>> moduleList_ {};

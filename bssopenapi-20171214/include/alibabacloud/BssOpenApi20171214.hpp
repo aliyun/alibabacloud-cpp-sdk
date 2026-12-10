@@ -21,10 +21,10 @@ namespace BssOpenApi20171214
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Creates a financial relationship.
+       * @summary Creates an account linking relationship.
        *
-       * @description For more information about a financial relationship, see <props="intl">[Usage notes on the trusteeship]( https://www.alibabacloud.com/help/doc-detail/116383.html). 
-       * If enterprise names used by the management account and a member for real-name verification are the same, you do not need to call an API operation for confirmation. Otherwise, you must call the ConfirmRelation operation for confirmation.
+       * @description 1. For the business rules of account linking, refer to <props="china">[Invite linked accounts](https://help.aliyun.com/document_detail/100376.html)<props="intl">[Finance trusteeship agreement](https://www.alibabacloud.com/help/doc-detail/116383.html).
+       * 2. If the main account and the linked account have the same real-name verification information, the linked account does not need to confirm the invitation through OpenAPI. Otherwise, you must call ConfirmRelation to confirm the invitation.
        *
        * @param request AddAccountRelationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -33,10 +33,10 @@ namespace BssOpenApi20171214
       Models::AddAccountRelationResponse addAccountRelationWithOptions(const Models::AddAccountRelationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a financial relationship.
+       * @summary Creates an account linking relationship.
        *
-       * @description For more information about a financial relationship, see <props="intl">[Usage notes on the trusteeship]( https://www.alibabacloud.com/help/doc-detail/116383.html). 
-       * If enterprise names used by the management account and a member for real-name verification are the same, you do not need to call an API operation for confirmation. Otherwise, you must call the ConfirmRelation operation for confirmation.
+       * @description 1. For the business rules of account linking, refer to <props="china">[Invite linked accounts](https://help.aliyun.com/document_detail/100376.html)<props="intl">[Finance trusteeship agreement](https://www.alibabacloud.com/help/doc-detail/116383.html).
+       * 2. If the main account and the linked account have the same real-name verification information, the linked account does not need to confirm the invitation through OpenAPI. Otherwise, you must call ConfirmRelation to confirm the invitation.
        *
        * @param request AddAccountRelationRequest
        * @return AddAccountRelationResponse
@@ -116,9 +116,9 @@ namespace BssOpenApi20171214
       Models::ChangeResellerConsumeAmountResponse changeResellerConsumeAmount(const Models::ChangeResellerConsumeAmountRequest &request);
 
       /**
-       * @summary Confirms a financial association invitation initiated by the primary account.
+       * @summary Confirms an invitation initiated by a primary account.
        *
-       * @description 1. Currently, secondary account confirmation is required only for financial management associations when the real-name verification information of the primary and secondary accounts is inconsistent. 2. To ensure a successful confirmation, the confirmed permissions must match the permissions specified in the invitation initiated by the primary account.
+       * @description 1. Currently, secondary account confirmation is required only for financial management associations when the real-name verification information of the primary and secondary accounts differs. 2. The permissions confirmed must match the permissions specified in the invitation initiated by the primary account for the confirmation to succeed.
        *
        * @param request ConfirmRelationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -127,9 +127,9 @@ namespace BssOpenApi20171214
       Models::ConfirmRelationResponse confirmRelationWithOptions(const Models::ConfirmRelationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Confirms a financial association invitation initiated by the primary account.
+       * @summary Confirms an invitation initiated by a primary account.
        *
-       * @description 1. Currently, secondary account confirmation is required only for financial management associations when the real-name verification information of the primary and secondary accounts is inconsistent. 2. To ensure a successful confirmation, the confirmed permissions must match the permissions specified in the invitation initiated by the primary account.
+       * @description 1. Currently, secondary account confirmation is required only for financial management associations when the real-name verification information of the primary and secondary accounts differs. 2. The permissions confirmed must match the permissions specified in the invitation initiated by the primary account for the confirmation to succeed.
        *
        * @param request ConfirmRelationRequest
        * @return ConfirmRelationResponse
@@ -137,7 +137,7 @@ namespace BssOpenApi20171214
       Models::ConfirmRelationResponse confirmRelation(const Models::ConfirmRelationRequest &request);
 
       /**
-       * @summary Changes the subscription type for an instance. Currently, this operation supports converting pay-as-you-go instances of SLB, EIP, and NAT Gateway to subscription instances, and converting subscription instances of SLB and EIP to pay-as-you-go instances.
+       * @summary Changes the billing method of an instance. You can change the billing method of pay-as-you-go SLB, EIP, and NAT gateway instances to subscription, and change the billing method of subscription SLB and EIP instances to pay-as-you-go.
        *
        * @param request ConvertChargeTypeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -146,7 +146,7 @@ namespace BssOpenApi20171214
       Models::ConvertChargeTypeResponse convertChargeTypeWithOptions(const Models::ConvertChargeTypeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Changes the subscription type for an instance. Currently, this operation supports converting pay-as-you-go instances of SLB, EIP, and NAT Gateway to subscription instances, and converting subscription instances of SLB and EIP to pay-as-you-go instances.
+       * @summary Changes the billing method of an instance. You can change the billing method of pay-as-you-go SLB, EIP, and NAT gateway instances to subscription, and change the billing method of subscription SLB and EIP instances to pay-as-you-go.
        *
        * @param request ConvertChargeTypeRequest
        * @return ConvertChargeTypeResponse
@@ -154,7 +154,7 @@ namespace BssOpenApi20171214
       Models::ConvertChargeTypeResponse convertChargeType(const Models::ConvertChargeTypeRequest &request);
 
       /**
-       * @summary Creates a financial association.
+       * @summary Creates an account linking relationship.
        *
        * @description Creates a primary and secondary account relationship for finance trusteeship.
        *
@@ -165,7 +165,7 @@ namespace BssOpenApi20171214
       Models::CreateAgAccountResponse createAgAccountWithOptions(const Models::CreateAgAccountRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a financial association.
+       * @summary Creates an account linking relationship.
        *
        * @description Creates a primary and secondary account relationship for finance trusteeship.
        *
@@ -192,7 +192,11 @@ namespace BssOpenApi20171214
       Models::CreateCostUnitResponse createCostUnit(const Models::CreateCostUnitRequest &request);
 
       /**
-       * @summary Creates an instance resource. This operation creates an order for a new instance resource and completes automatic payment. ECS and RDS product series are not supported.
+       * @summary Creates an instance resource, generates an order for the new instance, and completes automatic payment. This operation does not support the creation of ECS or ApsaraDB RDS instances.
+       *
+       * @description ### API description
+       * 1. Call the QueryProductList operation to obtain the product code. For more information, see [Query product information](https://help.aliyun.com/document_detail/95984.html).
+       * 2. Call the DescribePricingModule operation to obtain the module configuration parameters of the product. For more information, see [Query product module information](https://help.aliyun.com/document_detail/96469.html).
        *
        * @param request CreateInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -201,7 +205,11 @@ namespace BssOpenApi20171214
       Models::CreateInstanceResponse createInstanceWithOptions(const Models::CreateInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates an instance resource. This operation creates an order for a new instance resource and completes automatic payment. ECS and RDS product series are not supported.
+       * @summary Creates an instance resource, generates an order for the new instance, and completes automatic payment. This operation does not support the creation of ECS or ApsaraDB RDS instances.
+       *
+       * @description ### API description
+       * 1. Call the QueryProductList operation to obtain the product code. For more information, see [Query product information](https://help.aliyun.com/document_detail/95984.html).
+       * 2. Call the DescribePricingModule operation to obtain the module configuration parameters of the product. For more information, see [Query product module information](https://help.aliyun.com/document_detail/96469.html).
        *
        * @param request CreateInstanceRequest
        * @return CreateInstanceResponse
@@ -209,7 +217,7 @@ namespace BssOpenApi20171214
       Models::CreateInstanceResponse createInstance(const Models::CreateInstanceRequest &request);
 
       /**
-       * @summary Creates a user quota ledger and a quota consumption ledger.
+       * @summary Creates user quota ledgers and quota consumption ledgers.
        *
        * @param request CreateResellerUserQuotaRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -218,7 +226,7 @@ namespace BssOpenApi20171214
       Models::CreateResellerUserQuotaResponse createResellerUserQuotaWithOptions(const Models::CreateResellerUserQuotaRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a user quota ledger and a quota consumption ledger.
+       * @summary Creates user quota ledgers and quota consumption ledgers.
        *
        * @param request CreateResellerUserQuotaRequest
        * @return CreateResellerUserQuotaResponse
@@ -554,7 +562,7 @@ namespace BssOpenApi20171214
       Models::DescribeResourceCoverageTotalResponse describeResourceCoverageTotal(const Models::DescribeResourceCoverageTotalRequest &request);
 
       /**
-       * @summary Queries the information about a specific resource plan product.
+       * @summary Queries the information about a resource plan product.
        *
        * @param request DescribeResourcePackageProductRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -563,7 +571,7 @@ namespace BssOpenApi20171214
       Models::DescribeResourcePackageProductResponse describeResourcePackageProductWithOptions(const Models::DescribeResourcePackageProductRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about a specific resource plan product.
+       * @summary Queries the information about a resource plan product.
        *
        * @param request DescribeResourcePackageProductRequest
        * @return DescribeResourcePackageProductResponse
@@ -719,7 +727,7 @@ namespace BssOpenApi20171214
       Models::GetAccountRelationResponse getAccountRelation(const Models::GetAccountRelationRequest &request);
 
       /**
-       * @summary Queries the account information of an end customer under a partner.
+       * @summary Queries the account information of end customers under a reseller.
        *
        * @param request GetCustomerAccountInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -728,7 +736,7 @@ namespace BssOpenApi20171214
       Models::GetCustomerAccountInfoResponse getCustomerAccountInfoWithOptions(const Models::GetCustomerAccountInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the account information of an end customer under a partner.
+       * @summary Queries the account information of end customers under a reseller.
        *
        * @param request GetCustomerAccountInfoRequest
        * @return GetCustomerAccountInfoResponse
@@ -736,9 +744,9 @@ namespace BssOpenApi20171214
       Models::GetCustomerAccountInfoResponse getCustomerAccountInfo(const Models::GetCustomerAccountInfoRequest &request);
 
       /**
-       * @summary Queries the list of end customer UIDs under a partner.
+       * @summary Queries the UIDs of end customers under the reseller.
        *
-       * @description The system queries the list of associated end customer UIDs based on the AccessKey pair in the request.
+       * @description The system queries the associated end customer UIDs based on the AccessKey ID and AccessKey secret in the request.
        *
        * @param runtime runtime options for this request RuntimeOptions
        * @return GetCustomerListResponse
@@ -746,9 +754,9 @@ namespace BssOpenApi20171214
       Models::GetCustomerListResponse getCustomerListWithOptions(const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of end customer UIDs under a partner.
+       * @summary Queries the UIDs of end customers under the reseller.
        *
-       * @description The system queries the list of associated end customer UIDs based on the AccessKey pair in the request.
+       * @description The system queries the associated end customer UIDs based on the AccessKey ID and AccessKey secret in the request.
        *
        * @return GetCustomerListResponse
        */
@@ -776,8 +784,8 @@ namespace BssOpenApi20171214
        *
        * @description ### API description
        * 1. Call QueryProductList to obtain the product code. For more information, see [Query product information](https://help.aliyun.com/document_detail/95984.html).
-       * 2. Call the DescribePricingModule operation to retrieve the configuration parameters of the product. For more information, see [Query product module information](https://help.aliyun.com/document_detail/96469.html).
-       * 3. Call this operation to query the prices of pay-as-you-go products based on the retrieved configuration parameters.
+       * 2. Call the DescribePricingModule operation to obtain the configuration parameters of the product. For more information, see [Query product module information](https://help.aliyun.com/document_detail/96469.html).
+       * 3. Call this operation to query the prices of pay-as-you-go products based on the obtained configuration parameters.
        *
        * @param request GetPayAsYouGoPriceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -790,8 +798,8 @@ namespace BssOpenApi20171214
        *
        * @description ### API description
        * 1. Call QueryProductList to obtain the product code. For more information, see [Query product information](https://help.aliyun.com/document_detail/95984.html).
-       * 2. Call the DescribePricingModule operation to retrieve the configuration parameters of the product. For more information, see [Query product module information](https://help.aliyun.com/document_detail/96469.html).
-       * 3. Call this operation to query the prices of pay-as-you-go products based on the retrieved configuration parameters.
+       * 2. Call the DescribePricingModule operation to obtain the configuration parameters of the product. For more information, see [Query product module information](https://help.aliyun.com/document_detail/96469.html).
+       * 3. Call this operation to query the prices of pay-as-you-go products based on the obtained configuration parameters.
        *
        * @param request GetPayAsYouGoPriceRequest
        * @return GetPayAsYouGoPriceResponse
@@ -799,7 +807,7 @@ namespace BssOpenApi20171214
       Models::GetPayAsYouGoPriceResponse getPayAsYouGoPrice(const Models::GetPayAsYouGoPriceRequest &request);
 
       /**
-       * @summary Queries the price of a resource plan.
+       * @summary Queries the price of a resource plan for a user.
        *
        * @param request GetResourcePackagePriceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -808,7 +816,7 @@ namespace BssOpenApi20171214
       Models::GetResourcePackagePriceResponse getResourcePackagePriceWithOptions(const Models::GetResourcePackagePriceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the price of a resource plan.
+       * @summary Queries the price of a resource plan for a user.
        *
        * @param request GetResourcePackagePriceRequest
        * @return GetResourcePackagePriceResponse
@@ -821,7 +829,7 @@ namespace BssOpenApi20171214
        * @description 1. Call QueryProductList to obtain the product code. For more information, see [Query product information](https://help.aliyun.com/document_detail/95984.html).
        * 2. Call the DescribePricingModule operation to obtain the configuration parameters of the product. For more information, see [Query product module information](https://help.aliyun.com/document_detail/96469.html).
        * 3. Call this operation to query the prices of subscription products based on the obtained product configuration parameters.
-       * 4. Concatenate the Config parameter under ModuleList based on the config parameter returned by the DescribePricingModule operation. Do not omit any parameters. Otherwise, an error occurs during the price inquiry.
+       * 4. Concatenate the Config parameter under ModuleList based on the config parameter returned by the DescribePricingModule operation. Do not omit any items. Otherwise, an error occurs during the price query.
        *
        * @param request GetSubscriptionPriceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -835,7 +843,7 @@ namespace BssOpenApi20171214
        * @description 1. Call QueryProductList to obtain the product code. For more information, see [Query product information](https://help.aliyun.com/document_detail/95984.html).
        * 2. Call the DescribePricingModule operation to obtain the configuration parameters of the product. For more information, see [Query product module information](https://help.aliyun.com/document_detail/96469.html).
        * 3. Call this operation to query the prices of subscription products based on the obtained product configuration parameters.
-       * 4. Concatenate the Config parameter under ModuleList based on the config parameter returned by the DescribePricingModule operation. Do not omit any parameters. Otherwise, an error occurs during the price inquiry.
+       * 4. Concatenate the Config parameter under ModuleList based on the config parameter returned by the DescribePricingModule operation. Do not omit any items. Otherwise, an error occurs during the price query.
        *
        * @param request GetSubscriptionPriceRequest
        * @return GetSubscriptionPriceResponse
@@ -868,7 +876,7 @@ namespace BssOpenApi20171214
       Models::InquiryPriceRefundInstanceResponse inquiryPriceRefundInstance(const Models::InquiryPriceRefundInstanceRequest &request);
 
       /**
-       * @summary Adds or deletes permissions for an account linking relationship.
+       * @summary Adds or deletes account linking permissions.
        *
        * @param request ModifyAccountRelationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -877,7 +885,7 @@ namespace BssOpenApi20171214
       Models::ModifyAccountRelationResponse modifyAccountRelationWithOptions(const Models::ModifyAccountRelationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds or deletes permissions for an account linking relationship.
+       * @summary Adds or deletes account linking permissions.
        *
        * @param request ModifyAccountRelationRequest
        * @return ModifyAccountRelationResponse
@@ -1082,7 +1090,7 @@ namespace BssOpenApi20171214
       Models::QueryBillToOSSSubscriptionResponse queryBillToOSSSubscription();
 
       /**
-       * @summary Queries user voucher information.
+       * @summary Queries the cash coupon information for a user.
        *
        * @param request QueryCashCouponsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1091,7 +1099,7 @@ namespace BssOpenApi20171214
       Models::QueryCashCouponsResponse queryCashCouponsWithOptions(const Models::QueryCashCouponsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries user voucher information.
+       * @summary Queries the cash coupon information for a user.
        *
        * @param request QueryCashCouponsRequest
        * @return QueryCashCouponsResponse
@@ -1211,7 +1219,7 @@ namespace BssOpenApi20171214
       Models::QueryEvaluateListResponse queryEvaluateList(const Models::QueryEvaluateListRequest &request);
 
       /**
-       * @summary Queries the enterprise financial account information of an account that has primary-subsidiary relationship permissions.
+       * @summary Queries the enterprise finance account information for accounts with master-member relationship permissions.
        *
        * @param request QueryFinancialAccountInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1220,7 +1228,7 @@ namespace BssOpenApi20171214
       Models::QueryFinancialAccountInfoResponse queryFinancialAccountInfoWithOptions(const Models::QueryFinancialAccountInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the enterprise financial account information of an account that has primary-subsidiary relationship permissions.
+       * @summary Queries the enterprise finance account information for accounts with master-member relationship permissions.
        *
        * @param request QueryFinancialAccountInfoRequest
        * @return QueryFinancialAccountInfoResponse
@@ -1280,7 +1288,7 @@ namespace BssOpenApi20171214
       Models::QueryInstanceByTagResponse queryInstanceByTag(const Models::QueryInstanceByTagRequest &request);
 
       /**
-       * @summary This API is deprecated. Use the following APIs to retrieve the amortized cost: `DescribeInstanceAmortizedCostByAmortizationPeriod` - retrieves instance costs by amortization period; `DescribeProductAmortizedCostByAmortizationPeriod` - retrieves product costs by amortization period; `DescribeInstanceAmortizedCostByConsumePeriod` - retrieves instance costs by consume period; `DescribeProductAmortizedCostByConsumePeriod` - retrieves product costs by consume period.
+       * @summary This API is no longer updated. To obtain the corresponding allocated costs, use the following APIs: DescribeInstanceAmortizedCostByAmortizationPeriod to query the monthly amortized cost of instances by amortization period, DescribeProductAmortizedCostByAmortizationPeriod to query the monthly amortized cost of products by amortization period, DescribeInstanceAmortizedCostByConsumePeriod to query the monthly amortized cost of instances by billing cycle, and DescribeProductAmortizedCostByConsumePeriod to query the monthly amortized cost of products by billing cycle.
        *
        * @param request QueryInstanceGaapCostRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1289,7 +1297,7 @@ namespace BssOpenApi20171214
       Models::QueryInstanceGaapCostResponse queryInstanceGaapCostWithOptions(const Models::QueryInstanceGaapCostRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary This API is deprecated. Use the following APIs to retrieve the amortized cost: `DescribeInstanceAmortizedCostByAmortizationPeriod` - retrieves instance costs by amortization period; `DescribeProductAmortizedCostByAmortizationPeriod` - retrieves product costs by amortization period; `DescribeInstanceAmortizedCostByConsumePeriod` - retrieves instance costs by consume period; `DescribeProductAmortizedCostByConsumePeriod` - retrieves product costs by consume period.
+       * @summary This API is no longer updated. To obtain the corresponding allocated costs, use the following APIs: DescribeInstanceAmortizedCostByAmortizationPeriod to query the monthly amortized cost of instances by amortization period, DescribeProductAmortizedCostByAmortizationPeriod to query the monthly amortized cost of products by amortization period, DescribeInstanceAmortizedCostByConsumePeriod to query the monthly amortized cost of instances by billing cycle, and DescribeProductAmortizedCostByConsumePeriod to query the monthly amortized cost of products by billing cycle.
        *
        * @param request QueryInstanceGaapCostRequest
        * @return QueryInstanceGaapCostResponse
@@ -1314,7 +1322,7 @@ namespace BssOpenApi20171214
       Models::QueryInvoicingCustomerListResponse queryInvoicingCustomerList(const Models::QueryInvoicingCustomerListRequest &request);
 
       /**
-       * @summary Queries the orders of users or distribution customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.
+       * @summary Queries the orders of users or reseller customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.
        *
        * @param request QueryOrdersRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1323,7 +1331,7 @@ namespace BssOpenApi20171214
       Models::QueryOrdersResponse queryOrdersWithOptions(const Models::QueryOrdersRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the orders of users or distribution customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.
+       * @summary Queries the orders of users or reseller customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.
        *
        * @param request QueryOrdersRequest
        * @return QueryOrdersResponse
@@ -1331,7 +1339,7 @@ namespace BssOpenApi20171214
       Models::QueryOrdersResponse queryOrders(const Models::QueryOrdersRequest &request);
 
       /**
-       * @summary Queries the permissions for a master-member relationship based on the relationship ID.
+       * @summary Queries the permissions of a master-member relationship based on the relationship ID.
        *
        * @param request QueryPermissionListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1340,7 +1348,7 @@ namespace BssOpenApi20171214
       Models::QueryPermissionListResponse queryPermissionListWithOptions(const Models::QueryPermissionListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the permissions for a master-member relationship based on the relationship ID.
+       * @summary Queries the permissions of a master-member relationship based on the relationship ID.
        *
        * @param request QueryPermissionListRequest
        * @return QueryPermissionListResponse
@@ -1420,7 +1428,7 @@ namespace BssOpenApi20171214
       Models::QueryRIUtilizationDetailResponse queryRIUtilizationDetail(const Models::QueryRIUtilizationDetailRequest &request);
 
       /**
-       * @summary Queries the redemption ticket information of a user.
+       * @summary Queries the redemption voucher information of a user.
        *
        * @param request QueryRedeemRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1429,7 +1437,7 @@ namespace BssOpenApi20171214
       Models::QueryRedeemResponse queryRedeemWithOptions(const Models::QueryRedeemRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the redemption ticket information of a user.
+       * @summary Queries the redemption voucher information of a user.
        *
        * @param request QueryRedeemRequest
        * @return QueryRedeemResponse
@@ -1437,7 +1445,7 @@ namespace BssOpenApi20171214
       Models::QueryRedeemResponse queryRedeem(const Models::QueryRedeemRequest &request);
 
       /**
-       * @summary Queries the list of member accounts relationships for accounts with master-member relationship permissions.
+       * @summary Queries the member accounts relationship list for accounts that have master-member relationship permissions.
        *
        * @param request QueryRelationListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1446,7 +1454,7 @@ namespace BssOpenApi20171214
       Models::QueryRelationListResponse queryRelationListWithOptions(const Models::QueryRelationListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of member accounts relationships for accounts with master-member relationship permissions.
+       * @summary Queries the member accounts relationship list for accounts that have master-member relationship permissions.
        *
        * @param request QueryRelationListRequest
        * @return QueryRelationListResponse
@@ -1454,7 +1462,7 @@ namespace BssOpenApi20171214
       Models::QueryRelationListResponse queryRelationList(const Models::QueryRelationListRequest &request);
 
       /**
-       * @summary Queries the current available quota balance for a user in a consolidated billing scenario where a consumption quota is set.
+       * @summary Queries the current available quota balance for a user whose consumption quota is configured in a consolidated billing scenario.
        *
        * @param request QueryResellerAvailableQuotaRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1463,7 +1471,7 @@ namespace BssOpenApi20171214
       Models::QueryResellerAvailableQuotaResponse queryResellerAvailableQuotaWithOptions(const Models::QueryResellerAvailableQuotaRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the current available quota balance for a user in a consolidated billing scenario where a consumption quota is set.
+       * @summary Queries the current available quota balance for a user whose consumption quota is configured in a consolidated billing scenario.
        *
        * @param request QueryResellerAvailableQuotaRequest
        * @return QueryResellerAvailableQuotaResponse
@@ -1492,7 +1500,7 @@ namespace BssOpenApi20171214
       Models::QueryResellerUserAlarmThresholdResponse queryResellerUserAlarmThreshold(const Models::QueryResellerUserAlarmThresholdRequest &request);
 
       /**
-       * @summary Queries the instances of a resource plan for a user. Only valid resource plans can be queried.
+       * @summary Queries the instances of a resource plan for a user. Only valid resource plans are supported.
        *
        * @param request QueryResourcePackageInstancesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1501,7 +1509,7 @@ namespace BssOpenApi20171214
       Models::QueryResourcePackageInstancesResponse queryResourcePackageInstancesWithOptions(const Models::QueryResourcePackageInstancesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the instances of a resource plan for a user. Only valid resource plans can be queried.
+       * @summary Queries the instances of a resource plan for a user. Only valid resource plans are supported.
        *
        * @param request QueryResourcePackageInstancesRequest
        * @return QueryResourcePackageInstancesResponse
@@ -1679,7 +1687,7 @@ namespace BssOpenApi20171214
       /**
        * @summary Releases expired and stopped subscription instances.
        *
-       * @description Releases **upfront** instances that have **expired and stopped**. After an instance expires and stops, you can use this operation to release it in advance instead of waiting for the automatic release by the system after the retention period. **The release operation is irreversible. Before you invoke this operation, confirm that you no longer need the instance data or underlying resources.**
+       * @description Releases **expired and stopped** **upfront** instances. After an instance expires and is stopped, you can use this operation to release it in advance instead of waiting for the system\\"s automatic release after the retention period. **The release operation is irrevocable. Before you invoke this operation, confirm that the instance data and underlying resources are no longer needed.**
        *
        * @param request ReleaseExpiredPrepaidInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1690,7 +1698,7 @@ namespace BssOpenApi20171214
       /**
        * @summary Releases expired and stopped subscription instances.
        *
-       * @description Releases **upfront** instances that have **expired and stopped**. After an instance expires and stops, you can use this operation to release it in advance instead of waiting for the automatic release by the system after the retention period. **The release operation is irreversible. Before you invoke this operation, confirm that you no longer need the instance data or underlying resources.**
+       * @description Releases **expired and stopped** **upfront** instances. After an instance expires and is stopped, you can use this operation to release it in advance instead of waiting for the system\\"s automatic release after the retention period. **The release operation is irrevocable. Before you invoke this operation, confirm that the instance data and underlying resources are no longer needed.**
        *
        * @param request ReleaseExpiredPrepaidInstanceRequest
        * @return ReleaseExpiredPrepaidInstanceResponse
@@ -1719,7 +1727,7 @@ namespace BssOpenApi20171214
       Models::ReleaseInstanceResponse releaseInstance(const Models::ReleaseInstanceRequest &request);
 
       /**
-       * @summary Disassociates a RAM user from an Alibaba Cloud account.
+       * @summary Dissociates a linked account from a main account.
        *
        * @param request RelieveAccountRelationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1728,7 +1736,7 @@ namespace BssOpenApi20171214
       Models::RelieveAccountRelationResponse relieveAccountRelationWithOptions(const Models::RelieveAccountRelationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Disassociates a RAM user from an Alibaba Cloud account.
+       * @summary Dissociates a linked account from a main account.
        *
        * @param request RelieveAccountRelationRequest
        * @return RelieveAccountRelationResponse
@@ -1753,7 +1761,7 @@ namespace BssOpenApi20171214
       Models::RenewChangeInstanceResponse renewChangeInstance(const Models::RenewChangeInstanceRequest &request);
 
       /**
-       * @summary Renews a specified instance. This operation does not support renewing ECS, RDS, or Redis instances. To renew these instances, call the dedicated renewal API of the corresponding service.
+       * @summary Renews the specified instance. This operation does not support renewing ECS, ApsaraDB RDS, or Redis instances. To renew instances of these services, use the dedicated renewal APIs for the corresponding products.
        *
        * @param request RenewInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1762,7 +1770,7 @@ namespace BssOpenApi20171214
       Models::RenewInstanceResponse renewInstanceWithOptions(const Models::RenewInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Renews a specified instance. This operation does not support renewing ECS, RDS, or Redis instances. To renew these instances, call the dedicated renewal API of the corresponding service.
+       * @summary Renews the specified instance. This operation does not support renewing ECS, ApsaraDB RDS, or Redis instances. To renew instances of these services, use the dedicated renewal APIs for the corresponding products.
        *
        * @param request RenewInstanceRequest
        * @return RenewInstanceResponse
@@ -1770,7 +1778,7 @@ namespace BssOpenApi20171214
       Models::RenewInstanceResponse renewInstance(const Models::RenewInstanceRequest &request);
 
       /**
-       * @summary Renews a specified resource plan instance.
+       * @summary Renews a resource plan instance.
        *
        * @param request RenewResourcePackageRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1779,7 +1787,7 @@ namespace BssOpenApi20171214
       Models::RenewResourcePackageResponse renewResourcePackageWithOptions(const Models::RenewResourcePackageRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Renews a specified resource plan instance.
+       * @summary Renews a resource plan instance.
        *
        * @param request RenewResourcePackageRequest
        * @return RenewResourcePackageResponse
@@ -1821,9 +1829,9 @@ namespace BssOpenApi20171214
       Models::SetRenewalResponse setRenewal(const Models::SetRenewalRequest &request);
 
       /**
-       * @summary Configures low-balance alert rules for quotas.
+       * @summary Sets the low-balance alert rule for quotas.
        *
-       * @description Configures low-balance alert rules for quotas.
+       * @description Sets the low-balance alert rule for quotas.
        *
        * @param request SetResellerUserAlarmThresholdRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1832,9 +1840,9 @@ namespace BssOpenApi20171214
       Models::SetResellerUserAlarmThresholdResponse setResellerUserAlarmThresholdWithOptions(const Models::SetResellerUserAlarmThresholdRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Configures low-balance alert rules for quotas.
+       * @summary Sets the low-balance alert rule for quotas.
        *
-       * @description Configures low-balance alert rules for quotas.
+       * @description Sets the low-balance alert rule for quotas.
        *
        * @param request SetResellerUserAlarmThresholdRequest
        * @return SetResellerUserAlarmThresholdResponse
@@ -1842,7 +1850,9 @@ namespace BssOpenApi20171214
       Models::SetResellerUserAlarmThresholdResponse setResellerUserAlarmThreshold(const Models::SetResellerUserAlarmThresholdRequest &request);
 
       /**
-       * @summary Modify the quota ledger and consumption ledger.
+       * @summary Creates user quota ledgers and quota consumption ledgers.
+       *
+       * @description Sets the quota limit for a user quota ledger.
        *
        * @param request SetResellerUserQuotaRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1851,7 +1861,9 @@ namespace BssOpenApi20171214
       Models::SetResellerUserQuotaResponse setResellerUserQuotaWithOptions(const Models::SetResellerUserQuotaRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modify the quota ledger and consumption ledger.
+       * @summary Creates user quota ledgers and quota consumption ledgers.
+       *
+       * @description Sets the quota limit for a user quota ledger.
        *
        * @param request SetResellerUserQuotaRequest
        * @return SetResellerUserQuotaResponse
@@ -1861,7 +1873,7 @@ namespace BssOpenApi20171214
       /**
        * @summary Enables or disables the SQL audit feature for users.
        *
-       * @description Sets the status of a reseller\\"s user account, such as frozen or hosted.
+       * @description Sets the trusteeship and freeze status based on the specified parameters.
        *
        * @param request SetResellerUserStatusRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1872,7 +1884,7 @@ namespace BssOpenApi20171214
       /**
        * @summary Enables or disables the SQL audit feature for users.
        *
-       * @description Sets the status of a reseller\\"s user account, such as frozen or hosted.
+       * @description Sets the trusteeship and freeze status based on the specified parameters.
        *
        * @param request SetResellerUserStatusRequest
        * @return SetResellerUserStatusResponse
@@ -2039,7 +2051,7 @@ namespace BssOpenApi20171214
       Models::UntagResourcesResponse untagResources(const Models::UntagResourcesRequest &request);
 
       /**
-       * @summary Upgrades a resource plan.
+       * @summary Upgrades an instance of a resource plan. If the resource plan has already been upgraded in the current cycle, it cannot be upgraded again until the next cycle takes effect.
        *
        * @param request UpgradeResourcePackageRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2048,7 +2060,7 @@ namespace BssOpenApi20171214
       Models::UpgradeResourcePackageResponse upgradeResourcePackageWithOptions(const Models::UpgradeResourcePackageRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Upgrades a resource plan.
+       * @summary Upgrades an instance of a resource plan. If the resource plan has already been upgraded in the current cycle, it cannot be upgraded again until the next cycle takes effect.
        *
        * @param request UpgradeResourcePackageRequest
        * @return UpgradeResourcePackageResponse

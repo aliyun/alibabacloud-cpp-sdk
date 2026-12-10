@@ -221,13 +221,13 @@ namespace Models
 
 
       protected:
-        // The payable amount for the order, in cents.
+        // The payable amount for this order. Unit: cents.
         shared_ptr<string> orderDownPaymentFee_ {};
-        // The payable amount in the settlement currency for the order, in cents.
+        // The payable amount in the settlement currency for this order. Unit: cents.
         shared_ptr<string> orderDownPaymentSettleFee_ {};
-        // The total payable amount for the order, including the prepayment and installment parts, in cents.
+        // The total payable amount for the order, including the prepayment and installment parts. Unit: cents.
         shared_ptr<string> orderTotalFee_ {};
-        // The total payable amount in the settlement currency for the order, including the prepayment and installment parts, in cents.
+        // The total payable amount in the settlement currency for the order, including the prepayment and installment parts. Unit: cents.
         shared_ptr<string> orderTotalSettleFee_ {};
         // The fixed-fee installment type. Valid values:
         // - PAYMENT_NORMAL: non-fixed-fee installment products.
@@ -416,7 +416,7 @@ namespace Models
       shared_ptr<Data::ModuleDetails> moduleDetails_ {};
       // The original price.
       shared_ptr<float> originalPrice_ {};
-      // The parameters for fixed-fee installments.
+      // The fixed-fee installment parameters.
       shared_ptr<Data::PaymentScheme> paymentScheme_ {};
       shared_ptr<Data::PromotionDetails> promotionDetails_ {};
       // The quantity.

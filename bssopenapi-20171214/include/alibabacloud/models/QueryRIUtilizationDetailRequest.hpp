@@ -105,25 +105,25 @@ namespace Models
   protected:
     // The ID of the deducted instance. If this parameter is left empty, the details of all instances are returned.
     shared_ptr<string> deductedInstanceId_ {};
-    // The end time. Specify the time in the YYYY-MM-DD HH:mm:ss format.
+    // The end time. Format: YYYY-MM-dd HH:mm:ss.
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
-    // The instance type of the reserved instance.
+    // The instance type corresponding to the reserved instance.
     shared_ptr<string> instanceSpec_ {};
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNum_ {};
     // The number of entries per page. Default value: 20. Maximum value: 300.
     shared_ptr<int32_t> pageSize_ {};
     // Valid values:
-    // - ecsRi: ECS reserved instances. This is the default value.
-    // - scu_bag: storage capacity units (SCUs).
+    // - ecsRi (default): ECS reserved instances.
+    // - scu_bag: storage capacity units.
     // 
     // This parameter is required.
     shared_ptr<string> RICommodityCode_ {};
-    // The instance ID of the reserved instance for the filtered query. If this parameter is left empty, the details of all used reserved instances are returned.
+    // The reserved instance ID for the filtered query. If this parameter is left empty, the details of all used reserved instances are returned.
     shared_ptr<string> RIInstanceId_ {};
-    // The start time. Specify the time in the YYYY-MM-DD HH:mm:ss format.
+    // The start time. Format: YYYY-MM-dd HH:mm:ss.
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};

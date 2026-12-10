@@ -59,11 +59,11 @@ namespace Models
   protected:
     // Specifies whether the card package is effective. Valid values:
     // - true: Effective.
-    // - false: Ineffective.
+    // - false: Not effective.
     shared_ptr<bool> effectiveOrNot_ {};
-    // The end time of card package expiration. Format: yyyy-MM-dd HH:mm:ss.
+    // The end time of the card package expiration range. Format: yyyy-MM-dd HH:mm:ss.
     shared_ptr<string> expiryTimeEnd_ {};
-    // The start time of card package expiration. Format: yyyy-MM-dd.
+    // The start time of the card package expiration range. Format: yyyy-MM-dd.
     shared_ptr<string> expiryTimeStart_ {};
   };
 

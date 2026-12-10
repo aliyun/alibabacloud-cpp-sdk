@@ -109,15 +109,15 @@ namespace Models
 
 
   protected:
-    // The status code.
+    // The business status code.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<ModifyAccountRelationResponseBody::Data> data_ {};
     // The returned message.
     shared_ptr<string> message_ {};
-    // The unique ID of the request.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

@@ -112,29 +112,18 @@ namespace Models
 
     protected:
       // The account type. Valid values:
-      // 
-      // - 1: enterprise account.
-      // - 0: individual account.
+      // - 1: Enterprise.
+      // - 0: Individual.
       shared_ptr<string> accountType_ {};
-      // The business type of the end user.
-      // 
-      // Valid values:
-      // 
-      // 1. Freeze: The user is in a frozen state.
-      // 
-      // 2. Thaw: The user is in a thawed state.
-      // 
-      // 3. Trusteeship: The user is in a trusteeship state.
-      // 
-      // 4. TrusteeshipCancel: The user is in a non-trusteeship state.
+      // The business type of the end user. Valid values:
+      // - Freeze: The user is frozen.
+      // - Thaw: The user is unfrozen.
+      // - Trusteeship: The user is hosted.
+      // - TrusteeshipCancel: The user is not hosted.
       shared_ptr<string> creditLimitStatus_ {};
-      // The hosting status. This parameter is provided by the credit control system and indicates whether the instance is managed by Alibaba Cloud. If the instance is managed, Alibaba Cloud handles resource suspension/resumption due to overdue payments.
-      // 
-      // Valid values:
-      // 
-      // 1. FREEZE: The user\\"s business is frozen.
-      // 
-      // 2. TRUSTEESHIP: The user\\"s business is under trusteeship.
+      // The hosting status. This status is provided by the credit control system and indicates whether the instance is managed by Alibaba Cloud. If the instance is hosted, Alibaba Cloud is responsible for stopping the instance due to overdue payment. Valid values:
+      // - FREEZE: The user\"s service is frozen.
+      // - TRUSTEESHIP: The user\"s service is hosted.
       shared_ptr<string> hostingStatus_ {};
       // The real-name verification status.
       shared_ptr<bool> isCertified_ {};
@@ -192,7 +181,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. A value of true indicates that the call was completed. A value of false indicates that an error occurred.
+    // Indicates whether the request was successful. A value of true indicates that the request was successful. A value of false indicates that an error occurred.
     shared_ptr<bool> success_ {};
   };
 

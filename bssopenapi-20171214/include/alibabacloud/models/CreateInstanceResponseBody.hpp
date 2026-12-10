@@ -75,9 +75,9 @@ namespace Models
 
 
     protected:
-      // The instance ID associated with the order.
+      // The instance ID that corresponds to the order.
       shared_ptr<string> instanceId_ {};
-      // The ID of the order that was created.
+      // The ID of the created order.
       shared_ptr<string> orderId_ {};
     };
 
@@ -123,13 +123,13 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // The response data.
+    // The returned information.
     shared_ptr<CreateInstanceResponseBody::Data> data_ {};
     // The error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

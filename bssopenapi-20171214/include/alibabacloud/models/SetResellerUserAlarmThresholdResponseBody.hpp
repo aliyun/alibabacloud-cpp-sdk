@@ -83,7 +83,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. A value of true indicates that the call was completed. A value of false indicates that an error occurred.
+    // Indicates whether the call was successful. A value of true indicates that the call succeeded. A value of false indicates that an error occurred.
     shared_ptr<bool> success_ {};
   };
 

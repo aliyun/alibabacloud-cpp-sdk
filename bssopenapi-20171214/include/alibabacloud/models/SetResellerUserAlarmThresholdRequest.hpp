@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The list of user alert rules for this alert type. If this parameter is not specified, no alert threshold is set.
+    // The list of user alert rules for this alert type. If you do not specify this parameter, no alert threshold is set.
     shared_ptr<string> alarmThresholds_ {};
     // The alert type. Valid value: quota_low_balance, which indicates a low-balance alert for quotas.
     // 

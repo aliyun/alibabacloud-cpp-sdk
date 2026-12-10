@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The quota of a quota ledger. Unit: CNY.
+    // The amount. Unit: yuan.
     // 
     // This parameter is required.
     shared_ptr<string> amount_ {};
-    // You do not need to set the parameter.
+    // The currency type.
     shared_ptr<string> currency_ {};
-    // The ID of the business.
+    // The business ID.
     shared_ptr<string> outBizId_ {};
     // This parameter is required.
     shared_ptr<int64_t> ownerId_ {};

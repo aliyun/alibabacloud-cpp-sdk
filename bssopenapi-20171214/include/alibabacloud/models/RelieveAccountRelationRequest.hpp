@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The UID of the RAM user. You must specify either the RelationId parameter, or the ParentUserId, ChildUserId, and RelationType parameters.
+    // The Alibaba Cloud UID of the linked account. You must specify either the combination of parentUserId, childUserId, and RelationType, or relationId.
     shared_ptr<int64_t> childUserId_ {};
-    // The UID of the Alibaba Cloud account. You must specify either the RelationId parameter, or the ParentUserId, ChildUserId, and RelationType parameters.
+    // The Alibaba Cloud UID of the main account. You must specify either the combination of parentUserId, childUserId, and RelationType, or relationId.
     shared_ptr<int64_t> parentUserId_ {};
-    // The ID of the account association. You must specify either the RelationId parameter, or the ParentUserId, ChildUserId, and RelationType parameters.
+    // The account association ID. You must specify either the combination of parentUserId, childUserId, and RelationType, or relationId.
     shared_ptr<int64_t> relationId_ {};
-    // The relationship type. Only enterprise_group is supported.
+    // The relationship type. Currently, only enterprise_group is supported.
     shared_ptr<string> relationType_ {};
-    // The unique ID of the request. This ID is used to troubleshoot issues.
+    // The unique identifier of the request, which is used to trace and troubleshoot issues.
     // 
     // This parameter is required.
     shared_ptr<string> requestId_ {};

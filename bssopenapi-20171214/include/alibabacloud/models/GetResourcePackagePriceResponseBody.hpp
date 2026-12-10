@@ -182,7 +182,7 @@ namespace Models
     protected:
       // The currency.
       shared_ptr<string> currency_ {};
-      // The discount price. Unit: CNY.
+      // The discount amount. Unit: CNY.
       shared_ptr<float> discountPrice_ {};
       // The original price. Unit: CNY.
       shared_ptr<float> originalPrice_ {};
@@ -239,7 +239,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful.
+    // Indicates whether the request was successful.
     shared_ptr<bool> success_ {};
   };
 

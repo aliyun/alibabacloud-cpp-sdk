@@ -66,25 +66,25 @@ namespace Models
 
 
   protected:
-    // The type of business operation. Valid values:
-    // FREEZE: Freeze operations.
-    // TRUSTEESHIP: Hosting operations.
+    // The business type. Valid values:
+    // - FREEZE: User freeze.
+    // - TRUSTEESHIP: User trusteeship.
     // 
     // This parameter is required.
     shared_ptr<string> businessType_ {};
     // This parameter is required.
     shared_ptr<string> ownerId_ {};
-    // The status to set for the user account. Valid values:
-    // Freeze: The user account is frozen.
-    // Thaw: The user account is restored.
-    // Trusteeship: The user account is hosted.
-    // TrusteeshipCancel: The user account is not hosted.
+    // The user status to set. Valid values:
+    // - Freeze: The frozen status.
+    // - Thaw: The unfrozen status.
+    // - Trusteeship: The trusteeship status.
+    // - TrusteeshipCancel: The non-trusteeship status.
     // 
     // This parameter is required.
     shared_ptr<string> status_ {};
-    // The stopping mode. Valid values:
-    // 0: Normal shutdown.
-    // 1: Immediate shutdown.
+    // The shutdown mode. Valid values:
+    // - 0: Normal shutdown.
+    // - 1: Immediate shutdown.
     shared_ptr<string> stopMode_ {};
   };
 

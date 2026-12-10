@@ -112,11 +112,11 @@ namespace Models
 
 
   protected:
-    // The attributes of the new account. To view the attributes, click Account Attributes in the top menu bar of the console to go to the **Security Settings** page.
+    // The attribute of the new account. To view the attribute, click Account Attribute in the top menu bar of the console to go to the **Security Settings** page.
     shared_ptr<string> accountAttr_ {};
-    // The name of the city in English.
+    // The city name in English.
     shared_ptr<string> cityName_ {};
-    // The name of the enterprise. The name must be the same as the enterprise name associated with the unified social credit code.
+    // The enterprise name, which corresponds to the unified social credit code.
     shared_ptr<string> enterpriseName_ {};
     // The name of the first-level category.
     shared_ptr<string> firstName_ {};
@@ -132,7 +132,7 @@ namespace Models
     shared_ptr<string> nationCode_ {};
     // The postal code.
     shared_ptr<string> postcode_ {};
-    // The name of the province. This parameter is optional.
+    // The province name. This parameter is optional.
     shared_ptr<string> provinceName_ {};
   };
 

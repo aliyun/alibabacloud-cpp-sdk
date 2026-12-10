@@ -118,9 +118,9 @@ namespace Models
       // The credit limit.
       shared_ptr<string> creditAmount_ {};
       // The currency. Valid values:
-      // - CNY: Chinese yuan
-      // - USD: US dollar
-      // - JPY: Japanese yen
+      // - CNY: Chinese yuan.
+      // - USD: US dollar.
+      // - JPY: Japanese yen.
       shared_ptr<string> currency_ {};
       // The MYbank credit limit.
       shared_ptr<string> mybankCreditAmount_ {};

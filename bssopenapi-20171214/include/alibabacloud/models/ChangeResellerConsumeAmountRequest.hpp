@@ -105,7 +105,7 @@ namespace Models
   protected:
     // The adjustment direction of the consumption amount. Valid values:
     // - increase: Increases the consumption amount.
-    // - decrease: Decreases the consumption amount for user top-ups.
+    // - decrease: Decreases the recharge amount.
     // This parameter is required.
     // 
     // This parameter is required.
@@ -122,9 +122,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> currency_ {};
-    // The extended message fields.
+    // The message extension fields.
     shared_ptr<string> extendMap_ {};
-    // The external business primary key ID used for idempotence verification.
+    // The external business primary key ID, used for idempotence verification.
     // 
     // This parameter is required.
     shared_ptr<string> outBizId_ {};

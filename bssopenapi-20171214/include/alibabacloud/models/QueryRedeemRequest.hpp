@@ -75,9 +75,9 @@ namespace Models
 
 
   protected:
-    // Specifies whether the redemption ticket is effective. Valid values:
+    // Specifies whether the redemption voucher is effective. Valid values:
     // - true: Effective.
-    // - false: Not effective.
+    // - false: Ineffective.
     // 
     // Default value: false.
     shared_ptr<bool> effectiveOrNot_ {};
@@ -87,7 +87,7 @@ namespace Models
     shared_ptr<string> expiryTimeStart_ {};
     // The page number.
     shared_ptr<int32_t> pageNum_ {};
-    // The number of entries per page. The value cannot exceed 300.
+    // The number of entries per page. The maximum number of entries per page is 300.
     shared_ptr<int32_t> pageSize_ {};
   };
 

@@ -117,7 +117,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call is successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

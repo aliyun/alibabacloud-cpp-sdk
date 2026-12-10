@@ -111,13 +111,13 @@ namespace Models
 
 
     protected:
-      // The enterprise financial account type. Valid values:
-      // - MASTER: primary account.
-      // - MEMBER: member accounts.
+      // The type of the enterprise finance account. Valid values:
+      // - MASTER: The main account.
+      // - MEMBER: The member accounts.
       shared_ptr<string> accountType_ {};
-      // Indicates whether the account is an enterprise financial account. Valid values:
-      // - true: The account is an enterprise financial account.
-      // - false: The account is not an enterprise financial account.
+      // Indicates whether the account is an enterprise finance account. Valid values:
+      // - true: Yes.
+      // - false: No.
       shared_ptr<bool> isFinancialAccount_ {};
       // The ID of the group to which the member accounts belong.
       shared_ptr<int64_t> memberGroupId_ {};
@@ -171,13 +171,13 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // The data message body.
+    // The data payload.
     shared_ptr<QueryFinancialAccountInfoResponseBody::Data> data_ {};
-    // The message description.
+    // The message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

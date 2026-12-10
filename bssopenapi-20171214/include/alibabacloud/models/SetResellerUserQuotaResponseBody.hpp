@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The error code returned if the call failed. For more information, see the "Error codes" section of this topic.
+    // The error code returned when the call fails. For more information, see Error codes.
     shared_ptr<string> code_ {};
-    // Indicates whether the request is successful.
+    // Indicates whether the call is successful.
     shared_ptr<bool> data_ {};
-    // The message returned.
+    // The additional information about the call result.
     shared_ptr<string> message_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call is successful. A value of true indicates that the call is successful. A value of false indicates that the call failed.
+    // A value of true indicates that the call is completed. A value of false indicates that an error occurred.
     shared_ptr<bool> success_ {};
   };
 

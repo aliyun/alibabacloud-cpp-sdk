@@ -127,13 +127,13 @@ namespace Models
 
 
       protected:
-        // The time when the permission expires. If this parameter is empty, the permission is still valid. The time is in UTC and follows the ISO 8601 standard. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2016-05-23T12:00:00Z is 20:00:00 on May 23, 2016 in UTC+8.
+        // The expiration time of the permission. An empty value indicates that the permission is currently active. The time follows the ISO 8601 standard format in UTC, such as 2016-05-23T12:00:00Z (which is 20:00:00 on May 23, 2016 in UTC+8).
         shared_ptr<string> endTime_ {};
         // The permission code.
         shared_ptr<string> permissionCode_ {};
         // The permission name.
         shared_ptr<string> permissionName_ {};
-        // The time when the permission takes effect. The time is in UTC and follows the ISO 8601 standard. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2016-05-23T12:00:00Z is 20:00:00 on May 23, 2016 in UTC+8.
+        // The effective period of the permission. The time follows the ISO 8601 standard format in UTC, such as 2016-05-23T12:00:00Z (which is 20:00:00 on May 23, 2016 in UTC+8).
         shared_ptr<string> startTime_ {};
       };
 
@@ -199,21 +199,21 @@ namespace Models
 
 
     protected:
-      // The time when the relationship expires. If this parameter is empty, the relationship has not expired.
+      // The effective period of the relationship. An empty value indicates that the relationship has not expired and therefore has no expiration time.
       shared_ptr<string> endTime_ {};
-      // The ID of the Alibaba Cloud account.
+      // The ID of the master account.
       shared_ptr<int64_t> masterId_ {};
-      // The ID of the member account.
+      // The ID of the member accounts.
       shared_ptr<int64_t> memberId_ {};
-      // The list of permissions.
+      // The permission list.
       shared_ptr<vector<Data::PermissionList>> permissionList_ {};
-      // The type of the relationship. Valid values: FinancialManagement and FinancialTrusteeship.
+      // The relationship policy. Valid values: FinancialManagement (financial management) and FinancialTrusteeship (finance trusteeship).
       shared_ptr<string> relationType_ {};
-      // The time when the relationship was established. The time is in UTC and follows the ISO 8601 standard. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2016-05-23T12:00:00Z is 20:00:00 on May 23, 2016 in UTC+8.
+      // The time when the relationship was established. The time follows the ISO 8601 standard format in UTC, such as 2016-05-23T12:00:00Z (which is 20:00:00 on May 23, 2016 in UTC+8).
       shared_ptr<string> setupTime_ {};
-      // The time when the relationship takes effect. The time is in UTC and follows the ISO 8601 standard. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2016-05-23T12:00:00Z is 20:00:00 on May 23, 2016 in UTC+8.
+      // The effective period of the relationship. The time follows the ISO 8601 standard format in UTC, such as 2016-05-23T12:00:00Z (which is 20:00:00 on May 23, 2016 in UTC+8).
       shared_ptr<string> startTime_ {};
-      // The status of the relationship. The value is an enumeration member of RelationshipStatusEnum.
+      // The relationship status. The value is an enumeration value of RelationshipStatusEnum.
       shared_ptr<string> state_ {};
     };
 
@@ -259,13 +259,13 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // The data returned.
+    // The response body.
     shared_ptr<QueryPermissionListResponseBody::Data> data_ {};
-    // The message returned.
+    // The message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

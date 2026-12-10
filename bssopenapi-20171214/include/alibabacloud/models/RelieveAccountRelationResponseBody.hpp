@@ -65,7 +65,7 @@ namespace Models
 
 
     protected:
-      // The ID of the host.
+      // hostid
       shared_ptr<string> hostId_ {};
     };
 
@@ -115,7 +115,7 @@ namespace Models
     shared_ptr<RelieveAccountRelationResponseBody::Data> data_ {};
     // The returned message.
     shared_ptr<string> message_ {};
-    // The unique ID of the request.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful.
     shared_ptr<bool> success_ {};

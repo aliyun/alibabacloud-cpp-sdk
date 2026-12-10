@@ -121,23 +121,23 @@ namespace Models
 
 
   protected:
-    // The end time of the creation time range. By default, orders created within the last hour are queried. Specify the time in the ISO 8601 standard in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+    // The end of the time range during which orders were created. By default, orders created within the last hour are queried. Specify the time in the ISO 8601 standard in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.
     shared_ptr<string> createTimeEnd_ {};
-    // The start time of the creation time range. By default, orders created within the last hour are queried. Specify the time in the ISO 8601 standard in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+    // The start of the time range during which orders were created. By default, orders created within the last hour are queried. Specify the time in the ISO 8601 standard in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.
     shared_ptr<string> createTimeStart_ {};
     // The order type. Valid values:
-    // - New: new purchase
-    // - Renew: renewal
-    // - Upgrade: upgrade
-    // - TempUpgrade: temporary upgrade
-    // - Downgrade: downgrade
-    // - Refund: refund
-    // - Convert: billing method conversion
-    // - ResizeDisk: disk resizing
-    // - CompensatoryRenew: compensatory renewal
-    // - IncreaseUpgrade: bandwidth upgrade
-    // - Exchange: exchange
-    // - ChangeOperatingSystem: operating system replacement
+    // - New: new purchase.
+    // - Renew: renewal.
+    // - Upgrade: upgrade.
+    // - TempUpgrade: temporary upgrade.
+    // - Downgrade: downgrade.
+    // - Refund: refund.
+    // - Convert: billing method change.
+    // - ResizeDisk: disk resize.
+    // - CompensatoryRenew: compensatory renewal.
+    // - IncreaseUpgrade: bandwidth upgrade.
+    // - Exchange: exchange.
+    // - ChangeOperatingSystem: operating system change.
     shared_ptr<string> orderType_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The page number.
@@ -145,9 +145,9 @@ namespace Models
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
     // The payment status. For non-refund orders, valid values:
-    // - Unpaid: unpaid
-    // - Paid: paid
-    // - Cancelled: canceled
+    // - Unpaid: unpaid.
+    // - Paid: paid.
+    // - Cancelled: canceled.
     // 
     // > For refund orders, this parameter can be set to NULL.
     shared_ptr<string> paymentStatus_ {};
@@ -156,8 +156,8 @@ namespace Models
     // The product type.
     shared_ptr<string> productType_ {};
     // The subscription type. Valid values:
-    // - Subscription: subscription
-    // - PayAsYouGo: pay-as-you-go
+    // - Subscription: subscription.
+    // - PayAsYouGo: pay-as-you-go.
     shared_ptr<string> subscriptionType_ {};
   };
 

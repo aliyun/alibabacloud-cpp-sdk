@@ -247,11 +247,13 @@ namespace Models
     // The status code.
     shared_ptr<string> code_ {};
     shared_ptr<QueryCashCouponsResponseBody::Data> data_ {};
-    // The execution result message.
+    // The description of the execution result.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call is successful. Valid values: true (the call is successful) and false (the call fails).
+    // Indicates whether the call is successful. Valid values:
+    // - true: The call is successful.
+    // - false: The call failed.
     shared_ptr<bool> success_ {};
   };
 

@@ -79,9 +79,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> duration_ {};
-    // The effective period of the resource plan. If you do not specify this parameter, the resource plan takes effect immediately by default.
-    // 
-    // Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+    // The effective period of the resource plan. If you do not specify this parameter, it takes effect immediately by default. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
     shared_ptr<string> effectiveDate_ {};
     // The instance ID.
     // 
