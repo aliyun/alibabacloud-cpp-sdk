@@ -95,17 +95,17 @@ namespace Models
     shared_ptr<vector<string>> contactGroupList_ {};
     // Specifies whether to enable automatic installation of the CloudMonitor agent for the application group. CloudMonitor automatically installs the CloudMonitor agent on hosts in the application group. Valid values:
     // 
-    // - true: Enabled.
+    // - true: enabled.
     // 
-    // - false: Disabled. This is the default value.
+    // - false (default): disabled.
     shared_ptr<bool> enableInstallAgent_ {};
     // Specifies whether to enable automatic subscription to event notifications for the application group. When critical or warning events occur on resources in the application group, CloudMonitor sends alert notifications. Valid values:
     // 
-    // - true: Enabled.
+    // - true: enabled.
     // 
-    // - false: Disabled. This is the default value.
+    // - false (default): disabled.
     shared_ptr<bool> enableSubscribeEvent_ {};
-    // The ID of the region to which the resource group belongs.
+    // The region ID of the resource group.
     // 
     // For more information about how to obtain the region ID of a resource group, see [GetResourceGroup](https://help.aliyun.com/document_detail/158866.html).
     // 

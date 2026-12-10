@@ -76,7 +76,7 @@ namespace Models
 
   protected:
     // The status code.
-    // > 200 indicates success.
+    // > A status code of 200 indicates success.
     shared_ptr<string> code_ {};
     // The ID of the tag matching rule.
     shared_ptr<string> id_ {};
@@ -86,9 +86,9 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // Indicates whether the operation was successful. Valid values:
     // 
-    // - true: Successful.
+    // - true: The operation was successful.
     // 
-    // - false: Failed.
+    // - false: The operation failed.
     shared_ptr<bool> success_ {};
   };
 

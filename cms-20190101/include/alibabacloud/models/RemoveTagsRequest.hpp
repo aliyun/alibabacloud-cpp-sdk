@@ -73,13 +73,11 @@ namespace Models
 
     protected:
       // The tag key.
-      // 
       // > You must specify both the tag key (`Tag.N.Key`) and the tag value (`Tag.N.Value`).
       // 
       // This parameter is required.
       shared_ptr<string> key_ {};
       // The tag value.
-      // 
       // > You must specify both the tag key (`Tag.N.Key`) and the tag value (`Tag.N.Value`).
       // 
       // This parameter is required.
@@ -114,7 +112,7 @@ namespace Models
 
 
   protected:
-    // The ID of the application group.
+    // The IDs of the application groups.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> groupIds_ {};

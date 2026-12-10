@@ -84,20 +84,19 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> metricName_ {};
     shared_ptr<string> regionId_ {};
-    // The beginning of the time range to query.
+    // The start timestamp.
     // 
-    // Unit: milliseconds. Default value: 1 hour before the current time.
+    // Unit: milliseconds. Default value: the time one hour before the current time.
     shared_ptr<string> startTime_ {};
     // The ID of the site monitoring task.
     // 
-    // For information about how to obtain the ID of a site monitoring task, see [DescribeSiteMonitorList](https://help.aliyun.com/document_detail/115052.html).
+    // For more information about how to obtain the ID of a site monitoring task, see [DescribeSiteMonitorList](https://help.aliyun.com/document_detail/115052.html).
     // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};
     // The statistical period.
     // 
-    // 
-    // Unit: minutes. Default value: 1440 (1 day). Maximum value: 43200 (30 days).
+    // Unit: minutes. Default value: 1440, which indicates one day. Maximum value: 43200, which indicates 30 days.
     shared_ptr<string> timeRange_ {};
   };
 

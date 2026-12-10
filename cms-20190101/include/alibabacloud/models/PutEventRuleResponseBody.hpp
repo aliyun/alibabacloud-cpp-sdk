@@ -77,19 +77,19 @@ namespace Models
   protected:
     // The status code.
     // 
-    // >A value of 200 indicates success.
+    // > 200 indicates success.
     shared_ptr<string> code_ {};
-    // The number of rows affected when the event-triggered alert rule is created or modified.
+    // The number of affected rows returned when the event-triggered alert rule is created or modified.
     shared_ptr<string> data_ {};
     // The error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful. Valid values:
+    // Indicates whether the operation is successful. Valid values:
     // 
-    // - true: The operation was successful.
+    // - true: successful
     // 
-    // - false: The operation failed.
+    // - false: failed
     shared_ptr<bool> success_ {};
   };
 

@@ -196,9 +196,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation is successful. Valid values:
-    // - true: Successful.
-    // - false: Failed.
+    // Indicates whether the operation is successful. Valid values: - true: Successful. - false: Failed.
     shared_ptr<bool> success_ {};
     shared_ptr<DescribeUnhealthyHostAvailabilityResponseBody::UnhealthyList> unhealthyList_ {};
   };

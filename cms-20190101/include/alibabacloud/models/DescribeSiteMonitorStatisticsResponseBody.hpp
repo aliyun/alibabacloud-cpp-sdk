@@ -75,20 +75,20 @@ namespace Models
 
 
   protected:
-    // The HTTP status code.
-    // > The value 200 indicates that the call is successful.
+    // The status code.
+    // > A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The statistical result.
+    // The statistical results.
     shared_ptr<string> data_ {};
     // The returned message.
     shared_ptr<string> message_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call is successful. Valid values:
+    // Indicates whether the operation was successful. Valid values:
     // 
-    // - true: The call is successful.
+    // - true: The operation was successful.
     // 
-    // - false: The call failed.
+    // - false: The operation failed.
     shared_ptr<string> success_ {};
   };
 

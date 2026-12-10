@@ -66,19 +66,19 @@ namespace Models
 
 
   protected:
-    // The HTTP status code.
+    // The status code.
     // 
     // > A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The returned message. If the call is successful, this parameter is empty. If the call fails, the error message is returned.
+    // The returned message. If the call is successful, this parameter is left empty. If the call fails, the cause of the failure is returned.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation is successful. Valid values:
+    // Indicates whether the operation was successful. Valid values:
     // 
-    // - true: successful.
+    // - true: The operation was successful.
     // 
-    // - false: failed.
+    // - false: The operation failed.
     shared_ptr<bool> success_ {};
   };
 

@@ -23,7 +23,7 @@ namespace Cms20190101
       /**
        * @summary Attaches tags to a specified application group.
        *
-       * @description This topic provides an example of attaching a tag to the application group `7301****`. The tag key is `key1` and the tag value is `value1`.
+       * @description This topic provides an example to attach a tag to the application group `7301****`. The tag key is `key1` and the tag value is `value1`.
        *
        * @param request AddTagsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -34,7 +34,7 @@ namespace Cms20190101
       /**
        * @summary Attaches tags to a specified application group.
        *
-       * @description This topic provides an example of attaching a tag to the application group `7301****`. The tag key is `key1` and the tag value is `value1`.
+       * @description This topic provides an example to attach a tag to the application group `7301****`. The tag key is `key1` and the tag value is `value1`.
        *
        * @param request AddTagsRequest
        * @return AddTagsResponse
@@ -44,7 +44,7 @@ namespace Cms20190101
       /**
        * @summary Applies an alert template to an application group to generate alert rules.
        *
-       * @description This topic provides an example to show how to apply the alert template `700****` to the application group `123456`. The ID of the generated alert rule is `applyTemplate8ab74c6b-9f27-47ab-8841-de01dc08****`, and the name is `test123`.
+       * @description This topic provides an example of applying the alert template `700****` to the application group `123456`. The ID of the generated alert rule is `applyTemplate8ab74c6b-9f27-47ab-8841-de01dc08****`, and the name is `test123`.
        *
        * @param request ApplyMetricRuleTemplateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -55,7 +55,7 @@ namespace Cms20190101
       /**
        * @summary Applies an alert template to an application group to generate alert rules.
        *
-       * @description This topic provides an example to show how to apply the alert template `700****` to the application group `123456`. The ID of the generated alert rule is `applyTemplate8ab74c6b-9f27-47ab-8841-de01dc08****`, and the name is `test123`.
+       * @description This topic provides an example of applying the alert template `700****` to the application group `123456`. The ID of the generated alert rule is `applyTemplate8ab74c6b-9f27-47ab-8841-de01dc08****`, and the name is `test123`.
        *
        * @param request ApplyMetricRuleTemplateRequest
        * @return ApplyMetricRuleTemplateResponse
@@ -87,9 +87,9 @@ namespace Cms20190101
        * @summary Exports the monitoring data defined in the Cursor operation.
        *
        * @description ### Before you begin
-       * Make sure that you have called the [Cursor](https://help.aliyun.com/document_detail/2330730.html) operation to obtain the initial Cursor.
+       * Make sure that you have called the [Cursor](https://help.aliyun.com/document_detail/2330730.html) operation to obtain the initial `Cursor`.
        * ### Usage notes
-       * This topic provides an example on how to export the monitoring data of the cpu_idle metric for the acs_ecs_dashboard cloud service based on an initial Cursor. A maximum of 1,000 data records are returned each time.
+       * This topic provides an example on how to export the monitoring data of the `cpu_idle` metric for the `acs_ecs_dashboard` Alibaba Cloud service by using an initial `Cursor`. A maximum of 1,000 data records are returned each time.
        *
        * @param tmpReq BatchExportRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -101,9 +101,9 @@ namespace Cms20190101
        * @summary Exports the monitoring data defined in the Cursor operation.
        *
        * @description ### Before you begin
-       * Make sure that you have called the [Cursor](https://help.aliyun.com/document_detail/2330730.html) operation to obtain the initial Cursor.
+       * Make sure that you have called the [Cursor](https://help.aliyun.com/document_detail/2330730.html) operation to obtain the initial `Cursor`.
        * ### Usage notes
-       * This topic provides an example on how to export the monitoring data of the cpu_idle metric for the acs_ecs_dashboard cloud service based on an initial Cursor. A maximum of 1,000 data records are returned each time.
+       * This topic provides an example on how to export the monitoring data of the `cpu_idle` metric for the `acs_ecs_dashboard` Alibaba Cloud service by using an initial `Cursor`. A maximum of 1,000 data records are returned each time.
        *
        * @param request BatchExportRequest
        * @return BatchExportResponse
@@ -111,10 +111,10 @@ namespace Cms20190101
       Models::BatchExportResponse batchExport(const Models::BatchExportRequest &request);
 
       /**
-       * @summary Automatically creates an application group based on tags.
+       * @summary Invokes the CreateDynamicTagGroup operation to automatically create an application group based on tags.
        *
-       * @description This operation supports the following Alibaba Cloud services: Elastic Compute Service (ECS) cloud servers, ApsaraDB RDS, and Server Load Balancer (SLB).
-       * This topic provides an example of automatically creating an application group for resources attached with the `ecs_instance` tag key. The alert contact group for the application group is `ECS_Group`.
+       * @description This operation supports the following Alibaba Cloud services: Elastic Computing Service (ECS) servers, ApsaraDB RDS databases, and Server Load Balancer (SLB).
+       * This topic provides an example of automatically creating an application group for resources that are attached with the `ecs_instance` tag key. The alert contact group of the application group is `ECS_Group`.
        *
        * @param request CreateDynamicTagGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -123,10 +123,10 @@ namespace Cms20190101
       Models::CreateDynamicTagGroupResponse createDynamicTagGroupWithOptions(const Models::CreateDynamicTagGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Automatically creates an application group based on tags.
+       * @summary Invokes the CreateDynamicTagGroup operation to automatically create an application group based on tags.
        *
-       * @description This operation supports the following Alibaba Cloud services: Elastic Compute Service (ECS) cloud servers, ApsaraDB RDS, and Server Load Balancer (SLB).
-       * This topic provides an example of automatically creating an application group for resources attached with the `ecs_instance` tag key. The alert contact group for the application group is `ECS_Group`.
+       * @description This operation supports the following Alibaba Cloud services: Elastic Computing Service (ECS) servers, ApsaraDB RDS databases, and Server Load Balancer (SLB).
+       * This topic provides an example of automatically creating an application group for resources that are attached with the `ecs_instance` tag key. The alert contact group of the application group is `ECS_Group`.
        *
        * @param request CreateDynamicTagGroupRequest
        * @return CreateDynamicTagGroupResponse
@@ -155,7 +155,7 @@ namespace Cms20190101
       Models::CreateGroupMetricRulesResponse createGroupMetricRules(const Models::CreateGroupMetricRulesRequest &request);
 
       /**
-       * @summary Creates a group process monitoring task.
+       * @summary Creates a group process monitoring configuration.
        *
        * @param request CreateGroupMonitoringAgentProcessRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -164,7 +164,7 @@ namespace Cms20190101
       Models::CreateGroupMonitoringAgentProcessResponse createGroupMonitoringAgentProcessWithOptions(const Models::CreateGroupMonitoringAgentProcessRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a group process monitoring task.
+       * @summary Creates a group process monitoring configuration.
        *
        * @param request CreateGroupMonitoringAgentProcessRequest
        * @return CreateGroupMonitoringAgentProcessResponse
@@ -174,7 +174,7 @@ namespace Cms20190101
       /**
        * @summary Creates an availability monitoring task.
        *
-       * @description This topic provides an example of creating an availability monitoring task named task1 with the probe type set to HTTP in the application group 123456. Alert notifications are sent to you by email and DingTalk chatbot.
+       * @description This topic provides an example of creating an availability monitoring task named `task1` with the `HTTP` probe type in the application group `123456`. Alert notifications are sent to you by email and DingTalk chatbot.
        *
        * @param request CreateHostAvailabilityRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -185,7 +185,7 @@ namespace Cms20190101
       /**
        * @summary Creates an availability monitoring task.
        *
-       * @description This topic provides an example of creating an availability monitoring task named task1 with the probe type set to HTTP in the application group 123456. Alert notifications are sent to you by email and DingTalk chatbot.
+       * @description This topic provides an example of creating an availability monitoring task named `task1` with the `HTTP` probe type in the application group `123456`. Alert notifications are sent to you by email and DingTalk chatbot.
        *
        * @param request CreateHostAvailabilityRequest
        * @return CreateHostAvailabilityResponse
@@ -193,12 +193,12 @@ namespace Cms20190101
       Models::CreateHostAvailabilityResponse createHostAvailability(const Models::CreateHostAvailabilityRequest &request);
 
       /**
-       * @summary Creates a metric namespace.
+       * @summary Creates a metric repository.
        *
        * @description ## Before you begin
        * Make sure that you have activated Hybrid Cloud Monitoring. For more information, see [Activate Hybrid Cloud Monitoring](https://help.aliyun.com/document_detail/250773.html).
        * ## Usage notes
-       * This topic provides an example of creating a metric namespace named `aliyun` with a data storage duration of `cms.s1.3xlarge`. The response indicates that the metric namespace is created.
+       * This topic provides an example of creating a metric repository named `aliyun` with a data storage duration of `cms.s1.3xlarge`. The response indicates that the metric repository was created.
        *
        * @param request CreateHybridMonitorNamespaceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -207,12 +207,12 @@ namespace Cms20190101
       Models::CreateHybridMonitorNamespaceResponse createHybridMonitorNamespaceWithOptions(const Models::CreateHybridMonitorNamespaceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a metric namespace.
+       * @summary Creates a metric repository.
        *
        * @description ## Before you begin
        * Make sure that you have activated Hybrid Cloud Monitoring. For more information, see [Activate Hybrid Cloud Monitoring](https://help.aliyun.com/document_detail/250773.html).
        * ## Usage notes
-       * This topic provides an example of creating a metric namespace named `aliyun` with a data storage duration of `cms.s1.3xlarge`. The response indicates that the metric namespace is created.
+       * This topic provides an example of creating a metric repository named `aliyun` with a data storage duration of `cms.s1.3xlarge`. The response indicates that the metric repository was created.
        *
        * @param request CreateHybridMonitorNamespaceRequest
        * @return CreateHybridMonitorNamespaceResponse
@@ -225,7 +225,7 @@ namespace Cms20190101
        * @description ### Before you begin
        * Make sure that Simple Log Service is activated, and a project and a Logstore are created. For more information, see [Quick Start](https://help.aliyun.com/document_detail/54604.html).
        * ### Usage notes
-       * This topic provides an example of creating a Logstore group named `Logstore_test`. The region is `cn-hangzhou`, the project is `aliyun-project`, and the Logstore is `Logstore-ECS`. The response shows that the Logstore group is created.
+       * This topic provides an example of creating a Logstore group named `Logstore_test`. The region is `cn-hangzhou`, the project is `aliyun-project`, and the Logstore is `Logstore-ECS`. The response indicates that the Logstore group is created.
        *
        * @param request CreateHybridMonitorSLSGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -239,7 +239,7 @@ namespace Cms20190101
        * @description ### Before you begin
        * Make sure that Simple Log Service is activated, and a project and a Logstore are created. For more information, see [Quick Start](https://help.aliyun.com/document_detail/54604.html).
        * ### Usage notes
-       * This topic provides an example of creating a Logstore group named `Logstore_test`. The region is `cn-hangzhou`, the project is `aliyun-project`, and the Logstore is `Logstore-ECS`. The response shows that the Logstore group is created.
+       * This topic provides an example of creating a Logstore group named `Logstore_test`. The region is `cn-hangzhou`, the project is `aliyun-project`, and the Logstore is `Logstore-ECS`. The response indicates that the Logstore group is created.
        *
        * @param request CreateHybridMonitorSLSGroupRequest
        * @return CreateHybridMonitorSLSGroupResponse
@@ -247,13 +247,13 @@ namespace Cms20190101
       Models::CreateHybridMonitorSLSGroupResponse createHybridMonitorSLSGroup(const Models::CreateHybridMonitorSLSGroupRequest &request);
 
       /**
-       * @summary Creates a monitoring task for Alibaba Cloud services or Simple Log Service (SLS) logs.
+       * @summary Creates a metric import task for Alibaba Cloud services or Simple Log Service (SLS) logs.
        *
        * @description ## Request description
        * - Before you call this operation, make sure that Hybrid Cloud Monitoring is activated.
-       * - To create a metric for SLS logs, make sure that Simple Log Service is activated, and a project and a Logstore are created.
-       * - Some parameters are required based on the TaskType. For example, if TaskType is set to aliyun_fc, you must configure YARMConfig. If TaskType is set to aliyun_sls, you must configure parameters such as CollectInterval.
-       * - For cross-account operations, you can specify TargetUserId or TargetUserIdList to import resources of other members to Hybrid Cloud Monitoring.
+       * - If you want to create a metric for SLS logs, make sure that Simple Log Service is activated, and a project and a Logstore are created.
+       * - Some parameters are required based on the TaskType. For example, if TaskType is set to aliyun_fc, you must specify YARMConfig. If TaskType is set to aliyun_sls, you must specify parameters such as CollectInterval.
+       * - For cross-account operations, you can specify TargetUserId or TargetUserIdList to import the resources of other members to Hybrid Cloud Monitoring.
        *
        * @param request CreateHybridMonitorTaskRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -262,13 +262,13 @@ namespace Cms20190101
       Models::CreateHybridMonitorTaskResponse createHybridMonitorTaskWithOptions(const Models::CreateHybridMonitorTaskRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a monitoring task for Alibaba Cloud services or Simple Log Service (SLS) logs.
+       * @summary Creates a metric import task for Alibaba Cloud services or Simple Log Service (SLS) logs.
        *
        * @description ## Request description
        * - Before you call this operation, make sure that Hybrid Cloud Monitoring is activated.
-       * - To create a metric for SLS logs, make sure that Simple Log Service is activated, and a project and a Logstore are created.
-       * - Some parameters are required based on the TaskType. For example, if TaskType is set to aliyun_fc, you must configure YARMConfig. If TaskType is set to aliyun_sls, you must configure parameters such as CollectInterval.
-       * - For cross-account operations, you can specify TargetUserId or TargetUserIdList to import resources of other members to Hybrid Cloud Monitoring.
+       * - If you want to create a metric for SLS logs, make sure that Simple Log Service is activated, and a project and a Logstore are created.
+       * - Some parameters are required based on the TaskType. For example, if TaskType is set to aliyun_fc, you must specify YARMConfig. If TaskType is set to aliyun_sls, you must specify parameters such as CollectInterval.
+       * - For cross-account operations, you can specify TargetUserId or TargetUserIdList to import the resources of other members to Hybrid Cloud Monitoring.
        *
        * @param request CreateHybridMonitorTaskRequest
        * @return CreateHybridMonitorTaskResponse
@@ -279,7 +279,7 @@ namespace Cms20190101
        * @summary Creates a one-time detection task.
        *
        * @description Only Alibaba Cloud accounts that have activated Network Analysis and Monitoring can create one-time detection tasks.
-       * This topic provides an example on how to create a one-time detection task. The name of the detection task is `task1`, the detection address is `http://www.aliyun.com`, the detection type is `HTTP`, and the number of detection points is `1`.
+       * This topic provides an example of creating a one-time detection task. The name of the detection task is `task1`, the detection address is `http://www.aliyun.com`, the detection type is `HTTP`, and the number of detection points is `1`.
        *
        * @param request CreateInstantSiteMonitorRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -291,7 +291,7 @@ namespace Cms20190101
        * @summary Creates a one-time detection task.
        *
        * @description Only Alibaba Cloud accounts that have activated Network Analysis and Monitoring can create one-time detection tasks.
-       * This topic provides an example on how to create a one-time detection task. The name of the detection task is `task1`, the detection address is `http://www.aliyun.com`, the detection type is `HTTP`, and the number of detection points is `1`.
+       * This topic provides an example of creating a one-time detection task. The name of the detection task is `task1`, the detection address is `http://www.aliyun.com`, the detection type is `HTTP`, and the number of detection points is `1`.
        *
        * @param request CreateInstantSiteMonitorRequest
        * @return CreateInstantSiteMonitorResponse
@@ -302,8 +302,8 @@ namespace Cms20190101
        * @summary Creates an alert blacklist policy.
        *
        * @description ### Background information
-       * - An alert blacklist allows CloudMonitor to block alert notifications based on an alert blacklist policy. If you do not need to receive alert notifications for a specific metric of an instance of an Alibaba Cloud service in a threshold alert rule, you can configure an alert blacklist policy to block the alert notifications.
-       * - Currently, CloudMonitor supports alert blacklist policies only for threshold metrics, not for system events. For more information about the Alibaba Cloud services and threshold metrics supported by CloudMonitor, see [Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
+       * - An alert blacklist allows CloudMonitor to block alert notifications based on an alert blacklist policy. If you do not need to receive alert notifications for a specific metric of an instance that belongs to an Alibaba Cloud service in a threshold alert rule, you can configure an alert blacklist policy to block the alert notifications.
+       * - CloudMonitor supports alert blacklist policies only for threshold metrics, not for system events. For more information about the Alibaba Cloud services and threshold metrics supported by CloudMonitor, see [Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
        *
        * @param request CreateMetricRuleBlackListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -315,8 +315,8 @@ namespace Cms20190101
        * @summary Creates an alert blacklist policy.
        *
        * @description ### Background information
-       * - An alert blacklist allows CloudMonitor to block alert notifications based on an alert blacklist policy. If you do not need to receive alert notifications for a specific metric of an instance of an Alibaba Cloud service in a threshold alert rule, you can configure an alert blacklist policy to block the alert notifications.
-       * - Currently, CloudMonitor supports alert blacklist policies only for threshold metrics, not for system events. For more information about the Alibaba Cloud services and threshold metrics supported by CloudMonitor, see [Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
+       * - An alert blacklist allows CloudMonitor to block alert notifications based on an alert blacklist policy. If you do not need to receive alert notifications for a specific metric of an instance that belongs to an Alibaba Cloud service in a threshold alert rule, you can configure an alert blacklist policy to block the alert notifications.
+       * - CloudMonitor supports alert blacklist policies only for threshold metrics, not for system events. For more information about the Alibaba Cloud services and threshold metrics supported by CloudMonitor, see [Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
        *
        * @param request CreateMetricRuleBlackListRequest
        * @return CreateMetricRuleBlackListResponse
@@ -324,7 +324,7 @@ namespace Cms20190101
       Models::CreateMetricRuleBlackListResponse createMetricRuleBlackList(const Models::CreateMetricRuleBlackListRequest &request);
 
       /**
-       * @summary Calls the CreateMetricRuleResources operation to create a resource associated with an alert rule.
+       * @summary Creates a resource associated with an alert rule.
        *
        * @param request CreateMetricRuleResourcesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -333,7 +333,7 @@ namespace Cms20190101
       Models::CreateMetricRuleResourcesResponse createMetricRuleResourcesWithOptions(const Models::CreateMetricRuleResourcesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Calls the CreateMetricRuleResources operation to create a resource associated with an alert rule.
+       * @summary Creates a resource associated with an alert rule.
        *
        * @param request CreateMetricRuleResourcesRequest
        * @return CreateMetricRuleResourcesResponse
@@ -358,7 +358,7 @@ namespace Cms20190101
       Models::CreateMetricRuleTemplateResponse createMetricRuleTemplate(const Models::CreateMetricRuleTemplateRequest &request);
 
       /**
-       * @summary Creates a task to monitor a process.
+       * @summary Creates process monitoring.
        *
        * @param request CreateMonitorAgentProcessRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -367,7 +367,7 @@ namespace Cms20190101
       Models::CreateMonitorAgentProcessResponse createMonitorAgentProcessWithOptions(const Models::CreateMonitorAgentProcessRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a task to monitor a process.
+       * @summary Creates process monitoring.
        *
        * @param request CreateMonitorAgentProcessRequest
        * @return CreateMonitorAgentProcessResponse
@@ -396,7 +396,7 @@ namespace Cms20190101
       Models::CreateMonitorGroupResponse createMonitorGroup(const Models::CreateMonitorGroupRequest &request);
 
       /**
-       * @summary Creates an application group by using a resource group.
+       * @summary Creates an application group based on a resource group.
        *
        * @description This topic provides an example of creating an application group for the `CloudMonitor` resource group in the `cn-hangzhou` region. The alert contact group for the application group is `ECS_Group`.
        *
@@ -407,7 +407,7 @@ namespace Cms20190101
       Models::CreateMonitorGroupByResourceGroupIdResponse createMonitorGroupByResourceGroupIdWithOptions(const Models::CreateMonitorGroupByResourceGroupIdRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates an application group by using a resource group.
+       * @summary Creates an application group based on a resource group.
        *
        * @description This topic provides an example of creating an application group for the `CloudMonitor` resource group in the `cn-hangzhou` region. The alert contact group for the application group is `ECS_Group`.
        *
@@ -417,10 +417,10 @@ namespace Cms20190101
       Models::CreateMonitorGroupByResourceGroupIdResponse createMonitorGroupByResourceGroupId(const Models::CreateMonitorGroupByResourceGroupIdRequest &request);
 
       /**
-       * @summary Adds specified resources to a specified application group.
+       * @summary Adds the specified resources to the specified application group.
        *
        * @description In an application group, you can add up to 3,000 resources for a single Alibaba Cloud service, and up to 1,000 resources per request. There is no limit on the total number of resources in an application group.
-       * This topic provides an example to show how to add a cloud server (ECS) instance in the `cn-hangzhou` region (instance ID: `i-2ze26xj5wwy12****`, instance name: `test-instance-ecs`) to the application group `3607****`.
+       * This topic provides an example on how to add a cloud server (ECS) instance (instance ID: `i-2ze26xj5wwy12****`, instance name: `test-instance-ecs`) in the `cn-hangzhou` region to the application group `3607****`.
        *
        * @param request CreateMonitorGroupInstancesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -429,10 +429,10 @@ namespace Cms20190101
       Models::CreateMonitorGroupInstancesResponse createMonitorGroupInstancesWithOptions(const Models::CreateMonitorGroupInstancesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds specified resources to a specified application group.
+       * @summary Adds the specified resources to the specified application group.
        *
        * @description In an application group, you can add up to 3,000 resources for a single Alibaba Cloud service, and up to 1,000 resources per request. There is no limit on the total number of resources in an application group.
-       * This topic provides an example to show how to add a cloud server (ECS) instance in the `cn-hangzhou` region (instance ID: `i-2ze26xj5wwy12****`, instance name: `test-instance-ecs`) to the application group `3607****`.
+       * This topic provides an example on how to add a cloud server (ECS) instance (instance ID: `i-2ze26xj5wwy12****`, instance name: `test-instance-ecs`) in the `cn-hangzhou` region to the application group `3607****`.
        *
        * @param request CreateMonitorGroupInstancesRequest
        * @return CreateMonitorGroupInstancesResponse
@@ -461,7 +461,7 @@ namespace Cms20190101
       Models::CreateMonitorGroupNotifyPolicyResponse createMonitorGroupNotifyPolicy(const Models::CreateMonitorGroupNotifyPolicyRequest &request);
 
       /**
-       * @summary Creates a task to monitor a process.
+       * @summary Creates a process monitoring task.
        *
        * @param request CreateMonitoringAgentProcessRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -470,7 +470,7 @@ namespace Cms20190101
       Models::CreateMonitoringAgentProcessResponse createMonitoringAgentProcessWithOptions(const Models::CreateMonitoringAgentProcessRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a task to monitor a process.
+       * @summary Creates a process monitoring task.
        *
        * @param request CreateMonitoringAgentProcessRequest
        * @return CreateMonitoringAgentProcessResponse
@@ -499,14 +499,14 @@ namespace Cms20190101
       Models::CreateSiteMonitorResponse createSiteMonitor(const Models::CreateSiteMonitorRequest &request);
 
       /**
-       * @summary Defines the scope of monitoring data to export and returns the cursor value for the initial call to the BatchExport operation.
+       * @summary Defines the scope of monitoring data to export and returns a cursor value for the initial call to the BatchExport operation.
        *
        * @description ### Before you begin
        * Make sure that Hybrid Cloud Monitoring is activated. For more information, see [Activate Hybrid Cloud Monitoring](https://help.aliyun.com/document_detail/250773.html).
        * ### Background information
        * Call this operation to obtain an initial cursor, and then call the [BatchExport](https://help.aliyun.com/document_detail/2329847.html) operation to export monitoring data.
        * ### Usage notes
-       * This topic provides an example to define the export scope for the `cpu_idle` metric of the `acs_ecs_dashboard` cloud service at a 60-second interval from `1641627000000` (2022-01-08 15:30:00) to `1641645000000` (2022-01-08 20:30:00). The response displays the `Cursor` information.
+       * This topic provides an example to define the data export scope for the `cpu_idle` metric of the `acs_ecs_dashboard` cloud service at a 60-second interval from `1641627000000` (2022-01-08 15:30:00) to `1641645000000` (2022-01-08 20:30:00). The response shows the `Cursor` information.
        *
        * @param tmpReq CursorRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -515,14 +515,14 @@ namespace Cms20190101
       Models::CursorResponse cursorWithOptions(const Models::CursorRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Defines the scope of monitoring data to export and returns the cursor value for the initial call to the BatchExport operation.
+       * @summary Defines the scope of monitoring data to export and returns a cursor value for the initial call to the BatchExport operation.
        *
        * @description ### Before you begin
        * Make sure that Hybrid Cloud Monitoring is activated. For more information, see [Activate Hybrid Cloud Monitoring](https://help.aliyun.com/document_detail/250773.html).
        * ### Background information
        * Call this operation to obtain an initial cursor, and then call the [BatchExport](https://help.aliyun.com/document_detail/2329847.html) operation to export monitoring data.
        * ### Usage notes
-       * This topic provides an example to define the export scope for the `cpu_idle` metric of the `acs_ecs_dashboard` cloud service at a 60-second interval from `1641627000000` (2022-01-08 15:30:00) to `1641645000000` (2022-01-08 20:30:00). The response displays the `Cursor` information.
+       * This topic provides an example to define the data export scope for the `cpu_idle` metric of the `acs_ecs_dashboard` cloud service at a 60-second interval from `1641627000000` (2022-01-08 15:30:00) to `1641645000000` (2022-01-08 20:30:00). The response shows the `Cursor` information.
        *
        * @param request CursorRequest
        * @return CursorResponse
@@ -943,9 +943,9 @@ namespace Cms20190101
       Models::DeleteMonitorGroupNotifyPolicyResponse deleteMonitorGroupNotifyPolicy(const Models::DeleteMonitorGroupNotifyPolicyRequest &request);
 
       /**
-       * @summary Calls the DeleteMonitoringAgentProcess operation to delete the specified process monitoring from a specified host.
+       * @summary Deletes a specified process monitoring task on a specified host.
        *
-       * @description 删除前请先调用 [DescribeMonitoringAgentProcesses](https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess)，查询目标 `InstanceId` 下已配置的进程监控，并从同一主机的返回记录取得进程标识。若尚未配置进程监控，可先调用 [CreateMonitoringAgentProcess](https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess) 创建。进程名本身不能证明对应的监控配置存在。
+       * @description Before deleting a process monitoring task, call [DescribeMonitoringAgentProcesses](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess) to query the configured process monitoring tasks for the target `InstanceId` and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call [CreateMonitoringAgentProcess](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess) to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.
        *
        * @param request DeleteMonitoringAgentProcessRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -954,9 +954,9 @@ namespace Cms20190101
       Models::DeleteMonitoringAgentProcessResponse deleteMonitoringAgentProcessWithOptions(const Models::DeleteMonitoringAgentProcessRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Calls the DeleteMonitoringAgentProcess operation to delete the specified process monitoring from a specified host.
+       * @summary Deletes a specified process monitoring task on a specified host.
        *
-       * @description 删除前请先调用 [DescribeMonitoringAgentProcesses](https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess)，查询目标 `InstanceId` 下已配置的进程监控，并从同一主机的返回记录取得进程标识。若尚未配置进程监控，可先调用 [CreateMonitoringAgentProcess](https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess) 创建。进程名本身不能证明对应的监控配置存在。
+       * @description Before deleting a process monitoring task, call [DescribeMonitoringAgentProcesses](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess) to query the configured process monitoring tasks for the target `InstanceId` and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call [CreateMonitoringAgentProcess](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess) to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.
        *
        * @param request DeleteMonitoringAgentProcessRequest
        * @return DeleteMonitoringAgentProcessResponse
@@ -966,7 +966,7 @@ namespace Cms20190101
       /**
        * @summary Deletes site monitoring tasks.
        *
-       * @description 本接口操作已创建的站点监控任务。请先调用 [DescribeSiteMonitorList](https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) 查询目标账号下的任务并取得 `TaskId`；没有任务时先使用 CreateSiteMonitor 创建。创建前请调用 [DescribeMonitorResourceQuotaAttribute](https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) 核对 `ResourceQuota.SiteMonitorTask` 的配额和使用量，以及 `SuitInfo` 套餐信息；没有可用创建配额时先调整套餐或配额。
+       * @description This operation manages existing site monitoring tasks. Call [DescribeSiteMonitorList](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) to query the tasks within the target account and obtain the `TaskId`. If no tasks exist, use CreateSiteMonitor to create one. Before creating a task, call [DescribeMonitorResourceQuotaAttribute](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) to verify the quota and usage of `ResourceQuota.SiteMonitorTask` and the `SuitInfo` plan information. If the available quota is insufficient, adjust the plan or quota first.
        *
        * @param request DeleteSiteMonitorsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -977,7 +977,7 @@ namespace Cms20190101
       /**
        * @summary Deletes site monitoring tasks.
        *
-       * @description 本接口操作已创建的站点监控任务。请先调用 [DescribeSiteMonitorList](https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) 查询目标账号下的任务并取得 `TaskId`；没有任务时先使用 CreateSiteMonitor 创建。创建前请调用 [DescribeMonitorResourceQuotaAttribute](https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) 核对 `ResourceQuota.SiteMonitorTask` 的配额和使用量，以及 `SuitInfo` 套餐信息；没有可用创建配额时先调整套餐或配额。
+       * @description This operation manages existing site monitoring tasks. Call [DescribeSiteMonitorList](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) to query the tasks within the target account and obtain the `TaskId`. If no tasks exist, use CreateSiteMonitor to create one. Before creating a task, call [DescribeMonitorResourceQuotaAttribute](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) to verify the quota and usage of `ResourceQuota.SiteMonitorTask` and the `SuitInfo` plan information. If the available quota is insufficient, adjust the plan or quota first.
        *
        * @param request DeleteSiteMonitorsRequest
        * @return DeleteSiteMonitorsResponse
@@ -1027,10 +1027,10 @@ namespace Cms20190101
       Models::DescribeAlertHistoryListResponse describeAlertHistoryList(const Models::DescribeAlertHistoryListRequest &request);
 
       /**
-       * @summary Queries the statistics of alert history.
+       * @summary Queries the alert history statistics.
        *
-       * @description This operation can only query the statistics of alert history within the last year.
-       * This topic provides an example to query the alert history statistics of Elastic Compute Service (ECS) by the `product` dimension of Alibaba Cloud services.
+       * @description This operation queries only the alert history within the last year.
+       * This topic provides an example of querying the alert history statistics of Elastic Compute Service (ECS) by the `product` dimension of cloud services.
        *
        * @param request DescribeAlertLogCountRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1039,10 +1039,10 @@ namespace Cms20190101
       Models::DescribeAlertLogCountResponse describeAlertLogCountWithOptions(const Models::DescribeAlertLogCountRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the statistics of alert history.
+       * @summary Queries the alert history statistics.
        *
-       * @description This operation can only query the statistics of alert history within the last year.
-       * This topic provides an example to query the alert history statistics of Elastic Compute Service (ECS) by the `product` dimension of Alibaba Cloud services.
+       * @description This operation queries only the alert history within the last year.
+       * This topic provides an example of querying the alert history statistics of Elastic Compute Service (ECS) by the `product` dimension of cloud services.
        *
        * @param request DescribeAlertLogCountRequest
        * @return DescribeAlertLogCountResponse
@@ -1052,7 +1052,7 @@ namespace Cms20190101
       /**
        * @summary Queries the histogram list of alert history.
        *
-       * @description This topic provides an example of querying the histogram list of Elastic Compute Service (ECS) alert history by the `product` dimension of cloud services.
+       * @description This topic provides an example of querying the histogram list of alert history for Elastic Compute Service (ECS) based on the `product` dimension.
        *
        * @param request DescribeAlertLogHistogramRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1063,7 +1063,7 @@ namespace Cms20190101
       /**
        * @summary Queries the histogram list of alert history.
        *
-       * @description This topic provides an example of querying the histogram list of Elastic Compute Service (ECS) alert history by the `product` dimension of cloud services.
+       * @description This topic provides an example of querying the histogram list of alert history for Elastic Compute Service (ECS) based on the `product` dimension.
        *
        * @param request DescribeAlertLogHistogramRequest
        * @return DescribeAlertLogHistogramResponse
@@ -1071,10 +1071,10 @@ namespace Cms20190101
       Models::DescribeAlertLogHistogramResponse describeAlertLogHistogram(const Models::DescribeAlertLogHistogramRequest &request);
 
       /**
-       * @summary Queries the alert history by calling the DescribeAlertLogList operation.
+       * @summary Queries the alert history.
        *
-       * @description This operation can query the alert history only within the last year.
-       * This topic provides an example to show how to query the alert history of Elastic Compute Service (ECS) from the cloud service `product` dimension.
+       * @description This operation queries only the alert history within the last year.
+       * This topic provides an example to query the alert history of Elastic Compute Service (ECS) servers by the `product` dimension of the Alibaba Cloud service.
        *
        * @param request DescribeAlertLogListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1083,10 +1083,10 @@ namespace Cms20190101
       Models::DescribeAlertLogListResponse describeAlertLogListWithOptions(const Models::DescribeAlertLogListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the alert history by calling the DescribeAlertLogList operation.
+       * @summary Queries the alert history.
        *
-       * @description This operation can query the alert history only within the last year.
-       * This topic provides an example to show how to query the alert history of Elastic Compute Service (ECS) from the cloud service `product` dimension.
+       * @description This operation queries only the alert history within the last year.
+       * This topic provides an example to query the alert history of Elastic Compute Service (ECS) servers by the `product` dimension of the Alibaba Cloud service.
        *
        * @param request DescribeAlertLogListRequest
        * @return DescribeAlertLogListResponse
@@ -1094,10 +1094,10 @@ namespace Cms20190101
       Models::DescribeAlertLogListResponse describeAlertLogList(const Models::DescribeAlertLogListRequest &request);
 
       /**
-       * @summary Queries the list of resources that are triggering alerts for a specified alert rule.
+       * @summary Queries the resources that are triggering alerts for a specified alert rule.
        *
-       * @description This topic provides an example to show how to set a threshold-based alert rule for the metric `cpu_total` of the Elastic Compute Service (ECS) instance `i-uf6j91r34rnwawoo****` in the `acs_ecs_dashboard` namespace. The alert contact group is `ECS_Group`, the alert rule name is `test123`, the alert rule ID is `a151cd6023eacee2f0978e03863cc1697c89508****`, the statistical method for the Critical level is `Average`, the comparison operator for the Critical level is `GreaterThanOrEqualToThreshold`, the threshold for the Critical level is `90`, and the retry count for the Critical level is `3`.
-       * > On August 15, 2024, Statistics validation was increased. The statistical value must correspond to the Statistics of the metric. For more information about how to obtain the value of this parameter, see [Alibaba Cloud service monitoring metrics](https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics).
+       * @description This topic provides an example of configuring a threshold-based alert rule for the `cpu_total` metric of the instance `i-uf6j91r34rnwawoo****` in the `acs_ecs_dashboard` namespace of Elastic Compute Service (ECS). The alert contact group is `ECS_Group`, the alert rule name is `test123`, the alert rule ID is `a151cd6023eacee2f0978e03863cc1697c89508****`, the statistical method for the Critical level is `Average`, the comparison operator is `GreaterThanOrEqualToThreshold`, the threshold is `90`, and the number of alert retries is `3`.
+       * > 2024-08-15: Added Statistics validation. The statistical value must be the Statistics value corresponding to the metric. For more information about how to obtain the value of this parameter, see [Alibaba Cloud service metrics](https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics).
        *
        * @param request DescribeAlertingMetricRuleResourcesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1106,10 +1106,10 @@ namespace Cms20190101
       Models::DescribeAlertingMetricRuleResourcesResponse describeAlertingMetricRuleResourcesWithOptions(const Models::DescribeAlertingMetricRuleResourcesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of resources that are triggering alerts for a specified alert rule.
+       * @summary Queries the resources that are triggering alerts for a specified alert rule.
        *
-       * @description This topic provides an example to show how to set a threshold-based alert rule for the metric `cpu_total` of the Elastic Compute Service (ECS) instance `i-uf6j91r34rnwawoo****` in the `acs_ecs_dashboard` namespace. The alert contact group is `ECS_Group`, the alert rule name is `test123`, the alert rule ID is `a151cd6023eacee2f0978e03863cc1697c89508****`, the statistical method for the Critical level is `Average`, the comparison operator for the Critical level is `GreaterThanOrEqualToThreshold`, the threshold for the Critical level is `90`, and the retry count for the Critical level is `3`.
-       * > On August 15, 2024, Statistics validation was increased. The statistical value must correspond to the Statistics of the metric. For more information about how to obtain the value of this parameter, see [Alibaba Cloud service monitoring metrics](https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics).
+       * @description This topic provides an example of configuring a threshold-based alert rule for the `cpu_total` metric of the instance `i-uf6j91r34rnwawoo****` in the `acs_ecs_dashboard` namespace of Elastic Compute Service (ECS). The alert contact group is `ECS_Group`, the alert rule name is `test123`, the alert rule ID is `a151cd6023eacee2f0978e03863cc1697c89508****`, the statistical method for the Critical level is `Average`, the comparison operator is `GreaterThanOrEqualToThreshold`, the threshold is `90`, and the number of alert retries is `3`.
+       * > 2024-08-15: Added Statistics validation. The statistical value must be the Statistics value corresponding to the metric. For more information about how to obtain the value of this parameter, see [Alibaba Cloud service metrics](https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics).
        *
        * @param request DescribeAlertingMetricRuleResourcesRequest
        * @return DescribeAlertingMetricRuleResourcesResponse
@@ -1117,7 +1117,7 @@ namespace Cms20190101
       Models::DescribeAlertingMetricRuleResourcesResponse describeAlertingMetricRuleResources(const Models::DescribeAlertingMetricRuleResourcesRequest &request);
 
       /**
-       * @summary Queries the list of alert contact groups by calling the DescribeContactGroupList operation.
+       * @summary Queries alert contact groups.
        *
        * @param request DescribeContactGroupListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1126,7 +1126,7 @@ namespace Cms20190101
       Models::DescribeContactGroupListResponse describeContactGroupListWithOptions(const Models::DescribeContactGroupListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of alert contact groups by calling the DescribeContactGroupList operation.
+       * @summary Queries alert contact groups.
        *
        * @param request DescribeContactGroupListRequest
        * @return DescribeContactGroupListResponse
@@ -1134,7 +1134,7 @@ namespace Cms20190101
       Models::DescribeContactGroupListResponse describeContactGroupList(const Models::DescribeContactGroupListRequest &request);
 
       /**
-       * @summary Calls the DescribeContactList operation to query a list of alert contacts.
+       * @summary Queries alert contacts.
        *
        * @param request DescribeContactListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1143,7 +1143,7 @@ namespace Cms20190101
       Models::DescribeContactListResponse describeContactListWithOptions(const Models::DescribeContactListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Calls the DescribeContactList operation to query a list of alert contacts.
+       * @summary Queries alert contacts.
        *
        * @param request DescribeContactListRequest
        * @return DescribeContactListResponse
@@ -1185,9 +1185,9 @@ namespace Cms20190101
       Models::DescribeCustomEventAttributeResponse describeCustomEventAttribute(const Models::DescribeCustomEventAttributeRequest &request);
 
       /**
-       * @summary Queries the number of times that a custom event occurred within a period of time.
+       * @summary Queries the statistics of custom events.
        *
-       * @description > This operation queries the number of times that a custom event occurred for each service.
+       * @description >This API operation counts the number of custom events for each Alibaba Cloud service.
        *
        * @param request DescribeCustomEventCountRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1196,9 +1196,9 @@ namespace Cms20190101
       Models::DescribeCustomEventCountResponse describeCustomEventCountWithOptions(const Models::DescribeCustomEventCountRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the number of times that a custom event occurred within a period of time.
+       * @summary Queries the statistics of custom events.
        *
-       * @description > This operation queries the number of times that a custom event occurred for each service.
+       * @description >This API operation counts the number of custom events for each Alibaba Cloud service.
        *
        * @param request DescribeCustomEventCountRequest
        * @return DescribeCustomEventCountResponse
@@ -1206,7 +1206,7 @@ namespace Cms20190101
       Models::DescribeCustomEventCountResponse describeCustomEventCount(const Models::DescribeCustomEventCountRequest &request);
 
       /**
-       * @summary Queries the number of times that a custom event occurred during each interval within a period of time.
+       * @summary Queries the time-segmented count distribution of custom reported events.
        *
        * @param request DescribeCustomEventHistogramRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1215,7 +1215,7 @@ namespace Cms20190101
       Models::DescribeCustomEventHistogramResponse describeCustomEventHistogramWithOptions(const Models::DescribeCustomEventHistogramRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the number of times that a custom event occurred during each interval within a period of time.
+       * @summary Queries the time-segmented count distribution of custom reported events.
        *
        * @param request DescribeCustomEventHistogramRequest
        * @return DescribeCustomEventHistogramResponse
@@ -1244,9 +1244,9 @@ namespace Cms20190101
       Models::DescribeCustomMetricListResponse describeCustomMetricList(const Models::DescribeCustomMetricListRequest &request);
 
       /**
-       * @summary Call the DescribeDynamicTagRuleList operation to query the rules for dynamic tags.
+       * @summary Queries the list of dynamic tag rules.
        *
-       * @description This topic provides an example of how to query the rules for the tag key `tagkey1`. The response shows that two rules are returned. The rule IDs are `1536df65-a719-429d-8813-73cc40d7****` and `56e8cebb-b3d7-4a91-9880-78a8c84f****`.
+       * @description This topic provides an example of querying the rule list for the tag key `tagkey1`. The response shows that two rules exist, and their rule IDs are `1536df65-a719-429d-8813-73cc40d7****` and `56e8cebb-b3d7-4a91-9880-78a8c84f****`.
        *
        * @param request DescribeDynamicTagRuleListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1255,9 +1255,9 @@ namespace Cms20190101
       Models::DescribeDynamicTagRuleListResponse describeDynamicTagRuleListWithOptions(const Models::DescribeDynamicTagRuleListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Call the DescribeDynamicTagRuleList operation to query the rules for dynamic tags.
+       * @summary Queries the list of dynamic tag rules.
        *
-       * @description This topic provides an example of how to query the rules for the tag key `tagkey1`. The response shows that two rules are returned. The rule IDs are `1536df65-a719-429d-8813-73cc40d7****` and `56e8cebb-b3d7-4a91-9880-78a8c84f****`.
+       * @description This topic provides an example of querying the rule list for the tag key `tagkey1`. The response shows that two rules exist, and their rule IDs are `1536df65-a719-429d-8813-73cc40d7****` and `56e8cebb-b3d7-4a91-9880-78a8c84f****`.
        *
        * @param request DescribeDynamicTagRuleListRequest
        * @return DescribeDynamicTagRuleListResponse
@@ -1347,7 +1347,9 @@ namespace Cms20190101
       /**
        * @deprecated OpenAPI DescribeExporterRuleList is deprecated
        *
-       * @summary exporterrule
+       * @summary Queries the list of data export rules.
+       *
+       * @description This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is `Rule_01` and the ID is `applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****`.
        *
        * @param request DescribeExporterRuleListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1358,7 +1360,9 @@ namespace Cms20190101
       /**
        * @deprecated OpenAPI DescribeExporterRuleList is deprecated
        *
-       * @summary exporterrule
+       * @summary Queries the list of data export rules.
+       *
+       * @description This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is `Rule_01` and the ID is `applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****`.
        *
        * @param request DescribeExporterRuleListRequest
        * @return DescribeExporterRuleListResponse
@@ -1481,9 +1485,9 @@ namespace Cms20190101
       Models::DescribeHybridMonitorSLSGroupResponse describeHybridMonitorSLSGroup(const Models::DescribeHybridMonitorSLSGroupRequest &request);
 
       /**
-       * @summary Queries metric import tasks.
+       * @summary Queries the list of data import tasks.
        *
-       * @description This topic provides an example on how to query all metric import tasks that belong to the current Alibaba Cloud account. The returned result indicates that the current account has only one metric import task. The metric import task is named `aliyun_task`.
+       * @description This topic provides an example of querying all data import tasks under the current account. The response shows that there is only one data import task named aliyun_task under the current account.
        *
        * @param request DescribeHybridMonitorTaskListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1492,9 +1496,9 @@ namespace Cms20190101
       Models::DescribeHybridMonitorTaskListResponse describeHybridMonitorTaskListWithOptions(const Models::DescribeHybridMonitorTaskListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries metric import tasks.
+       * @summary Queries the list of data import tasks.
        *
-       * @description This topic provides an example on how to query all metric import tasks that belong to the current Alibaba Cloud account. The returned result indicates that the current account has only one metric import task. The metric import task is named `aliyun_task`.
+       * @description This topic provides an example of querying all data import tasks under the current account. The response shows that there is only one data import task named aliyun_task under the current account.
        *
        * @param request DescribeHybridMonitorTaskListRequest
        * @return DescribeHybridMonitorTaskListResponse
@@ -1573,17 +1577,17 @@ namespace Cms20190101
       /**
        * @summary Queries the latest monitoring data of a specified metric.
        *
-       * @description ### Before you begin
-       * - Invocations of DescribeMetricLast, DescribeMetricList, DescribeMetricData, and DescribeMetricTop share a combined free quota of 1,000,000 calls per month. After the free quota is exhausted, if you have not activated CloudMonitor Basic pay-as-you-go billing method, you cannot use this API normally. If you have activated CloudMonitor Basic pay-as-you-go billing method, the API continues to work after the free quota is exhausted, and usage beyond the free quota is automatically billed. For the method to activate pay-as-you-go billing, see [Activate pay-as-you-go billing](https://common-buy.aliyun.com/?spm=a2c4g.11186623.0.0.6c8f3481IbSHgG&commodityCode=cms_basic_public_cn&from_biz_channel=help_bill).
-       * - The rate limit for a single API operation is 50 calls per second. This limit is shared by an Alibaba Cloud account and all Resource Access Management (RAM) users under the account.
-       * > When you invoke an API operation, if the response contains `Throttling.User` or `Request was denied due to user flow control`, the API is being throttled. For the handling method, see [How do I handle query API throttling](https://help.aliyun.com/document_detail/2615031.html).
-       * ### Notes
-       * The storage duration of cloud service monitoring data depends on the `Period` (statistical period). A larger `Period` value results in sparser monitoring data and a longer storage duration. The relationships are as follows:
+       * @description ### Limits
+       * - You have a total free quota of 1,000,000 invocations per month for the DescribeMetricLast, DescribeMetricList, DescribeMetricData, and DescribeMetricTop operations. If the free quota is exhausted and you have not enabled the pay-as-you-go billing method for CloudMonitor Basic, you cannot invoke these operations in a Normal state. If you have enabled the pay-as-you-go billing method for CloudMonitor Basic, you can still invoke these operations after the free quota is exhausted. The excess invocations are automatically billed based on your usage. For more information, see [Enable pay-as-you-go billing](https://common-buy.aliyun.com/?spm=a2c4g.11186623.0.0.6c8f3481IbSHgG&commodityCode=cms_basic_public_cn&from_biz_channel=help_bill).
+       * - The rate limit for a single API operation is 50 invocations per second. This limit is shared among an Alibaba Cloud account and all Resource Access Management (RAM) users under the account.
+       * > If the `Throttling.User` or `Request was denied due to user flow control` message is returned when you invoke the API operation, the API operation is throttled. For more information about how to handle this issue, see [How to handle API throttling issues](https://help.aliyun.com/document_detail/2615031.html).
+       * ### Precautions
+       * The storage duration of cloud service monitoring data depends on the `Period` (statistical period). A larger `Period` results in sparser monitoring data and a longer storage duration. The specific relationships are as follows:
        * - If `Period` is less than 60 seconds, the storage duration is 7 days.
-       * - If `Period` is equal to 60 seconds, the storage duration is 31 days.
+       * - If `Period` is 60 seconds, the storage duration is 31 days.
        * - If `Period` is greater than or equal to 300 seconds, the storage duration is 91 days.
-       * ### Operation description
-       * This topic provides an example of how to query the latest monitoring data of the `CPUUtilization` metric for the cloud service `acs_ecs_dashboard`. The response shows that for instance `i-abcdefgh12****` under account `123456789876****`, the maximum value is 100, the minimum value is 93.1, and the average value is 99.52 at a 60-second interval.
+       * ### Usage notes
+       * This topic provides an example of querying the latest monitoring data of the `CPUUtilization` metric for the `acs_ecs_dashboard` cloud service. The response shows that for the instance `i-abcdefgh12****` under the account `123456789876****`, the maximum value is 100, the minimum value is 93.1, and the average value is 99.52 at a 60-second interval.
        *
        * @param request DescribeMetricLastRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1594,17 +1598,17 @@ namespace Cms20190101
       /**
        * @summary Queries the latest monitoring data of a specified metric.
        *
-       * @description ### Before you begin
-       * - Invocations of DescribeMetricLast, DescribeMetricList, DescribeMetricData, and DescribeMetricTop share a combined free quota of 1,000,000 calls per month. After the free quota is exhausted, if you have not activated CloudMonitor Basic pay-as-you-go billing method, you cannot use this API normally. If you have activated CloudMonitor Basic pay-as-you-go billing method, the API continues to work after the free quota is exhausted, and usage beyond the free quota is automatically billed. For the method to activate pay-as-you-go billing, see [Activate pay-as-you-go billing](https://common-buy.aliyun.com/?spm=a2c4g.11186623.0.0.6c8f3481IbSHgG&commodityCode=cms_basic_public_cn&from_biz_channel=help_bill).
-       * - The rate limit for a single API operation is 50 calls per second. This limit is shared by an Alibaba Cloud account and all Resource Access Management (RAM) users under the account.
-       * > When you invoke an API operation, if the response contains `Throttling.User` or `Request was denied due to user flow control`, the API is being throttled. For the handling method, see [How do I handle query API throttling](https://help.aliyun.com/document_detail/2615031.html).
-       * ### Notes
-       * The storage duration of cloud service monitoring data depends on the `Period` (statistical period). A larger `Period` value results in sparser monitoring data and a longer storage duration. The relationships are as follows:
+       * @description ### Limits
+       * - You have a total free quota of 1,000,000 invocations per month for the DescribeMetricLast, DescribeMetricList, DescribeMetricData, and DescribeMetricTop operations. If the free quota is exhausted and you have not enabled the pay-as-you-go billing method for CloudMonitor Basic, you cannot invoke these operations in a Normal state. If you have enabled the pay-as-you-go billing method for CloudMonitor Basic, you can still invoke these operations after the free quota is exhausted. The excess invocations are automatically billed based on your usage. For more information, see [Enable pay-as-you-go billing](https://common-buy.aliyun.com/?spm=a2c4g.11186623.0.0.6c8f3481IbSHgG&commodityCode=cms_basic_public_cn&from_biz_channel=help_bill).
+       * - The rate limit for a single API operation is 50 invocations per second. This limit is shared among an Alibaba Cloud account and all Resource Access Management (RAM) users under the account.
+       * > If the `Throttling.User` or `Request was denied due to user flow control` message is returned when you invoke the API operation, the API operation is throttled. For more information about how to handle this issue, see [How to handle API throttling issues](https://help.aliyun.com/document_detail/2615031.html).
+       * ### Precautions
+       * The storage duration of cloud service monitoring data depends on the `Period` (statistical period). A larger `Period` results in sparser monitoring data and a longer storage duration. The specific relationships are as follows:
        * - If `Period` is less than 60 seconds, the storage duration is 7 days.
-       * - If `Period` is equal to 60 seconds, the storage duration is 31 days.
+       * - If `Period` is 60 seconds, the storage duration is 31 days.
        * - If `Period` is greater than or equal to 300 seconds, the storage duration is 91 days.
-       * ### Operation description
-       * This topic provides an example of how to query the latest monitoring data of the `CPUUtilization` metric for the cloud service `acs_ecs_dashboard`. The response shows that for instance `i-abcdefgh12****` under account `123456789876****`, the maximum value is 100, the minimum value is 93.1, and the average value is 99.52 at a 60-second interval.
+       * ### Usage notes
+       * This topic provides an example of querying the latest monitoring data of the `CPUUtilization` metric for the `acs_ecs_dashboard` cloud service. The response shows that for the instance `i-abcdefgh12****` under the account `123456789876****`, the maximum value is 100, the minimum value is 93.1, and the average value is 99.52 at a 60-second interval.
        *
        * @param request DescribeMetricLastRequest
        * @return DescribeMetricLastResponse
@@ -1653,9 +1657,9 @@ namespace Cms20190101
       Models::DescribeMetricListResponse describeMetricList(const Models::DescribeMetricListRequest &request);
 
       /**
-       * @summary Queries metrics that are supported in CloudMonitor.
+       * @summary Queries the details of metrics available in CloudMonitor.
        *
-       * @description Use this operation together with DescribeMetricList and DescribeMetricLast. For more information, see [DescribeMetricList](https://help.aliyun.com/document_detail/51936.html) and [DescribeMetricLast](https://help.aliyun.com/document_detail/51939.html).
+       * @description This operation is typically used together with the [DescribeMetricList](https://help.aliyun.com/document_detail/51936.html) and [DescribeMetricLast](https://help.aliyun.com/document_detail/51939.html) operations to query monitoring data.
        *
        * @param request DescribeMetricMetaListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1664,9 +1668,9 @@ namespace Cms20190101
       Models::DescribeMetricMetaListResponse describeMetricMetaListWithOptions(const Models::DescribeMetricMetaListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries metrics that are supported in CloudMonitor.
+       * @summary Queries the details of metrics available in CloudMonitor.
        *
-       * @description Use this operation together with DescribeMetricList and DescribeMetricLast. For more information, see [DescribeMetricList](https://help.aliyun.com/document_detail/51936.html) and [DescribeMetricLast](https://help.aliyun.com/document_detail/51939.html).
+       * @description This operation is typically used together with the [DescribeMetricList](https://help.aliyun.com/document_detail/51936.html) and [DescribeMetricLast](https://help.aliyun.com/document_detail/51939.html) operations to query monitoring data.
        *
        * @param request DescribeMetricMetaListRequest
        * @return DescribeMetricMetaListResponse
@@ -1939,7 +1943,7 @@ namespace Cms20190101
       Models::DescribeMonitorGroupsResponse describeMonitorGroups(const Models::DescribeMonitorGroupsRequest &request);
 
       /**
-       * @summary Queries the quotas of various CloudMonitor resources.
+       * @summary Queries the quotas of various resources in CloudMonitor.
        *
        * @param request DescribeMonitorResourceQuotaAttributeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1948,7 +1952,7 @@ namespace Cms20190101
       Models::DescribeMonitorResourceQuotaAttributeResponse describeMonitorResourceQuotaAttributeWithOptions(const Models::DescribeMonitorResourceQuotaAttributeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the quotas of various CloudMonitor resources.
+       * @summary Queries the quotas of various resources in CloudMonitor.
        *
        * @param request DescribeMonitorResourceQuotaAttributeRequest
        * @return DescribeMonitorResourceQuotaAttributeResponse
@@ -1973,7 +1977,7 @@ namespace Cms20190101
       Models::DescribeMonitoringAgentAccessKeyResponse describeMonitoringAgentAccessKey(const Models::DescribeMonitoringAgentAccessKeyRequest &request);
 
       /**
-       * @summary Queries the configurations of the CloudMonitor agent.
+       * @summary Queries the configuration information of the CloudMonitor agent.
        *
        * @param request DescribeMonitoringAgentConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1982,7 +1986,7 @@ namespace Cms20190101
       Models::DescribeMonitoringAgentConfigResponse describeMonitoringAgentConfigWithOptions(const Models::DescribeMonitoringAgentConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the configurations of the CloudMonitor agent.
+       * @summary Queries the configuration information of the CloudMonitor agent.
        *
        * @param request DescribeMonitoringAgentConfigRequest
        * @return DescribeMonitoringAgentConfigResponse
@@ -2030,7 +2034,7 @@ namespace Cms20190101
       Models::DescribeMonitoringAgentProcessesResponse describeMonitoringAgentProcesses(const Models::DescribeMonitoringAgentProcessesRequest &request);
 
       /**
-       * @summary Queries the running status of the CloudMonitor agent by calling the DescribeMonitoringAgentStatuses operation.
+       * @summary Queries the status of the CloudMonitor agent.
        *
        * @description This topic describes how to query the status of the CloudMonitor agent that is installed on the `i-hp3dunahluwajv6f****` instance. The result indicates that the CloudMonitor agent is in the `running` state.
        *
@@ -2041,7 +2045,7 @@ namespace Cms20190101
       Models::DescribeMonitoringAgentStatusesResponse describeMonitoringAgentStatusesWithOptions(const Models::DescribeMonitoringAgentStatusesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the running status of the CloudMonitor agent by calling the DescribeMonitoringAgentStatuses operation.
+       * @summary Queries the status of the CloudMonitor agent.
        *
        * @description This topic describes how to query the status of the CloudMonitor agent that is installed on the `i-hp3dunahluwajv6f****` instance. The result indicates that the CloudMonitor agent is in the `running` state.
        *
@@ -2125,7 +2129,7 @@ namespace Cms20190101
       /**
        * @summary Queries the details of a site monitoring task.
        *
-       * @description This topic provides an example of querying the details of the site monitoring task `cc641dff-c19d-45f3-ad0a-818a0c4f****`. The response shows that the name of the site monitoring task is `test123`, the probe address is `https://aliyun.com`, and the carrier is `Alibaba`.
+       * @description This topic provides an example of querying the details of the site monitoring task `cc641dff-c19d-45f3-ad0a-818a0c4f****`. The response shows that the task name is `test123`, the probe address is `https://aliyun.com`, and the carrier is `Alibaba`.
        *
        * @param request DescribeSiteMonitorAttributeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2136,7 +2140,7 @@ namespace Cms20190101
       /**
        * @summary Queries the details of a site monitoring task.
        *
-       * @description This topic provides an example of querying the details of the site monitoring task `cc641dff-c19d-45f3-ad0a-818a0c4f****`. The response shows that the name of the site monitoring task is `test123`, the probe address is `https://aliyun.com`, and the carrier is `Alibaba`.
+       * @description This topic provides an example of querying the details of the site monitoring task `cc641dff-c19d-45f3-ad0a-818a0c4f****`. The response shows that the task name is `test123`, the probe address is `https://aliyun.com`, and the carrier is `Alibaba`.
        *
        * @param request DescribeSiteMonitorAttributeRequest
        * @return DescribeSiteMonitorAttributeResponse
@@ -2144,7 +2148,7 @@ namespace Cms20190101
       Models::DescribeSiteMonitorAttributeResponse describeSiteMonitorAttribute(const Models::DescribeSiteMonitorAttributeRequest &request);
 
       /**
-       * @summary Queries the fine-grained monitoring data of a site monitoring task.
+       * @summary Queries the fine-grained monitoring data of a task.
        *
        * @param request DescribeSiteMonitorDataRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2153,7 +2157,7 @@ namespace Cms20190101
       Models::DescribeSiteMonitorDataResponse describeSiteMonitorDataWithOptions(const Models::DescribeSiteMonitorDataRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the fine-grained monitoring data of a site monitoring task.
+       * @summary Queries the fine-grained monitoring data of a task.
        *
        * @param request DescribeSiteMonitorDataRequest
        * @return DescribeSiteMonitorDataResponse
@@ -2243,9 +2247,9 @@ namespace Cms20190101
       Models::DescribeSiteMonitorQuotaResponse describeSiteMonitorQuota(const Models::DescribeSiteMonitorQuotaRequest &request);
 
       /**
-       * @summary Queries the average statistics of a specified metric in a specified site monitoring task by calling the DescribeSiteMonitorStatistics operation.
+       * @summary Queries the average statistics of a specified metric in a specified site monitoring task.
        *
-       * @description This topic provides an example on how to query the average statistics of the `Availability` metric in the site monitoring task whose ID is `ef4cdc8b-9dc7-43e7-810e-f950e56c****`. The returned result shows that the availability is `100`.
+       * @description This topic provides an example to query the average statistics of the `Availability` (availability) metric in the site monitoring task `ef4cdc8b-9dc7-43e7-810e-f950e56c****`. The response shows that the availability is `100`.
        *
        * @param request DescribeSiteMonitorStatisticsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2254,9 +2258,9 @@ namespace Cms20190101
       Models::DescribeSiteMonitorStatisticsResponse describeSiteMonitorStatisticsWithOptions(const Models::DescribeSiteMonitorStatisticsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the average statistics of a specified metric in a specified site monitoring task by calling the DescribeSiteMonitorStatistics operation.
+       * @summary Queries the average statistics of a specified metric in a specified site monitoring task.
        *
-       * @description This topic provides an example on how to query the average statistics of the `Availability` metric in the site monitoring task whose ID is `ef4cdc8b-9dc7-43e7-810e-f950e56c****`. The returned result shows that the availability is `100`.
+       * @description This topic provides an example to query the average statistics of the `Availability` (availability) metric in the site monitoring task `ef4cdc8b-9dc7-43e7-810e-f950e56c****`. The response shows that the availability is `100`.
        *
        * @param request DescribeSiteMonitorStatisticsRequest
        * @return DescribeSiteMonitorStatisticsResponse
@@ -2305,9 +2309,9 @@ namespace Cms20190101
        * @summary Queries the number of events that occurred for each Alibaba Cloud service under the current account.
        *
        * @description ### Background information
-       * You can call [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) to obtain the Alibaba Cloud services and their system events supported by CloudMonitor.
-       * ### Operation description
-       * This topic provides an example of how to query the number of events that occurred for Elastic Compute Service (`ECS`) under the current account. The response shows that a total of 3 events occurred.
+       * You can call the [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) operation to obtain the Alibaba Cloud services supported by CloudMonitor and their system events.
+       * ### Instructions
+       * This topic provides an example on how to query the number of events that occurred for Elastic Compute Service (ECS) under the current account. The response indicates that a total of three events occurred.
        *
        * @param request DescribeSystemEventCountRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2319,9 +2323,9 @@ namespace Cms20190101
        * @summary Queries the number of events that occurred for each Alibaba Cloud service under the current account.
        *
        * @description ### Background information
-       * You can call [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) to obtain the Alibaba Cloud services and their system events supported by CloudMonitor.
-       * ### Operation description
-       * This topic provides an example of how to query the number of events that occurred for Elastic Compute Service (`ECS`) under the current account. The response shows that a total of 3 events occurred.
+       * You can call the [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) operation to obtain the Alibaba Cloud services supported by CloudMonitor and their system events.
+       * ### Instructions
+       * This topic provides an example on how to query the number of events that occurred for Elastic Compute Service (ECS) under the current account. The response indicates that a total of three events occurred.
        *
        * @param request DescribeSystemEventCountRequest
        * @return DescribeSystemEventCountResponse
@@ -2329,7 +2333,7 @@ namespace Cms20190101
       Models::DescribeSystemEventCountResponse describeSystemEventCount(const Models::DescribeSystemEventCountRequest &request);
 
       /**
-       * @summary Queries the number of times a system event occurred during each interval within a period of time.
+       * @summary Queries the histogram of system event counts by time period.
        *
        * @param request DescribeSystemEventHistogramRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2338,7 +2342,7 @@ namespace Cms20190101
       Models::DescribeSystemEventHistogramResponse describeSystemEventHistogramWithOptions(const Models::DescribeSystemEventHistogramRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the number of times a system event occurred during each interval within a period of time.
+       * @summary Queries the histogram of system event counts by time period.
        *
        * @param request DescribeSystemEventHistogramRequest
        * @return DescribeSystemEventHistogramResponse
@@ -2346,7 +2350,7 @@ namespace Cms20190101
       Models::DescribeSystemEventHistogramResponse describeSystemEventHistogram(const Models::DescribeSystemEventHistogramRequest &request);
 
       /**
-       * @summary Queries the meta information of system events by calling the DescribeSystemEventMetaList operation.
+       * @summary Queries the metadata of system events.
        *
        * @param request DescribeSystemEventMetaListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2355,7 +2359,7 @@ namespace Cms20190101
       Models::DescribeSystemEventMetaListResponse describeSystemEventMetaListWithOptions(const Models::DescribeSystemEventMetaListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the meta information of system events by calling the DescribeSystemEventMetaList operation.
+       * @summary Queries the metadata of system events.
        *
        * @param request DescribeSystemEventMetaListRequest
        * @return DescribeSystemEventMetaListResponse
@@ -2363,7 +2367,7 @@ namespace Cms20190101
       Models::DescribeSystemEventMetaListResponse describeSystemEventMetaList(const Models::DescribeSystemEventMetaListRequest &request);
 
       /**
-       * @summary Calls the DescribeTagKeyList operation to query a list of tag keys.
+       * @summary Queries a list of tag keys.
        *
        * @param request DescribeTagKeyListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2372,7 +2376,7 @@ namespace Cms20190101
       Models::DescribeTagKeyListResponse describeTagKeyListWithOptions(const Models::DescribeTagKeyListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Calls the DescribeTagKeyList operation to query a list of tag keys.
+       * @summary Queries a list of tag keys.
        *
        * @param request DescribeTagKeyListRequest
        * @return DescribeTagKeyListResponse
@@ -2414,7 +2418,7 @@ namespace Cms20190101
       Models::DescribeUnhealthyHostAvailabilityResponse describeUnhealthyHostAvailability(const Models::DescribeUnhealthyHostAvailabilityRequest &request);
 
       /**
-       * @summary Disables the initiative alert feature for a cloud service.
+       * @summary Disables one-click alert rules.
        *
        * @param request DisableActiveMetricRuleRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2423,7 +2427,7 @@ namespace Cms20190101
       Models::DisableActiveMetricRuleResponse disableActiveMetricRuleWithOptions(const Models::DisableActiveMetricRuleRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Disables the initiative alert feature for a cloud service.
+       * @summary Disables one-click alert rules.
        *
        * @param request DisableActiveMetricRuleRequest
        * @return DisableActiveMetricRuleResponse
@@ -2539,7 +2543,7 @@ namespace Cms20190101
       Models::EnableEventRulesResponse enableEventRules(const Models::EnableEventRulesRequest &request);
 
       /**
-       * @summary Enables a specified availability monitoring task.
+       * @summary Enables the specified availability monitoring task.
        *
        * @param request EnableHostAvailabilityRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2548,7 +2552,7 @@ namespace Cms20190101
       Models::EnableHostAvailabilityResponse enableHostAvailabilityWithOptions(const Models::EnableHostAvailabilityRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Enables a specified availability monitoring task.
+       * @summary Enables the specified availability monitoring task.
        *
        * @param request EnableHostAvailabilityRequest
        * @return EnableHostAvailabilityResponse
@@ -2607,15 +2611,15 @@ namespace Cms20190101
       Models::EnableSiteMonitorsResponse enableSiteMonitors(const Models::EnableSiteMonitorsRequest &request);
 
       /**
-       * @summary Installs the CloudMonitor agent on specified Alibaba Cloud hosts.
+       * @summary Installs the CloudMonitor agent on a specified Alibaba Cloud host.
        *
        * @description ## Before you begin
-       * Make sure that Cloud Assistant is installed on the Alibaba Cloud hosts. For more information about how to install Cloud Assistant, see [Cloud Assistant overview](https://help.aliyun.com/document_detail/64601.html).
+       * Make sure that the Cloud Assistant agent is installed on the Alibaba Cloud host. For more information about how to install the Cloud Assistant agent, see [Cloud Assistant overview](https://help.aliyun.com/document_detail/64601.html).
        * ## Background information
        * This operation applies only to Alibaba Cloud hosts, which are ECS instances.
-       * The success rate of installing the CloudMonitor agent by calling this API operation is about 95%. If the installation fails, install the agent manually. For more information about how to install the CloudMonitor agent, see [Install and uninstall the CloudMonitor agent for C++](https://help.aliyun.com/document_detail/183482.html).
+       * The success rate of installing the CloudMonitor agent by calling this API operation is approximately 95%. If the installation fails, install the agent manually. For more information about how to install the CloudMonitor agent, see [Install and uninstall the C++ agent](https://help.aliyun.com/document_detail/183482.html).
        * ## Usage notes
-       * This topic provides an example on how to forcibly install the latest version of the CloudMonitor agent on the Alibaba Cloud host i-m5e0k0bexac8tykr****.
+       * This topic provides an example to show how to forcibly install the latest version of the CloudMonitor agent on the Alibaba Cloud host `i-m5e0k0bexac8tykr****`.
        *
        * @param request InstallMonitoringAgentRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2624,15 +2628,15 @@ namespace Cms20190101
       Models::InstallMonitoringAgentResponse installMonitoringAgentWithOptions(const Models::InstallMonitoringAgentRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Installs the CloudMonitor agent on specified Alibaba Cloud hosts.
+       * @summary Installs the CloudMonitor agent on a specified Alibaba Cloud host.
        *
        * @description ## Before you begin
-       * Make sure that Cloud Assistant is installed on the Alibaba Cloud hosts. For more information about how to install Cloud Assistant, see [Cloud Assistant overview](https://help.aliyun.com/document_detail/64601.html).
+       * Make sure that the Cloud Assistant agent is installed on the Alibaba Cloud host. For more information about how to install the Cloud Assistant agent, see [Cloud Assistant overview](https://help.aliyun.com/document_detail/64601.html).
        * ## Background information
        * This operation applies only to Alibaba Cloud hosts, which are ECS instances.
-       * The success rate of installing the CloudMonitor agent by calling this API operation is about 95%. If the installation fails, install the agent manually. For more information about how to install the CloudMonitor agent, see [Install and uninstall the CloudMonitor agent for C++](https://help.aliyun.com/document_detail/183482.html).
+       * The success rate of installing the CloudMonitor agent by calling this API operation is approximately 95%. If the installation fails, install the agent manually. For more information about how to install the CloudMonitor agent, see [Install and uninstall the C++ agent](https://help.aliyun.com/document_detail/183482.html).
        * ## Usage notes
-       * This topic provides an example on how to forcibly install the latest version of the CloudMonitor agent on the Alibaba Cloud host i-m5e0k0bexac8tykr****.
+       * This topic provides an example to show how to forcibly install the latest version of the CloudMonitor agent on the Alibaba Cloud host `i-m5e0k0bexac8tykr****`.
        *
        * @param request InstallMonitoringAgentRequest
        * @return InstallMonitoringAgentResponse
@@ -2640,7 +2644,7 @@ namespace Cms20190101
       Models::InstallMonitoringAgentResponse installMonitoringAgent(const Models::InstallMonitoringAgentRequest &request);
 
       /**
-       * @summary Modifies process monitoring in an application group.
+       * @summary Modifies the process monitoring in an application group.
        *
        * @param request ModifyGroupMonitoringAgentProcessRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2649,7 +2653,7 @@ namespace Cms20190101
       Models::ModifyGroupMonitoringAgentProcessResponse modifyGroupMonitoringAgentProcessWithOptions(const Models::ModifyGroupMonitoringAgentProcessRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies process monitoring in an application group.
+       * @summary Modifies the process monitoring in an application group.
        *
        * @param request ModifyGroupMonitoringAgentProcessRequest
        * @return ModifyGroupMonitoringAgentProcessResponse
@@ -2678,7 +2682,7 @@ namespace Cms20190101
       Models::ModifyHostAvailabilityResponse modifyHostAvailability(const Models::ModifyHostAvailabilityRequest &request);
 
       /**
-       * @summary Calls the ModifyHostInfo operation to modify the display information of a non-Alibaba Cloud host.
+       * @summary Modifies the display information of a non-Alibaba Cloud host.
        *
        * @description ****
        *
@@ -2689,7 +2693,7 @@ namespace Cms20190101
       Models::ModifyHostInfoResponse modifyHostInfoWithOptions(const Models::ModifyHostInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Calls the ModifyHostInfo operation to modify the display information of a non-Alibaba Cloud host.
+       * @summary Modifies the display information of a non-Alibaba Cloud host.
        *
        * @description ****
        *
@@ -2741,9 +2745,9 @@ namespace Cms20190101
       Models::ModifyHybridMonitorSLSGroupResponse modifyHybridMonitorSLSGroup(const Models::ModifyHybridMonitorSLSGroupRequest &request);
 
       /**
-       * @summary Modifies a metric for Simple Log Service (SLS) logs.
+       * @summary Modifies the metric for Simple Log Service (SLS) logs.
        *
-       * @description This topic provides an example of modifying the collection interval of the SLS log monitoring task `36****` to `15` seconds. The response indicates that the metric is modified.
+       * @description This topic provides an example of changing the collection interval of the SLS log monitoring task `36****` to `15` seconds. The response indicates that the metric is successfully modified.
        *
        * @param request ModifyHybridMonitorTaskRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2752,9 +2756,9 @@ namespace Cms20190101
       Models::ModifyHybridMonitorTaskResponse modifyHybridMonitorTaskWithOptions(const Models::ModifyHybridMonitorTaskRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies a metric for Simple Log Service (SLS) logs.
+       * @summary Modifies the metric for Simple Log Service (SLS) logs.
        *
-       * @description This topic provides an example of modifying the collection interval of the SLS log monitoring task `36****` to `15` seconds. The response indicates that the metric is modified.
+       * @description This topic provides an example of changing the collection interval of the SLS log monitoring task `36****` to `15` seconds. The response indicates that the metric is successfully modified.
        *
        * @param request ModifyHybridMonitorTaskRequest
        * @return ModifyHybridMonitorTaskResponse
@@ -2800,7 +2804,7 @@ namespace Cms20190101
       Models::ModifyMetricRuleTemplateResponse modifyMetricRuleTemplate(const Models::ModifyMetricRuleTemplateRequest &request);
 
       /**
-       * @summary You can call the ModifyMonitorGroup operation to modify an application group.
+       * @summary Modifies an application group.
        *
        * @param request ModifyMonitorGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2809,7 +2813,7 @@ namespace Cms20190101
       Models::ModifyMonitorGroupResponse modifyMonitorGroupWithOptions(const Models::ModifyMonitorGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary You can call the ModifyMonitorGroup operation to modify an application group.
+       * @summary Modifies an application group.
        *
        * @param request ModifyMonitorGroupRequest
        * @return ModifyMonitorGroupResponse
@@ -2836,7 +2840,7 @@ namespace Cms20190101
       /**
        * @summary Modifies a site monitoring task.
        *
-       * @description This operation modifies an existing site monitoring task. Before calling this operation, call [DescribeSiteMonitorList](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) to query the tasks under the target account and obtain the `TaskId`. If no task exists, call CreateSiteMonitor to create one first. Before creating a task, call [DescribeMonitorResourceQuotaAttribute](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) to check the quota and usage of `ResourceQuota.SiteMonitorTask`, as well as the `SuitInfo` package information. If no available quota exists, adjust the package or quota first.
+       * @description This operation modifies an existing site monitoring task. First, call [DescribeSiteMonitorList](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) to query the tasks within the target account and obtain the `TaskId`. If no task exists, use CreateSiteMonitor to create one. Before creation, call [DescribeMonitorResourceQuotaAttribute](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) to verify the quota and usage of `ResourceQuota.SiteMonitorTask` and the `SuitInfo` plan details. If no quota is available for creation, adjust the plan or quota first.
        *
        * @param request ModifySiteMonitorRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2847,7 +2851,7 @@ namespace Cms20190101
       /**
        * @summary Modifies a site monitoring task.
        *
-       * @description This operation modifies an existing site monitoring task. Before calling this operation, call [DescribeSiteMonitorList](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) to query the tasks under the target account and obtain the `TaskId`. If no task exists, call CreateSiteMonitor to create one first. Before creating a task, call [DescribeMonitorResourceQuotaAttribute](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) to check the quota and usage of `ResourceQuota.SiteMonitorTask`, as well as the `SuitInfo` package information. If no available quota exists, adjust the package or quota first.
+       * @description This operation modifies an existing site monitoring task. First, call [DescribeSiteMonitorList](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) to query the tasks within the target account and obtain the `TaskId`. If no task exists, use CreateSiteMonitor to create one. Before creation, call [DescribeMonitorResourceQuotaAttribute](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) to verify the quota and usage of `ResourceQuota.SiteMonitorTask` and the `SuitInfo` plan details. If no quota is available for creation, adjust the plan or quota first.
        *
        * @param request ModifySiteMonitorRequest
        * @return ModifySiteMonitorResponse
@@ -2906,9 +2910,9 @@ namespace Cms20190101
       Models::PutCustomEventResponse putCustomEvent(const Models::PutCustomEventRequest &request);
 
       /**
-       * @summary Calls the PutCustomEventRule operation to create an alert rule for a custom event.
+       * @summary Creates a custom event-triggered alert rule.
        *
-       * @description Before you call this operation, you must call the PutCustomEvent operation to report the monitoring data of the custom event. For more information, see [PutCustomEvent](https://help.aliyun.com/document_detail/115012.html).
+       * @description Before calling this operation, call the PutCustomEvent operation to report the monitoring data of custom events. For more information, see [PutCustomEvent](https://help.aliyun.com/document_detail/115012.html).
        *
        * @param request PutCustomEventRuleRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2917,9 +2921,9 @@ namespace Cms20190101
       Models::PutCustomEventRuleResponse putCustomEventRuleWithOptions(const Models::PutCustomEventRuleRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Calls the PutCustomEventRule operation to create an alert rule for a custom event.
+       * @summary Creates a custom event-triggered alert rule.
        *
-       * @description Before you call this operation, you must call the PutCustomEvent operation to report the monitoring data of the custom event. For more information, see [PutCustomEvent](https://help.aliyun.com/document_detail/115012.html).
+       * @description Before calling this operation, call the PutCustomEvent operation to report the monitoring data of custom events. For more information, see [PutCustomEvent](https://help.aliyun.com/document_detail/115012.html).
        *
        * @param request PutCustomEventRuleRequest
        * @return PutCustomEventRuleResponse
@@ -2969,10 +2973,10 @@ namespace Cms20190101
       Models::PutCustomMetricRuleResponse putCustomMetricRule(const Models::PutCustomMetricRuleRequest &request);
 
       /**
-       * @summary Creates or modifies an event-triggered alert rule by calling the PutEventRule operation.
+       * @summary Creates or modifies an event-triggered alert rule.
        *
-       * @description If the specified alert rule name does not exist, a new alert rule is created. If the specified alert rule name already exists, the existing alert rule is modified.
-       * This topic provides an example on how to create an event-triggered alert rule named `myRuleName` for the Alibaba Cloud service `ecs`.
+       * @description If the alert rule name does not exist, a new alert rule is created. If the alert rule name already exists, the existing alert rule is modified.
+       * This topic provides an example of creating an event-triggered alert rule named `myRuleName` for the `ecs` Alibaba Cloud service.
        *
        * @param request PutEventRuleRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2981,10 +2985,10 @@ namespace Cms20190101
       Models::PutEventRuleResponse putEventRuleWithOptions(const Models::PutEventRuleRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates or modifies an event-triggered alert rule by calling the PutEventRule operation.
+       * @summary Creates or modifies an event-triggered alert rule.
        *
-       * @description If the specified alert rule name does not exist, a new alert rule is created. If the specified alert rule name already exists, the existing alert rule is modified.
-       * This topic provides an example on how to create an event-triggered alert rule named `myRuleName` for the Alibaba Cloud service `ecs`.
+       * @description If the alert rule name does not exist, a new alert rule is created. If the alert rule name already exists, the existing alert rule is modified.
+       * This topic provides an example of creating an event-triggered alert rule named `myRuleName` for the `ecs` Alibaba Cloud service.
        *
        * @param request PutEventRuleRequest
        * @return PutEventRuleResponse
@@ -2992,7 +2996,7 @@ namespace Cms20190101
       Models::PutEventRuleResponse putEventRule(const Models::PutEventRuleRequest &request);
 
       /**
-       * @summary Adds or modifies the notification channels of an event-triggered alert rule by calling the PutEventRuleTargets operation.
+       * @summary Adds or modifies the notification channels for a rule.
        *
        * @param request PutEventRuleTargetsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3001,7 +3005,7 @@ namespace Cms20190101
       Models::PutEventRuleTargetsResponse putEventRuleTargetsWithOptions(const Models::PutEventRuleTargetsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds or modifies the notification channels of an event-triggered alert rule by calling the PutEventRuleTargets operation.
+       * @summary Adds or modifies the notification channels for a rule.
        *
        * @param request PutEventRuleTargetsRequest
        * @return PutEventRuleTargetsResponse
@@ -3032,7 +3036,7 @@ namespace Cms20190101
       /**
        * @deprecated OpenAPI PutExporterRule is deprecated
        *
-       * @summary exporter
+       * @summary Invokes the PutExporterRule API operation to create or modify data export rules.
        *
        * @param request PutExporterRuleRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3043,7 +3047,7 @@ namespace Cms20190101
       /**
        * @deprecated OpenAPI PutExporterRule is deprecated
        *
-       * @summary exporter
+       * @summary Invokes the PutExporterRule API operation to create or modify data export rules.
        *
        * @param request PutExporterRuleRequest
        * @return PutExporterRuleResponse
@@ -3053,7 +3057,7 @@ namespace Cms20190101
       /**
        * @summary Creates or modifies an alert rule in a specified application group.
        *
-       * @description This topic provides an example on how to create an alert rule for the `cpu_total` monitoring metric of the Elastic Compute Service (ECS) server, an Alibaba Cloud service, in the application group `17285****`. The alert rule ID is `123456`, the alert rule name is `Rule_test`, the alert level is `Critical`, the statistical method is `Average`, the threshold comparison operator is `GreaterThanOrEqualToThreshold`, the threshold is `90`, and the retry count is `3`. The response shows that the alert rule is created and the alert rule ID is `123456`.
+       * @description This topic provides an example on how to create an alert rule for the `cpu_total` monitoring metric of the Alibaba Cloud service Elastic Computing Service server in the application group `17285****`. The alert rule ID is `123456`, the alert rule name is `Rule_test`, the alert level is `Critical`, the statistical method is `Average`, the comparison operator is `GreaterThanOrEqualToThreshold`, the threshold is `90`, and the retry count is `3`. The response shows that the alert rule is created and the alert rule ID is `123456`.
        *
        * @param request PutGroupMetricRuleRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3064,7 +3068,7 @@ namespace Cms20190101
       /**
        * @summary Creates or modifies an alert rule in a specified application group.
        *
-       * @description This topic provides an example on how to create an alert rule for the `cpu_total` monitoring metric of the Elastic Compute Service (ECS) server, an Alibaba Cloud service, in the application group `17285****`. The alert rule ID is `123456`, the alert rule name is `Rule_test`, the alert level is `Critical`, the statistical method is `Average`, the threshold comparison operator is `GreaterThanOrEqualToThreshold`, the threshold is `90`, and the retry count is `3`. The response shows that the alert rule is created and the alert rule ID is `123456`.
+       * @description This topic provides an example on how to create an alert rule for the `cpu_total` monitoring metric of the Alibaba Cloud service Elastic Computing Service server in the application group `17285****`. The alert rule ID is `123456`, the alert rule name is `Rule_test`, the alert level is `Critical`, the statistical method is `Average`, the comparison operator is `GreaterThanOrEqualToThreshold`, the threshold is `90`, and the retry count is `3`. The response shows that the alert rule is created and the alert rule ID is `123456`.
        *
        * @param request PutGroupMetricRuleRequest
        * @return PutGroupMetricRuleResponse
@@ -3072,14 +3076,14 @@ namespace Cms20190101
       Models::PutGroupMetricRuleResponse putGroupMetricRule(const Models::PutGroupMetricRuleRequest &request);
 
       /**
-       * @summary Reports specified monitoring data to a specified metric namespace in Hybrid Cloud Monitoring.
+       * @summary Reports specified monitoring data to a specified metric repository in Hybrid Cloud Monitoring.
        *
        * @description ## Before you begin
-       * Make sure that Hybrid Cloud Monitoring is activated. For more information, see [Activate Hybrid Cloud Monitoring](https://help.aliyun.com/document_detail/250773.html).
+       * Make sure you have activated Hybrid Cloud Monitoring (CloudMonitor). For more information, see [Activate Hybrid Cloud Monitoring](https://help.aliyun.com/document_detail/250773.html).
        * ## Limits
-       * The size of monitoring data reported in a single request must be less than or equal to 1 MB.
+       * The size of monitoring data reported in a single call cannot exceed 1 MB.
        * ## Usage notes
-       * This topic provides an example on how to report the monitoring data of the `CPU_Usage` metric to the `default-aliyun` metric namespace in Hybrid Cloud Monitoring.
+       * This topic provides an example to show how to report the monitoring data of the monitoring metrics `CPU_Usage` to the `default-aliyun` metric repository in Hybrid Cloud Monitoring (CloudMonitor).
        *
        * @param request PutHybridMonitorMetricDataRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3088,14 +3092,14 @@ namespace Cms20190101
       Models::PutHybridMonitorMetricDataResponse putHybridMonitorMetricDataWithOptions(const Models::PutHybridMonitorMetricDataRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Reports specified monitoring data to a specified metric namespace in Hybrid Cloud Monitoring.
+       * @summary Reports specified monitoring data to a specified metric repository in Hybrid Cloud Monitoring.
        *
        * @description ## Before you begin
-       * Make sure that Hybrid Cloud Monitoring is activated. For more information, see [Activate Hybrid Cloud Monitoring](https://help.aliyun.com/document_detail/250773.html).
+       * Make sure you have activated Hybrid Cloud Monitoring (CloudMonitor). For more information, see [Activate Hybrid Cloud Monitoring](https://help.aliyun.com/document_detail/250773.html).
        * ## Limits
-       * The size of monitoring data reported in a single request must be less than or equal to 1 MB.
+       * The size of monitoring data reported in a single call cannot exceed 1 MB.
        * ## Usage notes
-       * This topic provides an example on how to report the monitoring data of the `CPU_Usage` metric to the `default-aliyun` metric namespace in Hybrid Cloud Monitoring.
+       * This topic provides an example to show how to report the monitoring data of the monitoring metrics `CPU_Usage` to the `default-aliyun` metric repository in Hybrid Cloud Monitoring (CloudMonitor).
        *
        * @param request PutHybridMonitorMetricDataRequest
        * @return PutHybridMonitorMetricDataResponse
@@ -3103,9 +3107,10 @@ namespace Cms20190101
       Models::PutHybridMonitorMetricDataResponse putHybridMonitorMetricData(const Models::PutHybridMonitorMetricDataRequest &request);
 
       /**
-       * @summary Creates or modifies a log monitoring metric by calling the PutLogMonitor operation.
+       * @summary Creates or modifies a log monitoring task.
        *
-       * @description This topic provides an example of how to create a log monitoring metric named `cpu_total`. The response shows that the log monitoring metric is created. The log monitoring metric ID is `16****`.
+       * @description This topic provides an example of creating a log monitoring task named `cpu_total`. The response shows that the log monitoring task is created and the log monitoring ID is `16****`.
+       * Before you call this operation, you can call [DescribeMonitorResourceQuotaAttribute](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) to query the `ResourceQuota.LogMonitor` quota and `SuitInfo` plan information of the current account. Before creating a log monitoring task, make sure that the current quota allows you to create more tasks. If the quota is insufficient, adjust the plan or quota first.
        *
        * @param request PutLogMonitorRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3114,9 +3119,10 @@ namespace Cms20190101
       Models::PutLogMonitorResponse putLogMonitorWithOptions(const Models::PutLogMonitorRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates or modifies a log monitoring metric by calling the PutLogMonitor operation.
+       * @summary Creates or modifies a log monitoring task.
        *
-       * @description This topic provides an example of how to create a log monitoring metric named `cpu_total`. The response shows that the log monitoring metric is created. The log monitoring metric ID is `16****`.
+       * @description This topic provides an example of creating a log monitoring task named `cpu_total`. The response shows that the log monitoring task is created and the log monitoring ID is `16****`.
+       * Before you call this operation, you can call [DescribeMonitorResourceQuotaAttribute](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) to query the `ResourceQuota.LogMonitor` quota and `SuitInfo` plan information of the current account. Before creating a log monitoring task, make sure that the current quota allows you to create more tasks. If the quota is insufficient, adjust the plan or quota first.
        *
        * @param request PutLogMonitorRequest
        * @return PutLogMonitorResponse
@@ -3164,7 +3170,7 @@ namespace Cms20190101
       Models::PutMonitorGroupDynamicRuleResponse putMonitorGroupDynamicRule(const Models::PutMonitorGroupDynamicRuleRequest &request);
 
       /**
-       * @summary Sets the global configurations of the CloudMonitor agent.
+       * @summary Configures the global settings of the CloudMonitor agent.
        *
        * @param request PutMonitoringConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3173,7 +3179,7 @@ namespace Cms20190101
       Models::PutMonitoringConfigResponse putMonitoringConfigWithOptions(const Models::PutMonitoringConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Sets the global configurations of the CloudMonitor agent.
+       * @summary Configures the global settings of the CloudMonitor agent.
        *
        * @param request PutMonitoringConfigRequest
        * @return PutMonitoringConfigResponse
@@ -3181,10 +3187,10 @@ namespace Cms20190101
       Models::PutMonitoringConfigResponse putMonitoringConfig(const Models::PutMonitoringConfigRequest &request);
 
       /**
-       * @summary Sets an alert rule.
+       * @summary Configures an alert rule.
        *
-       * @description This topic provides an example of the Settings for a threshold-based alert rule for the `cpu_total` metric of an Elastic Computing Service (ECS) server instance `i-uf6j91r34rnwawoo****` in the `acs_ecs_dashboard` namespace. The alert contact group of the alert rule is `ECS_Group`, the alert rule name is `test123`, the alert rule ID is `a151cd6023eacee2f0978e03863cc1697c89508****`, the statistical method for the Critical level is `Average`, the comparison operator for the Critical level is `GreaterThanOrEqualToThreshold`, the threshold for the Critical level is `90`, and the alert retry count for the Critical level is `3`.
-       * > On August 15, 2024, Statistics validation increases. The statistical value must match the Statistics value of the corresponding metric. For more information about how to obtain the valid values of this parameter, see [Alibaba Cloud service monitoring metrics](https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics).
+       * @description This topic provides an example on how to configure the Settings for a threshold alert rule for the `cpu_total` metric of the ECS cloud server instance `i-uf6j91r34rnwawoo****` in the `acs_ecs_dashboard` namespace. The alert contact group for the alert rule is `ECS_Group`, the alert rule name is `test123`, the alert rule ID is `a151cd6023eacee2f0978e03863cc1697c89508****`, the statistical method for the Critical level is `Average`, the comparison operator for the Critical level is `GreaterThanOrEqualToThreshold`, the threshold for the Critical level is `90`, and the number of alert retries for the Critical level is `3`.
+       * > On August 15, 2024, Statistics validation was added. The statistical value must match the Statistics of the corresponding metric. For more information about how to obtain the valid values for this parameter, see [Alibaba Cloud service metrics](https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics).
        *
        * @param tmpReq PutResourceMetricRuleRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3193,10 +3199,10 @@ namespace Cms20190101
       Models::PutResourceMetricRuleResponse putResourceMetricRuleWithOptions(const Models::PutResourceMetricRuleRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Sets an alert rule.
+       * @summary Configures an alert rule.
        *
-       * @description This topic provides an example of the Settings for a threshold-based alert rule for the `cpu_total` metric of an Elastic Computing Service (ECS) server instance `i-uf6j91r34rnwawoo****` in the `acs_ecs_dashboard` namespace. The alert contact group of the alert rule is `ECS_Group`, the alert rule name is `test123`, the alert rule ID is `a151cd6023eacee2f0978e03863cc1697c89508****`, the statistical method for the Critical level is `Average`, the comparison operator for the Critical level is `GreaterThanOrEqualToThreshold`, the threshold for the Critical level is `90`, and the alert retry count for the Critical level is `3`.
-       * > On August 15, 2024, Statistics validation increases. The statistical value must match the Statistics value of the corresponding metric. For more information about how to obtain the valid values of this parameter, see [Alibaba Cloud service monitoring metrics](https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics).
+       * @description This topic provides an example on how to configure the Settings for a threshold alert rule for the `cpu_total` metric of the ECS cloud server instance `i-uf6j91r34rnwawoo****` in the `acs_ecs_dashboard` namespace. The alert contact group for the alert rule is `ECS_Group`, the alert rule name is `test123`, the alert rule ID is `a151cd6023eacee2f0978e03863cc1697c89508****`, the statistical method for the Critical level is `Average`, the comparison operator for the Critical level is `GreaterThanOrEqualToThreshold`, the threshold for the Critical level is `90`, and the number of alert retries for the Critical level is `3`.
+       * > On August 15, 2024, Statistics validation was added. The statistical value must match the Statistics of the corresponding metric. For more information about how to obtain the valid values for this parameter, see [Alibaba Cloud service metrics](https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics).
        *
        * @param request PutResourceMetricRuleRequest
        * @return PutResourceMetricRuleResponse
@@ -3227,7 +3233,7 @@ namespace Cms20190101
       Models::PutResourceMetricRulesResponse putResourceMetricRules(const Models::PutResourceMetricRulesRequest &request);
 
       /**
-       * @summary The RemoveTags operation removes one or more tags.
+       * @summary Removes tags.
        *
        * @param request RemoveTagsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3236,7 +3242,7 @@ namespace Cms20190101
       Models::RemoveTagsResponse removeTagsWithOptions(const Models::RemoveTagsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary The RemoveTags operation removes one or more tags.
+       * @summary Removes tags.
        *
        * @param request RemoveTagsRequest
        * @return RemoveTagsResponse
@@ -3244,9 +3250,9 @@ namespace Cms20190101
       Models::RemoveTagsResponse removeTags(const Models::RemoveTagsRequest &request);
 
       /**
-       * @summary Debugs a system event of an Alibaba Cloud service.
+       * @summary Simulates system events for cloud resources.
        *
-       * @description Tests whether a system event can be triggered as expected. Simulates a system event and verifies the response when the event triggers an alert.
+       * @description This operation tests whether the trigger logic of resource configurations meets expectations. It sends a test event to help you verify whether the content returned after the corresponding event triggers an alert meets expectations.
        *
        * @param request SendDryRunSystemEventRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3255,9 +3261,9 @@ namespace Cms20190101
       Models::SendDryRunSystemEventResponse sendDryRunSystemEventWithOptions(const Models::SendDryRunSystemEventRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Debugs a system event of an Alibaba Cloud service.
+       * @summary Simulates system events for cloud resources.
        *
-       * @description Tests whether a system event can be triggered as expected. Simulates a system event and verifies the response when the event triggers an alert.
+       * @description This operation tests whether the trigger logic of resource configurations meets expectations. It sends a test event to help you verify whether the content returned after the corresponding event triggers an alert meets expectations.
        *
        * @param request SendDryRunSystemEventRequest
        * @return SendDryRunSystemEventResponse

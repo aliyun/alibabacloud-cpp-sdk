@@ -65,7 +65,7 @@ namespace Models
 
 
     protected:
-      // The group process ID.
+      // The ID of the group process.
       shared_ptr<string> groupProcessId_ {};
     };
 
@@ -121,9 +121,9 @@ namespace Models
     shared_ptr<CreateGroupMonitoringAgentProcessResponseBody::Resource> resource_ {};
     // Indicates whether the operation was successful. Valid values:
     // 
-    // - true: The operation was successful.
+    // - true: Successful.
     // 
-    // - false: The operation failed.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

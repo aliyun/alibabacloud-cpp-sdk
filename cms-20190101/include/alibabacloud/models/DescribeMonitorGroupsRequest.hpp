@@ -214,11 +214,11 @@ namespace Models
 
 
   protected:
-    // The ID of the intelligent tag rule.
+    // The ID of the dynamic tag rule.
     shared_ptr<string> dynamicTagRuleId_ {};
-    // The tag key used to create the application group by using intelligent tags.
+    // The tag key used to create the application group by using dynamic tags.
     shared_ptr<string> groupFounderTagKey_ {};
-    // The tag value used to create the application group by using intelligent tags.
+    // The tag value used to create the application group by using dynamic tags.
     shared_ptr<string> groupFounderTagValue_ {};
     // The ID of the application group. Separate multiple application group IDs with commas (,).
     shared_ptr<string> groupId_ {};
@@ -249,22 +249,22 @@ namespace Models
     shared_ptr<vector<DescribeMonitorGroupsRequest::Tag>> tag_ {};
     // The type of the application group. Valid values:
     // - custom: custom application group
-    // - ehpc_cluster: application group from EHPC cluster synchronization
-    // - kubernetes: application group from Container Service for Kubernetes synchronization
-    // - tag: application group from automatic creation by using labels
+    // - ehpc_cluster: application group created through synchronization with an EHPC cluster
+    // - kubernetes: application group created through synchronization with Container Service for Kubernetes
+    // - tag: application group created through automatic creation by using labels
     // - resMgr: application group created by using resource groups
-    // - ess: application group from elastic scaling synchronization
-    // - aone_group: application group synchronized from or associated with an Aone application
+    // - ess: application group created through synchronization with elastic scaling (ESS)
+    // - aone_group: application group created through synchronization with or associated with an Aone application
     shared_ptr<string> type_ {};
     // The types of the application groups. Valid values:
     // 
     // - custom: custom application group
-    // - ehpc_cluster: application group from EHPC cluster synchronization
-    // - kubernetes: application group from Container Service for Kubernetes synchronization
-    // - tag: application group from automatic creation by using labels
+    // - ehpc_cluster: application group created through synchronization with an EHPC cluster
+    // - kubernetes: application group created through synchronization with Container Service for Kubernetes
+    // - tag: application group created through automatic creation by using labels
     // - resMgr: application group created by using resource groups
-    // - ess: application group from elastic scaling synchronization
-    // - aone_group: application group synchronized from or associated with an Aone application
+    // - ess: application group created through synchronization with elastic scaling (ESS)
+    // - aone_group: application group created through synchronization with or associated with an Aone application
     shared_ptr<string> types_ {};
   };
 

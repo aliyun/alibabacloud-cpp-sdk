@@ -87,9 +87,9 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // Indicates whether the operation is successful. Valid values:
     // 
-    // - true: Success.
+    // - true: The operation is successful.
     // 
-    // - false: Failure.
+    // - false: The operation fails.
     shared_ptr<bool> success_ {};
   };
 

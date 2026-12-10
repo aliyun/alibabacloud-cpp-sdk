@@ -97,11 +97,11 @@ namespace Models
     // The status code.
     // > A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The monitoring data list.
+    // The list of monitoring data.
     shared_ptr<string> datapoints_ {};
     // The error message.
     shared_ptr<string> message_ {};
-    // The pagination cursor.
+    // The pagination token.
     shared_ptr<string> nextToken_ {};
     // The time interval.
     // 

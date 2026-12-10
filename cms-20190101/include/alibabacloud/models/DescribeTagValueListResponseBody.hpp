@@ -111,9 +111,7 @@ namespace Models
 
 
   protected:
-    // The status code.
-    // 
-    // > A status code of 200 indicates a successful response.
+    // The status code. 200 indicates success.
     shared_ptr<string> code_ {};
     // The error message.
     shared_ptr<string> message_ {};
@@ -121,9 +119,9 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // Indicates whether the operation was successful. Valid values:
     // 
-    // - true: The operation was successful.
+    // - true: Successful.
     // 
-    // - false: The operation failed.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
     shared_ptr<DescribeTagValueListResponseBody::TagValues> tagValues_ {};
   };

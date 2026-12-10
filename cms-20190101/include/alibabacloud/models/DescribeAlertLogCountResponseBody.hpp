@@ -122,7 +122,7 @@ namespace Models
 
 
     protected:
-      // The number of alert history records.
+      // The total number of alert history records.
       shared_ptr<int32_t> count_ {};
       // The details of the alert history statistics.
       shared_ptr<vector<AlertLogCount::Logs>> logs_ {};
@@ -168,11 +168,11 @@ namespace Models
 
 
   protected:
-    // The statistics of the alert history count.
+    // The alert history statistics.
     shared_ptr<vector<DescribeAlertLogCountResponseBody::AlertLogCount>> alertLogCount_ {};
-    // The status code.
+    // The HTTP status code.
     // 
-    // > 200 indicates success.
+    // > A status code of 200 indicates that the request is successful.
     shared_ptr<string> code_ {};
     // The error message.
     shared_ptr<string> message_ {};
@@ -180,9 +180,9 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // Indicates whether the operation is successful. Valid values:
     // 
-    // - true: Successful.
+    // - true: The operation is successful.
     // 
-    // - false: Failed.
+    // - false: The operation fails.
     shared_ptr<bool> success_ {};
   };
 

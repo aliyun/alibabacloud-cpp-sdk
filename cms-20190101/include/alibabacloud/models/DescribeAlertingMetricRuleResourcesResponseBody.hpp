@@ -591,7 +591,7 @@ namespace Models
 
   protected:
     // The status code.
-    // >A value of 200 indicates success.
+    // >200 indicates success.
     shared_ptr<int32_t> code_ {};
     // The error message.
     shared_ptr<string> message_ {};
@@ -604,7 +604,7 @@ namespace Models
     // 
     // - false: The operation failed.
     shared_ptr<bool> success_ {};
-    // The total number of records.
+    // The total number of entries.
     shared_ptr<int32_t> total_ {};
   };
 

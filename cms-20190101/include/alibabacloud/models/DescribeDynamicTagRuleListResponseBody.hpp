@@ -446,13 +446,13 @@ namespace Models
   protected:
     // The status code.
     // 
-    // > A status code of 200 indicates that the operation was successful.
+    // > A value of 200 indicates success.
     shared_ptr<string> code_ {};
     // The error message.
     shared_ptr<string> message_ {};
     // The page number.
     shared_ptr<string> pageNumber_ {};
-    // The number of entries returned per page.
+    // The number of entries per page.
     shared_ptr<string> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

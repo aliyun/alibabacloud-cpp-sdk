@@ -112,7 +112,7 @@ namespace Models
 
   protected:
     // The status code.
-    // >A value of 200 indicates success.
+    // >200 indicates success.
     shared_ptr<string> code_ {};
     // The error message.
     shared_ptr<string> message_ {};

@@ -112,16 +112,15 @@ namespace Models
 
   protected:
     // The status code.
-    // 
-    // > A status code of 200 indicates that the request was successful.
+    // > 200 indicates success.
     shared_ptr<string> code_ {};
     // The error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful. Valid values:
+    // Indicates whether the operation is successful. Valid values:
     // 
-    // - true: The operation was successful.
+    // - true: The operation is successful.
     // 
     // - false: The operation failed.
     shared_ptr<bool> success_ {};

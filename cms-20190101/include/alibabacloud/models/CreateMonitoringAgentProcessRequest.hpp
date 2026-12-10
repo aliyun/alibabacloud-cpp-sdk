@@ -72,7 +72,7 @@ namespace Models
     shared_ptr<string> instanceId_ {};
     // The name of the process.
     shared_ptr<string> processName_ {};
-    // The user who launches the process.
+    // The user that runs the process.
     shared_ptr<string> processUser_ {};
     shared_ptr<string> regionId_ {};
   };

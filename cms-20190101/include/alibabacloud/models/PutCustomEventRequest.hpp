@@ -88,17 +88,17 @@ namespace Models
 
 
     protected:
-      // The event content. Valid values of N: 1 to 50.
+      // The content of the event. Valid values of N: 1 to 50.
       // 
       // This parameter is required.
       shared_ptr<string> content_ {};
-      // The event name. Valid values of N: 1 to 50.
+      // The name of the event. Valid values of N: 1 to 50.
       // 
       // This parameter is required.
       shared_ptr<string> eventName_ {};
       // The ID of the application group. Valid values of N: 0 to 50.
       // 
-      // Default value: 0. A value of 0 indicates that the reported event does not belong to any application group.
+      // Default value: 0.0. A value of 0.0 indicates that the reported event does not belong to any application group.
       shared_ptr<string> groupId_ {};
       // The time when the event occurred. Valid values of N: 1 to 50.
       shared_ptr<string> time_ {};

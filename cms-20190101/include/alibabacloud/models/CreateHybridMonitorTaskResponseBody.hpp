@@ -77,7 +77,7 @@ namespace Models
   protected:
     // The status code.
     // 
-    // > A status code of 200 indicates that the call was successful.
+    // > A status code of 200 indicates that the request was successful.
     shared_ptr<string> code_ {};
     // The error message.
     shared_ptr<string> message_ {};

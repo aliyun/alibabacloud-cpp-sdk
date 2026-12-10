@@ -113,7 +113,7 @@ namespace Models
     // 
     // > A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The details of the node modification task result.
+    // The task result details of the node modification.
     shared_ptr<ModifySiteMonitorResponseBody::Data> data_ {};
     // The returned message.
     shared_ptr<string> message_ {};

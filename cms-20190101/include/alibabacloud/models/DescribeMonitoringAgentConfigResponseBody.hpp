@@ -94,7 +94,7 @@ namespace Models
 
 
   protected:
-    // Indicates whether the CloudMonitor agent is automatically installed on existing Elastic Compute Service (ECS) instances. Valid values:
+    // Indicates whether the CloudMonitor agent is automatically installed on existing ECS instances. Valid values:
     // 
     // - true
     // 
@@ -102,9 +102,9 @@ namespace Models
     shared_ptr<bool> autoInstall_ {};
     // The status code.
     // 
-    // > The status code 200 indicates that the request was successful.
+    // > A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The cloud services for which proactive alerting is enabled.
+    // The Alibaba Cloud services for which one-click alerting is enabled.
     shared_ptr<string> enableActiveAlert_ {};
     // Indicates whether the CloudMonitor agent is automatically installed on newly purchased ECS instances. Valid values:
     // 
@@ -116,11 +116,11 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
+    // Indicates whether the operation is successful. Valid values:
     // 
-    // - true
+    // - true: The operation is successful.
     // 
-    // - false
+    // - false: The operation failed.
     shared_ptr<bool> success_ {};
   };
 

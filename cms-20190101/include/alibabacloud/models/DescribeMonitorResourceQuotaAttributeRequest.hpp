@@ -49,9 +49,9 @@ namespace Models
 
   protected:
     shared_ptr<string> regionId_ {};
-    // Specifies whether the response includes used quotas. Valid values:
-    // - true (default): Included.
-    // - false: Not included.
+    // Specifies whether the response includes the used quotas. Valid values:
+    // - true (default): The used quotas are included.
+    // - false: The used quotas are not included.
     shared_ptr<bool> showUsed_ {};
   };
 

@@ -88,17 +88,17 @@ namespace Models
     shared_ptr<string> dynamicTagRuleId_ {};
     // The page number.
     // 
-    // Start value: 1. Default value: 1.
+    // Starting value: 1. Default value: 1.
     shared_ptr<string> pageNumber_ {};
-    // The number of entries to return on each page.
+    // The number of entries per page.
     // 
-    // Start value: 1. Default value: 30.
+    // Starting value: 1. Default value: 30.
     shared_ptr<string> pageSize_ {};
     // The tag key.
     // 
     // For more information about how to obtain a tag key, see [DescribeTagKeyList](https://help.aliyun.com/document_detail/145558.html).
     shared_ptr<string> tagKey_ {};
-    // The region ID of the tag.
+    // The region ID to which the tag belongs.
     shared_ptr<string> tagRegionId_ {};
     // The tag value.
     // 

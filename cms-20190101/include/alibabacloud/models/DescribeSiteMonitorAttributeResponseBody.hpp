@@ -1245,13 +1245,13 @@ namespace Models
 
 
         protected:
-          // Supported only in multi-step monitoring. The AccessKey ID passed when using Alibaba Cloud authentication. Store it in an encrypted format.
+          // Supported only in multi-step monitoring. The AccessKey ID used for Alibaba Cloud authentication. We recommend that you store it in an encrypted format.
           shared_ptr<string> accessKeyId_ {};
-          // Supported only in multi-step monitoring. The AccessKey secret passed when using Alibaba Cloud authentication. Store it in an encrypted format.
+          // Supported only in multi-step monitoring. The AccessKey secret used for Alibaba Cloud authentication. We recommend that you store it in an encrypted format.
           shared_ptr<string> accessKeySecret_ {};
-          // Supported only in multi-step monitoring. The requested API operation when using Alibaba Cloud operations.
+          // Supported only in multi-step monitoring. The API operation requested when using Alibaba Cloud operations.
           shared_ptr<string> apiAction_ {};
-          // Supported only in multi-step monitoring. The requested API version when using Alibaba Cloud operations.
+          // Supported only in multi-step monitoring. The API version requested when using Alibaba Cloud operations.
           shared_ptr<string> apiVersion_ {};
           // The OAuth 2.0 authentication style. Valid values: ROA and RPC.
           shared_ptr<string> authStyle_ {};
@@ -1259,26 +1259,26 @@ namespace Models
           shared_ptr<string> clientId_ {};
           // The client secret used for client authentication in OAuth 2.0.
           shared_ptr<string> clientSecret_ {};
-          // The authentication type used in OAuth 2.0 authentication. Valid values: client_credentials and password.
+          // The grant type used in OAuth 2.0 authentication. Valid values: client_credentials and password.
           shared_ptr<string> grantType_ {};
           // The password used for HTTP Basic Authentication.
           shared_ptr<string> password_ {};
-          // Supported only in multi-step monitoring. The region ID of the request when using Alibaba Cloud authentication.
+          // Supported only in multi-step monitoring. The region ID requested when using Alibaba Cloud authentication.
           shared_ptr<string> regionId_ {};
           shared_ptr<AuthInfo::Scopes> scopes_ {};
-          // The service name when using AWS authentication.
+          // The service name requested when AWS authentication is used.
           shared_ptr<string> serviceName_ {};
           // The session token used for AWS authentication.
           shared_ptr<string> sessionToken_ {};
-          // The authentication server address in OAuth 2.0.
+          // The authorization server URL in OAuth 2.0.
           shared_ptr<string> tokenUrl_ {};
           // The authentication type. Currently, HTTP Basic Authentication is supported. Valid value: basic.
           shared_ptr<string> type_ {};
-          // In digest authentication, this parameter specifies whether the key is stored in the cookie of the client.
+          // Specifies whether the key is stored in the client cookie during digest authentication.
           shared_ptr<bool> useCookieSessionKey_ {};
           // The username used for HTTP Basic Authentication.
           shared_ptr<string> username_ {};
-          // Supported only in multi-step monitoring. Specifies whether the operation has additional resources when this step uses Alibaba Cloud authentication.
+          // Supported only in multi-step monitoring. Specifies whether the operation involves additional resources when Alibaba Cloud authentication is used in this step.
           shared_ptr<bool> withAddonResources_ {};
         };
 
@@ -1890,12 +1890,13 @@ namespace Models
         shared_ptr<OptionJson::BrowserHosts> browserHosts_ {};
         shared_ptr<OptionJson::BrowserInfo> browserInfo_ {};
         // Specifies whether to ignore certificate errors. Valid values:
-        // - false: do not ignore certificate errors
-        // - true: ignore certificate errors
+        // 
+        // - false: Do not ignore certificate errors.
+        // - true: Ignore certificate errors.
         shared_ptr<bool> browserInsecure_ {};
-        // The browser monitoring version. Valid values:
-        // - 1: Single-page monitoring.
-        // - 2: Multi-page monitoring.
+        // The browser probing version. Valid values:
+        // - 1: Single-page probing.
+        // - 2: Multi-page probing.
         shared_ptr<string> browserTaskVersion_ {};
         shared_ptr<OptionJson::ConfigVariables> configVariables_ {};
         // The cookie sent in the HTTP request.
@@ -1908,7 +1909,7 @@ namespace Models
         // - false: Automatic PING network latency probing is disabled.
         // - true: Automatic PING network latency probing is enabled.
         shared_ptr<bool> diagnosisPing_ {};
-        // The DNS hijacking whitelist.
+        // The DNS hijacking configuration list.
         shared_ptr<string> dnsHijackWhitelist_ {};
         // The DNS matching rule. Valid values:
         // - IN_DNS: The expected aliases or IP addresses are all included in the DNS response.
@@ -1918,10 +1919,10 @@ namespace Models
         shared_ptr<string> dnsMatchRule_ {};
         // The IP address of the DNS server.
         // 
-        // > This parameter applies only to the DNS monitoring type.
+        // > This parameter applies only to the DNS probing type.
         shared_ptr<string> dnsServer_ {};
-        // The DNS record type. This parameter applies only to the DNS monitoring type. Valid values:
-        // - A: Specifies the IP address that corresponds to a hostname or domain name.
+        // The DNS resolution type. This parameter applies only to the DNS probing type. Valid values:
+        // - A: Specifies the IP address corresponding to a hostname or domain name.
         // - CNAME: Maps multiple domain names to another domain name.
         // - NS: Specifies the DNS server that resolves a domain name.
         // - MX: Points a domain name to a mail server address.
@@ -1937,19 +1938,21 @@ namespace Models
         shared_ptr<OptionJson::ExpectNonExistString> expectNonExistString_ {};
         // The alias or address to be resolved.
         // 
-        // > This parameter applies only to the DNS monitoring type.
+        // > This parameter applies only to the DNS probing type.
         shared_ptr<string> expectValue_ {};
         // The packet loss rate.
         // 
-        // > This parameter applies only to the PING monitoring type.
+        // > This parameter applies only to the PING probing type.
         shared_ptr<float> failureRate_ {};
-        // The HTTP request header.
+        // The HTTP request headers.
         shared_ptr<string> header_ {};
         // The number of hops for traceroute diagnostics when a PING task fails.
         shared_ptr<int32_t> hops_ {};
-        // The custom host for an HTTP task. The format is ip1,ip2:address. You can configure multiple lines of mappings. The left side of the colon contains the A records or CNAMEs to which the domain name can be resolved, separated by commas. The right side of the colon is the domain name.
+        // The custom host for an HTTP task. The format is ip1,ip2:address. You can configure multiple lines of mappings. The left side of the colon contains the A records or CNAME records to which the domain name can be resolved, separated by commas. The right side of the colon is the domain name.
         shared_ptr<string> hostBinding_ {};
-        // Specifies the effective mode of the custom host. Valid values: 0: random. 1: round-robin.
+        // The effective method of the custom host. Valid values:
+        // - 0: Random.
+        // - 1: Round-robin.
         shared_ptr<int32_t> hostBindingType_ {};
         // The HTTP request method. Valid values:
         // - get 
@@ -1958,11 +1961,11 @@ namespace Models
         shared_ptr<string> httpMethod_ {};
         // The timeout period for a single PING request in a PING task that uses the ICMP protocol. Unit: milliseconds.
         shared_ptr<int32_t> icmpTimeoutMillis_ {};
-        // The network type of the task. Valid values: v4, v6, and auto. Default value: v4.
+        // The network type of the task indicated by ip_network. Valid values: v4, v6, and auto. Default value: v4.
         shared_ptr<string> ipNetwork_ {};
-        // Specifies whether to store the password in Base64 encoding. Valid values:
-        // - true: The password is stored in Base64 encoding.
-        // - false: The password is not stored in Base64 encoding.
+        // Specifies whether to decode and store the password in Base64. Valid values:
+        // - true: The password is decoded and stored in Base64.
+        // - false: The password is not decoded and stored in Base64.
         shared_ptr<string> isBase64Encode_ {};
         // Specifies whether alert rules are included. Valid values:
         // - 0: Yes.
@@ -1972,9 +1975,9 @@ namespace Models
         shared_ptr<string> maxTlsVersion_ {};
         // The minimum TLS version. By default, TLS 1.2 and later versions are supported. TLS 1.0 and 1.1 are disabled. You can modify the configuration to enable them if needed.
         shared_ptr<string> minTlsVersion_ {};
-        // The password for the SMTP, POP3, or FTP monitoring type.
+        // The password for the SMTP, POP3, or FTP probing type.
         shared_ptr<string> password_ {};
-        // The heartbeat for the PING monitoring type.
+        // The heartbeat for the PING probing type.
         shared_ptr<int32_t> pingNum_ {};
         // The PING port. This parameter applies to TCP PING.
         shared_ptr<int32_t> pingPort_ {};
@@ -1983,37 +1986,37 @@ namespace Models
         // - tcp
         // - udp
         shared_ptr<string> pingType_ {};
-        // The port for the TCP, UDP, SMTP, or POP3 monitoring type.
+        // The port for the TCP, UDP, SMTP, or POP3 probing type.
         shared_ptr<int32_t> port_ {};
         // The private certificate file name.
         shared_ptr<string> privateCrtFileName_ {};
-        // The monitoring protocol.
+        // The probing protocol.
         shared_ptr<string> protocol_ {};
-        // Specifies whether the browser monitoring task uses the QUIC protocol. Valid values:
+        // Specifies whether the browser probing task uses the QUIC protocol. Valid values:
         // - true: The QUIC protocol is used.
         // - false: The QUIC protocol is not used.
         // Default value: false.
         shared_ptr<bool> quicEnabled_ {};
         shared_ptr<OptionJson::QuicTarget> quicTarget_ {};
-        // The request content for the HTTP monitoring type.
+        // The request content for the HTTP probing type.
         shared_ptr<string> requestContent_ {};
         // The format of the HTTP request content. Valid values:
         // - hex: Hexadecimal format.
         // - txt: Text format.
         shared_ptr<string> requestFormat_ {};
-        // The expected response content to match.
+        // The matched response content.
         shared_ptr<string> responseContent_ {};
         // The format of the HTTP response content. Valid values:
         // - hex: Hexadecimal format.
         // - txt: Text format.
         shared_ptr<string> responseFormat_ {};
-        // The number of retries after a monitoring task fails.
+        // The number of retries after a probing failure.
         shared_ptr<int32_t> retryDelay_ {};
-        // This parameter applies to SMTP tasks. If set to 1, a secure connection is used. Default value: 0.
+        // Specifies whether to use a secure connection. This parameter applies to SMTP tasks. If this parameter is set to 1, a secure connection is used. Default value: 0.
         shared_ptr<int32_t> safeLink_ {};
         // Specifies whether to enable page screenshots.
         shared_ptr<bool> screenShot_ {};
-        // Specifies whether to scroll to the bottom of the page after it is opened. This parameter applies only to browser monitoring tasks.
+        // Specifies whether to scroll to the bottom of the page after it is opened. This parameter applies when the task is a browser probing task.
         shared_ptr<bool> scrollEnd_ {};
         // The server name indication.
         shared_ptr<string> serverName_ {};
@@ -2025,9 +2028,9 @@ namespace Models
         shared_ptr<string> supportedCipherSuits_ {};
         // The timeout period. Unit: milliseconds.
         shared_ptr<int64_t> timeOut_ {};
-        // The deployment region of the target application when integrating with the OpenTelemetry edition of Tracing Analysis.
+        // The deployment region of the target application when integrating with the OpenTelemetry edition of Managed Service for Observability.
         shared_ptr<string> traceRegion_ {};
-        // The tracing protocol used when integrating with the OpenTelemetry edition of Tracing Analysis. Valid values:
+        // The settings for the Tracing Analysis protocol used when integrating with the OpenTelemetry edition of Managed Service for Observability. Valid values:
         // - OpenTelemetry
         // - Zipkin
         // - Jaeger
@@ -2042,7 +2045,7 @@ namespace Models
         shared_ptr<bool> useSsl_ {};
         // The username for FTP, SMTP, or POP3.
         shared_ptr<string> username_ {};
-        // The additional waiting time after the page is opened in a browser monitoring task.
+        // The additional waiting time after the page is opened in a browser probing task.
         shared_ptr<int32_t> waitTimeAfterCompletion_ {};
       };
 
@@ -2243,13 +2246,15 @@ namespace Models
 
       protected:
         shared_ptr<CustomSchedule::Days> days_ {};
-        // The end time of the custom detection.
+        // The end time of the custom detection schedule.
+        // 
         // Unit: hours.
         shared_ptr<int32_t> endHour_ {};
-        // The start time of the custom detection.
+        // The start time of the custom detection schedule.
+        // 
         // Unit: hours.
         shared_ptr<int32_t> startHour_ {};
-        // The time zone for the custom detection.
+        // The time zone for the custom detection schedule.
         shared_ptr<string> timeZone_ {};
       };
 
@@ -2345,21 +2350,23 @@ namespace Models
       // The target address of the monitoring task.
       shared_ptr<string> address_ {};
       // The type of the detection point. Default value: PC. Valid values:
-      // - PC: fixed network
-      // - MOBILE: mobile network
+      // 
+      // - PC: Fixed broadband.
+      // 
+      // - MOBILE: Mobile network.
       shared_ptr<string> agentGroup_ {};
-      // The custom detection period. You can only select a specific time period from Monday to Sunday for detection.
+      // The custom detection schedule. You can only select a specific time period from Monday to Sunday for detection.
       shared_ptr<SiteMonitors::CustomSchedule> customSchedule_ {};
       // The interval of the monitoring task. Unit: minutes. Valid values: 1, 5, 15, 30, and 60.
       shared_ptr<string> interval_ {};
       shared_ptr<SiteMonitors::IspCities> ispCities_ {};
       // The extended options. Each detection type has different extended options. For more information, see [CreateSiteMonitor](https://help.aliyun.com/document_detail/115048.html).
       shared_ptr<SiteMonitors::OptionJson> optionJson_ {};
-      // The ID of the site monitoring task.
+      // The ID of the monitoring task.
       shared_ptr<string> taskId_ {};
       // The name of the monitoring task.
       shared_ptr<string> taskName_ {};
-      // The state of the monitoring task. Valid values:
+      // The status of the monitoring task. Valid values:
       // 
       // - 1: Enabled.
       // - 2: Disabled.
@@ -2637,7 +2644,7 @@ namespace Models
 
   protected:
     // The status code.
-    // >A value of 200 indicates success.
+    // > A value of 200 indicates success.
     shared_ptr<string> code_ {};
     // The response message.
     shared_ptr<string> message_ {};
@@ -2646,11 +2653,11 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The details of the monitoring task.
     shared_ptr<DescribeSiteMonitorAttributeResponseBody::SiteMonitors> siteMonitors_ {};
-    // Indicates whether the operation is successful. Valid values:
+    // Indicates whether the operation was successful. Valid values:
     // 
-    // - true: Successful.
+    // - true: The operation was successful.
     // 
-    // - false: Failed.
+    // - false: The operation failed.
     shared_ptr<bool> success_ {};
   };
 

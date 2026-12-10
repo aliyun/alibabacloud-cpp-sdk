@@ -112,44 +112,39 @@ namespace Models
 
 
   protected:
-    // The end of the time range to query. The following formats are supported:
+    // The end time. Supported formats:
     // 
-    // - UNIX timestamp: the number of milliseconds that have elapsed since 00:00:00 UTC on Thursday, January 1, 1970.
+    // - UNIX timestamp: the number of milliseconds that have elapsed since January 1, 1970.
     // 
-    // - UTC time: the UTC time that follows the YYYY-MM-DDThh:mm:ssZ format.
+    // - Format: YYYY-MM-DDThh:mm:ssZ.
     shared_ptr<string> endTime_ {};
     // The number of data points to return.
     shared_ptr<int32_t> length_ {};
-    // The metric name. Valid values:
-    // 
-    // - Availability
-    // 
-    // - ResponseTime
+    // The name of the metric. Valid values:
+    // - Availability: availability
+    // - ResponseTime: response time
     // 
     // This parameter is required.
     shared_ptr<string> metricName_ {};
     // The pagination token.
     shared_ptr<string> nextToken_ {};
-    // The statistical period. The value is an integral multiple of 60. Unit: seconds.
-    // 
-    // > The default value equals the minimum interval at which detection requests are sent to the monitored address.
+    // The statistical period. Unit: seconds. The value must be 60 or an integer multiple of 60.
+    // > By default, data is returned based on the minimum period of the probing frequency.
     shared_ptr<string> period_ {};
     shared_ptr<string> regionId_ {};
-    // The start of the time range to query. The following formats are supported:
+    // The start time. Supported formats:
     // 
-    // - UNIX timestamp: the number of milliseconds that have elapsed since 00:00:00 UTC on Thursday, January 1, 1970.
+    // - UNIX timestamp: the number of milliseconds that have elapsed since January 1, 1970.
     // 
-    // - UTC time: the UTC time that follows the YYYY-MM-DDThh:mm:ssZ format.
+    // - Format: YYYY-MM-DDThh:mm:ssZ.
     shared_ptr<string> startTime_ {};
-    // The job ID.
+    // The task ID.
     // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};
-    // The type of the monitored object whose monitoring data is to be queried. Valid values:
-    // 
-    // - metric
-    // 
-    // - event
+    // The type of monitoring data. Valid values:
+    // - metric: time series metric monitoring
+    // - event: event monitoring
     shared_ptr<string> type_ {};
   };
 

@@ -123,40 +123,38 @@ namespace Models
   protected:
     // The ID of the application group.
     // 
-    // For information about how to obtain the ID of an application group, see [DescribeMonitorGroups](https://help.aliyun.com/document_detail/115032.html).
+    // For more information about how to obtain the ID of an application group, see [DescribeMonitorGroups](https://help.aliyun.com/document_detail/115032.html).
     shared_ptr<string> groupId_ {};
-    // Specifies whether the returned result includes metric import tasks for Alibaba Cloud services. Valid values:
+    // Specifies whether the response includes data import tasks for Alibaba Cloud services. Valid values:
     // 
-    // - true (default): The returned result includes metric import tasks for Alibaba Cloud services.
-    // 
-    // - false: The returned result excludes metric import tasks for Alibaba Cloud services.
+    // - true: The response includes data import tasks for Alibaba Cloud services. This is the default value.
+    // - false: The response does not include data import tasks for Alibaba Cloud services.
     shared_ptr<bool> includeAliyunTask_ {};
-    // The keyword that is used for the search.
+    // The search keyword.
     shared_ptr<string> keyword_ {};
     // The name of the namespace.
     // 
-    // For information about how to obtain the name of a namespace, see [DescribeHybridMonitorNamespaceList](https://help.aliyun.com/document_detail/428880.html).
+    // For more information about how to obtain the name of a namespace, see [DescribeHybridMonitorNamespaceList](https://help.aliyun.com/document_detail/428880.html).
     shared_ptr<string> namespace_ {};
     // The page number.
     // 
-    // Pages start from page 1. Default value: 1.
+    // Minimum value: 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page.
+    // The number of entries to return on each page.
     // 
-    // Pages start from page 1. Default value: 10.
+    // Minimum value: 1. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
     shared_ptr<string> regionId_ {};
-    // The ID of the member account.
+    // The ID of the member.
     // 
-    // > This parameter is required only if you use a management account to call this operation to delete the metric import tasks that belong to a member in a resource directory. In this case, the `TaskType` parameter is set to `aliyun_fc`.
+    // > This parameter is required only when you use a management account to call this operation to delete an Alibaba Cloud data import task (where TaskType is aliyun_fc) of a member.
     shared_ptr<int64_t> targetUserId_ {};
-    // The ID of the metric import task.
+    // The ID of the monitoring task.
     shared_ptr<string> taskId_ {};
-    // The type of the metric import task. Valid values:
+    // The type of the monitoring task. Valid values:
     // 
-    // - aliyun_fc: metric import tasks for Alibaba Cloud services
-    // 
-    // - aliyun_sls: metrics for logs imported from Log Service
+    // - aliyun_fc: data import tasks for Alibaba Cloud services.
+    // - aliyun_sls: metrics for Simple Log Service (SLS) logs.
     shared_ptr<string> taskType_ {};
   };
 

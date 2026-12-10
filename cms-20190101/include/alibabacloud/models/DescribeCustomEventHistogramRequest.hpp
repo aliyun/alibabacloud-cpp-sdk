@@ -103,34 +103,30 @@ namespace Models
 
 
   protected:
-    // The end of the time range to query.
+    // The end time.
     // 
-    // This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+    // The time is a UNIX timestamp that represents the number of milliseconds that have elapsed since January 1, 1970.
     shared_ptr<string> endTime_ {};
     // The event ID.
     shared_ptr<string> eventId_ {};
-    // The ID of the application group.
+    // The application group ID.
     shared_ptr<string> groupId_ {};
-    // The severity level of the event. Valid values:
-    // 
-    // - CRITICAL
-    // 
-    // - WARN
-    // 
-    // - INFO
+    // The event level. Valid values:
+    // - CRITICAL: Critical.
+    // - WARN: Warning.
+    // - INFO: Information.
     shared_ptr<string> level_ {};
     // The event name.
     shared_ptr<string> name_ {};
     shared_ptr<string> regionId_ {};
-    // The keywords that are used to search for the event.
+    // The keywords used to search the event content.
     // 
-    // - If you need to query the custom event whose content contains a and b, set the value to "a and b".
-    // 
-    // - If you need to query the custom event whose content contains a or b, set the value to "a or b".
+    // - If the event content you want to search contains A and B, you can search for A and B.
+    // - If the event content you want to search contains A or B, you can search for A or B.
     shared_ptr<string> searchKeywords_ {};
-    // The beginning of the time range to query.
+    // The start time.
     // 
-    // This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+    // The time is a UNIX timestamp that represents the number of milliseconds that have elapsed since January 1, 1970.
     shared_ptr<string> startTime_ {};
   };
 

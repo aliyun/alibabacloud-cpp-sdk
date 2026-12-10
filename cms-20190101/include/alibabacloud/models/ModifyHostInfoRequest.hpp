@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The host name.
+    // The hostname.
     shared_ptr<string> hostName_ {};
     // The instance ID. Only non-Alibaba Cloud hosts are supported.
     // 

@@ -67,14 +67,14 @@ namespace Models
 
   protected:
     // The status code.
-    // > The value 200 indicates success.
+    // > A value of 200 indicates success.
     // >
     shared_ptr<string> code_ {};
     // The returned message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful. The value true indicates success, and the value false indicates failure.
+    // Indicates whether the operation was successful. A value of true indicates success. A value of false indicates failure.
     shared_ptr<bool> success_ {};
   };
 

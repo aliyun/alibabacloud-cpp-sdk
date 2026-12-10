@@ -87,11 +87,11 @@ namespace Models
     protected:
       // The number of alert history records.
       shared_ptr<int32_t> count_ {};
-      // The start timestamp of the queried alert history.
+      // The start timestamp for querying alert history.
       // 
       // Unit: seconds.
       shared_ptr<int64_t> from_ {};
-      // The end timestamp of the queried alert history.
+      // The end timestamp for querying alert history.
       // 
       // Unit: seconds.
       shared_ptr<int64_t> to_ {};
@@ -137,7 +137,7 @@ namespace Models
 
 
   protected:
-    // The histogram list of the queried alert history.
+    // The histogram list of alert history.
     shared_ptr<vector<DescribeAlertLogHistogramResponseBody::AlertLogHistogramList>> alertLogHistogramList_ {};
     // The status code.
     // 
@@ -147,11 +147,11 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation is successful. Valid values:
+    // Indicates whether the operation was successful. Valid values:
     // 
-    // - true: The operation is successful.
+    // - true: The operation was successful.
     // 
-    // - false: The operation fails.
+    // - false: The operation failed.
     shared_ptr<bool> success_ {};
   };
 

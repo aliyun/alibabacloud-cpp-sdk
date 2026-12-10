@@ -114,7 +114,7 @@ namespace Models
   protected:
     // The end time.
     // 
-    // The value is a UNIX timestamp that indicates the number of milliseconds that have elapsed since January 1, 1970.
+    // The value is a UNIX timestamp, which indicates the number of milliseconds that have elapsed since January 1, 1970.
     shared_ptr<string> endTime_ {};
     // The event ID.
     shared_ptr<string> eventId_ {};
@@ -134,7 +134,7 @@ namespace Models
     shared_ptr<string> searchKeywords_ {};
     // The start time.
     // 
-    // The value is a UNIX timestamp that indicates the number of milliseconds that have elapsed since January 1, 1970.
+    // The value is a UNIX timestamp, which indicates the number of milliseconds that have elapsed since January 1, 1970.
     shared_ptr<string> startTime_ {};
   };
 

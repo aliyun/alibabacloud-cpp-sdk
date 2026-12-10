@@ -118,23 +118,23 @@ namespace Models
     protected:
       // The dimension map used to query the monitoring data of a specified resource. Valid values of N: 1 to 21.
       // 
-      // Format: a set of key-value pairs. A common key-value pair is `{"Key":"Value"}`.
+      // Format: a collection of key-value pairs. A common key-value pair is `{"Key":"Value"}`.
       // 
-      // The key and value must be 1 to 64 characters in length. If the length exceeds 64 characters, the string is truncated to 64 characters.
+      // The key and value must be 1 to 64 characters in length. If the length exceeds 64 characters, only the first 64 characters are retained.
       // 
       // The key and value can contain letters, digits, periods (.), hyphens (-), underscores (_), forward slashes (/), and backslashes (\).
       // 
-      // > You must specify the Dimensions parameter as a JSON string to represent the map object. The key-value pairs must be specified in order.
+      // > The Dimensions parameter must be specified as a JSON string representing the map object, and the elements must be passed in sequence.
       // 
       // This parameter is required.
       shared_ptr<string> dimensions_ {};
       // The ID of the application group. Valid values of N: 1 to 21.
       // 
-      // > If the metric does not belong to an application group, set this parameter to 0.
+      // > If the metric does not belong to any application group, enter 0.
       // 
       // This parameter is required.
       shared_ptr<string> groupId_ {};
-      // The name of the metric. Valid values of N: 1 to 21. For more information, see [Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
+      // The name of the metric. Valid values of N: 1 to 21. For more information, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
       // 
       // This parameter is required.
       shared_ptr<string> metricName_ {};
@@ -142,14 +142,16 @@ namespace Models
       // 
       // > If the type of the reported value is 1, you must specify this parameter.
       shared_ptr<string> period_ {};
-      // The time when the metric was generated. Valid values of N: 1 to 21. Supported formats:
+      // The time when the metric occurred. Valid values of N: 1 to 21. The following two formats are supported:
       // - UTC time. Format: YYYY-MM-DDThh:mm:ssZ. Example: 20171012T132456.888+0800.
       // - Long timestamp. Example: 1508136760000.
+      // 
+      // When `Type=0` (raw data), the difference between the metric time and the current server time cannot exceed 1 hour. If the time difference exceeds this range, an HTTP 400 error is returned. The unit of a Long timestamp is milliseconds.
       shared_ptr<string> time_ {};
       // The type of the reported value. Valid values of N: 1 to 21. Valid values:
       // 
-      // - 0: Raw data.
-      // - 1: Aggregate data.
+      // - 0: raw data.
+      // - 1: aggregate data.
       // 
       // > When reporting aggregate data, report data for both the 60-second and 300-second periods. Otherwise, you cannot query monitoring data that spans more than 7 days.
       // 
@@ -157,7 +159,7 @@ namespace Models
       shared_ptr<string> type_ {};
       // The set of metric values. Valid values of N: 1 to 21.
       // 
-      // > If the type of the reported value is 0, the reported values are raw values. CloudMonitor aggregates the raw values into multiple values such as maximum, count, and sum based on the period.
+      // > If the type of the reported value is 0, raw values are reported. CloudMonitor aggregates the raw values into multiple values such as maximum, count, and sum based on the period.
       // 
       // This parameter is required.
       shared_ptr<string> values_ {};

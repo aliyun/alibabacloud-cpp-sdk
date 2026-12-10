@@ -85,7 +85,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 /**
  * @summary Attaches tags to a specified application group.
  *
- * @description This topic provides an example of attaching a tag to the application group `7301****`. The tag key is `key1` and the tag value is `value1`.
+ * @description This topic provides an example to attach a tag to the application group `7301****`. The tag key is `key1` and the tag value is `value1`.
  *
  * @param request AddTagsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -122,7 +122,7 @@ AddTagsResponse Client::addTagsWithOptions(const AddTagsRequest &request, const 
 /**
  * @summary Attaches tags to a specified application group.
  *
- * @description This topic provides an example of attaching a tag to the application group `7301****`. The tag key is `key1` and the tag value is `value1`.
+ * @description This topic provides an example to attach a tag to the application group `7301****`. The tag key is `key1` and the tag value is `value1`.
  *
  * @param request AddTagsRequest
  * @return AddTagsResponse
@@ -135,7 +135,7 @@ AddTagsResponse Client::addTags(const AddTagsRequest &request) {
 /**
  * @summary Applies an alert template to an application group to generate alert rules.
  *
- * @description This topic provides an example to show how to apply the alert template `700****` to the application group `123456`. The ID of the generated alert rule is `applyTemplate8ab74c6b-9f27-47ab-8841-de01dc08****`, and the name is `test123`.
+ * @description This topic provides an example of applying the alert template `700****` to the application group `123456`. The ID of the generated alert rule is `applyTemplate8ab74c6b-9f27-47ab-8841-de01dc08****`, and the name is `test123`.
  *
  * @param request ApplyMetricRuleTemplateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -208,7 +208,7 @@ ApplyMetricRuleTemplateResponse Client::applyMetricRuleTemplateWithOptions(const
 /**
  * @summary Applies an alert template to an application group to generate alert rules.
  *
- * @description This topic provides an example to show how to apply the alert template `700****` to the application group `123456`. The ID of the generated alert rule is `applyTemplate8ab74c6b-9f27-47ab-8841-de01dc08****`, and the name is `test123`.
+ * @description This topic provides an example of applying the alert template `700****` to the application group `123456`. The ID of the generated alert rule is `applyTemplate8ab74c6b-9f27-47ab-8841-de01dc08****`, and the name is `test123`.
  *
  * @param request ApplyMetricRuleTemplateRequest
  * @return ApplyMetricRuleTemplateResponse
@@ -268,9 +268,9 @@ BatchCreateInstantSiteMonitorResponse Client::batchCreateInstantSiteMonitor(cons
  * @summary Exports the monitoring data defined in the Cursor operation.
  *
  * @description ### Before you begin
- * Make sure that you have called the [Cursor](https://help.aliyun.com/document_detail/2330730.html) operation to obtain the initial Cursor.
+ * Make sure that you have called the [Cursor](https://help.aliyun.com/document_detail/2330730.html) operation to obtain the initial `Cursor`.
  * ### Usage notes
- * This topic provides an example on how to export the monitoring data of the cpu_idle metric for the acs_ecs_dashboard cloud service based on an initial Cursor. A maximum of 1,000 data records are returned each time.
+ * This topic provides an example on how to export the monitoring data of the `cpu_idle` metric for the `acs_ecs_dashboard` Alibaba Cloud service by using an initial `Cursor`. A maximum of 1,000 data records are returned each time.
  *
  * @param tmpReq BatchExportRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -326,9 +326,9 @@ BatchExportResponse Client::batchExportWithOptions(const BatchExportRequest &tmp
  * @summary Exports the monitoring data defined in the Cursor operation.
  *
  * @description ### Before you begin
- * Make sure that you have called the [Cursor](https://help.aliyun.com/document_detail/2330730.html) operation to obtain the initial Cursor.
+ * Make sure that you have called the [Cursor](https://help.aliyun.com/document_detail/2330730.html) operation to obtain the initial `Cursor`.
  * ### Usage notes
- * This topic provides an example on how to export the monitoring data of the cpu_idle metric for the acs_ecs_dashboard cloud service based on an initial Cursor. A maximum of 1,000 data records are returned each time.
+ * This topic provides an example on how to export the monitoring data of the `cpu_idle` metric for the `acs_ecs_dashboard` Alibaba Cloud service by using an initial `Cursor`. A maximum of 1,000 data records are returned each time.
  *
  * @param request BatchExportRequest
  * @return BatchExportResponse
@@ -339,10 +339,10 @@ BatchExportResponse Client::batchExport(const BatchExportRequest &request) {
 }
 
 /**
- * @summary Automatically creates an application group based on tags.
+ * @summary Invokes the CreateDynamicTagGroup operation to automatically create an application group based on tags.
  *
- * @description This operation supports the following Alibaba Cloud services: Elastic Compute Service (ECS) cloud servers, ApsaraDB RDS, and Server Load Balancer (SLB).
- * This topic provides an example of automatically creating an application group for resources attached with the `ecs_instance` tag key. The alert contact group for the application group is `ECS_Group`.
+ * @description This operation supports the following Alibaba Cloud services: Elastic Computing Service (ECS) servers, ApsaraDB RDS databases, and Server Load Balancer (SLB).
+ * This topic provides an example of automatically creating an application group for resources that are attached with the `ecs_instance` tag key. The alert contact group of the application group is `ECS_Group`.
  *
  * @param request CreateDynamicTagGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -409,10 +409,10 @@ CreateDynamicTagGroupResponse Client::createDynamicTagGroupWithOptions(const Cre
 }
 
 /**
- * @summary Automatically creates an application group based on tags.
+ * @summary Invokes the CreateDynamicTagGroup operation to automatically create an application group based on tags.
  *
- * @description This operation supports the following Alibaba Cloud services: Elastic Compute Service (ECS) cloud servers, ApsaraDB RDS, and Server Load Balancer (SLB).
- * This topic provides an example of automatically creating an application group for resources attached with the `ecs_instance` tag key. The alert contact group for the application group is `ECS_Group`.
+ * @description This operation supports the following Alibaba Cloud services: Elastic Computing Service (ECS) servers, ApsaraDB RDS databases, and Server Load Balancer (SLB).
+ * This topic provides an example of automatically creating an application group for resources that are attached with the `ecs_instance` tag key. The alert contact group of the application group is `ECS_Group`.
  *
  * @param request CreateDynamicTagGroupRequest
  * @return CreateDynamicTagGroupResponse
@@ -473,7 +473,7 @@ CreateGroupMetricRulesResponse Client::createGroupMetricRules(const CreateGroupM
 }
 
 /**
- * @summary Creates a group process monitoring task.
+ * @summary Creates a group process monitoring configuration.
  *
  * @param request CreateGroupMonitoringAgentProcessRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -520,7 +520,7 @@ CreateGroupMonitoringAgentProcessResponse Client::createGroupMonitoringAgentProc
 }
 
 /**
- * @summary Creates a group process monitoring task.
+ * @summary Creates a group process monitoring configuration.
  *
  * @param request CreateGroupMonitoringAgentProcessRequest
  * @return CreateGroupMonitoringAgentProcessResponse
@@ -533,7 +533,7 @@ CreateGroupMonitoringAgentProcessResponse Client::createGroupMonitoringAgentProc
 /**
  * @summary Creates an availability monitoring task.
  *
- * @description This topic provides an example of creating an availability monitoring task named task1 with the probe type set to HTTP in the application group 123456. Alert notifications are sent to you by email and DingTalk chatbot.
+ * @description This topic provides an example of creating an availability monitoring task named `task1` with the `HTTP` probe type in the application group `123456`. Alert notifications are sent to you by email and DingTalk chatbot.
  *
  * @param request CreateHostAvailabilityRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -598,7 +598,7 @@ CreateHostAvailabilityResponse Client::createHostAvailabilityWithOptions(const C
 /**
  * @summary Creates an availability monitoring task.
  *
- * @description This topic provides an example of creating an availability monitoring task named task1 with the probe type set to HTTP in the application group 123456. Alert notifications are sent to you by email and DingTalk chatbot.
+ * @description This topic provides an example of creating an availability monitoring task named `task1` with the `HTTP` probe type in the application group `123456`. Alert notifications are sent to you by email and DingTalk chatbot.
  *
  * @param request CreateHostAvailabilityRequest
  * @return CreateHostAvailabilityResponse
@@ -609,12 +609,12 @@ CreateHostAvailabilityResponse Client::createHostAvailability(const CreateHostAv
 }
 
 /**
- * @summary Creates a metric namespace.
+ * @summary Creates a metric repository.
  *
  * @description ## Before you begin
  * Make sure that you have activated Hybrid Cloud Monitoring. For more information, see [Activate Hybrid Cloud Monitoring](https://help.aliyun.com/document_detail/250773.html).
  * ## Usage notes
- * This topic provides an example of creating a metric namespace named `aliyun` with a data storage duration of `cms.s1.3xlarge`. The response indicates that the metric namespace is created.
+ * This topic provides an example of creating a metric repository named `aliyun` with a data storage duration of `cms.s1.3xlarge`. The response indicates that the metric repository was created.
  *
  * @param request CreateHybridMonitorNamespaceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -661,12 +661,12 @@ CreateHybridMonitorNamespaceResponse Client::createHybridMonitorNamespaceWithOpt
 }
 
 /**
- * @summary Creates a metric namespace.
+ * @summary Creates a metric repository.
  *
  * @description ## Before you begin
  * Make sure that you have activated Hybrid Cloud Monitoring. For more information, see [Activate Hybrid Cloud Monitoring](https://help.aliyun.com/document_detail/250773.html).
  * ## Usage notes
- * This topic provides an example of creating a metric namespace named `aliyun` with a data storage duration of `cms.s1.3xlarge`. The response indicates that the metric namespace is created.
+ * This topic provides an example of creating a metric repository named `aliyun` with a data storage duration of `cms.s1.3xlarge`. The response indicates that the metric repository was created.
  *
  * @param request CreateHybridMonitorNamespaceRequest
  * @return CreateHybridMonitorNamespaceResponse
@@ -682,7 +682,7 @@ CreateHybridMonitorNamespaceResponse Client::createHybridMonitorNamespace(const 
  * @description ### Before you begin
  * Make sure that Simple Log Service is activated, and a project and a Logstore are created. For more information, see [Quick Start](https://help.aliyun.com/document_detail/54604.html).
  * ### Usage notes
- * This topic provides an example of creating a Logstore group named `Logstore_test`. The region is `cn-hangzhou`, the project is `aliyun-project`, and the Logstore is `Logstore-ECS`. The response shows that the Logstore group is created.
+ * This topic provides an example of creating a Logstore group named `Logstore_test`. The region is `cn-hangzhou`, the project is `aliyun-project`, and the Logstore is `Logstore-ECS`. The response indicates that the Logstore group is created.
  *
  * @param request CreateHybridMonitorSLSGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -726,7 +726,7 @@ CreateHybridMonitorSLSGroupResponse Client::createHybridMonitorSLSGroupWithOptio
  * @description ### Before you begin
  * Make sure that Simple Log Service is activated, and a project and a Logstore are created. For more information, see [Quick Start](https://help.aliyun.com/document_detail/54604.html).
  * ### Usage notes
- * This topic provides an example of creating a Logstore group named `Logstore_test`. The region is `cn-hangzhou`, the project is `aliyun-project`, and the Logstore is `Logstore-ECS`. The response shows that the Logstore group is created.
+ * This topic provides an example of creating a Logstore group named `Logstore_test`. The region is `cn-hangzhou`, the project is `aliyun-project`, and the Logstore is `Logstore-ECS`. The response indicates that the Logstore group is created.
  *
  * @param request CreateHybridMonitorSLSGroupRequest
  * @return CreateHybridMonitorSLSGroupResponse
@@ -737,13 +737,13 @@ CreateHybridMonitorSLSGroupResponse Client::createHybridMonitorSLSGroup(const Cr
 }
 
 /**
- * @summary Creates a monitoring task for Alibaba Cloud services or Simple Log Service (SLS) logs.
+ * @summary Creates a metric import task for Alibaba Cloud services or Simple Log Service (SLS) logs.
  *
  * @description ## Request description
  * - Before you call this operation, make sure that Hybrid Cloud Monitoring is activated.
- * - To create a metric for SLS logs, make sure that Simple Log Service is activated, and a project and a Logstore are created.
- * - Some parameters are required based on the TaskType. For example, if TaskType is set to aliyun_fc, you must configure YARMConfig. If TaskType is set to aliyun_sls, you must configure parameters such as CollectInterval.
- * - For cross-account operations, you can specify TargetUserId or TargetUserIdList to import resources of other members to Hybrid Cloud Monitoring.
+ * - If you want to create a metric for SLS logs, make sure that Simple Log Service is activated, and a project and a Logstore are created.
+ * - Some parameters are required based on the TaskType. For example, if TaskType is set to aliyun_fc, you must specify YARMConfig. If TaskType is set to aliyun_sls, you must specify parameters such as CollectInterval.
+ * - For cross-account operations, you can specify TargetUserId or TargetUserIdList to import the resources of other members to Hybrid Cloud Monitoring.
  *
  * @param request CreateHybridMonitorTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -822,13 +822,13 @@ CreateHybridMonitorTaskResponse Client::createHybridMonitorTaskWithOptions(const
 }
 
 /**
- * @summary Creates a monitoring task for Alibaba Cloud services or Simple Log Service (SLS) logs.
+ * @summary Creates a metric import task for Alibaba Cloud services or Simple Log Service (SLS) logs.
  *
  * @description ## Request description
  * - Before you call this operation, make sure that Hybrid Cloud Monitoring is activated.
- * - To create a metric for SLS logs, make sure that Simple Log Service is activated, and a project and a Logstore are created.
- * - Some parameters are required based on the TaskType. For example, if TaskType is set to aliyun_fc, you must configure YARMConfig. If TaskType is set to aliyun_sls, you must configure parameters such as CollectInterval.
- * - For cross-account operations, you can specify TargetUserId or TargetUserIdList to import resources of other members to Hybrid Cloud Monitoring.
+ * - If you want to create a metric for SLS logs, make sure that Simple Log Service is activated, and a project and a Logstore are created.
+ * - Some parameters are required based on the TaskType. For example, if TaskType is set to aliyun_fc, you must specify YARMConfig. If TaskType is set to aliyun_sls, you must specify parameters such as CollectInterval.
+ * - For cross-account operations, you can specify TargetUserId or TargetUserIdList to import the resources of other members to Hybrid Cloud Monitoring.
  *
  * @param request CreateHybridMonitorTaskRequest
  * @return CreateHybridMonitorTaskResponse
@@ -842,7 +842,7 @@ CreateHybridMonitorTaskResponse Client::createHybridMonitorTask(const CreateHybr
  * @summary Creates a one-time detection task.
  *
  * @description Only Alibaba Cloud accounts that have activated Network Analysis and Monitoring can create one-time detection tasks.
- * This topic provides an example on how to create a one-time detection task. The name of the detection task is `task1`, the detection address is `http://www.aliyun.com`, the detection type is `HTTP`, and the number of detection points is `1`.
+ * This topic provides an example of creating a one-time detection task. The name of the detection task is `task1`, the detection address is `http://www.aliyun.com`, the detection type is `HTTP`, and the number of detection points is `1`.
  *
  * @param request CreateInstantSiteMonitorRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -900,7 +900,7 @@ CreateInstantSiteMonitorResponse Client::createInstantSiteMonitorWithOptions(con
  * @summary Creates a one-time detection task.
  *
  * @description Only Alibaba Cloud accounts that have activated Network Analysis and Monitoring can create one-time detection tasks.
- * This topic provides an example on how to create a one-time detection task. The name of the detection task is `task1`, the detection address is `http://www.aliyun.com`, the detection type is `HTTP`, and the number of detection points is `1`.
+ * This topic provides an example of creating a one-time detection task. The name of the detection task is `task1`, the detection address is `http://www.aliyun.com`, the detection type is `HTTP`, and the number of detection points is `1`.
  *
  * @param request CreateInstantSiteMonitorRequest
  * @return CreateInstantSiteMonitorResponse
@@ -914,8 +914,8 @@ CreateInstantSiteMonitorResponse Client::createInstantSiteMonitor(const CreateIn
  * @summary Creates an alert blacklist policy.
  *
  * @description ### Background information
- * - An alert blacklist allows CloudMonitor to block alert notifications based on an alert blacklist policy. If you do not need to receive alert notifications for a specific metric of an instance of an Alibaba Cloud service in a threshold alert rule, you can configure an alert blacklist policy to block the alert notifications.
- * - Currently, CloudMonitor supports alert blacklist policies only for threshold metrics, not for system events. For more information about the Alibaba Cloud services and threshold metrics supported by CloudMonitor, see [Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
+ * - An alert blacklist allows CloudMonitor to block alert notifications based on an alert blacklist policy. If you do not need to receive alert notifications for a specific metric of an instance that belongs to an Alibaba Cloud service in a threshold alert rule, you can configure an alert blacklist policy to block the alert notifications.
+ * - CloudMonitor supports alert blacklist policies only for threshold metrics, not for system events. For more information about the Alibaba Cloud services and threshold metrics supported by CloudMonitor, see [Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
  *
  * @param request CreateMetricRuleBlackListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -985,8 +985,8 @@ CreateMetricRuleBlackListResponse Client::createMetricRuleBlackListWithOptions(c
  * @summary Creates an alert blacklist policy.
  *
  * @description ### Background information
- * - An alert blacklist allows CloudMonitor to block alert notifications based on an alert blacklist policy. If you do not need to receive alert notifications for a specific metric of an instance of an Alibaba Cloud service in a threshold alert rule, you can configure an alert blacklist policy to block the alert notifications.
- * - Currently, CloudMonitor supports alert blacklist policies only for threshold metrics, not for system events. For more information about the Alibaba Cloud services and threshold metrics supported by CloudMonitor, see [Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
+ * - An alert blacklist allows CloudMonitor to block alert notifications based on an alert blacklist policy. If you do not need to receive alert notifications for a specific metric of an instance that belongs to an Alibaba Cloud service in a threshold alert rule, you can configure an alert blacklist policy to block the alert notifications.
+ * - CloudMonitor supports alert blacklist policies only for threshold metrics, not for system events. For more information about the Alibaba Cloud services and threshold metrics supported by CloudMonitor, see [Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
  *
  * @param request CreateMetricRuleBlackListRequest
  * @return CreateMetricRuleBlackListResponse
@@ -997,7 +997,7 @@ CreateMetricRuleBlackListResponse Client::createMetricRuleBlackList(const Create
 }
 
 /**
- * @summary Calls the CreateMetricRuleResources operation to create a resource associated with an alert rule.
+ * @summary Creates a resource associated with an alert rule.
  *
  * @param request CreateMetricRuleResourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1036,7 +1036,7 @@ CreateMetricRuleResourcesResponse Client::createMetricRuleResourcesWithOptions(c
 }
 
 /**
- * @summary Calls the CreateMetricRuleResources operation to create a resource associated with an alert rule.
+ * @summary Creates a resource associated with an alert rule.
  *
  * @param request CreateMetricRuleResourcesRequest
  * @return CreateMetricRuleResourcesResponse
@@ -1097,7 +1097,7 @@ CreateMetricRuleTemplateResponse Client::createMetricRuleTemplate(const CreateMe
 }
 
 /**
- * @summary Creates a task to monitor a process.
+ * @summary Creates process monitoring.
  *
  * @param request CreateMonitorAgentProcessRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1136,7 +1136,7 @@ CreateMonitorAgentProcessResponse Client::createMonitorAgentProcessWithOptions(c
 }
 
 /**
- * @summary Creates a task to monitor a process.
+ * @summary Creates process monitoring.
  *
  * @param request CreateMonitorAgentProcessRequest
  * @return CreateMonitorAgentProcessResponse
@@ -1205,7 +1205,7 @@ CreateMonitorGroupResponse Client::createMonitorGroup(const CreateMonitorGroupRe
 }
 
 /**
- * @summary Creates an application group by using a resource group.
+ * @summary Creates an application group based on a resource group.
  *
  * @description This topic provides an example of creating an application group for the `CloudMonitor` resource group in the `cn-hangzhou` region. The alert contact group for the application group is `ECS_Group`.
  *
@@ -1258,7 +1258,7 @@ CreateMonitorGroupByResourceGroupIdResponse Client::createMonitorGroupByResource
 }
 
 /**
- * @summary Creates an application group by using a resource group.
+ * @summary Creates an application group based on a resource group.
  *
  * @description This topic provides an example of creating an application group for the `CloudMonitor` resource group in the `cn-hangzhou` region. The alert contact group for the application group is `ECS_Group`.
  *
@@ -1271,10 +1271,10 @@ CreateMonitorGroupByResourceGroupIdResponse Client::createMonitorGroupByResource
 }
 
 /**
- * @summary Adds specified resources to a specified application group.
+ * @summary Adds the specified resources to the specified application group.
  *
  * @description In an application group, you can add up to 3,000 resources for a single Alibaba Cloud service, and up to 1,000 resources per request. There is no limit on the total number of resources in an application group.
- * This topic provides an example to show how to add a cloud server (ECS) instance in the `cn-hangzhou` region (instance ID: `i-2ze26xj5wwy12****`, instance name: `test-instance-ecs`) to the application group `3607****`.
+ * This topic provides an example on how to add a cloud server (ECS) instance (instance ID: `i-2ze26xj5wwy12****`, instance name: `test-instance-ecs`) in the `cn-hangzhou` region to the application group `3607****`.
  *
  * @param request CreateMonitorGroupInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1317,10 +1317,10 @@ CreateMonitorGroupInstancesResponse Client::createMonitorGroupInstancesWithOptio
 }
 
 /**
- * @summary Adds specified resources to a specified application group.
+ * @summary Adds the specified resources to the specified application group.
  *
  * @description In an application group, you can add up to 3,000 resources for a single Alibaba Cloud service, and up to 1,000 resources per request. There is no limit on the total number of resources in an application group.
- * This topic provides an example to show how to add a cloud server (ECS) instance in the `cn-hangzhou` region (instance ID: `i-2ze26xj5wwy12****`, instance name: `test-instance-ecs`) to the application group `3607****`.
+ * This topic provides an example on how to add a cloud server (ECS) instance (instance ID: `i-2ze26xj5wwy12****`, instance name: `test-instance-ecs`) in the `cn-hangzhou` region to the application group `3607****`.
  *
  * @param request CreateMonitorGroupInstancesRequest
  * @return CreateMonitorGroupInstancesResponse
@@ -1389,7 +1389,7 @@ CreateMonitorGroupNotifyPolicyResponse Client::createMonitorGroupNotifyPolicy(co
 }
 
 /**
- * @summary Creates a task to monitor a process.
+ * @summary Creates a process monitoring task.
  *
  * @param request CreateMonitoringAgentProcessRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1428,7 +1428,7 @@ CreateMonitoringAgentProcessResponse Client::createMonitoringAgentProcessWithOpt
 }
 
 /**
- * @summary Creates a task to monitor a process.
+ * @summary Creates a process monitoring task.
  *
  * @param request CreateMonitoringAgentProcessRequest
  * @return CreateMonitoringAgentProcessResponse
@@ -1525,14 +1525,14 @@ CreateSiteMonitorResponse Client::createSiteMonitor(const CreateSiteMonitorReque
 }
 
 /**
- * @summary Defines the scope of monitoring data to export and returns the cursor value for the initial call to the BatchExport operation.
+ * @summary Defines the scope of monitoring data to export and returns a cursor value for the initial call to the BatchExport operation.
  *
  * @description ### Before you begin
  * Make sure that Hybrid Cloud Monitoring is activated. For more information, see [Activate Hybrid Cloud Monitoring](https://help.aliyun.com/document_detail/250773.html).
  * ### Background information
  * Call this operation to obtain an initial cursor, and then call the [BatchExport](https://help.aliyun.com/document_detail/2329847.html) operation to export monitoring data.
  * ### Usage notes
- * This topic provides an example to define the export scope for the `cpu_idle` metric of the `acs_ecs_dashboard` cloud service at a 60-second interval from `1641627000000` (2022-01-08 15:30:00) to `1641645000000` (2022-01-08 20:30:00). The response displays the `Cursor` information.
+ * This topic provides an example to define the data export scope for the `cpu_idle` metric of the `acs_ecs_dashboard` cloud service at a 60-second interval from `1641627000000` (2022-01-08 15:30:00) to `1641645000000` (2022-01-08 20:30:00). The response shows the `Cursor` information.
  *
  * @param tmpReq CursorRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1589,14 +1589,14 @@ CursorResponse Client::cursorWithOptions(const CursorRequest &tmpReq, const Dara
 }
 
 /**
- * @summary Defines the scope of monitoring data to export and returns the cursor value for the initial call to the BatchExport operation.
+ * @summary Defines the scope of monitoring data to export and returns a cursor value for the initial call to the BatchExport operation.
  *
  * @description ### Before you begin
  * Make sure that Hybrid Cloud Monitoring is activated. For more information, see [Activate Hybrid Cloud Monitoring](https://help.aliyun.com/document_detail/250773.html).
  * ### Background information
  * Call this operation to obtain an initial cursor, and then call the [BatchExport](https://help.aliyun.com/document_detail/2329847.html) operation to export monitoring data.
  * ### Usage notes
- * This topic provides an example to define the export scope for the `cpu_idle` metric of the `acs_ecs_dashboard` cloud service at a 60-second interval from `1641627000000` (2022-01-08 15:30:00) to `1641645000000` (2022-01-08 20:30:00). The response displays the `Cursor` information.
+ * This topic provides an example to define the data export scope for the `cpu_idle` metric of the `acs_ecs_dashboard` cloud service at a 60-second interval from `1641627000000` (2022-01-08 15:30:00) to `1641645000000` (2022-01-08 20:30:00). The response shows the `Cursor` information.
  *
  * @param request CursorRequest
  * @return CursorResponse
@@ -2675,9 +2675,9 @@ DeleteMonitorGroupNotifyPolicyResponse Client::deleteMonitorGroupNotifyPolicy(co
 }
 
 /**
- * @summary Calls the DeleteMonitoringAgentProcess operation to delete the specified process monitoring from a specified host.
+ * @summary Deletes a specified process monitoring task on a specified host.
  *
- * @description 删除前请先调用 [DescribeMonitoringAgentProcesses](https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess)，查询目标 `InstanceId` 下已配置的进程监控，并从同一主机的返回记录取得进程标识。若尚未配置进程监控，可先调用 [CreateMonitoringAgentProcess](https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess) 创建。进程名本身不能证明对应的监控配置存在。
+ * @description Before deleting a process monitoring task, call [DescribeMonitoringAgentProcesses](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess) to query the configured process monitoring tasks for the target `InstanceId` and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call [CreateMonitoringAgentProcess](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess) to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.
  *
  * @param request DeleteMonitoringAgentProcessRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2716,9 +2716,9 @@ DeleteMonitoringAgentProcessResponse Client::deleteMonitoringAgentProcessWithOpt
 }
 
 /**
- * @summary Calls the DeleteMonitoringAgentProcess operation to delete the specified process monitoring from a specified host.
+ * @summary Deletes a specified process monitoring task on a specified host.
  *
- * @description 删除前请先调用 [DescribeMonitoringAgentProcesses](https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess)，查询目标 `InstanceId` 下已配置的进程监控，并从同一主机的返回记录取得进程标识。若尚未配置进程监控，可先调用 [CreateMonitoringAgentProcess](https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess) 创建。进程名本身不能证明对应的监控配置存在。
+ * @description Before deleting a process monitoring task, call [DescribeMonitoringAgentProcesses](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess) to query the configured process monitoring tasks for the target `InstanceId` and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call [CreateMonitoringAgentProcess](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess) to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.
  *
  * @param request DeleteMonitoringAgentProcessRequest
  * @return DeleteMonitoringAgentProcessResponse
@@ -2731,7 +2731,7 @@ DeleteMonitoringAgentProcessResponse Client::deleteMonitoringAgentProcess(const 
 /**
  * @summary Deletes site monitoring tasks.
  *
- * @description 本接口操作已创建的站点监控任务。请先调用 [DescribeSiteMonitorList](https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) 查询目标账号下的任务并取得 `TaskId`；没有任务时先使用 CreateSiteMonitor 创建。创建前请调用 [DescribeMonitorResourceQuotaAttribute](https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) 核对 `ResourceQuota.SiteMonitorTask` 的配额和使用量，以及 `SuitInfo` 套餐信息；没有可用创建配额时先调整套餐或配额。
+ * @description This operation manages existing site monitoring tasks. Call [DescribeSiteMonitorList](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) to query the tasks within the target account and obtain the `TaskId`. If no tasks exist, use CreateSiteMonitor to create one. Before creating a task, call [DescribeMonitorResourceQuotaAttribute](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) to verify the quota and usage of `ResourceQuota.SiteMonitorTask` and the `SuitInfo` plan information. If the available quota is insufficient, adjust the plan or quota first.
  *
  * @param request DeleteSiteMonitorsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2768,7 +2768,7 @@ DeleteSiteMonitorsResponse Client::deleteSiteMonitorsWithOptions(const DeleteSit
 /**
  * @summary Deletes site monitoring tasks.
  *
- * @description 本接口操作已创建的站点监控任务。请先调用 [DescribeSiteMonitorList](https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) 查询目标账号下的任务并取得 `TaskId`；没有任务时先使用 CreateSiteMonitor 创建。创建前请调用 [DescribeMonitorResourceQuotaAttribute](https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) 核对 `ResourceQuota.SiteMonitorTask` 的配额和使用量，以及 `SuitInfo` 套餐信息；没有可用创建配额时先调整套餐或配额。
+ * @description This operation manages existing site monitoring tasks. Call [DescribeSiteMonitorList](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) to query the tasks within the target account and obtain the `TaskId`. If no tasks exist, use CreateSiteMonitor to create one. Before creating a task, call [DescribeMonitorResourceQuotaAttribute](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) to verify the quota and usage of `ResourceQuota.SiteMonitorTask` and the `SuitInfo` plan information. If the available quota is insufficient, adjust the plan or quota first.
  *
  * @param request DeleteSiteMonitorsRequest
  * @return DeleteSiteMonitorsResponse
@@ -2915,10 +2915,10 @@ DescribeAlertHistoryListResponse Client::describeAlertHistoryList(const Describe
 }
 
 /**
- * @summary Queries the statistics of alert history.
+ * @summary Queries the alert history statistics.
  *
- * @description This operation can only query the statistics of alert history within the last year.
- * This topic provides an example to query the alert history statistics of Elastic Compute Service (ECS) by the `product` dimension of Alibaba Cloud services.
+ * @description This operation queries only the alert history within the last year.
+ * This topic provides an example of querying the alert history statistics of Elastic Compute Service (ECS) by the `product` dimension of cloud services.
  *
  * @param request DescribeAlertLogCountRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3017,10 +3017,10 @@ DescribeAlertLogCountResponse Client::describeAlertLogCountWithOptions(const Des
 }
 
 /**
- * @summary Queries the statistics of alert history.
+ * @summary Queries the alert history statistics.
  *
- * @description This operation can only query the statistics of alert history within the last year.
- * This topic provides an example to query the alert history statistics of Elastic Compute Service (ECS) by the `product` dimension of Alibaba Cloud services.
+ * @description This operation queries only the alert history within the last year.
+ * This topic provides an example of querying the alert history statistics of Elastic Compute Service (ECS) by the `product` dimension of cloud services.
  *
  * @param request DescribeAlertLogCountRequest
  * @return DescribeAlertLogCountResponse
@@ -3033,7 +3033,7 @@ DescribeAlertLogCountResponse Client::describeAlertLogCount(const DescribeAlertL
 /**
  * @summary Queries the histogram list of alert history.
  *
- * @description This topic provides an example of querying the histogram list of Elastic Compute Service (ECS) alert history by the `product` dimension of cloud services.
+ * @description This topic provides an example of querying the histogram list of alert history for Elastic Compute Service (ECS) based on the `product` dimension.
  *
  * @param request DescribeAlertLogHistogramRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3134,7 +3134,7 @@ DescribeAlertLogHistogramResponse Client::describeAlertLogHistogramWithOptions(c
 /**
  * @summary Queries the histogram list of alert history.
  *
- * @description This topic provides an example of querying the histogram list of Elastic Compute Service (ECS) alert history by the `product` dimension of cloud services.
+ * @description This topic provides an example of querying the histogram list of alert history for Elastic Compute Service (ECS) based on the `product` dimension.
  *
  * @param request DescribeAlertLogHistogramRequest
  * @return DescribeAlertLogHistogramResponse
@@ -3145,10 +3145,10 @@ DescribeAlertLogHistogramResponse Client::describeAlertLogHistogram(const Descri
 }
 
 /**
- * @summary Queries the alert history by calling the DescribeAlertLogList operation.
+ * @summary Queries the alert history.
  *
- * @description This operation can query the alert history only within the last year.
- * This topic provides an example to show how to query the alert history of Elastic Compute Service (ECS) from the cloud service `product` dimension.
+ * @description This operation queries only the alert history within the last year.
+ * This topic provides an example to query the alert history of Elastic Compute Service (ECS) servers by the `product` dimension of the Alibaba Cloud service.
  *
  * @param request DescribeAlertLogListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3247,10 +3247,10 @@ DescribeAlertLogListResponse Client::describeAlertLogListWithOptions(const Descr
 }
 
 /**
- * @summary Queries the alert history by calling the DescribeAlertLogList operation.
+ * @summary Queries the alert history.
  *
- * @description This operation can query the alert history only within the last year.
- * This topic provides an example to show how to query the alert history of Elastic Compute Service (ECS) from the cloud service `product` dimension.
+ * @description This operation queries only the alert history within the last year.
+ * This topic provides an example to query the alert history of Elastic Compute Service (ECS) servers by the `product` dimension of the Alibaba Cloud service.
  *
  * @param request DescribeAlertLogListRequest
  * @return DescribeAlertLogListResponse
@@ -3261,10 +3261,10 @@ DescribeAlertLogListResponse Client::describeAlertLogList(const DescribeAlertLog
 }
 
 /**
- * @summary Queries the list of resources that are triggering alerts for a specified alert rule.
+ * @summary Queries the resources that are triggering alerts for a specified alert rule.
  *
- * @description This topic provides an example to show how to set a threshold-based alert rule for the metric `cpu_total` of the Elastic Compute Service (ECS) instance `i-uf6j91r34rnwawoo****` in the `acs_ecs_dashboard` namespace. The alert contact group is `ECS_Group`, the alert rule name is `test123`, the alert rule ID is `a151cd6023eacee2f0978e03863cc1697c89508****`, the statistical method for the Critical level is `Average`, the comparison operator for the Critical level is `GreaterThanOrEqualToThreshold`, the threshold for the Critical level is `90`, and the retry count for the Critical level is `3`.
- * > On August 15, 2024, Statistics validation was increased. The statistical value must correspond to the Statistics of the metric. For more information about how to obtain the value of this parameter, see [Alibaba Cloud service monitoring metrics](https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics).
+ * @description This topic provides an example of configuring a threshold-based alert rule for the `cpu_total` metric of the instance `i-uf6j91r34rnwawoo****` in the `acs_ecs_dashboard` namespace of Elastic Compute Service (ECS). The alert contact group is `ECS_Group`, the alert rule name is `test123`, the alert rule ID is `a151cd6023eacee2f0978e03863cc1697c89508****`, the statistical method for the Critical level is `Average`, the comparison operator is `GreaterThanOrEqualToThreshold`, the threshold is `90`, and the number of alert retries is `3`.
+ * > 2024-08-15: Added Statistics validation. The statistical value must be the Statistics value corresponding to the metric. For more information about how to obtain the value of this parameter, see [Alibaba Cloud service metrics](https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics).
  *
  * @param request DescribeAlertingMetricRuleResourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3291,10 +3291,10 @@ DescribeAlertingMetricRuleResourcesResponse Client::describeAlertingMetricRuleRe
 }
 
 /**
- * @summary Queries the list of resources that are triggering alerts for a specified alert rule.
+ * @summary Queries the resources that are triggering alerts for a specified alert rule.
  *
- * @description This topic provides an example to show how to set a threshold-based alert rule for the metric `cpu_total` of the Elastic Compute Service (ECS) instance `i-uf6j91r34rnwawoo****` in the `acs_ecs_dashboard` namespace. The alert contact group is `ECS_Group`, the alert rule name is `test123`, the alert rule ID is `a151cd6023eacee2f0978e03863cc1697c89508****`, the statistical method for the Critical level is `Average`, the comparison operator for the Critical level is `GreaterThanOrEqualToThreshold`, the threshold for the Critical level is `90`, and the retry count for the Critical level is `3`.
- * > On August 15, 2024, Statistics validation was increased. The statistical value must correspond to the Statistics of the metric. For more information about how to obtain the value of this parameter, see [Alibaba Cloud service monitoring metrics](https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics).
+ * @description This topic provides an example of configuring a threshold-based alert rule for the `cpu_total` metric of the instance `i-uf6j91r34rnwawoo****` in the `acs_ecs_dashboard` namespace of Elastic Compute Service (ECS). The alert contact group is `ECS_Group`, the alert rule name is `test123`, the alert rule ID is `a151cd6023eacee2f0978e03863cc1697c89508****`, the statistical method for the Critical level is `Average`, the comparison operator is `GreaterThanOrEqualToThreshold`, the threshold is `90`, and the number of alert retries is `3`.
+ * > 2024-08-15: Added Statistics validation. The statistical value must be the Statistics value corresponding to the metric. For more information about how to obtain the value of this parameter, see [Alibaba Cloud service metrics](https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics).
  *
  * @param request DescribeAlertingMetricRuleResourcesRequest
  * @return DescribeAlertingMetricRuleResourcesResponse
@@ -3305,7 +3305,7 @@ DescribeAlertingMetricRuleResourcesResponse Client::describeAlertingMetricRuleRe
 }
 
 /**
- * @summary Queries the list of alert contact groups by calling the DescribeContactGroupList operation.
+ * @summary Queries alert contact groups.
  *
  * @param request DescribeContactGroupListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3340,7 +3340,7 @@ DescribeContactGroupListResponse Client::describeContactGroupListWithOptions(con
 }
 
 /**
- * @summary Queries the list of alert contact groups by calling the DescribeContactGroupList operation.
+ * @summary Queries alert contact groups.
  *
  * @param request DescribeContactGroupListRequest
  * @return DescribeContactGroupListResponse
@@ -3351,7 +3351,7 @@ DescribeContactGroupListResponse Client::describeContactGroupList(const Describe
 }
 
 /**
- * @summary Calls the DescribeContactList operation to query a list of alert contacts.
+ * @summary Queries alert contacts.
  *
  * @param request DescribeContactListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3398,7 +3398,7 @@ DescribeContactListResponse Client::describeContactListWithOptions(const Describ
 }
 
 /**
- * @summary Calls the DescribeContactList operation to query a list of alert contacts.
+ * @summary Queries alert contacts.
  *
  * @param request DescribeContactListRequest
  * @return DescribeContactListResponse
@@ -3521,9 +3521,9 @@ DescribeCustomEventAttributeResponse Client::describeCustomEventAttribute(const 
 }
 
 /**
- * @summary Queries the number of times that a custom event occurred within a period of time.
+ * @summary Queries the statistics of custom events.
  *
- * @description > This operation queries the number of times that a custom event occurred for each service.
+ * @description >This API operation counts the number of custom events for each Alibaba Cloud service.
  *
  * @param request DescribeCustomEventCountRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3574,9 +3574,9 @@ DescribeCustomEventCountResponse Client::describeCustomEventCountWithOptions(con
 }
 
 /**
- * @summary Queries the number of times that a custom event occurred within a period of time.
+ * @summary Queries the statistics of custom events.
  *
- * @description > This operation queries the number of times that a custom event occurred for each service.
+ * @description >This API operation counts the number of custom events for each Alibaba Cloud service.
  *
  * @param request DescribeCustomEventCountRequest
  * @return DescribeCustomEventCountResponse
@@ -3587,7 +3587,7 @@ DescribeCustomEventCountResponse Client::describeCustomEventCount(const Describe
 }
 
 /**
- * @summary Queries the number of times that a custom event occurred during each interval within a period of time.
+ * @summary Queries the time-segmented count distribution of custom reported events.
  *
  * @param request DescribeCustomEventHistogramRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3642,7 +3642,7 @@ DescribeCustomEventHistogramResponse Client::describeCustomEventHistogramWithOpt
 }
 
 /**
- * @summary Queries the number of times that a custom event occurred during each interval within a period of time.
+ * @summary Queries the time-segmented count distribution of custom reported events.
  *
  * @param request DescribeCustomEventHistogramRequest
  * @return DescribeCustomEventHistogramResponse
@@ -3719,9 +3719,9 @@ DescribeCustomMetricListResponse Client::describeCustomMetricList(const Describe
 }
 
 /**
- * @summary Call the DescribeDynamicTagRuleList operation to query the rules for dynamic tags.
+ * @summary Queries the list of dynamic tag rules.
  *
- * @description This topic provides an example of how to query the rules for the tag key `tagkey1`. The response shows that two rules are returned. The rule IDs are `1536df65-a719-429d-8813-73cc40d7****` and `56e8cebb-b3d7-4a91-9880-78a8c84f****`.
+ * @description This topic provides an example of querying the rule list for the tag key `tagkey1`. The response shows that two rules exist, and their rule IDs are `1536df65-a719-429d-8813-73cc40d7****` and `56e8cebb-b3d7-4a91-9880-78a8c84f****`.
  *
  * @param request DescribeDynamicTagRuleListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3772,9 +3772,9 @@ DescribeDynamicTagRuleListResponse Client::describeDynamicTagRuleListWithOptions
 }
 
 /**
- * @summary Call the DescribeDynamicTagRuleList operation to query the rules for dynamic tags.
+ * @summary Queries the list of dynamic tag rules.
  *
- * @description This topic provides an example of how to query the rules for the tag key `tagkey1`. The response shows that two rules are returned. The rule IDs are `1536df65-a719-429d-8813-73cc40d7****` and `56e8cebb-b3d7-4a91-9880-78a8c84f****`.
+ * @description This topic provides an example of querying the rule list for the tag key `tagkey1`. The response shows that two rules exist, and their rule IDs are `1536df65-a719-429d-8813-73cc40d7****` and `56e8cebb-b3d7-4a91-9880-78a8c84f****`.
  *
  * @param request DescribeDynamicTagRuleListRequest
  * @return DescribeDynamicTagRuleListResponse
@@ -3991,7 +3991,9 @@ DescribeExporterOutputListResponse Client::describeExporterOutputList(const Desc
 /**
  * @deprecated OpenAPI DescribeExporterRuleList is deprecated
  *
- * @summary exporterrule
+ * @summary Queries the list of data export rules.
+ *
+ * @description This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is `Rule_01` and the ID is `applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****`.
  *
  * @param request DescribeExporterRuleListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4028,7 +4030,9 @@ DescribeExporterRuleListResponse Client::describeExporterRuleListWithOptions(con
 /**
  * @deprecated OpenAPI DescribeExporterRuleList is deprecated
  *
- * @summary exporterrule
+ * @summary Queries the list of data export rules.
+ *
+ * @description This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is `Rule_01` and the ID is `applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****`.
  *
  * @param request DescribeExporterRuleListRequest
  * @return DescribeExporterRuleListResponse
@@ -4355,9 +4359,9 @@ DescribeHybridMonitorSLSGroupResponse Client::describeHybridMonitorSLSGroup(cons
 }
 
 /**
- * @summary Queries metric import tasks.
+ * @summary Queries the list of data import tasks.
  *
- * @description This topic provides an example on how to query all metric import tasks that belong to the current Alibaba Cloud account. The returned result indicates that the current account has only one metric import task. The metric import task is named `aliyun_task`.
+ * @description This topic provides an example of querying all data import tasks under the current account. The response shows that there is only one data import task named aliyun_task under the current account.
  *
  * @param request DescribeHybridMonitorTaskListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4420,9 +4424,9 @@ DescribeHybridMonitorTaskListResponse Client::describeHybridMonitorTaskListWithO
 }
 
 /**
- * @summary Queries metric import tasks.
+ * @summary Queries the list of data import tasks.
  *
- * @description This topic provides an example on how to query all metric import tasks that belong to the current Alibaba Cloud account. The returned result indicates that the current account has only one metric import task. The metric import task is named `aliyun_task`.
+ * @description This topic provides an example of querying all data import tasks under the current account. The response shows that there is only one data import task named aliyun_task under the current account.
  *
  * @param request DescribeHybridMonitorTaskListRequest
  * @return DescribeHybridMonitorTaskListResponse
@@ -4615,17 +4619,17 @@ DescribeMetricDataResponse Client::describeMetricData(const DescribeMetricDataRe
 /**
  * @summary Queries the latest monitoring data of a specified metric.
  *
- * @description ### Before you begin
- * - Invocations of DescribeMetricLast, DescribeMetricList, DescribeMetricData, and DescribeMetricTop share a combined free quota of 1,000,000 calls per month. After the free quota is exhausted, if you have not activated CloudMonitor Basic pay-as-you-go billing method, you cannot use this API normally. If you have activated CloudMonitor Basic pay-as-you-go billing method, the API continues to work after the free quota is exhausted, and usage beyond the free quota is automatically billed. For the method to activate pay-as-you-go billing, see [Activate pay-as-you-go billing](https://common-buy.aliyun.com/?spm=a2c4g.11186623.0.0.6c8f3481IbSHgG&commodityCode=cms_basic_public_cn&from_biz_channel=help_bill).
- * - The rate limit for a single API operation is 50 calls per second. This limit is shared by an Alibaba Cloud account and all Resource Access Management (RAM) users under the account.
- * > When you invoke an API operation, if the response contains `Throttling.User` or `Request was denied due to user flow control`, the API is being throttled. For the handling method, see [How do I handle query API throttling](https://help.aliyun.com/document_detail/2615031.html).
- * ### Notes
- * The storage duration of cloud service monitoring data depends on the `Period` (statistical period). A larger `Period` value results in sparser monitoring data and a longer storage duration. The relationships are as follows:
+ * @description ### Limits
+ * - You have a total free quota of 1,000,000 invocations per month for the DescribeMetricLast, DescribeMetricList, DescribeMetricData, and DescribeMetricTop operations. If the free quota is exhausted and you have not enabled the pay-as-you-go billing method for CloudMonitor Basic, you cannot invoke these operations in a Normal state. If you have enabled the pay-as-you-go billing method for CloudMonitor Basic, you can still invoke these operations after the free quota is exhausted. The excess invocations are automatically billed based on your usage. For more information, see [Enable pay-as-you-go billing](https://common-buy.aliyun.com/?spm=a2c4g.11186623.0.0.6c8f3481IbSHgG&commodityCode=cms_basic_public_cn&from_biz_channel=help_bill).
+ * - The rate limit for a single API operation is 50 invocations per second. This limit is shared among an Alibaba Cloud account and all Resource Access Management (RAM) users under the account.
+ * > If the `Throttling.User` or `Request was denied due to user flow control` message is returned when you invoke the API operation, the API operation is throttled. For more information about how to handle this issue, see [How to handle API throttling issues](https://help.aliyun.com/document_detail/2615031.html).
+ * ### Precautions
+ * The storage duration of cloud service monitoring data depends on the `Period` (statistical period). A larger `Period` results in sparser monitoring data and a longer storage duration. The specific relationships are as follows:
  * - If `Period` is less than 60 seconds, the storage duration is 7 days.
- * - If `Period` is equal to 60 seconds, the storage duration is 31 days.
+ * - If `Period` is 60 seconds, the storage duration is 31 days.
  * - If `Period` is greater than or equal to 300 seconds, the storage duration is 91 days.
- * ### Operation description
- * This topic provides an example of how to query the latest monitoring data of the `CPUUtilization` metric for the cloud service `acs_ecs_dashboard`. The response shows that for instance `i-abcdefgh12****` under account `123456789876****`, the maximum value is 100, the minimum value is 93.1, and the average value is 99.52 at a 60-second interval.
+ * ### Usage notes
+ * This topic provides an example of querying the latest monitoring data of the `CPUUtilization` metric for the `acs_ecs_dashboard` cloud service. The response shows that for the instance `i-abcdefgh12****` under the account `123456789876****`, the maximum value is 100, the minimum value is 93.1, and the average value is 99.52 at a 60-second interval.
  *
  * @param request DescribeMetricLastRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4690,17 +4694,17 @@ DescribeMetricLastResponse Client::describeMetricLastWithOptions(const DescribeM
 /**
  * @summary Queries the latest monitoring data of a specified metric.
  *
- * @description ### Before you begin
- * - Invocations of DescribeMetricLast, DescribeMetricList, DescribeMetricData, and DescribeMetricTop share a combined free quota of 1,000,000 calls per month. After the free quota is exhausted, if you have not activated CloudMonitor Basic pay-as-you-go billing method, you cannot use this API normally. If you have activated CloudMonitor Basic pay-as-you-go billing method, the API continues to work after the free quota is exhausted, and usage beyond the free quota is automatically billed. For the method to activate pay-as-you-go billing, see [Activate pay-as-you-go billing](https://common-buy.aliyun.com/?spm=a2c4g.11186623.0.0.6c8f3481IbSHgG&commodityCode=cms_basic_public_cn&from_biz_channel=help_bill).
- * - The rate limit for a single API operation is 50 calls per second. This limit is shared by an Alibaba Cloud account and all Resource Access Management (RAM) users under the account.
- * > When you invoke an API operation, if the response contains `Throttling.User` or `Request was denied due to user flow control`, the API is being throttled. For the handling method, see [How do I handle query API throttling](https://help.aliyun.com/document_detail/2615031.html).
- * ### Notes
- * The storage duration of cloud service monitoring data depends on the `Period` (statistical period). A larger `Period` value results in sparser monitoring data and a longer storage duration. The relationships are as follows:
+ * @description ### Limits
+ * - You have a total free quota of 1,000,000 invocations per month for the DescribeMetricLast, DescribeMetricList, DescribeMetricData, and DescribeMetricTop operations. If the free quota is exhausted and you have not enabled the pay-as-you-go billing method for CloudMonitor Basic, you cannot invoke these operations in a Normal state. If you have enabled the pay-as-you-go billing method for CloudMonitor Basic, you can still invoke these operations after the free quota is exhausted. The excess invocations are automatically billed based on your usage. For more information, see [Enable pay-as-you-go billing](https://common-buy.aliyun.com/?spm=a2c4g.11186623.0.0.6c8f3481IbSHgG&commodityCode=cms_basic_public_cn&from_biz_channel=help_bill).
+ * - The rate limit for a single API operation is 50 invocations per second. This limit is shared among an Alibaba Cloud account and all Resource Access Management (RAM) users under the account.
+ * > If the `Throttling.User` or `Request was denied due to user flow control` message is returned when you invoke the API operation, the API operation is throttled. For more information about how to handle this issue, see [How to handle API throttling issues](https://help.aliyun.com/document_detail/2615031.html).
+ * ### Precautions
+ * The storage duration of cloud service monitoring data depends on the `Period` (statistical period). A larger `Period` results in sparser monitoring data and a longer storage duration. The specific relationships are as follows:
  * - If `Period` is less than 60 seconds, the storage duration is 7 days.
- * - If `Period` is equal to 60 seconds, the storage duration is 31 days.
+ * - If `Period` is 60 seconds, the storage duration is 31 days.
  * - If `Period` is greater than or equal to 300 seconds, the storage duration is 91 days.
- * ### Operation description
- * This topic provides an example of how to query the latest monitoring data of the `CPUUtilization` metric for the cloud service `acs_ecs_dashboard`. The response shows that for instance `i-abcdefgh12****` under account `123456789876****`, the maximum value is 100, the minimum value is 93.1, and the average value is 99.52 at a 60-second interval.
+ * ### Usage notes
+ * This topic provides an example of querying the latest monitoring data of the `CPUUtilization` metric for the `acs_ecs_dashboard` cloud service. The response shows that for the instance `i-abcdefgh12****` under the account `123456789876****`, the maximum value is 100, the minimum value is 93.1, and the average value is 99.52 at a 60-second interval.
  *
  * @param request DescribeMetricLastRequest
  * @return DescribeMetricLastResponse
@@ -4809,9 +4813,9 @@ DescribeMetricListResponse Client::describeMetricList(const DescribeMetricListRe
 }
 
 /**
- * @summary Queries metrics that are supported in CloudMonitor.
+ * @summary Queries the details of metrics available in CloudMonitor.
  *
- * @description Use this operation together with DescribeMetricList and DescribeMetricLast. For more information, see [DescribeMetricList](https://help.aliyun.com/document_detail/51936.html) and [DescribeMetricLast](https://help.aliyun.com/document_detail/51939.html).
+ * @description This operation is typically used together with the [DescribeMetricList](https://help.aliyun.com/document_detail/51936.html) and [DescribeMetricLast](https://help.aliyun.com/document_detail/51939.html) operations to query monitoring data.
  *
  * @param request DescribeMetricMetaListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4858,9 +4862,9 @@ DescribeMetricMetaListResponse Client::describeMetricMetaListWithOptions(const D
 }
 
 /**
- * @summary Queries metrics that are supported in CloudMonitor.
+ * @summary Queries the details of metrics available in CloudMonitor.
  *
- * @description Use this operation together with DescribeMetricList and DescribeMetricLast. For more information, see [DescribeMetricList](https://help.aliyun.com/document_detail/51936.html) and [DescribeMetricLast](https://help.aliyun.com/document_detail/51939.html).
+ * @description This operation is typically used together with the [DescribeMetricList](https://help.aliyun.com/document_detail/51936.html) and [DescribeMetricLast](https://help.aliyun.com/document_detail/51939.html) operations to query monitoring data.
  *
  * @param request DescribeMetricMetaListRequest
  * @return DescribeMetricMetaListResponse
@@ -5705,7 +5709,7 @@ DescribeMonitorGroupsResponse Client::describeMonitorGroups(const DescribeMonito
 }
 
 /**
- * @summary Queries the quotas of various CloudMonitor resources.
+ * @summary Queries the quotas of various resources in CloudMonitor.
  *
  * @param request DescribeMonitorResourceQuotaAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5736,7 +5740,7 @@ DescribeMonitorResourceQuotaAttributeResponse Client::describeMonitorResourceQuo
 }
 
 /**
- * @summary Queries the quotas of various CloudMonitor resources.
+ * @summary Queries the quotas of various resources in CloudMonitor.
  *
  * @param request DescribeMonitorResourceQuotaAttributeRequest
  * @return DescribeMonitorResourceQuotaAttributeResponse
@@ -5782,7 +5786,7 @@ DescribeMonitoringAgentAccessKeyResponse Client::describeMonitoringAgentAccessKe
 }
 
 /**
- * @summary Queries the configurations of the CloudMonitor agent.
+ * @summary Queries the configuration information of the CloudMonitor agent.
  *
  * @param request DescribeMonitoringAgentConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5806,7 +5810,7 @@ DescribeMonitoringAgentConfigResponse Client::describeMonitoringAgentConfigWithO
 }
 
 /**
- * @summary Queries the configurations of the CloudMonitor agent.
+ * @summary Queries the configuration information of the CloudMonitor agent.
  *
  * @param request DescribeMonitoringAgentConfigRequest
  * @return DescribeMonitoringAgentConfigResponse
@@ -5943,7 +5947,7 @@ DescribeMonitoringAgentProcessesResponse Client::describeMonitoringAgentProcesse
 }
 
 /**
- * @summary Queries the running status of the CloudMonitor agent by calling the DescribeMonitoringAgentStatuses operation.
+ * @summary Queries the status of the CloudMonitor agent.
  *
  * @description This topic describes how to query the status of the CloudMonitor agent that is installed on the `i-hp3dunahluwajv6f****` instance. The result indicates that the CloudMonitor agent is in the `running` state.
  *
@@ -5980,7 +5984,7 @@ DescribeMonitoringAgentStatusesResponse Client::describeMonitoringAgentStatusesW
 }
 
 /**
- * @summary Queries the running status of the CloudMonitor agent by calling the DescribeMonitoringAgentStatuses operation.
+ * @summary Queries the status of the CloudMonitor agent.
  *
  * @description This topic describes how to query the status of the CloudMonitor agent that is installed on the `i-hp3dunahluwajv6f****` instance. The result indicates that the CloudMonitor agent is in the `running` state.
  *
@@ -6161,7 +6165,7 @@ DescribeProjectMetaResponse Client::describeProjectMeta(const DescribeProjectMet
 /**
  * @summary Queries the details of a site monitoring task.
  *
- * @description This topic provides an example of querying the details of the site monitoring task `cc641dff-c19d-45f3-ad0a-818a0c4f****`. The response shows that the name of the site monitoring task is `test123`, the probe address is `https://aliyun.com`, and the carrier is `Alibaba`.
+ * @description This topic provides an example of querying the details of the site monitoring task `cc641dff-c19d-45f3-ad0a-818a0c4f****`. The response shows that the task name is `test123`, the probe address is `https://aliyun.com`, and the carrier is `Alibaba`.
  *
  * @param request DescribeSiteMonitorAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6198,7 +6202,7 @@ DescribeSiteMonitorAttributeResponse Client::describeSiteMonitorAttributeWithOpt
 /**
  * @summary Queries the details of a site monitoring task.
  *
- * @description This topic provides an example of querying the details of the site monitoring task `cc641dff-c19d-45f3-ad0a-818a0c4f****`. The response shows that the name of the site monitoring task is `test123`, the probe address is `https://aliyun.com`, and the carrier is `Alibaba`.
+ * @description This topic provides an example of querying the details of the site monitoring task `cc641dff-c19d-45f3-ad0a-818a0c4f****`. The response shows that the task name is `test123`, the probe address is `https://aliyun.com`, and the carrier is `Alibaba`.
  *
  * @param request DescribeSiteMonitorAttributeRequest
  * @return DescribeSiteMonitorAttributeResponse
@@ -6209,7 +6213,7 @@ DescribeSiteMonitorAttributeResponse Client::describeSiteMonitorAttribute(const 
 }
 
 /**
- * @summary Queries the fine-grained monitoring data of a site monitoring task.
+ * @summary Queries the fine-grained monitoring data of a task.
  *
  * @param request DescribeSiteMonitorDataRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6268,7 +6272,7 @@ DescribeSiteMonitorDataResponse Client::describeSiteMonitorDataWithOptions(const
 }
 
 /**
- * @summary Queries the fine-grained monitoring data of a site monitoring task.
+ * @summary Queries the fine-grained monitoring data of a task.
  *
  * @param request DescribeSiteMonitorDataRequest
  * @return DescribeSiteMonitorDataResponse
@@ -6538,9 +6542,9 @@ DescribeSiteMonitorQuotaResponse Client::describeSiteMonitorQuota(const Describe
 }
 
 /**
- * @summary Queries the average statistics of a specified metric in a specified site monitoring task by calling the DescribeSiteMonitorStatistics operation.
+ * @summary Queries the average statistics of a specified metric in a specified site monitoring task.
  *
- * @description This topic provides an example on how to query the average statistics of the `Availability` metric in the site monitoring task whose ID is `ef4cdc8b-9dc7-43e7-810e-f950e56c****`. The returned result shows that the availability is `100`.
+ * @description This topic provides an example to query the average statistics of the `Availability` (availability) metric in the site monitoring task `ef4cdc8b-9dc7-43e7-810e-f950e56c****`. The response shows that the availability is `100`.
  *
  * @param request DescribeSiteMonitorStatisticsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6583,9 +6587,9 @@ DescribeSiteMonitorStatisticsResponse Client::describeSiteMonitorStatisticsWithO
 }
 
 /**
- * @summary Queries the average statistics of a specified metric in a specified site monitoring task by calling the DescribeSiteMonitorStatistics operation.
+ * @summary Queries the average statistics of a specified metric in a specified site monitoring task.
  *
- * @description This topic provides an example on how to query the average statistics of the `Availability` metric in the site monitoring task whose ID is `ef4cdc8b-9dc7-43e7-810e-f950e56c****`. The returned result shows that the availability is `100`.
+ * @description This topic provides an example to query the average statistics of the `Availability` (availability) metric in the site monitoring task `ef4cdc8b-9dc7-43e7-810e-f950e56c****`. The response shows that the availability is `100`.
  *
  * @param request DescribeSiteMonitorStatisticsRequest
  * @return DescribeSiteMonitorStatisticsResponse
@@ -6755,9 +6759,9 @@ DescribeSystemEventAttributeResponse Client::describeSystemEventAttribute(const 
  * @summary Queries the number of events that occurred for each Alibaba Cloud service under the current account.
  *
  * @description ### Background information
- * You can call [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) to obtain the Alibaba Cloud services and their system events supported by CloudMonitor.
- * ### Operation description
- * This topic provides an example of how to query the number of events that occurred for Elastic Compute Service (`ECS`) under the current account. The response shows that a total of 3 events occurred.
+ * You can call the [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) operation to obtain the Alibaba Cloud services supported by CloudMonitor and their system events.
+ * ### Instructions
+ * This topic provides an example on how to query the number of events that occurred for Elastic Compute Service (ECS) under the current account. The response indicates that a total of three events occurred.
  *
  * @param request DescribeSystemEventCountRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6823,9 +6827,9 @@ DescribeSystemEventCountResponse Client::describeSystemEventCountWithOptions(con
  * @summary Queries the number of events that occurred for each Alibaba Cloud service under the current account.
  *
  * @description ### Background information
- * You can call [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) to obtain the Alibaba Cloud services and their system events supported by CloudMonitor.
- * ### Operation description
- * This topic provides an example of how to query the number of events that occurred for Elastic Compute Service (`ECS`) under the current account. The response shows that a total of 3 events occurred.
+ * You can call the [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) operation to obtain the Alibaba Cloud services supported by CloudMonitor and their system events.
+ * ### Instructions
+ * This topic provides an example on how to query the number of events that occurred for Elastic Compute Service (ECS) under the current account. The response indicates that a total of three events occurred.
  *
  * @param request DescribeSystemEventCountRequest
  * @return DescribeSystemEventCountResponse
@@ -6836,7 +6840,7 @@ DescribeSystemEventCountResponse Client::describeSystemEventCount(const Describe
 }
 
 /**
- * @summary Queries the number of times a system event occurred during each interval within a period of time.
+ * @summary Queries the histogram of system event counts by time period.
  *
  * @param request DescribeSystemEventHistogramRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6899,7 +6903,7 @@ DescribeSystemEventHistogramResponse Client::describeSystemEventHistogramWithOpt
 }
 
 /**
- * @summary Queries the number of times a system event occurred during each interval within a period of time.
+ * @summary Queries the histogram of system event counts by time period.
  *
  * @param request DescribeSystemEventHistogramRequest
  * @return DescribeSystemEventHistogramResponse
@@ -6910,7 +6914,7 @@ DescribeSystemEventHistogramResponse Client::describeSystemEventHistogram(const 
 }
 
 /**
- * @summary Queries the meta information of system events by calling the DescribeSystemEventMetaList operation.
+ * @summary Queries the metadata of system events.
  *
  * @param request DescribeSystemEventMetaListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6934,7 +6938,7 @@ DescribeSystemEventMetaListResponse Client::describeSystemEventMetaListWithOptio
 }
 
 /**
- * @summary Queries the meta information of system events by calling the DescribeSystemEventMetaList operation.
+ * @summary Queries the metadata of system events.
  *
  * @param request DescribeSystemEventMetaListRequest
  * @return DescribeSystemEventMetaListResponse
@@ -6945,7 +6949,7 @@ DescribeSystemEventMetaListResponse Client::describeSystemEventMetaList(const De
 }
 
 /**
- * @summary Calls the DescribeTagKeyList operation to query a list of tag keys.
+ * @summary Queries a list of tag keys.
  *
  * @param request DescribeTagKeyListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6980,7 +6984,7 @@ DescribeTagKeyListResponse Client::describeTagKeyListWithOptions(const DescribeT
 }
 
 /**
- * @summary Calls the DescribeTagKeyList operation to query a list of tag keys.
+ * @summary Queries a list of tag keys.
  *
  * @param request DescribeTagKeyListRequest
  * @return DescribeTagKeyListResponse
@@ -7083,7 +7087,7 @@ DescribeUnhealthyHostAvailabilityResponse Client::describeUnhealthyHostAvailabil
 }
 
 /**
- * @summary Disables the initiative alert feature for a cloud service.
+ * @summary Disables one-click alert rules.
  *
  * @param request DisableActiveMetricRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7114,7 +7118,7 @@ DisableActiveMetricRuleResponse Client::disableActiveMetricRuleWithOptions(const
 }
 
 /**
- * @summary Disables the initiative alert feature for a cloud service.
+ * @summary Disables one-click alert rules.
  *
  * @param request DisableActiveMetricRuleRequest
  * @return DisableActiveMetricRuleResponse
@@ -7403,7 +7407,7 @@ EnableEventRulesResponse Client::enableEventRules(const EnableEventRulesRequest 
 }
 
 /**
- * @summary Enables a specified availability monitoring task.
+ * @summary Enables the specified availability monitoring task.
  *
  * @param request EnableHostAvailabilityRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7434,7 +7438,7 @@ EnableHostAvailabilityResponse Client::enableHostAvailabilityWithOptions(const E
 }
 
 /**
- * @summary Enables a specified availability monitoring task.
+ * @summary Enables the specified availability monitoring task.
  *
  * @param request EnableHostAvailabilityRequest
  * @return EnableHostAvailabilityResponse
@@ -7583,15 +7587,15 @@ EnableSiteMonitorsResponse Client::enableSiteMonitors(const EnableSiteMonitorsRe
 }
 
 /**
- * @summary Installs the CloudMonitor agent on specified Alibaba Cloud hosts.
+ * @summary Installs the CloudMonitor agent on a specified Alibaba Cloud host.
  *
  * @description ## Before you begin
- * Make sure that Cloud Assistant is installed on the Alibaba Cloud hosts. For more information about how to install Cloud Assistant, see [Cloud Assistant overview](https://help.aliyun.com/document_detail/64601.html).
+ * Make sure that the Cloud Assistant agent is installed on the Alibaba Cloud host. For more information about how to install the Cloud Assistant agent, see [Cloud Assistant overview](https://help.aliyun.com/document_detail/64601.html).
  * ## Background information
  * This operation applies only to Alibaba Cloud hosts, which are ECS instances.
- * The success rate of installing the CloudMonitor agent by calling this API operation is about 95%. If the installation fails, install the agent manually. For more information about how to install the CloudMonitor agent, see [Install and uninstall the CloudMonitor agent for C++](https://help.aliyun.com/document_detail/183482.html).
+ * The success rate of installing the CloudMonitor agent by calling this API operation is approximately 95%. If the installation fails, install the agent manually. For more information about how to install the CloudMonitor agent, see [Install and uninstall the C++ agent](https://help.aliyun.com/document_detail/183482.html).
  * ## Usage notes
- * This topic provides an example on how to forcibly install the latest version of the CloudMonitor agent on the Alibaba Cloud host i-m5e0k0bexac8tykr****.
+ * This topic provides an example to show how to forcibly install the latest version of the CloudMonitor agent on the Alibaba Cloud host `i-m5e0k0bexac8tykr****`.
  *
  * @param request InstallMonitoringAgentRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7638,15 +7642,15 @@ InstallMonitoringAgentResponse Client::installMonitoringAgentWithOptions(const I
 }
 
 /**
- * @summary Installs the CloudMonitor agent on specified Alibaba Cloud hosts.
+ * @summary Installs the CloudMonitor agent on a specified Alibaba Cloud host.
  *
  * @description ## Before you begin
- * Make sure that Cloud Assistant is installed on the Alibaba Cloud hosts. For more information about how to install Cloud Assistant, see [Cloud Assistant overview](https://help.aliyun.com/document_detail/64601.html).
+ * Make sure that the Cloud Assistant agent is installed on the Alibaba Cloud host. For more information about how to install the Cloud Assistant agent, see [Cloud Assistant overview](https://help.aliyun.com/document_detail/64601.html).
  * ## Background information
  * This operation applies only to Alibaba Cloud hosts, which are ECS instances.
- * The success rate of installing the CloudMonitor agent by calling this API operation is about 95%. If the installation fails, install the agent manually. For more information about how to install the CloudMonitor agent, see [Install and uninstall the CloudMonitor agent for C++](https://help.aliyun.com/document_detail/183482.html).
+ * The success rate of installing the CloudMonitor agent by calling this API operation is approximately 95%. If the installation fails, install the agent manually. For more information about how to install the CloudMonitor agent, see [Install and uninstall the C++ agent](https://help.aliyun.com/document_detail/183482.html).
  * ## Usage notes
- * This topic provides an example on how to forcibly install the latest version of the CloudMonitor agent on the Alibaba Cloud host i-m5e0k0bexac8tykr****.
+ * This topic provides an example to show how to forcibly install the latest version of the CloudMonitor agent on the Alibaba Cloud host `i-m5e0k0bexac8tykr****`.
  *
  * @param request InstallMonitoringAgentRequest
  * @return InstallMonitoringAgentResponse
@@ -7657,7 +7661,7 @@ InstallMonitoringAgentResponse Client::installMonitoringAgent(const InstallMonit
 }
 
 /**
- * @summary Modifies process monitoring in an application group.
+ * @summary Modifies the process monitoring in an application group.
  *
  * @param request ModifyGroupMonitoringAgentProcessRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7700,7 +7704,7 @@ ModifyGroupMonitoringAgentProcessResponse Client::modifyGroupMonitoringAgentProc
 }
 
 /**
- * @summary Modifies process monitoring in an application group.
+ * @summary Modifies the process monitoring in an application group.
  *
  * @param request ModifyGroupMonitoringAgentProcessRequest
  * @return ModifyGroupMonitoringAgentProcessResponse
@@ -7789,7 +7793,7 @@ ModifyHostAvailabilityResponse Client::modifyHostAvailability(const ModifyHostAv
 }
 
 /**
- * @summary Calls the ModifyHostInfo operation to modify the display information of a non-Alibaba Cloud host.
+ * @summary Modifies the display information of a non-Alibaba Cloud host.
  *
  * @description ****
  *
@@ -7826,7 +7830,7 @@ ModifyHostInfoResponse Client::modifyHostInfoWithOptions(const ModifyHostInfoReq
 }
 
 /**
- * @summary Calls the ModifyHostInfo operation to modify the display information of a non-Alibaba Cloud host.
+ * @summary Modifies the display information of a non-Alibaba Cloud host.
  *
  * @description ****
  *
@@ -7947,9 +7951,9 @@ ModifyHybridMonitorSLSGroupResponse Client::modifyHybridMonitorSLSGroup(const Mo
 }
 
 /**
- * @summary Modifies a metric for Simple Log Service (SLS) logs.
+ * @summary Modifies the metric for Simple Log Service (SLS) logs.
  *
- * @description This topic provides an example of modifying the collection interval of the SLS log monitoring task `36****` to `15` seconds. The response indicates that the metric is modified.
+ * @description This topic provides an example of changing the collection interval of the SLS log monitoring task `36****` to `15` seconds. The response indicates that the metric is successfully modified.
  *
  * @param request ModifyHybridMonitorTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8000,9 +8004,9 @@ ModifyHybridMonitorTaskResponse Client::modifyHybridMonitorTaskWithOptions(const
 }
 
 /**
- * @summary Modifies a metric for Simple Log Service (SLS) logs.
+ * @summary Modifies the metric for Simple Log Service (SLS) logs.
  *
- * @description This topic provides an example of modifying the collection interval of the SLS log monitoring task `36****` to `15` seconds. The response indicates that the metric is modified.
+ * @description This topic provides an example of changing the collection interval of the SLS log monitoring task `36****` to `15` seconds. The response indicates that the metric is successfully modified.
  *
  * @param request ModifyHybridMonitorTaskRequest
  * @return ModifyHybridMonitorTaskResponse
@@ -8157,7 +8161,7 @@ ModifyMetricRuleTemplateResponse Client::modifyMetricRuleTemplate(const ModifyMe
 }
 
 /**
- * @summary You can call the ModifyMonitorGroup operation to modify an application group.
+ * @summary Modifies an application group.
  *
  * @param request ModifyMonitorGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8196,7 +8200,7 @@ ModifyMonitorGroupResponse Client::modifyMonitorGroupWithOptions(const ModifyMon
 }
 
 /**
- * @summary You can call the ModifyMonitorGroup operation to modify an application group.
+ * @summary Modifies an application group.
  *
  * @param request ModifyMonitorGroupRequest
  * @return ModifyMonitorGroupResponse
@@ -8255,7 +8259,7 @@ ModifyMonitorGroupInstancesResponse Client::modifyMonitorGroupInstances(const Mo
 /**
  * @summary Modifies a site monitoring task.
  *
- * @description This operation modifies an existing site monitoring task. Before calling this operation, call [DescribeSiteMonitorList](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) to query the tasks under the target account and obtain the `TaskId`. If no task exists, call CreateSiteMonitor to create one first. Before creating a task, call [DescribeMonitorResourceQuotaAttribute](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) to check the quota and usage of `ResourceQuota.SiteMonitorTask`, as well as the `SuitInfo` package information. If no available quota exists, adjust the package or quota first.
+ * @description This operation modifies an existing site monitoring task. First, call [DescribeSiteMonitorList](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) to query the tasks within the target account and obtain the `TaskId`. If no task exists, use CreateSiteMonitor to create one. Before creation, call [DescribeMonitorResourceQuotaAttribute](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) to verify the quota and usage of `ResourceQuota.SiteMonitorTask` and the `SuitInfo` plan details. If no quota is available for creation, adjust the plan or quota first.
  *
  * @param request ModifySiteMonitorRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8324,7 +8328,7 @@ ModifySiteMonitorResponse Client::modifySiteMonitorWithOptions(const ModifySiteM
 /**
  * @summary Modifies a site monitoring task.
  *
- * @description This operation modifies an existing site monitoring task. Before calling this operation, call [DescribeSiteMonitorList](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) to query the tasks under the target account and obtain the `TaskId`. If no task exists, call CreateSiteMonitor to create one first. Before creating a task, call [DescribeMonitorResourceQuotaAttribute](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) to check the quota and usage of `ResourceQuota.SiteMonitorTask`, as well as the `SuitInfo` package information. If no available quota exists, adjust the package or quota first.
+ * @description This operation modifies an existing site monitoring task. First, call [DescribeSiteMonitorList](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) to query the tasks within the target account and obtain the `TaskId`. If no task exists, use CreateSiteMonitor to create one. Before creation, call [DescribeMonitorResourceQuotaAttribute](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) to verify the quota and usage of `ResourceQuota.SiteMonitorTask` and the `SuitInfo` plan details. If no quota is available for creation, adjust the plan or quota first.
  *
  * @param request ModifySiteMonitorRequest
  * @return ModifySiteMonitorResponse
@@ -8493,9 +8497,9 @@ PutCustomEventResponse Client::putCustomEvent(const PutCustomEventRequest &reque
 }
 
 /**
- * @summary Calls the PutCustomEventRule operation to create an alert rule for a custom event.
+ * @summary Creates a custom event-triggered alert rule.
  *
- * @description Before you call this operation, you must call the PutCustomEvent operation to report the monitoring data of the custom event. For more information, see [PutCustomEvent](https://help.aliyun.com/document_detail/115012.html).
+ * @description Before calling this operation, call the PutCustomEvent operation to report the monitoring data of custom events. For more information, see [PutCustomEvent](https://help.aliyun.com/document_detail/115012.html).
  *
  * @param request PutCustomEventRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8566,9 +8570,9 @@ PutCustomEventRuleResponse Client::putCustomEventRuleWithOptions(const PutCustom
 }
 
 /**
- * @summary Calls the PutCustomEventRule operation to create an alert rule for a custom event.
+ * @summary Creates a custom event-triggered alert rule.
  *
- * @description Before you call this operation, you must call the PutCustomEvent operation to report the monitoring data of the custom event. For more information, see [PutCustomEvent](https://help.aliyun.com/document_detail/115012.html).
+ * @description Before calling this operation, call the PutCustomEvent operation to report the monitoring data of custom events. For more information, see [PutCustomEvent](https://help.aliyun.com/document_detail/115012.html).
  *
  * @param request PutCustomEventRuleRequest
  * @return PutCustomEventRuleResponse
@@ -8731,10 +8735,10 @@ PutCustomMetricRuleResponse Client::putCustomMetricRule(const PutCustomMetricRul
 }
 
 /**
- * @summary Creates or modifies an event-triggered alert rule by calling the PutEventRule operation.
+ * @summary Creates or modifies an event-triggered alert rule.
  *
- * @description If the specified alert rule name does not exist, a new alert rule is created. If the specified alert rule name already exists, the existing alert rule is modified.
- * This topic provides an example on how to create an event-triggered alert rule named `myRuleName` for the Alibaba Cloud service `ecs`.
+ * @description If the alert rule name does not exist, a new alert rule is created. If the alert rule name already exists, the existing alert rule is modified.
+ * This topic provides an example of creating an event-triggered alert rule named `myRuleName` for the `ecs` Alibaba Cloud service.
  *
  * @param request PutEventRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8789,10 +8793,10 @@ PutEventRuleResponse Client::putEventRuleWithOptions(const PutEventRuleRequest &
 }
 
 /**
- * @summary Creates or modifies an event-triggered alert rule by calling the PutEventRule operation.
+ * @summary Creates or modifies an event-triggered alert rule.
  *
- * @description If the specified alert rule name does not exist, a new alert rule is created. If the specified alert rule name already exists, the existing alert rule is modified.
- * This topic provides an example on how to create an event-triggered alert rule named `myRuleName` for the Alibaba Cloud service `ecs`.
+ * @description If the alert rule name does not exist, a new alert rule is created. If the alert rule name already exists, the existing alert rule is modified.
+ * This topic provides an example of creating an event-triggered alert rule named `myRuleName` for the `ecs` Alibaba Cloud service.
  *
  * @param request PutEventRuleRequest
  * @return PutEventRuleResponse
@@ -8803,7 +8807,7 @@ PutEventRuleResponse Client::putEventRule(const PutEventRuleRequest &request) {
 }
 
 /**
- * @summary Adds or modifies the notification channels of an event-triggered alert rule by calling the PutEventRuleTargets operation.
+ * @summary Adds or modifies the notification channels for a rule.
  *
  * @param request PutEventRuleTargetsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8858,7 +8862,7 @@ PutEventRuleTargetsResponse Client::putEventRuleTargetsWithOptions(const PutEven
 }
 
 /**
- * @summary Adds or modifies the notification channels of an event-triggered alert rule by calling the PutEventRuleTargets operation.
+ * @summary Adds or modifies the notification channels for a rule.
  *
  * @param request PutEventRuleTargetsRequest
  * @return PutEventRuleTargetsResponse
@@ -8929,7 +8933,7 @@ PutExporterOutputResponse Client::putExporterOutput(const PutExporterOutputReque
 /**
  * @deprecated OpenAPI PutExporterRule is deprecated
  *
- * @summary exporter
+ * @summary Invokes the PutExporterRule API operation to create or modify data export rules.
  *
  * @param request PutExporterRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8982,7 +8986,7 @@ PutExporterRuleResponse Client::putExporterRuleWithOptions(const PutExporterRule
 /**
  * @deprecated OpenAPI PutExporterRule is deprecated
  *
- * @summary exporter
+ * @summary Invokes the PutExporterRule API operation to create or modify data export rules.
  *
  * @param request PutExporterRuleRequest
  * @return PutExporterRuleResponse
@@ -8995,7 +8999,7 @@ PutExporterRuleResponse Client::putExporterRule(const PutExporterRuleRequest &re
 /**
  * @summary Creates or modifies an alert rule in a specified application group.
  *
- * @description This topic provides an example on how to create an alert rule for the `cpu_total` monitoring metric of the Elastic Compute Service (ECS) server, an Alibaba Cloud service, in the application group `17285****`. The alert rule ID is `123456`, the alert rule name is `Rule_test`, the alert level is `Critical`, the statistical method is `Average`, the threshold comparison operator is `GreaterThanOrEqualToThreshold`, the threshold is `90`, and the retry count is `3`. The response shows that the alert rule is created and the alert rule ID is `123456`.
+ * @description This topic provides an example on how to create an alert rule for the `cpu_total` monitoring metric of the Alibaba Cloud service Elastic Computing Service server in the application group `17285****`. The alert rule ID is `123456`, the alert rule name is `Rule_test`, the alert level is `Critical`, the statistical method is `Average`, the comparison operator is `GreaterThanOrEqualToThreshold`, the threshold is `90`, and the retry count is `3`. The response shows that the alert rule is created and the alert rule ID is `123456`.
  *
  * @param request PutGroupMetricRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9112,7 +9116,7 @@ PutGroupMetricRuleResponse Client::putGroupMetricRuleWithOptions(const PutGroupM
 /**
  * @summary Creates or modifies an alert rule in a specified application group.
  *
- * @description This topic provides an example on how to create an alert rule for the `cpu_total` monitoring metric of the Elastic Compute Service (ECS) server, an Alibaba Cloud service, in the application group `17285****`. The alert rule ID is `123456`, the alert rule name is `Rule_test`, the alert level is `Critical`, the statistical method is `Average`, the threshold comparison operator is `GreaterThanOrEqualToThreshold`, the threshold is `90`, and the retry count is `3`. The response shows that the alert rule is created and the alert rule ID is `123456`.
+ * @description This topic provides an example on how to create an alert rule for the `cpu_total` monitoring metric of the Alibaba Cloud service Elastic Computing Service server in the application group `17285****`. The alert rule ID is `123456`, the alert rule name is `Rule_test`, the alert level is `Critical`, the statistical method is `Average`, the comparison operator is `GreaterThanOrEqualToThreshold`, the threshold is `90`, and the retry count is `3`. The response shows that the alert rule is created and the alert rule ID is `123456`.
  *
  * @param request PutGroupMetricRuleRequest
  * @return PutGroupMetricRuleResponse
@@ -9123,14 +9127,14 @@ PutGroupMetricRuleResponse Client::putGroupMetricRule(const PutGroupMetricRuleRe
 }
 
 /**
- * @summary Reports specified monitoring data to a specified metric namespace in Hybrid Cloud Monitoring.
+ * @summary Reports specified monitoring data to a specified metric repository in Hybrid Cloud Monitoring.
  *
  * @description ## Before you begin
- * Make sure that Hybrid Cloud Monitoring is activated. For more information, see [Activate Hybrid Cloud Monitoring](https://help.aliyun.com/document_detail/250773.html).
+ * Make sure you have activated Hybrid Cloud Monitoring (CloudMonitor). For more information, see [Activate Hybrid Cloud Monitoring](https://help.aliyun.com/document_detail/250773.html).
  * ## Limits
- * The size of monitoring data reported in a single request must be less than or equal to 1 MB.
+ * The size of monitoring data reported in a single call cannot exceed 1 MB.
  * ## Usage notes
- * This topic provides an example on how to report the monitoring data of the `CPU_Usage` metric to the `default-aliyun` metric namespace in Hybrid Cloud Monitoring.
+ * This topic provides an example to show how to report the monitoring data of the monitoring metrics `CPU_Usage` to the `default-aliyun` metric repository in Hybrid Cloud Monitoring (CloudMonitor).
  *
  * @param request PutHybridMonitorMetricDataRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9165,14 +9169,14 @@ PutHybridMonitorMetricDataResponse Client::putHybridMonitorMetricDataWithOptions
 }
 
 /**
- * @summary Reports specified monitoring data to a specified metric namespace in Hybrid Cloud Monitoring.
+ * @summary Reports specified monitoring data to a specified metric repository in Hybrid Cloud Monitoring.
  *
  * @description ## Before you begin
- * Make sure that Hybrid Cloud Monitoring is activated. For more information, see [Activate Hybrid Cloud Monitoring](https://help.aliyun.com/document_detail/250773.html).
+ * Make sure you have activated Hybrid Cloud Monitoring (CloudMonitor). For more information, see [Activate Hybrid Cloud Monitoring](https://help.aliyun.com/document_detail/250773.html).
  * ## Limits
- * The size of monitoring data reported in a single request must be less than or equal to 1 MB.
+ * The size of monitoring data reported in a single call cannot exceed 1 MB.
  * ## Usage notes
- * This topic provides an example on how to report the monitoring data of the `CPU_Usage` metric to the `default-aliyun` metric namespace in Hybrid Cloud Monitoring.
+ * This topic provides an example to show how to report the monitoring data of the monitoring metrics `CPU_Usage` to the `default-aliyun` metric repository in Hybrid Cloud Monitoring (CloudMonitor).
  *
  * @param request PutHybridMonitorMetricDataRequest
  * @return PutHybridMonitorMetricDataResponse
@@ -9183,9 +9187,10 @@ PutHybridMonitorMetricDataResponse Client::putHybridMonitorMetricData(const PutH
 }
 
 /**
- * @summary Creates or modifies a log monitoring metric by calling the PutLogMonitor operation.
+ * @summary Creates or modifies a log monitoring task.
  *
- * @description This topic provides an example of how to create a log monitoring metric named `cpu_total`. The response shows that the log monitoring metric is created. The log monitoring metric ID is `16****`.
+ * @description This topic provides an example of creating a log monitoring task named `cpu_total`. The response shows that the log monitoring task is created and the log monitoring ID is `16****`.
+ * Before you call this operation, you can call [DescribeMonitorResourceQuotaAttribute](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) to query the `ResourceQuota.LogMonitor` quota and `SuitInfo` plan information of the current account. Before creating a log monitoring task, make sure that the current quota allows you to create more tasks. If the quota is insufficient, adjust the plan or quota first.
  *
  * @param request PutLogMonitorRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9264,9 +9269,10 @@ PutLogMonitorResponse Client::putLogMonitorWithOptions(const PutLogMonitorReques
 }
 
 /**
- * @summary Creates or modifies a log monitoring metric by calling the PutLogMonitor operation.
+ * @summary Creates or modifies a log monitoring task.
  *
- * @description This topic provides an example of how to create a log monitoring metric named `cpu_total`. The response shows that the log monitoring metric is created. The log monitoring metric ID is `16****`.
+ * @description This topic provides an example of creating a log monitoring task named `cpu_total`. The response shows that the log monitoring task is created and the log monitoring ID is `16****`.
+ * Before you call this operation, you can call [DescribeMonitorResourceQuotaAttribute](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) to query the `ResourceQuota.LogMonitor` quota and `SuitInfo` plan information of the current account. Before creating a log monitoring task, make sure that the current quota allows you to create more tasks. If the quota is insufficient, adjust the plan or quota first.
  *
  * @param request PutLogMonitorRequest
  * @return PutLogMonitorResponse
@@ -9391,7 +9397,7 @@ PutMonitorGroupDynamicRuleResponse Client::putMonitorGroupDynamicRule(const PutM
 }
 
 /**
- * @summary Sets the global configurations of the CloudMonitor agent.
+ * @summary Configures the global settings of the CloudMonitor agent.
  *
  * @param request PutMonitoringConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9434,7 +9440,7 @@ PutMonitoringConfigResponse Client::putMonitoringConfigWithOptions(const PutMoni
 }
 
 /**
- * @summary Sets the global configurations of the CloudMonitor agent.
+ * @summary Configures the global settings of the CloudMonitor agent.
  *
  * @param request PutMonitoringConfigRequest
  * @return PutMonitoringConfigResponse
@@ -9445,10 +9451,10 @@ PutMonitoringConfigResponse Client::putMonitoringConfig(const PutMonitoringConfi
 }
 
 /**
- * @summary Sets an alert rule.
+ * @summary Configures an alert rule.
  *
- * @description This topic provides an example of the Settings for a threshold-based alert rule for the `cpu_total` metric of an Elastic Computing Service (ECS) server instance `i-uf6j91r34rnwawoo****` in the `acs_ecs_dashboard` namespace. The alert contact group of the alert rule is `ECS_Group`, the alert rule name is `test123`, the alert rule ID is `a151cd6023eacee2f0978e03863cc1697c89508****`, the statistical method for the Critical level is `Average`, the comparison operator for the Critical level is `GreaterThanOrEqualToThreshold`, the threshold for the Critical level is `90`, and the alert retry count for the Critical level is `3`.
- * > On August 15, 2024, Statistics validation increases. The statistical value must match the Statistics value of the corresponding metric. For more information about how to obtain the valid values of this parameter, see [Alibaba Cloud service monitoring metrics](https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics).
+ * @description This topic provides an example on how to configure the Settings for a threshold alert rule for the `cpu_total` metric of the ECS cloud server instance `i-uf6j91r34rnwawoo****` in the `acs_ecs_dashboard` namespace. The alert contact group for the alert rule is `ECS_Group`, the alert rule name is `test123`, the alert rule ID is `a151cd6023eacee2f0978e03863cc1697c89508****`, the statistical method for the Critical level is `Average`, the comparison operator for the Critical level is `GreaterThanOrEqualToThreshold`, the threshold for the Critical level is `90`, and the number of alert retries for the Critical level is `3`.
+ * > On August 15, 2024, Statistics validation was added. The statistical value must match the Statistics of the corresponding metric. For more information about how to obtain the valid values for this parameter, see [Alibaba Cloud service metrics](https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics).
  *
  * @param tmpReq PutResourceMetricRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9569,10 +9575,10 @@ PutResourceMetricRuleResponse Client::putResourceMetricRuleWithOptions(const Put
 }
 
 /**
- * @summary Sets an alert rule.
+ * @summary Configures an alert rule.
  *
- * @description This topic provides an example of the Settings for a threshold-based alert rule for the `cpu_total` metric of an Elastic Computing Service (ECS) server instance `i-uf6j91r34rnwawoo****` in the `acs_ecs_dashboard` namespace. The alert contact group of the alert rule is `ECS_Group`, the alert rule name is `test123`, the alert rule ID is `a151cd6023eacee2f0978e03863cc1697c89508****`, the statistical method for the Critical level is `Average`, the comparison operator for the Critical level is `GreaterThanOrEqualToThreshold`, the threshold for the Critical level is `90`, and the alert retry count for the Critical level is `3`.
- * > On August 15, 2024, Statistics validation increases. The statistical value must match the Statistics value of the corresponding metric. For more information about how to obtain the valid values of this parameter, see [Alibaba Cloud service monitoring metrics](https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics).
+ * @description This topic provides an example on how to configure the Settings for a threshold alert rule for the `cpu_total` metric of the ECS cloud server instance `i-uf6j91r34rnwawoo****` in the `acs_ecs_dashboard` namespace. The alert contact group for the alert rule is `ECS_Group`, the alert rule name is `test123`, the alert rule ID is `a151cd6023eacee2f0978e03863cc1697c89508****`, the statistical method for the Critical level is `Average`, the comparison operator for the Critical level is `GreaterThanOrEqualToThreshold`, the threshold for the Critical level is `90`, and the number of alert retries for the Critical level is `3`.
+ * > On August 15, 2024, Statistics validation was added. The statistical value must match the Statistics of the corresponding metric. For more information about how to obtain the valid values for this parameter, see [Alibaba Cloud service metrics](https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics).
  *
  * @param request PutResourceMetricRuleRequest
  * @return PutResourceMetricRuleResponse
@@ -9639,7 +9645,7 @@ PutResourceMetricRulesResponse Client::putResourceMetricRules(const PutResourceM
 }
 
 /**
- * @summary The RemoveTags operation removes one or more tags.
+ * @summary Removes tags.
  *
  * @param request RemoveTagsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9674,7 +9680,7 @@ RemoveTagsResponse Client::removeTagsWithOptions(const RemoveTagsRequest &reques
 }
 
 /**
- * @summary The RemoveTags operation removes one or more tags.
+ * @summary Removes tags.
  *
  * @param request RemoveTagsRequest
  * @return RemoveTagsResponse
@@ -9685,9 +9691,9 @@ RemoveTagsResponse Client::removeTags(const RemoveTagsRequest &request) {
 }
 
 /**
- * @summary Debugs a system event of an Alibaba Cloud service.
+ * @summary Simulates system events for cloud resources.
  *
- * @description Tests whether a system event can be triggered as expected. Simulates a system event and verifies the response when the event triggers an alert.
+ * @description This operation tests whether the trigger logic of resource configurations meets expectations. It sends a test event to help you verify whether the content returned after the corresponding event triggers an alert meets expectations.
  *
  * @param request SendDryRunSystemEventRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9730,9 +9736,9 @@ SendDryRunSystemEventResponse Client::sendDryRunSystemEventWithOptions(const Sen
 }
 
 /**
- * @summary Debugs a system event of an Alibaba Cloud service.
+ * @summary Simulates system events for cloud resources.
  *
- * @description Tests whether a system event can be triggered as expected. Simulates a system event and verifies the response when the event triggers an alert.
+ * @description This operation tests whether the trigger logic of resource configurations meets expectations. It sends a test event to help you verify whether the content returned after the corresponding event triggers an alert meets expectations.
  *
  * @param request SendDryRunSystemEventRequest
  * @return SendDryRunSystemEventResponse

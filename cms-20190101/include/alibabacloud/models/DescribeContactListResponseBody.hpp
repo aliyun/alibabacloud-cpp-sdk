@@ -388,20 +388,20 @@ namespace Models
   protected:
     // The status code.
     // 
-    // > 200 indicates success.
+    // > A value of 200 indicates success.
     shared_ptr<string> code_ {};
     shared_ptr<DescribeContactListResponseBody::Contacts> contacts_ {};
     // The error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful. Valid values:
+    // Indicates whether the operation is successful. Valid values:
     // 
     // - true: Successful.
     // 
     // - false: Failed.
     shared_ptr<bool> success_ {};
-    // The total number of records.
+    // The total number of entries.
     shared_ptr<int32_t> total_ {};
   };
 

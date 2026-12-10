@@ -84,9 +84,8 @@ namespace Models
 
 
   protected:
-    // The responses code.
-    // 
-    // > The status code 200 indicates that the request was successful.
+    // The status code.
+    // > A value of 200 indicates success.
     shared_ptr<string> code_ {};
     // The monitoring data.
     shared_ptr<string> data_ {};
@@ -96,7 +95,7 @@ namespace Models
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values: true: The request was successful. false: The request failed.
+    // Indicates whether the operation is successful. A value of true indicates success, and a value of false indicates failure.
     shared_ptr<string> success_ {};
   };
 

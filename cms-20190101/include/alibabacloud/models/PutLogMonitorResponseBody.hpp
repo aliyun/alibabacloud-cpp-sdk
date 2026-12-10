@@ -75,13 +75,13 @@ namespace Models
 
 
   protected:
-    // The HTTP status code.
+    // The status code.
     // 
     // > 200 indicates success.
     shared_ptr<string> code_ {};
-    // The ID of the log monitoring metric.
+    // The ID of the log monitoring task.
     shared_ptr<string> logId_ {};
-    // The returned message. Results:
+    // The returned message. The results are as follows:
     // 
     // - If the operation is successful, `successful` is returned.
     // 
@@ -91,9 +91,9 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // Indicates whether the operation is successful. Valid values:
     // 
-    // - true: The operation is successful.
+    // - true: successful.
     // 
-    // - false: The operation failed.
+    // - false: failed.
     shared_ptr<bool> success_ {};
   };
 

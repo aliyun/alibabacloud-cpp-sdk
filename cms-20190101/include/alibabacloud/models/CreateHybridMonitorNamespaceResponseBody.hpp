@@ -66,16 +66,16 @@ namespace Models
 
 
   protected:
-    // The call result.
+    // The result of the call.
     shared_ptr<string> code_ {};
     // The error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation is successful. Valid values:
+    // Indicates whether the operation was successful. Valid values:
     // 
-    // - true: The operation is successful.
-    // - false: The operation fails.
+    // - true: The operation was successful.
+    // - false: The operation failed.
     shared_ptr<string> success_ {};
   };
 

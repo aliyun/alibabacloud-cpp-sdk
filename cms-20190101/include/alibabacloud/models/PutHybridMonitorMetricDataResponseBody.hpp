@@ -104,15 +104,15 @@ namespace Models
 
 
   protected:
-    // The HTTP status code.
+    // The status code.
     // 
-    // > A status code of 200 indicates a successful call.
+    // > 200 indicates success.
     shared_ptr<string> code_ {};
     // The details of the invalid parameters.
     // 
-    // If the request parameters that you specify do not meet the requirements, the details of the invalid parameters are returned.
+    // If the request parameters you specified do not meet the requirements, the details of the invalid parameters are displayed.
     shared_ptr<vector<PutHybridMonitorMetricDataResponseBody::ErrorDetail>> errorDetail_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

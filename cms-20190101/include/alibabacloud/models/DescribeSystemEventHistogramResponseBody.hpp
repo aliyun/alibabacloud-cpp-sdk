@@ -163,15 +163,14 @@ namespace Models
 
 
   protected:
-    // The response code.
-    // 
-    // > The status code 200 indicates that the request was successful.
+    // The status code.
+    // A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The returned message.
+    // The error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values: true: The request was successful. false: The request failed.
+    // Indicates whether the operation was successful. A value of true indicates success. A value of false indicates failure.
     shared_ptr<string> success_ {};
     shared_ptr<DescribeSystemEventHistogramResponseBody::SystemEventHistograms> systemEventHistograms_ {};
   };

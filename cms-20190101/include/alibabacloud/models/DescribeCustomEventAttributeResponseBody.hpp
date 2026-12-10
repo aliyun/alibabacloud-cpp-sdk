@@ -184,18 +184,18 @@ namespace Models
 
   protected:
     // The status code.
-    // A value of 200 indicates success.
+    // >A value of 200 indicates success.
     shared_ptr<string> code_ {};
     shared_ptr<DescribeCustomEventAttributeResponseBody::CustomEvents> customEvents_ {};
     // The returned message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation is successful. Valid values:
+    // Indicates whether the operation was successful. Valid values:
     // 
-    // - true: Successful.
+    // - true: The operation was successful.
     // 
-    // - false: Failed.
+    // - false: The operation failed.
     shared_ptr<string> success_ {};
   };
 

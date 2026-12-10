@@ -118,19 +118,19 @@ namespace Models
   protected:
     // The timestamp when the backend requests data. A larger timestamp indicates that the exported data is closer to the current time.
     shared_ptr<int64_t> anchor_ {};
-    // The HTTP status code.
+    // The status code.
     // 
-    // > A status code of 200 indicates that the call was successful.
+    // > 200 indicates success.
     shared_ptr<int32_t> code_ {};
     // The cursor used for the next call to this operation.
     // 
-    // > If the value is null, the monitoring data export is complete.
+    // > If the return value is `null`, the monitoring data export is complete.
     shared_ptr<string> cursor_ {};
-    // The data returned in the current call.
+    // The data returned by the current call.
     shared_ptr<vector<MetricStat>> dataResults_ {};
     // Indicates whether the data export is complete. Valid values:
     // 
-    // - true: The data export is not complete.
+    // - true: The data export is incomplete.
     // 
     // - false: The data export is complete.
     shared_ptr<bool> hasNext_ {};
@@ -140,11 +140,11 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. Valid values:
+    // Indicates whether the operation is successful. Valid values:
     // 
-    // - true: The call was successful.
+    // - true: The operation is successful.
     // 
-    // - false: The call failed.
+    // - false: The operation fails.
     shared_ptr<bool> success_ {};
   };
 

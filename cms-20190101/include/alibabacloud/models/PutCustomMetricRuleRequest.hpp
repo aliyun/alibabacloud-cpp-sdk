@@ -188,19 +188,19 @@ namespace Models
     // 
     // - `<`
     // 
-    // - `!=`.
+    // - `!=`
     // 
     // This parameter is required.
     shared_ptr<string> comparisonOperator_ {};
-    // The alert contact group. Separate multiple alert contact groups with commas (,).
+    // The alert contact groups. Separate multiple alert contact groups with commas (,).
     // 
     // This parameter is required.
     shared_ptr<string> contactGroups_ {};
-    // The time range during which the alert rule is effective. Valid values: 00:00-23:59.
+    // The time period during which the alert rule takes effect. Valid values: 00:00 to 23:59.
     shared_ptr<string> effectiveInterval_ {};
     // The subject of the alert email.
     shared_ptr<string> emailSubject_ {};
-    // The number of retries for the alert.
+    // The number of alert retries.
     // 
     // This parameter is required.
     shared_ptr<int32_t> evaluationCount_ {};
@@ -208,22 +208,22 @@ namespace Models
     // 
     // > A value of 0 indicates that the reported custom monitoring data does not belong to any application group.
     shared_ptr<string> groupId_ {};
-    // The severity level of the alert. Valid values:
-    // - CRITICAL: critical.
-    // - WARN: warning.
-    // - INFO: information.
+    // The alert level. Valid values:
+    // - CRITICAL: critical
+    // - WARN: warning
+    // - INFO: info
     // 
     // This parameter is required.
     shared_ptr<string> level_ {};
     // The name of the metric.
     // 
-    // > For information about how to obtain the metric name, see [DescribeCustomMetricList](https://help.aliyun.com/document_detail/115005.html).
+    // > For more information about how to obtain the metric name, see [DescribeCustomMetricList](https://help.aliyun.com/document_detail/115005.html).
     // 
     // This parameter is required.
     shared_ptr<string> metricName_ {};
-    // The aggregation period of the custom monitoring data. Unit: seconds. The value must be 60 or a multiple of 60. Default value: the original reporting period of the custom monitoring data.
+    // The aggregation period of the custom monitoring data. Unit: seconds. The value must be 60 or a multiple of 60. The default value is the original reporting period of the custom monitoring data.
     shared_ptr<string> period_ {};
-    // The custom monitoring data to which the alert rule applies. The value consists of the application group ID to which the custom monitoring data belongs and the dimensions of the metric.
+    // The custom monitoring data to which the alert rule applies. The data consists of the ID of the application group to which the custom monitoring data belongs and the dimension to which the metric belongs.
     // 
     // This parameter is required.
     shared_ptr<string> resources_ {};
@@ -235,9 +235,9 @@ namespace Models
     shared_ptr<string> ruleId_ {};
     // The name of the alert rule.
     shared_ptr<string> ruleName_ {};
-    // The mute for period. Unit: seconds. Default value: 86400 (1 day).
+    // The mute for. Unit: seconds. Default value: 86400 (1 day).
     // 
-    // > If monitoring data continuously exceeds the alert rule threshold, only one alert notification is sent within each mute for period.
+    // > If the monitoring data continuously exceeds the alert rule threshold, the system will send only one alert notification within each mute for epoch.
     shared_ptr<int32_t> silenceTime_ {};
     // The statistical method for the alert.
     // 
@@ -247,7 +247,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> threshold_ {};
-    // The webhook URL that is called when an alert is triggered. A POST request is sent to this URL.
+    // The webhook URL to which a POST request is sent when an alert is triggered.
     shared_ptr<string> webhook_ {};
   };
 

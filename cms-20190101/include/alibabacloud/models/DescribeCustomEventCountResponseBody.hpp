@@ -163,16 +163,16 @@ namespace Models
 
 
   protected:
-    // The status code.
+    // The HTTP status code.
     // 
-    // > The status code 200 indicates that the request was successful.
+    // >A status code of 200 indicates success.
     shared_ptr<string> code_ {};
     shared_ptr<DescribeCustomEventCountResponseBody::CustomEventCounts> customEventCounts_ {};
-    // The returned message. If the request was successful, a success message is returned. If the request failed, an error message is returned.
+    // The returned message. A success message is returned if the request is successful. The cause of the failure is returned if the request fails.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values: true and false.
+    // Indicates whether the operation was successful. A value of true indicates success. A value of false indicates failure.
     shared_ptr<bool> success_ {};
   };
 

@@ -74,7 +74,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> processName_ {};
-    // The user who launches the process.
+    // The user that runs the process.
     shared_ptr<string> processUser_ {};
     shared_ptr<string> regionId_ {};
   };

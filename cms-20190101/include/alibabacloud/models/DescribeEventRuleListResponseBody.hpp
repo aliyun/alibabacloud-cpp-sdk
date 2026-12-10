@@ -525,20 +525,22 @@ namespace Models
 
 
   protected:
-    // The status code. A value of 200 indicates success.
+    // The status code.
+    // 
+    // > 200 indicates success.
     shared_ptr<string> code_ {};
     shared_ptr<DescribeEventRuleListResponseBody::EventRules> eventRules_ {};
     // The error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful. Valid values:
+    // Indicates whether the operation is successful. Valid values:
     // 
-    // - true: The operation was successful.
+    // - true: The operation is successful.
     // 
-    // - false: The operation failed.
+    // - false: The operation fails.
     shared_ptr<bool> success_ {};
-    // The total number of entries.
+    // The total number of records.
     shared_ptr<int32_t> total_ {};
   };
 

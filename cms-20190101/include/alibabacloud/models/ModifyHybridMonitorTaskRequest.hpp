@@ -132,30 +132,30 @@ namespace Models
 
 
       protected:
-        // The alias for the SLS log statistics result.
+        // The alias of the SLS log statistical result.
         shared_ptr<string> alias_ {};
-        // The aggregation method used to process log data within the calculation period. Valid values:
-        // - count: count
-        // - sum: sum
-        // - avg: average value
-        // - max: maximum value
-        // - min: minimum value
-        // - value: sampling within the period
-        // - countps: average count per second of the specified field within the statistical period
-        // - sumps: average sum per second of the specified field within the statistical period
-        // - distinct: count of occurrences of the specified field after deduplication within the statistical period
-        // - distribution: count of occurrences of field values within a specified range
-        // - percentile: percentile of field values, such as P50
+        // The aggregation method used to process log data based on the selected statistical method within the calculation period. Valid values:
+        // - count: counts the occurrences
+        // - sum: calculates the sum
+        // - avg: calculates the average value
+        // - max: calculates the maximum value
+        // - min: calculates the minimum value
+        // - value: samples data within the period
+        // - countps: calculates the average count per second of the specified field within the statistical period
+        // - sumps: calculates the average sum per second of the specified field within the statistical period
+        // - distinct: counts the occurrences of the specified field within the statistical period after deduplication
+        // - distribution: calculates the number of occurrences of field values within a specific range
+        // - percentile: calculates the percentile of field values, such as P50
         shared_ptr<string> function_ {};
         // The statistical value of SLS logs.
         // 
-        // - If `Function` is set to `distribution`, this parameter specifies the lower limit of the statistical range. For example, to count the number of 2XX `HttpCode` status codes, enter 200.
+        // - If `Function` is set to `distribution`, this parameter specifies the lower limit of the statistical range. For example, to count the number of 2XX HTTP status codes, enter 200.
         // 
         // - If `Function` is set to `percentile`, this parameter specifies the percentile of the statistical distribution. For example, 0.5 indicates P50.
         shared_ptr<string> parameter1_ {};
         // The statistical value of SLS logs.
         // 
-        // > This parameter is required only when `Function` is set to `distribution`. It specifies the upper limit of the statistical range. For example, to count the number of 2XX `HttpCode` status codes, enter 299.
+        // > This parameter is required only when `Function` is set to `distribution`. It specifies the upper limit of the statistical range. For example, to count the number of 2XX HTTP status codes, enter 299.
         shared_ptr<string> parameter2_ {};
         // The name of the parameter for SLS log statistics.
         shared_ptr<string> SLSKeyName_ {};
@@ -199,7 +199,7 @@ namespace Models
 
 
       protected:
-        // The alias for the SLS log statistics result.
+        // The alias of the SLS log statistical result.
         shared_ptr<string> alias_ {};
         // The name of the parameter for SLS log statistics.
         shared_ptr<string> SLSKeyName_ {};
@@ -274,8 +274,8 @@ namespace Models
 
         protected:
           // The filter method for parameter values in SLS logs. Valid values:
-          // - `contain`: includes
-          // - `notContain`: does not include
+          // - `contain`: contains
+          // - `notContain`: does not contain
           // - `>`: greater than
           // - `<`: less than
           // - `=`: equal to
@@ -283,7 +283,7 @@ namespace Models
           // - `>=`: greater than or equal to
           // - `<=`: less than or equal to
           shared_ptr<string> operator_ {};
-          // The name of the parameter to be filtered in SLS logs.
+          // The name of the parameter to filter in SLS logs.
           shared_ptr<string> SLSKeyName_ {};
           // The filter value of the parameter in SLS logs.
           shared_ptr<string> value_ {};
@@ -310,10 +310,10 @@ namespace Models
       protected:
         // None.
         shared_ptr<vector<Filter::Filters>> filters_ {};
-        // The relationship between multiple filter conditions for parameters. Valid values:
+        // The relationship between multiple parameter filter conditions. Valid values:
         // 
-        // - and: logs are processed only when all filter conditions are met. This is the default value.
-        // - or: logs are processed when any filter condition is met.
+        // - and (default value): The logs are processed only when all filter conditions are met.
+        // - or: The logs are processed when any filter condition is met.
         shared_ptr<string> relation_ {};
       };
 
@@ -355,9 +355,9 @@ namespace Models
 
 
       protected:
-        // The alias for the result of arithmetic operations on the extended fields of the SLS log statistics.
+        // The alias of the arithmetic operation result of the extended fields for the SLS log statistical results.
         shared_ptr<string> alias_ {};
-        // The result of arithmetic operations on the extended fields of the SLS log statistics.
+        // The arithmetic operation result of the extended fields for the SLS log statistical results.
         shared_ptr<string> express_ {};
       };
 
@@ -400,11 +400,11 @@ namespace Models
 
 
     protected:
-      // The result of arithmetic operations on the extended fields of the SLS log statistics.
+      // The arithmetic operation result of the extended fields for the SLS log statistical results.
       shared_ptr<vector<SLSProcessConfig::Express>> express_ {};
       // The filter conditions for parameters in SLS logs.
       shared_ptr<SLSProcessConfig::Filter> filter_ {};
-      // The spatial dimension for data aggregation, equivalent to the GROUP BY clause in SQL.
+      // The dimensional aggregation of data, equivalent to GROUP BY in SQL.
       shared_ptr<vector<SLSProcessConfig::GroupBy>> groupBy_ {};
       // None.
       shared_ptr<vector<SLSProcessConfig::Statistics>> statistics_ {};
@@ -448,9 +448,9 @@ namespace Models
 
 
     protected:
-      // The key of the metric label.
+      // The key of the label for the metric.
       shared_ptr<string> name_ {};
-      // The value of the metric label.
+      // The value of the label for the metric.
       shared_ptr<string> value_ {};
     };
 
@@ -524,17 +524,17 @@ namespace Models
     // The description of the monitoring task.
     shared_ptr<string> description_ {};
     shared_ptr<string> regionId_ {};
-    // The SLS log configuration.
+    // The SLS log configuration. This parameter is required when you modify a task of the `aliyun_sls` type, and at least one valid statistical rule must be configured in `Statistics`. If the SLS log configuration is missing, an HTTP 400 error is returned with the error code `Invalid.SLSConfig`.
     shared_ptr<ModifyHybridMonitorTaskRequest::SLSProcessConfig> SLSProcessConfig_ {};
     // The ID of the monitoring task.
     // 
-    // For information about how to obtain the monitoring task ID, see [DescribeHybridMonitorTaskList](https://help.aliyun.com/document_detail/428624.html).
+    // For more information about how to obtain the ID of a monitoring task, see [DescribeHybridMonitorTaskList](https://help.aliyun.com/document_detail/428624.html).
     // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};
     // The name of the monitoring task.
     // 
-    // For information about how to obtain the monitoring task ID, see [DescribeHybridMonitorTaskList](https://help.aliyun.com/document_detail/428624.html).
+    // For more information about how to obtain the ID of a monitoring task, see [DescribeHybridMonitorTaskList](https://help.aliyun.com/document_detail/428624.html).
     shared_ptr<string> taskName_ {};
   };
 

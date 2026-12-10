@@ -100,19 +100,19 @@ namespace Models
 
 
     protected:
-      // The unique identifier of the rule target. Valid values of N: 1 to 5.
+      // The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.
       shared_ptr<string> id_ {};
-      // The request method of the HTTP callback. Valid values of N: 1 to 5.
+      // The HTTP request method for the webhook. Valid values of N: 1 to 5.
       // 
       // Only GET and POST are supported.
       shared_ptr<string> method_ {};
-      // The protocol name. Valid values of N: 1 to 5. Valid values:
+      // The name of the protocol. Valid values of N: 1 to 5. Valid values:
       // 
       // - http
       // - telnet
-      // - ping.
+      // - ping
       shared_ptr<string> protocol_ {};
-      // The callback URL. Valid values of N: 1 to 5.
+      // The webhook URL. Valid values of N: 1 to 5.
       shared_ptr<string> url_ {};
     };
 
@@ -172,7 +172,7 @@ namespace Models
 
 
     protected:
-      // The unique identifier of the rule target. Valid values of N: 1 to 5.
+      // The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.
       shared_ptr<string> id_ {};
       // The Logstore of Simple Log Service. Valid values of N: 1 to 5.
       shared_ptr<string> logStore_ {};
@@ -275,9 +275,9 @@ namespace Models
 
 
     protected:
-      // The API name.
+      // The name of the API operation.
       shared_ptr<string> action_ {};
-      // The Alibaba Cloud Resource Name (ARN) of the resource. Valid values of N: 1 to 5.
+      // The ARN of the resource. Valid values of N: 1 to 5.
       // Format: `arn:acs:${Service}:${Region}:${Account}:${ResourceType}/${ResourceId}`. The fields are described as follows:
       //   - Service: the Alibaba Cloud service.
       //   - Region: the region ID.
@@ -287,15 +287,15 @@ namespace Models
       shared_ptr<string> arn_ {};
       // The unique identifier of the API callback notification method.
       shared_ptr<string> id_ {};
-      // The JSON-formatted parameters of the alert callback.
+      // The JSON-formatted parameters for the alert callback.
       shared_ptr<string> jsonParams_ {};
-      // The ID of the Alibaba Cloud service to which the API belongs.
+      // The ID of the Alibaba Cloud service corresponding to the API operation.
       shared_ptr<string> product_ {};
       // The region where the resource resides.
       shared_ptr<string> region_ {};
-      // The role name.
+      // The name of the role.
       shared_ptr<string> role_ {};
-      // The API version.
+      // The version of the API operation.
       shared_ptr<string> version_ {};
     };
 
@@ -355,7 +355,7 @@ namespace Models
 
 
     protected:
-      // The unique identifier of the rule target. Valid values of N: 1 to 5.
+      // The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.
       shared_ptr<string> id_ {};
       // The name of the queue. Valid values of N: 1 to 5.
       shared_ptr<string> queue_ {};
@@ -423,7 +423,7 @@ namespace Models
     protected:
       // The name of the function. Valid values of N: 1 to 5.
       shared_ptr<string> functionName_ {};
-      // The unique identifier of the rule target. Valid values of N: 1 to 5.
+      // The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.
       shared_ptr<string> id_ {};
       // The region where the Function Compute service resides. Valid values of N: 1 to 5.
       shared_ptr<string> region_ {};
@@ -480,7 +480,7 @@ namespace Models
     protected:
       // The name of the alert contact group. Valid values of N: 1 to 5.
       shared_ptr<string> contactGroupName_ {};
-      // The unique identifier of the rule target. Valid values of N: 1 to 5.
+      // The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.
       shared_ptr<string> id_ {};
       // The alert notification level. Valid values of N: 1 to 5. Valid values:
       // 
@@ -492,7 +492,7 @@ namespace Models
       // 
       // <props="intl">4: DingTalk and email
       // 
-      // <props="partner">4: DingTalk and email.
+      // <props="partner">4: DingTalk and email
       shared_ptr<string> level_ {};
     };
 
@@ -581,9 +581,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> ruleName_ {};
-    // The Simple Log Service notification method.
+    // The Simple Log Service (SLS) notification method.
     shared_ptr<vector<PutEventRuleTargetsRequest::SlsParameters>> slsParameters_ {};
-    // The URL callback notification method.
+    // The webhook URL notification method.
     shared_ptr<vector<PutEventRuleTargetsRequest::WebhookParameters>> webhookParameters_ {};
   };
 

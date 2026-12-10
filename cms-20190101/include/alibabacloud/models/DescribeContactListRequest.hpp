@@ -100,11 +100,11 @@ namespace Models
     shared_ptr<string> chanelValue_ {};
     // The name of the alert contact.
     shared_ptr<string> contactName_ {};
-    // The current page number.
+    // The page number.
     // 
     // Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page.
+    // The number of entries to return on each page.
     // 
     // Default value: 100.
     shared_ptr<int32_t> pageSize_ {};
