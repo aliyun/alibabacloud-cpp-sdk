@@ -121,12 +121,19 @@ namespace Models
 
 
     protected:
+      // The ID of the agent.
       shared_ptr<int32_t> agentId_ {};
+      // The name of the user who created the agent.
       shared_ptr<string> createUserName_ {};
+      // The external key.
       shared_ptr<string> foreignKey_ {};
+      // The logon name of the agent.
       shared_ptr<string> foreignNick_ {};
+      // The name of the agent.
       shared_ptr<string> realName_ {};
+      // The service type. Default value: 3.
       shared_ptr<int32_t> servicerType_ {};
+      // The display name of the agent.
       shared_ptr<string> showName_ {};
     };
 
@@ -170,10 +177,15 @@ namespace Models
 
 
   protected:
+    // The status code. A value of Success indicates that the request is successful.
     shared_ptr<string> code_ {};
+    // The agent information.
     shared_ptr<GetAgentByIdResponseBody::Data> data_ {};
+    // The description of the status code.
     shared_ptr<string> message_ {};
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the API call is successful.
     shared_ptr<bool> success_ {};
   };
 

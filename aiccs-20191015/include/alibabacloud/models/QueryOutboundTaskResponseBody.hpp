@@ -287,27 +287,49 @@ namespace Models
 
 
       protected:
+        // The tenant ID.
         shared_ptr<int64_t> buId_ {};
+        // The caller number.
         shared_ptr<string> callerNum_ {};
+        // The creator.
         shared_ptr<string> creator_ {};
+        // The department ID.
         shared_ptr<int64_t> departmentId_ {};
+        // The task description.
         shared_ptr<string> description_ {};
+        // The end date of task execution. The maximum time span between the start time and the end time is 7 days.
         shared_ptr<string> endDate_ {};
+        // The end time of task execution.
         shared_ptr<string> endTime_ {};
+        // The extended attributes.
         shared_ptr<string> extAttrs_ {};
+        // The task creation time. The value is a timestamp in milliseconds.
         shared_ptr<int64_t> gmtCreate_ {};
+        // The task update time. The value is a timestamp in milliseconds.
         shared_ptr<int64_t> gmtModified_ {};
+        // The skill group name.
         shared_ptr<string> groupName_ {};
+        // The task ID.
         shared_ptr<int64_t> id_ {};
+        // The model.
         shared_ptr<int32_t> model_ {};
+        // The modifier.
         shared_ptr<string> modifier_ {};
+        // The task name.
         shared_ptr<string> name_ {};
+        // The retry interval. Unit: minutes.
         shared_ptr<int32_t> retryInterval_ {};
+        // The next retry time.
         shared_ptr<int32_t> retryTime_ {};
+        // The skill group ID.
         shared_ptr<int64_t> skillGroup_ {};
+        // The start date of task execution. The maximum time span between the start time and the end time is 7 days.
         shared_ptr<string> startDate_ {};
+        // The start time of task execution.
         shared_ptr<string> startTime_ {};
+        // The task status.
         shared_ptr<int32_t> status_ {};
+        // The task type.
         shared_ptr<int32_t> type_ {};
       };
 
@@ -344,9 +366,13 @@ namespace Models
 
 
     protected:
+      // The current page number.
       shared_ptr<string> currentPage_ {};
+      // The list of outbound call records.
       shared_ptr<vector<Data::List>> list_ {};
+      // The number of entries per page.
       shared_ptr<string> pageSize_ {};
+      // The total number of records.
       shared_ptr<string> totalResults_ {};
     };
 
@@ -397,11 +423,17 @@ namespace Models
 
 
   protected:
+    // The status code. A value of 200 indicates that the request is successful.
     shared_ptr<string> code_ {};
+    // The outbound call task information.
     shared_ptr<QueryOutboundTaskResponseBody::Data> data_ {};
+    // The HTTP status code.
     shared_ptr<string> httpStatusCode_ {};
+    // The status code description.
     shared_ptr<string> message_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the API call is successful.
     shared_ptr<string> success_ {};
   };
 

@@ -101,16 +101,30 @@ namespace Models
 
 
   protected:
+    // The list of quality check rules.
+    // 
     // This parameter is required.
     shared_ptr<vector<int64_t>> analysisIds_ {};
+    // The list of session channels.
     shared_ptr<vector<int32_t>> channelTouchType_ {};
+    // The check frequency type. Valid values:
+    // 
+    // - **1**: periodic quality check
+    // - **4**: ad-hoc quality check
+    // 
     // This parameter is required.
     shared_ptr<int32_t> checkFreqType_ {};
+    // The list of instances.
+    // 
     // This parameter is required.
     shared_ptr<vector<string>> instanceList_ {};
+    // The name of the quality check task.
+    // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};
+    // The end time of the ad-hoc quality check session. The value is a timestamp in milliseconds.
     shared_ptr<string> timeRangeEnd_ {};
+    // The start time of the ad-hoc quality check session. The value is a timestamp in milliseconds.
     shared_ptr<string> timeRangeStart_ {};
   };
 

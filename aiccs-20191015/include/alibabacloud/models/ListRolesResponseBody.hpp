@@ -131,21 +131,21 @@ namespace Models
 
 
     protected:
-      // Tenant ID.
+      // The tenant ID.
       shared_ptr<int64_t> buId_ {};
-      // Role code.
+      // The role code.
       shared_ptr<string> code_ {};
-      // Creation Time. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+      // The creation time. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
       shared_ptr<string> createTime_ {};
-      // Role description.
+      // The description of the role.
       shared_ptr<string> description_ {};
-      // ID of the group to which the role belongs.
+      // The ID of the role group to which the role belongs.
       shared_ptr<int64_t> roleGroupId_ {};
-      // Name of the role group to which the role belongs.
+      // The name of the role group to which the role belongs.
       shared_ptr<string> roleGroupName_ {};
-      // Role ID.
+      // The role ID.
       shared_ptr<int64_t> roleId_ {};
-      // Role name.
+      // The name of the role.
       shared_ptr<string> title_ {};
     };
 
@@ -189,15 +189,15 @@ namespace Models
 
 
   protected:
-    // Role information.
+    // The role information.
     shared_ptr<vector<ListRolesResponseBody::Data>> data_ {};
-    // Status code. A return value of 200 indicates that the request succeeded.
+    // The HTTP status code. A value of 200 indicates that the request was successful.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // Status code description.
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call succeeded.
+    // Indicates whether the API call was successful.
     shared_ptr<bool> success_ {};
   };
 

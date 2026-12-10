@@ -48,8 +48,11 @@ namespace Models
 
 
   protected:
+    // The AICCS instance ID. You can obtain the ID from the Artificial Intelligence Cloud Call Service console.
+    // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
+    // The quality inspection task ID.
     shared_ptr<int64_t> projectId_ {};
   };
 

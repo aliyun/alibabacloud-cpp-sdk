@@ -108,11 +108,11 @@ namespace Models
 
 
       protected:
-        // Custom business information.
+        // The custom business information.
         shared_ptr<string> bizData_ {};
-        // Description of the failure reason.
+        // The description of the failure reason.
         shared_ptr<string> msg_ {};
-        // The callee number for outbound calls.
+        // The outbound called number.
         shared_ptr<string> phoneNum_ {};
       };
 
@@ -142,11 +142,11 @@ namespace Models
 
 
     protected:
-      // Details of failed numbers.
+      // The details of the failed numbers.
       shared_ptr<vector<Data::FailInfo>> failInfo_ {};
-      // Number of successfully imported entries.
+      // The number of successfully imported numbers.
       shared_ptr<int32_t> successCount_ {};
-      // Total number of imported entries.
+      // The total number of imported numbers.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -192,15 +192,15 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // Import result.
+    // The import result.
     shared_ptr<InsertAiOutboundPhoneNumsResponseBody::Data> data_ {};
-    // Description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call succeeded.  
-    // - **true**: Succeeded.  
-    // - **false**: Failed.
+    // Indicates whether the operation was successful.
+    // - **true**: The operation was successful.
+    // - **false**: The operation failed.
     shared_ptr<bool> success_ {};
   };
 

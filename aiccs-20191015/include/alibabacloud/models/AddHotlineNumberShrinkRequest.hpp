@@ -130,48 +130,48 @@ namespace Models
 
 
   protected:
-    // Description of the number.
+    // The description of the hotline number.
     // 
     // This parameter is required.
     shared_ptr<string> description_ {};
-    // Indicates whether the number is used for inbound calls.
+    // Specifies whether the hotline number is used for inbound calls.
     // 
     // This parameter is required.
     shared_ptr<bool> enableInbound_ {};
-    // Whether inbound satisfaction evaluation is enabled.
+    // Specifies whether to enable the satisfaction survey for inbound calls.
     // 
     // This parameter is required.
     shared_ptr<bool> enableInboundEvaluation_ {};
-    // Whether it is used for outbound calls.
+    // Specifies whether the hotline number is used for outbound calls.
     // 
     // This parameter is required.
     shared_ptr<bool> enableOutbound_ {};
-    // Indicates whether outbound call satisfaction evaluation is enabled.
+    // Specifies whether to enable the satisfaction survey for outbound calls.
     // 
     // This parameter is required.
     shared_ptr<bool> enableOutboundEvaluation_ {};
-    // Satisfaction Level. Valid values:  
+    // The satisfaction level. Valid values:
     // 
-    // - **2**: Two-level (Satisfied, Not satisfied)  
-    // - **3**: Three-level (Satisfied, Neutral, Not satisfied)  
-    // - **4**: Four-level (Very satisfied, Satisfied, Neutral, Not satisfied)  
-    // - **5**: Five-level (Very satisfied, Satisfied, Neutral, Not satisfied, Very poor)
+    // - **2**: Level 2 (Satisfied, Unsatisfied).
+    // - **3**: Level 3 (Satisfied, Neutral, Unsatisfied).
+    // - **4**: Level 4 (Very satisfied, Satisfied, Neutral, Unsatisfied).
+    // - **5**: Level 5 (Very satisfied, Satisfied, Neutral, Unsatisfied, Very dissatisfied).
     shared_ptr<int32_t> evaluationLevel_ {};
-    // Hotline number.
+    // The hotline number.
     // 
     // This parameter is required.
     shared_ptr<string> hotlineNumber_ {};
-    // The IVR flow ID for inbound calls. You can obtain it on the SaaS Workbench > Channel Integration > IVR Flow Management page.
+    // The ID of the inbound IVR flow. You can obtain the ID from the Hotline > Channel Access > IVR Flow Management page in the SaaS workspace.
     shared_ptr<int64_t> inboundFlowId_ {};
-    // The Artificial Intelligence Cloud Call Service (AICCS) instance ID. You can obtain it in the Intelligent Contact Center console.
+    // The AICCS instance ID. You can obtain the ID from the Artificial Intelligence Cloud Call Service console.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // Whether outbound calls apply to all departments under the instance.
+    // Specifies whether outbound calls apply to all departments under the instance.
     // 
     // This parameter is required.
     shared_ptr<bool> outboundAllDepart_ {};
-    // Outbound call effective scope.
+    // The effective scope of outbound calls.
     shared_ptr<string> outboundRangeListShrink_ {};
   };
 

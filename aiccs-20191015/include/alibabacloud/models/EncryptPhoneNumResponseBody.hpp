@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The status code. A return value of 200 indicates that the Request Succeeded.
+    // The status code. A value of 200 indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // The ciphertext after encryption.
+    // The ciphertext.
     shared_ptr<string> data_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API Call Succeeded.
+    // Indicates whether the API call is successful.
     shared_ptr<bool> success_ {};
   };
 

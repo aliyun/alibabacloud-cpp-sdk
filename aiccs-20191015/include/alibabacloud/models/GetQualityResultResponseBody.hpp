@@ -231,21 +231,40 @@ namespace Models
 
 
       protected:
+        // The channel type. Valid values:
+        // 
+        // - **1**: Hotline.
+        // - **2**: Online.
         shared_ptr<string> channelType_ {};
+        // The name of the channel type.
         shared_ptr<string> channelTypeName_ {};
+        // The ID of the skill group.
         shared_ptr<string> groupId_ {};
+        // The name of the skill group.
         shared_ptr<string> groupName_ {};
+        // The details of the quality inspection result, including the hit keywords and context chat information.
         shared_ptr<string> hitDetail_ {};
+        // Indicates whether the rule is hit.
         shared_ptr<bool> hitStatus_ {};
+        // The name of the instance.
         shared_ptr<string> instanceName_ {};
+        // The name of the member.
         shared_ptr<string> memberName_ {};
+        // The ID of the quality inspection task.
         shared_ptr<string> projectId_ {};
+        // The name of the quality inspection task.
         shared_ptr<string> projectName_ {};
+        // The ID of the quality inspection rule.
         shared_ptr<string> ruleId_ {};
+        // The name of the quality inspection rule.
         shared_ptr<string> ruleName_ {};
+        // The ID of the customer service representative.
         shared_ptr<string> servicerId_ {};
+        // The name of the customer service representative.
         shared_ptr<string> servicerName_ {};
+        // The session ID.
         shared_ptr<string> touchId_ {};
+        // The start time of the session.
         shared_ptr<string> touchStartTime_ {};
       };
 
@@ -282,9 +301,13 @@ namespace Models
 
 
     protected:
+      // The current page number.
       shared_ptr<int32_t> pageNo_ {};
+      // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
+      // The list of data details.
       shared_ptr<vector<Data::QualityResultResponseList>> qualityResultResponseList_ {};
+      // The total number of records.
       shared_ptr<int32_t> totalNum_ {};
     };
 
@@ -335,11 +358,17 @@ namespace Models
 
 
   protected:
+    // The name of the channel type.
     shared_ptr<string> channelTypeName_ {};
+    // The status code. A value of 200 indicates that the request is successful.
     shared_ptr<string> code_ {};
+    // The quality inspection task data.
     shared_ptr<GetQualityResultResponseBody::Data> data_ {};
+    // The description of the status code.
     shared_ptr<string> message_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the API call is successful.
     shared_ptr<bool> success_ {};
   };
 

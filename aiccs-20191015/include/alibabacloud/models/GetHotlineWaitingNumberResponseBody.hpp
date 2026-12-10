@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // Error encoding
+    // The error code.
     shared_ptr<string> code_ {};
-    // Queue length of hotline members
+    // The number of hotline customers in the queue.
     shared_ptr<int64_t> data_ {};
-    // Fault description
+    // The error description.
     shared_ptr<string> message_ {};
-    // Request ID, used to trail the cause of an error
+    // The request ID, which is used to trace the cause of the error.
     shared_ptr<string> requestId_ {};
-    // Whether the API call succeeded
+    // Indicates whether the API call was successful.
     shared_ptr<string> success_ {};
   };
 

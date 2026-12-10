@@ -216,18 +216,21 @@ namespace Models
         shared_ptr<string> buildFailReason_ {};
         // The business scenario name.
         shared_ptr<string> businessTypeName_ {};
-        // The creation time, in the format of YYYY-MM-DD HH:mm:ss.
+        // The creation time. Format: YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> createTime_ {};
         // The agent description.
         shared_ptr<string> description_ {};
-        // The most recent online time, in the format of YYYY-MM-DD HH:mm:ss.
+        // The last online time. Format: YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> lastOnlineTime_ {};
-        // The most recent modification time, in the format of YYYY-MM-DD HH:mm:ss.
+        // The last modification time. Format: YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> modifyTime_ {};
         // The agent status.
         shared_ptr<int64_t> status_ {};
+        // Specifies whether the agent has an active prompt. Valid values:
+        // - true: Active.
+        // - false: Inactive.
         shared_ptr<bool> withActivePrompt_ {};
-        // Indicates whether the agent has been configured.
+        // Specifies whether the agent has been configured.
         shared_ptr<bool> withConfig_ {};
       };
 
@@ -264,11 +267,11 @@ namespace Models
 
 
     protected:
-      // The list of agent data.
+      // The list of agents.
       shared_ptr<vector<Data::List>> list_ {};
       // The page number.
       shared_ptr<int64_t> pageNo_ {};
-      // The page size.
+      // The number of entries per page.
       shared_ptr<int64_t> pageSize_ {};
       // The total number of entries.
       shared_ptr<int64_t> total_ {};
@@ -321,7 +324,7 @@ namespace Models
 
 
   protected:
-    // The detailed reason why access was denied.
+    // The detailed reason for access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The status code.
     shared_ptr<string> code_ {};
@@ -331,7 +334,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. Valid values:
+    // Specifies whether the API call is successful. Valid values:
     // - **true**: Successful.
     // - **false**: Failed.
     shared_ptr<bool> success_ {};

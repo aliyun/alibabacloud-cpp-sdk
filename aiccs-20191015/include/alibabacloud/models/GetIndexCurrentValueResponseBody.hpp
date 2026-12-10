@@ -78,15 +78,15 @@ namespace Models
 
 
   protected:
-    // The status code. A value of 200 indicates that the request was successful.
+    // The status code. A value of 200 indicates that the request is successful.
     shared_ptr<string> code_ {};
     // The data list.
     shared_ptr<vector<Darabonba::Json>> data_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. Valid values:
+    // Indicates whether the API call is successful. Valid values:
     // - **true**: Successful.
     // - **false**: Failed.
     shared_ptr<bool> success_ {};

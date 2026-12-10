@@ -48,8 +48,12 @@ namespace Models
 
 
   protected:
+    // The ID of the agent.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> agentId_ {};
+    // Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+    // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
   };

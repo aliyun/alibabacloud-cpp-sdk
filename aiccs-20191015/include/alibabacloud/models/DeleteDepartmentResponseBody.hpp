@@ -84,20 +84,20 @@ namespace Models
 
 
   protected:
-    // The status code. A value of 200 indicates that the request succeeded.
+    // The status code. A value of 200 indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // Indicates whether the operation succeeded. Valid values:
-    // - **true**: Succeeded
+    // Indicates whether the request is successful. Valid values:
+    // - **true**: Successful.
     // - **false**: Failed.
     shared_ptr<bool> data_ {};
     // The HTTP status code.
     shared_ptr<int64_t> httpStatusCode_ {};
-    // Description of the status code.
+    // The status message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API was invoked successfully. Valid values:
-    // - **true**: Succeeded.
+    // Indicates whether the API call is successful. Valid values:
+    // - **true**: Successful.
     // - **false**: Failed.
     shared_ptr<bool> success_ {};
   };

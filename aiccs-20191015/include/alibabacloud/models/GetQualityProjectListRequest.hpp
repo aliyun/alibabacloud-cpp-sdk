@@ -94,27 +94,27 @@ namespace Models
 
 
   protected:
-    // Artificial Intelligence Cloud Call Service (AICCS) instance ID. You can obtain it from the Artificial Intelligence Cloud Call Service console.
+    // Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The current page. Default value: **1**.
+    // The page number. Default value: **1**.
     shared_ptr<int32_t> pageNo_ {};
-    // Page size. Default value: **10**.
+    // The number of entries per page. Default value: **10**.
     shared_ptr<int32_t> pageSize_ {};
-    // Quality inspection job ID (supports fuzzy search).
+    // The ID of the quality check task. Fuzzy search is supported.
     shared_ptr<int64_t> projectId_ {};
-    // Quality inspection job name (supports fuzzy search).
+    // The name of the quality check task. Fuzzy search is supported.
     shared_ptr<string> projectName_ {};
-    // Quality inspection job status. Valid values:  
+    // The status of the quality check task. Valid values:
     // 
-    // - **0**: Start  
-    // - **1**: Shutdown
+    // - **0**: Started.
+    // - **1**: Stopped.
     shared_ptr<int32_t> status_ {};
-    // The check frequency type. Valid values:
+    // The type of the check frequency. Valid values:
     // 
-    // - **1**: Periodic quality inspection
-    // - **4**: Temporary quality inspection
+    // - **1**: Periodic quality check.
+    // - **4**: Temporary quality check.
     shared_ptr<int64_t> checkFreqType_ {};
   };
 

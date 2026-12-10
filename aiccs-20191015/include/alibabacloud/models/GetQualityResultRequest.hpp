@@ -128,17 +128,36 @@ namespace Models
 
 
   protected:
+    // The channel type. Valid values:
+    // 
+    // - **online**: Online.
+    // - **hotline**: Hotline.
     shared_ptr<string> channelType_ {};
+    // The IDs of the skill groups.
     shared_ptr<vector<int64_t>> groupIds_ {};
+    // The hit status. Valid values:
+    // 
+    // - **0**: Not hit.
+    // - **1**: Hit.
     shared_ptr<int32_t> hitStatus_ {};
+    // Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+    // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
+    // The current page number. Default value: **1**.
     shared_ptr<int32_t> pageNo_ {};
+    // The number of entries per page. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
+    // The IDs of the quality inspection tasks.
     shared_ptr<vector<int64_t>> projectIds_ {};
+    // The IDs of the quality inspection rules.
     shared_ptr<vector<int64_t>> qualityRuleIds_ {};
+    // The end time of the session.
+    // 
     // This parameter is required.
     shared_ptr<string> touchEndTime_ {};
+    // The start time of the session.
+    // 
     // This parameter is required.
     shared_ptr<string> touchStartTime_ {};
   };

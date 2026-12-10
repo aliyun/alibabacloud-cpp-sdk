@@ -176,35 +176,35 @@ namespace Models
 
 
     protected:
-      // Inspection frequency type. Valid values:
+      // The check frequency type. Valid values:
       // 
-      // - **1**: Periodic quality inspection
-      // - **4**: Ad hoc quality inspection
+      // - **1**: Periodic quality inspection.
+      // - **4**: Ad-hoc quality inspection.
       shared_ptr<int32_t> checkFreqType_ {};
-      // Creation Time.
+      // The creation time.
       shared_ptr<string> createTime_ {};
-      // Quality inspection sampling scope.
+      // The quality inspection sampling scope.
       shared_ptr<vector<int64_t>> depList_ {};
-      // Quality inspection sampling scope.
+      // The quality inspection sampling scope.
       shared_ptr<vector<int64_t>> groupList_ {};
-      // Quality inspection job ID.
+      // The ID of the quality inspection task.
       shared_ptr<int64_t> id_ {};
-      // Updated At.
+      // The update time.
       shared_ptr<string> modifyTime_ {};
-      // Quality inspection job name
+      // The name of the quality inspection task.
       shared_ptr<string> projectName_ {};
-      // Quality inspection rule IDs.
+      // The IDs of the quality inspection rules.
       shared_ptr<vector<int64_t>> qualityRuleIds_ {};
-      // Quality inspection type. Fixed value: **1** (Consultation).
+      // The quality inspection type. The value is fixed to **1** (consulting).
       shared_ptr<int32_t> qualityType_ {};
-      // Quality inspection sampling scope.
+      // The quality inspection sampling scope.
       shared_ptr<vector<int64_t>> servicerList_ {};
-      // Quality inspection job status. Valid values:  
+      // The status of the quality inspection task. Valid values:
       // 
-      // - **0**: Start  
-      // - **1**: Shutdown
+      // - **0**: Started.
+      // - **1**: Stopped.
       shared_ptr<int32_t> status_ {};
-      // Quality inspection job version number.
+      // The version number of the quality inspection task.
       shared_ptr<int32_t> version_ {};
     };
 
@@ -248,15 +248,15 @@ namespace Models
 
 
   protected:
-    // The status code. A return value of 200 indicates that the request succeeded.
+    // The status code. A value of 200 indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // Quality inspection job information.
+    // The quality inspection task information.
     shared_ptr<GetQualityProjectDetailResponseBody::Data> data_ {};
-    // Status code description.
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call succeeded.
+    // Indicates whether the API call is successful.
     shared_ptr<string> success_ {};
   };
 

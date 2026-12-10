@@ -169,21 +169,21 @@ namespace Models
 
 
       protected:
-        // The variable ID.
+        // The ID of the variable.
         shared_ptr<string> id_ {};
-        // The variable key.
+        // The key of the variable.
         shared_ptr<string> key_ {};
-        // The variable name.
+        // The name of the variable.
         shared_ptr<string> name_ {};
-        // Indicates whether the variable is required. Valid values:
+        // Specifies whether the variable is required. Valid values:
         // 
-        // - true: Required.
+        // - true: yes
         // 
-        // - false: Not required.
+        // - false: no
         shared_ptr<bool> required_ {};
-        // The variable source.
+        // The source of the variable.
         shared_ptr<string> source_ {};
-        // The variable value.
+        // The value of the variable.
         shared_ptr<string> value_ {};
       };
 
@@ -243,13 +243,13 @@ namespace Models
 
 
       protected:
-        // The tag ID.
+        // The ID of the tag.
         shared_ptr<string> id_ {};
-        // The tag description.
+        // The description of the tag.
         shared_ptr<string> outputTagDescription_ {};
-        // The tag name.
+        // The name of the tag.
         shared_ptr<string> outputTagName_ {};
-        // The tag value.
+        // The value of the tag.
         shared_ptr<string> outputTagValue_ {};
       };
 
@@ -399,65 +399,70 @@ namespace Models
       // The unique ID of the call.
       shared_ptr<string> callId_ {};
       // The call result. Valid values:
-      // - CALL_FORWARDING: Call forwarding.
-      // - INCOMING_CALL_BARRED: Incoming call barred.
-      // - CALL_REJECTED: Call rejected.
-      // - ANSWERED: Answered by user.
-      // - USER_BUSY: Callee busy.
-      // - POWERED_OFF: Powered off.
-      // - NO_USER_RESPONSE: Out of service area.
-      // - OPERATOR_BLOCK: Blocked by carrier.
-      // - OTHERS: Other status.
-      // - SUSPEND: Service suspended.
-      // - CANCEL: Canceled by caller.
-      // - INVALID_NUMBER: Invalid number.
-      // - UNAVAILABLE: Temporarily unavailable.
-      // - NETWORK_BUSY: Network busy.
-      // - NO_ANSWER: No answer.
+      // - CALL_FORWARDING: call forwarding
+      // - INCOMING_CALL_BARRED: incoming calls barred
+      // - CALL_REJECTED: call rejected
+      // - ANSWERED: answered
+      // - USER_BUSY: user busy
+      // - POWERED_OFF: powered off
+      // - NO_USER_RESPONSE: no user response
+      // - OPERATOR_BLOCK: blocked by the carrier
+      // - OTHERS: other statuses
+      // - SUSPEND: suspended
+      // - CANCEL: canceled by the caller
+      // - INVALID_NUMBER: invalid number
+      // - UNAVAILABLE: temporarily unavailable
+      // - NETWORK_BUSY: network busy
+      // - NO_ANSWER: no answer
       shared_ptr<string> callResult_ {};
-      // The callee number.
+      // The called number.
       shared_ptr<string> calledPhone_ {};
       // The caller number.
       shared_ptr<string> callerPhone_ {};
-      // The chat record information. The structure is a JSON array, and the chat records are sorted in chronological order. The format is as follows:
+      // The chat record information. The structure is a JSON array. The chat records are sorted in chronological order. Details:
       // ```json
       // [
       //     {
       //         "content":"Chat content",
-      //         "role":"Role",//Valid values: user, assistant (robot)
+      //         "role":"Role",//Valid values: user (user), assistant (chatbot)
       //     }
       // ]
       // ```
       shared_ptr<string> conversationRecord_ {};
-      // The call duration, in seconds. The value is 0 if the call is not connected.
+      // The duration of the call. The value is 0 if the call is not connected. Unit: seconds.
       shared_ptr<int64_t> duration_ {};
+      // The encryption method. Valid values:
+      // - 0: no encryption
+      // - 1: MD5
+      // - 2: SHA256
+      // - 3: SM3
       shared_ptr<string> encryptionType_ {};
-      // The failure reason.
+      // The reason for the failure.
       shared_ptr<string> failedReason_ {};
-      // The hangup direction. Valid values:
+      // The party that hung up. Valid values:
       // 
-      // - **0**: User.
-      // - **1**: Robot.
+      // - **0**: user
+      // - **1**: chatbot
       shared_ptr<string> hangupDirection_ {};
-      // The major intent.
+      // The primary intent.
       shared_ptr<string> majorIntent_ {};
-      // The external business serial number. You can use a unique ID for business association.
+      // The external business transaction ID. You can use a unique ID to associate business data.
       shared_ptr<string> outId_ {};
       // The list of output tags.
       shared_ptr<vector<Data::OutputTags>> outputTags_ {};
-      // The time when the call was answered. This value is a UNIX timestamp in milliseconds.
+      // The time when the call was answered. The value is a timestamp in milliseconds.
       shared_ptr<int64_t> pickUpTime_ {};
-      // The download URL of the recording file. This field is available only after a recording file is generated.
+      // The download URL of the recording file. This field is returned only after the recording file is generated.
       shared_ptr<string> recordingFileDownloadUrl_ {};
-      // The time when the call ended. This value is a UNIX timestamp in milliseconds.
+      // The time when the call ended. The value is a timestamp in milliseconds.
       shared_ptr<int64_t> releaseTime_ {};
-      // The time when the call started. This value is a UNIX timestamp in milliseconds.
+      // The time when the call started. The value is a timestamp in milliseconds.
       shared_ptr<int64_t> startCallTime_ {};
-      // The call status code. For more information, see [Call status codes](https://help.aliyun.com/document_detail/112804.html) in Voice Messaging.
+      // The call status code. For more information, see [Call status codes](https://help.aliyun.com/document_detail/112804.html) of Voice Messaging.
       shared_ptr<string> statusCode_ {};
-      // The call status information returned by the carrier.
+      // The call status message returned by the carrier.
       shared_ptr<string> statusMsg_ {};
-      // The list of call variables. These are the call variables associated with the call task you created.
+      // The list of call variables. These are the call variables associated with the call task that you created.
       shared_ptr<vector<Data::Variables>> variables_ {};
     };
 
@@ -508,7 +513,7 @@ namespace Models
 
 
   protected:
-    // The access denied details.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The status code.
     shared_ptr<string> code_ {};
@@ -518,9 +523,9 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. Valid values:
-    // - **true**: Successful.
-    // - **false**: Failed.
+    // Indicates whether the operation was successful. Valid values:
+    // - **true**: yes
+    // - **false**: no
     shared_ptr<bool> success_ {};
   };
 

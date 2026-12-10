@@ -57,9 +57,13 @@ namespace Models
 
 
   protected:
+    // Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+    // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
+    // The current page number. Default value: **1**.
     shared_ptr<int32_t> pageNo_ {};
+    // The number of entries per page. Default value: **10**.
     shared_ptr<int32_t> pageSize_ {};
   };
 

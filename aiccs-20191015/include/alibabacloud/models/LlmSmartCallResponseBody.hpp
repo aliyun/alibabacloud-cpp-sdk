@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // Unique receipt ID for this call.
+    // The unique receipt ID for the call.
     shared_ptr<string> callId_ {};
-    // Request status code. A return value of "OK" indicates that the request succeeded.
+    // The status code of the request. A value of OK indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // Id of the request
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

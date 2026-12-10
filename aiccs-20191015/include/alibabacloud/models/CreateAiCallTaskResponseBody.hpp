@@ -84,13 +84,13 @@ namespace Models
 
 
   protected:
-    // The detailed reason for the access denial.
+    // The detailed reasons for access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The request status code.
     shared_ptr<string> code_ {};
     // The task ID.
     shared_ptr<int64_t> data_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -99,22 +99,22 @@ namespace Models
 
 
   protected:
-    // List of agent IDs.
+    // The list of agent IDs.
     shared_ptr<vector<int64_t>> agentIds_ {};
-    // Current page number. The value must be greater than **0**. Default value: **1**.
+    // The current page number. The value must be greater than **0**. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // List of department IDs.
+    // The list of department IDs.
     shared_ptr<vector<int64_t>> depIds_ {};
-    // End date UNIX timestamp. Unit: milliseconds.
+    // The end timestamp. Unit: milliseconds.
     shared_ptr<int64_t> endDate_ {};
-    // AICCS instance ID.  
-    // You can obtain it from **Instance Management** in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+    // The AICCS instance ID.
+    // You can obtain the ID in the **Instances** section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // Page size. The value must be greater than **0**. Default value: **20**.
+    // The number of entries per page. The value must be greater than **0**. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
-    // Start date UNIX timestamp. Unit: milliseconds.
+    // The start timestamp. Unit: milliseconds.
     shared_ptr<int64_t> startDate_ {};
   };
 

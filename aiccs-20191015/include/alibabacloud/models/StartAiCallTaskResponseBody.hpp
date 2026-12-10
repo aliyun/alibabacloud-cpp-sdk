@@ -84,25 +84,21 @@ namespace Models
 
 
   protected:
-    // The detailed reason why access is denied.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The status code. OK indicates that the request was successful.
+    // The request status code. A value of OK indicates that the request succeeded.
     shared_ptr<string> code_ {};
-    // Indicates whether the task was successfully started. Valid values:
-    // 
-    // - **true**: Success.
-    // 
-    // - **false**: Failure.
+    // The start result. Valid values:
+    // - **true**: Succeeded.
+    // - **false**: Failed.
     shared_ptr<bool> data_ {};
-    // The status message.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the API call was successful. Valid values:
-    // 
-    // - **true**: Success.
-    // 
-    // - **false**: Failure.
+    // - **true**: Succeeded.
+    // - **false**: Failed.
     shared_ptr<bool> success_ {};
   };
 

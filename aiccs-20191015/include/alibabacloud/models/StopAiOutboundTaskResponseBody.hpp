@@ -68,12 +68,12 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // Description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call succeeded.
-    // - **true**: Succeeded.
+    // Indicates whether the API call was successful.
+    // - **true**: Successful.
     // - **false**: Failed.
     shared_ptr<bool> success_ {};
   };

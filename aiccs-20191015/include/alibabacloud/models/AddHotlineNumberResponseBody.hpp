@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The status code. A value of "Success" indicates that the request succeeded.
+    // The status code. A value of Success indicates that the request is successful.
     shared_ptr<string> code_ {};
     // The HTTP status code.
     shared_ptr<int64_t> httpStatusCode_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call succeeded.
+    // Indicates whether the API call is successful.
     shared_ptr<bool> success_ {};
   };
 

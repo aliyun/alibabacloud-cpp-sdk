@@ -167,21 +167,44 @@ namespace Models
 
 
   protected:
+    // The caller number.
     shared_ptr<string> ani_ {};
+    // The current page number. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
+    // The list of department IDs.
     shared_ptr<string> departmentIdList_ {};
+    // The called number.
     shared_ptr<string> dnis_ {};
+    // The call end reasons.
     shared_ptr<string> endReasonList_ {};
+    // Instance ID of the AICCS instance. You can obtain instance ID in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview) by choosing Instances.
+    // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
+    // The ID of the outbound task.
     shared_ptr<string> outboundTaskId_ {};
+    // The number of entries per page. Default value: **1**.
     shared_ptr<int32_t> pageSize_ {};
+    // The list of priorities. Valid values: **1** to **100**. A larger value indicates a higher priority.
     shared_ptr<string> priorityList_ {};
+    // The ID of the agent.
     shared_ptr<string> servicerId_ {};
+    // The name of the agent.
     shared_ptr<string> servicerName_ {};
+    // The ID of the session.
     shared_ptr<string> sid_ {};
+    // The ID of the skill group.
     shared_ptr<string> skillGroup_ {};
+    // The list of task statuses. Valid values:
+    // 
+    // - **1**: Not started.
+    // - **2**: In progress.
+    // - **3**: Paused.
+    // - **4**: Expired.
+    // - **5**: Completed.
+    // - **6**: Deleted.
     shared_ptr<string> statusList_ {};
+    // The ID of the task detail.
     shared_ptr<int64_t> taskId_ {};
   };
 

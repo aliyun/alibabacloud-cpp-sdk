@@ -68,7 +68,7 @@ namespace Models
   protected:
     // The unique receipt ID for this call.
     shared_ptr<string> code_ {};
-    // The request status code. OK indicates that the request was successful.
+    // The request status code. A value of OK indicates that the request is successful.
     shared_ptr<string> data_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};

@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // Unique ID for the customer request. Used for idempotency validation and can be generated using UUID.
+    // The unique ID of the client request. This parameter is used to ensure idempotence. You can use a UUID to generate the value.
     shared_ptr<string> clientToken_ {};
-    // AICCS instance ID. You can obtain it from the Artificial Intelligence Cloud Call Service console.
+    // The AICCS instance ID. You can obtain the ID from the Artificial Intelligence Cloud Call Service console.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};

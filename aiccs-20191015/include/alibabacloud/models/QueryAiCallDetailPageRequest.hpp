@@ -216,20 +216,20 @@ namespace Models
 
 
   protected:
-    // The batch ID. On the **Call Task Management** page, click Details to view the batch ID.
+    // The batch ID. You can view the batch ID by clicking Details on the **Call Task Management** page.
     shared_ptr<string> batchId_ {};
     // The call result. Valid values:
-    // - CALL_FORWARDING: Call forwarding.
+    // - CALL_FORWARDING: Call forwarded.
     // - INCOMING_CALL_BARRED: Incoming call barred.
     // - CALL_REJECTED: Call rejected.
     // - ANSWERED: Answered.
     // - USER_BUSY: User busy.
     // - POWERED_OFF: Powered off.
     // - NO_USER_RESPONSE: Out of service area.
-    // - OPERATOR_BLOCK: Blocked by carrier.
-    // - OTHERS: Other status.
+    // - OPERATOR_BLOCK: Blocked by operator.
+    // - OTHERS: Other statuses.
     // - SUSPEND: Service suspended.
-    // - CANCEL: Caller canceled.
+    // - CANCEL: Canceled by caller.
     // - INVALID_NUMBER: Invalid number.
     // - UNAVAILABLE: Temporarily unavailable.
     // - NETWORK_BUSY: Network busy.
@@ -237,15 +237,19 @@ namespace Models
     shared_ptr<string> callResult_ {};
     // The called number.
     shared_ptr<string> calledNumber_ {};
-    // The list of task detail IDs. A maximum of 100 IDs can be specified.
+    // The list of task detail IDs. You can specify up to 100 IDs.
     shared_ptr<vector<int64_t>> detailIds_ {};
-    // The encryption type. Valid values: 0: no encryption. 1: MD5. 2: SHA256. 3: SM3.
+    // The encryption method. Valid values:
+    // - 0: No encryption.
+    // - 1: MD5.
+    // - 2: SHA256.
+    // - 3: SM3.
     shared_ptr<int64_t> encryptionType_ {};
-    // The end calling time. This value is a UNIX timestamp. Unit: ms.
+    // The end time of the call. The value is a timestamp in milliseconds.
     shared_ptr<int64_t> endCallingTime_ {};
-    // The end import time. This value is a UNIX timestamp. Unit: ms.
+    // The end time of the import. The value is a timestamp in milliseconds.
     shared_ptr<int64_t> endImportedTime_ {};
-    // The major intent. On the [Communication Agent Management](https://aiccs.console.aliyun.com/agent/customize) page, click the agent details to view the major intent.
+    // The primary intent. You can view the primary intent by clicking Agent Details on the [Communication Agent Management](https://aiccs.console.aliyun.com/agent/customize) page.
     shared_ptr<string> majorIntent_ {};
     // The maximum call duration. Unit: minutes.
     shared_ptr<int64_t> maxConversationDuration_ {};
@@ -254,15 +258,15 @@ namespace Models
     // The ID reserved for the caller. This ID is returned to the caller in the receipt message.
     shared_ptr<string> outId_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The current page number. The value must be greater than **0**. Default value: **1**.
+    // The page number. Valid values: greater than **0**. Default value: **1**.
     shared_ptr<int64_t> pageNo_ {};
     // The number of entries per page. Default value: **10**.
     shared_ptr<int64_t> pageSize_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The start calling time. This value is a UNIX timestamp. Unit: ms.
+    // The start time of the call. The value is a timestamp in milliseconds.
     shared_ptr<int64_t> startCallingTime_ {};
-    // The start import time. This value is a UNIX timestamp. Unit: ms.
+    // The start time of the import. The value is a timestamp in milliseconds.
     shared_ptr<int64_t> startImportedTime_ {};
     // The task status. Valid values:
     // 

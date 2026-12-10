@@ -143,7 +143,7 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // Controls the randomness of the model\\"s output. A higher value increases randomness, and a lower value makes the output more deterministic.
+    // Controls the randomness of the model\"s output. A higher value increases randomness, and a lower value makes the output more deterministic.
     shared_ptr<double> temperature_ {};
     // Restricts token selection to the top k most probable tokens.
     shared_ptr<int64_t> topK_ {};

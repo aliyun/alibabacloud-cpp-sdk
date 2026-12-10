@@ -114,11 +114,21 @@ namespace Models
 
 
     protected:
+      // The keywords.
       shared_ptr<vector<string>> keyWords_ {};
+      // The keyword match type. Valid values:
+      // 
+      // - **1**: Any keyword appears.
+      // - **2**: All keywords appear.
+      // - **3**: No keywords appear.
       shared_ptr<int32_t> matchType_ {};
+      // The name of the rule.
       shared_ptr<string> name_ {};
+      // The time when the rule was created.
       shared_ptr<string> ruleCreateTime_ {};
+      // The ID of the rule.
       shared_ptr<int64_t> ruleId_ {};
+      // The tag of the rule.
       shared_ptr<int32_t> ruleTag_ {};
     };
 
@@ -162,10 +172,15 @@ namespace Models
 
 
   protected:
+    // The status code. A value of 200 indicates that the request is successful.
     shared_ptr<string> code_ {};
+    // The quality check rule information.
     shared_ptr<GetQualityRuleDetailResponseBody::Data> data_ {};
+    // The description of the status code.
     shared_ptr<string> message_ {};
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the API call is successful.
     shared_ptr<bool> success_ {};
   };
 

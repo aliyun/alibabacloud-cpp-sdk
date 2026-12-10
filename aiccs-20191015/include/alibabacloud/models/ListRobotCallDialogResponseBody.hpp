@@ -109,9 +109,9 @@ namespace Models
       shared_ptr<string> nodeType_ {};
       // The role in the conversation.
       shared_ptr<string> role_ {};
-      // The intent label.
+      // The intent tag.
       shared_ptr<string> tag_ {};
-      // The start time. The value is a UNIX timestamp. Unit: milliseconds.
+      // The start time. The value is a timestamp in milliseconds.
       shared_ptr<string> time_ {};
     };
 
@@ -155,7 +155,7 @@ namespace Models
 
 
   protected:
-    // The request status code. OK indicates that the request was successful.
+    // The status code of the request. A value of OK indicates that the request is successful.
     shared_ptr<string> code_ {};
     // The conversation records.
     shared_ptr<vector<ListRobotCallDialogResponseBody::Data>> data_ {};
@@ -164,8 +164,8 @@ namespace Models
     // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the operation was successful. Valid values:
-    // - **true**: Successful.
-    // - **false**: Failed.
+    // - **true**: The operation was successful.
+    // - **false**: The operation failed.
     shared_ptr<bool> success_ {};
   };
 

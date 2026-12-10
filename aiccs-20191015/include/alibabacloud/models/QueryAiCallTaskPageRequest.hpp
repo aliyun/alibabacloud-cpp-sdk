@@ -130,32 +130,30 @@ namespace Models
 
 
   protected:
-    // The agent name. The system performs a fuzzy match based on the agent name.
+    // The agent name. The system performs a fuzzy search based on the agent name.
     shared_ptr<string> agentName_ {};
     // The application code.
     shared_ptr<string> applicationCode_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The current page number. The value must be greater than **0**. Default value: **1**.
     shared_ptr<int64_t> pageNo_ {};
-    // The number of entries per page in paging. Settings for the number of rows per page.
+    // The paging Settings for the number of entries per page in a paged query.
     shared_ptr<int64_t> pageSize_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The creation source. Valid values:
-    // 
-    // 0: created by agent.
-    // 
-    // 1: created by engine.
+    // - 0: Created by an agent.
+    // - 1: Created by the engine.
     shared_ptr<int64_t> source_ {};
     // The task status. Valid values:
-    // - INIT: init (not started).
-    // - FAILED: startup failed.
-    // - RUNNING: running.
-    // - STOPPED: stopped.
+    // - INIT: Initialized (not started).
+    // - FAILED: Failed to start.
+    // - RUNNING: Running.
+    // - STOPPED: Stopped.
     shared_ptr<string> status_ {};
     // The task ID.
     shared_ptr<string> taskId_ {};
-    // The task name. The system performs a fuzzy match based on the task name.
+    // The task name. The system performs a fuzzy search based on the task name.
     shared_ptr<string> taskName_ {};
   };
 

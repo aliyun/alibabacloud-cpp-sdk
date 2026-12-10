@@ -84,25 +84,25 @@ namespace Models
 
 
   protected:
-    // Called number.
+    // The called number.
     // 
     // This parameter is required.
     shared_ptr<string> calledNumber_ {};
-    // Calling number.
+    // The calling number.
     // 
     // This parameter is required.
     shared_ptr<string> callingNumber_ {};
-    // Operation code.
+    // The operation code.
     // 
     // This parameter is required.
     shared_ptr<string> commandCode_ {};
-    // Pass-through business information.
+    // The pass-through business information.
     shared_ptr<string> extInfo_ {};
-    // External account ID.
+    // The external account ID.
     // 
     // This parameter is required.
     shared_ptr<string> outerAccountId_ {};
-    // External account type.
+    // The external account type.
     // 
     // This parameter is required.
     shared_ptr<string> outerAccountType_ {};

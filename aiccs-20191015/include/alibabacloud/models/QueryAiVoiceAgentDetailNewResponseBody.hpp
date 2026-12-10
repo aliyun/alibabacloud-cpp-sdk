@@ -195,11 +195,11 @@ namespace Models
 
 
           protected:
-            // The tag description.
+            // The description of the tag.
             shared_ptr<string> description_ {};
-            // The tag ID.
+            // The ID of the tag.
             shared_ptr<string> id_ {};
-            // The tag enumeration value.
+            // The enumeration value of the tag.
             shared_ptr<string> value_ {};
           };
 
@@ -243,7 +243,7 @@ namespace Models
 
 
         protected:
-          // The output tag ID.
+          // The ID of the output tag.
           shared_ptr<string> id_ {};
           // The description of the output tag.
           shared_ptr<string> outputTagDescription_ {};
@@ -251,7 +251,7 @@ namespace Models
           shared_ptr<vector<OutputTagConfig::OutputTagEnum>> outputTagEnum_ {};
           // The name of the output tag.
           shared_ptr<string> outputTagName_ {};
-          // The value type of the output tag. Valid values: TEXT (text type) and ENUM (enumeration type).
+          // The value type of the output tag. Valid values: TEXT: text type, ENUM: enumerable type.
           shared_ptr<string> outputTagType_ {};
         };
 
@@ -329,11 +329,11 @@ namespace Models
 
 
           protected:
-            // The description of the available value.
+            // The description of the valid value.
             shared_ptr<string> description_ {};
-            // The unique ID of the label.
+            // The unique ID of the tag.
             shared_ptr<string> id_ {};
-            // The available value.
+            // The valid value.
             shared_ptr<string> value_ {};
           };
 
@@ -377,15 +377,15 @@ namespace Models
 
 
         protected:
-          // The main intent ID.
+          // The ID of the main intent.
           shared_ptr<string> id_ {};
           // The description of the main intent.
           shared_ptr<string> mainPurposeDescription_ {};
-          // The available values for the main intent.
+          // The valid values for the main intent.
           shared_ptr<vector<MainPurpose::MainPurposeEnum>> mainPurposeEnum_ {};
           // The name of the main intent.
           shared_ptr<string> mainPurposeName_ {};
-          // The value type of the main intent. Valid values: TEXT (text type) and ENUM (enumeration type).
+          // The value type of the main intent. Valid values: TEXT: text type, ENUM: enumerable type.
           shared_ptr<string> mainPurposeType_ {};
         };
 
@@ -515,7 +515,7 @@ namespace Models
         shared_ptr<SummaryConfig::CallResultTagConfig> callResultTagConfig_ {};
         // The main intent.
         shared_ptr<SummaryConfig::MainPurpose> mainPurpose_ {};
-        // The output tag configurations.
+        // The output tag configuration.
         shared_ptr<vector<SummaryConfig::OutputTagConfig>> outputTagConfig_ {};
       };
 
@@ -599,9 +599,9 @@ namespace Models
         protected:
           // The description.
           shared_ptr<string> description_ {};
-          // The label ID.
+          // The ID of the tag.
           shared_ptr<string> id_ {};
-          // The label value.
+          // The tag value.
           shared_ptr<string> value_ {};
         };
 
@@ -660,19 +660,19 @@ namespace Models
 
 
       protected:
-        // The call variable ID.
+        // The ID of the call variable.
         shared_ptr<string> id_ {};
-        // The available values for the call variable label.
+        // The available values for the call variable tag.
         shared_ptr<vector<PhoneTagConfig::PhoneTagEnum>> phoneTagEnum_ {};
         // The key name of the call variable.
         shared_ptr<string> phoneTagKey_ {};
         // The description of the call variable.
         shared_ptr<string> phoneTagName_ {};
-        // Indicates whether the call variable is required.
+        // Specifies whether the call variable is required.
         shared_ptr<bool> phoneTagRequired_ {};
         // The source of the call variable.
         shared_ptr<string> phoneTagSource_ {};
-        // The type of the call variable. Valid values: TEXT (text type) and ENUM (enumeration type).
+        // The type of the call variable. Valid values: TEXT: text type, ENUM: enumerable type.
         shared_ptr<string> phoneTagType_ {};
       };
 
@@ -735,9 +735,9 @@ namespace Models
 
 
         protected:
-          // The RAG retrieval description.
+          // The description of RAG retrieval.
           shared_ptr<string> description_ {};
-          // Indicates whether RAG retrieval is enabled.
+          // Specifies whether RAG retrieval is enabled.
           shared_ptr<bool> enabled_ {};
         };
 
@@ -779,9 +779,9 @@ namespace Models
 
 
         protected:
-          // The knowledge base ID.
+          // The ID of the knowledge base.
           shared_ptr<int64_t> knowledgeId_ {};
-          // The knowledge base name.
+          // The name of the knowledge base.
           shared_ptr<string> knowledgeName_ {};
         };
 
@@ -806,7 +806,7 @@ namespace Models
 
 
       protected:
-        // The collection of knowledge bases.
+        // The knowledge base collection.
         shared_ptr<vector<KnowledgeConfig::KnowledgeIds>> knowledgeIds_ {};
         // The RAG configuration.
         shared_ptr<KnowledgeConfig::RagConfig> ragConfig_ {};
@@ -886,7 +886,7 @@ namespace Models
 
 
       protected:
-        // Specifies whether AI-assisted building is enabled.
+        // Specifies whether AI-assisted building is used.
         shared_ptr<bool> aiGenerate_ {};
         // The basic task configuration.
         shared_ptr<string> basicTaskDescription_ {};
@@ -904,6 +904,7 @@ namespace Models
       public:
         friend void to_json(Darabonba::Json& j, const AgentCallConfig& obj) { 
           DARABONBA_PTR_TO_JSON(EventConfig, eventConfig_);
+          DARABONBA_PTR_TO_JSON(HangupConfig, hangupConfig_);
           DARABONBA_PTR_TO_JSON(Prologue, prologue_);
           DARABONBA_PTR_TO_JSON(RecordingFile, recordingFile_);
           DARABONBA_PTR_TO_JSON(StartWordType, startWordType_);
@@ -913,6 +914,7 @@ namespace Models
         };
         friend void from_json(const Darabonba::Json& j, AgentCallConfig& obj) { 
           DARABONBA_PTR_FROM_JSON(EventConfig, eventConfig_);
+          DARABONBA_PTR_FROM_JSON(HangupConfig, hangupConfig_);
           DARABONBA_PTR_FROM_JSON(Prologue, prologue_);
           DARABONBA_PTR_FROM_JSON(RecordingFile, recordingFile_);
           DARABONBA_PTR_FROM_JSON(StartWordType, startWordType_);
@@ -1061,41 +1063,38 @@ namespace Models
 
 
         protected:
-          // Specifies whether background sound is enabled.
+          // Specifies whether background audio is enabled.
           shared_ptr<bool> backgroundEnabled_ {};
-          // The background sound ID.
+          // The ID of the background audio.
           shared_ptr<int64_t> backgroundSound_ {};
-          // The background sound volume. Valid values: 0: low. 1: medium. 2: high.
+          // The volume of the background audio. Valid values:
+          // - 0: Low.
+          // - 1: Medium.
+          // - 2: High.
           shared_ptr<int64_t> backgroundVolume_ {};
-          // The third-party voice platform account.
+          // The account of the third-party voice platform.
           shared_ptr<int64_t> customerAccountId_ {};
           // Specifies whether audio mixing is enabled.
           shared_ptr<bool> mixingEnabled_ {};
-          // The audio mixing template ID.
+          // The ID of the audio mixing template.
           shared_ptr<int64_t> mixingTemplate_ {};
           // The resource ID. This parameter is required only for third-party voices.
           shared_ptr<string> resourceId_ {};
-          // The voice speed for TTS playback. Valid values: -200 to 200. Default value: 0.
+          // The speech rate of the TTS playback. Valid values: -200 to 200. Default value: 0.
           shared_ptr<int64_t> ttsSpeed_ {};
           // The voice style.
           shared_ptr<string> ttsStyle_ {};
-          // The volume for TTS playback. Valid values: 0 to 100.
+          // The volume of the TTS playback. Valid values: 0 to 100.
           shared_ptr<int64_t> ttsVolume_ {};
           // The voice code.
           shared_ptr<string> voiceCode_ {};
-          // The TTS voice type. Valid values:
-          // 
-          // `VOICE_TYPE_SYSTEM`: system voice.
-          // 
-          // `VOICE_TYPE_CLONE`: cloned voice.
-          // 
-          // `VOICE_TYPE_DOUBAO`: Doubao voice.
-          // 
-          // `VOICE_TYPE_MINIMAX`: Minimax voice.
-          // 
-          // `VOICE_TYPE_OPENTTS`: open voice.
-          // 
-          // `VOICE_TYPE_BL_CUSTOM`: custom premium cloned voice.
+          // The enumeration value of the TTS voice type. Valid values:
+          // - `VOICE_TYPE_SYSTEM`: System voice.
+          // - `VOICE_TYPE_CLONE`: Cloned voice.
+          // - `VOICE_TYPE_DOUBAO`: Doubao voice.
+          // - `VOICE_TYPE_MINIMAX`: Minimax voice.
+          // - `VOICE_TYPE_OPENTTS`: Open voice.
+          // - `VOICE_TYPE_BL_CUSTOM`: Custom premium cloned voice.
           shared_ptr<bool> voiceType_ {};
         };
 
@@ -1249,32 +1248,111 @@ namespace Models
         protected:
           // The called number.
           shared_ptr<string> calledNumber_ {};
-          // The caller number.
+          // The calling number.
           shared_ptr<string> callerNumber_ {};
-          // The caller number type.
+          // The type of the calling number.
           shared_ptr<int64_t> callerNumberType_ {};
-          // The answering party number, such as a user mobile number, customer service agent number, or robot number.
+          // The number of the answering party, such as the user\"s mobile phone number, customer service agent number, or machine number.
           shared_ptr<string> callingNumber_ {};
-          // The called number type.
+          // The type of the called number.
           shared_ptr<int64_t> callingNumberType_ {};
-          // The customer line code.
+          // The code of the customer route.
           shared_ptr<string> customerRouteCode_ {};
-          // Specifies whether the feature is enabled.
+          // Specifies whether the transfer is enabled.
           shared_ptr<bool> enabled_ {};
           // The supplementary information.
           shared_ptr<string> extraInfo_ {};
-          // The prompt displayed when the transfer to a human agent fails.
+          // The prompt for agent transfer failure.
           shared_ptr<string> failureContent_ {};
-          // The agent line code.
+          // The code of the agent route.
           shared_ptr<string> seatRouteCode_ {};
-          // The agent line name.
+          // The name of the agent route.
           shared_ptr<string> seatRouteName_ {};
           // The business ID.
           shared_ptr<string> transferBizId_ {};
-          // The prompt displayed when the call is transferred to a human agent.
+          // The prompt for transferring to a human agent.
           shared_ptr<string> transferContent_ {};
-          // The transfer-to-agent type.
+          // The type of the agent transfer.
           shared_ptr<int64_t> transferType_ {};
+        };
+
+        class HangupConfig : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const HangupConfig& obj) { 
+            DARABONBA_PTR_TO_JSON(AllowInterrupt, allowInterrupt_);
+            DARABONBA_PTR_TO_JSON(CustomJudgePrompt, customJudgePrompt_);
+            DARABONBA_PTR_TO_JSON(JudgeMode, judgeMode_);
+            DARABONBA_PTR_TO_JSON(Keywords, keywords_);
+            DARABONBA_PTR_TO_JSON(ModelJudgeTiming, modelJudgeTiming_);
+          };
+          friend void from_json(const Darabonba::Json& j, HangupConfig& obj) { 
+            DARABONBA_PTR_FROM_JSON(AllowInterrupt, allowInterrupt_);
+            DARABONBA_PTR_FROM_JSON(CustomJudgePrompt, customJudgePrompt_);
+            DARABONBA_PTR_FROM_JSON(JudgeMode, judgeMode_);
+            DARABONBA_PTR_FROM_JSON(Keywords, keywords_);
+            DARABONBA_PTR_FROM_JSON(ModelJudgeTiming, modelJudgeTiming_);
+          };
+          HangupConfig() = default ;
+          HangupConfig(const HangupConfig &) = default ;
+          HangupConfig(HangupConfig &&) = default ;
+          HangupConfig(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~HangupConfig() = default ;
+          HangupConfig& operator=(const HangupConfig &) = default ;
+          HangupConfig& operator=(HangupConfig &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->allowInterrupt_ == nullptr
+        && this->customJudgePrompt_ == nullptr && this->judgeMode_ == nullptr && this->keywords_ == nullptr && this->modelJudgeTiming_ == nullptr; };
+          // allowInterrupt Field Functions 
+          bool hasAllowInterrupt() const { return this->allowInterrupt_ != nullptr;};
+          void deleteAllowInterrupt() { this->allowInterrupt_ = nullptr;};
+          inline bool getAllowInterrupt() const { DARABONBA_PTR_GET_DEFAULT(allowInterrupt_, false) };
+          inline HangupConfig& setAllowInterrupt(bool allowInterrupt) { DARABONBA_PTR_SET_VALUE(allowInterrupt_, allowInterrupt) };
+
+
+          // customJudgePrompt Field Functions 
+          bool hasCustomJudgePrompt() const { return this->customJudgePrompt_ != nullptr;};
+          void deleteCustomJudgePrompt() { this->customJudgePrompt_ = nullptr;};
+          inline string getCustomJudgePrompt() const { DARABONBA_PTR_GET_DEFAULT(customJudgePrompt_, "") };
+          inline HangupConfig& setCustomJudgePrompt(string customJudgePrompt) { DARABONBA_PTR_SET_VALUE(customJudgePrompt_, customJudgePrompt) };
+
+
+          // judgeMode Field Functions 
+          bool hasJudgeMode() const { return this->judgeMode_ != nullptr;};
+          void deleteJudgeMode() { this->judgeMode_ = nullptr;};
+          inline string getJudgeMode() const { DARABONBA_PTR_GET_DEFAULT(judgeMode_, "") };
+          inline HangupConfig& setJudgeMode(string judgeMode) { DARABONBA_PTR_SET_VALUE(judgeMode_, judgeMode) };
+
+
+          // keywords Field Functions 
+          bool hasKeywords() const { return this->keywords_ != nullptr;};
+          void deleteKeywords() { this->keywords_ = nullptr;};
+          inline const vector<string> & getKeywords() const { DARABONBA_PTR_GET_CONST(keywords_, vector<string>) };
+          inline vector<string> getKeywords() { DARABONBA_PTR_GET(keywords_, vector<string>) };
+          inline HangupConfig& setKeywords(const vector<string> & keywords) { DARABONBA_PTR_SET_VALUE(keywords_, keywords) };
+          inline HangupConfig& setKeywords(vector<string> && keywords) { DARABONBA_PTR_SET_RVALUE(keywords_, keywords) };
+
+
+          // modelJudgeTiming Field Functions 
+          bool hasModelJudgeTiming() const { return this->modelJudgeTiming_ != nullptr;};
+          void deleteModelJudgeTiming() { this->modelJudgeTiming_ = nullptr;};
+          inline string getModelJudgeTiming() const { DARABONBA_PTR_GET_DEFAULT(modelJudgeTiming_, "") };
+          inline HangupConfig& setModelJudgeTiming(string modelJudgeTiming) { DARABONBA_PTR_SET_VALUE(modelJudgeTiming_, modelJudgeTiming) };
+
+
+        protected:
+          // Specifies whether the hang-up can be interrupted and canceled by the user.
+          shared_ptr<bool> allowInterrupt_ {};
+          // The business judgment rule snippet that can be edited by the customer.
+          shared_ptr<string> customJudgePrompt_ {};
+          // The hang-up judgment mode.
+          shared_ptr<string> judgeMode_ {};
+          // The hang-up keywords.
+          shared_ptr<vector<string>> keywords_ {};
+          // The timing of the hang-up model judgment.
+          shared_ptr<string> modelJudgeTiming_ {};
         };
 
         class EventConfig : public Darabonba::Model {
@@ -1351,23 +1429,23 @@ namespace Models
 
 
         protected:
-          // Specifies whether to hang up when intelligent answering is detected.
+          // Specifies whether to disconnect the call when an intelligent answering service is detected.
           shared_ptr<bool> callAssistantHangup_ {};
-          // Specifies whether intelligent answering recognition is enabled.
+          // Specifies whether intelligent answering service detection is enabled.
           shared_ptr<bool> callAssistantRecognize_ {};
-          // Specifies whether the first silence event triggers the model.
+          // Specifies whether the first mute event triggers the model.
           shared_ptr<bool> muteActive_ {};
-          // The silence duration in seconds. Minimum: 3s. Maximum: 15s.
+          // The mute duration in seconds. Minimum value: 3. Maximum value: 15.
           shared_ptr<int64_t> muteDuration_ {};
-          // The number of consecutive silence events before the call is automatically hung up. Minimum: 1. Maximum: 5.
+          // The number of consecutive mute events that trigger an automatic disconnection. Minimum value: 1. Maximum value: 5.
           shared_ptr<int64_t> muteHangupNum_ {};
-          // The maximum call duration in seconds. Minimum: 600s. Maximum: 3600s. The call is automatically hung up after the timeout.
+          // The maximum call duration in seconds. Minimum value: 600. Maximum value: 3600. The call is automatically disconnected after the timeout.
           shared_ptr<int64_t> sessionTimeout_ {};
         };
 
         virtual bool empty() const override { return this->eventConfig_ == nullptr
-        && this->prologue_ == nullptr && this->recordingFile_ == nullptr && this->startWordType_ == nullptr && this->transferConfig_ == nullptr && this->ttsConfig_ == nullptr
-        && this->vocabId_ == nullptr; };
+        && this->hangupConfig_ == nullptr && this->prologue_ == nullptr && this->recordingFile_ == nullptr && this->startWordType_ == nullptr && this->transferConfig_ == nullptr
+        && this->ttsConfig_ == nullptr && this->vocabId_ == nullptr; };
         // eventConfig Field Functions 
         bool hasEventConfig() const { return this->eventConfig_ != nullptr;};
         void deleteEventConfig() { this->eventConfig_ = nullptr;};
@@ -1375,6 +1453,15 @@ namespace Models
         inline AgentCallConfig::EventConfig getEventConfig() { DARABONBA_PTR_GET(eventConfig_, AgentCallConfig::EventConfig) };
         inline AgentCallConfig& setEventConfig(const AgentCallConfig::EventConfig & eventConfig) { DARABONBA_PTR_SET_VALUE(eventConfig_, eventConfig) };
         inline AgentCallConfig& setEventConfig(AgentCallConfig::EventConfig && eventConfig) { DARABONBA_PTR_SET_RVALUE(eventConfig_, eventConfig) };
+
+
+        // hangupConfig Field Functions 
+        bool hasHangupConfig() const { return this->hangupConfig_ != nullptr;};
+        void deleteHangupConfig() { this->hangupConfig_ = nullptr;};
+        inline const AgentCallConfig::HangupConfig & getHangupConfig() const { DARABONBA_PTR_GET_CONST(hangupConfig_, AgentCallConfig::HangupConfig) };
+        inline AgentCallConfig::HangupConfig getHangupConfig() { DARABONBA_PTR_GET(hangupConfig_, AgentCallConfig::HangupConfig) };
+        inline AgentCallConfig& setHangupConfig(const AgentCallConfig::HangupConfig & hangupConfig) { DARABONBA_PTR_SET_VALUE(hangupConfig_, hangupConfig) };
+        inline AgentCallConfig& setHangupConfig(AgentCallConfig::HangupConfig && hangupConfig) { DARABONBA_PTR_SET_RVALUE(hangupConfig_, hangupConfig) };
 
 
         // prologue Field Functions 
@@ -1426,17 +1513,21 @@ namespace Models
       protected:
         // The event configuration.
         shared_ptr<AgentCallConfig::EventConfig> eventConfig_ {};
-        // The opening statement.
+        // The hang-up configuration.
+        shared_ptr<AgentCallConfig::HangupConfig> hangupConfig_ {};
+        // The opening remark.
         shared_ptr<string> prologue_ {};
-        // The URL of the opening statement recording audio file. This parameter has a value only when StartWordType is set to 1.
+        // The URL of the audio file for the opening remark recording. This parameter has a value only when StartWordType is set to 1.
         shared_ptr<string> recordingFile_ {};
-        // The opening statement type. 0: text. 1: recording.
+        // The type of the opening remark. Valid values:
+        // - 0: Text.
+        // - 1: Recording.
         shared_ptr<int64_t> startWordType_ {};
-        // The transfer-to-agent configuration.
+        // The agent transfer configuration.
         shared_ptr<AgentCallConfig::TransferConfig> transferConfig_ {};
         // The TTS configuration.
         shared_ptr<AgentCallConfig::TtsConfig> ttsConfig_ {};
-        // The hot word library ID.
+        // The ID of the hot word vocabulary.
         shared_ptr<string> vocabId_ {};
       };
 
@@ -1596,23 +1687,23 @@ namespace Models
 
 
     protected:
-      // The intelligent outbound voice call configuration.
+      // The voice configuration for intelligent outbound calls.
       shared_ptr<Data::AgentCallConfig> agentCallConfig_ {};
       // The agent business requirement configuration.
       shared_ptr<Data::AgentDemandConfig> agentDemandConfig_ {};
-      // The agent description.
+      // The description of the agent.
       shared_ptr<string> agentDesc_ {};
       // The agent ID.
       shared_ptr<int64_t> agentId_ {};
-      // The building method. Valid values:
-      // - 0: prompt mode.
-      // - 1: dialog flow mode.
+      // The build mode. Valid values:
+      // - 0: Prompt mode.
+      // - 1: Dialog flow mode.
       shared_ptr<int64_t> agentMode_ {};
-      // The agent name.
+      // The name of the agent.
       shared_ptr<string> agentName_ {};
       // The deployment status. Valid values:
-      // - 0: not effective (NOT_EFFECT).
-      // - 1: effective (EFFECT).
+      // - 0: Not in effect (NOT_EFFECT).
+      // - 1: In effect (EFFECT).
       shared_ptr<int64_t> branchDeployStatus_ {};
       // The branch description.
       shared_ptr<string> branchDesc_ {};
@@ -1622,7 +1713,7 @@ namespace Models
       shared_ptr<string> branchName_ {};
       // The knowledge base configuration.
       shared_ptr<Data::KnowledgeConfig> knowledgeConfig_ {};
-      // The call variable configurations.
+      // The call variable configuration.
       shared_ptr<vector<Data::PhoneTagConfig>> phoneTagConfig_ {};
       // The scenario.
       shared_ptr<string> scene_ {};
@@ -1636,12 +1727,9 @@ namespace Models
       shared_ptr<int64_t> versionId_ {};
       // The version name.
       shared_ptr<string> versionName_ {};
-      // The version publish status. Valid values:
-      // - 0: Not published.
-      // - 1: Published.
-      // - 2: Draft.
+      // The publish status of the version. Valid values: 0: unpublished, 1: published, 2: draft.
       shared_ptr<int64_t> versionPublishStatus_ {};
-      // The most recent publish time of the version. Format: YYYY-MM-DD HH:mm:ss.
+      // The last publish time of the version. Format: YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> versionPublishTime_ {};
     };
 
@@ -1692,17 +1780,17 @@ namespace Models
 
 
   protected:
-    // The detailed reason why access was denied.
+    // The detailed reason for access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The status code.
     shared_ptr<string> code_ {};
-    // The agent details.
+    // The agent details data.
     shared_ptr<QueryAiVoiceAgentDetailNewResponseBody::Data> data_ {};
     // The status code description.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. Valid values:
+    // Specifies whether the API call is successful. Valid values:
     // - **true**: Successful.
     // - **false**: Failed.
     shared_ptr<bool> success_ {};

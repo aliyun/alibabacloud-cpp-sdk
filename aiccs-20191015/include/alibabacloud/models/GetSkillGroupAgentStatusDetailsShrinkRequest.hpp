@@ -112,31 +112,32 @@ namespace Models
 
 
   protected:
-    // Current page number. The value must be greater than **0**. Default value: **1**.
+    // The current page number. The value must be greater than **0**. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // List of department IDs.
+    // The list of department IDs.
     shared_ptr<string> depIdsShrink_ {};
-    // End Datetime Variable as a UNIX timestamp. Unit: milliseconds.
+    // The end timestamp. Unit: milliseconds.
     shared_ptr<int64_t> endDate_ {};
-    // Indicates whether to query by department grouping. Default value: **false**. Valid values:  
+    // Specifies whether to group query results by department. Default value: **false**. Valid values:
     // 
-    // - **true**: Yes.  
+    // - **true**: Yes.
     // - **false**: No.
     shared_ptr<bool> existDepartmentGrouping_ {};
-    // Specifies whether to query by skill group grouping. Default value: **false**. Valid values:
+    // Specifies whether to group query results by skill group. Default value: **false**. Valid values:
+    // 
     // - **true**: Yes.
     // - **false**: No.
     shared_ptr<bool> existSkillGroupGrouping_ {};
-    // A list of skill group IDs.
+    // The list of skill group IDs.
     shared_ptr<string> groupIdsShrink_ {};
-    // AICCS instance ID.  
-    // You can obtain it from **Instance Management** in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+    // The AICCS instance ID.
+    // You can obtain the ID from the **Instances** section in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The page size. The value must be greater than **0**. Default value: **20**.
+    // The number of entries per page. The value must be greater than **0**. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
-    // The start date as a UNIX timestamp. Unit: milliseconds.
+    // The start timestamp. Unit: milliseconds.
     shared_ptr<int64_t> startDate_ {};
   };
 

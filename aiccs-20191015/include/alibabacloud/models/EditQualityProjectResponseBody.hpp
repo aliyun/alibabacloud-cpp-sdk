@@ -85,8 +85,11 @@ namespace Models
 
 
     protected:
+      // The instance ID.
       shared_ptr<string> instanceId_ {};
+      // The quality inspection task ID.
       shared_ptr<int64_t> projectId_ {};
+      // The version of the quality inspection task.
       shared_ptr<int32_t> version_ {};
     };
 
@@ -130,10 +133,15 @@ namespace Models
 
 
   protected:
+    // The status code. A value of 200 indicates that the request is successful.
     shared_ptr<string> code_ {};
+    // The quality inspection task information.
     shared_ptr<vector<EditQualityProjectResponseBody::Data>> data_ {};
+    // The status message.
     shared_ptr<string> message_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the API call is successful.
     shared_ptr<bool> success_ {};
   };
 

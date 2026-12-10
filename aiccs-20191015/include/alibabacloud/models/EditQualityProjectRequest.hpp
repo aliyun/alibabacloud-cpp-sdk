@@ -160,26 +160,53 @@ namespace Models
 
 
   protected:
+    // The list of quality inspection rules.
+    // 
     // This parameter is required.
     shared_ptr<vector<int64_t>> analysisIds_ {};
+    // The list of session channels.
+    // 
     // This parameter is required.
     shared_ptr<vector<int32_t>> channelTouchType_ {};
+    // The check frequency type. Valid values:
+    // - **1**: Periodic quality inspection.
+    // - **4**: Temporary quality inspection.
+    // 
     // This parameter is required.
     shared_ptr<int32_t> checkFreqType_ {};
+    // The list of departments.
     shared_ptr<vector<int64_t>> depList_ {};
+    // The list of skill groups.
     shared_ptr<vector<int64_t>> groupList_ {};
+    // The instance ID.
+    // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
+    // The Artificial Intelligence Cloud Call Service instance ID. You can obtain the ID from the Artificial Intelligence Cloud Call Service console.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> projectId_ {};
+    // The name of the quality inspection task.
+    // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};
+    // The version of the quality inspection task.
+    // 
     // This parameter is required.
     shared_ptr<int32_t> projectVersion_ {};
+    // The quality inspection scope. Valid values:
+    // 
+    // - **1**: Instance (all skill groups).
+    // - **2**: Department or skill group list.
+    // - **3**: Customer service representative list.
+    // 
     // This parameter is required.
     shared_ptr<int32_t> scopeType_ {};
+    // The list of customer service representatives.
     shared_ptr<vector<string>> servicerList_ {};
+    // The end time of the temporary quality inspection session. The value is a timestamp in milliseconds.
     shared_ptr<string> timeRangeEnd_ {};
+    // The start time of the temporary quality inspection session. The value is a timestamp in milliseconds.
     shared_ptr<string> timeRangeStart_ {};
   };
 

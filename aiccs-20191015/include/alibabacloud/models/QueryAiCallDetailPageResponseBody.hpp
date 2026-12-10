@@ -82,6 +82,8 @@ namespace Models
           DARABONBA_PTR_TO_JSON(ConversationTurnCount, conversationTurnCount_);
           DARABONBA_PTR_TO_JSON(DetailId, detailId_);
           DARABONBA_PTR_TO_JSON(EncryptionType, encryptionType_);
+          DARABONBA_PTR_TO_JSON(ExperimentGroupName, experimentGroupName_);
+          DARABONBA_PTR_TO_JSON(ExperimentName, experimentName_);
           DARABONBA_PTR_TO_JSON(FailedReason, failedReason_);
           DARABONBA_PTR_TO_JSON(ImportedTime, importedTime_);
           DARABONBA_PTR_TO_JSON(MajorIntent, majorIntent_);
@@ -108,6 +110,8 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(ConversationTurnCount, conversationTurnCount_);
           DARABONBA_PTR_FROM_JSON(DetailId, detailId_);
           DARABONBA_PTR_FROM_JSON(EncryptionType, encryptionType_);
+          DARABONBA_PTR_FROM_JSON(ExperimentGroupName, experimentGroupName_);
+          DARABONBA_PTR_FROM_JSON(ExperimentName, experimentName_);
           DARABONBA_PTR_FROM_JSON(FailedReason, failedReason_);
           DARABONBA_PTR_FROM_JSON(ImportedTime, importedTime_);
           DARABONBA_PTR_FROM_JSON(MajorIntent, majorIntent_);
@@ -133,9 +137,9 @@ namespace Models
         virtual bool empty() const override { return this->batchId_ == nullptr
         && this->branchId_ == nullptr && this->branchName_ == nullptr && this->branchVersionId_ == nullptr && this->callExpireTime_ == nullptr && this->callId_ == nullptr
         && this->callResult_ == nullptr && this->calledNumber_ == nullptr && this->callingTime_ == nullptr && this->conversationDuration_ == nullptr && this->conversationRecord_ == nullptr
-        && this->conversationTurnCount_ == nullptr && this->detailId_ == nullptr && this->encryptionType_ == nullptr && this->failedReason_ == nullptr && this->importedTime_ == nullptr
-        && this->majorIntent_ == nullptr && this->options_ == nullptr && this->outId_ == nullptr && this->recordingFilePath_ == nullptr && this->status_ == nullptr
-        && this->taskId_ == nullptr && this->versionName_ == nullptr && this->versionNo_ == nullptr; };
+        && this->conversationTurnCount_ == nullptr && this->detailId_ == nullptr && this->encryptionType_ == nullptr && this->experimentGroupName_ == nullptr && this->experimentName_ == nullptr
+        && this->failedReason_ == nullptr && this->importedTime_ == nullptr && this->majorIntent_ == nullptr && this->options_ == nullptr && this->outId_ == nullptr
+        && this->recordingFilePath_ == nullptr && this->status_ == nullptr && this->taskId_ == nullptr && this->versionName_ == nullptr && this->versionNo_ == nullptr; };
         // batchId Field Functions 
         bool hasBatchId() const { return this->batchId_ != nullptr;};
         void deleteBatchId() { this->batchId_ = nullptr;};
@@ -234,6 +238,20 @@ namespace Models
         inline List& setEncryptionType(int64_t encryptionType) { DARABONBA_PTR_SET_VALUE(encryptionType_, encryptionType) };
 
 
+        // experimentGroupName Field Functions 
+        bool hasExperimentGroupName() const { return this->experimentGroupName_ != nullptr;};
+        void deleteExperimentGroupName() { this->experimentGroupName_ = nullptr;};
+        inline string getExperimentGroupName() const { DARABONBA_PTR_GET_DEFAULT(experimentGroupName_, "") };
+        inline List& setExperimentGroupName(string experimentGroupName) { DARABONBA_PTR_SET_VALUE(experimentGroupName_, experimentGroupName) };
+
+
+        // experimentName Field Functions 
+        bool hasExperimentName() const { return this->experimentName_ != nullptr;};
+        void deleteExperimentName() { this->experimentName_ = nullptr;};
+        inline string getExperimentName() const { DARABONBA_PTR_GET_DEFAULT(experimentName_, "") };
+        inline List& setExperimentName(string experimentName) { DARABONBA_PTR_SET_VALUE(experimentName_, experimentName) };
+
+
         // failedReason Field Functions 
         bool hasFailedReason() const { return this->failedReason_ != nullptr;};
         void deleteFailedReason() { this->failedReason_ = nullptr;};
@@ -313,7 +331,7 @@ namespace Models
         shared_ptr<string> branchName_ {};
         // The version ID.
         shared_ptr<int64_t> branchVersionId_ {};
-        // The expiration time of the outbound call detail. Format: YYYY-MM-DD HH:mm:ss.
+        // The expiration time of the outbound call detail. The value is a timestamp in milliseconds.
         shared_ptr<int64_t> callExpireTime_ {};
         // The call ID.
         shared_ptr<string> callId_ {};
@@ -321,16 +339,16 @@ namespace Models
         shared_ptr<string> callResult_ {};
         // The called number.
         shared_ptr<string> calledNumber_ {};
-        // The calling time. This value is a UNIX timestamp. Unit: milliseconds.
+        // The call time. The value is a timestamp in milliseconds.
         shared_ptr<int64_t> callingTime_ {};
         // The call duration. Unit: seconds.
         shared_ptr<int64_t> conversationDuration_ {};
-        // The chat record information. The structure is a JSON array, and the chat records are sorted in chronological order. The structure is as follows:
+        // The chat record information. The structure is a JSON array, and the chat records are sorted in chronological order. Details are as follows:
         // ```json
         // [
         //     {
         //         "content":"Chat content",
-        //         "role":"Role",//Valid values: user and assistant (bot).
+        //         "role":"Role",// Valid values: user (user), assistant (bot)
         //     }
         // ]
         // ```
@@ -339,29 +357,37 @@ namespace Models
         shared_ptr<int64_t> conversationTurnCount_ {};
         // The task detail ID.
         shared_ptr<string> detailId_ {};
-        // The encryption type. Valid values: 0: no encryption. 1: MD5. 2: SHA256. 3: SM3.
+        // The encryption method. Valid values:
+        // - 0: No encryption.
+        // - 1: MD5.
+        // - 2: SHA256.
+        // - 3: SM3.
         shared_ptr<int64_t> encryptionType_ {};
+        // The experiment group name.
+        shared_ptr<string> experimentGroupName_ {};
+        // The experiment name.
+        shared_ptr<string> experimentName_ {};
         // The reason for the call failure. This field is returned only when the call fails.
         shared_ptr<string> failedReason_ {};
-        // The import time. This value is a UNIX timestamp. Unit: milliseconds.
+        // The import time. The value is a timestamp in milliseconds.
         shared_ptr<int64_t> importedTime_ {};
-        // The major intent.
+        // The primary intent.
         shared_ptr<string> majorIntent_ {};
         // The variable information used at runtime. The information is stored in this field as key-value pairs.
         shared_ptr<string> options_ {};
-        // The external business serial number reserved for external input. You can use a unique ID for business association.
+        // The business transaction ID reserved for external input. You can use a unique ID for business association.
         shared_ptr<string> outId_ {};
         // The download path of the recording file. This field is returned only after the recording file is generated.
         shared_ptr<string> recordingFilePath_ {};
         // The task detail status. Valid values:
-        // - 0: Initialization.
+        // - 0: Initialized.
         // - 1: Waiting for call.
         // - 2: Waiting for retry.
         // - 3: Calling.
         // - 4: Call ended.
         // - 5: Call failed.
         // 
-        // Only 4 and 5 are desired states.
+        // Only 4 and 5 are final states.
         shared_ptr<int64_t> status_ {};
         // The task ID.
         shared_ptr<string> taskId_ {};
@@ -408,7 +434,7 @@ namespace Models
       shared_ptr<vector<Data::List>> list_ {};
       // The current page number.
       shared_ptr<int64_t> pageNo_ {};
-      // The page size.
+      // The number of entries per page.
       shared_ptr<int64_t> pageSize_ {};
       // The total number of records.
       shared_ptr<int64_t> total_ {};
@@ -461,17 +487,17 @@ namespace Models
 
 
   protected:
-    // The detailed reason why access was denied.
+    // The detailed reasons for access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The status code.
     shared_ptr<string> code_ {};
-    // The returned data.
+    // The response data.
     shared_ptr<QueryAiCallDetailPageResponseBody::Data> data_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. Valid values:
+    // Indicates whether the API call is successful. Valid values:
     // - **true**: Successful.
     // - **false**: Failed.
     shared_ptr<bool> success_ {};

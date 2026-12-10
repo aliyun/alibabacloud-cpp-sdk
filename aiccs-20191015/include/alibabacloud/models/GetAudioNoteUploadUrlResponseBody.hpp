@@ -175,9 +175,9 @@ namespace Models
       shared_ptr<string> method_ {};
       // The upload policy.
       shared_ptr<string> policy_ {};
-      // The authorization licensing key.
+      // The authorization key.
       shared_ptr<string> securityToken_ {};
-      // The signature of the temporary upload credential, used to verify legitimacy during upload.
+      // The signature information of the temporary credential for file upload, used to verify legitimacy during the upload.
       shared_ptr<string> signature_ {};
       // The upload URL.
       shared_ptr<string> uploadUrl_ {};
@@ -230,13 +230,13 @@ namespace Models
 
 
   protected:
-    // The detailed reason why access is denied.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The status code.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<GetAudioNoteUploadUrlResponseBody::Data> data_ {};
-    // The status code description.
+    // The description of the status code.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

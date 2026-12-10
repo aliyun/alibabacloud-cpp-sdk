@@ -87,11 +87,11 @@ namespace Models
 
 
     protected:
-      // The inbound number.
+      // The inbound phone number.
       shared_ptr<string> inboundNumber_ {};
       // The error description.
       shared_ptr<string> message_ {};
-      // Indicates whether the number was added successfully. `true` indicates success, and `false` indicates failure.
+      // Indicates whether the inbound number is added successfully. Valid values: true: Added successfully. false: Failed to add.
       shared_ptr<bool> result_ {};
     };
 
@@ -142,7 +142,7 @@ namespace Models
 
 
   protected:
-    // Details about why access was denied.
+    // The detailed reason for the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The status code.
     shared_ptr<string> code_ {};
@@ -152,11 +152,9 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call succeeded.
-    // 
-    // - **true**: The call succeeded.
-    // 
-    // - **false**: The call failed.
+    // Indicates whether the API call is successful. Valid values:
+    // - **true**: Successful.
+    // - **false**: Failed.
     shared_ptr<bool> success_ {};
   };
 

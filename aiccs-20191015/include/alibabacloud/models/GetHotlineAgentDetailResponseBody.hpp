@@ -123,31 +123,33 @@ namespace Models
 
 
     protected:
-      // Agent ID.
+      // The agent ID.
       shared_ptr<int64_t> agentId_ {};
-      // Agent status. Valid values: **1~6**.
+      // The agent status. Valid values: **1** to **6**.
       shared_ptr<int32_t> agentStatus_ {};
-      // Agent status code. Valid values:  
-      // - **AgentCheckout**: Agent logged off.  
-      // - **AgentReady**: Agent idle.  
-      // - **AgentBreak**: Agent on break.  
-      // - **AgentAcw**: Post-processing after a call.  
-      // - **AgentBusyForCall**: In a call.
+      // The agent status code. Valid values:
+      // 
+      // - **AgentCheckout**: off duty
+      // - **AgentReady**: idle
+      // - **AgentBreak**: on break
+      // - **AgentAcw**: in after-call work
+      // - **AgentBusyForCall**: on a call
       shared_ptr<string> agentStatusCode_ {};
-      // Indicates whether the agent is assigned. Valid values:  
-      // **false**: Not assigned (no call).  
-      // **true**: Assigned (in a call).
+      // Indicates whether the agent is assigned. Valid values:
+      // - **false**: not assigned (no active calls)
+      // - **true**: assigned (active calls)
       shared_ptr<bool> assigned_ {};
-      // Break type. Valid values:  
-      // - **1**: Short break.  
-      // - **2**: Meal break.  
-      // - **3**: Meeting.  
-      // - **4**: Coaching.  
-      // - **5**: Training.
+      // The break type. Valid values: 
+      // 
+      // - **1**: break
+      // - **2**: meal
+      // - **3**: meeting
+      // - **4**: coaching
+      // - **5**: training
       shared_ptr<int32_t> restType_ {};
-      // Tenant ID to which the agent belongs, corresponding to the instance ID in the input parameter.
+      // The ID of the tenant to which the agent belongs. This ID corresponds to the instance ID in the request parameters.
       shared_ptr<int64_t> tenantId_ {};
-      // Heartbeat signature.
+      // The heartbeat signature.
       shared_ptr<string> token_ {};
     };
 
@@ -198,19 +200,19 @@ namespace Models
 
 
   protected:
-    // Status code.
+    // The status code.
     shared_ptr<string> code_ {};
-    // Agent service data.
+    // The agent service data.
     shared_ptr<GetHotlineAgentDetailResponseBody::Data> data_ {};
-    // HTTP status code.
+    // The HTTP status code.
     shared_ptr<int64_t> httpStatusCode_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call succeeded. Valid values:
-    // - **true**: Succeeded.
-    // - **false**: Failed.
+    // Indicates whether the API call is successful. Valid values:
+    // - **true**: successful
+    // - **false**: failed
     shared_ptr<bool> success_ {};
   };
 

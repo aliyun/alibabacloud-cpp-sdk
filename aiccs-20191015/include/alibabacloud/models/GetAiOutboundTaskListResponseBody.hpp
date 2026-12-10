@@ -195,38 +195,38 @@ namespace Models
 
 
       protected:
-        // Concurrent outbound calls.
+        // The outbound call concurrency.
         // 
-        // > Parameter specific to auto dialing.
+        // > This parameter is specific to automatic outbound calls.
         shared_ptr<int32_t> concurrentRate_ {};
-        // The deadline for job creation. UNIX timestamp format, in milliseconds.
+        // The end time for task creation. The value is a timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
-        // Job description.
+        // The task description.
         shared_ptr<string> description_ {};
         // The number of completed tasks.
         shared_ptr<int32_t> finishCount_ {};
-        // Job completion rate.
+        // The task completion rate.
         shared_ptr<float> finishRate_ {};
-        // Skill group ID (for predictive dialing) or IVR ID (for auto dialing).
+        // The skill group ID for predictive outbound calls or the IVR ID for automatic outbound calls.
         shared_ptr<int64_t> handlerId_ {};
-        // Skill group name or IVR name.
+        // The skill group name or IVR name.
         shared_ptr<string> handlerName_ {};
-        // Job name.
+        // The task name.
         shared_ptr<string> name_ {};
-        // Task Status. Valid values:
+        // The task status. Valid values:
         // 
-        // - **0**: Not started.
-        // - **1**: In progress.
-        // - **2**: System paused.
-        // - **3**: Manually paused.
-        // - **4**: Completed.
-        // - **5**: Stopped.
+        // - **0**: not started.
+        // - **1**: in progress.
+        // - **2**: paused by the system.
+        // - **3**: paused manually.
+        // - **4**: completed.
+        // - **5**: terminated.
         shared_ptr<int32_t> status_ {};
-        // Task status description.
+        // The description of the task status.
         shared_ptr<string> statusDesc_ {};
-        // Job ID.
+        // The task ID.
         shared_ptr<int64_t> taskId_ {};
-        // Total number of jobs.
+        // The total number of tasks.
         shared_ptr<int32_t> totalCount_ {};
       };
 
@@ -270,18 +270,18 @@ namespace Models
 
 
     protected:
-      // Current page number.
+      // The current page number.
       shared_ptr<int32_t> currentPage_ {};
-      // Indicates whether there is a next page. Valid values:
+      // Specifies whether a next page exists. Valid values:
       // 
-      // - **true**: Yes.
-      // - **false**: No.
+      // - **true**: yes.
+      // - **false**: no.
       shared_ptr<bool> hasNextPage_ {};
-      // Job information.
+      // The task information.
       shared_ptr<vector<Data::List>> list_ {};
-      // Page size.
+      // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
-      // Total number of data entries.
+      // The total number of entries.
       shared_ptr<int32_t> totalResults_ {};
     };
 
@@ -325,17 +325,18 @@ namespace Models
 
 
   protected:
-    // Status code.
+    // The status code.
     shared_ptr<string> code_ {};
-    // Job list.
+    // The task list.
     shared_ptr<GetAiOutboundTaskListResponseBody::Data> data_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call succeeded.
-    // - **true**: Succeeded.
-    // - **false**: Failed.
+    // Indicates whether the API call is successful. Valid values:
+    // 
+    // - **true**: successful.
+    // - **false**: failed.
     shared_ptr<bool> success_ {};
   };
 

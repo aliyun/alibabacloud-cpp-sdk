@@ -105,9 +105,9 @@ namespace Models
 
 
       protected:
-        // Metric.
+        // The metric.
         shared_ptr<string> key_ {};
-        // Metric description.
+        // The metric description.
         shared_ptr<string> title_ {};
       };
 
@@ -153,15 +153,15 @@ namespace Models
 
 
     protected:
-      // Description of returned columns.
+      // The descriptions of the returned columns.
       shared_ptr<vector<Data::Columns>> columns_ {};
-      // Current page.
+      // The current page number.
       shared_ptr<int32_t> page_ {};
-      // Number of records per page.
+      // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The returned data result.
+      // The returned data results.
       shared_ptr<vector<Darabonba::Json>> rows_ {};
-      // Total number of records.
+      // The total number of records.
       shared_ptr<int32_t> total_ {};
     };
 
@@ -212,19 +212,19 @@ namespace Models
 
 
   protected:
-    // The status code. A value of "Success" indicates that the request succeeded.
+    // The status code. A value of Success indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // Query result data.
+    // The query result data.
     shared_ptr<GetHotlineAgentDetailReportResponseBody::Data> data_ {};
-    // HTTP status code.
+    // The HTTP status code.
     shared_ptr<int64_t> httpStatusCode_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API was invoked successfully. Valid values:
-    // - **true**: Succeeded.
-    // - **false**: Failed.
+    // Indicates whether the API call is successful. Valid values:
+    // - **true**: The call is successful.
+    // - **false**: The call fails.
     shared_ptr<string> success_ {};
   };
 

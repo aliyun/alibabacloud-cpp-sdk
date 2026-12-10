@@ -213,42 +213,42 @@ namespace Models
 
 
     protected:
-      // Customer ID.
+      // The customer ID.
       shared_ptr<int64_t> actionId_ {};
-      // Tenant ID.
+      // The tenant ID.
       shared_ptr<int64_t> buId_ {};
-      // Callout ID.
+      // The call ID.
       shared_ptr<int64_t> calloutId_ {};
-      // Call name.
+      // The call name.
       shared_ptr<string> calloutName_ {};
-      // Ticket ID.
+      // The ticket ID.
       shared_ptr<int64_t> caseId_ {};
-      // Channel ID.
+      // The channel ID.
       shared_ptr<string> channelId_ {};
-      // Channel Type. Valid values:
+      // The channel type. Valid values:
       // 
-      // - **1**: Hotline.
-      // - **2**: Online.
+      // - **1**: hotline.
+      // - **2**: online.
       shared_ptr<int64_t> channelType_ {};
-      // Department ID.
+      // The department ID.
       shared_ptr<int64_t> depId_ {};
       // Indicates whether the call is transferred.
       shared_ptr<string> isTransfer_ {};
-      // Membership ID.
+      // The member ID.
       shared_ptr<int64_t> memberId_ {};
-      // Membership List.
+      // The list of members.
       shared_ptr<string> memberList_ {};
-      // Membership name.
+      // The name of the member.
       shared_ptr<string> memberName_ {};
-      // Agent ID.
+      // The agent ID.
       shared_ptr<int64_t> servicerId_ {};
-      // Agent name.
+      // The name of the customer service representative.
       shared_ptr<string> servicerName_ {};
-      // Sub-touch ID.
+      // The sub-touch ID.
       shared_ptr<int64_t> subTouchId_ {};
-      // Job ID.
+      // The task ID.
       shared_ptr<int64_t> taskId_ {};
-      // Touch ID.
+      // The touch ID.
       shared_ptr<int64_t> touchId_ {};
     };
 
@@ -292,17 +292,17 @@ namespace Models
 
 
   protected:
-    // Status code.
+    // The status code.
     shared_ptr<string> code_ {};
-    // Returned data.
+    // The returned data.
     shared_ptr<GetHotlineCallActionResponseBody::Data> data_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call succeeded. Valid values:
-    // - **true**: Succeeded.
-    // - **false**: Failed.
+    // Indicates whether the API call is successful. Valid values:
+    // - **true**: The API call is successful.
+    // - **false**: The API call fails.
     shared_ptr<bool> success_ {};
   };
 

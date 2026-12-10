@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The detailed reason for access denial.
+    // The detailed reasons for access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The status code.
     shared_ptr<string> code_ {};
@@ -92,15 +92,15 @@ namespace Models
     // 
     // - **true**: The update is successful.
     // 
-    // - **false**: The update failed.
+    // - **false**: The update fails.
     shared_ptr<bool> data_ {};
     // The error message. This parameter is returned only when an exception occurs.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the API call is successful. Valid values:
-    // - **true**: Successful.
-    // - **false**: Failed.
+    // - **true**: The call is successful.
+    // - **false**: The call fails.
     shared_ptr<bool> success_ {};
   };
 

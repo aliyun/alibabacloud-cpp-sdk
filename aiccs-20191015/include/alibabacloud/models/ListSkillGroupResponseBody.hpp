@@ -103,15 +103,15 @@ namespace Models
 
 
     protected:
-      // Channel type of the skill group.
+      // The channel type of the skill group.
       shared_ptr<int32_t> channelType_ {};
-      // Skill group description.
+      // The description of the skill group.
       shared_ptr<string> description_ {};
-      // Display name of the skill group.
+      // The display name of the skill group.
       shared_ptr<string> displayName_ {};
-      // Name of the skill group.
+      // The name of the skill group.
       shared_ptr<string> name_ {};
-      // Skill group ID.
+      // The ID of the skill group.
       shared_ptr<int64_t> skillGroupId_ {};
     };
 
@@ -155,16 +155,16 @@ namespace Models
 
 
   protected:
-    // Status code. A value of "Success" indicates that the request succeeded.
+    // The status code. A value of Success indicates that the call is successful.
     shared_ptr<string> code_ {};
-    // Skill group information.
+    // The skill group information.
     shared_ptr<vector<ListSkillGroupResponseBody::Data>> data_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call succeeded. Valid values:
-    // - **true**: Succeeded.
+    // Indicates whether the API call is successful. Valid values:
+    // - **true**: Successful.
     // - **false**: Failed.
     shared_ptr<bool> success_ {};
   };

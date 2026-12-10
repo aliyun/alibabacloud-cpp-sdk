@@ -55,6 +55,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Duration, duration_);
         DARABONBA_PTR_TO_JSON(EncryptionType, encryptionType_);
         DARABONBA_PTR_TO_JSON(FailedReason, failedReason_);
+        DARABONBA_PTR_TO_JSON(FrozenSkills, frozenSkills_);
         DARABONBA_PTR_TO_JSON(HangupDirection, hangupDirection_);
         DARABONBA_PTR_TO_JSON(ImportedTime, importedTime_);
         DARABONBA_PTR_TO_JSON(MajorIntent, majorIntent_);
@@ -84,6 +85,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Duration, duration_);
         DARABONBA_PTR_FROM_JSON(EncryptionType, encryptionType_);
         DARABONBA_PTR_FROM_JSON(FailedReason, failedReason_);
+        DARABONBA_PTR_FROM_JSON(FrozenSkills, frozenSkills_);
         DARABONBA_PTR_FROM_JSON(HangupDirection, hangupDirection_);
         DARABONBA_PTR_FROM_JSON(ImportedTime, importedTime_);
         DARABONBA_PTR_FROM_JSON(MajorIntent, majorIntent_);
@@ -191,7 +193,7 @@ namespace Models
         shared_ptr<string> key_ {};
         // The variable name.
         shared_ptr<string> name_ {};
-        // Indicates whether the variable is required.
+        // Specifies whether the variable is required.
         shared_ptr<bool> required_ {};
         // The source.
         shared_ptr<string> source_ {};
@@ -265,13 +267,90 @@ namespace Models
         shared_ptr<string> outputTagValue_ {};
       };
 
+      class FrozenSkills : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const FrozenSkills& obj) { 
+          DARABONBA_PTR_TO_JSON(LoadMode, loadMode_);
+          DARABONBA_PTR_TO_JSON(SkillId, skillId_);
+          DARABONBA_PTR_TO_JSON(SkillName, skillName_);
+          DARABONBA_PTR_TO_JSON(SkillVersion, skillVersion_);
+          DARABONBA_PTR_TO_JSON(VersionPolicy, versionPolicy_);
+        };
+        friend void from_json(const Darabonba::Json& j, FrozenSkills& obj) { 
+          DARABONBA_PTR_FROM_JSON(LoadMode, loadMode_);
+          DARABONBA_PTR_FROM_JSON(SkillId, skillId_);
+          DARABONBA_PTR_FROM_JSON(SkillName, skillName_);
+          DARABONBA_PTR_FROM_JSON(SkillVersion, skillVersion_);
+          DARABONBA_PTR_FROM_JSON(VersionPolicy, versionPolicy_);
+        };
+        FrozenSkills() = default ;
+        FrozenSkills(const FrozenSkills &) = default ;
+        FrozenSkills(FrozenSkills &&) = default ;
+        FrozenSkills(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~FrozenSkills() = default ;
+        FrozenSkills& operator=(const FrozenSkills &) = default ;
+        FrozenSkills& operator=(FrozenSkills &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->loadMode_ == nullptr
+        && this->skillId_ == nullptr && this->skillName_ == nullptr && this->skillVersion_ == nullptr && this->versionPolicy_ == nullptr; };
+        // loadMode Field Functions 
+        bool hasLoadMode() const { return this->loadMode_ != nullptr;};
+        void deleteLoadMode() { this->loadMode_ = nullptr;};
+        inline string getLoadMode() const { DARABONBA_PTR_GET_DEFAULT(loadMode_, "") };
+        inline FrozenSkills& setLoadMode(string loadMode) { DARABONBA_PTR_SET_VALUE(loadMode_, loadMode) };
+
+
+        // skillId Field Functions 
+        bool hasSkillId() const { return this->skillId_ != nullptr;};
+        void deleteSkillId() { this->skillId_ = nullptr;};
+        inline string getSkillId() const { DARABONBA_PTR_GET_DEFAULT(skillId_, "") };
+        inline FrozenSkills& setSkillId(string skillId) { DARABONBA_PTR_SET_VALUE(skillId_, skillId) };
+
+
+        // skillName Field Functions 
+        bool hasSkillName() const { return this->skillName_ != nullptr;};
+        void deleteSkillName() { this->skillName_ = nullptr;};
+        inline string getSkillName() const { DARABONBA_PTR_GET_DEFAULT(skillName_, "") };
+        inline FrozenSkills& setSkillName(string skillName) { DARABONBA_PTR_SET_VALUE(skillName_, skillName) };
+
+
+        // skillVersion Field Functions 
+        bool hasSkillVersion() const { return this->skillVersion_ != nullptr;};
+        void deleteSkillVersion() { this->skillVersion_ = nullptr;};
+        inline string getSkillVersion() const { DARABONBA_PTR_GET_DEFAULT(skillVersion_, "") };
+        inline FrozenSkills& setSkillVersion(string skillVersion) { DARABONBA_PTR_SET_VALUE(skillVersion_, skillVersion) };
+
+
+        // versionPolicy Field Functions 
+        bool hasVersionPolicy() const { return this->versionPolicy_ != nullptr;};
+        void deleteVersionPolicy() { this->versionPolicy_ = nullptr;};
+        inline string getVersionPolicy() const { DARABONBA_PTR_GET_DEFAULT(versionPolicy_, "") };
+        inline FrozenSkills& setVersionPolicy(string versionPolicy) { DARABONBA_PTR_SET_VALUE(versionPolicy_, versionPolicy) };
+
+
+      protected:
+        // The load mode.
+        shared_ptr<string> loadMode_ {};
+        // The skill business ID.
+        shared_ptr<string> skillId_ {};
+        // The skill name.
+        shared_ptr<string> skillName_ {};
+        // The frozen skill version.
+        shared_ptr<string> skillVersion_ {};
+        // The version policy.
+        shared_ptr<string> versionPolicy_ {};
+      };
+
       virtual bool empty() const override { return this->batchId_ == nullptr
         && this->branchId_ == nullptr && this->callId_ == nullptr && this->callResult_ == nullptr && this->calledPhone_ == nullptr && this->callerPhone_ == nullptr
         && this->conversationRecord_ == nullptr && this->conversationTurnCount_ == nullptr && this->detailId_ == nullptr && this->duration_ == nullptr && this->encryptionType_ == nullptr
-        && this->failedReason_ == nullptr && this->hangupDirection_ == nullptr && this->importedTime_ == nullptr && this->majorIntent_ == nullptr && this->options_ == nullptr
-        && this->outId_ == nullptr && this->outputTags_ == nullptr && this->pickUpTime_ == nullptr && this->recordingFileDownloadUrl_ == nullptr && this->releaseTime_ == nullptr
-        && this->startCallTime_ == nullptr && this->status_ == nullptr && this->statusCode_ == nullptr && this->statusMsg_ == nullptr && this->taskId_ == nullptr
-        && this->variables_ == nullptr; };
+        && this->failedReason_ == nullptr && this->frozenSkills_ == nullptr && this->hangupDirection_ == nullptr && this->importedTime_ == nullptr && this->majorIntent_ == nullptr
+        && this->options_ == nullptr && this->outId_ == nullptr && this->outputTags_ == nullptr && this->pickUpTime_ == nullptr && this->recordingFileDownloadUrl_ == nullptr
+        && this->releaseTime_ == nullptr && this->startCallTime_ == nullptr && this->status_ == nullptr && this->statusCode_ == nullptr && this->statusMsg_ == nullptr
+        && this->taskId_ == nullptr && this->variables_ == nullptr; };
       // batchId Field Functions 
       bool hasBatchId() const { return this->batchId_ != nullptr;};
       void deleteBatchId() { this->batchId_ = nullptr;};
@@ -354,6 +433,15 @@ namespace Models
       void deleteFailedReason() { this->failedReason_ = nullptr;};
       inline string getFailedReason() const { DARABONBA_PTR_GET_DEFAULT(failedReason_, "") };
       inline Data& setFailedReason(string failedReason) { DARABONBA_PTR_SET_VALUE(failedReason_, failedReason) };
+
+
+      // frozenSkills Field Functions 
+      bool hasFrozenSkills() const { return this->frozenSkills_ != nullptr;};
+      void deleteFrozenSkills() { this->frozenSkills_ = nullptr;};
+      inline const vector<Data::FrozenSkills> & getFrozenSkills() const { DARABONBA_PTR_GET_CONST(frozenSkills_, vector<Data::FrozenSkills>) };
+      inline vector<Data::FrozenSkills> getFrozenSkills() { DARABONBA_PTR_GET(frozenSkills_, vector<Data::FrozenSkills>) };
+      inline Data& setFrozenSkills(const vector<Data::FrozenSkills> & frozenSkills) { DARABONBA_PTR_SET_VALUE(frozenSkills_, frozenSkills) };
+      inline Data& setFrozenSkills(vector<Data::FrozenSkills> && frozenSkills) { DARABONBA_PTR_SET_RVALUE(frozenSkills_, frozenSkills) };
 
 
       // hangupDirection Field Functions 
@@ -473,32 +561,32 @@ namespace Models
       // The unique ID of the call.
       shared_ptr<string> callId_ {};
       // The call result. Valid values:
-      // - CALL_FORWARDING: Call forwarding.
-      // - INCOMING_CALL_BARRED: Incoming call barred.
-      // - CALL_REJECTED: Call rejected.
-      // - ANSWERED: Answered by the user.
-      // - USER_BUSY: Callee busy.
-      // - POWERED_OFF: Powered off.
-      // - NO_USER_RESPONSE: Out of service area.
-      // - OPERATOR_BLOCK: Blocked by the carrier.
-      // - OTHERS: Other status.
-      // - SUSPEND: Service suspended.
-      // - CANCEL: Canceled by the caller.
-      // - INVALID_NUMBER: Invalid number.
-      // - UNAVAILABLE: Temporarily unavailable.
-      // - NETWORK_BUSY: Network busy.
-      // - NO_ANSWER: No answer.
+      // - CALL_FORWARDING: call forwarding
+      // - INCOMING_CALL_BARRED: incoming call barred
+      // - CALL_REJECTED: call rejected
+      // - ANSWERED: answered
+      // - USER_BUSY: callee busy
+      // - POWERED_OFF: powered off
+      // - NO_USER_RESPONSE: out of service area
+      // - OPERATOR_BLOCK: blocked by carrier
+      // - OTHERS: other statuses
+      // - SUSPEND: suspended
+      // - CANCEL: canceled by caller
+      // - INVALID_NUMBER: invalid number
+      // - UNAVAILABLE: temporarily unavailable
+      // - NETWORK_BUSY: network busy
+      // - NO_ANSWER: no answer
       shared_ptr<string> callResult_ {};
-      // The callee number.
+      // The called number.
       shared_ptr<string> calledPhone_ {};
-      // The caller number.
+      // The calling number.
       shared_ptr<string> callerPhone_ {};
-      // The chat record information. The structure is a JSON array, and the chat records are sorted in chronological order. The format is as follows:
+      // The chat record information. The structure is a JSON array. The chat records are sorted in chronological order. Details:
       // ```json
       // [
       //     {
       //         "content":"Chat content",
-      //         "role":"Role",//Valid values: user, assistant (robot)
+      //         "role":"Role",//Valid values: user (user), assistant (chatbot)
       //     }
       // ]
       // ```
@@ -509,37 +597,44 @@ namespace Models
       shared_ptr<string> detailId_ {};
       // The call duration. The value is 0 if the call is not connected. Unit: seconds.
       shared_ptr<int64_t> duration_ {};
+      // The encryption method. Valid values:
+      // - 0: no encryption
+      // - 1: MD5
+      // - 2: SHA256
+      // - 3: SM3
       shared_ptr<int64_t> encryptionType_ {};
       // The failure reason.
       shared_ptr<string> failedReason_ {};
-      // The hangup direction. Valid values:
+      // The list of frozen skill snapshots at the start of the call.
+      shared_ptr<vector<Data::FrozenSkills>> frozenSkills_ {};
+      // The hang-up direction. Valid values:
       // 
-      // - **0**: User.
-      // - **1**: Robot.
+      // - **0**: user
+      // - **1**: chatbot
       shared_ptr<string> hangupDirection_ {};
-      // The import time. This value is a UNIX timestamp in milliseconds.
+      // The import time. The value is a timestamp in milliseconds.
       shared_ptr<int64_t> importedTime_ {};
-      // The major intent.
+      // The primary intent.
       shared_ptr<string> majorIntent_ {};
-      // The variable information used at runtime, stored in key-value format in this field.
+      // The variable information used at runtime. The information is stored in this field as key-value pairs.
       shared_ptr<string> options_ {};
-      // The external business serial number. You can use a unique ID for business association.
+      // The business transaction ID passed from external systems. You can use a unique ID to associate business data.
       shared_ptr<string> outId_ {};
       // The output tag information.
       shared_ptr<vector<Data::OutputTags>> outputTags_ {};
-      // The time when the call was answered. This value is a UNIX timestamp in milliseconds.
+      // The time when the call was answered. The value is a timestamp in milliseconds.
       shared_ptr<int64_t> pickUpTime_ {};
-      // The download URL of the recording file. This field is available only after a recording file is generated.
+      // The download URL of the recording file. This field is returned only after the recording file is generated.
       shared_ptr<string> recordingFileDownloadUrl_ {};
-      // The time when the call ended. This value is a UNIX timestamp in milliseconds.
+      // The time when the call ended. The value is a timestamp in milliseconds.
       shared_ptr<int64_t> releaseTime_ {};
-      // The time when the call started. This value is a UNIX timestamp in milliseconds.
+      // The time when the call started. The value is a timestamp in milliseconds.
       shared_ptr<int64_t> startCallTime_ {};
       // The agent status.
       shared_ptr<int64_t> status_ {};
       // The call status code. For more information, see [Call status codes](https://help.aliyun.com/document_detail/112804.html) in Voice Messaging.
       shared_ptr<string> statusCode_ {};
-      // The call status information returned by the carrier.
+      // The call status message returned by the carrier.
       shared_ptr<string> statusMsg_ {};
       // The task ID.
       shared_ptr<string> taskId_ {};
@@ -594,19 +689,19 @@ namespace Models
 
 
   protected:
-    // The detailed reason why access was denied.
+    // The detailed reasons for access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The status code.
     shared_ptr<string> code_ {};
-    // The returned data.
+    // The response data.
     shared_ptr<QueryConversationDetailInfoNewResponseBody::Data> data_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful. Valid values:
-    // - **true**: Successful.
-    // - **false**: Failed.
+    // Specifies whether the operation was called successfully. Valid values:
+    // - **true**: success
+    // - **false**: failure
     shared_ptr<bool> success_ {};
   };
 

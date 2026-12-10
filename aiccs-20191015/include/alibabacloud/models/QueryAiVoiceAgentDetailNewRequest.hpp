@@ -61,7 +61,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> agentId_ {};
-    // The branch ID. If this parameter is left empty, the currently active branch is automatically used.
+    // The branch ID. If this parameter is left empty, the current active branch is automatically selected.
     shared_ptr<string> branchId_ {};
     // The version ID. If this parameter is left empty, the latest published version of the corresponding branch is used. This parameter must be used together with BranchId.
     shared_ptr<string> versionId_ {};

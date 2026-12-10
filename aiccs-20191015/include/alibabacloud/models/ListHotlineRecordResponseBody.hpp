@@ -103,15 +103,15 @@ namespace Models
 
 
     protected:
-      // Session ID. This corresponds to the acid in WebSocket after an inbound call.
+      // The session ID. This is the acid value in the WebSocket after an inbound call.
       shared_ptr<string> callId_ {};
-      // Connection ID.
+      // The connection ID.
       shared_ptr<string> connectionId_ {};
-      // Recording end UNIX timestamp. Unit: milliseconds.
+      // The timestamp when the recording ended. Unit: milliseconds.
       shared_ptr<int64_t> endTime_ {};
-      // Recording start UNIX timestamp. Unit: milliseconds.
+      // The timestamp when the recording started. Unit: milliseconds.
       shared_ptr<int64_t> startTime_ {};
-      // Recording file URL.
+      // The URL of the recording file.
       shared_ptr<string> url_ {};
     };
 
@@ -155,15 +155,17 @@ namespace Models
 
 
   protected:
-    // Status code. A return value of Success indicates that the request succeeded.
+    // The status code. A value of Success indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // Hotline session information.
+    // The hotline session information.
     shared_ptr<vector<ListHotlineRecordResponseBody::Data>> data_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Whether the API call succeeded.
+    // Indicates whether the API call was successful. Valid values:
+    // - **true**: Successful.
+    // - **false**: Failed.
     shared_ptr<bool> success_ {};
   };
 

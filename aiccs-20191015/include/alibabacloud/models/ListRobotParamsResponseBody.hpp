@@ -85,15 +85,15 @@ namespace Models
 
 
     protected:
-      // Indicates whether the parameter is required. Valid values:
+      // Specifies whether the parameter is required. Valid values:
       // 
       // - 0: Not required.
       // 
       // - 1: Required.
       shared_ptr<int32_t> isEmpty_ {};
-      // Parameter ID.
+      // The parameter ID.
       shared_ptr<string> paramCode_ {};
-      // Parameter name.
+      // The parameter name.
       shared_ptr<string> paramName_ {};
     };
 
@@ -137,16 +137,16 @@ namespace Models
 
 
   protected:
-    // Status code. A value of 200 indicates that the request succeeded.
+    // The status code. A value of 200 indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // Parameter information.
+    // The parameter information.
     shared_ptr<vector<ListRobotParamsResponseBody::Data>> data_ {};
-    // Description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API invocation succeeded. Valid values:
-    // - **true**: Succeeded.
+    // Indicates whether the operation is called successfully. Valid values:
+    // - **true**: Successful.
     // - **false**: Failed.
     shared_ptr<bool> success_ {};
   };

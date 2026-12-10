@@ -103,9 +103,9 @@ namespace Models
 
 
       protected:
-        // Metric.
+        // The metric.
         shared_ptr<string> key_ {};
-        // Metric description.
+        // The metric description.
         shared_ptr<string> title_ {};
       };
 
@@ -151,15 +151,15 @@ namespace Models
 
 
     protected:
-      // Description of returned columns.
+      // The descriptions of the returned columns.
       shared_ptr<vector<Data::Columns>> columns_ {};
-      // Current page number.
+      // The current page number.
       shared_ptr<int32_t> page_ {};
-      // Page size.
+      // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
-      // Returned data results.
+      // The returned data results.
       shared_ptr<vector<Darabonba::Json>> rows_ {};
-      // Total number of records.
+      // The total number of records.
       shared_ptr<int32_t> total_ {};
     };
 
@@ -203,16 +203,16 @@ namespace Models
 
 
   protected:
-    // Status code. A return value of 200 indicates that the request succeeded.
+    // The status code. A value of 200 indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // Data list.
+    // The data list.
     shared_ptr<GetAgentIndexRealTimeResponseBody::Data> data_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call succeeded. Valid values:  
-    // - **true**: Succeeded.  
+    // Indicates whether the operation is successful. Valid values:
+    // - **true**: Successful.
     // - **false**: Failed.
     shared_ptr<bool> success_ {};
   };

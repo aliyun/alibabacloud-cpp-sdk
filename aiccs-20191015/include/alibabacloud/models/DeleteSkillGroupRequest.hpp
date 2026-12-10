@@ -48,9 +48,12 @@ namespace Models
 
 
   protected:
-    // External skill group ID
+    // The ID of the external skill group.
     shared_ptr<string> outerGroupId_ {};
-    // External skill group type. Valid enumeration values are: 1: Hotline, 2: Online, 4: Ticket
+    // The type of the external skill group. Valid values:
+    // - 1: Hotline.
+    // - 2: Online.
+    // - 4: Ticket.
     shared_ptr<string> outerGroupType_ {};
   };
 

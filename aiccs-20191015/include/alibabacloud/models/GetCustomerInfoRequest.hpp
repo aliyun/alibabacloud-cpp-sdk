@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // AICCS instance ID. You can obtain it from the Artificial Intelligence Cloud Call Service console.
+    // The AICCS instance ID. You can obtain the ID from the Artificial Intelligence Cloud Call Service console.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // Membership ID.
+    // The member ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> memberId_ {};

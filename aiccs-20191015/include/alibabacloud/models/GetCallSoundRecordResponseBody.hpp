@@ -75,17 +75,17 @@ namespace Models
 
 
   protected:
-    // Request status code. A return value of OK indicates that the request succeeded.
+    // The request status code. A value of OK indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // URL of the call recording file.
+    // The URL of the call recording file.
     shared_ptr<string> data_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API invocation succeeded. Valid values:
-    // - **true**: Succeeded.
-    // - **false**: Failed.
+    // Indicates whether the operation was successful. Valid values:
+    // - **true**: The call was successful.
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };
 

@@ -103,18 +103,18 @@ namespace Models
 
 
     protected:
-      // Whether it is an output. Valid values:
+      // Specifies whether to output. Valid values:
       // 
       // - **1**: Yes.
       // - **0**: No.
       shared_ptr<int32_t> isOutput_ {};
-      // Model name.
+      // The model name.
       shared_ptr<string> modelName_ {};
-      // Output ID.
+      // The output ID.
       shared_ptr<string> nodeIdentifier_ {};
-      // Node name.
+      // The node name.
       shared_ptr<string> nodeName_ {};
-      // Flow name.
+      // The process name.
       shared_ptr<string> processName_ {};
     };
 
@@ -158,16 +158,16 @@ namespace Models
 
 
   protected:
-    // Request status code. A return value of OK indicates that the request succeeded.
+    // The request status code. A value of OK indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // List of robot nodes.
+    // The list of robot nodes.
     shared_ptr<vector<ListRobotNodeResponseBody::Data>> data_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Whether the API invocation succeeded. Valid values:
-    // - **true**: Succeeded.
+    // Indicates whether the API call is successful. Valid values:
+    // - **true**: Successful.
     // - **false**: Failed.
     shared_ptr<bool> success_ {};
   };

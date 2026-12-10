@@ -126,7 +126,7 @@ namespace Models
   protected:
     // The authorization code.
     shared_ptr<string> authCode_ {};
-    // The base model.
+    // The foundation model.
     shared_ptr<vector<string>> baseModel_ {};
     // The model name.
     shared_ptr<string> modelName_ {};
@@ -137,9 +137,9 @@ namespace Models
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The temperature.
     shared_ptr<double> temperature_ {};
-    // The `top-k` value.
+    // topK
     shared_ptr<int64_t> topK_ {};
-    // The `top-p` value.
+    // topP
     shared_ptr<double> topP_ {};
   };
 

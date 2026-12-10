@@ -97,19 +97,19 @@ namespace Models
 
 
   protected:
-    // The code of the large model application.
+    // The large language model application code.
     // 
     // This parameter is required.
     shared_ptr<string> applicationCode_ {};
-    // A list of inbound numbers.
+    // The list of inbound numbers.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> inboundNumbers_ {};
-    // The line type. Valid values: `1` (cloud communication resource) and `2` (customer-owned line).
+    // The line type. Valid values: 1: Cloud communication resource. 2: Customer-provided line.
     // 
     // This parameter is required.
     shared_ptr<int64_t> inboundType_ {};
-    // The code for the custom line.
+    // The custom line code.
     shared_ptr<string> lineCode_ {};
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};

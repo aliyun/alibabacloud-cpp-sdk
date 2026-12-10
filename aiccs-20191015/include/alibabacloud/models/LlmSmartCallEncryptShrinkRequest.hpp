@@ -112,7 +112,7 @@ namespace Models
 
 
   protected:
-    // The application code for the large language model.
+    // The code of the large language model application.
     // 
     // This parameter is required.
     shared_ptr<string> applicationCode_ {};
@@ -124,14 +124,14 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> encryptCalledNumber_ {};
-    // A user-defined ID for the outbound call.
+    // The custom outId specified by the customer.
     shared_ptr<string> outId_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // Parameters for the large language model\\"s prompt.
+    // The prompt parameters for the large language model application.
     shared_ptr<string> promptParamShrink_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // Parameters for the large language model\\"s opening statement.
+    // The greeting parameters for the large language model application.
     shared_ptr<string> startWordParamShrink_ {};
   };
 

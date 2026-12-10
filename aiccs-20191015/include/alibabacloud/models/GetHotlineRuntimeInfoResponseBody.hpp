@@ -77,15 +77,15 @@ namespace Models
 
 
   protected:
-    // The status code. A return value of "Success" indicates that the request succeeded.
+    // The status code. A value of Success indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // Hotline runtime information.
+    // The hotline runtime information.
     Darabonba::Json data_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call succeeded.
+    // Indicates whether the API call is successful.
     shared_ptr<bool> success_ {};
   };
 

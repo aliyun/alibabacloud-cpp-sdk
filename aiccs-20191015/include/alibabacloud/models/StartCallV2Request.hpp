@@ -84,28 +84,28 @@ namespace Models
 
 
   protected:
-    // Agent account name (agent logon name).
+    // The name of the agent account, which is the logon name of the agent.
     // 
     // This parameter is required.
     shared_ptr<string> accountName_ {};
-    // Callee number for hotline outbound calls.
+    // The called number for the hotline outbound call.
     // 
     // This parameter is required.
     shared_ptr<string> callee_ {};
-    // Caller number for hotline outbound calls.
+    // The calling number for the hotline outbound call.
     // 
     // This parameter is required.
     shared_ptr<string> caller_ {};
-    // Call type. Valid values:
+    // The call type. Valid values:
     // 
-    // - **1**: Inbound
-    // - **2**: Outbound
+    // - **1**: Inbound call.
+    // - **2**: Outbound call.
     // 
     // This parameter is required.
     shared_ptr<int32_t> callerType_ {};
-    // Unique customer request ID. Used for idempotency validation. You can generate it using UUID.
+    // The unique ID of the client request. This parameter is used to ensure idempotence. You can use a UUID to generate the value.
     shared_ptr<string> clientToken_ {};
-    // AICCS instance ID. You can obtain it from the Artificial Intelligence Cloud Call Service console.
+    // The AICCS instance ID. You can obtain it from the Artificial Intelligence Cloud Call Service console.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};

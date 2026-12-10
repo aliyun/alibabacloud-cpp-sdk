@@ -75,16 +75,16 @@ namespace Models
 
 
   protected:
-    // Status code. A value of "Success" indicates that the request succeeded.
+    // The status code. A value of Success indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // ID of the successfully created skill group.
+    // The ID of the created skill group.
     shared_ptr<int64_t> data_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call succeeded. Valid values:
-    // - **true**: Succeeded.
+    // Indicates whether the API operation was called successfully. Valid values:
+    // - **true**: Successful.
     // - **false**: Failed.
     shared_ptr<bool> success_ {};
   };

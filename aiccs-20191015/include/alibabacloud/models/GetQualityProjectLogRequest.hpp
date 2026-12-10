@@ -48,8 +48,11 @@ namespace Models
 
 
   protected:
+    // Instance ID of the AICCS instance. You can obtain instance ID in the Instances section of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+    // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
+    // The ID of the quality inspection task.
     shared_ptr<int64_t> projectId_ {};
   };
 

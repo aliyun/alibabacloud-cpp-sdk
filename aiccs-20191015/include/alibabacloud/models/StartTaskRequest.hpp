@@ -78,11 +78,11 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // Indicates whether to start immediately. Valid values:
+    // Specifies whether to start the task immediately. Valid values:
     // - **true**: Yes.
-    // - **false**: No, which means the job will not be started.
+    // - **false**: No. The task is not started.
     shared_ptr<bool> startNow_ {};
-    // The unique job ID of the robot calling task. You can view it on the [Task Management](https://aiccs.console.aliyun.com/job/list) page or obtain it by using the [CreateTask](https://help.aliyun.com/document_detail/223556.html) API.
+    // The unique ID of the chatbot outbound call task. You can view the ID on the [Task Management](https://aiccs.console.aliyun.com/job/list) page or obtain it by calling the [CreateTask](https://help.aliyun.com/document_detail/223556.html) operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> taskId_ {};

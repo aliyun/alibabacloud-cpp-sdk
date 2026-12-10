@@ -84,19 +84,19 @@ namespace Models
 
 
   protected:
-    // Status code.
+    // The status code.
     shared_ptr<string> code_ {};
-    // Current agent status. Valid values:
-    // - **0**: Offline
-    // - **3**: On break
+    // The current agent status. Valid values:
+    // - **0**: Offline.
+    // - **3**: Break.
     shared_ptr<string> data_ {};
-    // HTTP status code.
+    // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Whether the API call succeeded.
+    // Indicates whether the API call was successful.
     shared_ptr<bool> success_ {};
   };
 

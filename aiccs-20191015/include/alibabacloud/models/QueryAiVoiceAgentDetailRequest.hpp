@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The agent ID.
+    // The ID of the agent.
     shared_ptr<string> agentId_ {};
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};

@@ -66,17 +66,17 @@ namespace Models
 
 
   protected:
-    // The status code. A value of \\"OK\\" indicates that the request was successful.
+    // The status code of the request. A value of OK indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // The status message.
+    // The description of the status code.
     shared_ptr<string> mesage_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The result of the operation. Valid values:
+    // The return result. Valid values:
     // 
-    // - **true**: The hang-up was successful.
+    // - **true**: The call is hung up successfully.
     // 
-    // - **false**: The hang-up operation failed.
+    // - **false**: The call fails to be hung up.
     shared_ptr<bool> result_ {};
   };
 

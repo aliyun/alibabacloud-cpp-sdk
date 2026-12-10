@@ -203,33 +203,35 @@ namespace Models
 
 
     protected:
-      // Specifies whether to enable background sound.
+      // Specifies whether to enable background audio.
       shared_ptr<bool> backgroundEnabled_ {};
-      // The background sound ID.
+      // The ID of the background audio.
       shared_ptr<int64_t> backgroundSound_ {};
-      // The background sound volume.
+      // The volume of the background audio.
       shared_ptr<int64_t> backgroundVolume_ {};
       // The account ID.
       shared_ptr<int64_t> customerAccountId_ {};
       // Specifies whether to enable audio mixing.
       shared_ptr<bool> mixingEnabled_ {};
-      // The mixing template ID.
+      // The ID of the audio mixing template.
       shared_ptr<int64_t> mixingTemplate_ {};
       // The resource ID.
       shared_ptr<string> resourceId_ {};
-      // The speed for TTS variable playback. Valid values: -200 to 200. Default value: 0.
+      // The speed of the TTS variable playback. Valid values: -200 to 200. Default value: 0.
       shared_ptr<int64_t> ttsSpeed_ {};
       // The voice style.
       shared_ptr<string> ttsStyle_ {};
-      // The volume for TTS variable playback. Valid values: 0 to 100. Default value: 0.
+      // The volume of the TTS variable playback. Valid values: 0 to 100. Default value: 0.
       shared_ptr<int64_t> ttsVolume_ {};
       // The voice code.
       shared_ptr<string> voiceCode_ {};
       // The voice type. Valid values:
       // 
-      // - SYSTEM: system voice.
-      // - COSYCLONE: cloned voice.
-      // - BL-CUSTOM: custom premium cloned voice.
+      // ```
+      // SYSTEM: System voice
+      // COSYCLONE: Cloned voice
+      // BL-CUSTOM: Custom premium cloned voice
+      // ```
       shared_ptr<string> voiceType_ {};
     };
 
@@ -411,7 +413,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> applicationName_ {};
-    // Specifies whether to enable call-connected event push. Disabled by default.
+    // Specifies whether to enable push notifications for call connected events. Default value: false.
     shared_ptr<bool> callConnectedTriggerModel_ {};
     // The scenario name.
     shared_ptr<string> dyvmsSceneName_ {};
@@ -421,11 +423,11 @@ namespace Models
     shared_ptr<string> modelCode_ {};
     // The model version.
     shared_ptr<string> modelVersion_ {};
-    // Specifies whether the first mute event triggers the model.
+    // Specifies whether to invoke the model upon the first mute event.
     shared_ptr<bool> muteActive_ {};
     // The mute duration.
     shared_ptr<int64_t> muteDuration_ {};
-    // The number of consecutive mute events before the system proactively hangs up the call.
+    // The number of consecutive mute events required to trigger an automatic hang-up.
     shared_ptr<int64_t> muteHangupNum_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The prompt.
@@ -434,27 +436,27 @@ namespace Models
     shared_ptr<int64_t> qualificationId_ {};
     // The qualification name.
     shared_ptr<string> qualificationName_ {};
-    // The URL of the recorded audio file for the opening statement. This parameter is required when the opening statement type is set to 1.
+    // The URL of the audio file for the opening remark recording. This parameter is required when the opening remark type is set to 1.
     shared_ptr<string> recordingFile_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The source. Fixed value: USER.
+    // The source. Set the value to USER.
     shared_ptr<string> source_ {};
-    // The speech script content.
+    // The speech content.
     shared_ptr<string> speechContent_ {};
-    // The speech script ID.
+    // The speech ID.
     shared_ptr<int64_t> speechId_ {};
-    // The opening statement.
+    // The opening remark.
     // 
     // This parameter is required.
     shared_ptr<string> startWord_ {};
-    // The type of the opening statement.
+    // The type of the opening remark.
     shared_ptr<int64_t> startWordType_ {};
-    // The text-to-speech (TTS) configuration, including voice, volume, and speed.
+    // The text-to-speech (TTS) configuration, including the voice, volume, and speed.
     // 
     // This parameter is required.
     shared_ptr<AddModelApplicationRequest::TtsConfig> ttsConfig_ {};
-    // The usage description.
+    // The usage.
     shared_ptr<string> usageDesc_ {};
   };
 

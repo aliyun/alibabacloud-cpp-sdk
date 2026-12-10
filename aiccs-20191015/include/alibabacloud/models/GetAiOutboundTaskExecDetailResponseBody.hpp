@@ -167,29 +167,29 @@ namespace Models
 
 
       protected:
-        // Job batch.
+        // The task batch.
         shared_ptr<int32_t> batchVersion_ {};
-        // Custom business information
+        // The custom business information.
         shared_ptr<string> bizData_ {};
         // The number of outbound calls.
         shared_ptr<int32_t> callCount_ {};
-        // The activity ID associated with this outbound call.
+        // The ID of the campaign associated with the outbound call.
         shared_ptr<int64_t> caseId_ {};
-        // Number import time. UNIX timestamp format, unit: milliseconds.
+        // The number import time. The value is a timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
-        // Result of the last outbound call.
+        // The result of the last outbound call.
         shared_ptr<string> lastCallResult_ {};
-        // Outbound phone number.
+        // The outbound call number.
         shared_ptr<string> phoneNum_ {};
-        // Execution status. Valid values:
+        // The execution status. Valid values:
         // 
-        // - **1**: Pending call.
+        // - **1**: Pending.
         // - **2**: Calling.
         // - **3**: Completed.
-        // - **4**: Stopped.
-        // - **5**: Pending retry.
+        // - **4**: Terminated.
+        // - **5**: Pending recall.
         shared_ptr<int32_t> status_ {};
-        // Execution status description.
+        // The execution status description.
         shared_ptr<int32_t> statusDesc_ {};
       };
 
@@ -233,15 +233,15 @@ namespace Models
 
 
     protected:
-      // Current page number.
+      // The current page number.
       shared_ptr<int32_t> currentPage_ {};
       // Indicates whether a next page exists.
       shared_ptr<bool> hasNextPage_ {};
-      // List of outbound call executions.
+      // The execution list of outbound call numbers.
       shared_ptr<vector<Data::List>> list_ {};
-      // Page size.
+      // The page size.
       shared_ptr<int32_t> pageSize_ {};
-      // Total number of jobs.
+      // The total number of tasks.
       shared_ptr<int32_t> totalResults_ {};
     };
 
@@ -287,14 +287,14 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // List of task executions.
+    // The task execution list.
     shared_ptr<GetAiOutboundTaskExecDetailResponseBody::Data> data_ {};
-    // Status code description.
+    // The status message.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API was invoked successfully.
-    // - **true**: Succeeded.
+    // Indicates whether the API operation was called successfully. Valid values:
+    // - **true**: Successful.
     // - **false**: Failed.
     shared_ptr<bool> success_ {};
   };

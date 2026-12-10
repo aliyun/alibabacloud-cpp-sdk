@@ -167,21 +167,48 @@ namespace Models
 
 
   protected:
+    // The caller number.
     shared_ptr<string> ani_ {};
+    // The current page number. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
+    // The department ID.
     shared_ptr<string> departmentId_ {};
+    // The end date of task execution. The maximum time span between the start time and the end time is 7 days.
     shared_ptr<string> endDate_ {};
+    // The end time of task execution.
     shared_ptr<string> endTime_ {};
+    // The skill group name.
     shared_ptr<string> groupName_ {};
+    // The AICCS instance ID. You can obtain it from the Artificial Intelligence Cloud Call Service console.
+    // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
+    // The number of entries per page. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
+    // The skill group ID.
     shared_ptr<int64_t> skillGroup_ {};
+    // The start date of task execution. The maximum time span between the start time and the end time is 7 days.
     shared_ptr<string> startDate_ {};
+    // The start time of task execution.
     shared_ptr<string> startTime_ {};
+    // The task status. Valid values:
+    // 
+    // - **1**: not started
+    // - **2**: running
+    // - **3**: paused
+    // - **4**: expired
+    // - **5**: completed
+    // - **6**: deleted
     shared_ptr<string> status_ {};
+    // The task ID.
     shared_ptr<int64_t> taskId_ {};
+    // The task name.
     shared_ptr<string> taskName_ {};
+    // The task type. Valid values:
+    // 
+    // - **1**: PREVIEW (preview)
+    // - **2**: FORECAST (forecast)
+    // - **3**: ROBOT (robot)
     shared_ptr<int32_t> taskType_ {};
   };
 

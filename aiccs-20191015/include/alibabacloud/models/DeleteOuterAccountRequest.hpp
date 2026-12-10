@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // External Account ID.
+    // The external account ID.
     // 
     // This parameter is required.
     shared_ptr<string> outerAccountId_ {};
-    // Type of the external account.
+    // The external account type.
     // 
     // This parameter is required.
     shared_ptr<string> outerAccountType_ {};

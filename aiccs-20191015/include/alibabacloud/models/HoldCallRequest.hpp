@@ -84,21 +84,21 @@ namespace Models
 
 
   protected:
-    // Agent account name (agent logon name)
+    // The agent account name, which is the agent logon name.
     // 
     // This parameter is required.
     shared_ptr<string> accountName_ {};
-    // acid in WebSocket after an inbound call
+    // The ACID in the WebSocket connection after an inbound call.
     shared_ptr<string> callId_ {};
-    // Unique ID of the customer request, used for idempotency validation; can be generated using UUID
+    // The unique client request ID used for idempotency checks. You can use a UUID to generate this ID.
     shared_ptr<string> clientToken_ {};
-    // connId in WebSocket after an inbound call
+    // The connection ID in the WebSocket connection after an inbound call.
     shared_ptr<string> connectionId_ {};
-    // Artificial Intelligence Cloud Call Service (AICCS) instance ID, visible in the Artificial Intelligence Cloud Call Service console
+    // The AICCS instance ID. You can view it in the Artificial Intelligence Cloud Call Service console.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // jobId in WebSocket after an inbound call
+    // The job ID in the WebSocket connection after an inbound call.
     shared_ptr<string> jobId_ {};
   };
 

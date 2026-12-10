@@ -75,10 +75,15 @@ namespace Models
 
 
   protected:
+    // The status code. A value of 200 indicates that the request is successful.
     shared_ptr<string> code_ {};
+    // The details of the outbound call task.
     shared_ptr<string> data_ {};
+    // The status code description.
     shared_ptr<string> message_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the API call is successful.
     shared_ptr<bool> success_ {};
   };
 

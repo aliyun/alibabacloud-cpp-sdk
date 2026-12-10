@@ -84,17 +84,17 @@ namespace Models
 
 
   protected:
-    // The detailed reason why access is denied.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The request status code.
+    // The status code of the request.
     shared_ptr<string> code_ {};
-    // The recording notes task ID returned after successful submission. This value corresponds to the CallId in the subsequent asynchronous notes result callback.
+    // The ID of the audio note task returned after a successful submission. This ID is used as the CallId in the subsequent asynchronous callback for the audio note result.
     shared_ptr<string> data_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call is successful.
+    // Indicates whether the API call was successful.
     shared_ptr<bool> success_ {};
   };
 

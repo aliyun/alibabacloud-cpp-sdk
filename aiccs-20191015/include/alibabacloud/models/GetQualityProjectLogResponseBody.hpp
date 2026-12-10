@@ -103,10 +103,15 @@ namespace Models
 
 
     protected:
+      // The execution data of the task.
       shared_ptr<string> actionData_ {};
+      // The time when the task was executed.
       shared_ptr<string> actionTime_ {};
+      // The execution type.
       shared_ptr<string> actionType_ {};
+      // The time when the quality inspection task was created.
       shared_ptr<string> projectCreateTime_ {};
+      // The ID of the quality inspection task.
       shared_ptr<int64_t> projectId_ {};
     };
 
@@ -150,10 +155,15 @@ namespace Models
 
 
   protected:
+    // The status code. A value of 200 indicates that the request was successful.
     shared_ptr<string> code_ {};
+    // The task logs of the quality inspection node.
     shared_ptr<vector<GetQualityProjectLogResponseBody::Data>> data_ {};
+    // The description of the status code.
     shared_ptr<string> message_ {};
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the API call was successful.
     shared_ptr<bool> success_ {};
   };
 

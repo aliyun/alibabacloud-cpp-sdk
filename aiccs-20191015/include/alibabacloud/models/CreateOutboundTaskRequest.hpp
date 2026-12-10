@@ -186,30 +186,61 @@ namespace Models
 
 
   protected:
+    // The calling number.
+    // 
     // This parameter is required.
     shared_ptr<string> ani_ {};
+    // The call information.
     shared_ptr<string> callInfos_ {};
+    // The department ID.
     shared_ptr<int64_t> departmentId_ {};
+    // The task description.
     shared_ptr<string> description_ {};
+    // The end date of the task execution. The maximum time span between the start time and the end time is 7 days.
+    // 
     // This parameter is required.
     shared_ptr<string> endDate_ {};
+    // The end time of the task execution.
+    // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
+    // The extended attributes.
     shared_ptr<string> extAttrs_ {};
+    // The name of the skill group.
     shared_ptr<string> groupName_ {};
+    // Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+    // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
+    // The model.
     shared_ptr<int32_t> model_ {};
+    // The retry interval for unanswered calls. Unit: minutes.
+    // 
+    // > The default value is empty. If the number of retries is greater than 0, this parameter is required. The minimum time granularity is minutes, and the maximum value can be set to 48 hours.
     shared_ptr<int32_t> retryInterval_ {};
+    // The number of retries for unanswered calls. Default value: **0**. Maximum value: **3**.
     shared_ptr<int32_t> retryTime_ {};
+    // The ID of the skill group.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> skillGroup_ {};
+    // The start date of the task execution. The maximum time span between the start time and the end time is 7 days.
+    // 
     // This parameter is required.
     shared_ptr<string> startDate_ {};
+    // The start time of the task execution.
+    // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};
+    // The task name.
+    // 
     // This parameter is required.
     shared_ptr<string> taskName_ {};
+    // The task type. Valid values:
+    // - **1**: PREVIEW (preview)
+    // - **2**: FORECAST (forecast)
+    // - **3**: ROBOT (robot)
+    // 
     // This parameter is required.
     shared_ptr<int32_t> taskType_ {};
   };

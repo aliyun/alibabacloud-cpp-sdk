@@ -69,8 +69,8 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The robot ID, which is the script ID.  
-    // You can obtain it in the <b>outbound robot</b> > <b>Script Management</b> section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+    // The robot ID, which is the script ID.
+    // You can obtain the ID in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview) by choosing <b>Intelligent Outbound Robot</b> > <b>Script Management</b>.
     // 
     // This parameter is required.
     shared_ptr<int64_t> robotId_ {};

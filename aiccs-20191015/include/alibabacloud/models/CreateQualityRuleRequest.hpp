@@ -78,14 +78,28 @@ namespace Models
 
 
   protected:
+    // Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+    // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
+    // The keywords.
+    // 
     // This parameter is required.
     shared_ptr<vector<string>> keyWords_ {};
+    // The keyword match type. Valid values:	
+    // 
+    // - **1**: Any keyword appears.
+    // - **2**: All keywords appear.
+    // - **3**: No keyword appears.
+    // 
     // This parameter is required.
     shared_ptr<int32_t> matchType_ {};
+    // The name of the quality check.
+    // 
     // This parameter is required.
     shared_ptr<string> name_ {};
+    // The tag of the quality check rule.
+    // 
     // This parameter is required.
     shared_ptr<int32_t> ruleTag_ {};
   };

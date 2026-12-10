@@ -250,43 +250,46 @@ namespace Models
 
 
   protected:
-    // The callable days.
+    // The allowed calling days.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> callDay_ {};
-    // The expiration date of outbound call details (the specific deadline). Format: YYYY-MM-DD HH:mm:ss.
+    // The expiration date for outbound call details, which specifies the exact end time. Format: YYYY-MM-DD HH:mm:ss.
     shared_ptr<string> callExpireDate_ {};
-    // The expiration duration of outbound call details. Unit: minutes.
+    // The expiration duration for outbound call details. Unit: minutes.
     shared_ptr<int64_t> callExpireMinutes_ {};
-    // The outbound call validity type. Valid values:
+    // The validity period type for outbound calls. Valid values:
     // 
-    // 0: Permanently valid.
+    // 0: Long-term validity.
+    // 
     // 1: Valid for a specified period after import.
-    // 2: Valid until a specified date.
+    // 
+    // 2: Valid until a specified time.
     shared_ptr<int64_t> callExpireType_ {};
-    // The retry interval. Unit: minutes. The maximum value is 120.
+    // The retry interval. Unit: minutes. The value cannot exceed 120.
     shared_ptr<int64_t> callRetryInterval_ {};
     // The reasons for retrying failed calls.
     shared_ptr<vector<string>> callRetryReason_ {};
-    // The number of retries. The maximum value is 3.
+    // The maximum number of retries. The value cannot exceed 3.
     shared_ptr<int64_t> callRetryTimes_ {};
-    // The callable time periods.
+    // The allowed calling periods.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> callTime_ {};
+    // The list of allowed calling time periods. Each element is represented as a JSON string that contains startTime and endTime.
     shared_ptr<vector<string>> callableTime_ {};
     // The line encoding.
     shared_ptr<string> lineEncoding_ {};
-    // The customer-provided line number.
+    // The phone number of the customer-provided line.
     shared_ptr<string> linePhoneNum_ {};
-    // Specifies whether to enable retry. Valid values:
+    // Specifies whether to enable retries. Valid values:
     // 
-    // - true: Enabled.
+    // - true: Enables retries.
     // 
-    // - false (default): Disabled.
+    // - false: Disables retries. This is the default value.
     shared_ptr<bool> missCallRetry_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The number type. This parameter is used when the creation source is engine-based.
+    // The number type. This parameter is used when the creation source is engine creation. Valid values:
     // 
     // 0: Alibaba Cloud number.
     // 
@@ -296,31 +299,33 @@ namespace Models
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The creation source. Valid values:
     // 
-    // 0: Created by agent.
+    // 0: Created by an agent.
     // 
-    // 1: Created by engine.
+    // 1: Created by an engine.
+    // 
+    // This parameter cannot be modified and does not need to be specified.
     shared_ptr<int64_t> source_ {};
     // The start mode. Valid values:
     // 
-    // - IMMEDIATE: Starts immediately.
+    // - IMMEDIATE: Starts the task immediately.
     // 
-    // - SCHEDULE: Starts at a scheduled time.
+    // - SCHEDULE: Starts the task at a scheduled time.
     // 
     // This parameter is required.
     shared_ptr<string> startType_ {};
-    // The task concurrency. The maximum value is 500.
+    // The task concurrency. The value cannot exceed 500.
     // 
     // This parameter is required.
     shared_ptr<int64_t> taskCps_ {};
-    // The ID of the task to update.
+    // The ID of the task to be updated.
     // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};
-    // The task name. The name must be unique within the same account.
+    // The name of the task. The name must be unique within the same account.
     // 
     // This parameter is required.
     shared_ptr<string> taskName_ {};
-    // The preset start time of the task. The value is a UNIX timestamp in milliseconds. This parameter is valid and required when StartType is set to SCHEDULE. The task automatically starts at the time specified by this parameter.
+    // The preset start time of the task. The value is a timestamp in milliseconds. This parameter is valid and required only when the StartType parameter is set to SCHEDULE. The task automatically starts at the specified time.
     shared_ptr<int64_t> taskStartTime_ {};
     // The service instance used for outbound calls.
     shared_ptr<string> virtualNumber_ {};

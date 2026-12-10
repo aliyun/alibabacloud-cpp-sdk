@@ -61,11 +61,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> callId_ {};
-    // The action command: play / flush / hangup / sendDtmf.
+    // The action command. Valid values: play, flush, hangup, and sendDtmf.
     // 
     // This parameter is required.
     shared_ptr<string> command_ {};
-    // The extension parameter, a JSON character string. The metric description for each command:
+    // The extension parameters in JSON character string format. Metric description for each command:
     shared_ptr<string> param_ {};
   };
 

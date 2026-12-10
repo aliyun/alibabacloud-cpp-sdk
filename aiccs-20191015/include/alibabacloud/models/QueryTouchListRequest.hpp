@@ -229,15 +229,15 @@ namespace Models
 
 
   protected:
-    // The list of session IDs to query exactly.
+    // The list of session IDs for exact match.
     shared_ptr<vector<string>> channelId_ {};
     // The channel type.
     shared_ptr<vector<int32_t>> channelType_ {};
-    // The end of the time range for session end time. The value is a timestamp in milliseconds.
+    // The end time of the time range for the session end time. Specify a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> closeTimeEnd_ {};
-    // The start of the time range for session end time. The value is a timestamp in milliseconds.
+    // The start time of the time range for the session end time. Specify a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> closeTimeStart_ {};
-    // The current page number. The value must be greater than **0**. Default value: **1**.
+    // The current page number. Valid values: any integer greater than **0**. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
     // The satisfaction level.
     shared_ptr<vector<int32_t>> evaluationLevel_ {};
@@ -245,12 +245,11 @@ namespace Models
     shared_ptr<vector<int32_t>> evaluationScore_ {};
     // The evaluation status.
     shared_ptr<vector<int32_t>> evaluationStatus_ {};
-    // The end of the time range for session start time. The value is a timestamp in milliseconds.
+    // The end time of the time range for the session start time. Specify a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> firstTimeEnd_ {};
-    // The start of the time range for session start time. The value is a timestamp in milliseconds.
+    // The start time of the time range for the session start time. Specify a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> firstTimeStart_ {};
-    // The ID of the Artificial Intelligence Cloud Call Service (AICCS) instance.
-    // You can obtain the instance ID from **Instance Management** in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+    // The AICCS instance ID. You can obtain the ID in the **Instances** section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
@@ -258,17 +257,17 @@ namespace Models
     shared_ptr<vector<int64_t>> memberId_ {};
     // The list of member names to query.
     shared_ptr<vector<string>> memberName_ {};
-    // The number of entries per page. The value must be greater than **0**. Default value: **20**.
+    // The number of entries per page. Valid values: any integer greater than **0**. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
-    // The list of inbound skill group IDs.
+    // The list of routing queue IDs.
     shared_ptr<vector<int64_t>> queueId_ {};
-    // The list of agent IDs to query.
+    // The list of customer service representative IDs to query.
     shared_ptr<vector<int64_t>> servicerId_ {};
-    // The list of agent names to query.
+    // The list of customer service representative names to query.
     shared_ptr<vector<string>> servicerName_ {};
-    // The list of contact IDs to query exactly.
+    // The list of touch IDs for exact match.
     shared_ptr<vector<int64_t>> touchId_ {};
-    // The contact type.
+    // The touch type.
     shared_ptr<vector<int32_t>> touchType_ {};
   };
 

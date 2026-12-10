@@ -84,21 +84,19 @@ namespace Models
 
 
   protected:
-    // The reason for the authentication failure.
+    // The cause of authentication failure.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The status code. A value of `OK` indicates that the request was successful.
+    // The status code. A value of OK indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // The result of the operation.
+    // The data list.
     shared_ptr<bool> data_ {};
-    // The response message.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // - **true**: The request succeeded.
-    // 
-    // - **false**: The request failed.
+    // Indicates whether the API operation was successful. Valid values:
+    // - **true**: Successful.
+    // - **false**: Failed.
     shared_ptr<bool> success_ {};
   };
 

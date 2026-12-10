@@ -318,46 +318,51 @@ namespace Models
         shared_ptr<string> agentId_ {};
         // The agent name.
         shared_ptr<string> agentName_ {};
+        // The application code.
         shared_ptr<string> applicationCode_ {};
+        // The application name.
         shared_ptr<string> applicationName_ {};
+        // The call expiration date.
         shared_ptr<string> callExpireDate_ {};
+        // The call expiration duration in minutes.
         shared_ptr<int64_t> callExpireMinutes_ {};
+        // The call expiration type.
         shared_ptr<int64_t> callExpireType_ {};
         // The number of ongoing calls.
         shared_ptr<int64_t> callingCount_ {};
         // The task completion rate.
         shared_ptr<string> completeRate_ {};
-        // The task concurrency.
+        // The concurrency of the task.
         shared_ptr<int64_t> concurrentCount_ {};
-        // The creation time. This value is a UNIX timestamp in milliseconds.
+        // The creation time. The value is a timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
-        // The number of calls made on the current day.
+        // The number of voice calls on the current day.
         shared_ptr<int64_t> dayCallCount_ {};
-        // The daily connection rate. Daily connection rate = number of connections on the current day ÷ number of calls on the current day (DayCallCount).
+        // The connection rate on the current day. The daily connection rate is calculated by dividing the number of connected calls on the current day by the number of voice calls on the current day (DayCallCount).
         shared_ptr<string> dayConnectRate_ {};
         // The amount of data imported on the current day.
         shared_ptr<int64_t> dayImportCount_ {};
-        // The total number of failed task executions.
+        // The total number of failures for the task.
         shared_ptr<int64_t> failedCount_ {};
-        // The historical connection rate. Historical connection rate = historical number of connections ÷ total number of calls (TotalCallCount).
+        // The historical connection rate. The historical connection rate is calculated by dividing the historical number of connected calls by the total number of voice calls (TotalCallCount).
         shared_ptr<string> historyConnectRate_ {};
-        // The actual start time of the task. This value is a UNIX timestamp in milliseconds.
+        // The actual start time of the task. The value is a timestamp in milliseconds.
         shared_ptr<int64_t> realStartTime_ {};
-        // The reason for startup failure.
+        // The reason for the start failure.
         shared_ptr<string> startFailedReason_ {};
-        // The scheduled start time of the task. This value is a UNIX timestamp in milliseconds.
+        // The scheduled start time of the task. The value is a timestamp in milliseconds.
         shared_ptr<int64_t> startTime_ {};
         // The task status.
         shared_ptr<int64_t> status_ {};
-        // The total number of successful task executions.
+        // The total number of successes for the task.
         shared_ptr<int64_t> succeedCount_ {};
         // The task ID.
         shared_ptr<string> taskId_ {};
         // The task name.
         shared_ptr<string> taskName_ {};
-        // The total number of calls made by the task.
+        // The total number of voice calls for the task.
         shared_ptr<int64_t> totalCallCount_ {};
-        // The total number of task items.
+        // The total count of the task.
         shared_ptr<int64_t> totalCount_ {};
       };
 
@@ -457,13 +462,13 @@ namespace Models
     shared_ptr<string> code_ {};
     // The task details.
     shared_ptr<QueryAiCallTaskPageResponseBody::Data> data_ {};
-    // The error message. This parameter is not returned if the call is successful.
+    // The error message. This parameter is not returned when the call is successful.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. Valid values:
-    // - **true**: successful.
-    // - **false**: failed.
+    // Indicates whether the API call is successful. Valid values:
+    // - **true**: Successful.
+    // - **false**: Failed.
     shared_ptr<bool> success_ {};
   };
 

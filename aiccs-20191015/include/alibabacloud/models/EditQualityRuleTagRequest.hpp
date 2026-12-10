@@ -70,7 +70,9 @@ namespace Models
 
 
     protected:
+      // The ID of the rule tag. Default value: null.
       shared_ptr<int64_t> id_ {};
+      // The name of the rule tag.
       shared_ptr<string> name_ {};
     };
 
@@ -93,8 +95,12 @@ namespace Models
 
 
   protected:
+    // The parsing types.
+    // 
     // This parameter is required.
     shared_ptr<vector<EditQualityRuleTagRequest::AnalysisTypes>> analysisTypes_ {};
+    // Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+    // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
   };

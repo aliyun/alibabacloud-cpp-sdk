@@ -161,13 +161,13 @@ namespace Models
           shared_ptr<string> content_ {};
           // The time when the message was sent.
           shared_ptr<int64_t> createTime_ {};
-          // Message type.
+          // The message type.
           shared_ptr<string> msgType_ {};
           // The account that sent the message.
           shared_ptr<string> senderName_ {};
-          // The type of sender. Valid values:
-          // - **1**: Membership
-          // - **2**: Customer service
+          // The type of the sender. Valid values:
+          // - **1**: customer.
+          // - **2**: customer service representative.
           shared_ptr<int64_t> senderType_ {};
         };
 
@@ -204,11 +204,11 @@ namespace Models
 
 
       protected:
-        // Online End Time.
+        // The end time of the online session.
         shared_ptr<int64_t> endTime_ {};
-        // A list of detailed online session information.
+        // The list of online session details.
         shared_ptr<vector<Data::MessageList>> messageList_ {};
-        // Servicer Account
+        // The account of the customer service representative.
         shared_ptr<string> servicerName_ {};
         // The start time of the online session.
         shared_ptr<int64_t> startTime_ {};
@@ -254,15 +254,15 @@ namespace Models
 
 
     protected:
-      // Current page number.
+      // The current page number.
       shared_ptr<int64_t> currentPage_ {};
-      // Query result data.
+      // The query result.
       shared_ptr<vector<ResultData::Data>> data_ {};
-      // Page size
+      // The number of entries per page.
       shared_ptr<int64_t> onePageSize_ {};
-      // Total number of pages.
+      // The total number of pages.
       shared_ptr<int64_t> totalPage_ {};
-      // Total number of records.
+      // The total number of records.
       shared_ptr<int64_t> totalResults_ {};
     };
 
@@ -313,17 +313,17 @@ namespace Models
 
 
   protected:
-    // Status code. A return value of 200 indicates that the request succeeded.
+    // The status code. A value of 200 indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // HTTP status code.
+    // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Returned data.
+    // The returned data.
     shared_ptr<ListChatRecordDetailResponseBody::ResultData> resultData_ {};
-    // Indicates whether the API call succeeded.
+    // Indicates whether the API call is successful.
     shared_ptr<bool> success_ {};
   };
 

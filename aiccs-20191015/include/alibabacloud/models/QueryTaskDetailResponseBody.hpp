@@ -259,24 +259,50 @@ namespace Models
 
 
       protected:
+        // The caller number.
         shared_ptr<string> ani_ {};
+        // The ID of the tenant.
         shared_ptr<int64_t> buId_ {};
+        // The department ID of the skill group.
         shared_ptr<int64_t> departmentId_ {};
+        // The called number.
         shared_ptr<string> dnis_ {};
+        // The call end reasons.
         shared_ptr<int32_t> endReason_ {};
+        // The extended attributes.
         shared_ptr<string> extAttrs_ {};
+        // The time when the task was created. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> gmtCreate_ {};
+        // The time when the task was updated. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> gmtModified_ {};
+        // The ID of the task.
         shared_ptr<int32_t> id_ {};
+        // The ID of the member. The ID of an anonymous member is -1.
         shared_ptr<int64_t> memberId_ {};
+        // The name of the member.
         shared_ptr<string> memberName_ {};
+        // The outbound call number.
         shared_ptr<int32_t> outboundNum_ {};
+        // The ID of the outbound task.
         shared_ptr<int64_t> outboundTaskId_ {};
+        // The priority.
         shared_ptr<int32_t> priority_ {};
+        // The next retry time.
         shared_ptr<string> retryTime_ {};
+        // The ID of the customer service representative.
         shared_ptr<int64_t> servicerId_ {};
+        // The name of the customer service representative.
         shared_ptr<string> servicerName_ {};
+        // The ID of the skill group.
         shared_ptr<int32_t> skillGroup_ {};
+        // The outbound call status. Valid values:
+        // 
+        // - **1**: Inbound call ringing.
+        // - **2**: Inbound call answered.
+        // - **3**: Inbound call disconnected.
+        // - **4**: Outbound call ringing.
+        // - **5**: Outbound call answered.
+        // - **6**: Outbound call disconnected.
         shared_ptr<int32_t> status_ {};
       };
 
@@ -313,9 +339,13 @@ namespace Models
 
 
     protected:
+      // The current page number.
       shared_ptr<string> currentPage_ {};
+      // The outbound task information.
       shared_ptr<vector<Data::List>> list_ {};
+      // The number of entries per page.
       shared_ptr<string> pageSize_ {};
+      // The total number of entries.
       shared_ptr<string> totalResults_ {};
     };
 
@@ -366,11 +396,17 @@ namespace Models
 
 
   protected:
+    // The status code. A value of 200 indicates that the request is successful.
     shared_ptr<string> code_ {};
+    // The queried data.
     shared_ptr<QueryTaskDetailResponseBody::Data> data_ {};
+    // The HTTP status code.
     shared_ptr<string> httpStatusCode_ {};
+    // The status code description.
     shared_ptr<string> message_ {};
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the API call is successful.
     shared_ptr<string> success_ {};
   };
 

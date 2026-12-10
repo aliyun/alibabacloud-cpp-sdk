@@ -76,7 +76,9 @@ namespace Models
 
 
     protected:
+      // The ID of the rule tag.
       shared_ptr<int64_t> ruleTagId_ {};
+      // The name of the rule tag.
       shared_ptr<string> ruleTagName_ {};
     };
 
@@ -120,10 +122,15 @@ namespace Models
 
 
   protected:
+    // The status code. A value of 200 indicates that the request is successful.
     shared_ptr<string> code_ {};
+    // The list of rule tags.
     shared_ptr<vector<GetQualityRuleTagListResponseBody::Data>> data_ {};
+    // The description of the status code.
     shared_ptr<string> message_ {};
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the API call was successful.
     shared_ptr<bool> success_ {};
   };
 

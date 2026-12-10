@@ -118,21 +118,19 @@ namespace Models
 
 
   protected:
-    // Details about the access denied error.
+    // The detailed reasons for access denial.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The request status code. A value of \\"ok\\" indicates that the request succeeded.
+    // The status code of the request. A value of OK indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // The response data.
+    // The returned result.
     shared_ptr<LlmSmartCallEncryptResponseBody::Data> data_ {};
-    // A description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call was successful. Valid values:
-    // 
-    // - **true**: The API call was successful.
-    // 
-    // - **false**: The API call failed.
+    // Indicates whether the API operation was called successfully. Valid values:
+    // - **true**: Successful.
+    // - **false**: Failed.
     shared_ptr<bool> success_ {};
   };
 

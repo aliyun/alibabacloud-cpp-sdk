@@ -153,17 +153,17 @@ namespace Models
 
 
   protected:
-    // The authentication error details.
+    // The authentication error message.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The status code. A value of OK indicates that the call was successful.
+    // The status code. A value of OK indicates that the call is successful.
     shared_ptr<string> code_ {};
-    // The data list.
+    // The list of data.
     shared_ptr<vector<TestLargeModelResponseBody::Data>> data_ {};
     // The status code description.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call was successful. Valid values:
+    // Indicates whether the API call is successful. Valid values:
     // - **true**: Successful.
     // - **false**: Failed.
     shared_ptr<bool> success_ {};

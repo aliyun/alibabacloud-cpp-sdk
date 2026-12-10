@@ -103,19 +103,19 @@ namespace Models
 
 
     protected:
-      // Dialogue content.
+      // The script content.
       shared_ptr<string> content_ {};
-      // File Type.
+      // The node type.
       shared_ptr<string> nodeType_ {};
-      // Speaking role. Valid values:
+      // The role of the speaker. Valid values:
       // 
-      // - robot: Bot.
+      // - robot: The speaker is a robot.
       // 
-      // - user: User.
+      // - user: The speaker is a user.
       shared_ptr<string> role_ {};
-      // Intent label.
+      // The intent tag.
       shared_ptr<string> tag_ {};
-      // Start Time. UNIX timestamp format, in milliseconds.
+      // The start time. The value is a timestamp in milliseconds.
       shared_ptr<string> time_ {};
     };
 
@@ -159,17 +159,17 @@ namespace Models
 
 
   protected:
-    // Request status code. A return value of OK indicates that the request succeeded.
+    // The request status code. A value of OK indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // Call interaction content.
+    // The call interaction content.
     shared_ptr<vector<ListDialogResponseBody::Data>> data_ {};
-    // Status code description.
+    // The status code description.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API invocation succeeded. Valid values:  
-    // - **true**: Succeeded.  
-    // - **false**: Failed.
+    // Indicates whether the operation was called successfully. Valid values:
+    // - **true**: The call was successful.
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };
 

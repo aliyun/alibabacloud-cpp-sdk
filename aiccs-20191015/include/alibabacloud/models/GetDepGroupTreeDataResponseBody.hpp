@@ -99,7 +99,7 @@ namespace Models
 
 
       protected:
-        // The name of the skill group.
+        // The skill group name.
         shared_ptr<string> name_ {};
         // The skill group ID.
         shared_ptr<int64_t> skillGroupId_ {};
@@ -135,7 +135,7 @@ namespace Models
       shared_ptr<string> depGroupId_ {};
       // The department name.
       shared_ptr<string> depGroupName_ {};
-      // Skill group data.
+      // The skill group data.
       shared_ptr<vector<Data::GroupDTOS>> groupDTOS_ {};
     };
 
@@ -179,17 +179,17 @@ namespace Models
 
 
   protected:
-    // The status code. A value of Success indicates that the request succeeded.
+    // The status code. A value of Success indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // Department information.
+    // The department information.
     shared_ptr<vector<GetDepGroupTreeDataResponseBody::Data>> data_ {};
-    // Description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call succeeded. Valid values:
-    // - **true**: Succeeded.
-    // - **false**: Failed.
+    // Indicates whether the call was successful. Valid values:
+    // - **true**: The call was successful.
+    // - **false**: The call failed.
     shared_ptr<string> success_ {};
   };
 

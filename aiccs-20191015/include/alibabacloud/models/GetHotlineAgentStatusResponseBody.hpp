@@ -84,28 +84,28 @@ namespace Models
 
 
   protected:
-    // Status code. A value of "Success" indicates that the request succeeded.
+    // The status code. A value of Success indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // Agent status. Valid values:  
-    // - **Offline**  
-    // - **Idle**  
-    // - **Post-processing**  
-    // - **In Call**  
-    // - **Break - Rest**  
-    // - **Break - Meal**  
-    // - **Break - Meeting**  
-    // - **Break - Training**  
+    // The agent status. Valid values:
+    // - **Offline**
+    // - **Idle**
+    // - **Wrap-up**
+    // - **Talking**
+    // - **Break - Rest**
+    // - **Break - Meal**
+    // - **Break - Meeting**
+    // - **Break - Training**
     // - **Break - Coaching**
     shared_ptr<string> data_ {};
-    // HTTP status code.
+    // The HTTP status code.
     shared_ptr<int64_t> httpStatusCode_ {};
-    // Description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call succeeded. Valid values:  
-    // - **true**: Succeeded.  
-    // - **false**: Failed.
+    // Indicates whether the request was successful. Valid values:
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
   };
 

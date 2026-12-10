@@ -48,8 +48,12 @@ namespace Models
 
 
   protected:
+    // The ID of the quality check rule.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
+    // Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+    // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
   };

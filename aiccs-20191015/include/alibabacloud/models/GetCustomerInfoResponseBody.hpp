@@ -113,17 +113,17 @@ namespace Models
 
 
     protected:
-      // Custom fields.
+      // The custom fields.
       Darabonba::Json customizeFields_ {};
-      // Nickname.
+      // The nickname.
       shared_ptr<string> nick_ {};
-      // External ID.
+      // The external ID.
       shared_ptr<string> outerId_ {};
-      // Profile picture.
+      // The profile picture.
       shared_ptr<string> photo_ {};
-      // Real name.
+      // The real name.
       shared_ptr<string> realName_ {};
-      // Membership ID.
+      // The member ID.
       shared_ptr<int64_t> userId_ {};
     };
 
@@ -167,15 +167,15 @@ namespace Models
 
 
   protected:
-    // Status code.
+    // The status code.
     shared_ptr<string> code_ {};
-    // Membership information.
+    // The member information.
     shared_ptr<GetCustomerInfoResponseBody::Data> data_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call succeeded.
+    // Indicates whether the API call is successful.
     shared_ptr<bool> success_ {};
   };
 

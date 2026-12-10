@@ -170,7 +170,7 @@ namespace Models
     shared_ptr<vector<QuerySkillGroupsResponseBody::Data>> data_ {};
     // The number of entries per page.
     shared_ptr<int32_t> onePageSize_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The total number of pages.
     shared_ptr<int32_t> totalPage_ {};

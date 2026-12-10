@@ -248,13 +248,13 @@ namespace Models
         protected:
           // The calling number for inbound calls.
           shared_ptr<string> ani_ {};
-          // The called number for both outbound and inbound calls.
+          // The called number for outbound and inbound calls.
           shared_ptr<string> dnis_ {};
           // The satisfaction level. Valid values:
-          // - **2**: 2-level satisfaction.
-          // - **3**: 3-level satisfaction.
-          // - **4**: 4-level satisfaction.
-          // - **5**: 5-level satisfaction.
+          // - **2**: Level 2 satisfaction.
+          // - **3**: Level 3 satisfaction.
+          // - **4**: Level 4 satisfaction.
+          // - **5**: Level 5 satisfaction.
           shared_ptr<int32_t> evaluationLevel_ {};
           // The satisfaction score. Valid values:
           // - **1**: Very dissatisfied.
@@ -263,14 +263,14 @@ namespace Models
           // - **4**: Satisfied.
           // - **5**: Very satisfied.
           shared_ptr<int32_t> evaluationScore_ {};
-          // The evaluation Solutions.
+          // The evaluation solutions.
           shared_ptr<int32_t> evaluationSolution_ {};
           // The evaluation status. Valid values:
           // - **-1**: Evaluation not initiated.
           // - **0**: Not evaluated.
           // - **1**: Evaluated.
           shared_ptr<int32_t> evaluationStatus_ {};
-          // The first response duration, in seconds.
+          // The first response duration in seconds.
           shared_ptr<int32_t> onlineJoinRespInterval_ {};
           // The online session source.
           shared_ptr<int32_t> onlineSessionSource_ {};
@@ -490,7 +490,7 @@ namespace Models
         shared_ptr<int64_t> buId_ {};
         // The session ID.
         shared_ptr<string> channelId_ {};
-        // The touch channel.
+        // The contact channel.
         shared_ptr<int32_t> channelType_ {};
         // The session end time. The value is a timestamp in milliseconds.
         shared_ptr<int64_t> closeTime_ {};
@@ -498,13 +498,13 @@ namespace Models
         shared_ptr<string> commonQueueName_ {};
         // The department ID.
         shared_ptr<int64_t> depId_ {};
-        // The extended fields.
+        // The extended attributes.
         shared_ptr<Data::ExtAttrs> extAttrs_ {};
         // The large field.
         Darabonba::Json extAttrsString_ {};
         // The feedback.
         shared_ptr<string> feedback_ {};
-        // The session pickup time. The value is a timestamp in milliseconds.
+        // The session answer time. The value is a timestamp in milliseconds.
         shared_ptr<int64_t> firstTime_ {};
         // The session initiator.
         shared_ptr<int64_t> fromId_ {};
@@ -520,38 +520,38 @@ namespace Models
         shared_ptr<int64_t> parentTouchId_ {};
         // The skill group ID.
         shared_ptr<int64_t> queueId_ {};
-        // The agent ID.
+        // The customer service representative ID.
         shared_ptr<int64_t> servicerId_ {};
-        // The agent name.
+        // The customer service representative name.
         shared_ptr<string> servicerName_ {};
         // The touch status. Valid values:
-        // - **1**: Queued.
+        // - **1**: Entered the queue.
         // - **2**: Agent connected.
-        // - **3**: In call.
+        // - **3**: In progress.
         // - **4**: Ended.
         shared_ptr<int32_t> status_ {};
         // The transfer list.
         shared_ptr<string> switchUser_ {};
-        // The session receiver.
+        // The session recipient.
         shared_ptr<int64_t> toId_ {};
         // The session end reason. Valid values:
         // - **0**: Unknown.
-        // - **1**: Touch unsuccessful.
-        // - **2**: Customer terminated.
-        // - **3**: Agent terminated.
+        // - **1**: Touch failed.
+        // - **2**: Terminated by customer.
+        // - **3**: Terminated by agent.
         // - **4**: Call abnormally interrupted.
-        // - **5**: Transfer terminated.
-        // - **6**: System terminated.
+        // - **5**: Terminated during transfer.
+        // - **6**: Terminated by system.
         shared_ptr<string> touchContent_ {};
         // The end reason.
         shared_ptr<int32_t> touchEndReason_ {};
-        // The contact ID.
+        // The touch ID.
         shared_ptr<string> touchId_ {};
-        // The session duration, in seconds.
+        // The session duration in seconds.
         shared_ptr<string> touchTime_ {};
         // The touch type. Valid values:
-        // - **1**: Active touch.
-        // - **2**: Passive touch.
+        // - **1**: Outbound touch.
+        // - **2**: Inbound touch.
         shared_ptr<int32_t> touchType_ {};
         // The user touch ID.
         shared_ptr<int64_t> userTouchId_ {};
@@ -683,11 +683,11 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The data result.
+    // The result data.
     shared_ptr<QueryTouchListResponseBody::ResultData> resultData_ {};
     // Indicates whether the API call was successful. Valid values:
-    // - **true**: Successful.
-    // - **false**: Failed.
+    // - **true**: The call was successful.
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };
 

@@ -249,7 +249,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> applicationName_ {};
-    // Specifies whether to enable call-connected event push. Disabled by default.
+    // Specifies whether to enable push notifications for call connected events. Default value: false.
     shared_ptr<bool> callConnectedTriggerModel_ {};
     // The scenario name.
     shared_ptr<string> dyvmsSceneName_ {};
@@ -259,11 +259,11 @@ namespace Models
     shared_ptr<string> modelCode_ {};
     // The model version.
     shared_ptr<string> modelVersion_ {};
-    // Specifies whether the first mute event triggers the model.
+    // Specifies whether to invoke the model upon the first mute event.
     shared_ptr<bool> muteActive_ {};
     // The mute duration.
     shared_ptr<int64_t> muteDuration_ {};
-    // The number of consecutive mute events before the system proactively hangs up the call.
+    // The number of consecutive mute events required to trigger an automatic hang-up.
     shared_ptr<int64_t> muteHangupNum_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The prompt.
@@ -272,27 +272,27 @@ namespace Models
     shared_ptr<int64_t> qualificationId_ {};
     // The qualification name.
     shared_ptr<string> qualificationName_ {};
-    // The URL of the recorded audio file for the opening statement. This parameter is required when the opening statement type is set to 1.
+    // The URL of the audio file for the opening remark recording. This parameter is required when the opening remark type is set to 1.
     shared_ptr<string> recordingFile_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The source. Fixed value: USER.
+    // The source. Set the value to USER.
     shared_ptr<string> source_ {};
-    // The speech script content.
+    // The speech content.
     shared_ptr<string> speechContent_ {};
-    // The speech script ID.
+    // The speech ID.
     shared_ptr<int64_t> speechId_ {};
-    // The opening statement.
+    // The opening remark.
     // 
     // This parameter is required.
     shared_ptr<string> startWord_ {};
-    // The type of the opening statement.
+    // The type of the opening remark.
     shared_ptr<int64_t> startWordType_ {};
-    // The text-to-speech (TTS) configuration, including voice, volume, and speed.
+    // The text-to-speech (TTS) configuration, including the voice, volume, and speed.
     // 
     // This parameter is required.
     shared_ptr<string> ttsConfigShrink_ {};
-    // The usage description.
+    // The usage.
     shared_ptr<string> usageDesc_ {};
   };
 

@@ -121,29 +121,29 @@ namespace Models
 
 
   protected:
-    // Profile picture.
+    // The profile picture.
     shared_ptr<string> avatar_ {};
-    // Extension field. A JSON string.
+    // The extension field. A JSON string.
     shared_ptr<string> ext_ {};
-    // External account ID.
+    // The external account ID.
     // 
     // This parameter is required.
     shared_ptr<string> outerAccountId_ {};
-    // External account name.
+    // The external account name.
     shared_ptr<string> outerAccountName_ {};
-    // External account type.
+    // The external account type.
     // 
     // This parameter is required.
     shared_ptr<string> outerAccountType_ {};
-    // External department ID.
+    // The external department ID.
     shared_ptr<string> outerDepartmentId_ {};
-    // External department type: invalid department type.
+    // The external department type: invalid department type.
     shared_ptr<string> outerDepartmentType_ {};
-    // List of external skill group IDs. Separate multiple IDs with commas (,).
+    // The list of external skill group IDs. Separate multiple IDs with commas (,).
     shared_ptr<string> outerGroupIds_ {};
-    // Skill group type.
+    // The skill group type.
     shared_ptr<string> outerGroupType_ {};
-    // Real name of the account.
+    // The real name of the account.
     shared_ptr<string> realName_ {};
   };
 

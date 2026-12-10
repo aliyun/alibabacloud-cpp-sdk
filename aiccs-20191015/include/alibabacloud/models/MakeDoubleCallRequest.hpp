@@ -84,26 +84,25 @@ namespace Models
 
 
   protected:
-    // Account name.
+    // The account name.
     // 
     // This parameter is required.
     shared_ptr<string> accountName_ {};
-    // Business data carried in the request. The value must be in JSON format.
+    // The business data in JSON format.
     shared_ptr<string> bizData_ {};
-    // Artificial Intelligence Cloud Call Service (AICCS) instance ID. You can obtain it from the Artificial Intelligence Cloud Call Service console.
+    // The AICCS instance ID. You can obtain the ID from the Artificial Intelligence Cloud Call Service console.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // User\\"s phone number.
+    // The mobile phone number of the user.
     // 
     // This parameter is required.
     shared_ptr<string> memberPhone_ {};
-    // Outbound caller number.
+    // The outbound caller number.
     // 
     // This parameter is required.
     shared_ptr<string> outboundCallNumber_ {};
-    // Agent\\"s phone number.  
-    // > This parameter is required only if the call needs to be placed through the agent\\"s phone.
+    // The mobile phone number of the agent. This parameter is required only when you make a call through the agent\"s mobile phone.
     shared_ptr<string> servicerPhone_ {};
   };
 

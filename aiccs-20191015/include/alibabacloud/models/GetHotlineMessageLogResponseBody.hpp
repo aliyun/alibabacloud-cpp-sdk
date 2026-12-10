@@ -120,9 +120,9 @@ namespace Models
       shared_ptr<int64_t> endTime_ {};
       // The record ID.
       shared_ptr<string> mid_ {};
-      // The sender type. Valid values:  
-      // - **1**: Membership  
-      // - **2**: Agent
+      // The sender type. Valid values:
+      // - **1**: member
+      // - **2**: agent
       shared_ptr<int32_t> senderType_ {};
       // The start time.
       shared_ptr<int64_t> startTime_ {};
@@ -168,15 +168,17 @@ namespace Models
 
 
   protected:
-    // Status code. A return value of "Success" indicates that the request succeeded.
+    // The status code. A value of Success indicates that the request succeeded.
     shared_ptr<string> code_ {};
-    // Voice messages.
+    // The voice message information.
     shared_ptr<vector<GetHotlineMessageLogResponseBody::Data>> data_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call succeeded.
+    // Indicates whether the API call succeeded. Valid values:
+    // - **true**: The call succeeded.
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };
 

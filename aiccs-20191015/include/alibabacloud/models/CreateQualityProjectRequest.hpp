@@ -141,21 +141,43 @@ namespace Models
 
 
   protected:
+    // The list of quality check rules.
+    // 
     // This parameter is required.
     shared_ptr<vector<int64_t>> analysisIds_ {};
+    // The list of session channels.
     shared_ptr<vector<int32_t>> channelTouchType_ {};
+    // The check frequency type. Valid values:
+    // - **1**: Periodic quality check.
+    // - **4**: Ad hoc quality check.
+    // 
     // This parameter is required.
     shared_ptr<int32_t> checkFreqType_ {};
+    // The list of departments.
     shared_ptr<vector<int64_t>> depList_ {};
+    // The list of skill groups.
     shared_ptr<vector<int64_t>> groupList_ {};
+    // Instance ID of the Artificial Intelligence Cloud Call Service (AICCS) instance. You can obtain instance ID from Instance Management in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+    // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
+    // The name of the quality check task.
+    // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};
+    // The quality check scope. Valid values:
+    // 
+    // - **1**: Instance (all skill groups).
+    // - **2**: Department or skill group list.
+    // - **3**: Customer service representative list.
+    // 
     // This parameter is required.
     shared_ptr<int32_t> scopeType_ {};
+    // The list of customer service representatives.
     shared_ptr<vector<string>> servicerList_ {};
+    // The end time of the ad hoc quality check session. The value is a timestamp in milliseconds.
     shared_ptr<string> timeRangeEnd_ {};
+    // The start time of the ad hoc quality check session. The value is a timestamp in milliseconds.
     shared_ptr<string> timeRangeStart_ {};
   };
 

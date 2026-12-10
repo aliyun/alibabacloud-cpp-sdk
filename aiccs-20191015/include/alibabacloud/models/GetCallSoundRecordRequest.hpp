@@ -75,17 +75,17 @@ namespace Models
 
 
   protected:
-    // Unique call ID.
+    // The unique ID of the call.
     // 
     // 
-    // You can invoke the [RobotCall](https://help.aliyun.com/document_detail/2717996.html) API and check the **Data** field in the response parameters to obtain this value.
+    // You can call the [RobotCall](https://help.aliyun.com/document_detail/2717996.html) operation and view the **Data** response parameter to obtain this value.
     // 
     // This parameter is required.
     shared_ptr<string> callId_ {};
-    // Call creation time. Format: YYYY-MM-DD hh:mm:ss.
+    // The call creation time. Format: YYYY-MM-DD hh:mm:ss.
     // 
     // 
-    // You can invoke the [RobotCall](https://help.aliyun.com/document_detail/2717996.html) API and check the **date** parameter in the **Response Header** to obtain this value.
+    // You can call the [RobotCall](https://help.aliyun.com/document_detail/2717996.html) operation and view the **date** parameter in the **Response Header** to obtain this value.
     // 
     // This parameter is required.
     shared_ptr<string> createTime_ {};

@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // Session ID.
+    // The session ID.
     // 
     // This parameter is required.
     shared_ptr<string> acid_ {};
-    // Instance ID.
+    // The instance ID.
     // 
     // Log on to the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview) and view the instance ID in **Instance Management**.
     // 

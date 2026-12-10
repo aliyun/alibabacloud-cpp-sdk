@@ -75,16 +75,16 @@ namespace Models
 
 
   protected:
-    // Request status code. A return value of "OK" indicates that the request succeeded.
+    // The status code of the request. A value of OK indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // Unique job ID of the robot outbound calling task.
+    // The unique task ID of the chatbot outbound call task.
     shared_ptr<int64_t> data_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call succeeded.  
-    // - **true**: Succeeded.  
+    // Indicates whether the API call is successful. Valid values:
+    // - **true**: Successful.
     // - **false**: Failed.
     shared_ptr<bool> success_ {};
   };

@@ -78,15 +78,17 @@ namespace Models
 
 
   protected:
-    // The status code. A return value of "Success" indicates that the request succeeded.
+    // The status code. A value of Success indicates that the request succeeded.
     shared_ptr<string> code_ {};
-    // The number list.
+    // The list of phone numbers.
     shared_ptr<vector<string>> data_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call succeeded.
+    // Indicates whether the API call succeeded. Valid values:
+    // - **true**: The call succeeded.
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };
 

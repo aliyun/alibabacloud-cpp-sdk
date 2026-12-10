@@ -108,14 +108,14 @@ namespace Models
 
 
       protected:
-        // Number group description (number group name).
+        // The description of the number group, which indicates the name of the number group.
         shared_ptr<string> description_ {};
-        // Number group type. Valid values:  
+        // The type of the number group. Valid values:
         // 
-        // - **1**: Number.  
-        // - **2**: Number group.
+        // - **1**: number.
+        // - **2**: number group.
         shared_ptr<int32_t> type_ {};
-        // Number group ID.
+        // The ID of the number group.
         shared_ptr<string> value_ {};
       };
 
@@ -166,14 +166,14 @@ namespace Models
 
 
       protected:
-        // Description of the caller number (geographic location information).
+        // The description of the caller number, which indicates the location information.
         shared_ptr<string> description_ {};
-        // Caller number type. Valid values:  
+        // The type of the caller number. Valid values:
         // 
-        // - **1**: Number.  
-        // - **2**: Number group.
+        // - **1**: number.
+        // - **2**: number group.
         shared_ptr<int32_t> type_ {};
-        // Caller number.
+        // The caller number.
         shared_ptr<string> value_ {};
       };
 
@@ -198,9 +198,9 @@ namespace Models
 
 
     protected:
-      // Caller number information.
+      // The information about the caller numbers.
       shared_ptr<vector<Data::Num>> num_ {};
-      // Number group information.
+      // The information about the number groups.
       shared_ptr<vector<Data::NumGroup>> numGroup_ {};
     };
 
@@ -251,17 +251,17 @@ namespace Models
 
 
   protected:
-    // Status code.
+    // The status code.
     shared_ptr<string> code_ {};
-    // Information about the number list.
+    // The information about the number list.
     shared_ptr<GetOutbounNumListResponseBody::Data> data_ {};
-    // HTTP status code.
+    // The HTTP status code.
     shared_ptr<int64_t> httpStatusCode_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call succeeded.
+    // Indicates whether the API call was successful.
     shared_ptr<bool> success_ {};
   };
 

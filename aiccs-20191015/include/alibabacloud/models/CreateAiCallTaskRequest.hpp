@@ -259,7 +259,7 @@ namespace Models
 
 
   protected:
-    // The code of the agent that has been published.
+    // The code of the online agent.
     shared_ptr<string> agentId_ {};
     // The application code. This parameter is used when the creation source is engine.
     shared_ptr<string> applicationCode_ {};
@@ -267,19 +267,19 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<vector<string>> callDay_ {};
-    // The expiration date of outbound call details (specific deadline). Format: YYYY-MM-DD HH:mm:ss.
+    // The expiration date for outbound call details, which is the specific cutoff time. Format: YYYY-MM-DD HH:mm:ss.
     shared_ptr<string> callExpireDate_ {};
-    // The expiration duration of outbound call details. Unit: minutes.
+    // The expiration duration for outbound call details. Unit: minutes.
     shared_ptr<int64_t> callExpireMinutes_ {};
-    // The outbound call validity type. Valid values:
+    // The validity period type for outbound calls. Valid values:
     // 
-    // 0: Permanently valid.
-    // 1: Valid for a specified duration after import.
-    // 2: Valid until a specified date.
+    // 0: Long-term valid.
+    // 1: Valid for a period of time after import.
+    // 2: Valid until a specified time.
     shared_ptr<int64_t> callExpireType_ {};
-    // The retry interval. Unit: minutes. The maximum value is 720 minutes.
+    // The retry interval. Unit: minutes. The maximum value is 720.
     shared_ptr<int64_t> callRetryInterval_ {};
-    // The list of retry reasons for failed calls.
+    // The list of reasons for retrying failed calls.
     shared_ptr<vector<string>> callRetryReason_ {};
     // The number of retries. The maximum value is 3.
     shared_ptr<int64_t> callRetryTimes_ {};
@@ -287,6 +287,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<vector<string>> callTime_ {};
+    // The list of callable time periods. Each element is represented as a JSON string that contains startTime and endTime.
     shared_ptr<vector<string>> callableTime_ {};
     // The line encoding.
     shared_ptr<string> lineEncoding_ {};
@@ -294,9 +295,9 @@ namespace Models
     shared_ptr<string> linePhoneNum_ {};
     // Specifies whether to enable retry. Valid values:
     // 
-    // - true: Enabled.
+    // - true: Yes.
     // 
-    // - false (default): Disabled.
+    // - false: No. Default value.
     shared_ptr<bool> missCallRetry_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The number type. This parameter is used when the creation source is engine. Valid values:
@@ -313,21 +314,21 @@ namespace Models
     // 
     // - 1: Created by an engine.
     shared_ptr<int64_t> source_ {};
-    // The start type. Valid values:
+    // The start mode. Valid values:
     // 
-    // - IMMEDIATE: Start immediately.
+    // - IMMEDIATE: Starts immediately.
     // 
-    // - SCHEDULE: Start at a scheduled time.
+    // - SCHEDULE: Starts at a scheduled time.
     // 
     // This parameter is required.
     shared_ptr<string> startType_ {};
     // The task concurrency. The maximum value is 500.
     shared_ptr<int64_t> taskCps_ {};
-    // The task name. The name must be unique within the same account.
+    // The name of the task. The name must be unique within the same account.
     // 
     // This parameter is required.
     shared_ptr<string> taskName_ {};
-    // The preset start time of the task. The value is a UNIX timestamp in milliseconds. This parameter is valid and required when StartType is set to SCHEDULE. The task automatically starts at the time specified by this parameter.
+    // The preset start time of the task. The value is a timestamp in milliseconds. This parameter is valid and required only when the StartType parameter is set to SCHEDULE. The task automatically starts at the specified time.
     shared_ptr<int64_t> taskStartTime_ {};
     // The service instance used for outbound calls.
     shared_ptr<string> virtualNumber_ {};

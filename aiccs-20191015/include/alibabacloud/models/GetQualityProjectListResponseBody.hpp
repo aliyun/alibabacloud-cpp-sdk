@@ -201,29 +201,29 @@ namespace Models
 
 
       protected:
-        // Quality inspection job frequency.
+        // The frequency of the quality check task.
         shared_ptr<int32_t> checkFreqType_ {};
-        // Creation Time.
+        // The creation time.
         shared_ptr<string> createTime_ {};
-        // Quality inspection sampling scope.
+        // The sampling scope of the quality check.
         shared_ptr<vector<int64_t>> depList_ {};
-        // Quality inspection sampling scope.
+        // The sampling scope of the quality check.
         shared_ptr<vector<int64_t>> groupList_ {};
-        // Quality inspection job ID.
+        // The ID of the quality check task.
         shared_ptr<int64_t> id_ {};
-        // Updated At.
+        // The update time.
         shared_ptr<string> modifyTime_ {};
-        // Quality inspection job name.
+        // The name of the quality check task.
         shared_ptr<string> projectName_ {};
-        // Quality inspection rule IDs.
+        // The IDs of the quality check rules.
         shared_ptr<vector<int64_t>> qualityRuleIds_ {};
-        // Quality inspection type. Fixed value is **1** (Consultation).
+        // The quality check type. Fixed value: **1** (Consulting).
         shared_ptr<int32_t> qualityType_ {};
-        // Scope of quality inspection sampling.
+        // The sampling scope of the quality check.
         shared_ptr<vector<int64_t>> servicerList_ {};
-        // Status of the quality inspection job.
+        // The status of the quality check task.
         shared_ptr<int32_t> status_ {};
-        // Quality inspection job version number.
+        // The version number of the quality check task.
         shared_ptr<int32_t> version_ {};
       };
 
@@ -260,13 +260,13 @@ namespace Models
 
 
     protected:
-      // Current page number.
+      // The current page number.
       shared_ptr<int32_t> pageNo_ {};
-      // Page size.
+      // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
-      // List of quality inspection jobs.
+      // The list of quality check tasks.
       shared_ptr<vector<Data::QualityProjectList>> qualityProjectList_ {};
-      // Total number of records.
+      // The total number of records.
       shared_ptr<int64_t> total_ {};
     };
 
@@ -310,15 +310,15 @@ namespace Models
 
 
   protected:
-    // Status code. A return value of 200 indicates that the request succeeded.
+    // The status code. A value of 200 indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // Quality inspection job information.
+    // The quality check task information.
     shared_ptr<GetQualityProjectListResponseBody::Data> data_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call succeeded.
+    // Indicates whether the API call is successful.
     shared_ptr<bool> success_ {};
   };
 

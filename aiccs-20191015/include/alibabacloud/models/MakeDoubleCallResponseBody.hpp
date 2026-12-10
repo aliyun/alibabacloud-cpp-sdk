@@ -65,7 +65,7 @@ namespace Models
 
 
     protected:
-      // Session ID.
+      // The session ID.
       shared_ptr<string> acid_ {};
     };
 
@@ -109,15 +109,15 @@ namespace Models
 
 
   protected:
-    // Status code.
+    // The status code.
     shared_ptr<string> code_ {};
-    // Returned data.
+    // The response data.
     shared_ptr<MakeDoubleCallResponseBody::Data> data_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call succeeded.
+    // Indicates whether the API call is successful.
     shared_ptr<bool> success_ {};
   };
 

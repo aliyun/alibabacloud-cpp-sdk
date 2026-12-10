@@ -48,8 +48,12 @@ namespace Models
 
 
   protected:
+    // Instance ID of the Artificial Intelligence Cloud Call Service (AICCS) instance. You can obtain instance ID from the AICCS console.
+    // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
+    // The ID of the outbound call task.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> outboundTaskId_ {};
   };

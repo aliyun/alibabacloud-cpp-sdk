@@ -65,7 +65,7 @@ namespace Models
 
 
     protected:
-      // The number of agents successfully removed.
+      // The number of agents that are successfully removed.
       shared_ptr<int32_t> successCount_ {};
     };
 
@@ -109,16 +109,16 @@ namespace Models
 
 
   protected:
-    // The status code. A value of "Success" indicates that the request succeeded.
+    // The status code. A value of Success indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // Returned data.
+    // The returned data.
     shared_ptr<RemoveAgentFromSkillGroupResponseBody::Data> data_ {};
-    // Description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API invocation succeeded. Valid values:
-    // - **true**: Succeeded.
+    // Indicates whether the API call is successful. Valid values:
+    // - **true**: Successful.
     // - **false**: Failed.
     shared_ptr<bool> success_ {};
   };

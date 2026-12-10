@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // External skill group ID.
+    // The external skill group ID.
     // 
     // This parameter is required.
     shared_ptr<string> outerGroupId_ {};
-    // External skill group type.
+    // The external skill group type.
     // 
     // This parameter is required.
     shared_ptr<string> outerGroupType_ {};

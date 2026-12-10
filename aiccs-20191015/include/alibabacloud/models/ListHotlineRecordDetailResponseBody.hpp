@@ -123,13 +123,13 @@ namespace Models
 
 
       protected:
-        // Hotline End Time.
+        // The end time of the hotline call.
         shared_ptr<int64_t> endTime_ {};
-        // OSS URL of the hotline call recording.
+        // The URL of the hotline call recording.
         shared_ptr<string> ossUrl_ {};
-        // Servicer Account.
+        // The customer service representative account.
         shared_ptr<string> servicerName_ {};
-        // Start Time of the hotline call.
+        // The start time of the hotline call.
         shared_ptr<int64_t> startTime_ {};
       };
 
@@ -173,15 +173,15 @@ namespace Models
 
 
     protected:
-      // Current page.
+      // The current page number.
       shared_ptr<int64_t> currentPage_ {};
-      // Query result data.
+      // The query result data.
       shared_ptr<vector<ResultData::Data>> data_ {};
-      // Page size.
+      // The number of entries per page.
       shared_ptr<int64_t> onePageSize_ {};
-      // Total number of pages.
+      // The total number of pages.
       shared_ptr<int64_t> totalPage_ {};
-      // Total number of records.
+      // The total number of records.
       shared_ptr<int64_t> totalResults_ {};
     };
 
@@ -232,17 +232,17 @@ namespace Models
 
 
   protected:
-    // Status code. A return value of 200 indicates that the request succeeded.
+    // The status code. A value of 200 indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // HTTP status code.
+    // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // Description of the status code.
+    // The status message.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Returned data.
+    // The returned data.
     shared_ptr<ListHotlineRecordDetailResponseBody::ResultData> resultData_ {};
-    // Indicates whether the API call succeeded.
+    // Indicates whether the API call is successful.
     shared_ptr<bool> success_ {};
   };
 

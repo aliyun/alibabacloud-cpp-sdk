@@ -114,10 +114,15 @@ namespace Models
 
 
   protected:
+    // The encryption method. Valid values:
+    // - 0: no encryption
+    // - 1: MD5
+    // - 2: SHA256
+    // - 3: SM3
     shared_ptr<int64_t> encryptionType_ {};
     // The extension number.
     shared_ptr<string> extension_ {};
-    // The external serial number. We recommend that you use a unique ID. The value cannot exceed 128 characters.
+    // The external serial number. Use a unique ID. The value cannot exceed 128 characters in length.
     shared_ptr<string> outId_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The called phone number.
@@ -130,9 +135,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> taskId_ {};
-    // The variable list in Map format.
-    // > Variable format for engine-based voice call tasks:
-    // > - {"startWordParam.VariableKey1":"VariableValue1","promptParam.VariableKey2":"VariableValue2","bizParam.VariableKey3":"VariableValue3"}
+    // The list of variables in map format.
+    // > Variable format for engine call tasks
+    // > - {"startWordParam.variableKey1":"variableValue1","promptParam.variableKey2":"variableValue2","bizParam.variableKey3":"variableValue3"}
     Darabonba::Json variables_ {};
   };
 

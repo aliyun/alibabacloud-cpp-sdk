@@ -66,15 +66,15 @@ namespace Models
 
 
   protected:
-    // Request status code. A return value of OK indicates that the request succeeded.
+    // The status code of the request. A value of OK indicates a successful request.
     shared_ptr<string> code_ {};
-    // Result of the command execution.  
-    // - **true**: The command executed successfully.  
-    // - **false**: The command failed to execute.
+    // The execution result of the command.
+    // - **true**: The command is executed successfully.
+    // - **false**: The command fails to be executed.
     shared_ptr<string> data_ {};
-    // Description of the status code.
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

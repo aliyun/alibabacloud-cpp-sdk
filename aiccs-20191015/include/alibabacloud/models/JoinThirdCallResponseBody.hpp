@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // Fault encoding
+    // The error code.
     shared_ptr<string> code_ {};
-    // Fault description
+    // The error description.
     shared_ptr<string> message_ {};
-    // Request ID, used to trail the cause of a fault
+    // The request ID used to trace the cause of the error.
     shared_ptr<string> requestId_ {};
-    // Whether the API call succeeded
+    // Indicates whether the API call is successful.
     shared_ptr<bool> success_ {};
   };
 

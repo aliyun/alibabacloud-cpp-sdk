@@ -416,7 +416,7 @@ namespace Models
 
 
   protected:
-    // The code of the application.
+    // The application code.
     // 
     // This parameter is required.
     shared_ptr<string> applicationCode_ {};
@@ -424,82 +424,80 @@ namespace Models
     shared_ptr<int64_t> applicationCps_ {};
     // The name of the model application.
     shared_ptr<string> applicationName_ {};
-    // Specifies whether to hang up when an intelligent answering service is detected.
+    // Specifies whether to hang up when an intelligent answering machine is detected.
     shared_ptr<bool> callAssistantHangup_ {};
-    // Specifies whether to enable call assistant recognition.
+    // The call assistant recognition.
     shared_ptr<bool> callAssistantRecognize_ {};
-    // Specifies whether to enable call-connected event push. This feature is disabled by default.
+    // Specifies whether call connected event push is enabled. Default value: disabled.
     shared_ptr<bool> callConnectedTriggerModel_ {};
-    // The enumeration of allowed key digits, specified as comma-separated text such as 1,2,3. A maximum of 20 values are supported.
+    // The allowed DTMF digits. Separate multiple digits with commas, such as 1,2,3. You can specify up to 20 digits.
     shared_ptr<string> dtmfAllowedDigits_ {};
-    // Specifies whether to enable automatic key value validation.
+    // Specifies whether automatic validation of DTMF digits is enabled.
     shared_ptr<bool> dtmfAutoValidateEnable_ {};
-    // The number of DTMF key digits. Valid values: 1 to 12.
+    // The number of DTMF digits. Valid values: 1 to 12.
     shared_ptr<int64_t> dtmfDigitCount_ {};
     // The DTMF input timeout period in seconds. Valid values: 1 to 10.
     shared_ptr<int64_t> dtmfInputTimeout_ {};
-    // The action to take when the input is out of range. Valid values:
-    // - RETURN_MODEL
-    // - AUTO_RETRY
+    // The action to take when the input is out of range. Valid values: RETURN_MODEL and AUTO_RETRY.
     shared_ptr<string> dtmfOutOfRangeAction_ {};
-    // The number of retry attempts (PlayTimes). Valid values: 1 to 3. This parameter takes effect only when DtmfOutOfRangeAction is set to AUTO_RETRY.
+    // The number of retries. Valid values: 1 to 3. This parameter takes effect only when DtmfOutOfRangeAction is set to AUTO_RETRY.
     shared_ptr<int64_t> dtmfRetryPlayTimes_ {};
-    // The custom retry prompt text. The maximum length is 50 characters. If this parameter is left empty, the default prompt "Invalid input. Enter again." is used.
+    // The custom retry prompt text. The text can be up to 50 characters in length. If this parameter is left empty, the default prompt "Invalid input. Please try again." is used.
     shared_ptr<string> dtmfRetryPromptText_ {};
-    // The maximum number of DTMF key sending attempts.
+    // The maximum number of times DTMF keys can be sent.
     shared_ptr<int64_t> dtmfSendMaxCount_ {};
-    // The timeout period for waiting for DTMF key sending.
+    // The timeout period for waiting to send DTMF keys.
     shared_ptr<int64_t> dtmfSendWaitTimeout_ {};
-    // The name of the scenario.
+    // The scenario name.
     shared_ptr<string> dyvmsSceneName_ {};
-    // Specifies whether to enable DTMF key collection. Default value: false.
+    // Specifies whether DTMF key collection is enabled. Default value: false.
     shared_ptr<bool> enableDtmfReceive_ {};
-    // Specifies whether to enable DTMF key sending.
+    // Specifies whether DTMF key sending is enabled.
     shared_ptr<bool> enableDtmfSend_ {};
-    // Specifies whether to enable Morse code configuration. This feature is disabled by default.
+    // Specifies whether to enable Morse code configuration. Default value: false.
     shared_ptr<bool> enableMorse_ {};
     // The interruption configuration.
     shared_ptr<string> interruptConfigShrink_ {};
-    // The code of the model.
+    // The model code.
     shared_ptr<string> modelCode_ {};
-    // The version of the model.
+    // The model version.
     shared_ptr<string> modelVersion_ {};
-    // Specifies whether the first mute event triggers the model.
+    // Specifies whether the first mute event invokes the model.
     shared_ptr<bool> muteActive_ {};
     // The mute duration.
     shared_ptr<int64_t> muteDuration_ {};
-    // The number of consecutive mute events before the system proactively hangs up.
+    // The number of consecutive mute events that trigger an active hang-up.
     shared_ptr<int64_t> muteHangupNum_ {};
     // The push mode for mute events.
     shared_ptr<string> mutePushMode_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The ASR recognition pause duration.
+    // The pause duration for automatic speech recognition (ASR).
     shared_ptr<int64_t> pauseTime_ {};
     // The prompt.
     shared_ptr<string> prompt_ {};
-    // The ID of the qualification.
+    // The qualification ID.
     shared_ptr<int64_t> qualificationId_ {};
-    // The name of the qualification.
+    // The qualification name.
     shared_ptr<string> qualificationName_ {};
-    // The URL of the recording audio file.
+    // The URL of the recorded audio file.
     shared_ptr<string> recordingFile_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The maximum call duration.
     shared_ptr<int64_t> sessionTimeout_ {};
-    // The source. Fixed value: USER.
+    // The source. Set the value to USER.
     shared_ptr<string> source_ {};
-    // The content of the speech script.
+    // The speech content.
     shared_ptr<string> speechContent_ {};
-    // The ID of the speech script.
+    // The speech ID.
     shared_ptr<int64_t> speechId_ {};
-    // The opening statement.
+    // The greeting.
     shared_ptr<string> startWord_ {};
-    // The type of the opening statement.
+    // The greeting type.
     shared_ptr<int64_t> startWordType_ {};
     // The text-to-speech (TTS) configuration, including voice, volume, and speed.
     shared_ptr<string> ttsConfigShrink_ {};
-    // The usage description.
+    // The purpose.
     shared_ptr<string> usageDesc_ {};
   };
 

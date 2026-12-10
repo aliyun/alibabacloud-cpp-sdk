@@ -93,13 +93,13 @@ namespace Models
 
 
     protected:
-      // Current page number.
+      // The current page number.
       shared_ptr<int32_t> pageNum_ {};
-      // Page size.
+      // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
-      // Information is a JSON string of type List<Map>.
+      // The data rows, which is a JSON string of the List<Map> type.
       shared_ptr<string> rows_ {};
-      // Total number of records.
+      // The total number of records.
       shared_ptr<int32_t> totalNum_ {};
     };
 
@@ -143,16 +143,16 @@ namespace Models
 
 
   protected:
-    // Status code. A return value of 200 indicates that the request succeeded.
+    // The status code. A value of 200 indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // Data list.
+    // The data list.
     shared_ptr<GetAgentStatisticsResponseBody::Data> data_ {};
-    // Description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API was invoked successfully. Valid values:  
-    // - **true**: Succeeded.  
+    // Indicates whether the call is successful. Valid values:
+    // - **true**: Successful.
     // - **false**: Failed.
     shared_ptr<string> success_ {};
   };
