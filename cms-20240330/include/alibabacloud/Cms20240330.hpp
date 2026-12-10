@@ -227,6 +227,40 @@ namespace Cms20240330
       Models::CreateBizTraceResponse createBizTrace(const Models::CreateBizTraceRequest &request);
 
       /**
+       * @summary Creates a conversation.
+       *
+       * @description Initiates a conversation.
+       *
+       * @param request CreateChatRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateChatResponse
+       */
+      FutureGenerator<Models::CreateChatResponse> createChatWithSSE(const Models::CreateChatRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a conversation.
+       *
+       * @description Initiates a conversation.
+       *
+       * @param request CreateChatRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateChatResponse
+       */
+      Models::CreateChatResponse createChatWithOptions(const Models::CreateChatRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a conversation.
+       *
+       * @description Initiates a conversation.
+       *
+       * @param request CreateChatRequest
+       * @return CreateChatResponse
+       */
+      Models::CreateChatResponse createChat(const Models::CreateChatRequest &request);
+
+      /**
        * @summary Creates a cloud resource center.
        *
        * @param headers map
@@ -439,6 +473,28 @@ namespace Cms20240330
        * @return CreateMaintainWindowResponse
        */
       Models::CreateMaintainWindowResponse createMaintainWindow(const Models::CreateMaintainWindowRequest &request);
+
+      /**
+       * @summary Creates a managed OpenTelemetry Collector in a specified workspace, and configures the runtime version, native YAML, customer VPC private endpoint, and optional self-monitoring delivery.
+       *
+       * @description Creates a managed OpenTelemetry Collector in a specified workspace, and configures the runtime version, native YAML, customer VPC private endpoint, and optional self-monitoring delivery.
+       *
+       * @param request CreateManagedCollectorRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateManagedCollectorResponse
+       */
+      Models::CreateManagedCollectorResponse createManagedCollectorWithOptions(const string &workspace, const Models::CreateManagedCollectorRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a managed OpenTelemetry Collector in a specified workspace, and configures the runtime version, native YAML, customer VPC private endpoint, and optional self-monitoring delivery.
+       *
+       * @description Creates a managed OpenTelemetry Collector in a specified workspace, and configures the runtime version, native YAML, customer VPC private endpoint, and optional self-monitoring delivery.
+       *
+       * @param request CreateManagedCollectorRequest
+       * @return CreateManagedCollectorResponse
+       */
+      Models::CreateManagedCollectorResponse createManagedCollector(const string &workspace, const Models::CreateManagedCollectorRequest &request);
 
       /**
        * @summary Creates a memory store.
@@ -787,6 +843,28 @@ namespace Cms20240330
       Models::DeleteAlertActionsResponse deleteAlertActions(const Models::DeleteAlertActionsRequest &request);
 
       /**
+       * @summary Deletes an integration.
+       *
+       * @description Deletes an integration based on the specified integration ID.
+       *
+       * @param request DeleteAlertEventIntegrationPolicyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteAlertEventIntegrationPolicyResponse
+       */
+      Models::DeleteAlertEventIntegrationPolicyResponse deleteAlertEventIntegrationPolicyWithOptions(const string &alertEventIntegrationPolicyId, const Models::DeleteAlertEventIntegrationPolicyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes an integration.
+       *
+       * @description Deletes an integration based on the specified integration ID.
+       *
+       * @param request DeleteAlertEventIntegrationPolicyRequest
+       * @return DeleteAlertEventIntegrationPolicyResponse
+       */
+      Models::DeleteAlertEventIntegrationPolicyResponse deleteAlertEventIntegrationPolicy(const string &alertEventIntegrationPolicyId, const Models::DeleteAlertEventIntegrationPolicyRequest &request);
+
+      /**
        * @summary Deletes notification templates.
        *
        * @param tmpReq DeleteAlertNotifyTemplatesRequest
@@ -1119,6 +1197,28 @@ namespace Cms20240330
        * @return DeleteMaintainWindowResponse
        */
       Models::DeleteMaintainWindowResponse deleteMaintainWindow(const string &maintainWindowId, const Models::DeleteMaintainWindowRequest &request);
+
+      /**
+       * @summary Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.
+       *
+       * @description Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.
+       *
+       * @param request DeleteManagedCollectorRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteManagedCollectorResponse
+       */
+      Models::DeleteManagedCollectorResponse deleteManagedCollectorWithOptions(const string &workspace, const string &collectorId, const Models::DeleteManagedCollectorRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.
+       *
+       * @description Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.
+       *
+       * @param request DeleteManagedCollectorRequest
+       * @return DeleteManagedCollectorResponse
+       */
+      Models::DeleteManagedCollectorResponse deleteManagedCollector(const string &workspace, const string &collectorId, const Models::DeleteManagedCollectorRequest &request);
 
       /**
        * @summary Deletes memories by filter attributes. At least one filter attribute must be specified. If no filter attributes are specified, a validation error is returned.
@@ -1997,6 +2097,28 @@ namespace Cms20240330
       Models::GetDeliveryTaskResponse getDeliveryTask(const string &taskId, const Models::GetDeliveryTaskRequest &request);
 
       /**
+       * @summary Retrieves the details of a skill.
+       *
+       * @description Retrieves a skill.
+       *
+       * @param request GetDigitalEmployeeSkillRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetDigitalEmployeeSkillResponse
+       */
+      Models::GetDigitalEmployeeSkillResponse getDigitalEmployeeSkillWithOptions(const string &name, const string &skillName, const Models::GetDigitalEmployeeSkillRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the details of a skill.
+       *
+       * @description Retrieves a skill.
+       *
+       * @param request GetDigitalEmployeeSkillRequest
+       * @return GetDigitalEmployeeSkillResponse
+       */
+      Models::GetDigitalEmployeeSkillResponse getDigitalEmployeeSkill(const string &name, const string &skillName, const Models::GetDigitalEmployeeSkillRequest &request);
+
+      /**
        * @summary Retrieves the profile of an entity.
        *
        * @description Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.
@@ -2099,6 +2221,28 @@ namespace Cms20240330
       Models::GetEntityStoreDataResponse getEntityStoreData(const string &workspace, const Models::GetEntityStoreDataRequest &request);
 
       /**
+       * @summary Retrieves the details of an incident.
+       *
+       * @description Retrieves the details of a specified incident.
+       *
+       * @param request GetIncidentRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetIncidentResponse
+       */
+      Models::GetIncidentResponse getIncidentWithOptions(const string &uuid, const Models::GetIncidentRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the details of an incident.
+       *
+       * @description Retrieves the details of a specified incident.
+       *
+       * @param request GetIncidentRequest
+       * @return GetIncidentResponse
+       */
+      Models::GetIncidentResponse getIncident(const string &uuid, const Models::GetIncidentRequest &request);
+
+      /**
        * @summary Queries Access Center policy information.
        *
        * @param request GetIntegrationPolicyRequest
@@ -2159,6 +2303,28 @@ namespace Cms20240330
        * @return GetMaintainWindowResponse
        */
       Models::GetMaintainWindowResponse getMaintainWindow(const string &maintainWindowId, const Models::GetMaintainWindowRequest &request);
+
+      /**
+       * @summary Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.
+       *
+       * @description Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.
+       *
+       * @param request GetManagedCollectorRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetManagedCollectorResponse
+       */
+      Models::GetManagedCollectorResponse getManagedCollectorWithOptions(const string &workspace, const string &collectorId, const Models::GetManagedCollectorRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.
+       *
+       * @description Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.
+       *
+       * @param request GetManagedCollectorRequest
+       * @return GetManagedCollectorResponse
+       */
+      Models::GetManagedCollectorResponse getManagedCollector(const string &workspace, const string &collectorId, const Models::GetManagedCollectorRequest &request);
 
       /**
        * @summary Retrieves all memories.
@@ -2517,6 +2683,28 @@ namespace Cms20240330
       Models::GetSubscriptionResponse getSubscription(const string &subscriptionId, const Models::GetSubscriptionRequest &request);
 
       /**
+       * @summary Retrieves session data.
+       *
+       * @description Retrieves session data.
+       *
+       * @param request GetThreadDataRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetThreadDataResponse
+       */
+      Models::GetThreadDataResponse getThreadDataWithOptions(const string &name, const string &threadId, const Models::GetThreadDataRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves session data.
+       *
+       * @description Retrieves session data.
+       *
+       * @param request GetThreadDataRequest
+       * @return GetThreadDataResponse
+       */
+      Models::GetThreadDataResponse getThreadData(const string &name, const string &threadId, const Models::GetThreadDataRequest &request);
+
+      /**
        * @summary Retrieves Umodel configuration information.
        *
        * @description Retrieves Umodel configuration information.
@@ -2675,6 +2863,28 @@ namespace Cms20240330
        * @return ListAlertActionsResponse
        */
       Models::ListAlertActionsResponse listAlertActions(const Models::ListAlertActionsRequest &request);
+
+      /**
+       * @summary Lists integrations.
+       *
+       * @description Queries a list of integrations.
+       *
+       * @param request ListAlertEventIntegrationPoliciesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListAlertEventIntegrationPoliciesResponse
+       */
+      Models::ListAlertEventIntegrationPoliciesResponse listAlertEventIntegrationPoliciesWithOptions(const Models::ListAlertEventIntegrationPoliciesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Lists integrations.
+       *
+       * @description Queries a list of integrations.
+       *
+       * @param request ListAlertEventIntegrationPoliciesRequest
+       * @return ListAlertEventIntegrationPoliciesResponse
+       */
+      Models::ListAlertEventIntegrationPoliciesResponse listAlertEventIntegrationPolicies(const Models::ListAlertEventIntegrationPoliciesRequest &request);
 
       /**
        * @summary Performs a paged query by paging to retrieve the monitoring alert history records in CloudMonitor 2.0.
@@ -2921,6 +3131,86 @@ namespace Cms20240330
       Models::ListDeliveryTasksResponse listDeliveryTasks(const Models::ListDeliveryTasksRequest &request);
 
       /**
+       * @summary Lists skills.
+       *
+       * @description Lists skills.
+       *
+       * @param request ListDigitalEmployeeSkillsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListDigitalEmployeeSkillsResponse
+       */
+      Models::ListDigitalEmployeeSkillsResponse listDigitalEmployeeSkillsWithOptions(const string &name, const Models::ListDigitalEmployeeSkillsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Lists skills.
+       *
+       * @description Lists skills.
+       *
+       * @param request ListDigitalEmployeeSkillsRequest
+       * @return ListDigitalEmployeeSkillsResponse
+       */
+      Models::ListDigitalEmployeeSkillsResponse listDigitalEmployeeSkills(const string &name, const Models::ListDigitalEmployeeSkillsRequest &request);
+
+      /**
+       * @summary Queries the list of event tag cache keys.
+       *
+       * @param request ListEventLabelCacheKeysRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListEventLabelCacheKeysResponse
+       */
+      Models::ListEventLabelCacheKeysResponse listEventLabelCacheKeysWithOptions(const Models::ListEventLabelCacheKeysRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the list of event tag cache keys.
+       *
+       * @param request ListEventLabelCacheKeysRequest
+       * @return ListEventLabelCacheKeysResponse
+       */
+      Models::ListEventLabelCacheKeysResponse listEventLabelCacheKeys(const Models::ListEventLabelCacheKeysRequest &request);
+
+      /**
+       * @summary Queries the list of cached event tag values.
+       *
+       * @param request ListEventLabelCacheValuesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListEventLabelCacheValuesResponse
+       */
+      Models::ListEventLabelCacheValuesResponse listEventLabelCacheValuesWithOptions(const Models::ListEventLabelCacheValuesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the list of cached event tag values.
+       *
+       * @param request ListEventLabelCacheValuesRequest
+       * @return ListEventLabelCacheValuesResponse
+       */
+      Models::ListEventLabelCacheValuesResponse listEventLabelCacheValues(const Models::ListEventLabelCacheValuesRequest &request);
+
+      /**
+       * @summary Queries the incident list.
+       *
+       * @description Queries the incident list.
+       *
+       * @param request ListIncidentsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListIncidentsResponse
+       */
+      Models::ListIncidentsResponse listIncidentsWithOptions(const Models::ListIncidentsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the incident list.
+       *
+       * @description Queries the incident list.
+       *
+       * @param request ListIncidentsRequest
+       * @return ListIncidentsResponse
+       */
+      Models::ListIncidentsResponse listIncidents(const Models::ListIncidentsRequest &request);
+
+      /**
        * @summary Queries the list of integration center policies.
        *
        * @description Queries the list of integrations.
@@ -3107,6 +3397,50 @@ namespace Cms20240330
        * @return ListMaintainWindowsResponse
        */
       Models::ListMaintainWindowsResponse listMaintainWindows(const Models::ListMaintainWindowsRequest &request);
+
+      /**
+       * @summary Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.
+       *
+       * @description Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.
+       *
+       * @param request ListManagedCollectorRuntimeVersionsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListManagedCollectorRuntimeVersionsResponse
+       */
+      Models::ListManagedCollectorRuntimeVersionsResponse listManagedCollectorRuntimeVersionsWithOptions(const string &workspace, const Models::ListManagedCollectorRuntimeVersionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.
+       *
+       * @description Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.
+       *
+       * @param request ListManagedCollectorRuntimeVersionsRequest
+       * @return ListManagedCollectorRuntimeVersionsResponse
+       */
+      Models::ListManagedCollectorRuntimeVersionsResponse listManagedCollectorRuntimeVersions(const string &workspace, const Models::ListManagedCollectorRuntimeVersionsRequest &request);
+
+      /**
+       * @summary Performs a paging query of managed Collector instances in a specified workspace, and supports filtering by name, VPC, and status.
+       *
+       * @description Performs a paging query of managed Collector instances in a specified workspace. Supports filtering by name, VPC, and status.
+       *
+       * @param request ListManagedCollectorsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListManagedCollectorsResponse
+       */
+      Models::ListManagedCollectorsResponse listManagedCollectorsWithOptions(const string &workspace, const Models::ListManagedCollectorsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs a paging query of managed Collector instances in a specified workspace, and supports filtering by name, VPC, and status.
+       *
+       * @description Performs a paging query of managed Collector instances in a specified workspace. Supports filtering by name, VPC, and status.
+       *
+       * @param request ListManagedCollectorsRequest
+       * @return ListManagedCollectorsResponse
+       */
+      Models::ListManagedCollectorsResponse listManagedCollectors(const string &workspace, const Models::ListManagedCollectorsRequest &request);
 
       /**
        * @summary Queries the list of memory stores.
@@ -3397,6 +3731,24 @@ namespace Cms20240330
       Models::ListTagResourcesResponse listTagResources(const Models::ListTagResourcesRequest &request);
 
       /**
+       * @summary Queries event transformers.
+       *
+       * @param request ListTransformersRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListTransformersResponse
+       */
+      Models::ListTransformersResponse listTransformersWithOptions(const Models::ListTransformersRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries event transformers.
+       *
+       * @param request ListTransformersRequest
+       * @return ListTransformersResponse
+       */
+      Models::ListTransformersResponse listTransformers(const Models::ListTransformersRequest &request);
+
+      /**
        * @summary Queries the delivery history of alert notifications in a specified workspace by using paging. You can filter the results by notification channel, alert severity, subscription, alert rule, recipient, delivery result, and time range.
        *
        * @param request ListUserNotifyHistoriesRequest
@@ -3595,6 +3947,24 @@ namespace Cms20240330
        * @return ReflectEntityPortraitResponse
        */
       Models::ReflectEntityPortraitResponse reflectEntityPortrait(const string &workspace, const string &entityType, const string &entityId, const Models::ReflectEntityPortraitRequest &request);
+
+      /**
+       * @summary Renders CloudMonitor 2.0 alert metrics.
+       *
+       * @param tmpReq RenderAlertMetricRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return RenderAlertMetricResponse
+       */
+      Models::RenderAlertMetricResponse renderAlertMetricWithOptions(const string &alertMetricId, const Models::RenderAlertMetricRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Renders CloudMonitor 2.0 alert metrics.
+       *
+       * @param request RenderAlertMetricRequest
+       * @return RenderAlertMetricResponse
+       */
+      Models::RenderAlertMetricResponse renderAlertMetric(const string &alertMetricId, const Models::RenderAlertMetricRequest &request);
 
       /**
        * @summary Resends the activation link.
@@ -4013,6 +4383,28 @@ namespace Cms20240330
        * @return UpdateMaintainWindowResponse
        */
       Models::UpdateMaintainWindowResponse updateMaintainWindow(const string &maintainWindowId, const Models::UpdateMaintainWindowRequest &request);
+
+      /**
+       * @summary 修改托管 Collector 实例
+       *
+       * @description 修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。
+       *
+       * @param request UpdateManagedCollectorRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateManagedCollectorResponse
+       */
+      Models::UpdateManagedCollectorResponse updateManagedCollectorWithOptions(const string &workspace, const string &collectorId, const Models::UpdateManagedCollectorRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 修改托管 Collector 实例
+       *
+       * @description 修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。
+       *
+       * @param request UpdateManagedCollectorRequest
+       * @return UpdateManagedCollectorResponse
+       */
+      Models::UpdateManagedCollectorResponse updateManagedCollector(const string &workspace, const string &collectorId, const Models::UpdateManagedCollectorRequest &request);
 
       /**
        * @summary Updates a memory.

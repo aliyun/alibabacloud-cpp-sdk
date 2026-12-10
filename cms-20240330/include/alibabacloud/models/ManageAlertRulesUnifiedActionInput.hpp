@@ -126,9 +126,9 @@ namespace Models
 
 
     protected:
-      // The drill end time, in Unix milliseconds. Must be later than the start time, and the span from the start time cannot exceed 1 hour.
+      // The end time of the drill, specified as a UNIX timestamp in milliseconds. The end time must be later than the start time, and the duration between the start time and the end time cannot exceed 1 hour.
       shared_ptr<int64_t> endTime_ {};
-      // The drill start time, in Unix milliseconds.
+      // The start time of the drill, specified as a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> startTime_ {};
     };
 
@@ -350,47 +350,47 @@ namespace Models
     shared_ptr<map<string, string>> annotations_ {};
     // The ARMS integration configuration.
     shared_ptr<ArmsIntegrationConfig> armsIntegrationConfig_ {};
-    // The business source (optional). Examples include managed_service_for_prometheus, umodel, application_insights, cloud_monitoring, and sls. Pass as needed for CREATE, UPDATE, and PATCH.
+    // The business source. This parameter is optional. Valid values include managed_service_for_prometheus, umodel, application_insights, cloud_monitoring, and sls. Specify this parameter as needed for CREATE, UPDATE, and PATCH operations.
     shared_ptr<string> bizSource_ {};
-    // The condition aggregation configuration.
+    // The aggregated condition configuration.
     shared_ptr<ConditionConfigUnified> conditionConfig_ {};
     // The content template.
     shared_ptr<string> contentTemplate_ {};
-    // The data source aggregation configuration.
+    // The aggregated data source configuration.
     shared_ptr<DatasourceConfigUnified> datasourceConfig_ {};
     // The display name.
     shared_ptr<string> displayName_ {};
-    // The alert drill time, in Unix milliseconds. Required by the backend when drillMode is ONE_SHOT. It cannot be later than the current time or earlier than 90 days ago.
+    // The alert drill time, specified as a UNIX timestamp in milliseconds. This parameter is required by the backend when drillMode is set to ONE_SHOT. The time cannot be later than the current time and cannot be more than 90 days before the current time.
     shared_ptr<int64_t> drillEvalTime_ {};
-    // The alert drill mode. Required by the backend when action is DRILL_ALERT. ONE_SHOT specifies a single time point to simulate a complete lifecycle (three events: OCCURRED, PERSISTENT, and RECOVERED). TIME_TRAVEL specifies a time period to simulate round by round according to the rule scheduling interval (OCCURRED, PERSISTENT, ..., RECOVERED).
+    // The alert drill mode. This parameter is required by the backend when action is set to DRILL_ALERT. Valid values: ONE_SHOT: specifies a single point in time to simulate a complete lifecycle, generating three events: OCCURRED, PERSISTENT, and RECOVERED. TIME_TRAVEL: specifies a time range to simulate the lifecycle in multiple rounds based on the rule scheduling interval, generating events from OCCURRED to PERSISTENT and finally RECOVERED.
     shared_ptr<string> drillMode_ {};
-    // The alert drill time range, in Unix milliseconds. Required by the backend when drillMode is TIME_TRAVEL. The endTime must be later than the startTime and cannot be later than the current time. The span between endTime and startTime cannot exceed 1 hour (the backend returns 400 if exceeded). Simulates round by round according to the rule scheduling interval, with a maximum of 500 rounds (the backend returns 400 if exceeded).
+    // The time range for the alert drill, specified as UNIX timestamps in milliseconds. This parameter is required by the backend when drillMode is set to TIME_TRAVEL. The endTime must be later than the startTime and cannot be later than the current time. The duration between endTime and startTime cannot exceed 1 hour. Otherwise, the backend returns a 400 error. The drill is simulated in multiple rounds based on the rule scheduling interval, with a maximum of 500 rounds. If the number of rounds exceeds 500, the backend returns a 400 error.
     shared_ptr<ManageAlertRulesUnifiedActionInput::DrillTimeRange> drillTimeRange_ {};
     // Specifies whether the rule is enabled.
     shared_ptr<bool> enabled_ {};
     // The labels.
     shared_ptr<map<string, string>> labels_ {};
-    // The notification aggregation configuration.
+    // The aggregated notification configuration.
     shared_ptr<NotifyConfigUnified> notifyConfig_ {};
-    // The observable resource configuration.
+    // The observability resource configuration.
     shared_ptr<ObserveResourceConfig> observeResourceConfig_ {};
-    // **[Deprecated]** The monitored object instance ID. Use observeResourceConfig.resources for new integrations. Retained only for compatibility with legacy SDKs.
+    // **[Deprecated]** The ID of the monitored object instance. For new integrations, use observeResourceConfig.resources instead. This parameter is retained only for compatibility with legacy SDKs.
     shared_ptr<string> observeResourceInstanceId_ {};
-    // **[Deprecated]** The monitored object resource type. Use observeResourceConfig.entityType for new integrations. Retained only for compatibility with legacy SDKs.
+    // **[Deprecated]** The resource type of the monitored object. For new integrations, use observeResourceConfig.entityType instead. This parameter is retained only for compatibility with legacy SDKs.
     shared_ptr<string> observeResourceType_ {};
-    // The query aggregation configuration.
+    // The aggregated query configuration.
     shared_ptr<QueryConfigUnified> queryConfig_ {};
-    // The root cause analysis (RCA) configuration (optional). Pass as needed for CREATE, UPDATE, and PATCH.
+    // The root cause analysis (RCA) configuration. This parameter is optional. Specify this parameter as needed for CREATE, UPDATE, and PATCH operations.
     shared_ptr<AlertRuleRcaConfig> rcaConfig_ {};
-    // The region ID. Aligned with V1 AlertRule.regionId. The gateway callerRegionId is used if not provided.
+    // The region ID. This parameter aligns with V1 AlertRule.regionId. If this parameter is not provided, the callerRegionId of the gateway is used.
     shared_ptr<string> regionId_ {};
-    // The scheduling aggregation configuration.
+    // The aggregated schedule configuration.
     shared_ptr<ScheduleConfigUnified> scheduleConfig_ {};
-    // The rule UUID. Required for UPDATE and PATCH.
+    // The UUID of the rule. This parameter is required for UPDATE and PATCH operations.
     shared_ptr<string> uuid_ {};
-    // The list of rule UUIDs to be deleted (BATCH_DELETE).
+    // The list of UUIDs of the rules to be deleted. This parameter is used for the BATCH_DELETE operation.
     shared_ptr<vector<string>> uuidList_ {};
-    // The workspace (for CREATE, UPDATE, and other actions).
+    // The workspace. This parameter is used for operations such as CREATE and UPDATE.
     shared_ptr<string> workspace_ {};
   };
 
