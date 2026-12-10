@@ -156,7 +156,7 @@ namespace Models
 
 
     protected:
-      // The time when the ECS instance was added to the warm pool, accurate to seconds. The time is in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
+      // The time when the ECS instance was added to the warm pool. The time is accurate to seconds and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> createdTime_ {};
       // The ID of the ECS instance.
       shared_ptr<string> instanceId_ {};
@@ -166,17 +166,17 @@ namespace Models
       shared_ptr<string> launchTemplateVersion_ {};
       // The lifecycle state of the ECS instance in the warm pool. Valid values:
       // 
-      // - Pending: Joining. The ECS instance is being added to the warm pool.
+      // - Pending: The ECS instance is being added to the warm pool.
       // 
-      // - Pending:Wait: Joining suspended. If a lifecycle hook applicable to warm pool scale-out activities is created in the scaling group, the ECS instance is suspended when added to the warm pool and waits for the hook timeout period to end.
+      // - Pending:Wait: The addition is suspended. If a lifecycle hook applicable to warm pool scale-out activities is created in the scaling group, the ECS instance is suspended when being added to the warm pool and waits for the hook timeout period to end.
       // 
-      // - Removing: Removing. The ECS instance is being removed from the warm pool during a scale-in.
+      // - Removing: The ECS instance is being removed from the warm pool during scale-in.
       // 
-      // - Removing:Wait: Removing suspended. If a lifecycle hook applicable to warm pool scale-in activities is created in the scaling group, the ECS instance is suspended when removed from the warm pool and waits for the hook timeout period to end.
+      // - Removing:Wait: The removal is suspended. If a lifecycle hook applicable to warm pool scale-in activities is created in the scaling group, the ECS instance is suspended when being removed from the warm pool and waits for the hook timeout period to end.
       // 
-      // - Running: Running. The ECS instance is successfully added to the warm pool and is in the running state.
+      // - Running: The ECS instance is successfully added to the warm pool and is in the running state.
       // 
-      // - Stopped: Economical mode. The ECS instance is successfully added to the warm pool and is in the stopped state.
+      // - Stopped: The ECS instance is successfully added to the warm pool and is in the stopped state with economical mode enabled.
       shared_ptr<string> lifecycleState_ {};
       // The private IP address of the instance.
       shared_ptr<string> privateIpAddress_ {};
@@ -186,9 +186,9 @@ namespace Models
       shared_ptr<string> scalingConfigurationId_ {};
       // The ID of the scaling group.
       shared_ptr<string> scalingGroupId_ {};
-      // The instance identity in the scaling group, which has a one-to-one correspondence with the ECS instance ID.
+      // The instance identity in the scaling group, which corresponds one-to-one with the ECS instance ID.
       shared_ptr<string> scalingInstanceId_ {};
-      // The zone ID of the ECS instance.
+      // The ID of the zone to which the ECS instance belongs.
       shared_ptr<string> zoneId_ {};
     };
 

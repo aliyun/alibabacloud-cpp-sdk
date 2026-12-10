@@ -128,11 +128,11 @@ namespace Models
   protected:
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The page number of the scaling configuration list. The starting value is 1.
+    // The page number of the scaling configuration list. Pages start from 1.
     // 
     // Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page set in the paging Settings for a paged query. Maximum value: 50.
+    // The paging Settings for the number of entries per page in a paged query. Maximum value: 50.
     // 
     // Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
@@ -142,13 +142,13 @@ namespace Models
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The ID of the scaling configuration to be queried.
+    // The IDs of the scaling configurations that you want to query.
     // 
-    // The query results include both active and inactive scaling configurations. The response parameter LifecycleState identifies the state.
+    // The query results include both active and inactive scaling configurations, which are identified by the `LifecycleState` response parameter.
     shared_ptr<vector<string>> scalingConfigurationIds_ {};
-    // The name of the scaling configuration to be queried.
+    // The names of the scaling configurations that you want to query.
     // 
-    // The query results ignore invalid scaling configuration names and do not return an error.
+    // Invalid scaling configuration names are ignored in the query results, and no error is returned.
     shared_ptr<vector<string>> scalingConfigurationNames_ {};
     // The ID of the scaling group. You can query all scaling configurations in the scaling group.
     shared_ptr<string> scalingGroupId_ {};

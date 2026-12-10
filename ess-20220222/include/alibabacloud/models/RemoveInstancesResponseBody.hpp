@@ -81,11 +81,11 @@ namespace Models
 
 
     protected:
-      // The code of the reason why the instance is ignored.
+      // The code for the reason why the instance was ignored.
       shared_ptr<string> code_ {};
       // The instance ID of the ignored instance.
       shared_ptr<string> instanceId_ {};
-      // The description of the reason why the instance is ignored.
+      // The description of the reason why the instance was ignored.
       shared_ptr<string> message_ {};
     };
 
@@ -115,7 +115,7 @@ namespace Models
 
 
   protected:
-    // The list of ignored invalid instance information in the request.
+    // The list of information about the ignored invalid instances in the request.
     shared_ptr<vector<RemoveInstancesResponseBody::IgnoredInstances>> ignoredInstances_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
