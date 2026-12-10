@@ -79,11 +79,11 @@ namespace Models
     shared_ptr<int64_t> pageNumber_ {};
     // The maximum number of tables to return per page. Default value: 10. The value must be greater than 0. If the value exceeds 50, it is processed as 50.
     shared_ptr<int64_t> pageSize_ {};
-    // The region ID. If you do not specify this parameter, the region of the current request is used by default.
+    // The region ID. If not specified, the region of the current request is used by default.
     shared_ptr<string> region_ {};
-    // The schema name for exact filtering. If this parameter is omitted or left empty, tables are not filtered by schema.
+    // The exact schema name used for filtering. If this parameter is omitted or left empty, tables are not filtered by schema.
     shared_ptr<string> schemaName_ {};
-    // The table name for exact filtering. If this parameter is omitted or left empty, tables are not filtered by table name.
+    // The exact table name used for filtering. If this parameter is omitted or left empty, tables are not filtered by table name.
     shared_ptr<string> tableName_ {};
   };
 

@@ -109,15 +109,15 @@ namespace Models
 
 
   protected:
-    // The information about the real-time diagnostic task.
+    // The real-time diagnostic task information.
     shared_ptr<TriggerSQLJobDiagnosisResponseBody::Data> data_ {};
     // The error code. This parameter is empty if the request is successful.
     shared_ptr<string> errorCode_ {};
     // The error message. This parameter is empty if the request is successful.
     shared_ptr<string> errorMsg_ {};
-    // The status code in the response body. This parameter is empty if the request is successful.
+    // The status code in the response body. This parameter is empty if the query is successful.
     shared_ptr<int32_t> httpCode_ {};
-    // The unique ID of the request, which can be used for troubleshooting.
+    // The unique identifier of the request, which can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

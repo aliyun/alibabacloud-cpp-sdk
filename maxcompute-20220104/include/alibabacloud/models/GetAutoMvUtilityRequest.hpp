@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> from_ {};
-    // The end date of the statistical period in yyyyMMdd format. This date is inclusive and must not be earlier than from.
+    // The end date of the statistical period in yyyyMMdd format. This date is inclusive and must not be earlier than the value of from.
     // 
     // This parameter is required.
     shared_ptr<string> to_ {};

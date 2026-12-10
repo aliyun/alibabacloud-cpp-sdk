@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The region ID used when querying the compute quota of the project. If omitted, the region of the current request is used.
+    // The region ID used when querying the compute quotas of the project. If omitted, the region of the current request is used.
     shared_ptr<string> region_ {};
   };
 

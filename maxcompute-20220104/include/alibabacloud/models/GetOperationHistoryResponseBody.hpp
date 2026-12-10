@@ -85,7 +85,7 @@ namespace Models
     shared_ptr<string> errorMsg_ {};
     // The status code in the response body. This field is empty when the query is successful.
     shared_ptr<int32_t> httpCode_ {};
-    // The unique identifier of the request. You can use it to troubleshoot issues.
+    // The unique identifier of the request, which can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

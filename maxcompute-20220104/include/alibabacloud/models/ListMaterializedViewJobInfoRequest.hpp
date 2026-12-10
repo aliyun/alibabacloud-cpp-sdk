@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The start date for job statistics, inclusive. If omitted, the query starts from 5 days before the current date. The format is yyyyMMdd.
+    // The start date for job statistics, including the current day. If this parameter is omitted, the query starts from 5 days before the current date. The format is yyyyMMdd.
     shared_ptr<string> from_ {};
     // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int64_t> pageNumber_ {};

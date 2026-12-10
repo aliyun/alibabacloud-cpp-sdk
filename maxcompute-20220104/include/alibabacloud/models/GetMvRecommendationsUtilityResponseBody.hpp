@@ -185,29 +185,29 @@ namespace Models
 
 
     protected:
-      // The proportion of the compute volume of jobs that may benefit. Valid values: 0 to 1.
+      // The proportion of the compute volume of potentially benefiting jobs. Valid values: 0 to 1.
       shared_ptr<double> calculationRate_ {};
-      // The proportion of CU hours consumed by jobs that may benefit. Valid values: 0 to 1.
+      // The proportion of CU hours consumed by potentially benefiting jobs. Valid values: 0 to 1.
       shared_ptr<double> costCuRate_ {};
       // The estimated compute volume required to create all recommended materialized views. For the unit, see cseTotalCalculationUnit.
       shared_ptr<double> cseTotalCalculation_ {};
-      // The conversion unit for the estimated compute volume required to create all recommended views.
+      // The unit of the estimated compute volume for creating all recommended views.
       shared_ptr<string> cseTotalCalculationUnit_ {};
       // The date of the recommendation statistics, in the yyyyMMdd format.
       shared_ptr<string> ds_ {};
-      // The compute volume of jobs that may benefit. For the unit, see effectedCalculationUnit.
+      // The compute volume of potentially benefiting jobs. For the unit, see effectedCalculationUnit.
       shared_ptr<double> effectedCalculation_ {};
-      // The conversion unit for the compute volume of jobs that may benefit.
+      // The unit of the compute volume for potentially benefiting jobs.
       shared_ptr<string> effectedCalculationUnit_ {};
-      // The compute resource usage consumed by jobs that may benefit, in CU hours.
+      // The compute resource usage consumed by potentially benefiting jobs, in CU hours.
       shared_ptr<double> effectedCostCu_ {};
       // The number of job instances that may benefit from materialized view recommendations.
       shared_ptr<int64_t> effectedInstanceCount_ {};
-      // **[Deprecated]** Do not rely on this field. This field is not populated for tenant-level aggregation.
+      // **[Deprecated]** Do not rely on this field. This field is not populated for tenant-level summaries.
       shared_ptr<string> projectName_ {};
       // The compute volume of jobs within the statistical scope. For the unit, see totalCalculationUnit.
       shared_ptr<double> totalCalculation_ {};
-      // The conversion unit for the total compute volume.
+      // The unit of the total compute volume.
       shared_ptr<string> totalCalculationUnit_ {};
       // The compute resource usage consumed by jobs, in CU hours.
       shared_ptr<double> totalCostCu_ {};
@@ -255,7 +255,7 @@ namespace Models
 
 
   protected:
-    // The statistics on jobs and compute volume for materialized view recommendations.
+    // The job and compute volume statistics for materialized view recommendations.
     shared_ptr<GetMvRecommendationsUtilityResponseBody::Data> data_ {};
     // The error code returned when the request fails.
     shared_ptr<string> errorCode_ {};
@@ -263,7 +263,7 @@ namespace Models
     shared_ptr<string> errorMsg_ {};
     // The HTTP status code of the request.
     shared_ptr<int32_t> httpCode_ {};
-    // The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
+    // The unique identifier of the API request. Provide this identifier when troubleshooting issues.
     shared_ptr<string> requestId_ {};
   };
 

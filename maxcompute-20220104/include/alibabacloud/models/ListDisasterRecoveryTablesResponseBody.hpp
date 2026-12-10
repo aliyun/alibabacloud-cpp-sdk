@@ -168,15 +168,15 @@ namespace Models
 
 
       protected:
-        // The key is the zone ID, and the value is the disaster recovery coverage percentage of the table. For partitioned tables, this value is calculated based on the proportion of partitions included in the statistics that meet the disaster recovery storage conditions. For non-partitioned tables, the value is 0 or 100. The same percentage is returned for the same table across all configured zones.
+        // The key is the zone ID, and the value is the disaster recovery coverage percentage of the table. For partitioned tables, this percentage is calculated based on the proportion of partitions included in the statistics that meet the disaster recovery storage conditions. For non-partitioned tables, the value is 0 or 100. The same table returns the same percentage across all configured zones.
         shared_ptr<map<string, float>> azStatus_ {};
-        // The logical data size of the table, in bytes. For partitioned tables, this value is the sum of the data sizes of the partitions included in the statistics.
+        // The logical data size of the table, in bytes. For partitioned tables, this value is the sum of the sizes of the partitions included in the statistics.
         shared_ptr<int64_t> dataSize_ {};
         // This field is not returned by the current API operation.
         shared_ptr<int64_t> id_ {};
-        // Specifies whether the table is a partitioned table.
+        // Indicates whether the table is a partitioned table.
         shared_ptr<bool> isPartitioned_ {};
-        // The last modification time, represented as a UNIX timestamp in milliseconds. For partitioned tables, this value is the most recent modification time among the partitions included in the statistics. If the time is missing, 0 is returned.
+        // The last modified time, represented as a UNIX timestamp in milliseconds. For partitioned tables, this is the most recent modification time among the partitions included in the statistics. If the time is missing, 0 is returned.
         shared_ptr<int64_t> lastModifiedTime_ {};
         // The name of the project to which the table belongs.
         shared_ptr<string> projectName_ {};
@@ -221,11 +221,11 @@ namespace Models
 
 
     protected:
-      // The list of tables on the current page. If no records exist on the current page, the list is [] and the pagination fields are omitted in the response.
+      // The list of tables on the current page. If no records exist on the current page, the list is [] and pagination fields are omitted from the response.
       shared_ptr<vector<Data::DisasterRecoveriesTables>> disasterRecoveriesTables_ {};
       // The current page number.
       shared_ptr<int64_t> pageNumber_ {};
-      // The actual page size.
+      // The actual number of entries per page.
       shared_ptr<int64_t> pageSize_ {};
       // The total number of tables that meet the filtering conditions.
       shared_ptr<int64_t> totalCount_ {};
@@ -271,7 +271,7 @@ namespace Models
 
 
   protected:
-    // The query results of zone-disaster recovery tables in the project.
+    // The query results for zone-disaster recovery tables in the project.
     shared_ptr<ListDisasterRecoveryTablesResponseBody::Data> data_ {};
     // The error code. This parameter is empty if the query is successful.
     shared_ptr<string> errorCode_ {};
@@ -279,7 +279,7 @@ namespace Models
     shared_ptr<string> errorMsg_ {};
     // The HTTP status code in the response body. This parameter is empty if the query is successful.
     shared_ptr<int32_t> httpCode_ {};
-    // The unique identifier of the request. You can use this ID to troubleshoot issues.
+    // The unique identifier of the request, which can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

@@ -146,7 +146,7 @@ namespace Models
         shared_ptr<map<string, string>> params_ {};
         // The display name of the diagnostic scenario.
         shared_ptr<string> scene_ {};
-        // The tag of the job diagnostic scenario.
+        // The identifier of the job diagnostic scenario.
         shared_ptr<string> sceneTag_ {};
         // The summary of the diagnostic results for the current scenario.
         shared_ptr<string> summary_ {};

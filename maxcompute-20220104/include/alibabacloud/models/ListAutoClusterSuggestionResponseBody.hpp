@@ -206,29 +206,29 @@ namespace Models
 
 
       protected:
-        // **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.
+        // **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.
         shared_ptr<int32_t> benefitJobCount_ {};
-        // The number of buckets in the cluster.
+        // The number of buckets for the cluster.
         shared_ptr<int64_t> bucketNum_ {};
         // The list of cluster key column names.
         shared_ptr<vector<string>> clusterKey_ {};
-        // The recommended cluster type. A value of hash indicates hash clustering.
+        // The recommended clustering type. A value of hash indicates hash clustering.
         shared_ptr<string> clusterType_ {};
         // The observation interval used to generate the suggestion. The returned value starts with the number of observation days.
         shared_ptr<string> date_ {};
         // The name of the MaxCompute project.
         shared_ptr<string> project_ {};
-        // **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.
+        // **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.
         shared_ptr<double> savedCu_ {};
-        // The estimated net volume of saved shuffle data, in GB. This value is calculated by subtracting the increase on the write side from the savings on the read side.
+        // The estimated net shuffle data volume saved, in GB. This value is calculated by subtracting the increased data volume on the write side from the saved data volume on the read side.
         shared_ptr<double> savedShuffle_ {};
-        // **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.
+        // **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.
         shared_ptr<double> savedTime_ {};
         // The name of the schema to which the table belongs.
         shared_ptr<string> schema_ {};
-        // The recommendation score. The base score is 5. Points are deducted based on related jobs and observation data. A higher score indicates a higher priority for review.
+        // The recommendation score. The baseline score is 5, and points are deducted based on related jobs and observation data. A higher score indicates that the suggestion should be reviewed with higher priority.
         shared_ptr<int32_t> score_ {};
-        // The list of sort column names in the cluster.
+        // The list of sort key column names within the cluster.
         shared_ptr<vector<string>> sortKey_ {};
         // The name of the MaxCompute table.
         shared_ptr<string> table_ {};
@@ -317,7 +317,7 @@ namespace Models
 
 
   protected:
-    // The result of listing automatic clustering suggestions for the tenant.
+    // The automatic clustering suggestions for the tenant.
     shared_ptr<ListAutoClusterSuggestionResponseBody::Data> data_ {};
     // The error code returned when the request fails.
     shared_ptr<string> errorCode_ {};
@@ -325,7 +325,7 @@ namespace Models
     shared_ptr<string> errorMsg_ {};
     // The HTTP status code of the request.
     shared_ptr<int32_t> httpCode_ {};
-    // The unique identifier of the API request. Provide this identifier when troubleshooting call issues.
+    // The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
     shared_ptr<string> requestId_ {};
   };
 

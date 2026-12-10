@@ -77,13 +77,13 @@ namespace Models
 
 
   protected:
-    // The list of sub-status history records of the instance.
+    // The list of sub-status history records for the instance.
     Darabonba::Json data_ {};
-    // The error code. This parameter is empty if the request succeeds.
+    // The error code. This field is empty if the request is successful.
     shared_ptr<string> errorCode_ {};
-    // The error message. This parameter is empty if the request succeeds.
+    // The error message. This field is empty if the request is successful.
     shared_ptr<string> errorMsg_ {};
-    // The HTTP status code in the response body. This parameter is empty if the query succeeds.
+    // The status code in the response body. This field is empty if the query is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The unique identifier of the request, which can be used for troubleshooting.
     shared_ptr<string> requestId_ {};

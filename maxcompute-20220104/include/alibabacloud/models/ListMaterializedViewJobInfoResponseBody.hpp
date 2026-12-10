@@ -226,11 +226,11 @@ namespace Models
         shared_ptr<double> costCu_ {};
         // The running duration of the job, in seconds.
         shared_ptr<int64_t> costTime_ {};
-        // The node ID in the external scheduling system. This field is omitted if no scheduling node is associated.
+        // The node ID in the external scheduling system. This field can be omitted if no scheduling node is associated.
         shared_ptr<string> extNodeId_ {};
-        // The project ID in the external scheduling system. This field is omitted if no scheduling project is associated.
+        // The project ID in the external scheduling system. This field can be omitted if no scheduling project is associated.
         shared_ptr<string> extProjectId_ {};
-        // The task ID in the external scheduling system. This field is omitted if no scheduling task is associated.
+        // The task ID in the external scheduling system. This field can be omitted if no scheduling task is associated.
         shared_ptr<string> extTaskId_ {};
         // The ID of the job instance that uses the materialized view.
         shared_ptr<string> instId_ {};
@@ -291,7 +291,7 @@ namespace Models
       shared_ptr<int64_t> pageNumber_ {};
       // The current number of entries per page.
       shared_ptr<int64_t> pageSize_ {};
-      // The total number of records that meet the conditions.
+      // The total number of records that meet the specified conditions.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -335,7 +335,7 @@ namespace Models
 
 
   protected:
-    // The details of materialized view jobs and pagination information.
+    // The details and pagination information of materialized view jobs.
     shared_ptr<ListMaterializedViewJobInfoResponseBody::Data> data_ {};
     // The error code returned when the request fails.
     shared_ptr<string> errorCode_ {};

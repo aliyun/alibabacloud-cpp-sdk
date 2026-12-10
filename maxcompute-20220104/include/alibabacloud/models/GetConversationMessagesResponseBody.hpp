@@ -41,6 +41,7 @@ namespace Models
     class Data : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
+        DARABONBA_PTR_TO_JSON(executionError, executionError_);
         DARABONBA_PTR_TO_JSON(maxResults, maxResults_);
         DARABONBA_PTR_TO_JSON(messages, messages_);
         DARABONBA_PTR_TO_JSON(nextToken, nextToken_);
@@ -48,6 +49,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(status, status_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
+        DARABONBA_PTR_FROM_JSON(executionError, executionError_);
         DARABONBA_PTR_FROM_JSON(maxResults, maxResults_);
         DARABONBA_PTR_FROM_JSON(messages, messages_);
         DARABONBA_PTR_FROM_JSON(nextToken, nextToken_);
@@ -116,7 +118,7 @@ namespace Models
 
 
       protected:
-        // The list of IDs for the runs that were successfully refreshed. A maximum of five IDs are returned.
+        // The list of IDs of the runs that were successfully refreshed. A maximum of five IDs are returned.
         shared_ptr<vector<string>> refreshedRunIds_ {};
         // The refresh status. Valid values:
         // - refreshed: Refreshed.
@@ -124,7 +126,7 @@ namespace Models
         // - unconfirmed: Unconfirmed.
         // - not_needed: No refresh needed.
         shared_ptr<string> status_ {};
-        // The list of IDs for the runs whose latest status could not be confirmed. A maximum of five IDs are returned.
+        // The list of IDs of the runs whose latest status could not be confirmed. A maximum of five IDs are returned.
         shared_ptr<vector<string>> unconfirmedRunIds_ {};
       };
 
@@ -277,7 +279,7 @@ namespace Models
 
 
         protected:
-          // The analysis mode for the current turn. Valid values:
+          // The analysis mode for this turn. Valid values:
           // - standard: Standard mode.
           // - deep: Deep analysis mode.
           shared_ptr<string> analysisMode_ {};
@@ -294,9 +296,9 @@ namespace Models
           shared_ptr<string> status_ {};
           // The ID of the turn to which the command selection belongs.
           shared_ptr<string> turnId_ {};
-          // The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be provided, and the planVersion field identifies the version of the saved plan.
+          // The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be supplemented, and the planVersion field identifies the saved plan version.
           Darabonba::Json workflowDraft_ {};
-          // The workflow execution information for the current conversation turn. The executionId field identifies the current execution, the planVersion field associates the execution with the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.
+          // The workflow execution information for the current conversation turn. The executionId field identifies this execution, the planVersion field associates the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.
           Darabonba::Json workflowExecution_ {};
           // The ID of the Solutions workflow associated with the command.
           shared_ptr<string> workflowId_ {};
@@ -407,14 +409,14 @@ namespace Models
           shared_ptr<string> id_ {};
           // The role of the message to which the content block belongs, such as assistant.
           shared_ptr<string> role_ {};
-          // The source information of the content block, which may include the SQL statement used to generate the block, the associated tables, and the project name.
+          // The source information of the content block, which may include the SQL statement used to generate the block, associated tables, and project name.
           Darabonba::Json source_ {};
-          // The content block status. Valid values:
+          // The status of the content block. Valid values:
           // - ready: Ready.
           // - running: Running.
           // - completed: Completed.
           // - error: Error.
-          // - cancelled: Canceled.
+          // - cancelled: Cancelled.
           // - required: Pending confirmation.
           // - resolved: Resolved.
           // - rejected: Rejected.
@@ -423,7 +425,7 @@ namespace Models
           shared_ptr<string> status_ {};
           // The title of the content block.
           shared_ptr<string> title_ {};
-          // The content block type. Valid values:
+          // The type of the content block. Valid values:
           // - table: Table.
           // - progress: Execution progress.
           // - reasoning: Reasoning process.
@@ -548,9 +550,9 @@ namespace Models
       protected:
         // The presentation snapshot of the final reply, which includes segmented content and reference information used to render the final answer.
         Darabonba::Json answerPresentation_ {};
-        // The list of structured content blocks for the message, which carry the reasoning process, execution progress, pending confirmation operations, and analysis artifacts.
+        // The list of structured content blocks of the message, which carry the reasoning process, execution progress, pending confirmation operations, and analysis artifacts.
         shared_ptr<vector<Messages::Blocks>> blocks_ {};
-        // The task command and display status selected by the server for the current turn, which is used to restore the task entry point during history playback.
+        // The task command and display status selected by the server for this turn, which is used to restore the task entry point during history playback.
         shared_ptr<Messages::CommandSelection> commandSelection_ {};
         // The text content of the message.
         shared_ptr<string> content_ {};
@@ -564,25 +566,100 @@ namespace Models
         // - user: User message.
         // - assistant: Agent reply.
         shared_ptr<string> role_ {};
-        // The message status. Valid values:
+        // The status of the message. Valid values:
         // - running: Generating.
         // - completed: Completed.
         // - failed: Failed.
-        // - cancelled: Canceled.
+        // - cancelled: Cancelled.
         // - partial: Partially completed.
         shared_ptr<string> status_ {};
-        // The list of message timeline entries, which record text segments and content block references in chronological order to restore the complete display of the message.
+        // The list of message timeline entries, which record text snippets and content block references in chronological order to restore the complete display of the message.
         shared_ptr<vector<Darabonba::Json>> timeline_ {};
-        // The ID of the turn to which the message belongs. Messages generated from the same request share the same turn ID.
+        // The ID of the turn to which the message belongs. Messages generated by the same request share the same turn.
         shared_ptr<string> turnId_ {};
-        // The workflow stage results associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, during the planning stage of text deduplication, the collected configurations and the parameters that still need to be provided are returned.
+        // The workflow stage results associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, text deduplication returns the collected configurations and the parameters that still need to be supplemented during the planning stage.
         Darabonba::Json workflowResult_ {};
         // The data format version of the workflow results, which is used to parse workflowResult. The current version is 1.
         shared_ptr<int32_t> workflowResultVersion_ {};
       };
 
-      virtual bool empty() const override { return this->maxResults_ == nullptr
-        && this->messages_ == nullptr && this->nextToken_ == nullptr && this->runRefresh_ == nullptr && this->status_ == nullptr; };
+      class ExecutionError : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const ExecutionError& obj) { 
+          DARABONBA_PTR_TO_JSON(code, code_);
+          DARABONBA_PTR_TO_JSON(message, message_);
+          DARABONBA_PTR_TO_JSON(requestId, requestId_);
+          DARABONBA_PTR_TO_JSON(retryable, retryable_);
+        };
+        friend void from_json(const Darabonba::Json& j, ExecutionError& obj) { 
+          DARABONBA_PTR_FROM_JSON(code, code_);
+          DARABONBA_PTR_FROM_JSON(message, message_);
+          DARABONBA_PTR_FROM_JSON(requestId, requestId_);
+          DARABONBA_PTR_FROM_JSON(retryable, retryable_);
+        };
+        ExecutionError() = default ;
+        ExecutionError(const ExecutionError &) = default ;
+        ExecutionError(ExecutionError &&) = default ;
+        ExecutionError(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~ExecutionError() = default ;
+        ExecutionError& operator=(const ExecutionError &) = default ;
+        ExecutionError& operator=(ExecutionError &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->code_ == nullptr
+        && this->message_ == nullptr && this->requestId_ == nullptr && this->retryable_ == nullptr; };
+        // code Field Functions 
+        bool hasCode() const { return this->code_ != nullptr;};
+        void deleteCode() { this->code_ = nullptr;};
+        inline string getCode() const { DARABONBA_PTR_GET_DEFAULT(code_, "") };
+        inline ExecutionError& setCode(string code) { DARABONBA_PTR_SET_VALUE(code_, code) };
+
+
+        // message Field Functions 
+        bool hasMessage() const { return this->message_ != nullptr;};
+        void deleteMessage() { this->message_ = nullptr;};
+        inline string getMessage() const { DARABONBA_PTR_GET_DEFAULT(message_, "") };
+        inline ExecutionError& setMessage(string message) { DARABONBA_PTR_SET_VALUE(message_, message) };
+
+
+        // requestId Field Functions 
+        bool hasRequestId() const { return this->requestId_ != nullptr;};
+        void deleteRequestId() { this->requestId_ = nullptr;};
+        inline string getRequestId() const { DARABONBA_PTR_GET_DEFAULT(requestId_, "") };
+        inline ExecutionError& setRequestId(string requestId) { DARABONBA_PTR_SET_VALUE(requestId_, requestId) };
+
+
+        // retryable Field Functions 
+        bool hasRetryable() const { return this->retryable_ != nullptr;};
+        void deleteRetryable() { this->retryable_ = nullptr;};
+        inline bool getRetryable() const { DARABONBA_PTR_GET_DEFAULT(retryable_, false) };
+        inline ExecutionError& setRetryable(bool retryable) { DARABONBA_PTR_SET_VALUE(retryable_, retryable) };
+
+
+      protected:
+        // The public error code of the system task execution, which can be used to distinguish timeouts from other execution failures.
+        shared_ptr<string> code_ {};
+        // The cause of the failure that can be displayed to the user.
+        shared_ptr<string> message_ {};
+        // The original request ID of the system task execution, which can be used to locate the failure.
+        shared_ptr<string> requestId_ {};
+        // Specifies whether the failed system task can be retried.
+        shared_ptr<bool> retryable_ {};
+      };
+
+      virtual bool empty() const override { return this->executionError_ == nullptr
+        && this->maxResults_ == nullptr && this->messages_ == nullptr && this->nextToken_ == nullptr && this->runRefresh_ == nullptr && this->status_ == nullptr; };
+      // executionError Field Functions 
+      bool hasExecutionError() const { return this->executionError_ != nullptr;};
+      void deleteExecutionError() { this->executionError_ = nullptr;};
+      inline const Data::ExecutionError & getExecutionError() const { DARABONBA_PTR_GET_CONST(executionError_, Data::ExecutionError) };
+      inline Data::ExecutionError getExecutionError() { DARABONBA_PTR_GET(executionError_, Data::ExecutionError) };
+      inline Data& setExecutionError(const Data::ExecutionError & executionError) { DARABONBA_PTR_SET_VALUE(executionError_, executionError) };
+      inline Data& setExecutionError(Data::ExecutionError && executionError) { DARABONBA_PTR_SET_RVALUE(executionError_, executionError) };
+
+
       // maxResults Field Functions 
       bool hasMaxResults() const { return this->maxResults_ != nullptr;};
       void deleteMaxResults() { this->maxResults_ = nullptr;};
@@ -623,13 +700,15 @@ namespace Models
 
 
     protected:
-      // The maximum number of entries to return for the current request.
+      // The public failure information of the execution when reading a shared system scheduled task conversation.
+      shared_ptr<Data::ExecutionError> executionError_ {};
+      // The maximum number of entries to return for this request.
       shared_ptr<int32_t> maxResults_ {};
       // The list of messages, sorted by creation time.
       shared_ptr<vector<Data::Messages>> messages_ {};
       // The pagination token for the next page. An empty string indicates that no more data is available.
       shared_ptr<string> nextToken_ {};
-      // The refresh results of the analysis runs for the current read operation. This field is returned only when the refreshRuns request parameter is set to true. It indicates the freshness of the refresh for the current read operation and does not represent the execution results of the analysis jobs themselves.
+      // The refresh results of the analysis runs for this read operation. This field is returned only when the refreshRuns request parameter is set to true. It indicates the freshness of the refresh for this read operation and does not represent the execution results of the analysis jobs themselves.
       shared_ptr<Data::RunRefresh> runRefresh_ {};
       // The current status of the conversation. Valid values:
       // - idle: Idle.
@@ -637,7 +716,7 @@ namespace Models
       // - waiting_approval: Waiting for confirmation.
       // - completed: Completed.
       // - failed: Failed.
-      // - cancelled: Canceled.
+      // - cancelled: Cancelled.
       shared_ptr<string> status_ {};
     };
 
@@ -683,11 +762,11 @@ namespace Models
   protected:
     // The conversation message history and pagination information.
     shared_ptr<GetConversationMessagesResponseBody::Data> data_ {};
-    // The error code. This field is not returned when the call is successful. When the call fails, a specific error code is returned to help identify the cause of the error.
+    // The error code. This field is not returned if the call is successful. If the call fails, a specific error code is returned to help identify the cause of the error.
     shared_ptr<string> errorCode_ {};
-    // The error message. This field is not returned when the call is successful. When the call fails, a human-readable error description is returned.
+    // The error message. This field is not returned if the call is successful. If the call fails, a human-readable error description is returned.
     shared_ptr<string> errorMsg_ {};
-    // The business status code. This field is not returned when the call is successful. When the call fails, the corresponding HTTP error code is returned, such as 400, 403, 404, or 500.
+    // The business status code. This field is not returned if the call is successful. If the call fails, the corresponding HTTP error code is returned, such as 400, 403, 404, or 500.
     shared_ptr<int32_t> httpCode_ {};
     // The request ID, which uniquely identifies the request and can be used for troubleshooting and log correlation.
     shared_ptr<string> requestId_ {};

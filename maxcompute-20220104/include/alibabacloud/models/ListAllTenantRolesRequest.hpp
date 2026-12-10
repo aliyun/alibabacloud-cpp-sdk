@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The region ID. If you do not specify this parameter, the region of the current request is used.
+    // The region ID. If this parameter is not specified, the region of the current request is used.
     shared_ptr<string> region_ {};
-    // The MaxCompute tenant ID. If you do not specify this parameter, the tenant to which the current caller belongs is used.
+    // The MaxCompute tenant ID. If this parameter is not specified, the tenant to which the current caller belongs is used.
     shared_ptr<string> tenantId_ {};
   };
 

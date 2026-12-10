@@ -94,7 +94,7 @@ namespace Models
 
 
   protected:
-    // Specifies whether to sort the results in ascending order based on the specified field. Default value: false, which indicates descending order.
+    // Specifies whether to sort in ascending order by the specified field. Default value: false, which indicates descending order.
     shared_ptr<bool> ascOrder_ {};
     // The sort field. Valid values: price, suggestedPrice, and savedPrice. Default value: savedPrice.
     shared_ptr<string> orderColumn_ {};

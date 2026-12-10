@@ -127,23 +127,23 @@ namespace Models
 
 
   protected:
-    // The legacy authentication parameter. An AccessKey ID is not required in this field for the current operation.
+    // The legacy authentication parameter. You do not need to provide an AccessKey ID in this field for the current operation.
     shared_ptr<string> accessId_ {};
-    // The legacy authentication parameter. An AccessKey Secret is not required in this field for the current operation.
+    // The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.
     shared_ptr<string> accessKey_ {};
     // The legacy authentication parameter. This parameter can be omitted because the current operation uses the request identity to access the job instance.
     shared_ptr<string> authType_ {};
-    // The extended query parameters. Use a JSON object where both keys and values are strings. If omitted, it is processed as an empty object.
+    // The extended query parameters. Use a JSON object where both keys and values are strings. If omitted, an empty object is used.
     shared_ptr<map<string, string>> extendParams_ {};
     // The MaxCompute service registration endpoint.
     shared_ptr<string> h_ {};
-    // The instance ID is obtained from the instance path parameter. This query parameter can be omitted.
+    // The instance ID is obtained from the instance path parameter. You can omit this query parameter.
     shared_ptr<string> instanceId_ {};
-    // The project name is obtained from the project path parameter. This query parameter can be omitted.
+    // The project name is obtained from the project path parameter. You can omit this query parameter.
     shared_ptr<string> projectName_ {};
     // The list of subkeys used by the selected LogView data items. If omitted, an empty list is used.
     shared_ptr<vector<string>> subkeys_ {};
-    // The legacy authentication parameter. A token is not required in this field for the current operation.
+    // The legacy authentication parameter. You do not need to provide a token in this field for the current operation.
     shared_ptr<string> token_ {};
     // The legacy account identifier. This parameter can be omitted because the current operation uses the request identity.
     shared_ptr<string> yunKp_ {};

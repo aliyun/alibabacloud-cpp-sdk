@@ -164,7 +164,7 @@ namespace Models
       shared_ptr<double> savedCu_ {};
       // The job compute time saved, in seconds.
       shared_ptr<double> savedTime_ {};
-      // The average storage usage during the statistical period. The unit is specified by usedStorageUnit.
+      // The average storage occupied during the statistical period. The unit is specified by usedStorageUnit.
       shared_ptr<double> usedStorage_ {};
       // The unit of the average storage usage.
       shared_ptr<string> usedStorageUnit_ {};
@@ -218,7 +218,7 @@ namespace Models
     shared_ptr<string> errorMsg_ {};
     // The HTTP status code of the request.
     shared_ptr<int32_t> httpCode_ {};
-    // The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
+    // The unique identifier of the API request. Provide this identifier when troubleshooting call issues.
     shared_ptr<string> requestId_ {};
   };
 

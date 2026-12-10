@@ -44,11 +44,15 @@ namespace Models
         DARABONBA_PTR_TO_JSON(artifacts, artifacts_);
         DARABONBA_PTR_TO_JSON(maxResults, maxResults_);
         DARABONBA_PTR_TO_JSON(nextToken, nextToken_);
+        DARABONBA_PTR_TO_JSON(reportContent, reportContent_);
+        DARABONBA_PTR_TO_JSON(sharedSystemTask, sharedSystemTask_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(artifacts, artifacts_);
         DARABONBA_PTR_FROM_JSON(maxResults, maxResults_);
         DARABONBA_PTR_FROM_JSON(nextToken, nextToken_);
+        DARABONBA_PTR_FROM_JSON(reportContent, reportContent_);
+        DARABONBA_PTR_FROM_JSON(sharedSystemTask, sharedSystemTask_);
       };
       Data() = default ;
       Data(const Data &) = default ;
@@ -174,7 +178,7 @@ namespace Models
 
 
       protected:
-        // The artifact ID. This ID uniquely identifies an analysis artifact.
+        // The artifact ID, which uniquely identifies an analysis artifact.
         shared_ptr<string> artifactId_ {};
         // The MIME type of the artifact content, such as text/markdown, text/csv, or application/json.
         shared_ptr<string> contentType_ {};
@@ -197,7 +201,7 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->artifacts_ == nullptr
-        && this->maxResults_ == nullptr && this->nextToken_ == nullptr; };
+        && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->reportContent_ == nullptr && this->sharedSystemTask_ == nullptr; };
       // artifacts Field Functions 
       bool hasArtifacts() const { return this->artifacts_ != nullptr;};
       void deleteArtifacts() { this->artifacts_ = nullptr;};
@@ -221,13 +225,31 @@ namespace Models
       inline Data& setNextToken(string nextToken) { DARABONBA_PTR_SET_VALUE(nextToken_, nextToken) };
 
 
+      // reportContent Field Functions 
+      bool hasReportContent() const { return this->reportContent_ != nullptr;};
+      void deleteReportContent() { this->reportContent_ = nullptr;};
+      inline string getReportContent() const { DARABONBA_PTR_GET_DEFAULT(reportContent_, "") };
+      inline Data& setReportContent(string reportContent) { DARABONBA_PTR_SET_VALUE(reportContent_, reportContent) };
+
+
+      // sharedSystemTask Field Functions 
+      bool hasSharedSystemTask() const { return this->sharedSystemTask_ != nullptr;};
+      void deleteSharedSystemTask() { this->sharedSystemTask_ = nullptr;};
+      inline bool getSharedSystemTask() const { DARABONBA_PTR_GET_DEFAULT(sharedSystemTask_, false) };
+      inline Data& setSharedSystemTask(bool sharedSystemTask) { DARABONBA_PTR_SET_VALUE(sharedSystemTask_, sharedSystemTask) };
+
+
     protected:
       // The list of artifacts.
       shared_ptr<vector<Data::Artifacts>> artifacts_ {};
-      // The maximum number of entries returned in the current request.
+      // The maximum number of entries to return for the current request.
       shared_ptr<int32_t> maxResults_ {};
       // The pagination token for the next page. An empty string indicates that no more data is available.
       shared_ptr<string> nextToken_ {};
+      // The UTF-8 body of the corresponding HTML or Markdown file returned when reportPath is specified. The maximum size of a single file is 1 MiB.
+      shared_ptr<string> reportContent_ {};
+      // Indicates whether the shared read permissions of the main account system task are used.
+      shared_ptr<bool> sharedSystemTask_ {};
     };
 
     virtual bool empty() const override { return this->data_ == nullptr
@@ -272,13 +294,13 @@ namespace Models
   protected:
     // The artifact list and pagination information.
     shared_ptr<ListArtifactsResponseBody::Data> data_ {};
-    // The error code. This field is not returned if the call is successful. If the call fails, a specific error code is returned to help you identify the cause of the error.
+    // The error code. This field is not returned if the call is successful. If the call fails, a specific error code is returned to help identify the cause of the error.
     shared_ptr<string> errorCode_ {};
     // The error message. This field is not returned if the call is successful. If the call fails, a human-readable error description is returned.
     shared_ptr<string> errorMsg_ {};
     // The business status code. This field is not returned if the call is successful. If the call fails, the corresponding HTTP error code is returned, such as 400, 403, 404, or 500.
     shared_ptr<int32_t> httpCode_ {};
-    // The request ID. This ID uniquely identifies the request and can be used for troubleshooting and log correlation.
+    // The request ID, which uniquely identifies the request. You can use this ID for troubleshooting and log correlation.
     shared_ptr<string> requestId_ {};
   };
 

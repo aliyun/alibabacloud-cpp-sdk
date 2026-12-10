@@ -487,7 +487,7 @@ namespace Models
       protected:
         // **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
         shared_ptr<Roles::Acl> acl_ {};
-        // The name of the tenant role. You can query role names by calling ListAllTenantRoles.
+        // The name of the tenant role. You can query the name by calling ListAllTenantRoles.
         shared_ptr<string> name_ {};
         // **[Deprecated]** Do not rely on this field. Query policies by calling GetTenantRolePolicy.
         shared_ptr<string> policy_ {};
@@ -531,7 +531,7 @@ namespace Models
   protected:
     // The list of tenant roles.
     shared_ptr<ListAllTenantRolesResponseBody::Data> data_ {};
-    // The unique identifier of the API request. Provide this identifier when you troubleshoot API call issues.
+    // The unique ID of the API request. You can provide this ID to troubleshoot API call issues.
     shared_ptr<string> requestId_ {};
   };
 

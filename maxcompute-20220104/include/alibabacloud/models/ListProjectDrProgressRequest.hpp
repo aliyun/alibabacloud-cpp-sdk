@@ -68,11 +68,11 @@ namespace Models
   protected:
     // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int64_t> pageNumber_ {};
-    // The maximum number of entries to return per page. Default value: 10. The value must be greater than 0. If the value exceeds 50, it is processed as 50.
+    // The maximum number of entries to return per page. Default value: 10. The value must be greater than 0. If the value exceeds 50, the system uses 50.
     shared_ptr<int64_t> pageSize_ {};
-    // Filters projects by name using a fuzzy match. For example, passing sales matches demo_sales_prod. If you omit this parameter, the system queries eligible projects in the current tenant and region.
+    // Filters projects by name using fuzzy match. For example, if you specify sales, the system matches demo_sales_prod. If you omit this parameter, the system queries eligible projects in the current tenant and region.
     shared_ptr<string> projectName_ {};
-    // The region of the current request. The server obtains the region from the request context. You can omit this parameter.
+    // The region of the projects to query. The server obtains the region from the request context. You can omit this parameter.
     shared_ptr<string> region_ {};
   };
 

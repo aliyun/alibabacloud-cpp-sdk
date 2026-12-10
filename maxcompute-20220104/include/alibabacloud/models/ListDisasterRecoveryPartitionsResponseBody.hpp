@@ -168,19 +168,19 @@ namespace Models
 
 
       protected:
-        // The key is the zone ID, and the value is the disaster recovery readiness status of the partition. The same partition returns the same value across all configured zones. An empty object is returned if no zones are configured.
+        // The key is the zone ID and the value is the disaster recovery readiness status of the partition. The same value is returned for the same partition across all configured zones. An empty object is returned if no zone is configured.
         shared_ptr<map<string, float>> azStatus_ {};
         // The logical data size of the partition, in bytes.
         shared_ptr<int64_t> dataSize_ {};
-        // Not returned by the current API operation.
+        // This parameter is not returned by the current API operation.
         shared_ptr<int64_t> id_ {};
-        // The last modified time of the partition, represented as a UNIX timestamp in milliseconds. A value of 0 is returned if the modification time is missing.
+        // The last modified time of the partition, represented as a UNIX timestamp in milliseconds. 0 is returned if the modification time is unavailable.
         shared_ptr<int64_t> lastModifiedTime_ {};
         // The name of the partition.
         shared_ptr<string> partitionName_ {};
         // The name of the project to which the partition belongs.
         shared_ptr<string> projectName_ {};
-        // Not returned by the current API operation.
+        // This parameter is not returned by the current API operation.
         shared_ptr<string> region_ {};
         // The name of the schema to which the partition belongs.
         shared_ptr<string> schemaName_ {};
@@ -271,7 +271,7 @@ namespace Models
 
 
   protected:
-    // The zone-disaster recovery partition query results for the project and table.
+    // The query results of zone-disaster recovery partitions for the project and table.
     shared_ptr<ListDisasterRecoveryPartitionsResponseBody::Data> data_ {};
     // The error code. This parameter is empty if the query is successful.
     shared_ptr<string> errorCode_ {};

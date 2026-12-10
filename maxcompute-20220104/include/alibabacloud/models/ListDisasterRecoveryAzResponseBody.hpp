@@ -136,7 +136,7 @@ namespace Models
 
 
         protected:
-          // The compute disaster recovery status. A value of inuse is returned for the zone where the source cluster resides, and a value of reserved is returned for the zone where the disaster recovery cluster resides. This value is not set for other zones.
+          // The compute disaster recovery status. inuse is returned for the zone where the source cluster resides, reserved is returned for the zone where the disaster recovery cluster resides, and this value is not set for other zones.
           shared_ptr<string> computeAzStatus_ {};
           // The storage disaster recovery status. preparing indicates that preparation is in progress, and ready indicates that the zone is ready.
           shared_ptr<string> storageAzStatus_ {};
@@ -233,13 +233,13 @@ namespace Models
 
 
       protected:
-        // The ID of the zone corresponding to this entry.
+        // The zone ID corresponding to this entry.
         shared_ptr<string> availableZone_ {};
         // The amount of data stored in the project. Entries for different zones of the same project return the same project statistics.
         shared_ptr<int64_t> dataSize_ {};
-        // This field is not returned by the current API operation.
+        // Not returned by the current API operation.
         shared_ptr<int64_t> id_ {};
-        // The name of the project.
+        // The project name.
         shared_ptr<string> projectName_ {};
         // The minimum number of compute units (CUs) for this compute quota.
         shared_ptr<int64_t> quota_ {};
@@ -247,7 +247,7 @@ namespace Models
         shared_ptr<string> quotaName_ {};
         // The alias of the default compute quota for the project.
         shared_ptr<string> quotaNickname_ {};
-        // The region. This field is not returned by the current API operation.
+        // The region. Not returned by the current API operation.
         shared_ptr<string> region_ {};
         // The name of the source compute cluster.
         shared_ptr<string> srcCluster_ {};
@@ -314,13 +314,13 @@ namespace Models
 
 
   protected:
-    // The query result of the zone-disaster recovery zones for the project.
+    // The query results for the zone-disaster recovery zones of the project.
     shared_ptr<ListDisasterRecoveryAzResponseBody::Data> data_ {};
-    // The error code. This parameter is empty if the query is successful.
+    // The error code. Empty if the query is successful.
     shared_ptr<string> errorCode_ {};
-    // The error message. This parameter is empty if the query is successful.
+    // The error message. Empty if the query is successful.
     shared_ptr<string> errorMsg_ {};
-    // The HTTP status code in the response body. This parameter is empty if the query is successful.
+    // The HTTP status code in the response body. Empty if the query is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The unique identifier of the request, which can be used for troubleshooting.
     shared_ptr<string> requestId_ {};

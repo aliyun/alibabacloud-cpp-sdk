@@ -81,9 +81,9 @@ namespace Models
     shared_ptr<int64_t> pageNumber_ {};
     // The number of entries per page. Default value: 10.
     shared_ptr<int64_t> pageSize_ {};
-    // Specifies the scope of benefit statistics. A value of false indicates that the daily benefits from the latest batch of data are retrieved. A value of true indicates that the cumulative benefits after clustering is applied are calculated. Default value: false.
+    // The benefit statistics scope. A value of false indicates that the daily benefits from the latest batch of data are retrieved. A value of true indicates that the cumulative benefits after clustering is applied are calculated. Default value: false.
     shared_ptr<bool> sinceCreated_ {};
-    // The sort field. Valid values: savedTime, savedCu, savedShuffle, benefitJobCount, and date. Default value: savedCu.
+    // The sort field. Valid values: `savedTime`, `savedCu`, `savedShuffle`, `benefitJobCount`, and `date`. Default value: `savedCu`.
     shared_ptr<string> sortField_ {};
   };
 

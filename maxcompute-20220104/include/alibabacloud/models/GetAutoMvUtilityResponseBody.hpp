@@ -152,19 +152,19 @@ namespace Models
       shared_ptr<int64_t> count_ {};
       // **[Deprecated]** Do not rely on this field. This field is not populated for range summaries.
       shared_ptr<string> date_ {};
-      // The amount of compute data saved. For the unit, see savedCalculationUnit.
+      // The volume of compute data saved. The unit is specified by savedCalculationUnit.
       shared_ptr<double> savedCalculation_ {};
-      // The compute costs saved. For the currency, see savedCalculationPriceUnit.
+      // The compute costs saved. The currency is specified by savedCalculationPriceUnit.
       shared_ptr<double> savedCalculationPrice_ {};
       // The currency of the saved compute costs.
       shared_ptr<string> savedCalculationPriceUnit_ {};
-      // The unit of the saved compute data.
+      // The unit of the saved compute data volume.
       shared_ptr<string> savedCalculationUnit_ {};
       // The amount of compute resources saved by automatic materialized views, in CU hours.
       shared_ptr<double> savedCu_ {};
       // The job compute time saved, in seconds.
       shared_ptr<double> savedTime_ {};
-      // The average storage usage during the statistical period. For the unit, see usedStorageUnit.
+      // The average storage usage during the statistical period. The unit is specified by usedStorageUnit.
       shared_ptr<double> usedStorage_ {};
       // The unit of the average storage usage.
       shared_ptr<string> usedStorageUnit_ {};
@@ -218,7 +218,7 @@ namespace Models
     shared_ptr<string> errorMsg_ {};
     // The HTTP status code of the request.
     shared_ptr<int32_t> httpCode_ {};
-    // The unique identifier of the API request. Provide this identifier when troubleshooting call issues.
+    // The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
     shared_ptr<string> requestId_ {};
   };
 

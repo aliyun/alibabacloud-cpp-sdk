@@ -68,9 +68,9 @@ namespace Models
   protected:
     // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int64_t> pageNumber_ {};
-    // The maximum number of projects to return per page. Default value: 10. The value must be greater than 0. If the value exceeds 50, 50 is used.
+    // The maximum number of projects to return per page. Default value: 10. The value must be greater than 0. If the value exceeds 50, it is processed as 50.
     shared_ptr<int64_t> pageSize_ {};
-    // The project name used for fuzzy filtering. If omitted, all matching projects are queried.
+    // The project name for fuzzy filtering. If omitted, all matching projects are queried.
     shared_ptr<string> projectName_ {};
     // The region ID. If omitted, the region of the current request is used.
     shared_ptr<string> region_ {};

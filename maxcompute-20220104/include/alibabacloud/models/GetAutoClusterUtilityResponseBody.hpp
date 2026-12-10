@@ -117,7 +117,7 @@ namespace Models
       shared_ptr<double> cuUsage_ {};
       // **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.
       shared_ptr<string> date_ {};
-      // The amount of computing resources saved by automatic clustering, in CU hours.
+      // The amount of computing resources saved by automatic clustering, in compute unit (CU) hours.
       shared_ptr<double> savedCu_ {};
       // The volume of shuffle data saved by automatic clustering, in GB.
       shared_ptr<double> savedShuffle_ {};
@@ -165,7 +165,7 @@ namespace Models
 
 
   protected:
-    // The result of querying the actual benefits of automatic clustering for the tenant.
+    // The results of querying the actual benefits of automatic clustering for the tenant.
     shared_ptr<GetAutoClusterUtilityResponseBody::Data> data_ {};
     // The error code returned when the request fails.
     shared_ptr<string> errorCode_ {};

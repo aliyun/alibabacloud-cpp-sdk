@@ -77,13 +77,13 @@ namespace Models
 
 
   protected:
-    // The job rerun prompt, including the prompt content and help links. If no prompt is available, an empty prompt object is returned.
+    // The job rerun prompt, including the prompt content and help links. An empty prompt object is returned when no prompt is available.
     Darabonba::Json data_ {};
-    // The error code. This field is empty if the request is successful.
+    // The error code. This field is empty when the request is successful.
     shared_ptr<string> errorCode_ {};
-    // The error message. This field is empty if the request is successful.
+    // The error message. This field is empty when the request is successful.
     shared_ptr<string> errorMsg_ {};
-    // The status code in the response body. This field is empty if the query is successful.
+    // The status code in the response body. This field is empty when the query is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The unique identifier of the request, which can be used for troubleshooting.
     shared_ptr<string> requestId_ {};

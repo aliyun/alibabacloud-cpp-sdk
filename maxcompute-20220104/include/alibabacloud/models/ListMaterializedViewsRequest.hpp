@@ -127,7 +127,7 @@ namespace Models
     shared_ptr<string> id_ {};
     // The name prefix of the materialized view.
     shared_ptr<string> mvFilter_ {};
-    // The sort order. Valid values: asc for ascending order and desc for descending order. Default value: desc.
+    // The sort order. Valid values: asc (ascending order) and desc (descending order). Default value: desc.
     shared_ptr<string> order_ {};
     // The owner of the materialized view.
     shared_ptr<string> owner_ {};
@@ -135,9 +135,9 @@ namespace Models
     shared_ptr<int64_t> pageNumber_ {};
     // The number of entries per page. The value must be a positive integer. Default value: 10.
     shared_ptr<int64_t> pageSize_ {};
-    // The sort field. Valid values: createTime, usedCount, savedCu, savedCalculation, savedTime, and the LastDay fields corresponding to the last four fields. Default value: createTime.
+    // The field used for sorting. Valid values: createTime, usedCount, savedCu, savedCalculation, savedTime, and the LastDay fields corresponding to the last four fields. Default value: createTime.
     shared_ptr<string> sortField_ {};
-    // The filter condition for the view creation status. For example, CREATED indicates that the view is created, and CREATING indicates that the view is being created.
+    // The creation status used to filter materialized views. For example, CREATED indicates that the view is created, and CREATING indicates that the view is being created.
     shared_ptr<string> status_ {};
     // The end date of the query. The format is yyyyMMdd.
     shared_ptr<string> to_ {};

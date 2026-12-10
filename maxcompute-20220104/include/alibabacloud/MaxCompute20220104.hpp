@@ -885,7 +885,7 @@ namespace MaxCompute20220104
       Models::GetAclAuthInfoResponse getAclAuthInfo(const string &projectName, const Models::GetAclAuthInfoRequest &request);
 
       /**
-       * @summary Queries the estimated benefits of automatic clustering for the current tenant in the current region, summarizing the number of benefiting jobs and the estimated amount of Shuffle data that can be saved, grouped by analysis batch.
+       * @summary Queries the estimated benefits of auto-clustering for the current tenant in the current region, summarizing the number of benefiting jobs and the estimated volume of saved shuffle data by analysis batch.
        *
        * @param request GetAutoClusterEstimatedUtilityRequest
        * @param headers map
@@ -895,7 +895,7 @@ namespace MaxCompute20220104
       Models::GetAutoClusterEstimatedUtilityResponse getAutoClusterEstimatedUtilityWithOptions(const Models::GetAutoClusterEstimatedUtilityRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the estimated benefits of automatic clustering for the current tenant in the current region, summarizing the number of benefiting jobs and the estimated amount of Shuffle data that can be saved, grouped by analysis batch.
+       * @summary Queries the estimated benefits of auto-clustering for the current tenant in the current region, summarizing the number of benefiting jobs and the estimated volume of saved shuffle data by analysis batch.
        *
        * @param request GetAutoClusterEstimatedUtilityRequest
        * @return GetAutoClusterEstimatedUtilityResponse
@@ -957,7 +957,7 @@ namespace MaxCompute20220104
       Models::GetAutoClusterSuggestionResponse getAutoClusterSuggestion(const string &project, const string &table, const Models::GetAutoClusterSuggestionRequest &request);
 
       /**
-       * @summary Summarizes the actual benefits of clustering for the current tenant in the current region, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. You can query the benefits for the last day or the cumulative benefits since clustering was applied.
+       * @summary Summarizes the actual benefits of clustering for the current tenant in the current region, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. Retrieves the benefits for the last day or the cumulative benefits since clustering was applied.
        *
        * @param request GetAutoClusterUtilityRequest
        * @param headers map
@@ -967,7 +967,7 @@ namespace MaxCompute20220104
       Models::GetAutoClusterUtilityResponse getAutoClusterUtilityWithOptions(const Models::GetAutoClusterUtilityRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Summarizes the actual benefits of clustering for the current tenant in the current region, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. You can query the benefits for the last day or the cumulative benefits since clustering was applied.
+       * @summary Summarizes the actual benefits of clustering for the current tenant in the current region, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. Retrieves the benefits for the last day or the cumulative benefits since clustering was applied.
        *
        * @param request GetAutoClusterUtilityRequest
        * @return GetAutoClusterUtilityResponse
@@ -1133,7 +1133,7 @@ namespace MaxCompute20220104
       Models::GetComputeQuotaScheduleResponse getComputeQuotaSchedule(const string &nickname, const Models::GetComputeQuotaScheduleRequest &request);
 
       /**
-       * @summary Performs a paged query of the message history of a specified session, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.
+       * @summary Queries the message history of a specified session by using paging, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.
        *
        * @param request GetConversationMessagesRequest
        * @param headers map
@@ -1143,7 +1143,7 @@ namespace MaxCompute20220104
       Models::GetConversationMessagesResponse getConversationMessagesWithOptions(const string &conversationId, const Models::GetConversationMessagesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paged query of the message history of a specified session, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.
+       * @summary Queries the message history of a specified session by using paging, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.
        *
        * @param request GetConversationMessagesRequest
        * @return GetConversationMessagesResponse
@@ -1187,7 +1187,7 @@ namespace MaxCompute20220104
       Models::GetDiagnosisCountResponse getDiagnosisCount(const Models::GetDiagnosisCountRequest &request);
 
       /**
-       * @summary Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the creation time of the disaster recovery. If the project has no disaster recovery registration records, the data field is empty.
+       * @summary Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the disaster recovery creation time. If the project has no disaster recovery registration records, the data field is empty.
        *
        * @param request GetDisasterRecoveryRequest
        * @param headers map
@@ -1197,7 +1197,7 @@ namespace MaxCompute20220104
       Models::GetDisasterRecoveryResponse getDisasterRecoveryWithOptions(const string &projectName, const Models::GetDisasterRecoveryRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the creation time of the disaster recovery. If the project has no disaster recovery registration records, the data field is empty.
+       * @summary Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the disaster recovery creation time. If the project has no disaster recovery registration records, the data field is empty.
        *
        * @param request GetDisasterRecoveryRequest
        * @return GetDisasterRecoveryResponse
@@ -1519,7 +1519,7 @@ namespace MaxCompute20220104
       Models::GetLogviewDownloadUrlResponse getLogviewDownloadUrl(const string &project, const string &instance, const Models::GetLogviewDownloadUrlRequest &request);
 
       /**
-       * @summary Retrieves the download URL for the LogView table.
+       * @summary Retrieves the download link for the LogView table.
        *
        * @param request GetLogviewTableDownloadUrlRequest
        * @param headers map
@@ -1529,7 +1529,7 @@ namespace MaxCompute20220104
       Models::GetLogviewTableDownloadUrlResponse getLogviewTableDownloadUrlWithOptions(const string &project, const string &instance, const Models::GetLogviewTableDownloadUrlRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the download URL for the LogView table.
+       * @summary Retrieves the download link for the LogView table.
        *
        * @param request GetLogviewTableDownloadUrlRequest
        * @return GetLogviewTableDownloadUrlResponse
@@ -1555,7 +1555,7 @@ namespace MaxCompute20220104
       Models::GetMaterializedViewResponse getMaterializedView(const string &projectName, const string &name, const Models::GetMaterializedViewRequest &request);
 
       /**
-       * @summary Summarizes the usage count, saved computing duration, and resource usage of materialized views for the current tenant in a specified region, as well as the estimated saved computing costs.
+       * @summary Summarizes the usage count, saved computing duration, and resource usage of materialized views for the current tenant in a specified region, along with the estimated computing cost savings.
        *
        * @param request GetMaterializedViewsUtilityRequest
        * @param headers map
@@ -1565,7 +1565,7 @@ namespace MaxCompute20220104
       Models::GetMaterializedViewsUtilityResponse getMaterializedViewsUtilityWithOptions(const Models::GetMaterializedViewsUtilityRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Summarizes the usage count, saved computing duration, and resource usage of materialized views for the current tenant in a specified region, as well as the estimated saved computing costs.
+       * @summary Summarizes the usage count, saved computing duration, and resource usage of materialized views for the current tenant in a specified region, along with the estimated computing cost savings.
        *
        * @param request GetMaterializedViewsUtilityRequest
        * @return GetMaterializedViewsUtilityResponse
@@ -1839,7 +1839,7 @@ namespace MaxCompute20220104
       Models::GetMvRecommendationResponse getMvRecommendation(const string &id, const Models::GetMvRecommendationRequest &request);
 
       /**
-       * @summary Queries the latest daily recommendation statistics for the current tenant, including the proportion of jobs that may benefit and their compute resource usage, as well as the estimated compute volume for creating recommended materialized views.
+       * @summary Queries the latest daily recommendation statistics for the current tenant, including the proportion of potentially benefiting jobs and their compute resource usage, and the estimated compute volume for creating recommended materialized views.
        *
        * @param request GetMvRecommendationsUtilityRequest
        * @param headers map
@@ -1849,7 +1849,7 @@ namespace MaxCompute20220104
       Models::GetMvRecommendationsUtilityResponse getMvRecommendationsUtilityWithOptions(const Models::GetMvRecommendationsUtilityRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the latest daily recommendation statistics for the current tenant, including the proportion of jobs that may benefit and their compute resource usage, as well as the estimated compute volume for creating recommended materialized views.
+       * @summary Queries the latest daily recommendation statistics for the current tenant, including the proportion of potentially benefiting jobs and their compute resource usage, and the estimated compute volume for creating recommended materialized views.
        *
        * @param request GetMvRecommendationsUtilityRequest
        * @return GetMvRecommendationsUtilityResponse
@@ -2159,7 +2159,7 @@ namespace MaxCompute20220104
       Models::GetRunningJobsResponse getRunningJobs(const Models::GetRunningJobsRequest &request);
 
       /**
-       * @summary Queries the diagnostic results of a SQL job. You can query the results by using a real-time diagnostic task ID, or by specifying both the project name and the job instance ID.
+       * @summary Queries the diagnostic results of a SQL job. You can query by using the real-time diagnostic task ID, or by specifying both the project name and the job instance ID.
        *
        * @param request GetSQLJobDiagnosisRequest
        * @param headers map
@@ -2169,7 +2169,7 @@ namespace MaxCompute20220104
       Models::GetSQLJobDiagnosisResponse getSQLJobDiagnosisWithOptions(const Models::GetSQLJobDiagnosisRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the diagnostic results of a SQL job. You can query the results by using a real-time diagnostic task ID, or by specifying both the project name and the job instance ID.
+       * @summary Queries the diagnostic results of a SQL job. You can query by using the real-time diagnostic task ID, or by specifying both the project name and the job instance ID.
        *
        * @param request GetSQLJobDiagnosisRequest
        * @return GetSQLJobDiagnosisResponse
@@ -2255,7 +2255,7 @@ namespace MaxCompute20220104
       Models::GetStorageSizeSummaryResponse getStorageSizeSummary(const Models::GetStorageSizeSummaryRequest &request);
 
       /**
-       * @summary Performs a paging query on tiered storage suggestions for the current tenant by project, and compares the current costs of each project with the estimated costs after implementing the suggestions.
+       * @summary Uses paging to perform a paged query on tiered storage suggestions for the current tenant by project, and compares the current billing of each project with the estimated billing after implementing the suggestions.
        *
        * @param request GetStorageSuggestionRequest
        * @param headers map
@@ -2265,7 +2265,7 @@ namespace MaxCompute20220104
       Models::GetStorageSuggestionResponse getStorageSuggestionWithOptions(const Models::GetStorageSuggestionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paging query on tiered storage suggestions for the current tenant by project, and compares the current costs of each project with the estimated costs after implementing the suggestions.
+       * @summary Uses paging to perform a paged query on tiered storage suggestions for the current tenant by project, and compares the current billing of each project with the estimated billing after implementing the suggestions.
        *
        * @param request GetStorageSuggestionRequest
        * @return GetStorageSuggestionResponse
@@ -2587,7 +2587,7 @@ namespace MaxCompute20220104
       Models::KillJobsResponse killJobs(const Models::KillJobsRequest &request);
 
       /**
-       * @summary Lists the names and types of roles in a specified MaxCompute tenant. You can query role policies by calling GetTenantRolePolicy.
+       * @summary Lists the names and types of roles under a specified MaxCompute tenant. You can query role policies by calling GetTenantRolePolicy.
        *
        * @param request ListAllTenantRolesRequest
        * @param headers map
@@ -2597,7 +2597,7 @@ namespace MaxCompute20220104
       Models::ListAllTenantRolesResponse listAllTenantRolesWithOptions(const Models::ListAllTenantRolesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists the names and types of roles in a specified MaxCompute tenant. You can query role policies by calling GetTenantRolePolicy.
+       * @summary Lists the names and types of roles under a specified MaxCompute tenant. You can query role policies by calling GetTenantRolePolicy.
        *
        * @param request ListAllTenantRolesRequest
        * @return ListAllTenantRolesResponse
@@ -2605,7 +2605,7 @@ namespace MaxCompute20220104
       Models::ListAllTenantRolesResponse listAllTenantRoles(const Models::ListAllTenantRolesRequest &request);
 
       /**
-       * @summary Performs a paging query on the list of analysis artifacts for the current account. You can filter the results by session and artifact type.
+       * @summary Performs a paging query to retrieve the list of analysis artifacts for the current account. Supports filtering by session and artifact type.
        *
        * @param request ListArtifactsRequest
        * @param headers map
@@ -2615,7 +2615,7 @@ namespace MaxCompute20220104
       Models::ListArtifactsResponse listArtifactsWithOptions(const Models::ListArtifactsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paging query on the list of analysis artifacts for the current account. You can filter the results by session and artifact type.
+       * @summary Performs a paging query to retrieve the list of analysis artifacts for the current account. Supports filtering by session and artifact type.
        *
        * @param request ListArtifactsRequest
        * @return ListArtifactsResponse
@@ -2623,7 +2623,7 @@ namespace MaxCompute20220104
       Models::ListArtifactsResponse listArtifacts(const Models::ListArtifactsRequest &request);
 
       /**
-       * @summary Performs a paging query on tables with automatic clustering benefit records for the current tenant in the current region to view the number of benefited jobs, saved compute units, and shuffle data volume for each table.
+       * @summary Queries tables with automatic clustering benefit records for the current tenant in the current region by using paging to view the number of benefited jobs, saved compute resources, and shuffle data volume for each table.
        *
        * @param request ListAutoClusterInfoRequest
        * @param headers map
@@ -2633,7 +2633,7 @@ namespace MaxCompute20220104
       Models::ListAutoClusterInfoResponse listAutoClusterInfoWithOptions(const Models::ListAutoClusterInfoRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paging query on tables with automatic clustering benefit records for the current tenant in the current region to view the number of benefited jobs, saved compute units, and shuffle data volume for each table.
+       * @summary Queries tables with automatic clustering benefit records for the current tenant in the current region by using paging to view the number of benefited jobs, saved compute resources, and shuffle data volume for each table.
        *
        * @param request ListAutoClusterInfoRequest
        * @return ListAutoClusterInfoResponse
@@ -2677,7 +2677,7 @@ namespace MaxCompute20220104
       Models::ListAutoClusterJobInfoResponse listAutoClusterJobInfo(const string &project, const string &table, const Models::ListAutoClusterJobInfoRequest &request);
 
       /**
-       * @summary Queries the clustering suggestions for tables of the current tenant in the current region by using paging, including the recommended cluster keys, bucket count, recommendation score, and estimated saved shuffle data volume.
+       * @summary Performs a paged query to retrieve the clustering suggestions for tables of the current tenant in the current region. The paging results include the recommended cluster keys, bucketing count, recommendation score, and estimated shuffle data volume to be saved.
        *
        * @param request ListAutoClusterSuggestionRequest
        * @param headers map
@@ -2687,7 +2687,7 @@ namespace MaxCompute20220104
       Models::ListAutoClusterSuggestionResponse listAutoClusterSuggestionWithOptions(const Models::ListAutoClusterSuggestionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the clustering suggestions for tables of the current tenant in the current region by using paging, including the recommended cluster keys, bucket count, recommendation score, and estimated saved shuffle data volume.
+       * @summary Performs a paged query to retrieve the clustering suggestions for tables of the current tenant in the current region. The paging results include the recommended cluster keys, bucketing count, recommendation score, and estimated shuffle data volume to be saved.
        *
        * @param request ListAutoClusterSuggestionRequest
        * @return ListAutoClusterSuggestionResponse
@@ -2767,7 +2767,7 @@ namespace MaxCompute20220104
       Models::ListAutoMvByProjectResponse listAutoMvByProject(const string &project, const Models::ListAutoMvByProjectRequest &request);
 
       /**
-       * @summary Lists the automatic materialized view settings and storage quotas for projects of the current tenant.
+       * @summary Lists the automatic materialized view settings and storage quotas for projects of the current tenant by page.
        *
        * @param request ListAutoMvProjectsRequest
        * @param headers map
@@ -2777,7 +2777,7 @@ namespace MaxCompute20220104
       Models::ListAutoMvProjectsResponse listAutoMvProjectsWithOptions(const Models::ListAutoMvProjectsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists the automatic materialized view settings and storage quotas for projects of the current tenant.
+       * @summary Lists the automatic materialized view settings and storage quotas for projects of the current tenant by page.
        *
        * @param request ListAutoMvProjectsRequest
        * @return ListAutoMvProjectsResponse
@@ -2877,7 +2877,7 @@ namespace MaxCompute20220104
       Models::ListConversationsResponse listConversations(const Models::ListConversationsRequest &request);
 
       /**
-       * @summary Performs a paged query on the replication status of internal tables for a specified project in the backup region, including the primary and secondary data version times, version time difference, and consistency. Results can be filtered by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.
+       * @summary Queries the internal table replication status of a specified project in the backup region by using a paged query. The results include the primary and secondary data version times, version time difference, and consistency. You can filter the results by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.
        *
        * @param request ListCrossRegionRepTablesRequest
        * @param headers map
@@ -2887,7 +2887,7 @@ namespace MaxCompute20220104
       Models::ListCrossRegionRepTablesResponse listCrossRegionRepTablesWithOptions(const string &projectName, const Models::ListCrossRegionRepTablesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paged query on the replication status of internal tables for a specified project in the backup region, including the primary and secondary data version times, version time difference, and consistency. Results can be filtered by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.
+       * @summary Queries the internal table replication status of a specified project in the backup region by using a paged query. The results include the primary and secondary data version times, version time difference, and consistency. You can filter the results by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.
        *
        * @param request ListCrossRegionRepTablesRequest
        * @return ListCrossRegionRepTablesResponse
@@ -2913,7 +2913,7 @@ namespace MaxCompute20220104
       Models::ListCrossRegionReplicationsResponse listCrossRegionReplications(const Models::ListCrossRegionReplicationsRequest &request);
 
       /**
-       * @summary Performs a paged query of zone-disaster recovery projects in a specified region with paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.
+       * @summary Performs a paged query on zone-disaster recovery projects in a specified region by using paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.
        *
        * @param request ListDisasterRecoveriesRequest
        * @param headers map
@@ -2923,7 +2923,7 @@ namespace MaxCompute20220104
       Models::ListDisasterRecoveriesResponse listDisasterRecoveriesWithOptions(const Models::ListDisasterRecoveriesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paged query of zone-disaster recovery projects in a specified region with paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.
+       * @summary Performs a paged query on zone-disaster recovery projects in a specified region by using paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.
        *
        * @param request ListDisasterRecoveriesRequest
        * @return ListDisasterRecoveriesResponse
@@ -2931,7 +2931,7 @@ namespace MaxCompute20220104
       Models::ListDisasterRecoveriesResponse listDisasterRecoveries(const Models::ListDisasterRecoveriesRequest &request);
 
       /**
-       * @summary Queries the zone-disaster recovery zones configured for a specified MaxCompute project to view the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.
+       * @summary Queries the zones configured for zone-disaster recovery in a specified MaxCompute project, and retrieves the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.
        *
        * @param request ListDisasterRecoveryAzRequest
        * @param headers map
@@ -2941,7 +2941,7 @@ namespace MaxCompute20220104
       Models::ListDisasterRecoveryAzResponse listDisasterRecoveryAzWithOptions(const string &projectName, const Models::ListDisasterRecoveryAzRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the zone-disaster recovery zones configured for a specified MaxCompute project to view the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.
+       * @summary Queries the zones configured for zone-disaster recovery in a specified MaxCompute project, and retrieves the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.
        *
        * @param request ListDisasterRecoveryAzRequest
        * @return ListDisasterRecoveryAzResponse
@@ -2949,7 +2949,7 @@ namespace MaxCompute20220104
       Models::ListDisasterRecoveryAzResponse listDisasterRecoveryAz(const string &projectName, const Models::ListDisasterRecoveryAzRequest &request);
 
       /**
-       * @summary Performs a paging query on the zone-disaster recovery status of partitions under a specified MaxCompute project and table. Supports exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.
+       * @summary Performs a paged query on the zone-disaster recovery status of partitions in a specified MaxCompute project and table. Supports paging and exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.
        *
        * @param request ListDisasterRecoveryPartitionsRequest
        * @param headers map
@@ -2959,7 +2959,7 @@ namespace MaxCompute20220104
       Models::ListDisasterRecoveryPartitionsResponse listDisasterRecoveryPartitionsWithOptions(const string &projectName, const string &tableName, const Models::ListDisasterRecoveryPartitionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paging query on the zone-disaster recovery status of partitions under a specified MaxCompute project and table. Supports exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.
+       * @summary Performs a paged query on the zone-disaster recovery status of partitions in a specified MaxCompute project and table. Supports paging and exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.
        *
        * @param request ListDisasterRecoveryPartitionsRequest
        * @return ListDisasterRecoveryPartitionsResponse
@@ -2967,7 +2967,7 @@ namespace MaxCompute20220104
       Models::ListDisasterRecoveryPartitionsResponse listDisasterRecoveryPartitions(const string &projectName, const string &tableName, const Models::ListDisasterRecoveryPartitionsRequest &request);
 
       /**
-       * @summary Performs a paged query for the zone-disaster recovery status of tables in a specified MaxCompute project. Supports paging and exact filtering by schema name and table name. The response includes whether a table is partitioned, the logical data volume, the disaster recovery overwrite percentage, and the last modification time.
+       * @summary Queries the zone-disaster recovery status of tables in a specified MaxCompute project using paging, and supports exact filtering by schema name and table name. The returned information includes whether a table is partitioned, the logical data size, the disaster recovery coverage ratio, and the last modified time.
        *
        * @param request ListDisasterRecoveryTablesRequest
        * @param headers map
@@ -2977,7 +2977,7 @@ namespace MaxCompute20220104
       Models::ListDisasterRecoveryTablesResponse listDisasterRecoveryTablesWithOptions(const string &projectName, const Models::ListDisasterRecoveryTablesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paged query for the zone-disaster recovery status of tables in a specified MaxCompute project. Supports paging and exact filtering by schema name and table name. The response includes whether a table is partitioned, the logical data volume, the disaster recovery overwrite percentage, and the last modification time.
+       * @summary Queries the zone-disaster recovery status of tables in a specified MaxCompute project using paging, and supports exact filtering by schema name and table name. The returned information includes whether a table is partitioned, the logical data size, the disaster recovery coverage ratio, and the last modified time.
        *
        * @param request ListDisasterRecoveryTablesRequest
        * @return ListDisasterRecoveryTablesResponse
@@ -3133,7 +3133,7 @@ namespace MaxCompute20220104
       Models::ListLivyServerResponse listLivyServer(const Models::ListLivyServerRequest &request);
 
       /**
-       * @summary Queries the jobs that use a specified materialized view via paging, along with the compute resources consumed and saved by using the view.
+       * @summary Performs a paging query on the jobs that use a specified materialized view, and the compute resources consumed and saved by using the view.
        *
        * @param request ListMaterializedViewJobInfoRequest
        * @param headers map
@@ -3143,7 +3143,7 @@ namespace MaxCompute20220104
       Models::ListMaterializedViewJobInfoResponse listMaterializedViewJobInfoWithOptions(const string &projectName, const string &name, const Models::ListMaterializedViewJobInfoRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the jobs that use a specified materialized view via paging, along with the compute resources consumed and saved by using the view.
+       * @summary Performs a paging query on the jobs that use a specified materialized view, and the compute resources consumed and saved by using the view.
        *
        * @param request ListMaterializedViewJobInfoRequest
        * @return ListMaterializedViewJobInfoResponse
@@ -3151,7 +3151,7 @@ namespace MaxCompute20220104
       Models::ListMaterializedViewJobInfoResponse listMaterializedViewJobInfo(const string &projectName, const string &name, const Models::ListMaterializedViewJobInfoRequest &request);
 
       /**
-       * @summary Performs a paged query on materialized views, creation statuses, and benefit statistics in a specified project. Paging is supported. You can filter the results by name prefix, owner, or status.
+       * @summary Performs a paged query to retrieve materialized views, creation statuses, and benefit statistics in a specified project. You can filter the results by name prefix, owner, or status during paging.
        *
        * @param request ListMaterializedViewsRequest
        * @param headers map
@@ -3161,7 +3161,7 @@ namespace MaxCompute20220104
       Models::ListMaterializedViewsResponse listMaterializedViewsWithOptions(const string &projectName, const Models::ListMaterializedViewsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paged query on materialized views, creation statuses, and benefit statistics in a specified project. Paging is supported. You can filter the results by name prefix, owner, or status.
+       * @summary Performs a paged query to retrieve materialized views, creation statuses, and benefit statistics in a specified project. You can filter the results by name prefix, owner, or status during paging.
        *
        * @param request ListMaterializedViewsRequest
        * @return ListMaterializedViewsResponse
@@ -3519,7 +3519,7 @@ namespace MaxCompute20220104
       Models::ListPeriodicTasksResponse listPeriodicTasks(const string &project, const Models::ListPeriodicTasksRequest &request);
 
       /**
-       * @summary Lists the disaster recovery switchover progress of disaster recovery projects.
+       * @summary Lists the disaster recovery transition progress of disaster recovery projects.
        *
        * @param request ListProjectDrProgressRequest
        * @param headers map
@@ -3529,7 +3529,7 @@ namespace MaxCompute20220104
       Models::ListProjectDrProgressResponse listProjectDrProgressWithOptions(const Models::ListProjectDrProgressRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists the disaster recovery switchover progress of disaster recovery projects.
+       * @summary Lists the disaster recovery transition progress of disaster recovery projects.
        *
        * @param request ListProjectDrProgressRequest
        * @return ListProjectDrProgressResponse
@@ -3999,7 +3999,7 @@ namespace MaxCompute20220104
       Models::LivyProxyResponse livyProxy(const string &livyServerName, const Models::LivyProxyRequest &request);
 
       /**
-       * @summary Queries job rerun prompts. If a job falls back from MaxCompute SQL 2.0 to 1.0, this operation returns prompt messages and help links.
+       * @summary Queries job rerun prompts. Returns prompt messages and help links when a job falls back from MaxCompute SQL 2.0 to 1.0.
        *
        * @param tmpReq MessageInfoRequest
        * @param headers map
@@ -4009,7 +4009,7 @@ namespace MaxCompute20220104
       Models::MessageInfoResponse messageInfoWithOptions(const string &project, const string &instance, const Models::MessageInfoRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries job rerun prompts. If a job falls back from MaxCompute SQL 2.0 to 1.0, this operation returns prompt messages and help links.
+       * @summary Queries job rerun prompts. Returns prompt messages and help links when a job falls back from MaxCompute SQL 2.0 to 1.0.
        *
        * @param request MessageInfoRequest
        * @return MessageInfoResponse
@@ -4089,7 +4089,7 @@ namespace MaxCompute20220104
       Models::QueryDataAnalysisGraphResponse queryDataAnalysisGraph(const Models::QueryDataAnalysisGraphRequest &request);
 
       /**
-       * @summary Queries the level-1 Tunnel slot usage or limit for the current tenant in the requested region and returns a time-sampled metric series. The request body must contain at least an empty object.
+       * @summary Queries the level-1 Tunnel slot usage or limit for the current tenant in the requested region, and returns a time-sampled metric series. The request body must contain at least an empty object.
        *
        * @param request QueryParentTunnelMetricRequest
        * @param headers map
@@ -4099,7 +4099,7 @@ namespace MaxCompute20220104
       Models::QueryParentTunnelMetricResponse queryParentTunnelMetricWithOptions(const string &metric, const Models::QueryParentTunnelMetricRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the level-1 Tunnel slot usage or limit for the current tenant in the requested region and returns a time-sampled metric series. The request body must contain at least an empty object.
+       * @summary Queries the level-1 Tunnel slot usage or limit for the current tenant in the requested region, and returns a time-sampled metric series. The request body must contain at least an empty object.
        *
        * @param request QueryParentTunnelMetricRequest
        * @return QueryParentTunnelMetricResponse
@@ -4423,7 +4423,7 @@ namespace MaxCompute20220104
       Models::RetryMmsTaskResponse retryMmsTask(const string &sourceId, const string &taskId, const Models::RetryMmsTaskRequest &request);
 
       /**
-       * @summary Downloads the offline LogView file of a specified job instance. Returns the binary file as an attachment upon success. Save the response body as a file.
+       * @summary Downloads the offline LogView file of a specified job instance. Returns a binary file as an attachment upon success. Save the response body as a file.
        *
        * @param tmpReq SaveLogviewRequest
        * @param headers map
@@ -4433,7 +4433,7 @@ namespace MaxCompute20220104
       Models::SaveLogviewResponse saveLogviewWithOptions(const string &project, const string &instance, const Models::SaveLogviewRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Downloads the offline LogView file of a specified job instance. Returns the binary file as an attachment upon success. Save the response body as a file.
+       * @summary Downloads the offline LogView file of a specified job instance. Returns a binary file as an attachment upon success. Save the response body as a file.
        *
        * @param request SaveLogviewRequest
        * @return SaveLogviewResponse

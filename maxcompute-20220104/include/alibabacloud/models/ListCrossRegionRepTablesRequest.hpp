@@ -92,9 +92,9 @@ namespace Models
     shared_ptr<int64_t> pageNumber_ {};
     // The maximum number of tables to return per page. Default value: 10. The value must be greater than 0. If the value exceeds 50, it is processed as 50.
     shared_ptr<int64_t> pageSize_ {};
-    // The name of the schema to which the table belongs. The match is performed based on the full name. If this parameter is omitted or an empty string is passed, tables are not filtered by schema.
+    // The name of the schema to which the table belongs. The name is matched exactly. If this parameter is omitted or an empty string is passed, the results are not filtered by schema.
     shared_ptr<string> schemaName_ {};
-    // The name of the table. The match is performed based on the full name. If this parameter is omitted or an empty string is passed, tables are not filtered by table name.
+    // The name of the table. The name is matched exactly. If this parameter is omitted or an empty string is passed, the results are not filtered by table name.
     shared_ptr<string> tableName_ {};
     // The ID of the tenant to which the replication task belongs. If this parameter is omitted or an empty string is passed, the tenant ID corresponding to the current request identity is used.
     shared_ptr<string> tenantId_ {};

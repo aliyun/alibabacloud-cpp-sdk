@@ -110,9 +110,15 @@ namespace Models
 
 
       protected:
-        // The storage disaster recovery status of the project. A value of preparing indicates that the feature is being enabled. A value of inuse indicates that the feature is enabled. A value of shrinking indicates that the feature is being disabled. A value of normal indicates that the storage is restored to normal. A value of failed indicates that the switchover failed. If progress data is missing for a project in the list, the system returns preparing for the project and sets the progress to 0.0.
+        // The storage disaster recovery status of the project. Valid values:
+        // - preparing: enabling
+        // - inuse: enabled
+        // - shrinking: disabling
+        // - normal: restored to normal storage
+        // - failed: transition failed
+        // If progress data is missing for a project in the list, the system returns preparing for the project and 0.0 for the progress.
         shared_ptr<string> drStatus_ {};
-        // The completion percentage of the current enable or disable operation. Valid values: 0.0 to 1.0. For example, a value of 0.75 indicates that the current operation is 75% complete. The system returns 1.0 if the switchover succeeds, and 0.0 if the switchover fails. The system also returns 1.0 if no objects are included in the statistics during the switchover. You must determine the actual status by checking this value together with drStatus.
+        // The completion ratio of the current enabling or disabling operation. Valid values: 0.0 to 1.0. For example, 0.75 indicates that the current operation is 75% complete. The system returns 1.0 if the transition is successful, and 0.0 if the transition fails. The system also returns 1.0 if no objects are involved in the statistics during the transition. You must check the status together with drStatus.
         shared_ptr<double> progress_ {};
         // The name of the project that corresponds to the progress record.
         shared_ptr<string> projectName_ {};
@@ -151,11 +157,11 @@ namespace Models
 
 
     protected:
-      // The list of project progress entries on the current page. If an empty list is returned, the pagination fields are omitted from the response.
+      // The list of project progress entries on the current page. If an empty list is returned, the pagination fields are omitted in the response.
       shared_ptr<vector<Data::DisasterRecoveriesProgress>> disasterRecoveriesProgress_ {};
       // The current page number.
       shared_ptr<int64_t> pageNumber_ {};
-      // The actual page size.
+      // The actual number of entries returned per page.
       shared_ptr<int64_t> pageSize_ {};
       // The total number of disaster recovery registration records that meet the filter conditions.
       shared_ptr<int64_t> totalCount_ {};
@@ -201,15 +207,15 @@ namespace Models
 
 
   protected:
-    // The paging query results for the zone-disaster recovery transform progress of projects.
+    // The paging query results of the zone-disaster recovery transition progress for projects.
     shared_ptr<ListProjectDrProgressResponseBody::Data> data_ {};
-    // The error code. This field is empty if the query succeeds.
+    // The error code. This parameter is empty if the query is successful.
     shared_ptr<string> errorCode_ {};
-    // The error message. This field is empty if the query succeeds.
+    // The error message. This parameter is empty if the query is successful.
     shared_ptr<string> errorMsg_ {};
-    // The HTTP status code in the response body. This field is empty if the query succeeds.
+    // The HTTP status code in the response body. This parameter is empty if the query is successful.
     shared_ptr<int32_t> httpCode_ {};
-    // The unique identifier of the request. You can use this ID for troubleshooting.
+    // The unique identifier of the request. You can use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

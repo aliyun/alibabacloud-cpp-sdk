@@ -75,13 +75,13 @@ namespace Models
 
 
   protected:
-    // The SQL job instance ID.
+    // The ID of the SQL job instance.
     shared_ptr<string> instanceId_ {};
-    // The real-time diagnostic task ID. If omitted, you must specify both projectName and instanceId.
+    // The real-time diagnostic task ID. If omitted, both projectName and instanceId must be provided.
     shared_ptr<string> jobInsightId_ {};
     // The name of the MaxCompute project to which the job instance belongs.
     shared_ptr<string> projectName_ {};
-    // The region ID. If omitted, the region where the current request is initiated is used.
+    // The region ID. If omitted, the region where the current request is made is used.
     shared_ptr<string> region_ {};
     // The tenant ID. If omitted, the tenant to which the current request belongs is used.
     shared_ptr<string> tenantId_ {};

@@ -125,21 +125,21 @@ namespace Models
     shared_ptr<string> accessId_ {};
     // The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.
     shared_ptr<string> accessKey_ {};
-    // The legacy authentication parameter. You can omit this parameter because the current operation uses the request identity to access the job instance.
+    // The legacy authentication parameter. This parameter can be omitted because the current operation uses the request identity to access the job instance.
     shared_ptr<string> authType_ {};
-    // The extended query parameters. Use a JSON object where both keys and values are strings. If omitted, an empty object is used.
+    // The extended query parameters. Specify a JSON object where both keys and values are strings. If omitted, it is processed as an empty object.
     shared_ptr<string> extendParamsShrink_ {};
     // The MaxCompute service registration endpoint.
     shared_ptr<string> h_ {};
-    // The instance ID. You can omit this query parameter because the value is obtained from the instance path parameter.
+    // The instance ID obtained from the path parameter instance. This query parameter can be omitted.
     shared_ptr<string> instanceId_ {};
-    // The project name. You can omit this query parameter because the value is obtained from the project path parameter.
+    // The project name obtained from the path parameter project. This query parameter can be omitted.
     shared_ptr<string> projectName_ {};
     // The list of subkeys used by the selected LogView data items. If omitted, an empty list is used.
     shared_ptr<string> subkeysShrink_ {};
     // The legacy authentication parameter. You do not need to provide a token in this field for the current operation.
     shared_ptr<string> token_ {};
-    // The legacy account identifier. You can omit this parameter because the current operation uses the request identity.
+    // The legacy account identifier. This parameter can be omitted because the current operation uses the request identity.
     shared_ptr<string> yunKp_ {};
   };
 

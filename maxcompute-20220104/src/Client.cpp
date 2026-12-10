@@ -2490,7 +2490,7 @@ GetAclAuthInfoResponse Client::getAclAuthInfo(const string &projectName, const G
 }
 
 /**
- * @summary Queries the estimated benefits of automatic clustering for the current tenant in the current region, summarizing the number of benefiting jobs and the estimated amount of Shuffle data that can be saved, grouped by analysis batch.
+ * @summary Queries the estimated benefits of auto-clustering for the current tenant in the current region, summarizing the number of benefiting jobs and the estimated volume of saved shuffle data by analysis batch.
  *
  * @param request GetAutoClusterEstimatedUtilityRequest
  * @param headers map
@@ -2523,7 +2523,7 @@ GetAutoClusterEstimatedUtilityResponse Client::getAutoClusterEstimatedUtilityWit
 }
 
 /**
- * @summary Queries the estimated benefits of automatic clustering for the current tenant in the current region, summarizing the number of benefiting jobs and the estimated amount of Shuffle data that can be saved, grouped by analysis batch.
+ * @summary Queries the estimated benefits of auto-clustering for the current tenant in the current region, summarizing the number of benefiting jobs and the estimated volume of saved shuffle data by analysis batch.
  *
  * @param request GetAutoClusterEstimatedUtilityRequest
  * @return GetAutoClusterEstimatedUtilityResponse
@@ -2686,7 +2686,7 @@ GetAutoClusterSuggestionResponse Client::getAutoClusterSuggestion(const string &
 }
 
 /**
- * @summary Summarizes the actual benefits of clustering for the current tenant in the current region, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. You can query the benefits for the last day or the cumulative benefits since clustering was applied.
+ * @summary Summarizes the actual benefits of clustering for the current tenant in the current region, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. Retrieves the benefits for the last day or the cumulative benefits since clustering was applied.
  *
  * @param request GetAutoClusterUtilityRequest
  * @param headers map
@@ -2719,7 +2719,7 @@ GetAutoClusterUtilityResponse Client::getAutoClusterUtilityWithOptions(const Get
 }
 
 /**
- * @summary Summarizes the actual benefits of clustering for the current tenant in the current region, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. You can query the benefits for the last day or the cumulative benefits since clustering was applied.
+ * @summary Summarizes the actual benefits of clustering for the current tenant in the current region, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. Retrieves the benefits for the last day or the cumulative benefits since clustering was applied.
  *
  * @param request GetAutoClusterUtilityRequest
  * @return GetAutoClusterUtilityResponse
@@ -3158,7 +3158,7 @@ GetComputeQuotaScheduleResponse Client::getComputeQuotaSchedule(const string &ni
 }
 
 /**
- * @summary Performs a paged query of the message history of a specified session, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.
+ * @summary Queries the message history of a specified session by using paging, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.
  *
  * @param request GetConversationMessagesRequest
  * @param headers map
@@ -3199,7 +3199,7 @@ GetConversationMessagesResponse Client::getConversationMessagesWithOptions(const
 }
 
 /**
- * @summary Performs a paged query of the message history of a specified session, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.
+ * @summary Queries the message history of a specified session by using paging, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.
  *
  * @param request GetConversationMessagesRequest
  * @return GetConversationMessagesResponse
@@ -3317,7 +3317,7 @@ GetDiagnosisCountResponse Client::getDiagnosisCount(const GetDiagnosisCountReque
 }
 
 /**
- * @summary Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the creation time of the disaster recovery. If the project has no disaster recovery registration records, the data field is empty.
+ * @summary Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the disaster recovery creation time. If the project has no disaster recovery registration records, the data field is empty.
  *
  * @param request GetDisasterRecoveryRequest
  * @param headers map
@@ -3350,7 +3350,7 @@ GetDisasterRecoveryResponse Client::getDisasterRecoveryWithOptions(const string 
 }
 
 /**
- * @summary Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the creation time of the disaster recovery. If the project has no disaster recovery registration records, the data field is empty.
+ * @summary Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the disaster recovery creation time. If the project has no disaster recovery registration records, the data field is empty.
  *
  * @param request GetDisasterRecoveryRequest
  * @return GetDisasterRecoveryResponse
@@ -4321,7 +4321,7 @@ GetLogviewDownloadUrlResponse Client::getLogviewDownloadUrl(const string &projec
 }
 
 /**
- * @summary Retrieves the download URL for the LogView table.
+ * @summary Retrieves the download link for the LogView table.
  *
  * @param request GetLogviewTableDownloadUrlRequest
  * @param headers map
@@ -4358,7 +4358,7 @@ GetLogviewTableDownloadUrlResponse Client::getLogviewTableDownloadUrlWithOptions
 }
 
 /**
- * @summary Retrieves the download URL for the LogView table.
+ * @summary Retrieves the download link for the LogView table.
  *
  * @param request GetLogviewTableDownloadUrlRequest
  * @return GetLogviewTableDownloadUrlResponse
@@ -4415,7 +4415,7 @@ GetMaterializedViewResponse Client::getMaterializedView(const string &projectNam
 }
 
 /**
- * @summary Summarizes the usage count, saved computing duration, and resource usage of materialized views for the current tenant in a specified region, as well as the estimated saved computing costs.
+ * @summary Summarizes the usage count, saved computing duration, and resource usage of materialized views for the current tenant in a specified region, along with the estimated computing cost savings.
  *
  * @param request GetMaterializedViewsUtilityRequest
  * @param headers map
@@ -4448,7 +4448,7 @@ GetMaterializedViewsUtilityResponse Client::getMaterializedViewsUtilityWithOptio
 }
 
 /**
- * @summary Summarizes the usage count, saved computing duration, and resource usage of materialized views for the current tenant in a specified region, as well as the estimated saved computing costs.
+ * @summary Summarizes the usage count, saved computing duration, and resource usage of materialized views for the current tenant in a specified region, along with the estimated computing cost savings.
  *
  * @param request GetMaterializedViewsUtilityRequest
  * @return GetMaterializedViewsUtilityResponse
@@ -5130,7 +5130,7 @@ GetMvRecommendationResponse Client::getMvRecommendation(const string &id, const 
 }
 
 /**
- * @summary Queries the latest daily recommendation statistics for the current tenant, including the proportion of jobs that may benefit and their compute resource usage, as well as the estimated compute volume for creating recommended materialized views.
+ * @summary Queries the latest daily recommendation statistics for the current tenant, including the proportion of potentially benefiting jobs and their compute resource usage, and the estimated compute volume for creating recommended materialized views.
  *
  * @param request GetMvRecommendationsUtilityRequest
  * @param headers map
@@ -5157,7 +5157,7 @@ GetMvRecommendationsUtilityResponse Client::getMvRecommendationsUtilityWithOptio
 }
 
 /**
- * @summary Queries the latest daily recommendation statistics for the current tenant, including the proportion of jobs that may benefit and their compute resource usage, as well as the estimated compute volume for creating recommended materialized views.
+ * @summary Queries the latest daily recommendation statistics for the current tenant, including the proportion of potentially benefiting jobs and their compute resource usage, and the estimated compute volume for creating recommended materialized views.
  *
  * @param request GetMvRecommendationsUtilityRequest
  * @return GetMvRecommendationsUtilityResponse
@@ -6066,7 +6066,7 @@ GetRunningJobsResponse Client::getRunningJobs(const GetRunningJobsRequest &reque
 }
 
 /**
- * @summary Queries the diagnostic results of a SQL job. You can query the results by using a real-time diagnostic task ID, or by specifying both the project name and the job instance ID.
+ * @summary Queries the diagnostic results of a SQL job. You can query by using the real-time diagnostic task ID, or by specifying both the project name and the job instance ID.
  *
  * @param request GetSQLJobDiagnosisRequest
  * @param headers map
@@ -6115,7 +6115,7 @@ GetSQLJobDiagnosisResponse Client::getSQLJobDiagnosisWithOptions(const GetSQLJob
 }
 
 /**
- * @summary Queries the diagnostic results of a SQL job. You can query the results by using a real-time diagnostic task ID, or by specifying both the project name and the job instance ID.
+ * @summary Queries the diagnostic results of a SQL job. You can query by using the real-time diagnostic task ID, or by specifying both the project name and the job instance ID.
  *
  * @param request GetSQLJobDiagnosisRequest
  * @return GetSQLJobDiagnosisResponse
@@ -6331,7 +6331,7 @@ GetStorageSizeSummaryResponse Client::getStorageSizeSummary(const GetStorageSize
 }
 
 /**
- * @summary Performs a paging query on tiered storage suggestions for the current tenant by project, and compares the current costs of each project with the estimated costs after implementing the suggestions.
+ * @summary Uses paging to perform a paged query on tiered storage suggestions for the current tenant by project, and compares the current billing of each project with the estimated billing after implementing the suggestions.
  *
  * @param request GetStorageSuggestionRequest
  * @param headers map
@@ -6388,7 +6388,7 @@ GetStorageSuggestionResponse Client::getStorageSuggestionWithOptions(const GetSt
 }
 
 /**
- * @summary Performs a paging query on tiered storage suggestions for the current tenant by project, and compares the current costs of each project with the estimated costs after implementing the suggestions.
+ * @summary Uses paging to perform a paged query on tiered storage suggestions for the current tenant by project, and compares the current billing of each project with the estimated billing after implementing the suggestions.
  *
  * @param request GetStorageSuggestionRequest
  * @return GetStorageSuggestionResponse
@@ -7439,7 +7439,7 @@ KillJobsResponse Client::killJobs(const KillJobsRequest &request) {
 }
 
 /**
- * @summary Lists the names and types of roles in a specified MaxCompute tenant. You can query role policies by calling GetTenantRolePolicy.
+ * @summary Lists the names and types of roles under a specified MaxCompute tenant. You can query role policies by calling GetTenantRolePolicy.
  *
  * @param request ListAllTenantRolesRequest
  * @param headers map
@@ -7476,7 +7476,7 @@ ListAllTenantRolesResponse Client::listAllTenantRolesWithOptions(const ListAllTe
 }
 
 /**
- * @summary Lists the names and types of roles in a specified MaxCompute tenant. You can query role policies by calling GetTenantRolePolicy.
+ * @summary Lists the names and types of roles under a specified MaxCompute tenant. You can query role policies by calling GetTenantRolePolicy.
  *
  * @param request ListAllTenantRolesRequest
  * @return ListAllTenantRolesResponse
@@ -7488,7 +7488,7 @@ ListAllTenantRolesResponse Client::listAllTenantRoles(const ListAllTenantRolesRe
 }
 
 /**
- * @summary Performs a paging query on the list of analysis artifacts for the current account. You can filter the results by session and artifact type.
+ * @summary Performs a paging query to retrieve the list of analysis artifacts for the current account. Supports filtering by session and artifact type.
  *
  * @param request ListArtifactsRequest
  * @param headers map
@@ -7518,6 +7518,10 @@ ListArtifactsResponse Client::listArtifactsWithOptions(const ListArtifactsReques
     query["nextToken"] = request.getNextToken();
   }
 
+  if (!!request.hasReportPath()) {
+    query["reportPath"] = request.getReportPath();
+  }
+
   if (!!request.hasSearch()) {
     query["search"] = request.getSearch();
   }
@@ -7545,7 +7549,7 @@ ListArtifactsResponse Client::listArtifactsWithOptions(const ListArtifactsReques
 }
 
 /**
- * @summary Performs a paging query on the list of analysis artifacts for the current account. You can filter the results by session and artifact type.
+ * @summary Performs a paging query to retrieve the list of analysis artifacts for the current account. Supports filtering by session and artifact type.
  *
  * @param request ListArtifactsRequest
  * @return ListArtifactsResponse
@@ -7557,7 +7561,7 @@ ListArtifactsResponse Client::listArtifacts(const ListArtifactsRequest &request)
 }
 
 /**
- * @summary Performs a paging query on tables with automatic clustering benefit records for the current tenant in the current region to view the number of benefited jobs, saved compute units, and shuffle data volume for each table.
+ * @summary Queries tables with automatic clustering benefit records for the current tenant in the current region by using paging to view the number of benefited jobs, saved compute resources, and shuffle data volume for each table.
  *
  * @param request ListAutoClusterInfoRequest
  * @param headers map
@@ -7606,7 +7610,7 @@ ListAutoClusterInfoResponse Client::listAutoClusterInfoWithOptions(const ListAut
 }
 
 /**
- * @summary Performs a paging query on tables with automatic clustering benefit records for the current tenant in the current region to view the number of benefited jobs, saved compute units, and shuffle data volume for each table.
+ * @summary Queries tables with automatic clustering benefit records for the current tenant in the current region by using paging to view the number of benefited jobs, saved compute resources, and shuffle data volume for each table.
  *
  * @param request ListAutoClusterInfoRequest
  * @return ListAutoClusterInfoResponse
@@ -7752,7 +7756,7 @@ ListAutoClusterJobInfoResponse Client::listAutoClusterJobInfo(const string &proj
 }
 
 /**
- * @summary Queries the clustering suggestions for tables of the current tenant in the current region by using paging, including the recommended cluster keys, bucket count, recommendation score, and estimated saved shuffle data volume.
+ * @summary Performs a paged query to retrieve the clustering suggestions for tables of the current tenant in the current region. The paging results include the recommended cluster keys, bucketing count, recommendation score, and estimated shuffle data volume to be saved.
  *
  * @param request ListAutoClusterSuggestionRequest
  * @param headers map
@@ -7801,7 +7805,7 @@ ListAutoClusterSuggestionResponse Client::listAutoClusterSuggestionWithOptions(c
 }
 
 /**
- * @summary Queries the clustering suggestions for tables of the current tenant in the current region by using paging, including the recommended cluster keys, bucket count, recommendation score, and estimated saved shuffle data volume.
+ * @summary Performs a paged query to retrieve the clustering suggestions for tables of the current tenant in the current region. The paging results include the recommended cluster keys, bucketing count, recommendation score, and estimated shuffle data volume to be saved.
  *
  * @param request ListAutoClusterSuggestionRequest
  * @return ListAutoClusterSuggestionResponse
@@ -8069,7 +8073,7 @@ ListAutoMvByProjectResponse Client::listAutoMvByProject(const string &project, c
 }
 
 /**
- * @summary Lists the automatic materialized view settings and storage quotas for projects of the current tenant.
+ * @summary Lists the automatic materialized view settings and storage quotas for projects of the current tenant by page.
  *
  * @param request ListAutoMvProjectsRequest
  * @param headers map
@@ -8110,7 +8114,7 @@ ListAutoMvProjectsResponse Client::listAutoMvProjectsWithOptions(const ListAutoM
 }
 
 /**
- * @summary Lists the automatic materialized view settings and storage quotas for projects of the current tenant.
+ * @summary Lists the automatic materialized view settings and storage quotas for projects of the current tenant by page.
  *
  * @param request ListAutoMvProjectsRequest
  * @return ListAutoMvProjectsResponse
@@ -8424,7 +8428,7 @@ ListConversationsResponse Client::listConversations(const ListConversationsReque
 }
 
 /**
- * @summary Performs a paged query on the replication status of internal tables for a specified project in the backup region, including the primary and secondary data version times, version time difference, and consistency. Results can be filtered by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.
+ * @summary Queries the internal table replication status of a specified project in the backup region by using a paged query. The results include the primary and secondary data version times, version time difference, and consistency. You can filter the results by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.
  *
  * @param request ListCrossRegionRepTablesRequest
  * @param headers map
@@ -8477,7 +8481,7 @@ ListCrossRegionRepTablesResponse Client::listCrossRegionRepTablesWithOptions(con
 }
 
 /**
- * @summary Performs a paged query on the replication status of internal tables for a specified project in the backup region, including the primary and secondary data version times, version time difference, and consistency. Results can be filtered by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.
+ * @summary Queries the internal table replication status of a specified project in the backup region by using a paged query. The results include the primary and secondary data version times, version time difference, and consistency. You can filter the results by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.
  *
  * @param request ListCrossRegionRepTablesRequest
  * @return ListCrossRegionRepTablesResponse
@@ -8558,7 +8562,7 @@ ListCrossRegionReplicationsResponse Client::listCrossRegionReplications(const Li
 }
 
 /**
- * @summary Performs a paged query of zone-disaster recovery projects in a specified region with paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.
+ * @summary Performs a paged query on zone-disaster recovery projects in a specified region by using paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.
  *
  * @param request ListDisasterRecoveriesRequest
  * @param headers map
@@ -8603,7 +8607,7 @@ ListDisasterRecoveriesResponse Client::listDisasterRecoveriesWithOptions(const L
 }
 
 /**
- * @summary Performs a paged query of zone-disaster recovery projects in a specified region with paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.
+ * @summary Performs a paged query on zone-disaster recovery projects in a specified region by using paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.
  *
  * @param request ListDisasterRecoveriesRequest
  * @return ListDisasterRecoveriesResponse
@@ -8615,7 +8619,7 @@ ListDisasterRecoveriesResponse Client::listDisasterRecoveries(const ListDisaster
 }
 
 /**
- * @summary Queries the zone-disaster recovery zones configured for a specified MaxCompute project to view the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.
+ * @summary Queries the zones configured for zone-disaster recovery in a specified MaxCompute project, and retrieves the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.
  *
  * @param request ListDisasterRecoveryAzRequest
  * @param headers map
@@ -8648,7 +8652,7 @@ ListDisasterRecoveryAzResponse Client::listDisasterRecoveryAzWithOptions(const s
 }
 
 /**
- * @summary Queries the zone-disaster recovery zones configured for a specified MaxCompute project to view the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.
+ * @summary Queries the zones configured for zone-disaster recovery in a specified MaxCompute project, and retrieves the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.
  *
  * @param request ListDisasterRecoveryAzRequest
  * @return ListDisasterRecoveryAzResponse
@@ -8660,7 +8664,7 @@ ListDisasterRecoveryAzResponse Client::listDisasterRecoveryAz(const string &proj
 }
 
 /**
- * @summary Performs a paging query on the zone-disaster recovery status of partitions under a specified MaxCompute project and table. Supports exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.
+ * @summary Performs a paged query on the zone-disaster recovery status of partitions in a specified MaxCompute project and table. Supports paging and exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.
  *
  * @param request ListDisasterRecoveryPartitionsRequest
  * @param headers map
@@ -8709,7 +8713,7 @@ ListDisasterRecoveryPartitionsResponse Client::listDisasterRecoveryPartitionsWit
 }
 
 /**
- * @summary Performs a paging query on the zone-disaster recovery status of partitions under a specified MaxCompute project and table. Supports exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.
+ * @summary Performs a paged query on the zone-disaster recovery status of partitions in a specified MaxCompute project and table. Supports paging and exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.
  *
  * @param request ListDisasterRecoveryPartitionsRequest
  * @return ListDisasterRecoveryPartitionsResponse
@@ -8721,7 +8725,7 @@ ListDisasterRecoveryPartitionsResponse Client::listDisasterRecoveryPartitions(co
 }
 
 /**
- * @summary Performs a paged query for the zone-disaster recovery status of tables in a specified MaxCompute project. Supports paging and exact filtering by schema name and table name. The response includes whether a table is partitioned, the logical data volume, the disaster recovery overwrite percentage, and the last modification time.
+ * @summary Queries the zone-disaster recovery status of tables in a specified MaxCompute project using paging, and supports exact filtering by schema name and table name. The returned information includes whether a table is partitioned, the logical data size, the disaster recovery coverage ratio, and the last modified time.
  *
  * @param request ListDisasterRecoveryTablesRequest
  * @param headers map
@@ -8770,7 +8774,7 @@ ListDisasterRecoveryTablesResponse Client::listDisasterRecoveryTablesWithOptions
 }
 
 /**
- * @summary Performs a paged query for the zone-disaster recovery status of tables in a specified MaxCompute project. Supports paging and exact filtering by schema name and table name. The response includes whether a table is partitioned, the logical data volume, the disaster recovery overwrite percentage, and the last modification time.
+ * @summary Queries the zone-disaster recovery status of tables in a specified MaxCompute project using paging, and supports exact filtering by schema name and table name. The returned information includes whether a table is partitioned, the logical data size, the disaster recovery coverage ratio, and the last modified time.
  *
  * @param request ListDisasterRecoveryTablesRequest
  * @return ListDisasterRecoveryTablesResponse
@@ -9380,7 +9384,7 @@ ListLivyServerResponse Client::listLivyServer(const ListLivyServerRequest &reque
 }
 
 /**
- * @summary Queries the jobs that use a specified materialized view via paging, along with the compute resources consumed and saved by using the view.
+ * @summary Performs a paging query on the jobs that use a specified materialized view, and the compute resources consumed and saved by using the view.
  *
  * @param request ListMaterializedViewJobInfoRequest
  * @param headers map
@@ -9421,7 +9425,7 @@ ListMaterializedViewJobInfoResponse Client::listMaterializedViewJobInfoWithOptio
 }
 
 /**
- * @summary Queries the jobs that use a specified materialized view via paging, along with the compute resources consumed and saved by using the view.
+ * @summary Performs a paging query on the jobs that use a specified materialized view, and the compute resources consumed and saved by using the view.
  *
  * @param request ListMaterializedViewJobInfoRequest
  * @return ListMaterializedViewJobInfoResponse
@@ -9433,7 +9437,7 @@ ListMaterializedViewJobInfoResponse Client::listMaterializedViewJobInfo(const st
 }
 
 /**
- * @summary Performs a paged query on materialized views, creation statuses, and benefit statistics in a specified project. Paging is supported. You can filter the results by name prefix, owner, or status.
+ * @summary Performs a paged query to retrieve materialized views, creation statuses, and benefit statistics in a specified project. You can filter the results by name prefix, owner, or status during paging.
  *
  * @param request ListMaterializedViewsRequest
  * @param headers map
@@ -9502,7 +9506,7 @@ ListMaterializedViewsResponse Client::listMaterializedViewsWithOptions(const str
 }
 
 /**
- * @summary Performs a paged query on materialized views, creation statuses, and benefit statistics in a specified project. Paging is supported. You can filter the results by name prefix, owner, or status.
+ * @summary Performs a paged query to retrieve materialized views, creation statuses, and benefit statistics in a specified project. You can filter the results by name prefix, owner, or status during paging.
  *
  * @param request ListMaterializedViewsRequest
  * @return ListMaterializedViewsResponse
@@ -10723,7 +10727,7 @@ ListPeriodicTasksResponse Client::listPeriodicTasks(const string &project, const
 }
 
 /**
- * @summary Lists the disaster recovery switchover progress of disaster recovery projects.
+ * @summary Lists the disaster recovery transition progress of disaster recovery projects.
  *
  * @param request ListProjectDrProgressRequest
  * @param headers map
@@ -10768,7 +10772,7 @@ ListProjectDrProgressResponse Client::listProjectDrProgressWithOptions(const Lis
 }
 
 /**
- * @summary Lists the disaster recovery switchover progress of disaster recovery projects.
+ * @summary Lists the disaster recovery transition progress of disaster recovery projects.
  *
  * @param request ListProjectDrProgressRequest
  * @return ListProjectDrProgressResponse
@@ -12337,7 +12341,7 @@ LivyProxyResponse Client::livyProxy(const string &livyServerName, const LivyProx
 }
 
 /**
- * @summary Queries job rerun prompts. If a job falls back from MaxCompute SQL 2.0 to 1.0, this operation returns prompt messages and help links.
+ * @summary Queries job rerun prompts. Returns prompt messages and help links when a job falls back from MaxCompute SQL 2.0 to 1.0.
  *
  * @param tmpReq MessageInfoRequest
  * @param headers map
@@ -12416,7 +12420,7 @@ MessageInfoResponse Client::messageInfoWithOptions(const string &project, const 
 }
 
 /**
- * @summary Queries job rerun prompts. If a job falls back from MaxCompute SQL 2.0 to 1.0, this operation returns prompt messages and help links.
+ * @summary Queries job rerun prompts. Returns prompt messages and help links when a job falls back from MaxCompute SQL 2.0 to 1.0.
  *
  * @param request MessageInfoRequest
  * @return MessageInfoResponse
@@ -12757,7 +12761,7 @@ QueryDataAnalysisGraphResponse Client::queryDataAnalysisGraph(const QueryDataAna
 }
 
 /**
- * @summary Queries the level-1 Tunnel slot usage or limit for the current tenant in the requested region and returns a time-sampled metric series. The request body must contain at least an empty object.
+ * @summary Queries the level-1 Tunnel slot usage or limit for the current tenant in the requested region, and returns a time-sampled metric series. The request body must contain at least an empty object.
  *
  * @param request QueryParentTunnelMetricRequest
  * @param headers map
@@ -12812,7 +12816,7 @@ QueryParentTunnelMetricResponse Client::queryParentTunnelMetricWithOptions(const
 }
 
 /**
- * @summary Queries the level-1 Tunnel slot usage or limit for the current tenant in the requested region and returns a time-sampled metric series. The request body must contain at least an empty object.
+ * @summary Queries the level-1 Tunnel slot usage or limit for the current tenant in the requested region, and returns a time-sampled metric series. The request body must contain at least an empty object.
  *
  * @param request QueryParentTunnelMetricRequest
  * @return QueryParentTunnelMetricResponse
@@ -13691,7 +13695,7 @@ RetryMmsTaskResponse Client::retryMmsTask(const string &sourceId, const string &
 }
 
 /**
- * @summary Downloads the offline LogView file of a specified job instance. Returns the binary file as an attachment upon success. Save the response body as a file.
+ * @summary Downloads the offline LogView file of a specified job instance. Returns a binary file as an attachment upon success. Save the response body as a file.
  *
  * @param tmpReq SaveLogviewRequest
  * @param headers map
@@ -13770,7 +13774,7 @@ SaveLogviewResponse Client::saveLogviewWithOptions(const string &project, const 
 }
 
 /**
- * @summary Downloads the offline LogView file of a specified job instance. Returns the binary file as an attachment upon success. Save the response body as a file.
+ * @summary Downloads the offline LogView file of a specified job instance. Returns a binary file as an attachment upon success. Save the response body as a file.
  *
  * @param request SaveLogviewRequest
  * @return SaveLogviewResponse

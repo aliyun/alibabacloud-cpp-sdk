@@ -397,25 +397,25 @@ namespace Models
         shared_ptr<vector<MaterializedViewList::RefreshHistory>> refreshHistory_ {};
         // **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
         shared_ptr<int64_t> refreshIntervalMinutes_ {};
-        // The cumulative saved computing volume, calculated by multiplying the scan volume by the complexity.
+        // The cumulative saved computing volume, which is calculated by multiplying the scanned data volume by the complexity.
         shared_ptr<int64_t> savedCalculation_ {};
-        // The saved computing volume on the previous statistical day, calculated by multiplying the scan volume by the complexity.
+        // The saved computing volume on the previous statistical day, which is calculated by multiplying the scanned data volume by the complexity.
         shared_ptr<int64_t> savedCalculationLastDay_ {};
         // The cumulative saved compute resource usage. Unit: CU hours.
         shared_ptr<double> savedCu_ {};
         // The saved compute resource usage on the previous statistical day. Unit: CU hours.
         shared_ptr<double> savedCuLastDay_ {};
-        // The cumulative saved job computing duration. Unit: seconds.
+        // The cumulative saved computing duration of jobs. Unit: seconds.
         shared_ptr<int64_t> savedTime_ {};
-        // The saved job computing duration on the previous statistical day. Unit: seconds.
+        // The saved computing duration of jobs on the previous statistical day. Unit: seconds.
         shared_ptr<int64_t> savedTimeLastDay_ {};
         // The name of the schema to which the materialized view belongs.
         shared_ptr<string> schema_ {};
         // **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
         shared_ptr<int64_t> size_ {};
-        // The creation status. Valid values: CREATED (the view is created), CREATING (the view is being created), NOT_CREATE (the view is not created), and UNKNOWN (the status is unknown).
+        // The creation status. Valid values: CREATED (created), CREATING (being created), NOT_CREATE (not created), and UNKNOWN (unknown).
         shared_ptr<string> status_ {};
-        // The cumulative number of times the materialized view is used by jobs.
+        // The cumulative number of times the materialized view has been used by jobs.
         shared_ptr<int64_t> usedCount_ {};
         // The number of times the materialized view was used by jobs on the previous statistical day.
         shared_ptr<int64_t> usedCountLastDay_ {};

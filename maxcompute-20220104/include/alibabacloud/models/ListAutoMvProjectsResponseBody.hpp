@@ -119,11 +119,11 @@ namespace Models
       protected:
         // Indicates whether automatic materialized views are enabled.
         shared_ptr<bool> enable_ {};
-        // The MaxCompute project name.
+        // The name of the MaxCompute project.
         shared_ptr<string> project_ {};
         // The storage quota for automatic materialized views, in GB. A value of -1 indicates that no quota is configured.
         shared_ptr<int64_t> storageSize_ {};
-        // **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
+        // **[Deprecated]** Do not rely on this field. This operation does not populate this field.
         shared_ptr<bool> systemGrayscale_ {};
       };
 
@@ -153,7 +153,7 @@ namespace Models
 
 
     protected:
-      // The list of automatic materialized view configurations for projects.
+      // The list of automatic materialized view configurations for the projects.
       shared_ptr<vector<Data::DataList>> dataList_ {};
       // The pagination cursor for the next page.
       shared_ptr<string> marker_ {};
@@ -201,7 +201,7 @@ namespace Models
 
 
   protected:
-    // The list of project configurations and cursor pagination information.
+    // The list of project configurations and the cursor pagination information.
     shared_ptr<ListAutoMvProjectsResponseBody::Data> data_ {};
     // The error code returned when the request fails.
     shared_ptr<string> errorCode_ {};
@@ -209,7 +209,7 @@ namespace Models
     shared_ptr<string> errorMsg_ {};
     // The HTTP status code of the request.
     shared_ptr<int32_t> httpCode_ {};
-    // The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
+    // The unique identifier of the API request. Provide this identifier when you troubleshoot call issues.
     shared_ptr<string> requestId_ {};
   };
 

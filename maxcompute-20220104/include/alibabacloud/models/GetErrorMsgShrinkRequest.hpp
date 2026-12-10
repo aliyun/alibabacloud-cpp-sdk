@@ -123,19 +123,19 @@ namespace Models
   protected:
     // The legacy authentication parameter. You do not need to provide an AccessKey ID in this field for the current operation.
     shared_ptr<string> accessId_ {};
-    // The legacy authentication parameter. You do not need to provide an AccessKey secret in this field for the current operation.
+    // The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.
     shared_ptr<string> accessKey_ {};
     // The legacy authentication parameter. You can omit this parameter because the current operation uses the request identity to access the job instance.
     shared_ptr<string> authType_ {};
-    // The job parsing parameters. You can set the type parameter to sqlrt or maxframe_create_session. By default, the SQL job parser is used.
+    // The job parsing parameters. You can set the type to sqlrt or maxframe_create_session. By default, the SQL job parser is used.
     shared_ptr<string> extendParamsShrink_ {};
     // The MaxCompute endpoint.
     shared_ptr<string> h_ {};
-    // The instance ID, which is obtained from the instance path parameter. You can omit this query parameter.
+    // The instance ID obtained from the path parameter instance. You can omit this query parameter.
     shared_ptr<string> instanceId_ {};
-    // The project name, which is obtained from the project path parameter. You can omit this query parameter.
+    // The project name obtained from the path parameter project. You can omit this query parameter.
     shared_ptr<string> projectName_ {};
-    // The list of subkeys used by the selected LogView data items. If omitted, an empty list is used.
+    // The list of subkeys used by the selected LogView data items. If omitted, the value is an empty list.
     shared_ptr<string> subkeysShrink_ {};
     // The legacy authentication parameter. You do not need to provide a token in this field for the current operation.
     shared_ptr<string> token_ {};

@@ -77,7 +77,7 @@ namespace Models
 
 
   protected:
-    // The file stream in the HTTP response. Read this stream upon a successful download.
+    // The file stream read from the HTTP response upon a successful download.
     Darabonba::Json data_ {};
     // The error code. This field is empty upon success.
     shared_ptr<string> errorCode_ {};
@@ -85,7 +85,7 @@ namespace Models
     shared_ptr<string> errorMsg_ {};
     // The status code in the response body. This field is empty upon a successful query.
     shared_ptr<int32_t> httpCode_ {};
-    // The unique identifier of the request. You can use this ID to troubleshoot issues.
+    // The unique identifier of the request, which can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

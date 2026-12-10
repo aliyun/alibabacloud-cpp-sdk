@@ -191,34 +191,34 @@ namespace Models
     protected:
       // The disaster recovery status of each zone. The key is the zone identifier, and the value is the status object of the zone.
       shared_ptr<map<string, DataAzStatusDetailValue>> azStatusDetail_ {};
-      // The creation time of the disaster recovery. This field is not returned by the current operation.
+      // The time when disaster recovery was created. This field is not returned by the current API operation.
       shared_ptr<string> createTime_ {};
       // The volume of data stored in the project.
       shared_ptr<int64_t> dataSize_ {};
-      // The creation time of the disaster recovery registration for the project. The value is a UNIX timestamp in milliseconds.
+      // The creation time of the disaster recovery registration for the project, represented as a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> drCreateTime_ {};
       // The storage disaster recovery status of the project. Valid values:
-      // - preparing: Enabling.
-      // - inuse: Enabled.
-      // - shrinking: Disabling.
-      // - normal: Restored to normal storage.
-      // - failed: The status transition failed.
+      // - preparing: Disaster recovery is being enabled.
+      // - inuse: Disaster recovery is enabled.
+      // - shrinking: Disaster recovery is being disabled.
+      // - normal: Storage is restored to normal.
+      // - failed: Status transition failed.
       shared_ptr<string> drStatus_ {};
-      // This field is not returned by the current operation.
+      // This field is not returned by the current API operation.
       shared_ptr<int64_t> id_ {};
-      // Specifies whether disaster recovery is enabled for compute resources.
+      // Indicates whether disaster recovery is enabled for compute.
       shared_ptr<bool> isComputeDr_ {};
-      // Specifies whether disaster recovery is enabled for resources.
+      // Indicates whether disaster recovery is enabled for resources.
       shared_ptr<bool> isResourceDr_ {};
-      // The time when the default compute quota of the project was last switched to another zone. The value is a UNIX timestamp in milliseconds. This field is empty if no switchover time is available.
+      // The time when the default compute quota of the project last switched zones, represented as a UNIX timestamp in milliseconds. This field is empty if no switch time is available.
       shared_ptr<int64_t> lastSwitchTime_ {};
       // The name of the project.
       shared_ptr<string> projectName_ {};
-      // The quota name. This field is not returned by the current operation.
+      // The quota name. This field is not returned by the current API operation.
       shared_ptr<string> quotaNickname_ {};
-      // The region. This field is not returned by the current operation.
+      // The region. This field is not returned by the current API operation.
       shared_ptr<string> region_ {};
-      // The running status. This field is not returned by the current operation.
+      // The running status. This field is not returned by the current API operation.
       shared_ptr<string> status_ {};
       // The number of tables recorded in the disaster recovery metadata.
       shared_ptr<int64_t> tableCnt_ {};
@@ -264,15 +264,15 @@ namespace Models
 
 
   protected:
-    // The disaster recovery details of the specified project. This field is empty if no disaster recovery registration records exist.
+    // The disaster recovery details of the specified project. This parameter is empty if no disaster recovery registration record exists.
     shared_ptr<GetDisasterRecoveryResponseBody::Data> data_ {};
-    // The error code. This field is empty if the query is successful.
+    // The error code. This parameter is empty if the query is successful.
     shared_ptr<string> errorCode_ {};
-    // The error message. This field is empty if the query is successful.
+    // The error message. This parameter is empty if the query is successful.
     shared_ptr<string> errorMsg_ {};
-    // The HTTP status code in the response body. This field is empty if the query is successful.
+    // The HTTP status code in the response body. This parameter is empty if the query is successful.
     shared_ptr<int32_t> httpCode_ {};
-    // The unique identifier of the request. You can use this ID to troubleshoot issues.
+    // The unique identifier of the request, which can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

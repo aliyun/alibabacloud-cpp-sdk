@@ -115,11 +115,11 @@ namespace Models
       shared_ptr<int64_t> benefitJobCount_ {};
       // **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.
       shared_ptr<double> cuUsage_ {};
-      // The actual date of the analysis batch used to summarize the estimated benefits, in the yyyyMMdd format.
+      // The actual date of the analysis batch used to aggregate the estimated benefits, in the yyyyMMdd format.
       shared_ptr<string> date_ {};
       // **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.
       shared_ptr<double> savedCu_ {};
-      // The total estimated amount of Shuffle data that can be saved by the eligible job instances, in GB.
+      // The total estimated volume of shuffle data that can be saved by the eligible job instances, in GB.
       shared_ptr<double> savedShuffle_ {};
       // **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.
       shared_ptr<double> savedTime_ {};
@@ -165,7 +165,7 @@ namespace Models
 
 
   protected:
-    // The result of the query for the estimated benefits of automatic clustering for the tenant.
+    // The result of the query on the estimated benefits of auto-clustering for the tenant.
     shared_ptr<GetAutoClusterEstimatedUtilityResponseBody::Data> data_ {};
     // The error code returned when the request fails.
     shared_ptr<string> errorCode_ {};
@@ -173,7 +173,7 @@ namespace Models
     shared_ptr<string> errorMsg_ {};
     // The HTTP status code of the request.
     shared_ptr<int32_t> httpCode_ {};
-    // The unique identifier of the API request. Provide this identifier when troubleshooting issues.
+    // The unique identifier of the API request. Provide this identifier when troubleshooting call issues.
     shared_ptr<string> requestId_ {};
   };
 

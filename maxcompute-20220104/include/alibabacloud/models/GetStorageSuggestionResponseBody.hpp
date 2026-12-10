@@ -219,19 +219,19 @@ namespace Models
         shared_ptr<int64_t> lastAccessTime_ {};
         // **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
         shared_ptr<string> partition_ {};
-        // The current storage cost. For the currency, see priceUnit.
+        // The current storage cost. The currency is specified by priceUnit.
         shared_ptr<double> price_ {};
         // The currency of the cost. RMB indicates Chinese yuan, and DOLLAR indicates US dollars.
         shared_ptr<string> priceUnit_ {};
         // The name of the MaxCompute project to which the table belongs.
         shared_ptr<string> project_ {};
-        // The estimated storage cost saved after applying the suggestions. For the currency, see priceUnit.
+        // The estimated storage cost saved after the suggestion is applied. The currency is specified by priceUnit.
         shared_ptr<double> savedPrice_ {};
         // **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
         shared_ptr<string> schema_ {};
         // **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
         shared_ptr<double> size_ {};
-        // The estimated storage cost after applying the suggested plan. For the currency, see priceUnit.
+        // The estimated storage cost after the suggested plan is applied. The currency is specified by priceUnit.
         shared_ptr<double> suggestedPrice_ {};
         // **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
         shared_ptr<string> suggestedType_ {};
@@ -283,11 +283,11 @@ namespace Models
 
 
     protected:
-      // The date corresponding to the statistical data, in the format of yyyyMMdd.
+      // The date corresponding to the statistical data, in the yyyyMMdd format.
       shared_ptr<string> date_ {};
-      // The actual page number of the query. Pages start from 1.
+      // The actual page number of the current query. Pages start from 1.
       shared_ptr<int64_t> pageNumber_ {};
-      // The page size used for the query.
+      // The page size used for the current query.
       shared_ptr<int64_t> pageSize_ {};
       // The list of suggestions aggregated by project. Each record corresponds to a project.
       shared_ptr<vector<Data::StorageSuggestionInfoList>> storageSuggestionInfoList_ {};
@@ -343,7 +343,7 @@ namespace Models
     shared_ptr<string> errorMsg_ {};
     // The HTTP status code of the request.
     shared_ptr<int32_t> httpCode_ {};
-    // The unique identifier of the API request. Provide this identifier when troubleshooting call issues.
+    // The unique identifier of the API request. Provide this identifier when troubleshooting API calls.
     shared_ptr<string> requestId_ {};
   };
 

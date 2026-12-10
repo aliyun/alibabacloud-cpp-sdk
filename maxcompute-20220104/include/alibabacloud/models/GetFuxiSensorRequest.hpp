@@ -129,23 +129,23 @@ namespace Models
   protected:
     // The legacy authentication parameter. You do not need to provide an AccessKey ID in this field for the current operation.
     shared_ptr<string> accessId_ {};
-    // The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.
+    // The legacy authentication parameter. You do not need to provide an AccessKey secret in this field for the current operation.
     shared_ptr<string> accessKey_ {};
-    // The legacy authentication parameter. This parameter is optional because the current operation uses the request identity to access the job instance.
+    // The legacy authentication parameter. This parameter can be omitted because the current operation uses the request identity to access the job instance.
     shared_ptr<string> authType_ {};
-    // The query parameters. This parameter must include the log ID logId, the start time from, and the end time to. Time values use integer strings, and from must not be greater than to.
+    // The query parameters. The value must include the log ID logId, the start time from, and the end time to. Time values are integer strings, and from must not be greater than to.
     shared_ptr<map<string, string>> extendParams_ {};
     // The MaxCompute service registration endpoint.
     shared_ptr<string> h_ {};
-    // The instance ID is obtained from the path parameter instance. You can omit this query parameter.
+    // The instance ID is obtained from the path parameter instance. This query parameter can be omitted.
     shared_ptr<string> instanceId_ {};
-    // The project name is obtained from the path parameter project. You can omit this query parameter.
+    // The project name is obtained from the path parameter project. This query parameter can be omitted.
     shared_ptr<string> projectName_ {};
-    // The list of subkeys used by the selected LogView data items. If omitted, an empty list is used.
+    // The list of subkeys used by the selected LogView data items. If omitted, the value is an empty list.
     shared_ptr<vector<string>> subkeys_ {};
     // The legacy authentication parameter. You do not need to provide a token in this field for the current operation.
     shared_ptr<string> token_ {};
-    // The legacy account identifier. You can omit this parameter because the current operation uses the request identity.
+    // The legacy account identifier. This parameter can be omitted because the current operation uses the request identity.
     shared_ptr<string> yunKp_ {};
   };
 

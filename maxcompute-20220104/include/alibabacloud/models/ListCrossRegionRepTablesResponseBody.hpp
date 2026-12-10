@@ -183,13 +183,13 @@ namespace Models
 
 
       protected:
-        // The data version time in the backup region. For partitioned tables with partition statistics, the backup version time of the same partition mentioned above is used. The format is yyyy-MM-dd HH:mm:ss, and the time zone is UTC+8.
+        // The data version time in the backup region. For partitioned tables with partition statistics, the backup version time of the same partitions mentioned above is used. The format is yyyy-MM-dd HH:mm:ss, and the time zone is UTC+8.
         shared_ptr<string> backupDataVersionTime_ {};
         // The number of partitions with identical primary and secondary data versions among the partitions involved in the statistics. This field applies to partitioned tables.
         shared_ptr<int32_t> consistentPartitionCnt_ {};
         // The difference between the data version time in the primary region and the corresponding backup version time, in milliseconds.
         shared_ptr<int64_t> delay_ {};
-        // Indicates whether the primary and secondary data versions are consistent. For non-partitioned tables, the primary and secondary versions of the table are compared. For partitioned tables, true is returned only when partition statistics are obtained and all partitions involved in the statistics are consistent.
+        // Indicates whether the primary and secondary data versions are consistent. For non-partitioned tables, the primary and secondary versions of the table are compared. For partitioned tables, true is returned if partition statistics are obtained and all partitions involved in the statistics are consistent.
         shared_ptr<bool> isConsistent_ {};
         // Indicates whether the table is a partitioned table. Valid values:
         // - true: The table is a partitioned table.
@@ -203,7 +203,7 @@ namespace Models
         shared_ptr<string> projectName_ {};
         // The name of the schema to which the table belongs.
         shared_ptr<string> schemaName_ {};
-        // The table ID. This field is not returned in the current API implementation.
+        // The table ID. The current API implementation does not return this field.
         shared_ptr<string> tableId_ {};
         // The name of the table.
         shared_ptr<string> tableName_ {};
@@ -248,7 +248,7 @@ namespace Models
       shared_ptr<int64_t> pageNumber_ {};
       // The actual maximum number of entries per page used for the current query.
       shared_ptr<int64_t> pageSize_ {};
-      // The total number of internal tables that match the query conditions. Only tables that have a cluster storage path are counted.
+      // The total number of internal tables that match the query conditions. Only tables with existing cluster storage paths are counted.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -292,7 +292,7 @@ namespace Models
 
 
   protected:
-    // The query result, which includes the table replication details on the current page. If matching replication tasks are found, pagination information is also returned.
+    // The query results, which include the table replication details on the current page. If matching replication tasks are found, pagination information is also returned.
     shared_ptr<ListCrossRegionRepTablesResponseBody::Data> data_ {};
     // The error code returned when the request fails. For example, if the page number is less than 1, ILLEGAL_ARGUMENT is returned.
     shared_ptr<string> errorCode_ {};

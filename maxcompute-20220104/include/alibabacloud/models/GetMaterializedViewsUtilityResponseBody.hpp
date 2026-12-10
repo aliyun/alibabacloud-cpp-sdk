@@ -167,33 +167,27 @@ namespace Models
 
 
     protected:
-      // The date of benefit statistics, in the yyyyMMdd format.
+      // The benefit statistics date in the yyyyMMdd format.
       shared_ptr<string> ds_ {};
       // **[Deprecated]** A single project name is not populated during summarization.
       shared_ptr<string> projectName_ {};
-      // The saved computing volume. For the unit, see savedCalculationUnit.
+      // The saved computing volume. The unit is specified by savedCalculationUnit.
       shared_ptr<double> savedCalculation_ {};
-      // The estimated computing costs based on the saved computing volume. For the currency, see savedCalculationPriceUnit.
+      // The estimated computing costs based on the saved computing volume. The currency is specified by savedCalculationPriceUnit.
       shared_ptr<double> savedCalculationPrice_ {};
-      // The currency of the estimated saved computing costs. Valid values:
-      // - RMB: Chinese yuan.
-      // - DOLLAR: US dollar.
+      // The currency of the estimated computing cost savings. Valid values: RMB (Chinese yuan) and DOLLAR (US dollar).
       shared_ptr<string> savedCalculationPriceUnit_ {};
-      // The unit of the computing volume. Valid values: B, KB, MB, GB, TB, and PB.
+      // The computing volume unit. Valid values: B, KB, MB, GB, TB, and PB.
       shared_ptr<string> savedCalculationUnit_ {};
-      // The saved usage of compute resources, in CU hours.
+      // The saved compute resource usage in CU hours.
       shared_ptr<double> savedCu_ {};
-      // **[Deprecated]** The backend does not populate this field. For the estimated saved computing costs, see savedCalculationPrice.
+      // **[Deprecated]** The backend does not populate this field. For the estimated computing cost savings, see savedCalculationPrice.
       shared_ptr<double> savedPrice_ {};
       // **[Deprecated]** The backend does not populate this field. For the currency, see savedCalculationPriceUnit.
       shared_ptr<string> savedPriceUnit_ {};
-      // The saved computing duration of jobs. For the unit, see savedTimeUnit.
+      // The saved computing duration for jobs. The unit is specified by savedTimeUnit.
       shared_ptr<double> savedTime_ {};
-      // The duration unit. Valid values:
-      // - s: seconds.
-      // - m: minutes.
-      // - h: hours.
-      // - d: days.
+      // The duration unit. Valid values: s (seconds), m (minutes), h (hours), and d (days).
       shared_ptr<string> savedTimeUnit_ {};
       // The number of times the materialized view is used by jobs.
       shared_ptr<int64_t> usageNum_ {};
@@ -247,7 +241,7 @@ namespace Models
     shared_ptr<string> errorMsg_ {};
     // The HTTP status code of the request.
     shared_ptr<int32_t> httpCode_ {};
-    // The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
+    // The unique identifier of the API request. Provide this identifier when you troubleshoot API call issues.
     shared_ptr<string> requestId_ {};
   };
 

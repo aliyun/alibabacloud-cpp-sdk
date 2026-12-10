@@ -186,7 +186,7 @@ namespace Models
         shared_ptr<double> suggestedSize_ {};
         // The unit of the estimated storage volume after the plan is implemented.
         shared_ptr<string> suggestedUnit_ {};
-        // The summary dimension. standardStorage, lowFreqStorage, and longTermStorage represent standard storage, low-frequency storage, and long-term storage, respectively. totalStorage represents the total.
+        // The summary dimension. standardStorage, lowFreqStorage, and longTermStorage indicate standard, low-frequency, and long-term storage, respectively. totalStorage indicates the total.
         shared_ptr<string> type_ {};
         // The unit of the current storage volume.
         shared_ptr<string> unit_ {};

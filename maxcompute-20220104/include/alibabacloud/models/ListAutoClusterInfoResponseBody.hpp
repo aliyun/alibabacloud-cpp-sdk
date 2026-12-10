@@ -218,7 +218,7 @@ namespace Models
         shared_ptr<string> date_ {};
         // The name of the MaxCompute project.
         shared_ptr<string> project_ {};
-        // The compute units saved by automatic clustering, in CU hours.
+        // The compute resources saved by automatic clustering, in CU hours.
         shared_ptr<double> savedCu_ {};
         // The shuffle data volume saved by automatic clustering, in GB.
         shared_ptr<double> savedShuffle_ {};

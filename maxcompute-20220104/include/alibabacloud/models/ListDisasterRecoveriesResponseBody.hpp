@@ -223,7 +223,12 @@ namespace Models
         shared_ptr<int64_t> dataSize_ {};
         // The creation time of the project disaster recovery registration, represented as a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> drCreateTime_ {};
-        // The storage disaster recovery status. Valid values: preparing (enabling), inuse (enabled), shrinking (disabling), normal (restored to normal storage), and failed (conversion failed).
+        // The storage disaster recovery status. Valid values:
+        // - preparing: The feature is being enabled.
+        // - inuse: The feature is enabled.
+        // - shrinking: The feature is being disabled.
+        // - normal: Normal storage is restored.
+        // - failed: The conversion failed.
         shared_ptr<string> drStatus_ {};
         // This field is not returned by the current list API operation.
         shared_ptr<int64_t> id_ {};
@@ -231,7 +236,7 @@ namespace Models
         shared_ptr<bool> isComputeDr_ {};
         // This field is not returned by the current list API operation.
         shared_ptr<bool> isResourceDr_ {};
-        // The time when the default compute quota of the project last switched active zones, represented as a UNIX timestamp in milliseconds. This parameter is empty if no available time exists.
+        // The time when the default compute quota of the project was last switched to another active zone, represented as a UNIX timestamp in milliseconds. This parameter is empty if there is no available time.
         shared_ptr<int64_t> lastSwitchTime_ {};
         // The project name.
         shared_ptr<string> projectName_ {};
@@ -284,7 +289,7 @@ namespace Models
       shared_ptr<int64_t> pageNumber_ {};
       // The actual number of entries per page.
       shared_ptr<int64_t> pageSize_ {};
-      // The total number of disaster recovery registration records that match the filter conditions.
+      // The total number of disaster recovery registration records that meet the filtering conditions.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -328,7 +333,7 @@ namespace Models
 
 
   protected:
-    // The paged query results of zone-disaster recovery projects with paging.
+    // The paged query results of zone-disaster recovery projects returned by paging.
     shared_ptr<ListDisasterRecoveriesResponseBody::Data> data_ {};
     // The error code. This parameter is empty if the request is successful.
     shared_ptr<string> errorCode_ {};

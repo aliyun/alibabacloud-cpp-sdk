@@ -167,17 +167,17 @@ namespace Models
 
 
     protected:
-      // The date for benefit statistics, in the yyyyMMdd format.
+      // The date when the benefits are calculated, in the yyyyMMdd format.
       shared_ptr<string> ds_ {};
       // The name of the MaxCompute project.
       shared_ptr<string> projectName_ {};
-      // The saved computing amount. For the unit, see savedCalculationUnit.
+      // The saved computing volume. For the unit, see savedCalculationUnit.
       shared_ptr<double> savedCalculation_ {};
-      // The estimated computing cost based on the saved computing amount. For the currency, see savedCalculationPriceUnit.
+      // The estimated computing cost based on the saved computing volume. For the currency, see savedCalculationPriceUnit.
       shared_ptr<double> savedCalculationPrice_ {};
       // The currency of the saved computing cost. The server returns RMB or DOLLAR.
       shared_ptr<string> savedCalculationPriceUnit_ {};
-      // The unit of the saved computing amount.
+      // The unit of the saved computing volume.
       shared_ptr<string> savedCalculationUnit_ {};
       // The saved compute resource usage, in CU hours.
       shared_ptr<double> savedCu_ {};
@@ -233,7 +233,7 @@ namespace Models
 
 
   protected:
-    // The summary of actual usage benefits of materialized views.
+    // The summary of the actual usage benefits of materialized views.
     shared_ptr<GetMaterializedViewsUtilityByProjectResponseBody::Data> data_ {};
     // The error code returned when the request fails.
     shared_ptr<string> errorCode_ {};
@@ -241,7 +241,7 @@ namespace Models
     shared_ptr<string> errorMsg_ {};
     // The HTTP status code of the request.
     shared_ptr<int32_t> httpCode_ {};
-    // The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
+    // The unique identifier of the API request. You can provide this identifier to troubleshoot API call issues.
     shared_ptr<string> requestId_ {};
   };
 

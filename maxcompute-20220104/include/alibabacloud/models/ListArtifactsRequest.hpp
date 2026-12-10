@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(managedOnly, managedOnly_);
       DARABONBA_PTR_TO_JSON(maxResults, maxResults_);
       DARABONBA_PTR_TO_JSON(nextToken, nextToken_);
+      DARABONBA_PTR_TO_JSON(reportPath, reportPath_);
       DARABONBA_PTR_TO_JSON(search, search_);
       DARABONBA_PTR_TO_JSON(type, type_);
     };
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(managedOnly, managedOnly_);
       DARABONBA_PTR_FROM_JSON(maxResults, maxResults_);
       DARABONBA_PTR_FROM_JSON(nextToken, nextToken_);
+      DARABONBA_PTR_FROM_JSON(reportPath, reportPath_);
       DARABONBA_PTR_FROM_JSON(search, search_);
       DARABONBA_PTR_FROM_JSON(type, type_);
     };
@@ -42,8 +44,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->archived_ == nullptr
-        && this->conversationId_ == nullptr && this->managedOnly_ == nullptr && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->search_ == nullptr
-        && this->type_ == nullptr; };
+        && this->conversationId_ == nullptr && this->managedOnly_ == nullptr && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->reportPath_ == nullptr
+        && this->search_ == nullptr && this->type_ == nullptr; };
     // archived Field Functions 
     bool hasArchived() const { return this->archived_ != nullptr;};
     void deleteArchived() { this->archived_ = nullptr;};
@@ -79,6 +81,13 @@ namespace Models
     inline ListArtifactsRequest& setNextToken(string nextToken) { DARABONBA_PTR_SET_VALUE(nextToken_, nextToken) };
 
 
+    // reportPath Field Functions 
+    bool hasReportPath() const { return this->reportPath_ != nullptr;};
+    void deleteReportPath() { this->reportPath_ = nullptr;};
+    inline string getReportPath() const { DARABONBA_PTR_GET_DEFAULT(reportPath_, "") };
+    inline ListArtifactsRequest& setReportPath(string reportPath) { DARABONBA_PTR_SET_VALUE(reportPath_, reportPath) };
+
+
     // search Field Functions 
     bool hasSearch() const { return this->search_ != nullptr;};
     void deleteSearch() { this->search_ = nullptr;};
@@ -94,19 +103,21 @@ namespace Models
 
 
   protected:
-    // The archive filter condition for managed dashboards. This parameter requires `managedOnly=true`. Set this parameter to `true` to query archived dashboards, or `false` to query unarchived dashboards. If you omit this parameter, dashboards in both states are returned.
+    // The archive filter condition for managed dashboards. This parameter requires managedOnly to be set to true. A value of true queries archived dashboards, and a value of false queries unarchived dashboards. If omitted, dashboards in both states are returned.
     shared_ptr<bool> archived_ {};
-    // Filters the results by conversation ID. Only artifacts generated in the specified conversation are returned. If you leave this parameter empty, all artifacts for the current account are returned.
+    // Filters the results by conversation ID to return only the artifacts generated in the specified conversation. If left empty, all artifacts of the current account are returned.
     shared_ptr<string> conversationId_ {};
-    // Specifies whether to return only managed dashboards. Default value: `false`. If you set this parameter to `true`, you can use the `archived` parameter to filter dashboards by archive status.
+    // Specifies whether to return only managed dashboards. Default value: false. If set to true, you can use the archived parameter to filter dashboards by archive status.
     shared_ptr<bool> managedOnly_ {};
     // The maximum number of artifacts to return in the current request. Valid values: 1 to 200. Default value: 50.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token. Leave this parameter empty for the first query. For subsequent queries, pass the nextToken value returned in the previous response. If the returned nextToken is empty, no more data is available.
     shared_ptr<string> nextToken_ {};
-    // Queries records whose artifact titles contain the specified text. The text can be up to 200 characters in length. When you paginate through the results, use the same filter conditions as the first query.
+    // The file path of the shared report for a system task, which is obtained from the artifact list of the same system task conversation. If you specify this parameter, you must also specify conversationId.
+    shared_ptr<string> reportPath_ {};
+    // Searches for records whose artifact titles contain the specified text. The text can be up to 200 characters in length. The filter conditions from the initial query are retained during pagination.
     shared_ptr<string> search_ {};
-    // Filters the results by artifact type. Valid values: dataset, table, chart, dashboard, report, sql, python, maxframe, and udf. If you leave this parameter empty, artifacts of all types are returned.
+    // Filters the results by artifact type. Valid values: dataset, table, chart, dashboard, report, sql, python, maxframe, and udf. If left empty, artifacts of all types are returned.
     shared_ptr<string> type_ {};
   };
 

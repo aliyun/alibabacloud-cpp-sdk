@@ -106,7 +106,7 @@ namespace Models
 
 
       protected:
-        // The dimension label of the time series. The actual key name varies based on the grouping method.
+        // The dimension label of the time series. The actual key name varies depending on the grouping method.
         shared_ptr<map<string, string>> metric_ {};
         // The list of time series data points. Each point contains a timestamp and a slot metric value in sequence.
         shared_ptr<vector<vector<double>>> values_ {};

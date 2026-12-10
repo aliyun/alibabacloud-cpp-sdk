@@ -81,7 +81,7 @@ namespace Models
     shared_ptr<string> errorCode_ {};
     // The error message. This parameter is empty if the request is successful.
     shared_ptr<string> errorMsg_ {};
-    // The HTTP status code in the response body. This parameter is empty if the query is successful.
+    // The status code in the response body. This parameter is empty if the query is successful.
     shared_ptr<int32_t> httpCode_ {};
     // The unique identifier of the request. You can use this ID for troubleshooting.
     shared_ptr<string> requestId_ {};
