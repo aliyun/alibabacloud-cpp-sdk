@@ -284,6 +284,27 @@ namespace ATS20261111
       Models::GetTestObjectResponse getTestObject(const Models::GetTestObjectRequest &request);
 
       /**
+       * @summary 读取测试对象的固定版本用例
+       *
+       * @description 读取对象管理用例的指定版本，ContentDigest 可用于核对。返回 Git 提交、正文与脚本相对引用。
+       *
+       * @param tmpReq GetTestObjectCaseRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetTestObjectCaseResponse
+       */
+      Models::GetTestObjectCaseResponse getTestObjectCaseWithOptions(const Models::GetTestObjectCaseRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 读取测试对象的固定版本用例
+       *
+       * @description 读取对象管理用例的指定版本，ContentDigest 可用于核对。返回 Git 提交、正文与脚本相对引用。
+       *
+       * @param request GetTestObjectCaseRequest
+       * @return GetTestObjectCaseResponse
+       */
+      Models::GetTestObjectCaseResponse getTestObjectCase(const Models::GetTestObjectCaseRequest &request);
+
+      /**
        * @summary 查询测试任务。
        *
        * @description 查询测试任务。
@@ -324,6 +345,48 @@ namespace ATS20261111
        * @return GetWorkspaceResponse
        */
       Models::GetWorkspaceResponse getWorkspace(const Models::GetWorkspaceRequest &request);
+
+      /**
+       * @summary 分页查询功能点关联的设计用例
+       *
+       * @description 按已存储的明确设计关联查询功能点对应的有效当前用例版本。仅在关联版本和目标匹配时返回。
+       *
+       * @param tmpReq ListFeatureDesignCasesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListFeatureDesignCasesResponse
+       */
+      Models::ListFeatureDesignCasesResponse listFeatureDesignCasesWithOptions(const Models::ListFeatureDesignCasesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 分页查询功能点关联的设计用例
+       *
+       * @description 按已存储的明确设计关联查询功能点对应的有效当前用例版本。仅在关联版本和目标匹配时返回。
+       *
+       * @param request ListFeatureDesignCasesRequest
+       * @return ListFeatureDesignCasesResponse
+       */
+      Models::ListFeatureDesignCasesResponse listFeatureDesignCases(const Models::ListFeatureDesignCasesRequest &request);
+
+      /**
+       * @summary 分页查询功能点关联的测试引用
+       *
+       * @description 按类型读取已确认的任务范围或执行报告中冻结的功能引用。仅限当前可见会话中的同对象、同目标类型记录。
+       *
+       * @param tmpReq ListFeatureTestingReferencesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListFeatureTestingReferencesResponse
+       */
+      Models::ListFeatureTestingReferencesResponse listFeatureTestingReferencesWithOptions(const Models::ListFeatureTestingReferencesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 分页查询功能点关联的测试引用
+       *
+       * @description 按类型读取已确认的任务范围或执行报告中冻结的功能引用。仅限当前可见会话中的同对象、同目标类型记录。
+       *
+       * @param request ListFeatureTestingReferencesRequest
+       * @return ListFeatureTestingReferencesResponse
+       */
+      Models::ListFeatureTestingReferencesResponse listFeatureTestingReferences(const Models::ListFeatureTestingReferencesRequest &request);
 
       /**
        * @summary 查询知识库列表。
@@ -410,6 +473,69 @@ namespace ATS20261111
       Models::ListSessionsResponse listSessions(const Models::ListSessionsRequest &request);
 
       /**
+       * @summary 分页查询测试对象的用例集
+       *
+       * @description 分页读取对象管理用例集及当前可见成员数。CaseSetId 可用于筛选 ListTestObjectCases。
+       *
+       * @param tmpReq ListTestObjectCaseSetsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListTestObjectCaseSetsResponse
+       */
+      Models::ListTestObjectCaseSetsResponse listTestObjectCaseSetsWithOptions(const Models::ListTestObjectCaseSetsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 分页查询测试对象的用例集
+       *
+       * @description 分页读取对象管理用例集及当前可见成员数。CaseSetId 可用于筛选 ListTestObjectCases。
+       *
+       * @param request ListTestObjectCaseSetsRequest
+       * @return ListTestObjectCaseSetsResponse
+       */
+      Models::ListTestObjectCaseSetsResponse listTestObjectCaseSets(const Models::ListTestObjectCaseSetsRequest &request);
+
+      /**
+       * @summary 分页查询测试对象的用例
+       *
+       * @description 分页读取对象或指定用例集中的当前固定版本引用；CaseId、CaseVersion、ContentDigest 可传给 GetTestObjectCase。
+       *
+       * @param tmpReq ListTestObjectCasesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListTestObjectCasesResponse
+       */
+      Models::ListTestObjectCasesResponse listTestObjectCasesWithOptions(const Models::ListTestObjectCasesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 分页查询测试对象的用例
+       *
+       * @description 分页读取对象或指定用例集中的当前固定版本引用；CaseId、CaseVersion、ContentDigest 可传给 GetTestObjectCase。
+       *
+       * @param request ListTestObjectCasesRequest
+       * @return ListTestObjectCasesResponse
+       */
+      Models::ListTestObjectCasesResponse listTestObjectCases(const Models::ListTestObjectCasesRequest &request);
+
+      /**
+       * @summary 分页查询测试对象的功能目录
+       *
+       * @description 按对象类型分页读取模块层级、功能修订与适用目标。FeatureMapStatus 返回地图可用性和新鲜度，missing 时仍可查询独立功能目录。
+       *
+       * @param tmpReq ListTestObjectFeaturesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListTestObjectFeaturesResponse
+       */
+      Models::ListTestObjectFeaturesResponse listTestObjectFeaturesWithOptions(const Models::ListTestObjectFeaturesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 分页查询测试对象的功能目录
+       *
+       * @description 按对象类型分页读取模块层级、功能修订与适用目标。FeatureMapStatus 返回地图可用性和新鲜度，missing 时仍可查询独立功能目录。
+       *
+       * @param request ListTestObjectFeaturesRequest
+       * @return ListTestObjectFeaturesResponse
+       */
+      Models::ListTestObjectFeaturesResponse listTestObjectFeatures(const Models::ListTestObjectFeaturesRequest &request);
+
+      /**
        * @summary 查询工作空间中的测试对象及智能体快照。
        *
        * @description 查询工作空间中的测试对象及智能体快照。可按引用类型、对象类型或关键词筛选，返回的 TestObjectRef 可直接传给 GetTestObject。
@@ -433,6 +559,8 @@ namespace ATS20261111
       /**
        * @summary 查询当前阿里云主账号可用的 ATS 工作空间
        *
+       * @description 分页列出当前云账号有权访问的 ATS 工作空间，首次查询省略 NextToken。
+       *
        * @param request ListWorkspacesRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return ListWorkspacesResponse
@@ -441,6 +569,8 @@ namespace ATS20261111
 
       /**
        * @summary 查询当前阿里云主账号可用的 ATS 工作空间
+       *
+       * @description 分页列出当前云账号有权访问的 ATS 工作空间，首次查询省略 NextToken。
        *
        * @param request ListWorkspacesRequest
        * @return ListWorkspacesResponse

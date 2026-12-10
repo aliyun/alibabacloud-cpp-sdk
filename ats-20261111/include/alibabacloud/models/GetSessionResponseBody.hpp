@@ -45,6 +45,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(LatestRunId, latestRunId_);
         DARABONBA_PTR_TO_JSON(LifecycleETag, lifecycleETag_);
         DARABONBA_PTR_TO_JSON(Messages, messages_);
+        DARABONBA_PTR_TO_JSON(ModelTier, modelTier_);
         DARABONBA_PTR_TO_JSON(NextToken, nextToken_);
         DARABONBA_PTR_TO_JSON(PendingInterrupt, pendingInterrupt_);
         DARABONBA_PTR_TO_JSON(RequestedRun, requestedRun_);
@@ -52,6 +53,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Revision, revision_);
         DARABONBA_PTR_TO_JSON(SessionId, sessionId_);
         DARABONBA_PTR_TO_JSON(Tasks, tasks_);
+        DARABONBA_PTR_TO_JSON(ThinkingOption, thinkingOption_);
         DARABONBA_PTR_TO_JSON(Title, title_);
         DARABONBA_PTR_TO_JSON(UpdatedAt, updatedAt_);
       };
@@ -66,6 +68,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(LatestRunId, latestRunId_);
         DARABONBA_PTR_FROM_JSON(LifecycleETag, lifecycleETag_);
         DARABONBA_PTR_FROM_JSON(Messages, messages_);
+        DARABONBA_PTR_FROM_JSON(ModelTier, modelTier_);
         DARABONBA_PTR_FROM_JSON(NextToken, nextToken_);
         DARABONBA_PTR_FROM_JSON(PendingInterrupt, pendingInterrupt_);
         DARABONBA_PTR_FROM_JSON(RequestedRun, requestedRun_);
@@ -73,6 +76,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Revision, revision_);
         DARABONBA_PTR_FROM_JSON(SessionId, sessionId_);
         DARABONBA_PTR_FROM_JSON(Tasks, tasks_);
+        DARABONBA_PTR_FROM_JSON(ThinkingOption, thinkingOption_);
         DARABONBA_PTR_FROM_JSON(Title, title_);
         DARABONBA_PTR_FROM_JSON(UpdatedAt, updatedAt_);
       };
@@ -571,6 +575,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(BusinessTaskRefs, businessTaskRefs_);
           DARABONBA_PTR_TO_JSON(LastSequence, lastSequence_);
           DARABONBA_PTR_TO_JSON(Outcome, outcome_);
+          DARABONBA_PTR_TO_JSON(ResolvedScopes, resolvedScopes_);
           DARABONBA_PTR_TO_JSON(RunId, runId_);
           DARABONBA_PTR_TO_JSON(Status, status_);
           DARABONBA_PTR_TO_JSON(TaskRefs, taskRefs_);
@@ -579,6 +584,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(BusinessTaskRefs, businessTaskRefs_);
           DARABONBA_PTR_FROM_JSON(LastSequence, lastSequence_);
           DARABONBA_PTR_FROM_JSON(Outcome, outcome_);
+          DARABONBA_PTR_FROM_JSON(ResolvedScopes, resolvedScopes_);
           DARABONBA_PTR_FROM_JSON(RunId, runId_);
           DARABONBA_PTR_FROM_JSON(Status, status_);
           DARABONBA_PTR_FROM_JSON(TaskRefs, taskRefs_);
@@ -664,6 +670,583 @@ namespace Models
           shared_ptr<string> type_ {};
         };
 
+        class ResolvedScopes : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const ResolvedScopes& obj) { 
+            DARABONBA_PTR_TO_JSON(CatalogRevision, catalogRevision_);
+            DARABONBA_PTR_TO_JSON(Features, features_);
+            DARABONBA_PTR_TO_JSON(Mode, mode_);
+            DARABONBA_PTR_TO_JSON(ModuleIds, moduleIds_);
+            DARABONBA_PTR_TO_JSON(ObjectId, objectId_);
+            DARABONBA_PTR_TO_JSON(ObjectType, objectType_);
+          };
+          friend void from_json(const Darabonba::Json& j, ResolvedScopes& obj) { 
+            DARABONBA_PTR_FROM_JSON(CatalogRevision, catalogRevision_);
+            DARABONBA_PTR_FROM_JSON(Features, features_);
+            DARABONBA_PTR_FROM_JSON(Mode, mode_);
+            DARABONBA_PTR_FROM_JSON(ModuleIds, moduleIds_);
+            DARABONBA_PTR_FROM_JSON(ObjectId, objectId_);
+            DARABONBA_PTR_FROM_JSON(ObjectType, objectType_);
+          };
+          ResolvedScopes() = default ;
+          ResolvedScopes(const ResolvedScopes &) = default ;
+          ResolvedScopes(ResolvedScopes &&) = default ;
+          ResolvedScopes(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~ResolvedScopes() = default ;
+          ResolvedScopes& operator=(const ResolvedScopes &) = default ;
+          ResolvedScopes& operator=(ResolvedScopes &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          class Features : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const Features& obj) { 
+              DARABONBA_PTR_TO_JSON(FeatureId, featureId_);
+              DARABONBA_PTR_TO_JSON(ModuleId, moduleId_);
+              DARABONBA_PTR_TO_JSON(ModuleName, moduleName_);
+              DARABONBA_PTR_TO_JSON(Name, name_);
+              DARABONBA_PTR_TO_JSON(Revision, revision_);
+              DARABONBA_PTR_TO_JSON(TargetScope, targetScope_);
+            };
+            friend void from_json(const Darabonba::Json& j, Features& obj) { 
+              DARABONBA_PTR_FROM_JSON(FeatureId, featureId_);
+              DARABONBA_PTR_FROM_JSON(ModuleId, moduleId_);
+              DARABONBA_PTR_FROM_JSON(ModuleName, moduleName_);
+              DARABONBA_PTR_FROM_JSON(Name, name_);
+              DARABONBA_PTR_FROM_JSON(Revision, revision_);
+              DARABONBA_PTR_FROM_JSON(TargetScope, targetScope_);
+            };
+            Features() = default ;
+            Features(const Features &) = default ;
+            Features(Features &&) = default ;
+            Features(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~Features() = default ;
+            Features& operator=(const Features &) = default ;
+            Features& operator=(Features &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            class TargetScope : public Darabonba::Model {
+            public:
+              friend void to_json(Darabonba::Json& j, const TargetScope& obj) { 
+                DARABONBA_PTR_TO_JSON(Apis, apis_);
+                DARABONBA_PTR_TO_JSON(ConfigIds, configIds_);
+                DARABONBA_PTR_TO_JSON(Scenarios, scenarios_);
+                DARABONBA_PTR_TO_JSON(TargetIds, targetIds_);
+              };
+              friend void from_json(const Darabonba::Json& j, TargetScope& obj) { 
+                DARABONBA_PTR_FROM_JSON(Apis, apis_);
+                DARABONBA_PTR_FROM_JSON(ConfigIds, configIds_);
+                DARABONBA_PTR_FROM_JSON(Scenarios, scenarios_);
+                DARABONBA_PTR_FROM_JSON(TargetIds, targetIds_);
+              };
+              TargetScope() = default ;
+              TargetScope(const TargetScope &) = default ;
+              TargetScope(TargetScope &&) = default ;
+              TargetScope(const Darabonba::Json & obj) { from_json(obj, *this); };
+              virtual ~TargetScope() = default ;
+              TargetScope& operator=(const TargetScope &) = default ;
+              TargetScope& operator=(TargetScope &&) = default ;
+              virtual void validate() const override {
+              };
+              virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+              virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+              class Scenarios : public Darabonba::Model {
+              public:
+                friend void to_json(Darabonba::Json& j, const Scenarios& obj) { 
+                  DARABONBA_PTR_TO_JSON(Constraints, constraints_);
+                  DARABONBA_PTR_TO_JSON(Expected, expected_);
+                  DARABONBA_PTR_TO_JSON(Id, id_);
+                  DARABONBA_PTR_TO_JSON(Name, name_);
+                  DARABONBA_PTR_TO_JSON(Operations, operations_);
+                  DARABONBA_PTR_TO_JSON(RequiredAssertions, requiredAssertions_);
+                };
+                friend void from_json(const Darabonba::Json& j, Scenarios& obj) { 
+                  DARABONBA_PTR_FROM_JSON(Constraints, constraints_);
+                  DARABONBA_PTR_FROM_JSON(Expected, expected_);
+                  DARABONBA_PTR_FROM_JSON(Id, id_);
+                  DARABONBA_PTR_FROM_JSON(Name, name_);
+                  DARABONBA_PTR_FROM_JSON(Operations, operations_);
+                  DARABONBA_PTR_FROM_JSON(RequiredAssertions, requiredAssertions_);
+                };
+                Scenarios() = default ;
+                Scenarios(const Scenarios &) = default ;
+                Scenarios(Scenarios &&) = default ;
+                Scenarios(const Darabonba::Json & obj) { from_json(obj, *this); };
+                virtual ~Scenarios() = default ;
+                Scenarios& operator=(const Scenarios &) = default ;
+                Scenarios& operator=(Scenarios &&) = default ;
+                virtual void validate() const override {
+                };
+                virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+                virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+                class Operations : public Darabonba::Model {
+                public:
+                  friend void to_json(Darabonba::Json& j, const Operations& obj) { 
+                    DARABONBA_PTR_TO_JSON(AccessConfigKey, accessConfigKey_);
+                    DARABONBA_PTR_TO_JSON(ConfigId, configId_);
+                    DARABONBA_PTR_TO_JSON(DocumentedOnly, documentedOnly_);
+                    DARABONBA_PTR_TO_JSON(Method, method_);
+                    DARABONBA_PTR_TO_JSON(OperationId, operationId_);
+                    DARABONBA_PTR_TO_JSON(Path, path_);
+                    DARABONBA_PTR_TO_JSON(TargetId, targetId_);
+                  };
+                  friend void from_json(const Darabonba::Json& j, Operations& obj) { 
+                    DARABONBA_PTR_FROM_JSON(AccessConfigKey, accessConfigKey_);
+                    DARABONBA_PTR_FROM_JSON(ConfigId, configId_);
+                    DARABONBA_PTR_FROM_JSON(DocumentedOnly, documentedOnly_);
+                    DARABONBA_PTR_FROM_JSON(Method, method_);
+                    DARABONBA_PTR_FROM_JSON(OperationId, operationId_);
+                    DARABONBA_PTR_FROM_JSON(Path, path_);
+                    DARABONBA_PTR_FROM_JSON(TargetId, targetId_);
+                  };
+                  Operations() = default ;
+                  Operations(const Operations &) = default ;
+                  Operations(Operations &&) = default ;
+                  Operations(const Darabonba::Json & obj) { from_json(obj, *this); };
+                  virtual ~Operations() = default ;
+                  Operations& operator=(const Operations &) = default ;
+                  Operations& operator=(Operations &&) = default ;
+                  virtual void validate() const override {
+                  };
+                  virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+                  virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+                  virtual bool empty() const override { return this->accessConfigKey_ == nullptr
+        && this->configId_ == nullptr && this->documentedOnly_ == nullptr && this->method_ == nullptr && this->operationId_ == nullptr && this->path_ == nullptr
+        && this->targetId_ == nullptr; };
+                  // accessConfigKey Field Functions 
+                  bool hasAccessConfigKey() const { return this->accessConfigKey_ != nullptr;};
+                  void deleteAccessConfigKey() { this->accessConfigKey_ = nullptr;};
+                  inline string getAccessConfigKey() const { DARABONBA_PTR_GET_DEFAULT(accessConfigKey_, "") };
+                  inline Operations& setAccessConfigKey(string accessConfigKey) { DARABONBA_PTR_SET_VALUE(accessConfigKey_, accessConfigKey) };
+
+
+                  // configId Field Functions 
+                  bool hasConfigId() const { return this->configId_ != nullptr;};
+                  void deleteConfigId() { this->configId_ = nullptr;};
+                  inline string getConfigId() const { DARABONBA_PTR_GET_DEFAULT(configId_, "") };
+                  inline Operations& setConfigId(string configId) { DARABONBA_PTR_SET_VALUE(configId_, configId) };
+
+
+                  // documentedOnly Field Functions 
+                  bool hasDocumentedOnly() const { return this->documentedOnly_ != nullptr;};
+                  void deleteDocumentedOnly() { this->documentedOnly_ = nullptr;};
+                  inline bool getDocumentedOnly() const { DARABONBA_PTR_GET_DEFAULT(documentedOnly_, false) };
+                  inline Operations& setDocumentedOnly(bool documentedOnly) { DARABONBA_PTR_SET_VALUE(documentedOnly_, documentedOnly) };
+
+
+                  // method Field Functions 
+                  bool hasMethod() const { return this->method_ != nullptr;};
+                  void deleteMethod() { this->method_ = nullptr;};
+                  inline string getMethod() const { DARABONBA_PTR_GET_DEFAULT(method_, "") };
+                  inline Operations& setMethod(string method) { DARABONBA_PTR_SET_VALUE(method_, method) };
+
+
+                  // operationId Field Functions 
+                  bool hasOperationId() const { return this->operationId_ != nullptr;};
+                  void deleteOperationId() { this->operationId_ = nullptr;};
+                  inline string getOperationId() const { DARABONBA_PTR_GET_DEFAULT(operationId_, "") };
+                  inline Operations& setOperationId(string operationId) { DARABONBA_PTR_SET_VALUE(operationId_, operationId) };
+
+
+                  // path Field Functions 
+                  bool hasPath() const { return this->path_ != nullptr;};
+                  void deletePath() { this->path_ = nullptr;};
+                  inline string getPath() const { DARABONBA_PTR_GET_DEFAULT(path_, "") };
+                  inline Operations& setPath(string path) { DARABONBA_PTR_SET_VALUE(path_, path) };
+
+
+                  // targetId Field Functions 
+                  bool hasTargetId() const { return this->targetId_ != nullptr;};
+                  void deleteTargetId() { this->targetId_ = nullptr;};
+                  inline string getTargetId() const { DARABONBA_PTR_GET_DEFAULT(targetId_, "") };
+                  inline Operations& setTargetId(string targetId) { DARABONBA_PTR_SET_VALUE(targetId_, targetId) };
+
+
+                protected:
+                  // 该接口操作绑定的接入配置键，有值时返回。
+                  shared_ptr<string> accessConfigKey_ {};
+                  // 该接口操作绑定的接入配置 ID，有值时返回。
+                  shared_ptr<string> configId_ {};
+                  shared_ptr<bool> documentedOnly_ {};
+                  // 该接口操作的 HTTP 方法。
+                  // 
+                  // This parameter is required.
+                  shared_ptr<string> method_ {};
+                  // 关联接口操作的标识，有值时返回。
+                  shared_ptr<string> operationId_ {};
+                  // 该接口操作的相对路径，可以包含路径参数。
+                  // 
+                  // This parameter is required.
+                  shared_ptr<string> path_ {};
+                  // 该接口操作绑定的目标 ID，有值时返回。
+                  shared_ptr<string> targetId_ {};
+                };
+
+                virtual bool empty() const override { return this->constraints_ == nullptr
+        && this->expected_ == nullptr && this->id_ == nullptr && this->name_ == nullptr && this->operations_ == nullptr && this->requiredAssertions_ == nullptr; };
+                // constraints Field Functions 
+                bool hasConstraints() const { return this->constraints_ != nullptr;};
+                void deleteConstraints() { this->constraints_ = nullptr;};
+                inline const vector<string> & getConstraints() const { DARABONBA_PTR_GET_CONST(constraints_, vector<string>) };
+                inline vector<string> getConstraints() { DARABONBA_PTR_GET(constraints_, vector<string>) };
+                inline Scenarios& setConstraints(const vector<string> & constraints) { DARABONBA_PTR_SET_VALUE(constraints_, constraints) };
+                inline Scenarios& setConstraints(vector<string> && constraints) { DARABONBA_PTR_SET_RVALUE(constraints_, constraints) };
+
+
+                // expected Field Functions 
+                bool hasExpected() const { return this->expected_ != nullptr;};
+                void deleteExpected() { this->expected_ = nullptr;};
+                inline string getExpected() const { DARABONBA_PTR_GET_DEFAULT(expected_, "") };
+                inline Scenarios& setExpected(string expected) { DARABONBA_PTR_SET_VALUE(expected_, expected) };
+
+
+                // id Field Functions 
+                bool hasId() const { return this->id_ != nullptr;};
+                void deleteId() { this->id_ = nullptr;};
+                inline string getId() const { DARABONBA_PTR_GET_DEFAULT(id_, "") };
+                inline Scenarios& setId(string id) { DARABONBA_PTR_SET_VALUE(id_, id) };
+
+
+                // name Field Functions 
+                bool hasName() const { return this->name_ != nullptr;};
+                void deleteName() { this->name_ = nullptr;};
+                inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
+                inline Scenarios& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+                // operations Field Functions 
+                bool hasOperations() const { return this->operations_ != nullptr;};
+                void deleteOperations() { this->operations_ = nullptr;};
+                inline const vector<Scenarios::Operations> & getOperations() const { DARABONBA_PTR_GET_CONST(operations_, vector<Scenarios::Operations>) };
+                inline vector<Scenarios::Operations> getOperations() { DARABONBA_PTR_GET(operations_, vector<Scenarios::Operations>) };
+                inline Scenarios& setOperations(const vector<Scenarios::Operations> & operations) { DARABONBA_PTR_SET_VALUE(operations_, operations) };
+                inline Scenarios& setOperations(vector<Scenarios::Operations> && operations) { DARABONBA_PTR_SET_RVALUE(operations_, operations) };
+
+
+                // requiredAssertions Field Functions 
+                bool hasRequiredAssertions() const { return this->requiredAssertions_ != nullptr;};
+                void deleteRequiredAssertions() { this->requiredAssertions_ = nullptr;};
+                inline const vector<string> & getRequiredAssertions() const { DARABONBA_PTR_GET_CONST(requiredAssertions_, vector<string>) };
+                inline vector<string> getRequiredAssertions() { DARABONBA_PTR_GET(requiredAssertions_, vector<string>) };
+                inline Scenarios& setRequiredAssertions(const vector<string> & requiredAssertions) { DARABONBA_PTR_SET_VALUE(requiredAssertions_, requiredAssertions) };
+                inline Scenarios& setRequiredAssertions(vector<string> && requiredAssertions) { DARABONBA_PTR_SET_RVALUE(requiredAssertions_, requiredAssertions) };
+
+
+              protected:
+                // 该业务场景的执行约束列表。
+                shared_ptr<vector<string>> constraints_ {};
+                // 业务场景的预期结果，有值时返回。
+                shared_ptr<string> expected_ {};
+                // 本轮固定的业务场景 ID。
+                // 
+                // This parameter is required.
+                shared_ptr<string> id_ {};
+                // 本轮固定的业务场景名称。
+                // 
+                // This parameter is required.
+                shared_ptr<string> name_ {};
+                shared_ptr<vector<Scenarios::Operations>> operations_ {};
+                // 该业务场景必须验证的断言列表。
+                shared_ptr<vector<string>> requiredAssertions_ {};
+              };
+
+              class Apis : public Darabonba::Model {
+              public:
+                friend void to_json(Darabonba::Json& j, const Apis& obj) { 
+                  DARABONBA_PTR_TO_JSON(AccessConfigKey, accessConfigKey_);
+                  DARABONBA_PTR_TO_JSON(ConfigId, configId_);
+                  DARABONBA_PTR_TO_JSON(DocumentedOnly, documentedOnly_);
+                  DARABONBA_PTR_TO_JSON(Method, method_);
+                  DARABONBA_PTR_TO_JSON(OperationId, operationId_);
+                  DARABONBA_PTR_TO_JSON(Path, path_);
+                  DARABONBA_PTR_TO_JSON(TargetId, targetId_);
+                };
+                friend void from_json(const Darabonba::Json& j, Apis& obj) { 
+                  DARABONBA_PTR_FROM_JSON(AccessConfigKey, accessConfigKey_);
+                  DARABONBA_PTR_FROM_JSON(ConfigId, configId_);
+                  DARABONBA_PTR_FROM_JSON(DocumentedOnly, documentedOnly_);
+                  DARABONBA_PTR_FROM_JSON(Method, method_);
+                  DARABONBA_PTR_FROM_JSON(OperationId, operationId_);
+                  DARABONBA_PTR_FROM_JSON(Path, path_);
+                  DARABONBA_PTR_FROM_JSON(TargetId, targetId_);
+                };
+                Apis() = default ;
+                Apis(const Apis &) = default ;
+                Apis(Apis &&) = default ;
+                Apis(const Darabonba::Json & obj) { from_json(obj, *this); };
+                virtual ~Apis() = default ;
+                Apis& operator=(const Apis &) = default ;
+                Apis& operator=(Apis &&) = default ;
+                virtual void validate() const override {
+                };
+                virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+                virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+                virtual bool empty() const override { return this->accessConfigKey_ == nullptr
+        && this->configId_ == nullptr && this->documentedOnly_ == nullptr && this->method_ == nullptr && this->operationId_ == nullptr && this->path_ == nullptr
+        && this->targetId_ == nullptr; };
+                // accessConfigKey Field Functions 
+                bool hasAccessConfigKey() const { return this->accessConfigKey_ != nullptr;};
+                void deleteAccessConfigKey() { this->accessConfigKey_ = nullptr;};
+                inline string getAccessConfigKey() const { DARABONBA_PTR_GET_DEFAULT(accessConfigKey_, "") };
+                inline Apis& setAccessConfigKey(string accessConfigKey) { DARABONBA_PTR_SET_VALUE(accessConfigKey_, accessConfigKey) };
+
+
+                // configId Field Functions 
+                bool hasConfigId() const { return this->configId_ != nullptr;};
+                void deleteConfigId() { this->configId_ = nullptr;};
+                inline string getConfigId() const { DARABONBA_PTR_GET_DEFAULT(configId_, "") };
+                inline Apis& setConfigId(string configId) { DARABONBA_PTR_SET_VALUE(configId_, configId) };
+
+
+                // documentedOnly Field Functions 
+                bool hasDocumentedOnly() const { return this->documentedOnly_ != nullptr;};
+                void deleteDocumentedOnly() { this->documentedOnly_ = nullptr;};
+                inline bool getDocumentedOnly() const { DARABONBA_PTR_GET_DEFAULT(documentedOnly_, false) };
+                inline Apis& setDocumentedOnly(bool documentedOnly) { DARABONBA_PTR_SET_VALUE(documentedOnly_, documentedOnly) };
+
+
+                // method Field Functions 
+                bool hasMethod() const { return this->method_ != nullptr;};
+                void deleteMethod() { this->method_ = nullptr;};
+                inline string getMethod() const { DARABONBA_PTR_GET_DEFAULT(method_, "") };
+                inline Apis& setMethod(string method) { DARABONBA_PTR_SET_VALUE(method_, method) };
+
+
+                // operationId Field Functions 
+                bool hasOperationId() const { return this->operationId_ != nullptr;};
+                void deleteOperationId() { this->operationId_ = nullptr;};
+                inline string getOperationId() const { DARABONBA_PTR_GET_DEFAULT(operationId_, "") };
+                inline Apis& setOperationId(string operationId) { DARABONBA_PTR_SET_VALUE(operationId_, operationId) };
+
+
+                // path Field Functions 
+                bool hasPath() const { return this->path_ != nullptr;};
+                void deletePath() { this->path_ = nullptr;};
+                inline string getPath() const { DARABONBA_PTR_GET_DEFAULT(path_, "") };
+                inline Apis& setPath(string path) { DARABONBA_PTR_SET_VALUE(path_, path) };
+
+
+                // targetId Field Functions 
+                bool hasTargetId() const { return this->targetId_ != nullptr;};
+                void deleteTargetId() { this->targetId_ = nullptr;};
+                inline string getTargetId() const { DARABONBA_PTR_GET_DEFAULT(targetId_, "") };
+                inline Apis& setTargetId(string targetId) { DARABONBA_PTR_SET_VALUE(targetId_, targetId) };
+
+
+              protected:
+                // 该接口操作绑定的接入配置键，有值时返回。
+                shared_ptr<string> accessConfigKey_ {};
+                // 该接口操作绑定的接入配置 ID，有值时返回。
+                shared_ptr<string> configId_ {};
+                shared_ptr<bool> documentedOnly_ {};
+                // 该接口操作的 HTTP 方法。
+                // 
+                // This parameter is required.
+                shared_ptr<string> method_ {};
+                // 关联接口操作的标识，有值时返回。
+                shared_ptr<string> operationId_ {};
+                // 该接口操作的相对路径，可以包含路径参数。
+                // 
+                // This parameter is required.
+                shared_ptr<string> path_ {};
+                // 该接口操作绑定的目标 ID，有值时返回。
+                shared_ptr<string> targetId_ {};
+              };
+
+              virtual bool empty() const override { return this->apis_ == nullptr
+        && this->configIds_ == nullptr && this->scenarios_ == nullptr && this->targetIds_ == nullptr; };
+              // apis Field Functions 
+              bool hasApis() const { return this->apis_ != nullptr;};
+              void deleteApis() { this->apis_ = nullptr;};
+              inline const vector<TargetScope::Apis> & getApis() const { DARABONBA_PTR_GET_CONST(apis_, vector<TargetScope::Apis>) };
+              inline vector<TargetScope::Apis> getApis() { DARABONBA_PTR_GET(apis_, vector<TargetScope::Apis>) };
+              inline TargetScope& setApis(const vector<TargetScope::Apis> & apis) { DARABONBA_PTR_SET_VALUE(apis_, apis) };
+              inline TargetScope& setApis(vector<TargetScope::Apis> && apis) { DARABONBA_PTR_SET_RVALUE(apis_, apis) };
+
+
+              // configIds Field Functions 
+              bool hasConfigIds() const { return this->configIds_ != nullptr;};
+              void deleteConfigIds() { this->configIds_ = nullptr;};
+              inline const vector<string> & getConfigIds() const { DARABONBA_PTR_GET_CONST(configIds_, vector<string>) };
+              inline vector<string> getConfigIds() { DARABONBA_PTR_GET(configIds_, vector<string>) };
+              inline TargetScope& setConfigIds(const vector<string> & configIds) { DARABONBA_PTR_SET_VALUE(configIds_, configIds) };
+              inline TargetScope& setConfigIds(vector<string> && configIds) { DARABONBA_PTR_SET_RVALUE(configIds_, configIds) };
+
+
+              // scenarios Field Functions 
+              bool hasScenarios() const { return this->scenarios_ != nullptr;};
+              void deleteScenarios() { this->scenarios_ = nullptr;};
+              inline const vector<TargetScope::Scenarios> & getScenarios() const { DARABONBA_PTR_GET_CONST(scenarios_, vector<TargetScope::Scenarios>) };
+              inline vector<TargetScope::Scenarios> getScenarios() { DARABONBA_PTR_GET(scenarios_, vector<TargetScope::Scenarios>) };
+              inline TargetScope& setScenarios(const vector<TargetScope::Scenarios> & scenarios) { DARABONBA_PTR_SET_VALUE(scenarios_, scenarios) };
+              inline TargetScope& setScenarios(vector<TargetScope::Scenarios> && scenarios) { DARABONBA_PTR_SET_RVALUE(scenarios_, scenarios) };
+
+
+              // targetIds Field Functions 
+              bool hasTargetIds() const { return this->targetIds_ != nullptr;};
+              void deleteTargetIds() { this->targetIds_ = nullptr;};
+              inline const vector<string> & getTargetIds() const { DARABONBA_PTR_GET_CONST(targetIds_, vector<string>) };
+              inline vector<string> getTargetIds() { DARABONBA_PTR_GET(targetIds_, vector<string>) };
+              inline TargetScope& setTargetIds(const vector<string> & targetIds) { DARABONBA_PTR_SET_VALUE(targetIds_, targetIds) };
+              inline TargetScope& setTargetIds(vector<string> && targetIds) { DARABONBA_PTR_SET_RVALUE(targetIds_, targetIds) };
+
+
+            protected:
+              shared_ptr<vector<TargetScope::Apis>> apis_ {};
+              // 固定范围引用的接入配置 ID 列表。
+              shared_ptr<vector<string>> configIds_ {};
+              shared_ptr<vector<TargetScope::Scenarios>> scenarios_ {};
+              // 固定范围引用的目标 ID 列表。
+              shared_ptr<vector<string>> targetIds_ {};
+            };
+
+            virtual bool empty() const override { return this->featureId_ == nullptr
+        && this->moduleId_ == nullptr && this->moduleName_ == nullptr && this->name_ == nullptr && this->revision_ == nullptr && this->targetScope_ == nullptr; };
+            // featureId Field Functions 
+            bool hasFeatureId() const { return this->featureId_ != nullptr;};
+            void deleteFeatureId() { this->featureId_ = nullptr;};
+            inline string getFeatureId() const { DARABONBA_PTR_GET_DEFAULT(featureId_, "") };
+            inline Features& setFeatureId(string featureId) { DARABONBA_PTR_SET_VALUE(featureId_, featureId) };
+
+
+            // moduleId Field Functions 
+            bool hasModuleId() const { return this->moduleId_ != nullptr;};
+            void deleteModuleId() { this->moduleId_ = nullptr;};
+            inline string getModuleId() const { DARABONBA_PTR_GET_DEFAULT(moduleId_, "") };
+            inline Features& setModuleId(string moduleId) { DARABONBA_PTR_SET_VALUE(moduleId_, moduleId) };
+
+
+            // moduleName Field Functions 
+            bool hasModuleName() const { return this->moduleName_ != nullptr;};
+            void deleteModuleName() { this->moduleName_ = nullptr;};
+            inline string getModuleName() const { DARABONBA_PTR_GET_DEFAULT(moduleName_, "") };
+            inline Features& setModuleName(string moduleName) { DARABONBA_PTR_SET_VALUE(moduleName_, moduleName) };
+
+
+            // name Field Functions 
+            bool hasName() const { return this->name_ != nullptr;};
+            void deleteName() { this->name_ = nullptr;};
+            inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
+            inline Features& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+            // revision Field Functions 
+            bool hasRevision() const { return this->revision_ != nullptr;};
+            void deleteRevision() { this->revision_ = nullptr;};
+            inline int64_t getRevision() const { DARABONBA_PTR_GET_DEFAULT(revision_, 0L) };
+            inline Features& setRevision(int64_t revision) { DARABONBA_PTR_SET_VALUE(revision_, revision) };
+
+
+            // targetScope Field Functions 
+            bool hasTargetScope() const { return this->targetScope_ != nullptr;};
+            void deleteTargetScope() { this->targetScope_ = nullptr;};
+            inline const Features::TargetScope & getTargetScope() const { DARABONBA_PTR_GET_CONST(targetScope_, Features::TargetScope) };
+            inline Features::TargetScope getTargetScope() { DARABONBA_PTR_GET(targetScope_, Features::TargetScope) };
+            inline Features& setTargetScope(const Features::TargetScope & targetScope) { DARABONBA_PTR_SET_VALUE(targetScope_, targetScope) };
+            inline Features& setTargetScope(Features::TargetScope && targetScope) { DARABONBA_PTR_SET_RVALUE(targetScope_, targetScope) };
+
+
+          protected:
+            // 本轮固定的功能点 ID。
+            // 
+            // This parameter is required.
+            shared_ptr<string> featureId_ {};
+            // 该功能点所属的模块 ID。
+            // 
+            // This parameter is required.
+            shared_ptr<string> moduleId_ {};
+            // 本轮受理时记录的模块名称。
+            // 
+            // This parameter is required.
+            shared_ptr<string> moduleName_ {};
+            // 本轮受理时记录的功能点名称。
+            // 
+            // This parameter is required.
+            shared_ptr<string> name_ {};
+            // 本轮受理时固定的功能点修订号。
+            // 
+            // This parameter is required.
+            shared_ptr<int64_t> revision_ {};
+            // This parameter is required.
+            shared_ptr<Features::TargetScope> targetScope_ {};
+          };
+
+          virtual bool empty() const override { return this->catalogRevision_ == nullptr
+        && this->features_ == nullptr && this->mode_ == nullptr && this->moduleIds_ == nullptr && this->objectId_ == nullptr && this->objectType_ == nullptr; };
+          // catalogRevision Field Functions 
+          bool hasCatalogRevision() const { return this->catalogRevision_ != nullptr;};
+          void deleteCatalogRevision() { this->catalogRevision_ = nullptr;};
+          inline int64_t getCatalogRevision() const { DARABONBA_PTR_GET_DEFAULT(catalogRevision_, 0L) };
+          inline ResolvedScopes& setCatalogRevision(int64_t catalogRevision) { DARABONBA_PTR_SET_VALUE(catalogRevision_, catalogRevision) };
+
+
+          // features Field Functions 
+          bool hasFeatures() const { return this->features_ != nullptr;};
+          void deleteFeatures() { this->features_ = nullptr;};
+          inline const vector<ResolvedScopes::Features> & getFeatures() const { DARABONBA_PTR_GET_CONST(features_, vector<ResolvedScopes::Features>) };
+          inline vector<ResolvedScopes::Features> getFeatures() { DARABONBA_PTR_GET(features_, vector<ResolvedScopes::Features>) };
+          inline ResolvedScopes& setFeatures(const vector<ResolvedScopes::Features> & features) { DARABONBA_PTR_SET_VALUE(features_, features) };
+          inline ResolvedScopes& setFeatures(vector<ResolvedScopes::Features> && features) { DARABONBA_PTR_SET_RVALUE(features_, features) };
+
+
+          // mode Field Functions 
+          bool hasMode() const { return this->mode_ != nullptr;};
+          void deleteMode() { this->mode_ = nullptr;};
+          inline string getMode() const { DARABONBA_PTR_GET_DEFAULT(mode_, "") };
+          inline ResolvedScopes& setMode(string mode) { DARABONBA_PTR_SET_VALUE(mode_, mode) };
+
+
+          // moduleIds Field Functions 
+          bool hasModuleIds() const { return this->moduleIds_ != nullptr;};
+          void deleteModuleIds() { this->moduleIds_ = nullptr;};
+          inline const vector<string> & getModuleIds() const { DARABONBA_PTR_GET_CONST(moduleIds_, vector<string>) };
+          inline vector<string> getModuleIds() { DARABONBA_PTR_GET(moduleIds_, vector<string>) };
+          inline ResolvedScopes& setModuleIds(const vector<string> & moduleIds) { DARABONBA_PTR_SET_VALUE(moduleIds_, moduleIds) };
+          inline ResolvedScopes& setModuleIds(vector<string> && moduleIds) { DARABONBA_PTR_SET_RVALUE(moduleIds_, moduleIds) };
+
+
+          // objectId Field Functions 
+          bool hasObjectId() const { return this->objectId_ != nullptr;};
+          void deleteObjectId() { this->objectId_ = nullptr;};
+          inline string getObjectId() const { DARABONBA_PTR_GET_DEFAULT(objectId_, "") };
+          inline ResolvedScopes& setObjectId(string objectId) { DARABONBA_PTR_SET_VALUE(objectId_, objectId) };
+
+
+          // objectType Field Functions 
+          bool hasObjectType() const { return this->objectType_ != nullptr;};
+          void deleteObjectType() { this->objectType_ = nullptr;};
+          inline string getObjectType() const { DARABONBA_PTR_GET_DEFAULT(objectType_, "") };
+          inline ResolvedScopes& setObjectType(string objectType) { DARABONBA_PTR_SET_VALUE(objectType_, objectType) };
+
+
+        protected:
+          // 本轮受理时的对象功能目录修订号。
+          // 
+          // This parameter is required.
+          shared_ptr<int64_t> catalogRevision_ {};
+          // This parameter is required.
+          shared_ptr<vector<ResolvedScopes::Features>> features_ {};
+          // 提交轮次时选用的范围模式，取值为 modules 或 features。
+          // 
+          // This parameter is required.
+          shared_ptr<string> mode_ {};
+          // 固定范围包含的模块 ID 列表。
+          // 
+          // This parameter is required.
+          shared_ptr<vector<string>> moduleIds_ {};
+          // 本轮固定范围所关联的测试对象 ID。
+          // 
+          // This parameter is required.
+          shared_ptr<string> objectId_ {};
+          // 本轮固定范围所关联的对象类型。
+          // 
+          // This parameter is required.
+          shared_ptr<string> objectType_ {};
+        };
+
         class BusinessTaskRefs : public Darabonba::Model {
         public:
           friend void to_json(Darabonba::Json& j, const BusinessTaskRefs& obj) { 
@@ -724,7 +1307,8 @@ namespace Models
         };
 
         virtual bool empty() const override { return this->businessTaskRefs_ == nullptr
-        && this->lastSequence_ == nullptr && this->outcome_ == nullptr && this->runId_ == nullptr && this->status_ == nullptr && this->taskRefs_ == nullptr; };
+        && this->lastSequence_ == nullptr && this->outcome_ == nullptr && this->resolvedScopes_ == nullptr && this->runId_ == nullptr && this->status_ == nullptr
+        && this->taskRefs_ == nullptr; };
         // businessTaskRefs Field Functions 
         bool hasBusinessTaskRefs() const { return this->businessTaskRefs_ != nullptr;};
         void deleteBusinessTaskRefs() { this->businessTaskRefs_ = nullptr;};
@@ -746,6 +1330,15 @@ namespace Models
         void deleteOutcome() { this->outcome_ = nullptr;};
         inline string getOutcome() const { DARABONBA_PTR_GET_DEFAULT(outcome_, "") };
         inline RequestedRun& setOutcome(string outcome) { DARABONBA_PTR_SET_VALUE(outcome_, outcome) };
+
+
+        // resolvedScopes Field Functions 
+        bool hasResolvedScopes() const { return this->resolvedScopes_ != nullptr;};
+        void deleteResolvedScopes() { this->resolvedScopes_ = nullptr;};
+        inline const vector<RequestedRun::ResolvedScopes> & getResolvedScopes() const { DARABONBA_PTR_GET_CONST(resolvedScopes_, vector<RequestedRun::ResolvedScopes>) };
+        inline vector<RequestedRun::ResolvedScopes> getResolvedScopes() { DARABONBA_PTR_GET(resolvedScopes_, vector<RequestedRun::ResolvedScopes>) };
+        inline RequestedRun& setResolvedScopes(const vector<RequestedRun::ResolvedScopes> & resolvedScopes) { DARABONBA_PTR_SET_VALUE(resolvedScopes_, resolvedScopes) };
+        inline RequestedRun& setResolvedScopes(vector<RequestedRun::ResolvedScopes> && resolvedScopes) { DARABONBA_PTR_SET_RVALUE(resolvedScopes_, resolvedScopes) };
 
 
         // runId Field Functions 
@@ -782,6 +1375,8 @@ namespace Models
         shared_ptr<string> lastSequence_ {};
         // 终态时提供。
         shared_ptr<string> outcome_ {};
+        // 此轮受理时固定的目录范围与目标信息。仅提交结构化范围时返回。
+        shared_ptr<vector<RequestedRun::ResolvedScopes>> resolvedScopes_ {};
         // 运行 ID。
         // 
         // This parameter is required.
@@ -1587,9 +2182,9 @@ namespace Models
 
       virtual bool empty() const override { return this->activeRunId_ == nullptr
         && this->archived_ == nullptr && this->archivedAt_ == nullptr && this->capabilities_ == nullptr && this->createdAt_ == nullptr && this->hasMore_ == nullptr
-        && this->lastSequence_ == nullptr && this->latestRunId_ == nullptr && this->lifecycleETag_ == nullptr && this->messages_ == nullptr && this->nextToken_ == nullptr
-        && this->pendingInterrupt_ == nullptr && this->requestedRun_ == nullptr && this->resourceRefs_ == nullptr && this->revision_ == nullptr && this->sessionId_ == nullptr
-        && this->tasks_ == nullptr && this->title_ == nullptr && this->updatedAt_ == nullptr; };
+        && this->lastSequence_ == nullptr && this->latestRunId_ == nullptr && this->lifecycleETag_ == nullptr && this->messages_ == nullptr && this->modelTier_ == nullptr
+        && this->nextToken_ == nullptr && this->pendingInterrupt_ == nullptr && this->requestedRun_ == nullptr && this->resourceRefs_ == nullptr && this->revision_ == nullptr
+        && this->sessionId_ == nullptr && this->tasks_ == nullptr && this->thinkingOption_ == nullptr && this->title_ == nullptr && this->updatedAt_ == nullptr; };
       // activeRunId Field Functions 
       bool hasActiveRunId() const { return this->activeRunId_ != nullptr;};
       void deleteActiveRunId() { this->activeRunId_ = nullptr;};
@@ -1664,6 +2259,13 @@ namespace Models
       inline Data& setMessages(vector<Data::Messages> && messages) { DARABONBA_PTR_SET_RVALUE(messages_, messages) };
 
 
+      // modelTier Field Functions 
+      bool hasModelTier() const { return this->modelTier_ != nullptr;};
+      void deleteModelTier() { this->modelTier_ = nullptr;};
+      inline string getModelTier() const { DARABONBA_PTR_GET_DEFAULT(modelTier_, "") };
+      inline Data& setModelTier(string modelTier) { DARABONBA_PTR_SET_VALUE(modelTier_, modelTier) };
+
+
       // nextToken Field Functions 
       bool hasNextToken() const { return this->nextToken_ != nullptr;};
       void deleteNextToken() { this->nextToken_ = nullptr;};
@@ -1721,6 +2323,13 @@ namespace Models
       inline Data& setTasks(vector<Data::Tasks> && tasks) { DARABONBA_PTR_SET_RVALUE(tasks_, tasks) };
 
 
+      // thinkingOption Field Functions 
+      bool hasThinkingOption() const { return this->thinkingOption_ != nullptr;};
+      void deleteThinkingOption() { this->thinkingOption_ = nullptr;};
+      inline string getThinkingOption() const { DARABONBA_PTR_GET_DEFAULT(thinkingOption_, "") };
+      inline Data& setThinkingOption(string thinkingOption) { DARABONBA_PTR_SET_VALUE(thinkingOption_, thinkingOption) };
+
+
       // title Field Functions 
       bool hasTitle() const { return this->title_ != nullptr;};
       void deleteTitle() { this->title_ = nullptr;};
@@ -1770,6 +2379,8 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<vector<Data::Messages>> messages_ {};
+      // 会话的新任务使用的模型档位。无法确定时省略。
+      shared_ptr<string> modelTier_ {};
       // HasMore 为 true 时返回。在同一会话或相同列表筛选条件下原样续页。
       shared_ptr<string> nextToken_ {};
       // 待处理中断。
@@ -1792,6 +2403,8 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<vector<Data::Tasks>> tasks_ {};
+      // 会话的新任务使用的思考选项。无法确定时省略。
+      shared_ptr<string> thinkingOption_ {};
       // 标题。
       // 
       // This parameter is required.

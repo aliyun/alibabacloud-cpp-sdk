@@ -13,10 +13,12 @@ namespace Models
   class GetTestObjectRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const GetTestObjectRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(IncludeOverviewMetrics, includeOverviewMetrics_);
       DARABONBA_PTR_TO_JSON(TestObjectRef, testObjectRef_);
       DARABONBA_PTR_TO_JSON(WorkspaceId, workspaceId_);
     };
     friend void from_json(const Darabonba::Json& j, GetTestObjectRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(IncludeOverviewMetrics, includeOverviewMetrics_);
       DARABONBA_PTR_FROM_JSON(TestObjectRef, testObjectRef_);
       DARABONBA_PTR_FROM_JSON(WorkspaceId, workspaceId_);
     };
@@ -114,8 +116,15 @@ namespace Models
       shared_ptr<int64_t> revision_ {};
     };
 
-    virtual bool empty() const override { return this->testObjectRef_ == nullptr
-        && this->workspaceId_ == nullptr; };
+    virtual bool empty() const override { return this->includeOverviewMetrics_ == nullptr
+        && this->testObjectRef_ == nullptr && this->workspaceId_ == nullptr; };
+    // includeOverviewMetrics Field Functions 
+    bool hasIncludeOverviewMetrics() const { return this->includeOverviewMetrics_ != nullptr;};
+    void deleteIncludeOverviewMetrics() { this->includeOverviewMetrics_ = nullptr;};
+    inline bool getIncludeOverviewMetrics() const { DARABONBA_PTR_GET_DEFAULT(includeOverviewMetrics_, false) };
+    inline GetTestObjectRequest& setIncludeOverviewMetrics(bool includeOverviewMetrics) { DARABONBA_PTR_SET_VALUE(includeOverviewMetrics_, includeOverviewMetrics) };
+
+
     // testObjectRef Field Functions 
     bool hasTestObjectRef() const { return this->testObjectRef_ != nullptr;};
     void deleteTestObjectRef() { this->testObjectRef_ = nullptr;};
@@ -133,6 +142,8 @@ namespace Models
 
 
   protected:
+    // 请求 current_object 所选目标类型的功能覆盖与最近可见终态测试摘要。
+    shared_ptr<bool> includeOverviewMetrics_ {};
     // 测试对象引用。可从 ListTestObjects 获取。查询当前对象时使用类型和 ID，引用智能体快照时同时提供版本和摘要。
     // 
     // This parameter is required.

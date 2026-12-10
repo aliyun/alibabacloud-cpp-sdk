@@ -42,8 +42,10 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Limits, limits_);
         DARABONBA_PTR_TO_JSON(Name, name_);
         DARABONBA_PTR_TO_JSON(PrivateNetworkSetup, privateNetworkSetup_);
+        DARABONBA_PTR_TO_JSON(Provisioning, provisioning_);
         DARABONBA_PTR_TO_JSON(RegionId, regionId_);
         DARABONBA_PTR_TO_JSON(Revision, revision_);
+        DARABONBA_PTR_TO_JSON(RuntimeStatus, runtimeStatus_);
         DARABONBA_PTR_TO_JSON(TestNetwork, testNetwork_);
         DARABONBA_PTR_TO_JSON(WorkspaceId, workspaceId_);
       };
@@ -55,8 +57,10 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Limits, limits_);
         DARABONBA_PTR_FROM_JSON(Name, name_);
         DARABONBA_PTR_FROM_JSON(PrivateNetworkSetup, privateNetworkSetup_);
+        DARABONBA_PTR_FROM_JSON(Provisioning, provisioning_);
         DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
         DARABONBA_PTR_FROM_JSON(Revision, revision_);
+        DARABONBA_PTR_FROM_JSON(RuntimeStatus, runtimeStatus_);
         DARABONBA_PTR_FROM_JSON(TestNetwork, testNetwork_);
         DARABONBA_PTR_FROM_JSON(WorkspaceId, workspaceId_);
       };
@@ -507,6 +511,1215 @@ namespace Models
         shared_ptr<int64_t> verifiedRouteRevision_ {};
       };
 
+      class Provisioning : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const Provisioning& obj) { 
+          DARABONBA_PTR_TO_JSON(Active, active_);
+          DARABONBA_PTR_TO_JSON(Archived, archived_);
+          DARABONBA_PTR_TO_JSON(Peering, peering_);
+          DARABONBA_PTR_TO_JSON(Runtime, runtime_);
+          DARABONBA_PTR_TO_JSON(Steps, steps_);
+        };
+        friend void from_json(const Darabonba::Json& j, Provisioning& obj) { 
+          DARABONBA_PTR_FROM_JSON(Active, active_);
+          DARABONBA_PTR_FROM_JSON(Archived, archived_);
+          DARABONBA_PTR_FROM_JSON(Peering, peering_);
+          DARABONBA_PTR_FROM_JSON(Runtime, runtime_);
+          DARABONBA_PTR_FROM_JSON(Steps, steps_);
+        };
+        Provisioning() = default ;
+        Provisioning(const Provisioning &) = default ;
+        Provisioning(Provisioning &&) = default ;
+        Provisioning(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~Provisioning() = default ;
+        Provisioning& operator=(const Provisioning &) = default ;
+        Provisioning& operator=(Provisioning &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class Steps : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Steps& obj) { 
+            DARABONBA_PTR_TO_JSON(BlockedBy, blockedBy_);
+            DARABONBA_PTR_TO_JSON(Detail, detail_);
+            DARABONBA_PTR_TO_JSON(Issue, issue_);
+            DARABONBA_PTR_TO_JSON(Items, items_);
+            DARABONBA_PTR_TO_JSON(Kind, kind_);
+            DARABONBA_PTR_TO_JSON(State, state_);
+            DARABONBA_PTR_TO_JSON(Verifying, verifying_);
+          };
+          friend void from_json(const Darabonba::Json& j, Steps& obj) { 
+            DARABONBA_PTR_FROM_JSON(BlockedBy, blockedBy_);
+            DARABONBA_PTR_FROM_JSON(Detail, detail_);
+            DARABONBA_PTR_FROM_JSON(Issue, issue_);
+            DARABONBA_PTR_FROM_JSON(Items, items_);
+            DARABONBA_PTR_FROM_JSON(Kind, kind_);
+            DARABONBA_PTR_FROM_JSON(State, state_);
+            DARABONBA_PTR_FROM_JSON(Verifying, verifying_);
+          };
+          Steps() = default ;
+          Steps(const Steps &) = default ;
+          Steps(Steps &&) = default ;
+          Steps(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Steps() = default ;
+          Steps& operator=(const Steps &) = default ;
+          Steps& operator=(Steps &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          class Items : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const Items& obj) { 
+              DARABONBA_PTR_TO_JSON(Issue, issue_);
+              DARABONBA_PTR_TO_JSON(Name, name_);
+              DARABONBA_PTR_TO_JSON(State, state_);
+            };
+            friend void from_json(const Darabonba::Json& j, Items& obj) { 
+              DARABONBA_PTR_FROM_JSON(Issue, issue_);
+              DARABONBA_PTR_FROM_JSON(Name, name_);
+              DARABONBA_PTR_FROM_JSON(State, state_);
+            };
+            Items() = default ;
+            Items(const Items &) = default ;
+            Items(Items &&) = default ;
+            Items(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~Items() = default ;
+            Items& operator=(const Items &) = default ;
+            Items& operator=(Items &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            class Issue : public Darabonba::Model {
+            public:
+              friend void to_json(Darabonba::Json& j, const Issue& obj) { 
+                DARABONBA_PTR_TO_JSON(Action, action_);
+                DARABONBA_PTR_TO_JSON(Code, code_);
+                DARABONBA_PTR_TO_JSON(Conflicts, conflicts_);
+                DARABONBA_PTR_TO_JSON(DiagnosticId, diagnosticId_);
+                DARABONBA_PTR_TO_JSON(FailedAt, failedAt_);
+                DARABONBA_PTR_TO_JSON(Item, item_);
+                DARABONBA_PTR_TO_JSON(RequiredPrefix, requiredPrefix_);
+              };
+              friend void from_json(const Darabonba::Json& j, Issue& obj) { 
+                DARABONBA_PTR_FROM_JSON(Action, action_);
+                DARABONBA_PTR_FROM_JSON(Code, code_);
+                DARABONBA_PTR_FROM_JSON(Conflicts, conflicts_);
+                DARABONBA_PTR_FROM_JSON(DiagnosticId, diagnosticId_);
+                DARABONBA_PTR_FROM_JSON(FailedAt, failedAt_);
+                DARABONBA_PTR_FROM_JSON(Item, item_);
+                DARABONBA_PTR_FROM_JSON(RequiredPrefix, requiredPrefix_);
+              };
+              Issue() = default ;
+              Issue(const Issue &) = default ;
+              Issue(Issue &&) = default ;
+              Issue(const Darabonba::Json & obj) { from_json(obj, *this); };
+              virtual ~Issue() = default ;
+              Issue& operator=(const Issue &) = default ;
+              Issue& operator=(Issue &&) = default ;
+              virtual void validate() const override {
+              };
+              virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+              virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+              class Conflicts : public Darabonba::Model {
+              public:
+                friend void to_json(Darabonba::Json& j, const Conflicts& obj) { 
+                  DARABONBA_PTR_TO_JSON(Cidr, cidr_);
+                  DARABONBA_PTR_TO_JSON(Source, source_);
+                  DARABONBA_PTR_TO_JSON(TableId, tableId_);
+                };
+                friend void from_json(const Darabonba::Json& j, Conflicts& obj) { 
+                  DARABONBA_PTR_FROM_JSON(Cidr, cidr_);
+                  DARABONBA_PTR_FROM_JSON(Source, source_);
+                  DARABONBA_PTR_FROM_JSON(TableId, tableId_);
+                };
+                Conflicts() = default ;
+                Conflicts(const Conflicts &) = default ;
+                Conflicts(Conflicts &&) = default ;
+                Conflicts(const Darabonba::Json & obj) { from_json(obj, *this); };
+                virtual ~Conflicts() = default ;
+                Conflicts& operator=(const Conflicts &) = default ;
+                Conflicts& operator=(Conflicts &&) = default ;
+                virtual void validate() const override {
+                };
+                virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+                virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+                virtual bool empty() const override { return this->cidr_ == nullptr
+        && this->source_ == nullptr && this->tableId_ == nullptr; };
+                // cidr Field Functions 
+                bool hasCidr() const { return this->cidr_ != nullptr;};
+                void deleteCidr() { this->cidr_ = nullptr;};
+                inline string getCidr() const { DARABONBA_PTR_GET_DEFAULT(cidr_, "") };
+                inline Conflicts& setCidr(string cidr) { DARABONBA_PTR_SET_VALUE(cidr_, cidr) };
+
+
+                // source Field Functions 
+                bool hasSource() const { return this->source_ != nullptr;};
+                void deleteSource() { this->source_ = nullptr;};
+                inline string getSource() const { DARABONBA_PTR_GET_DEFAULT(source_, "") };
+                inline Conflicts& setSource(string source) { DARABONBA_PTR_SET_VALUE(source_, source) };
+
+
+                // tableId Field Functions 
+                bool hasTableId() const { return this->tableId_ != nullptr;};
+                void deleteTableId() { this->tableId_ = nullptr;};
+                inline string getTableId() const { DARABONBA_PTR_GET_DEFAULT(tableId_, "") };
+                inline Conflicts& setTableId(string tableId) { DARABONBA_PTR_SET_VALUE(tableId_, tableId) };
+
+
+              protected:
+                // 发生重叠的 IPv4 网段。
+                // 
+                // This parameter is required.
+                shared_ptr<string> cidr_ {};
+                // 冲突网段的来源：VPC、路由或已占用的地址段。
+                // 
+                // This parameter is required.
+                shared_ptr<string> source_ {};
+                // 产生该路由的路由表 ID。
+                shared_ptr<string> tableId_ {};
+              };
+
+              virtual bool empty() const override { return this->action_ == nullptr
+        && this->code_ == nullptr && this->conflicts_ == nullptr && this->diagnosticId_ == nullptr && this->failedAt_ == nullptr && this->item_ == nullptr
+        && this->requiredPrefix_ == nullptr; };
+              // action Field Functions 
+              bool hasAction() const { return this->action_ != nullptr;};
+              void deleteAction() { this->action_ = nullptr;};
+              inline string getAction() const { DARABONBA_PTR_GET_DEFAULT(action_, "") };
+              inline Issue& setAction(string action) { DARABONBA_PTR_SET_VALUE(action_, action) };
+
+
+              // code Field Functions 
+              bool hasCode() const { return this->code_ != nullptr;};
+              void deleteCode() { this->code_ = nullptr;};
+              inline string getCode() const { DARABONBA_PTR_GET_DEFAULT(code_, "") };
+              inline Issue& setCode(string code) { DARABONBA_PTR_SET_VALUE(code_, code) };
+
+
+              // conflicts Field Functions 
+              bool hasConflicts() const { return this->conflicts_ != nullptr;};
+              void deleteConflicts() { this->conflicts_ = nullptr;};
+              inline const vector<Issue::Conflicts> & getConflicts() const { DARABONBA_PTR_GET_CONST(conflicts_, vector<Issue::Conflicts>) };
+              inline vector<Issue::Conflicts> getConflicts() { DARABONBA_PTR_GET(conflicts_, vector<Issue::Conflicts>) };
+              inline Issue& setConflicts(const vector<Issue::Conflicts> & conflicts) { DARABONBA_PTR_SET_VALUE(conflicts_, conflicts) };
+              inline Issue& setConflicts(vector<Issue::Conflicts> && conflicts) { DARABONBA_PTR_SET_RVALUE(conflicts_, conflicts) };
+
+
+              // diagnosticId Field Functions 
+              bool hasDiagnosticId() const { return this->diagnosticId_ != nullptr;};
+              void deleteDiagnosticId() { this->diagnosticId_ = nullptr;};
+              inline string getDiagnosticId() const { DARABONBA_PTR_GET_DEFAULT(diagnosticId_, "") };
+              inline Issue& setDiagnosticId(string diagnosticId) { DARABONBA_PTR_SET_VALUE(diagnosticId_, diagnosticId) };
+
+
+              // failedAt Field Functions 
+              bool hasFailedAt() const { return this->failedAt_ != nullptr;};
+              void deleteFailedAt() { this->failedAt_ = nullptr;};
+              inline string getFailedAt() const { DARABONBA_PTR_GET_DEFAULT(failedAt_, "") };
+              inline Issue& setFailedAt(string failedAt) { DARABONBA_PTR_SET_VALUE(failedAt_, failedAt) };
+
+
+              // item Field Functions 
+              bool hasItem() const { return this->item_ != nullptr;};
+              void deleteItem() { this->item_ = nullptr;};
+              inline string getItem() const { DARABONBA_PTR_GET_DEFAULT(item_, "") };
+              inline Issue& setItem(string item) { DARABONBA_PTR_SET_VALUE(item_, item) };
+
+
+              // requiredPrefix Field Functions 
+              bool hasRequiredPrefix() const { return this->requiredPrefix_ != nullptr;};
+              void deleteRequiredPrefix() { this->requiredPrefix_ = nullptr;};
+              inline int64_t getRequiredPrefix() const { DARABONBA_PTR_GET_DEFAULT(requiredPrefix_, 0L) };
+              inline Issue& setRequiredPrefix(int64_t requiredPrefix) { DARABONBA_PTR_SET_VALUE(requiredPrefix_, requiredPrefix) };
+
+
+            protected:
+              // 发生错误时执行的操作。
+              shared_ptr<string> action_ {};
+              // 本次操作的诊断错误码。
+              // 
+              // This parameter is required.
+              shared_ptr<string> code_ {};
+              // 与候选网段重叠的地址段及其来源。
+              shared_ptr<vector<Issue::Conflicts>> conflicts_ {};
+              // 用于查询本次故障的诊断编号。
+              // 
+              // This parameter is required.
+              shared_ptr<string> diagnosticId_ {};
+              // 操作失败的时间。
+              shared_ptr<string> failedAt_ {};
+              // 发生错误的操作子项标识。
+              shared_ptr<string> item_ {};
+              // 分配中转网段所需的 IPv4 CIDR 前缀长度。
+              shared_ptr<int64_t> requiredPrefix_ {};
+            };
+
+            virtual bool empty() const override { return this->issue_ == nullptr
+        && this->name_ == nullptr && this->state_ == nullptr; };
+            // issue Field Functions 
+            bool hasIssue() const { return this->issue_ != nullptr;};
+            void deleteIssue() { this->issue_ = nullptr;};
+            inline const Items::Issue & getIssue() const { DARABONBA_PTR_GET_CONST(issue_, Items::Issue) };
+            inline Items::Issue getIssue() { DARABONBA_PTR_GET(issue_, Items::Issue) };
+            inline Items& setIssue(const Items::Issue & issue) { DARABONBA_PTR_SET_VALUE(issue_, issue) };
+            inline Items& setIssue(Items::Issue && issue) { DARABONBA_PTR_SET_RVALUE(issue_, issue) };
+
+
+            // name Field Functions 
+            bool hasName() const { return this->name_ != nullptr;};
+            void deleteName() { this->name_ = nullptr;};
+            inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
+            inline Items& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+            // state Field Functions 
+            bool hasState() const { return this->state_ != nullptr;};
+            void deleteState() { this->state_ = nullptr;};
+            inline string getState() const { DARABONBA_PTR_GET_DEFAULT(state_, "") };
+            inline Items& setState(string state) { DARABONBA_PTR_SET_VALUE(state_, state) };
+
+
+          protected:
+            // 步骤或子项失败时的诊断信息。
+            shared_ptr<Items::Issue> issue_ {};
+            // 执行子项的名称。
+            // 
+            // This parameter is required.
+            shared_ptr<string> name_ {};
+            // 当前步骤或子项的状态。
+            // 
+            // This parameter is required.
+            shared_ptr<string> state_ {};
+          };
+
+          class Issue : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const Issue& obj) { 
+              DARABONBA_PTR_TO_JSON(Action, action_);
+              DARABONBA_PTR_TO_JSON(Code, code_);
+              DARABONBA_PTR_TO_JSON(Conflicts, conflicts_);
+              DARABONBA_PTR_TO_JSON(DiagnosticId, diagnosticId_);
+              DARABONBA_PTR_TO_JSON(FailedAt, failedAt_);
+              DARABONBA_PTR_TO_JSON(Item, item_);
+              DARABONBA_PTR_TO_JSON(RequiredPrefix, requiredPrefix_);
+            };
+            friend void from_json(const Darabonba::Json& j, Issue& obj) { 
+              DARABONBA_PTR_FROM_JSON(Action, action_);
+              DARABONBA_PTR_FROM_JSON(Code, code_);
+              DARABONBA_PTR_FROM_JSON(Conflicts, conflicts_);
+              DARABONBA_PTR_FROM_JSON(DiagnosticId, diagnosticId_);
+              DARABONBA_PTR_FROM_JSON(FailedAt, failedAt_);
+              DARABONBA_PTR_FROM_JSON(Item, item_);
+              DARABONBA_PTR_FROM_JSON(RequiredPrefix, requiredPrefix_);
+            };
+            Issue() = default ;
+            Issue(const Issue &) = default ;
+            Issue(Issue &&) = default ;
+            Issue(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~Issue() = default ;
+            Issue& operator=(const Issue &) = default ;
+            Issue& operator=(Issue &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            class Conflicts : public Darabonba::Model {
+            public:
+              friend void to_json(Darabonba::Json& j, const Conflicts& obj) { 
+                DARABONBA_PTR_TO_JSON(Cidr, cidr_);
+                DARABONBA_PTR_TO_JSON(Source, source_);
+                DARABONBA_PTR_TO_JSON(TableId, tableId_);
+              };
+              friend void from_json(const Darabonba::Json& j, Conflicts& obj) { 
+                DARABONBA_PTR_FROM_JSON(Cidr, cidr_);
+                DARABONBA_PTR_FROM_JSON(Source, source_);
+                DARABONBA_PTR_FROM_JSON(TableId, tableId_);
+              };
+              Conflicts() = default ;
+              Conflicts(const Conflicts &) = default ;
+              Conflicts(Conflicts &&) = default ;
+              Conflicts(const Darabonba::Json & obj) { from_json(obj, *this); };
+              virtual ~Conflicts() = default ;
+              Conflicts& operator=(const Conflicts &) = default ;
+              Conflicts& operator=(Conflicts &&) = default ;
+              virtual void validate() const override {
+              };
+              virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+              virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+              virtual bool empty() const override { return this->cidr_ == nullptr
+        && this->source_ == nullptr && this->tableId_ == nullptr; };
+              // cidr Field Functions 
+              bool hasCidr() const { return this->cidr_ != nullptr;};
+              void deleteCidr() { this->cidr_ = nullptr;};
+              inline string getCidr() const { DARABONBA_PTR_GET_DEFAULT(cidr_, "") };
+              inline Conflicts& setCidr(string cidr) { DARABONBA_PTR_SET_VALUE(cidr_, cidr) };
+
+
+              // source Field Functions 
+              bool hasSource() const { return this->source_ != nullptr;};
+              void deleteSource() { this->source_ = nullptr;};
+              inline string getSource() const { DARABONBA_PTR_GET_DEFAULT(source_, "") };
+              inline Conflicts& setSource(string source) { DARABONBA_PTR_SET_VALUE(source_, source) };
+
+
+              // tableId Field Functions 
+              bool hasTableId() const { return this->tableId_ != nullptr;};
+              void deleteTableId() { this->tableId_ = nullptr;};
+              inline string getTableId() const { DARABONBA_PTR_GET_DEFAULT(tableId_, "") };
+              inline Conflicts& setTableId(string tableId) { DARABONBA_PTR_SET_VALUE(tableId_, tableId) };
+
+
+            protected:
+              // 发生重叠的 IPv4 网段。
+              // 
+              // This parameter is required.
+              shared_ptr<string> cidr_ {};
+              // 冲突网段的来源：VPC、路由或已占用的地址段。
+              // 
+              // This parameter is required.
+              shared_ptr<string> source_ {};
+              // 产生该路由的路由表 ID。
+              shared_ptr<string> tableId_ {};
+            };
+
+            virtual bool empty() const override { return this->action_ == nullptr
+        && this->code_ == nullptr && this->conflicts_ == nullptr && this->diagnosticId_ == nullptr && this->failedAt_ == nullptr && this->item_ == nullptr
+        && this->requiredPrefix_ == nullptr; };
+            // action Field Functions 
+            bool hasAction() const { return this->action_ != nullptr;};
+            void deleteAction() { this->action_ = nullptr;};
+            inline string getAction() const { DARABONBA_PTR_GET_DEFAULT(action_, "") };
+            inline Issue& setAction(string action) { DARABONBA_PTR_SET_VALUE(action_, action) };
+
+
+            // code Field Functions 
+            bool hasCode() const { return this->code_ != nullptr;};
+            void deleteCode() { this->code_ = nullptr;};
+            inline string getCode() const { DARABONBA_PTR_GET_DEFAULT(code_, "") };
+            inline Issue& setCode(string code) { DARABONBA_PTR_SET_VALUE(code_, code) };
+
+
+            // conflicts Field Functions 
+            bool hasConflicts() const { return this->conflicts_ != nullptr;};
+            void deleteConflicts() { this->conflicts_ = nullptr;};
+            inline const vector<Issue::Conflicts> & getConflicts() const { DARABONBA_PTR_GET_CONST(conflicts_, vector<Issue::Conflicts>) };
+            inline vector<Issue::Conflicts> getConflicts() { DARABONBA_PTR_GET(conflicts_, vector<Issue::Conflicts>) };
+            inline Issue& setConflicts(const vector<Issue::Conflicts> & conflicts) { DARABONBA_PTR_SET_VALUE(conflicts_, conflicts) };
+            inline Issue& setConflicts(vector<Issue::Conflicts> && conflicts) { DARABONBA_PTR_SET_RVALUE(conflicts_, conflicts) };
+
+
+            // diagnosticId Field Functions 
+            bool hasDiagnosticId() const { return this->diagnosticId_ != nullptr;};
+            void deleteDiagnosticId() { this->diagnosticId_ = nullptr;};
+            inline string getDiagnosticId() const { DARABONBA_PTR_GET_DEFAULT(diagnosticId_, "") };
+            inline Issue& setDiagnosticId(string diagnosticId) { DARABONBA_PTR_SET_VALUE(diagnosticId_, diagnosticId) };
+
+
+            // failedAt Field Functions 
+            bool hasFailedAt() const { return this->failedAt_ != nullptr;};
+            void deleteFailedAt() { this->failedAt_ = nullptr;};
+            inline string getFailedAt() const { DARABONBA_PTR_GET_DEFAULT(failedAt_, "") };
+            inline Issue& setFailedAt(string failedAt) { DARABONBA_PTR_SET_VALUE(failedAt_, failedAt) };
+
+
+            // item Field Functions 
+            bool hasItem() const { return this->item_ != nullptr;};
+            void deleteItem() { this->item_ = nullptr;};
+            inline string getItem() const { DARABONBA_PTR_GET_DEFAULT(item_, "") };
+            inline Issue& setItem(string item) { DARABONBA_PTR_SET_VALUE(item_, item) };
+
+
+            // requiredPrefix Field Functions 
+            bool hasRequiredPrefix() const { return this->requiredPrefix_ != nullptr;};
+            void deleteRequiredPrefix() { this->requiredPrefix_ = nullptr;};
+            inline int64_t getRequiredPrefix() const { DARABONBA_PTR_GET_DEFAULT(requiredPrefix_, 0L) };
+            inline Issue& setRequiredPrefix(int64_t requiredPrefix) { DARABONBA_PTR_SET_VALUE(requiredPrefix_, requiredPrefix) };
+
+
+          protected:
+            // 发生错误时执行的操作。
+            shared_ptr<string> action_ {};
+            // 本次操作的诊断错误码。
+            // 
+            // This parameter is required.
+            shared_ptr<string> code_ {};
+            // 与候选网段重叠的地址段及其来源。
+            shared_ptr<vector<Issue::Conflicts>> conflicts_ {};
+            // 用于查询本次故障的诊断编号。
+            // 
+            // This parameter is required.
+            shared_ptr<string> diagnosticId_ {};
+            // 操作失败的时间。
+            shared_ptr<string> failedAt_ {};
+            // 发生错误的操作子项标识。
+            shared_ptr<string> item_ {};
+            // 分配中转网段所需的 IPv4 CIDR 前缀长度。
+            shared_ptr<int64_t> requiredPrefix_ {};
+          };
+
+          virtual bool empty() const override { return this->blockedBy_ == nullptr
+        && this->detail_ == nullptr && this->issue_ == nullptr && this->items_ == nullptr && this->kind_ == nullptr && this->state_ == nullptr
+        && this->verifying_ == nullptr; };
+          // blockedBy Field Functions 
+          bool hasBlockedBy() const { return this->blockedBy_ != nullptr;};
+          void deleteBlockedBy() { this->blockedBy_ = nullptr;};
+          inline string getBlockedBy() const { DARABONBA_PTR_GET_DEFAULT(blockedBy_, "") };
+          inline Steps& setBlockedBy(string blockedBy) { DARABONBA_PTR_SET_VALUE(blockedBy_, blockedBy) };
+
+
+          // detail Field Functions 
+          bool hasDetail() const { return this->detail_ != nullptr;};
+          void deleteDetail() { this->detail_ = nullptr;};
+          inline string getDetail() const { DARABONBA_PTR_GET_DEFAULT(detail_, "") };
+          inline Steps& setDetail(string detail) { DARABONBA_PTR_SET_VALUE(detail_, detail) };
+
+
+          // issue Field Functions 
+          bool hasIssue() const { return this->issue_ != nullptr;};
+          void deleteIssue() { this->issue_ = nullptr;};
+          inline const Steps::Issue & getIssue() const { DARABONBA_PTR_GET_CONST(issue_, Steps::Issue) };
+          inline Steps::Issue getIssue() { DARABONBA_PTR_GET(issue_, Steps::Issue) };
+          inline Steps& setIssue(const Steps::Issue & issue) { DARABONBA_PTR_SET_VALUE(issue_, issue) };
+          inline Steps& setIssue(Steps::Issue && issue) { DARABONBA_PTR_SET_RVALUE(issue_, issue) };
+
+
+          // items Field Functions 
+          bool hasItems() const { return this->items_ != nullptr;};
+          void deleteItems() { this->items_ = nullptr;};
+          inline const vector<Steps::Items> & getItems() const { DARABONBA_PTR_GET_CONST(items_, vector<Steps::Items>) };
+          inline vector<Steps::Items> getItems() { DARABONBA_PTR_GET(items_, vector<Steps::Items>) };
+          inline Steps& setItems(const vector<Steps::Items> & items) { DARABONBA_PTR_SET_VALUE(items_, items) };
+          inline Steps& setItems(vector<Steps::Items> && items) { DARABONBA_PTR_SET_RVALUE(items_, items) };
+
+
+          // kind Field Functions 
+          bool hasKind() const { return this->kind_ != nullptr;};
+          void deleteKind() { this->kind_ = nullptr;};
+          inline string getKind() const { DARABONBA_PTR_GET_DEFAULT(kind_, "") };
+          inline Steps& setKind(string kind) { DARABONBA_PTR_SET_VALUE(kind_, kind) };
+
+
+          // state Field Functions 
+          bool hasState() const { return this->state_ != nullptr;};
+          void deleteState() { this->state_ = nullptr;};
+          inline string getState() const { DARABONBA_PTR_GET_DEFAULT(state_, "") };
+          inline Steps& setState(string state) { DARABONBA_PTR_SET_VALUE(state_, state) };
+
+
+          // verifying Field Functions 
+          bool hasVerifying() const { return this->verifying_ != nullptr;};
+          void deleteVerifying() { this->verifying_ = nullptr;};
+          inline bool getVerifying() const { DARABONBA_PTR_GET_DEFAULT(verifying_, false) };
+          inline Steps& setVerifying(bool verifying) { DARABONBA_PTR_SET_VALUE(verifying_, verifying) };
+
+
+        protected:
+          // 阻塞当前步骤的前置步骤标识。
+          shared_ptr<string> blockedBy_ {};
+          // 补充说明当前进度的状态码。
+          shared_ptr<string> detail_ {};
+          // 步骤或子项失败时的诊断信息。
+          shared_ptr<Steps::Issue> issue_ {};
+          // 该步骤下各个子项的执行进度。
+          shared_ptr<vector<Steps::Items>> items_ {};
+          // 准备步骤的标识。
+          // 
+          // This parameter is required.
+          shared_ptr<string> kind_ {};
+          // 当前步骤或子项的状态。
+          // 
+          // This parameter is required.
+          shared_ptr<string> state_ {};
+          // ATS 是否正在核验该步骤的云端状态。
+          shared_ptr<bool> verifying_ {};
+        };
+
+        class Runtime : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Runtime& obj) { 
+            DARABONBA_PTR_TO_JSON(CanPrepare, canPrepare_);
+            DARABONBA_PTR_TO_JSON(ConfirmedAt, confirmedAt_);
+            DARABONBA_PTR_TO_JSON(DiagnosticId, diagnosticId_);
+            DARABONBA_PTR_TO_JSON(ErrorCode, errorCode_);
+            DARABONBA_PTR_TO_JSON(FailedOperationId, failedOperationId_);
+            DARABONBA_PTR_TO_JSON(Generation, generation_);
+            DARABONBA_PTR_TO_JSON(LastStatus, lastStatus_);
+            DARABONBA_PTR_TO_JSON(PublicEgressIp, publicEgressIp_);
+            DARABONBA_PTR_TO_JSON(State, state_);
+          };
+          friend void from_json(const Darabonba::Json& j, Runtime& obj) { 
+            DARABONBA_PTR_FROM_JSON(CanPrepare, canPrepare_);
+            DARABONBA_PTR_FROM_JSON(ConfirmedAt, confirmedAt_);
+            DARABONBA_PTR_FROM_JSON(DiagnosticId, diagnosticId_);
+            DARABONBA_PTR_FROM_JSON(ErrorCode, errorCode_);
+            DARABONBA_PTR_FROM_JSON(FailedOperationId, failedOperationId_);
+            DARABONBA_PTR_FROM_JSON(Generation, generation_);
+            DARABONBA_PTR_FROM_JSON(LastStatus, lastStatus_);
+            DARABONBA_PTR_FROM_JSON(PublicEgressIp, publicEgressIp_);
+            DARABONBA_PTR_FROM_JSON(State, state_);
+          };
+          Runtime() = default ;
+          Runtime(const Runtime &) = default ;
+          Runtime(Runtime &&) = default ;
+          Runtime(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Runtime() = default ;
+          Runtime& operator=(const Runtime &) = default ;
+          Runtime& operator=(Runtime &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->canPrepare_ == nullptr
+        && this->confirmedAt_ == nullptr && this->diagnosticId_ == nullptr && this->errorCode_ == nullptr && this->failedOperationId_ == nullptr && this->generation_ == nullptr
+        && this->lastStatus_ == nullptr && this->publicEgressIp_ == nullptr && this->state_ == nullptr; };
+          // canPrepare Field Functions 
+          bool hasCanPrepare() const { return this->canPrepare_ != nullptr;};
+          void deleteCanPrepare() { this->canPrepare_ = nullptr;};
+          inline bool getCanPrepare() const { DARABONBA_PTR_GET_DEFAULT(canPrepare_, false) };
+          inline Runtime& setCanPrepare(bool canPrepare) { DARABONBA_PTR_SET_VALUE(canPrepare_, canPrepare) };
+
+
+          // confirmedAt Field Functions 
+          bool hasConfirmedAt() const { return this->confirmedAt_ != nullptr;};
+          void deleteConfirmedAt() { this->confirmedAt_ = nullptr;};
+          inline string getConfirmedAt() const { DARABONBA_PTR_GET_DEFAULT(confirmedAt_, "") };
+          inline Runtime& setConfirmedAt(string confirmedAt) { DARABONBA_PTR_SET_VALUE(confirmedAt_, confirmedAt) };
+
+
+          // diagnosticId Field Functions 
+          bool hasDiagnosticId() const { return this->diagnosticId_ != nullptr;};
+          void deleteDiagnosticId() { this->diagnosticId_ = nullptr;};
+          inline string getDiagnosticId() const { DARABONBA_PTR_GET_DEFAULT(diagnosticId_, "") };
+          inline Runtime& setDiagnosticId(string diagnosticId) { DARABONBA_PTR_SET_VALUE(diagnosticId_, diagnosticId) };
+
+
+          // errorCode Field Functions 
+          bool hasErrorCode() const { return this->errorCode_ != nullptr;};
+          void deleteErrorCode() { this->errorCode_ = nullptr;};
+          inline string getErrorCode() const { DARABONBA_PTR_GET_DEFAULT(errorCode_, "") };
+          inline Runtime& setErrorCode(string errorCode) { DARABONBA_PTR_SET_VALUE(errorCode_, errorCode) };
+
+
+          // failedOperationId Field Functions 
+          bool hasFailedOperationId() const { return this->failedOperationId_ != nullptr;};
+          void deleteFailedOperationId() { this->failedOperationId_ = nullptr;};
+          inline string getFailedOperationId() const { DARABONBA_PTR_GET_DEFAULT(failedOperationId_, "") };
+          inline Runtime& setFailedOperationId(string failedOperationId) { DARABONBA_PTR_SET_VALUE(failedOperationId_, failedOperationId) };
+
+
+          // generation Field Functions 
+          bool hasGeneration() const { return this->generation_ != nullptr;};
+          void deleteGeneration() { this->generation_ = nullptr;};
+          inline int64_t getGeneration() const { DARABONBA_PTR_GET_DEFAULT(generation_, 0L) };
+          inline Runtime& setGeneration(int64_t generation) { DARABONBA_PTR_SET_VALUE(generation_, generation) };
+
+
+          // lastStatus Field Functions 
+          bool hasLastStatus() const { return this->lastStatus_ != nullptr;};
+          void deleteLastStatus() { this->lastStatus_ = nullptr;};
+          inline string getLastStatus() const { DARABONBA_PTR_GET_DEFAULT(lastStatus_, "") };
+          inline Runtime& setLastStatus(string lastStatus) { DARABONBA_PTR_SET_VALUE(lastStatus_, lastStatus) };
+
+
+          // publicEgressIp Field Functions 
+          bool hasPublicEgressIp() const { return this->publicEgressIp_ != nullptr;};
+          void deletePublicEgressIp() { this->publicEgressIp_ = nullptr;};
+          inline string getPublicEgressIp() const { DARABONBA_PTR_GET_DEFAULT(publicEgressIp_, "") };
+          inline Runtime& setPublicEgressIp(string publicEgressIp) { DARABONBA_PTR_SET_VALUE(publicEgressIp_, publicEgressIp) };
+
+
+          // state Field Functions 
+          bool hasState() const { return this->state_ != nullptr;};
+          void deleteState() { this->state_ = nullptr;};
+          inline string getState() const { DARABONBA_PTR_GET_DEFAULT(state_, "") };
+          inline Runtime& setState(string state) { DARABONBA_PTR_SET_VALUE(state_, state) };
+
+
+        protected:
+          // 当前是否允许重新准备运行环境。
+          shared_ptr<bool> canPrepare_ {};
+          // 最后一次确认云端运行环境状态的时间。
+          shared_ptr<string> confirmedAt_ {};
+          // 用于查询本次故障的诊断编号。
+          shared_ptr<string> diagnosticId_ {};
+          // 运行环境操作的错误码。
+          shared_ptr<string> errorCode_ {};
+          // 失败的运行环境操作 ID。
+          shared_ptr<string> failedOperationId_ {};
+          // 运行环境的代次。
+          shared_ptr<int64_t> generation_ {};
+          // 最近一次记录的云端状态。
+          shared_ptr<string> lastStatus_ {};
+          // 当前公网工作空间的沙箱公网出口 IPv4，可用于配置被测服务的访问白名单。仅在当前运行环境的地址可核验时返回，重建后需核对地址。
+          shared_ptr<string> publicEgressIp_ {};
+          // 当前步骤或子项的状态。
+          // 
+          // This parameter is required.
+          shared_ptr<string> state_ {};
+        };
+
+        class Peering : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Peering& obj) { 
+            DARABONBA_PTR_TO_JSON(BlockedBy, blockedBy_);
+            DARABONBA_PTR_TO_JSON(Detail, detail_);
+            DARABONBA_PTR_TO_JSON(Issue, issue_);
+            DARABONBA_PTR_TO_JSON(Items, items_);
+            DARABONBA_PTR_TO_JSON(Kind, kind_);
+            DARABONBA_PTR_TO_JSON(State, state_);
+            DARABONBA_PTR_TO_JSON(Verifying, verifying_);
+          };
+          friend void from_json(const Darabonba::Json& j, Peering& obj) { 
+            DARABONBA_PTR_FROM_JSON(BlockedBy, blockedBy_);
+            DARABONBA_PTR_FROM_JSON(Detail, detail_);
+            DARABONBA_PTR_FROM_JSON(Issue, issue_);
+            DARABONBA_PTR_FROM_JSON(Items, items_);
+            DARABONBA_PTR_FROM_JSON(Kind, kind_);
+            DARABONBA_PTR_FROM_JSON(State, state_);
+            DARABONBA_PTR_FROM_JSON(Verifying, verifying_);
+          };
+          Peering() = default ;
+          Peering(const Peering &) = default ;
+          Peering(Peering &&) = default ;
+          Peering(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Peering() = default ;
+          Peering& operator=(const Peering &) = default ;
+          Peering& operator=(Peering &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          class Items : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const Items& obj) { 
+              DARABONBA_PTR_TO_JSON(Issue, issue_);
+              DARABONBA_PTR_TO_JSON(Name, name_);
+              DARABONBA_PTR_TO_JSON(State, state_);
+            };
+            friend void from_json(const Darabonba::Json& j, Items& obj) { 
+              DARABONBA_PTR_FROM_JSON(Issue, issue_);
+              DARABONBA_PTR_FROM_JSON(Name, name_);
+              DARABONBA_PTR_FROM_JSON(State, state_);
+            };
+            Items() = default ;
+            Items(const Items &) = default ;
+            Items(Items &&) = default ;
+            Items(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~Items() = default ;
+            Items& operator=(const Items &) = default ;
+            Items& operator=(Items &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            class Issue : public Darabonba::Model {
+            public:
+              friend void to_json(Darabonba::Json& j, const Issue& obj) { 
+                DARABONBA_PTR_TO_JSON(Action, action_);
+                DARABONBA_PTR_TO_JSON(Code, code_);
+                DARABONBA_PTR_TO_JSON(Conflicts, conflicts_);
+                DARABONBA_PTR_TO_JSON(DiagnosticId, diagnosticId_);
+                DARABONBA_PTR_TO_JSON(FailedAt, failedAt_);
+                DARABONBA_PTR_TO_JSON(Item, item_);
+                DARABONBA_PTR_TO_JSON(RequiredPrefix, requiredPrefix_);
+              };
+              friend void from_json(const Darabonba::Json& j, Issue& obj) { 
+                DARABONBA_PTR_FROM_JSON(Action, action_);
+                DARABONBA_PTR_FROM_JSON(Code, code_);
+                DARABONBA_PTR_FROM_JSON(Conflicts, conflicts_);
+                DARABONBA_PTR_FROM_JSON(DiagnosticId, diagnosticId_);
+                DARABONBA_PTR_FROM_JSON(FailedAt, failedAt_);
+                DARABONBA_PTR_FROM_JSON(Item, item_);
+                DARABONBA_PTR_FROM_JSON(RequiredPrefix, requiredPrefix_);
+              };
+              Issue() = default ;
+              Issue(const Issue &) = default ;
+              Issue(Issue &&) = default ;
+              Issue(const Darabonba::Json & obj) { from_json(obj, *this); };
+              virtual ~Issue() = default ;
+              Issue& operator=(const Issue &) = default ;
+              Issue& operator=(Issue &&) = default ;
+              virtual void validate() const override {
+              };
+              virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+              virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+              class Conflicts : public Darabonba::Model {
+              public:
+                friend void to_json(Darabonba::Json& j, const Conflicts& obj) { 
+                  DARABONBA_PTR_TO_JSON(Cidr, cidr_);
+                  DARABONBA_PTR_TO_JSON(Source, source_);
+                  DARABONBA_PTR_TO_JSON(TableId, tableId_);
+                };
+                friend void from_json(const Darabonba::Json& j, Conflicts& obj) { 
+                  DARABONBA_PTR_FROM_JSON(Cidr, cidr_);
+                  DARABONBA_PTR_FROM_JSON(Source, source_);
+                  DARABONBA_PTR_FROM_JSON(TableId, tableId_);
+                };
+                Conflicts() = default ;
+                Conflicts(const Conflicts &) = default ;
+                Conflicts(Conflicts &&) = default ;
+                Conflicts(const Darabonba::Json & obj) { from_json(obj, *this); };
+                virtual ~Conflicts() = default ;
+                Conflicts& operator=(const Conflicts &) = default ;
+                Conflicts& operator=(Conflicts &&) = default ;
+                virtual void validate() const override {
+                };
+                virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+                virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+                virtual bool empty() const override { return this->cidr_ == nullptr
+        && this->source_ == nullptr && this->tableId_ == nullptr; };
+                // cidr Field Functions 
+                bool hasCidr() const { return this->cidr_ != nullptr;};
+                void deleteCidr() { this->cidr_ = nullptr;};
+                inline string getCidr() const { DARABONBA_PTR_GET_DEFAULT(cidr_, "") };
+                inline Conflicts& setCidr(string cidr) { DARABONBA_PTR_SET_VALUE(cidr_, cidr) };
+
+
+                // source Field Functions 
+                bool hasSource() const { return this->source_ != nullptr;};
+                void deleteSource() { this->source_ = nullptr;};
+                inline string getSource() const { DARABONBA_PTR_GET_DEFAULT(source_, "") };
+                inline Conflicts& setSource(string source) { DARABONBA_PTR_SET_VALUE(source_, source) };
+
+
+                // tableId Field Functions 
+                bool hasTableId() const { return this->tableId_ != nullptr;};
+                void deleteTableId() { this->tableId_ = nullptr;};
+                inline string getTableId() const { DARABONBA_PTR_GET_DEFAULT(tableId_, "") };
+                inline Conflicts& setTableId(string tableId) { DARABONBA_PTR_SET_VALUE(tableId_, tableId) };
+
+
+              protected:
+                // 发生重叠的 IPv4 网段。
+                // 
+                // This parameter is required.
+                shared_ptr<string> cidr_ {};
+                // 冲突网段的来源：VPC、路由或已占用的地址段。
+                // 
+                // This parameter is required.
+                shared_ptr<string> source_ {};
+                // 产生该路由的路由表 ID。
+                shared_ptr<string> tableId_ {};
+              };
+
+              virtual bool empty() const override { return this->action_ == nullptr
+        && this->code_ == nullptr && this->conflicts_ == nullptr && this->diagnosticId_ == nullptr && this->failedAt_ == nullptr && this->item_ == nullptr
+        && this->requiredPrefix_ == nullptr; };
+              // action Field Functions 
+              bool hasAction() const { return this->action_ != nullptr;};
+              void deleteAction() { this->action_ = nullptr;};
+              inline string getAction() const { DARABONBA_PTR_GET_DEFAULT(action_, "") };
+              inline Issue& setAction(string action) { DARABONBA_PTR_SET_VALUE(action_, action) };
+
+
+              // code Field Functions 
+              bool hasCode() const { return this->code_ != nullptr;};
+              void deleteCode() { this->code_ = nullptr;};
+              inline string getCode() const { DARABONBA_PTR_GET_DEFAULT(code_, "") };
+              inline Issue& setCode(string code) { DARABONBA_PTR_SET_VALUE(code_, code) };
+
+
+              // conflicts Field Functions 
+              bool hasConflicts() const { return this->conflicts_ != nullptr;};
+              void deleteConflicts() { this->conflicts_ = nullptr;};
+              inline const vector<Issue::Conflicts> & getConflicts() const { DARABONBA_PTR_GET_CONST(conflicts_, vector<Issue::Conflicts>) };
+              inline vector<Issue::Conflicts> getConflicts() { DARABONBA_PTR_GET(conflicts_, vector<Issue::Conflicts>) };
+              inline Issue& setConflicts(const vector<Issue::Conflicts> & conflicts) { DARABONBA_PTR_SET_VALUE(conflicts_, conflicts) };
+              inline Issue& setConflicts(vector<Issue::Conflicts> && conflicts) { DARABONBA_PTR_SET_RVALUE(conflicts_, conflicts) };
+
+
+              // diagnosticId Field Functions 
+              bool hasDiagnosticId() const { return this->diagnosticId_ != nullptr;};
+              void deleteDiagnosticId() { this->diagnosticId_ = nullptr;};
+              inline string getDiagnosticId() const { DARABONBA_PTR_GET_DEFAULT(diagnosticId_, "") };
+              inline Issue& setDiagnosticId(string diagnosticId) { DARABONBA_PTR_SET_VALUE(diagnosticId_, diagnosticId) };
+
+
+              // failedAt Field Functions 
+              bool hasFailedAt() const { return this->failedAt_ != nullptr;};
+              void deleteFailedAt() { this->failedAt_ = nullptr;};
+              inline string getFailedAt() const { DARABONBA_PTR_GET_DEFAULT(failedAt_, "") };
+              inline Issue& setFailedAt(string failedAt) { DARABONBA_PTR_SET_VALUE(failedAt_, failedAt) };
+
+
+              // item Field Functions 
+              bool hasItem() const { return this->item_ != nullptr;};
+              void deleteItem() { this->item_ = nullptr;};
+              inline string getItem() const { DARABONBA_PTR_GET_DEFAULT(item_, "") };
+              inline Issue& setItem(string item) { DARABONBA_PTR_SET_VALUE(item_, item) };
+
+
+              // requiredPrefix Field Functions 
+              bool hasRequiredPrefix() const { return this->requiredPrefix_ != nullptr;};
+              void deleteRequiredPrefix() { this->requiredPrefix_ = nullptr;};
+              inline int64_t getRequiredPrefix() const { DARABONBA_PTR_GET_DEFAULT(requiredPrefix_, 0L) };
+              inline Issue& setRequiredPrefix(int64_t requiredPrefix) { DARABONBA_PTR_SET_VALUE(requiredPrefix_, requiredPrefix) };
+
+
+            protected:
+              // 发生错误时执行的操作。
+              shared_ptr<string> action_ {};
+              // 本次操作的诊断错误码。
+              // 
+              // This parameter is required.
+              shared_ptr<string> code_ {};
+              // 与候选网段重叠的地址段及其来源。
+              shared_ptr<vector<Issue::Conflicts>> conflicts_ {};
+              // 用于查询本次故障的诊断编号。
+              // 
+              // This parameter is required.
+              shared_ptr<string> diagnosticId_ {};
+              // 操作失败的时间。
+              shared_ptr<string> failedAt_ {};
+              // 发生错误的操作子项标识。
+              shared_ptr<string> item_ {};
+              // 分配中转网段所需的 IPv4 CIDR 前缀长度。
+              shared_ptr<int64_t> requiredPrefix_ {};
+            };
+
+            virtual bool empty() const override { return this->issue_ == nullptr
+        && this->name_ == nullptr && this->state_ == nullptr; };
+            // issue Field Functions 
+            bool hasIssue() const { return this->issue_ != nullptr;};
+            void deleteIssue() { this->issue_ = nullptr;};
+            inline const Items::Issue & getIssue() const { DARABONBA_PTR_GET_CONST(issue_, Items::Issue) };
+            inline Items::Issue getIssue() { DARABONBA_PTR_GET(issue_, Items::Issue) };
+            inline Items& setIssue(const Items::Issue & issue) { DARABONBA_PTR_SET_VALUE(issue_, issue) };
+            inline Items& setIssue(Items::Issue && issue) { DARABONBA_PTR_SET_RVALUE(issue_, issue) };
+
+
+            // name Field Functions 
+            bool hasName() const { return this->name_ != nullptr;};
+            void deleteName() { this->name_ = nullptr;};
+            inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
+            inline Items& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+            // state Field Functions 
+            bool hasState() const { return this->state_ != nullptr;};
+            void deleteState() { this->state_ = nullptr;};
+            inline string getState() const { DARABONBA_PTR_GET_DEFAULT(state_, "") };
+            inline Items& setState(string state) { DARABONBA_PTR_SET_VALUE(state_, state) };
+
+
+          protected:
+            // 步骤或子项失败时的诊断信息。
+            shared_ptr<Items::Issue> issue_ {};
+            // 执行子项的名称。
+            // 
+            // This parameter is required.
+            shared_ptr<string> name_ {};
+            // 当前步骤或子项的状态。
+            // 
+            // This parameter is required.
+            shared_ptr<string> state_ {};
+          };
+
+          class Issue : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const Issue& obj) { 
+              DARABONBA_PTR_TO_JSON(Action, action_);
+              DARABONBA_PTR_TO_JSON(Code, code_);
+              DARABONBA_PTR_TO_JSON(Conflicts, conflicts_);
+              DARABONBA_PTR_TO_JSON(DiagnosticId, diagnosticId_);
+              DARABONBA_PTR_TO_JSON(FailedAt, failedAt_);
+              DARABONBA_PTR_TO_JSON(Item, item_);
+              DARABONBA_PTR_TO_JSON(RequiredPrefix, requiredPrefix_);
+            };
+            friend void from_json(const Darabonba::Json& j, Issue& obj) { 
+              DARABONBA_PTR_FROM_JSON(Action, action_);
+              DARABONBA_PTR_FROM_JSON(Code, code_);
+              DARABONBA_PTR_FROM_JSON(Conflicts, conflicts_);
+              DARABONBA_PTR_FROM_JSON(DiagnosticId, diagnosticId_);
+              DARABONBA_PTR_FROM_JSON(FailedAt, failedAt_);
+              DARABONBA_PTR_FROM_JSON(Item, item_);
+              DARABONBA_PTR_FROM_JSON(RequiredPrefix, requiredPrefix_);
+            };
+            Issue() = default ;
+            Issue(const Issue &) = default ;
+            Issue(Issue &&) = default ;
+            Issue(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~Issue() = default ;
+            Issue& operator=(const Issue &) = default ;
+            Issue& operator=(Issue &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            class Conflicts : public Darabonba::Model {
+            public:
+              friend void to_json(Darabonba::Json& j, const Conflicts& obj) { 
+                DARABONBA_PTR_TO_JSON(Cidr, cidr_);
+                DARABONBA_PTR_TO_JSON(Source, source_);
+                DARABONBA_PTR_TO_JSON(TableId, tableId_);
+              };
+              friend void from_json(const Darabonba::Json& j, Conflicts& obj) { 
+                DARABONBA_PTR_FROM_JSON(Cidr, cidr_);
+                DARABONBA_PTR_FROM_JSON(Source, source_);
+                DARABONBA_PTR_FROM_JSON(TableId, tableId_);
+              };
+              Conflicts() = default ;
+              Conflicts(const Conflicts &) = default ;
+              Conflicts(Conflicts &&) = default ;
+              Conflicts(const Darabonba::Json & obj) { from_json(obj, *this); };
+              virtual ~Conflicts() = default ;
+              Conflicts& operator=(const Conflicts &) = default ;
+              Conflicts& operator=(Conflicts &&) = default ;
+              virtual void validate() const override {
+              };
+              virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+              virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+              virtual bool empty() const override { return this->cidr_ == nullptr
+        && this->source_ == nullptr && this->tableId_ == nullptr; };
+              // cidr Field Functions 
+              bool hasCidr() const { return this->cidr_ != nullptr;};
+              void deleteCidr() { this->cidr_ = nullptr;};
+              inline string getCidr() const { DARABONBA_PTR_GET_DEFAULT(cidr_, "") };
+              inline Conflicts& setCidr(string cidr) { DARABONBA_PTR_SET_VALUE(cidr_, cidr) };
+
+
+              // source Field Functions 
+              bool hasSource() const { return this->source_ != nullptr;};
+              void deleteSource() { this->source_ = nullptr;};
+              inline string getSource() const { DARABONBA_PTR_GET_DEFAULT(source_, "") };
+              inline Conflicts& setSource(string source) { DARABONBA_PTR_SET_VALUE(source_, source) };
+
+
+              // tableId Field Functions 
+              bool hasTableId() const { return this->tableId_ != nullptr;};
+              void deleteTableId() { this->tableId_ = nullptr;};
+              inline string getTableId() const { DARABONBA_PTR_GET_DEFAULT(tableId_, "") };
+              inline Conflicts& setTableId(string tableId) { DARABONBA_PTR_SET_VALUE(tableId_, tableId) };
+
+
+            protected:
+              // 发生重叠的 IPv4 网段。
+              // 
+              // This parameter is required.
+              shared_ptr<string> cidr_ {};
+              // 冲突网段的来源：VPC、路由或已占用的地址段。
+              // 
+              // This parameter is required.
+              shared_ptr<string> source_ {};
+              // 产生该路由的路由表 ID。
+              shared_ptr<string> tableId_ {};
+            };
+
+            virtual bool empty() const override { return this->action_ == nullptr
+        && this->code_ == nullptr && this->conflicts_ == nullptr && this->diagnosticId_ == nullptr && this->failedAt_ == nullptr && this->item_ == nullptr
+        && this->requiredPrefix_ == nullptr; };
+            // action Field Functions 
+            bool hasAction() const { return this->action_ != nullptr;};
+            void deleteAction() { this->action_ = nullptr;};
+            inline string getAction() const { DARABONBA_PTR_GET_DEFAULT(action_, "") };
+            inline Issue& setAction(string action) { DARABONBA_PTR_SET_VALUE(action_, action) };
+
+
+            // code Field Functions 
+            bool hasCode() const { return this->code_ != nullptr;};
+            void deleteCode() { this->code_ = nullptr;};
+            inline string getCode() const { DARABONBA_PTR_GET_DEFAULT(code_, "") };
+            inline Issue& setCode(string code) { DARABONBA_PTR_SET_VALUE(code_, code) };
+
+
+            // conflicts Field Functions 
+            bool hasConflicts() const { return this->conflicts_ != nullptr;};
+            void deleteConflicts() { this->conflicts_ = nullptr;};
+            inline const vector<Issue::Conflicts> & getConflicts() const { DARABONBA_PTR_GET_CONST(conflicts_, vector<Issue::Conflicts>) };
+            inline vector<Issue::Conflicts> getConflicts() { DARABONBA_PTR_GET(conflicts_, vector<Issue::Conflicts>) };
+            inline Issue& setConflicts(const vector<Issue::Conflicts> & conflicts) { DARABONBA_PTR_SET_VALUE(conflicts_, conflicts) };
+            inline Issue& setConflicts(vector<Issue::Conflicts> && conflicts) { DARABONBA_PTR_SET_RVALUE(conflicts_, conflicts) };
+
+
+            // diagnosticId Field Functions 
+            bool hasDiagnosticId() const { return this->diagnosticId_ != nullptr;};
+            void deleteDiagnosticId() { this->diagnosticId_ = nullptr;};
+            inline string getDiagnosticId() const { DARABONBA_PTR_GET_DEFAULT(diagnosticId_, "") };
+            inline Issue& setDiagnosticId(string diagnosticId) { DARABONBA_PTR_SET_VALUE(diagnosticId_, diagnosticId) };
+
+
+            // failedAt Field Functions 
+            bool hasFailedAt() const { return this->failedAt_ != nullptr;};
+            void deleteFailedAt() { this->failedAt_ = nullptr;};
+            inline string getFailedAt() const { DARABONBA_PTR_GET_DEFAULT(failedAt_, "") };
+            inline Issue& setFailedAt(string failedAt) { DARABONBA_PTR_SET_VALUE(failedAt_, failedAt) };
+
+
+            // item Field Functions 
+            bool hasItem() const { return this->item_ != nullptr;};
+            void deleteItem() { this->item_ = nullptr;};
+            inline string getItem() const { DARABONBA_PTR_GET_DEFAULT(item_, "") };
+            inline Issue& setItem(string item) { DARABONBA_PTR_SET_VALUE(item_, item) };
+
+
+            // requiredPrefix Field Functions 
+            bool hasRequiredPrefix() const { return this->requiredPrefix_ != nullptr;};
+            void deleteRequiredPrefix() { this->requiredPrefix_ = nullptr;};
+            inline int64_t getRequiredPrefix() const { DARABONBA_PTR_GET_DEFAULT(requiredPrefix_, 0L) };
+            inline Issue& setRequiredPrefix(int64_t requiredPrefix) { DARABONBA_PTR_SET_VALUE(requiredPrefix_, requiredPrefix) };
+
+
+          protected:
+            // 发生错误时执行的操作。
+            shared_ptr<string> action_ {};
+            // 本次操作的诊断错误码。
+            // 
+            // This parameter is required.
+            shared_ptr<string> code_ {};
+            // 与候选网段重叠的地址段及其来源。
+            shared_ptr<vector<Issue::Conflicts>> conflicts_ {};
+            // 用于查询本次故障的诊断编号。
+            // 
+            // This parameter is required.
+            shared_ptr<string> diagnosticId_ {};
+            // 操作失败的时间。
+            shared_ptr<string> failedAt_ {};
+            // 发生错误的操作子项标识。
+            shared_ptr<string> item_ {};
+            // 分配中转网段所需的 IPv4 CIDR 前缀长度。
+            shared_ptr<int64_t> requiredPrefix_ {};
+          };
+
+          virtual bool empty() const override { return this->blockedBy_ == nullptr
+        && this->detail_ == nullptr && this->issue_ == nullptr && this->items_ == nullptr && this->kind_ == nullptr && this->state_ == nullptr
+        && this->verifying_ == nullptr; };
+          // blockedBy Field Functions 
+          bool hasBlockedBy() const { return this->blockedBy_ != nullptr;};
+          void deleteBlockedBy() { this->blockedBy_ = nullptr;};
+          inline string getBlockedBy() const { DARABONBA_PTR_GET_DEFAULT(blockedBy_, "") };
+          inline Peering& setBlockedBy(string blockedBy) { DARABONBA_PTR_SET_VALUE(blockedBy_, blockedBy) };
+
+
+          // detail Field Functions 
+          bool hasDetail() const { return this->detail_ != nullptr;};
+          void deleteDetail() { this->detail_ = nullptr;};
+          inline string getDetail() const { DARABONBA_PTR_GET_DEFAULT(detail_, "") };
+          inline Peering& setDetail(string detail) { DARABONBA_PTR_SET_VALUE(detail_, detail) };
+
+
+          // issue Field Functions 
+          bool hasIssue() const { return this->issue_ != nullptr;};
+          void deleteIssue() { this->issue_ = nullptr;};
+          inline const Peering::Issue & getIssue() const { DARABONBA_PTR_GET_CONST(issue_, Peering::Issue) };
+          inline Peering::Issue getIssue() { DARABONBA_PTR_GET(issue_, Peering::Issue) };
+          inline Peering& setIssue(const Peering::Issue & issue) { DARABONBA_PTR_SET_VALUE(issue_, issue) };
+          inline Peering& setIssue(Peering::Issue && issue) { DARABONBA_PTR_SET_RVALUE(issue_, issue) };
+
+
+          // items Field Functions 
+          bool hasItems() const { return this->items_ != nullptr;};
+          void deleteItems() { this->items_ = nullptr;};
+          inline const vector<Peering::Items> & getItems() const { DARABONBA_PTR_GET_CONST(items_, vector<Peering::Items>) };
+          inline vector<Peering::Items> getItems() { DARABONBA_PTR_GET(items_, vector<Peering::Items>) };
+          inline Peering& setItems(const vector<Peering::Items> & items) { DARABONBA_PTR_SET_VALUE(items_, items) };
+          inline Peering& setItems(vector<Peering::Items> && items) { DARABONBA_PTR_SET_RVALUE(items_, items) };
+
+
+          // kind Field Functions 
+          bool hasKind() const { return this->kind_ != nullptr;};
+          void deleteKind() { this->kind_ = nullptr;};
+          inline string getKind() const { DARABONBA_PTR_GET_DEFAULT(kind_, "") };
+          inline Peering& setKind(string kind) { DARABONBA_PTR_SET_VALUE(kind_, kind) };
+
+
+          // state Field Functions 
+          bool hasState() const { return this->state_ != nullptr;};
+          void deleteState() { this->state_ = nullptr;};
+          inline string getState() const { DARABONBA_PTR_GET_DEFAULT(state_, "") };
+          inline Peering& setState(string state) { DARABONBA_PTR_SET_VALUE(state_, state) };
+
+
+          // verifying Field Functions 
+          bool hasVerifying() const { return this->verifying_ != nullptr;};
+          void deleteVerifying() { this->verifying_ = nullptr;};
+          inline bool getVerifying() const { DARABONBA_PTR_GET_DEFAULT(verifying_, false) };
+          inline Peering& setVerifying(bool verifying) { DARABONBA_PTR_SET_VALUE(verifying_, verifying) };
+
+
+        protected:
+          // 阻塞当前步骤的前置步骤标识。
+          shared_ptr<string> blockedBy_ {};
+          // 补充说明当前进度的状态码。
+          shared_ptr<string> detail_ {};
+          // 步骤或子项失败时的诊断信息。
+          shared_ptr<Peering::Issue> issue_ {};
+          // 该步骤下各个子项的执行进度。
+          shared_ptr<vector<Peering::Items>> items_ {};
+          // 准备步骤的标识。
+          // 
+          // This parameter is required.
+          shared_ptr<string> kind_ {};
+          // 当前步骤或子项的状态。
+          // 
+          // This parameter is required.
+          shared_ptr<string> state_ {};
+          // ATS 是否正在核验该步骤的云端状态。
+          shared_ptr<bool> verifying_ {};
+        };
+
+        virtual bool empty() const override { return this->active_ == nullptr
+        && this->archived_ == nullptr && this->peering_ == nullptr && this->runtime_ == nullptr && this->steps_ == nullptr; };
+        // active Field Functions 
+        bool hasActive() const { return this->active_ != nullptr;};
+        void deleteActive() { this->active_ = nullptr;};
+        inline bool getActive() const { DARABONBA_PTR_GET_DEFAULT(active_, false) };
+        inline Provisioning& setActive(bool active) { DARABONBA_PTR_SET_VALUE(active_, active) };
+
+
+        // archived Field Functions 
+        bool hasArchived() const { return this->archived_ != nullptr;};
+        void deleteArchived() { this->archived_ = nullptr;};
+        inline bool getArchived() const { DARABONBA_PTR_GET_DEFAULT(archived_, false) };
+        inline Provisioning& setArchived(bool archived) { DARABONBA_PTR_SET_VALUE(archived_, archived) };
+
+
+        // peering Field Functions 
+        bool hasPeering() const { return this->peering_ != nullptr;};
+        void deletePeering() { this->peering_ = nullptr;};
+        inline const Provisioning::Peering & getPeering() const { DARABONBA_PTR_GET_CONST(peering_, Provisioning::Peering) };
+        inline Provisioning::Peering getPeering() { DARABONBA_PTR_GET(peering_, Provisioning::Peering) };
+        inline Provisioning& setPeering(const Provisioning::Peering & peering) { DARABONBA_PTR_SET_VALUE(peering_, peering) };
+        inline Provisioning& setPeering(Provisioning::Peering && peering) { DARABONBA_PTR_SET_RVALUE(peering_, peering) };
+
+
+        // runtime Field Functions 
+        bool hasRuntime() const { return this->runtime_ != nullptr;};
+        void deleteRuntime() { this->runtime_ = nullptr;};
+        inline const Provisioning::Runtime & getRuntime() const { DARABONBA_PTR_GET_CONST(runtime_, Provisioning::Runtime) };
+        inline Provisioning::Runtime getRuntime() { DARABONBA_PTR_GET(runtime_, Provisioning::Runtime) };
+        inline Provisioning& setRuntime(const Provisioning::Runtime & runtime) { DARABONBA_PTR_SET_VALUE(runtime_, runtime) };
+        inline Provisioning& setRuntime(Provisioning::Runtime && runtime) { DARABONBA_PTR_SET_RVALUE(runtime_, runtime) };
+
+
+        // steps Field Functions 
+        bool hasSteps() const { return this->steps_ != nullptr;};
+        void deleteSteps() { this->steps_ = nullptr;};
+        inline const vector<Provisioning::Steps> & getSteps() const { DARABONBA_PTR_GET_CONST(steps_, vector<Provisioning::Steps>) };
+        inline vector<Provisioning::Steps> getSteps() { DARABONBA_PTR_GET(steps_, vector<Provisioning::Steps>) };
+        inline Provisioning& setSteps(const vector<Provisioning::Steps> & steps) { DARABONBA_PTR_SET_VALUE(steps_, steps) };
+        inline Provisioning& setSteps(vector<Provisioning::Steps> && steps) { DARABONBA_PTR_SET_RVALUE(steps_, steps) };
+
+
+      protected:
+        // 是否仍有准备步骤在执行或等待执行。
+        // 
+        // This parameter is required.
+        shared_ptr<bool> active_ {};
+        // 这条准备记录是否已归档。
+        shared_ptr<bool> archived_ {};
+        // VPC 对等连接的准备进度。
+        shared_ptr<Provisioning::Peering> peering_ {};
+        // 运行环境最近一次核验的结果。
+        shared_ptr<Provisioning::Runtime> runtime_ {};
+        // 本次创建过程的主要步骤。
+        // 
+        // This parameter is required.
+        shared_ptr<vector<Provisioning::Steps>> steps_ {};
+      };
+
       class PrivateNetworkSetup : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const PrivateNetworkSetup& obj) { 
@@ -803,7 +2016,8 @@ namespace Models
 
       virtual bool empty() const override { return this->capabilities_ == nullptr
         && this->customerVpcId_ == nullptr && this->customerVpcRegion_ == nullptr && this->description_ == nullptr && this->limits_ == nullptr && this->name_ == nullptr
-        && this->privateNetworkSetup_ == nullptr && this->regionId_ == nullptr && this->revision_ == nullptr && this->testNetwork_ == nullptr && this->workspaceId_ == nullptr; };
+        && this->privateNetworkSetup_ == nullptr && this->provisioning_ == nullptr && this->regionId_ == nullptr && this->revision_ == nullptr && this->runtimeStatus_ == nullptr
+        && this->testNetwork_ == nullptr && this->workspaceId_ == nullptr; };
       // capabilities Field Functions 
       bool hasCapabilities() const { return this->capabilities_ != nullptr;};
       void deleteCapabilities() { this->capabilities_ = nullptr;};
@@ -859,6 +2073,15 @@ namespace Models
       inline Data& setPrivateNetworkSetup(Data::PrivateNetworkSetup && privateNetworkSetup) { DARABONBA_PTR_SET_RVALUE(privateNetworkSetup_, privateNetworkSetup) };
 
 
+      // provisioning Field Functions 
+      bool hasProvisioning() const { return this->provisioning_ != nullptr;};
+      void deleteProvisioning() { this->provisioning_ = nullptr;};
+      inline const Data::Provisioning & getProvisioning() const { DARABONBA_PTR_GET_CONST(provisioning_, Data::Provisioning) };
+      inline Data::Provisioning getProvisioning() { DARABONBA_PTR_GET(provisioning_, Data::Provisioning) };
+      inline Data& setProvisioning(const Data::Provisioning & provisioning) { DARABONBA_PTR_SET_VALUE(provisioning_, provisioning) };
+      inline Data& setProvisioning(Data::Provisioning && provisioning) { DARABONBA_PTR_SET_RVALUE(provisioning_, provisioning) };
+
+
       // regionId Field Functions 
       bool hasRegionId() const { return this->regionId_ != nullptr;};
       void deleteRegionId() { this->regionId_ = nullptr;};
@@ -871,6 +2094,13 @@ namespace Models
       void deleteRevision() { this->revision_ = nullptr;};
       inline string getRevision() const { DARABONBA_PTR_GET_DEFAULT(revision_, "") };
       inline Data& setRevision(string revision) { DARABONBA_PTR_SET_VALUE(revision_, revision) };
+
+
+      // runtimeStatus Field Functions 
+      bool hasRuntimeStatus() const { return this->runtimeStatus_ != nullptr;};
+      void deleteRuntimeStatus() { this->runtimeStatus_ = nullptr;};
+      inline string getRuntimeStatus() const { DARABONBA_PTR_GET_DEFAULT(runtimeStatus_, "") };
+      inline Data& setRuntimeStatus(string runtimeStatus) { DARABONBA_PTR_SET_VALUE(runtimeStatus_, runtimeStatus) };
 
 
       // testNetwork Field Functions 
@@ -910,6 +2140,8 @@ namespace Models
       shared_ptr<string> name_ {};
       // 工作空间私网接入准备状态。
       shared_ptr<Data::PrivateNetworkSetup> privateNetworkSetup_ {};
+      // 当前运行环境的准备进度和云端状态。
+      shared_ptr<Data::Provisioning> provisioning_ {};
       // 地域 ID。
       // 
       // This parameter is required.
@@ -918,6 +2150,8 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> revision_ {};
+      // 工作空间运行环境的汇总状态。
+      shared_ptr<string> runtimeStatus_ {};
       // 测试网络。
       shared_ptr<Data::TestNetwork> testNetwork_ {};
       // 工作空间 ID。使用目标工作空间的标识，可从 ListWorkspaces 的返回结果获取。

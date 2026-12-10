@@ -227,6 +227,14 @@ CreateSessionResponse Client::createSessionWithOptions(const CreateSessionReques
     query["ClientToken"] = request.getClientToken();
   }
 
+  if (!!request.hasModelTier()) {
+    query["ModelTier"] = request.getModelTier();
+  }
+
+  if (!!request.hasThinkingOption()) {
+    query["ThinkingOption"] = request.getThinkingOption();
+  }
+
   if (!!request.hasTitle()) {
     query["Title"] = request.getTitle();
   }
@@ -794,6 +802,10 @@ GetTestObjectResponse Client::getTestObjectWithOptions(const GetTestObjectReques
   }
 
   json query = {};
+  if (!!request.hasIncludeOverviewMetrics()) {
+    query["IncludeOverviewMetrics"] = request.getIncludeOverviewMetrics();
+  }
+
   if (!!request.hasTestObjectRefShrink()) {
     query["TestObjectRef"] = request.getTestObjectRefShrink();
   }
@@ -830,6 +842,74 @@ GetTestObjectResponse Client::getTestObjectWithOptions(const GetTestObjectReques
 GetTestObjectResponse Client::getTestObject(const GetTestObjectRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getTestObjectWithOptions(request, runtime);
+}
+
+/**
+ * @summary 读取测试对象的固定版本用例
+ *
+ * @description 读取对象管理用例的指定版本，ContentDigest 可用于核对。返回 Git 提交、正文与脚本相对引用。
+ *
+ * @param tmpReq GetTestObjectCaseRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetTestObjectCaseResponse
+ */
+GetTestObjectCaseResponse Client::getTestObjectCaseWithOptions(const GetTestObjectCaseRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  GetTestObjectCaseShrinkRequest request = GetTestObjectCaseShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasTestObjectRef()) {
+    request.setTestObjectRefShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getTestObjectRef(), "TestObjectRef", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasCaseId()) {
+    query["CaseId"] = request.getCaseId();
+  }
+
+  if (!!request.hasCaseVersion()) {
+    query["CaseVersion"] = request.getCaseVersion();
+  }
+
+  if (!!request.hasContentDigest()) {
+    query["ContentDigest"] = request.getContentDigest();
+  }
+
+  if (!!request.hasTestObjectRefShrink()) {
+    query["TestObjectRef"] = request.getTestObjectRefShrink();
+  }
+
+  if (!!request.hasWorkspaceId()) {
+    query["WorkspaceId"] = request.getWorkspaceId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetTestObjectCase"},
+    {"version" , "2026-11-11"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetTestObjectCaseResponse>();
+}
+
+/**
+ * @summary 读取测试对象的固定版本用例
+ *
+ * @description 读取对象管理用例的指定版本，ContentDigest 可用于核对。返回 Git 提交、正文与脚本相对引用。
+ *
+ * @param request GetTestObjectCaseRequest
+ * @return GetTestObjectCaseResponse
+ */
+GetTestObjectCaseResponse Client::getTestObjectCase(const GetTestObjectCaseRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getTestObjectCaseWithOptions(request, runtime);
 }
 
 /**
@@ -894,6 +974,10 @@ GetTestingTaskResponse Client::getTestingTask(const GetTestingTaskRequest &reque
 GetWorkspaceResponse Client::getWorkspaceWithOptions(const GetWorkspaceRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasRefreshRuntime()) {
+    query["RefreshRuntime"] = request.getRefreshRuntime();
+  }
+
   if (!!request.hasWorkspaceId()) {
     query["WorkspaceId"] = request.getWorkspaceId();
   }
@@ -926,6 +1010,146 @@ GetWorkspaceResponse Client::getWorkspaceWithOptions(const GetWorkspaceRequest &
 GetWorkspaceResponse Client::getWorkspace(const GetWorkspaceRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getWorkspaceWithOptions(request, runtime);
+}
+
+/**
+ * @summary 分页查询功能点关联的设计用例
+ *
+ * @description 按已存储的明确设计关联查询功能点对应的有效当前用例版本。仅在关联版本和目标匹配时返回。
+ *
+ * @param tmpReq ListFeatureDesignCasesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListFeatureDesignCasesResponse
+ */
+ListFeatureDesignCasesResponse Client::listFeatureDesignCasesWithOptions(const ListFeatureDesignCasesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListFeatureDesignCasesShrinkRequest request = ListFeatureDesignCasesShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasTestObjectRef()) {
+    request.setTestObjectRefShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getTestObjectRef(), "TestObjectRef", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasFeatureId()) {
+    query["FeatureId"] = request.getFeatureId();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasTestObjectRefShrink()) {
+    query["TestObjectRef"] = request.getTestObjectRefShrink();
+  }
+
+  if (!!request.hasWorkspaceId()) {
+    query["WorkspaceId"] = request.getWorkspaceId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListFeatureDesignCases"},
+    {"version" , "2026-11-11"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListFeatureDesignCasesResponse>();
+}
+
+/**
+ * @summary 分页查询功能点关联的设计用例
+ *
+ * @description 按已存储的明确设计关联查询功能点对应的有效当前用例版本。仅在关联版本和目标匹配时返回。
+ *
+ * @param request ListFeatureDesignCasesRequest
+ * @return ListFeatureDesignCasesResponse
+ */
+ListFeatureDesignCasesResponse Client::listFeatureDesignCases(const ListFeatureDesignCasesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listFeatureDesignCasesWithOptions(request, runtime);
+}
+
+/**
+ * @summary 分页查询功能点关联的测试引用
+ *
+ * @description 按类型读取已确认的任务范围或执行报告中冻结的功能引用。仅限当前可见会话中的同对象、同目标类型记录。
+ *
+ * @param tmpReq ListFeatureTestingReferencesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListFeatureTestingReferencesResponse
+ */
+ListFeatureTestingReferencesResponse Client::listFeatureTestingReferencesWithOptions(const ListFeatureTestingReferencesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListFeatureTestingReferencesShrinkRequest request = ListFeatureTestingReferencesShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasTestObjectRef()) {
+    request.setTestObjectRefShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getTestObjectRef(), "TestObjectRef", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasFeatureId()) {
+    query["FeatureId"] = request.getFeatureId();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasReferenceType()) {
+    query["ReferenceType"] = request.getReferenceType();
+  }
+
+  if (!!request.hasTestObjectRefShrink()) {
+    query["TestObjectRef"] = request.getTestObjectRefShrink();
+  }
+
+  if (!!request.hasWorkspaceId()) {
+    query["WorkspaceId"] = request.getWorkspaceId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListFeatureTestingReferences"},
+    {"version" , "2026-11-11"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListFeatureTestingReferencesResponse>();
+}
+
+/**
+ * @summary 分页查询功能点关联的测试引用
+ *
+ * @description 按类型读取已确认的任务范围或执行报告中冻结的功能引用。仅限当前可见会话中的同对象、同目标类型记录。
+ *
+ * @param request ListFeatureTestingReferencesRequest
+ * @return ListFeatureTestingReferencesResponse
+ */
+ListFeatureTestingReferencesResponse Client::listFeatureTestingReferences(const ListFeatureTestingReferencesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listFeatureTestingReferencesWithOptions(request, runtime);
 }
 
 /**
@@ -1173,6 +1397,210 @@ ListSessionsResponse Client::listSessions(const ListSessionsRequest &request) {
 }
 
 /**
+ * @summary 分页查询测试对象的用例集
+ *
+ * @description 分页读取对象管理用例集及当前可见成员数。CaseSetId 可用于筛选 ListTestObjectCases。
+ *
+ * @param tmpReq ListTestObjectCaseSetsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListTestObjectCaseSetsResponse
+ */
+ListTestObjectCaseSetsResponse Client::listTestObjectCaseSetsWithOptions(const ListTestObjectCaseSetsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListTestObjectCaseSetsShrinkRequest request = ListTestObjectCaseSetsShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasTestObjectRef()) {
+    request.setTestObjectRefShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getTestObjectRef(), "TestObjectRef", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasTestObjectRefShrink()) {
+    query["TestObjectRef"] = request.getTestObjectRefShrink();
+  }
+
+  if (!!request.hasWorkspaceId()) {
+    query["WorkspaceId"] = request.getWorkspaceId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListTestObjectCaseSets"},
+    {"version" , "2026-11-11"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListTestObjectCaseSetsResponse>();
+}
+
+/**
+ * @summary 分页查询测试对象的用例集
+ *
+ * @description 分页读取对象管理用例集及当前可见成员数。CaseSetId 可用于筛选 ListTestObjectCases。
+ *
+ * @param request ListTestObjectCaseSetsRequest
+ * @return ListTestObjectCaseSetsResponse
+ */
+ListTestObjectCaseSetsResponse Client::listTestObjectCaseSets(const ListTestObjectCaseSetsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listTestObjectCaseSetsWithOptions(request, runtime);
+}
+
+/**
+ * @summary 分页查询测试对象的用例
+ *
+ * @description 分页读取对象或指定用例集中的当前固定版本引用；CaseId、CaseVersion、ContentDigest 可传给 GetTestObjectCase。
+ *
+ * @param tmpReq ListTestObjectCasesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListTestObjectCasesResponse
+ */
+ListTestObjectCasesResponse Client::listTestObjectCasesWithOptions(const ListTestObjectCasesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListTestObjectCasesShrinkRequest request = ListTestObjectCasesShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasTestObjectRef()) {
+    request.setTestObjectRefShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getTestObjectRef(), "TestObjectRef", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasCaseSetId()) {
+    query["CaseSetId"] = request.getCaseSetId();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasTestObjectRefShrink()) {
+    query["TestObjectRef"] = request.getTestObjectRefShrink();
+  }
+
+  if (!!request.hasWorkspaceId()) {
+    query["WorkspaceId"] = request.getWorkspaceId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListTestObjectCases"},
+    {"version" , "2026-11-11"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListTestObjectCasesResponse>();
+}
+
+/**
+ * @summary 分页查询测试对象的用例
+ *
+ * @description 分页读取对象或指定用例集中的当前固定版本引用；CaseId、CaseVersion、ContentDigest 可传给 GetTestObjectCase。
+ *
+ * @param request ListTestObjectCasesRequest
+ * @return ListTestObjectCasesResponse
+ */
+ListTestObjectCasesResponse Client::listTestObjectCases(const ListTestObjectCasesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listTestObjectCasesWithOptions(request, runtime);
+}
+
+/**
+ * @summary 分页查询测试对象的功能目录
+ *
+ * @description 按对象类型分页读取模块层级、功能修订与适用目标。FeatureMapStatus 返回地图可用性和新鲜度，missing 时仍可查询独立功能目录。
+ *
+ * @param tmpReq ListTestObjectFeaturesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListTestObjectFeaturesResponse
+ */
+ListTestObjectFeaturesResponse Client::listTestObjectFeaturesWithOptions(const ListTestObjectFeaturesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListTestObjectFeaturesShrinkRequest request = ListTestObjectFeaturesShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasTestObjectRef()) {
+    request.setTestObjectRefShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getTestObjectRef(), "TestObjectRef", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasModuleId()) {
+    query["ModuleId"] = request.getModuleId();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasTargetId()) {
+    query["TargetId"] = request.getTargetId();
+  }
+
+  if (!!request.hasTestObjectRefShrink()) {
+    query["TestObjectRef"] = request.getTestObjectRefShrink();
+  }
+
+  if (!!request.hasWorkspaceId()) {
+    query["WorkspaceId"] = request.getWorkspaceId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListTestObjectFeatures"},
+    {"version" , "2026-11-11"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListTestObjectFeaturesResponse>();
+}
+
+/**
+ * @summary 分页查询测试对象的功能目录
+ *
+ * @description 按对象类型分页读取模块层级、功能修订与适用目标。FeatureMapStatus 返回地图可用性和新鲜度，missing 时仍可查询独立功能目录。
+ *
+ * @param request ListTestObjectFeaturesRequest
+ * @return ListTestObjectFeaturesResponse
+ */
+ListTestObjectFeaturesResponse Client::listTestObjectFeatures(const ListTestObjectFeaturesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listTestObjectFeaturesWithOptions(request, runtime);
+}
+
+/**
  * @summary 查询工作空间中的测试对象及智能体快照。
  *
  * @description 查询工作空间中的测试对象及智能体快照。可按引用类型、对象类型或关键词筛选，返回的 TestObjectRef 可直接传给 GetTestObject。
@@ -1241,6 +1669,8 @@ ListTestObjectsResponse Client::listTestObjects(const ListTestObjectsRequest &re
 /**
  * @summary 查询当前阿里云主账号可用的 ATS 工作空间
  *
+ * @description 分页列出当前云账号有权访问的 ATS 工作空间，首次查询省略 NextToken。
+ *
  * @param request ListWorkspacesRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return ListWorkspacesResponse
@@ -1276,6 +1706,8 @@ ListWorkspacesResponse Client::listWorkspacesWithOptions(const ListWorkspacesReq
 /**
  * @summary 查询当前阿里云主账号可用的 ATS 工作空间
  *
+ * @description 分页列出当前云账号有权访问的 ATS 工作空间，首次查询省略 NextToken。
+ *
  * @param request ListWorkspacesRequest
  * @return ListWorkspacesResponse
  */
@@ -1310,10 +1742,6 @@ FutureGenerator<StartSessionRunResponse> Client::startSessionRunWithSSE(const St
   }
 
   json query = {};
-  if (!!request.hasMessageShrink()) {
-    query["Message"] = request.getMessageShrink();
-  }
-
   if (!!request.hasResourcesShrink()) {
     query["Resources"] = request.getResourcesShrink();
   }
@@ -1334,9 +1762,15 @@ FutureGenerator<StartSessionRunResponse> Client::startSessionRunWithSSE(const St
     query["WorkspaceId"] = request.getWorkspaceId();
   }
 
+  json body = {};
+  if (!!request.hasMessageShrink()) {
+    body["Message"] = request.getMessageShrink();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
   Params params = Params(json({
     {"action" , "StartSessionRun"},
     {"version" , "2026-11-11"},
@@ -1391,10 +1825,6 @@ StartSessionRunResponse Client::startSessionRunWithOptions(const StartSessionRun
   }
 
   json query = {};
-  if (!!request.hasMessageShrink()) {
-    query["Message"] = request.getMessageShrink();
-  }
-
   if (!!request.hasResourcesShrink()) {
     query["Resources"] = request.getResourcesShrink();
   }
@@ -1415,9 +1845,15 @@ StartSessionRunResponse Client::startSessionRunWithOptions(const StartSessionRun
     query["WorkspaceId"] = request.getWorkspaceId();
   }
 
+  json body = {};
+  if (!!request.hasMessageShrink()) {
+    body["Message"] = request.getMessageShrink();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
   Params params = Params(json({
     {"action" , "StartSessionRun"},
     {"version" , "2026-11-11"},

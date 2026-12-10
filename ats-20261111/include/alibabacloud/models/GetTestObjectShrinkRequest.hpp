@@ -13,10 +13,12 @@ namespace Models
   class GetTestObjectShrinkRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const GetTestObjectShrinkRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(IncludeOverviewMetrics, includeOverviewMetrics_);
       DARABONBA_PTR_TO_JSON(TestObjectRef, testObjectRefShrink_);
       DARABONBA_PTR_TO_JSON(WorkspaceId, workspaceId_);
     };
     friend void from_json(const Darabonba::Json& j, GetTestObjectShrinkRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(IncludeOverviewMetrics, includeOverviewMetrics_);
       DARABONBA_PTR_FROM_JSON(TestObjectRef, testObjectRefShrink_);
       DARABONBA_PTR_FROM_JSON(WorkspaceId, workspaceId_);
     };
@@ -31,8 +33,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->testObjectRefShrink_ == nullptr
-        && this->workspaceId_ == nullptr; };
+    virtual bool empty() const override { return this->includeOverviewMetrics_ == nullptr
+        && this->testObjectRefShrink_ == nullptr && this->workspaceId_ == nullptr; };
+    // includeOverviewMetrics Field Functions 
+    bool hasIncludeOverviewMetrics() const { return this->includeOverviewMetrics_ != nullptr;};
+    void deleteIncludeOverviewMetrics() { this->includeOverviewMetrics_ = nullptr;};
+    inline bool getIncludeOverviewMetrics() const { DARABONBA_PTR_GET_DEFAULT(includeOverviewMetrics_, false) };
+    inline GetTestObjectShrinkRequest& setIncludeOverviewMetrics(bool includeOverviewMetrics) { DARABONBA_PTR_SET_VALUE(includeOverviewMetrics_, includeOverviewMetrics) };
+
+
     // testObjectRefShrink Field Functions 
     bool hasTestObjectRefShrink() const { return this->testObjectRefShrink_ != nullptr;};
     void deleteTestObjectRefShrink() { this->testObjectRefShrink_ = nullptr;};
@@ -48,6 +57,8 @@ namespace Models
 
 
   protected:
+    // 请求 current_object 所选目标类型的功能覆盖与最近可见终态测试摘要。
+    shared_ptr<bool> includeOverviewMetrics_ {};
     // 测试对象引用。可从 ListTestObjects 获取。查询当前对象时使用类型和 ID，引用智能体快照时同时提供版本和摘要。
     // 
     // This parameter is required.

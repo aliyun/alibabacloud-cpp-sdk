@@ -38,8 +38,10 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ArchivedAt, archivedAt_);
         DARABONBA_PTR_TO_JSON(CreatedAt, createdAt_);
         DARABONBA_PTR_TO_JSON(LifecycleETag, lifecycleETag_);
+        DARABONBA_PTR_TO_JSON(ModelTier, modelTier_);
         DARABONBA_PTR_TO_JSON(Revision, revision_);
         DARABONBA_PTR_TO_JSON(SessionId, sessionId_);
+        DARABONBA_PTR_TO_JSON(ThinkingOption, thinkingOption_);
         DARABONBA_PTR_TO_JSON(Title, title_);
         DARABONBA_PTR_TO_JSON(UpdatedAt, updatedAt_);
       };
@@ -48,8 +50,10 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(ArchivedAt, archivedAt_);
         DARABONBA_PTR_FROM_JSON(CreatedAt, createdAt_);
         DARABONBA_PTR_FROM_JSON(LifecycleETag, lifecycleETag_);
+        DARABONBA_PTR_FROM_JSON(ModelTier, modelTier_);
         DARABONBA_PTR_FROM_JSON(Revision, revision_);
         DARABONBA_PTR_FROM_JSON(SessionId, sessionId_);
+        DARABONBA_PTR_FROM_JSON(ThinkingOption, thinkingOption_);
         DARABONBA_PTR_FROM_JSON(Title, title_);
         DARABONBA_PTR_FROM_JSON(UpdatedAt, updatedAt_);
       };
@@ -65,8 +69,8 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->archived_ == nullptr
-        && this->archivedAt_ == nullptr && this->createdAt_ == nullptr && this->lifecycleETag_ == nullptr && this->revision_ == nullptr && this->sessionId_ == nullptr
-        && this->title_ == nullptr && this->updatedAt_ == nullptr; };
+        && this->archivedAt_ == nullptr && this->createdAt_ == nullptr && this->lifecycleETag_ == nullptr && this->modelTier_ == nullptr && this->revision_ == nullptr
+        && this->sessionId_ == nullptr && this->thinkingOption_ == nullptr && this->title_ == nullptr && this->updatedAt_ == nullptr; };
       // archived Field Functions 
       bool hasArchived() const { return this->archived_ != nullptr;};
       void deleteArchived() { this->archived_ = nullptr;};
@@ -95,6 +99,13 @@ namespace Models
       inline Data& setLifecycleETag(string lifecycleETag) { DARABONBA_PTR_SET_VALUE(lifecycleETag_, lifecycleETag) };
 
 
+      // modelTier Field Functions 
+      bool hasModelTier() const { return this->modelTier_ != nullptr;};
+      void deleteModelTier() { this->modelTier_ = nullptr;};
+      inline string getModelTier() const { DARABONBA_PTR_GET_DEFAULT(modelTier_, "") };
+      inline Data& setModelTier(string modelTier) { DARABONBA_PTR_SET_VALUE(modelTier_, modelTier) };
+
+
       // revision Field Functions 
       bool hasRevision() const { return this->revision_ != nullptr;};
       void deleteRevision() { this->revision_ = nullptr;};
@@ -107,6 +118,13 @@ namespace Models
       void deleteSessionId() { this->sessionId_ = nullptr;};
       inline string getSessionId() const { DARABONBA_PTR_GET_DEFAULT(sessionId_, "") };
       inline Data& setSessionId(string sessionId) { DARABONBA_PTR_SET_VALUE(sessionId_, sessionId) };
+
+
+      // thinkingOption Field Functions 
+      bool hasThinkingOption() const { return this->thinkingOption_ != nullptr;};
+      void deleteThinkingOption() { this->thinkingOption_ = nullptr;};
+      inline string getThinkingOption() const { DARABONBA_PTR_GET_DEFAULT(thinkingOption_, "") };
+      inline Data& setThinkingOption(string thinkingOption) { DARABONBA_PTR_SET_VALUE(thinkingOption_, thinkingOption) };
 
 
       // title Field Functions 
@@ -138,6 +156,8 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> lifecycleETag_ {};
+      // 会话的新任务使用的模型档位。无法确定时省略。
+      shared_ptr<string> modelTier_ {};
       // 修订版本。
       // 
       // This parameter is required.
@@ -146,6 +166,8 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> sessionId_ {};
+      // 会话的新任务使用的思考选项。无法确定时省略。
+      shared_ptr<string> thinkingOption_ {};
       // 标题。
       // 
       // This parameter is required.

@@ -14,11 +14,15 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const CreateSessionRequest& obj) { 
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
+      DARABONBA_PTR_TO_JSON(ModelTier, modelTier_);
+      DARABONBA_PTR_TO_JSON(ThinkingOption, thinkingOption_);
       DARABONBA_PTR_TO_JSON(Title, title_);
       DARABONBA_PTR_TO_JSON(WorkspaceId, workspaceId_);
     };
     friend void from_json(const Darabonba::Json& j, CreateSessionRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
+      DARABONBA_PTR_FROM_JSON(ModelTier, modelTier_);
+      DARABONBA_PTR_FROM_JSON(ThinkingOption, thinkingOption_);
       DARABONBA_PTR_FROM_JSON(Title, title_);
       DARABONBA_PTR_FROM_JSON(WorkspaceId, workspaceId_);
     };
@@ -34,12 +38,26 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->clientToken_ == nullptr
-        && this->title_ == nullptr && this->workspaceId_ == nullptr; };
+        && this->modelTier_ == nullptr && this->thinkingOption_ == nullptr && this->title_ == nullptr && this->workspaceId_ == nullptr; };
     // clientToken Field Functions 
     bool hasClientToken() const { return this->clientToken_ != nullptr;};
     void deleteClientToken() { this->clientToken_ = nullptr;};
     inline string getClientToken() const { DARABONBA_PTR_GET_DEFAULT(clientToken_, "") };
     inline CreateSessionRequest& setClientToken(string clientToken) { DARABONBA_PTR_SET_VALUE(clientToken_, clientToken) };
+
+
+    // modelTier Field Functions 
+    bool hasModelTier() const { return this->modelTier_ != nullptr;};
+    void deleteModelTier() { this->modelTier_ = nullptr;};
+    inline string getModelTier() const { DARABONBA_PTR_GET_DEFAULT(modelTier_, "") };
+    inline CreateSessionRequest& setModelTier(string modelTier) { DARABONBA_PTR_SET_VALUE(modelTier_, modelTier) };
+
+
+    // thinkingOption Field Functions 
+    bool hasThinkingOption() const { return this->thinkingOption_ != nullptr;};
+    void deleteThinkingOption() { this->thinkingOption_ = nullptr;};
+    inline string getThinkingOption() const { DARABONBA_PTR_GET_DEFAULT(thinkingOption_, "") };
+    inline CreateSessionRequest& setThinkingOption(string thinkingOption) { DARABONBA_PTR_SET_VALUE(thinkingOption_, thinkingOption) };
 
 
     // title Field Functions 
@@ -61,6 +79,10 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clientToken_ {};
+    // 会话的新任务使用的模型档位。省略时采用当前部署的默认档位。
+    shared_ptr<string> modelTier_ {};
+    // 模型档位下的思考选项。省略时采用该档默认值，可用组合由当前部署决定。
+    shared_ptr<string> thinkingOption_ {};
     // 用户输入的非空白会话标题。创建时省略则采用默认标题。
     shared_ptr<string> title_ {};
     // 从授权工作空间配置或 ListWorkspaces 取得的 UUID。

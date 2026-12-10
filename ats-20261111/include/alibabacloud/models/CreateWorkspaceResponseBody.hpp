@@ -40,6 +40,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Description, description_);
         DARABONBA_PTR_TO_JSON(Name, name_);
         DARABONBA_PTR_TO_JSON(RegionId, regionId_);
+        DARABONBA_PTR_TO_JSON(RuntimeStatus, runtimeStatus_);
         DARABONBA_PTR_TO_JSON(TestNetwork, testNetwork_);
         DARABONBA_PTR_TO_JSON(WorkspaceId, workspaceId_);
       };
@@ -49,6 +50,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Description, description_);
         DARABONBA_PTR_FROM_JSON(Name, name_);
         DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
+        DARABONBA_PTR_FROM_JSON(RuntimeStatus, runtimeStatus_);
         DARABONBA_PTR_FROM_JSON(TestNetwork, testNetwork_);
         DARABONBA_PTR_FROM_JSON(WorkspaceId, workspaceId_);
       };
@@ -500,8 +502,8 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->customerVpcId_ == nullptr
-        && this->customerVpcRegion_ == nullptr && this->description_ == nullptr && this->name_ == nullptr && this->regionId_ == nullptr && this->testNetwork_ == nullptr
-        && this->workspaceId_ == nullptr; };
+        && this->customerVpcRegion_ == nullptr && this->description_ == nullptr && this->name_ == nullptr && this->regionId_ == nullptr && this->runtimeStatus_ == nullptr
+        && this->testNetwork_ == nullptr && this->workspaceId_ == nullptr; };
       // customerVpcId Field Functions 
       bool hasCustomerVpcId() const { return this->customerVpcId_ != nullptr;};
       void deleteCustomerVpcId() { this->customerVpcId_ = nullptr;};
@@ -537,6 +539,13 @@ namespace Models
       inline Data& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
 
 
+      // runtimeStatus Field Functions 
+      bool hasRuntimeStatus() const { return this->runtimeStatus_ != nullptr;};
+      void deleteRuntimeStatus() { this->runtimeStatus_ = nullptr;};
+      inline string getRuntimeStatus() const { DARABONBA_PTR_GET_DEFAULT(runtimeStatus_, "") };
+      inline Data& setRuntimeStatus(string runtimeStatus) { DARABONBA_PTR_SET_VALUE(runtimeStatus_, runtimeStatus) };
+
+
       // testNetwork Field Functions 
       bool hasTestNetwork() const { return this->testNetwork_ != nullptr;};
       void deleteTestNetwork() { this->testNetwork_ = nullptr;};
@@ -568,6 +577,8 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> regionId_ {};
+      // 工作空间运行环境的汇总状态。
+      shared_ptr<string> runtimeStatus_ {};
       // 测试网络。
       shared_ptr<Data::TestNetwork> testNetwork_ {};
       // 工作空间 ID。使用目标工作空间的标识，可从 ListWorkspaces 的返回结果获取。

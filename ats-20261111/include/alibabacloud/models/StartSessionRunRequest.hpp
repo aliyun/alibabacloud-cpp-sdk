@@ -217,6 +217,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(ObjectType, objectType_);
           DARABONBA_PTR_TO_JSON(RefType, refType_);
           DARABONBA_PTR_TO_JSON(Revision, revision_);
+          DARABONBA_PTR_TO_JSON(Selection, selection_);
         };
         friend void from_json(const Darabonba::Json& j, TestObjectRefs& obj) { 
           DARABONBA_PTR_FROM_JSON(Digest, digest_);
@@ -224,6 +225,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(ObjectType, objectType_);
           DARABONBA_PTR_FROM_JSON(RefType, refType_);
           DARABONBA_PTR_FROM_JSON(Revision, revision_);
+          DARABONBA_PTR_FROM_JSON(Selection, selection_);
         };
         TestObjectRefs() = default ;
         TestObjectRefs(const TestObjectRefs &) = default ;
@@ -236,8 +238,123 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class Selection : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Selection& obj) { 
+            DARABONBA_PTR_TO_JSON(FeatureIds, featureIds_);
+            DARABONBA_PTR_TO_JSON(FeatureRevisions, featureRevisions_);
+            DARABONBA_PTR_TO_JSON(Mode, mode_);
+            DARABONBA_PTR_TO_JSON(ModuleIds, moduleIds_);
+          };
+          friend void from_json(const Darabonba::Json& j, Selection& obj) { 
+            DARABONBA_PTR_FROM_JSON(FeatureIds, featureIds_);
+            DARABONBA_PTR_FROM_JSON(FeatureRevisions, featureRevisions_);
+            DARABONBA_PTR_FROM_JSON(Mode, mode_);
+            DARABONBA_PTR_FROM_JSON(ModuleIds, moduleIds_);
+          };
+          Selection() = default ;
+          Selection(const Selection &) = default ;
+          Selection(Selection &&) = default ;
+          Selection(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Selection() = default ;
+          Selection& operator=(const Selection &) = default ;
+          Selection& operator=(Selection &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          class FeatureRevisions : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const FeatureRevisions& obj) { 
+              DARABONBA_PTR_TO_JSON(FeatureId, featureId_);
+              DARABONBA_PTR_TO_JSON(Revision, revision_);
+            };
+            friend void from_json(const Darabonba::Json& j, FeatureRevisions& obj) { 
+              DARABONBA_PTR_FROM_JSON(FeatureId, featureId_);
+              DARABONBA_PTR_FROM_JSON(Revision, revision_);
+            };
+            FeatureRevisions() = default ;
+            FeatureRevisions(const FeatureRevisions &) = default ;
+            FeatureRevisions(FeatureRevisions &&) = default ;
+            FeatureRevisions(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~FeatureRevisions() = default ;
+            FeatureRevisions& operator=(const FeatureRevisions &) = default ;
+            FeatureRevisions& operator=(FeatureRevisions &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            virtual bool empty() const override { return this->featureId_ == nullptr
+        && this->revision_ == nullptr; };
+            // featureId Field Functions 
+            bool hasFeatureId() const { return this->featureId_ != nullptr;};
+            void deleteFeatureId() { this->featureId_ = nullptr;};
+            inline string getFeatureId() const { DARABONBA_PTR_GET_DEFAULT(featureId_, "") };
+            inline FeatureRevisions& setFeatureId(string featureId) { DARABONBA_PTR_SET_VALUE(featureId_, featureId) };
+
+
+            // revision Field Functions 
+            bool hasRevision() const { return this->revision_ != nullptr;};
+            void deleteRevision() { this->revision_ = nullptr;};
+            inline int64_t getRevision() const { DARABONBA_PTR_GET_DEFAULT(revision_, 0L) };
+            inline FeatureRevisions& setRevision(int64_t revision) { DARABONBA_PTR_SET_VALUE(revision_, revision) };
+
+
+          protected:
+            // 每个 FeatureRevisions 条目必填。填写要校验修订号的功能点 ID。
+            shared_ptr<string> featureId_ {};
+            // 每个 FeatureRevisions 条目必填。填写预期的功能点修订号。
+            shared_ptr<int64_t> revision_ {};
+          };
+
+          virtual bool empty() const override { return this->featureIds_ == nullptr
+        && this->featureRevisions_ == nullptr && this->mode_ == nullptr && this->moduleIds_ == nullptr; };
+          // featureIds Field Functions 
+          bool hasFeatureIds() const { return this->featureIds_ != nullptr;};
+          void deleteFeatureIds() { this->featureIds_ = nullptr;};
+          inline const vector<string> & getFeatureIds() const { DARABONBA_PTR_GET_CONST(featureIds_, vector<string>) };
+          inline vector<string> getFeatureIds() { DARABONBA_PTR_GET(featureIds_, vector<string>) };
+          inline Selection& setFeatureIds(const vector<string> & featureIds) { DARABONBA_PTR_SET_VALUE(featureIds_, featureIds) };
+          inline Selection& setFeatureIds(vector<string> && featureIds) { DARABONBA_PTR_SET_RVALUE(featureIds_, featureIds) };
+
+
+          // featureRevisions Field Functions 
+          bool hasFeatureRevisions() const { return this->featureRevisions_ != nullptr;};
+          void deleteFeatureRevisions() { this->featureRevisions_ = nullptr;};
+          inline const vector<Selection::FeatureRevisions> & getFeatureRevisions() const { DARABONBA_PTR_GET_CONST(featureRevisions_, vector<Selection::FeatureRevisions>) };
+          inline vector<Selection::FeatureRevisions> getFeatureRevisions() { DARABONBA_PTR_GET(featureRevisions_, vector<Selection::FeatureRevisions>) };
+          inline Selection& setFeatureRevisions(const vector<Selection::FeatureRevisions> & featureRevisions) { DARABONBA_PTR_SET_VALUE(featureRevisions_, featureRevisions) };
+          inline Selection& setFeatureRevisions(vector<Selection::FeatureRevisions> && featureRevisions) { DARABONBA_PTR_SET_RVALUE(featureRevisions_, featureRevisions) };
+
+
+          // mode Field Functions 
+          bool hasMode() const { return this->mode_ != nullptr;};
+          void deleteMode() { this->mode_ = nullptr;};
+          inline string getMode() const { DARABONBA_PTR_GET_DEFAULT(mode_, "") };
+          inline Selection& setMode(string mode) { DARABONBA_PTR_SET_VALUE(mode_, mode) };
+
+
+          // moduleIds Field Functions 
+          bool hasModuleIds() const { return this->moduleIds_ != nullptr;};
+          void deleteModuleIds() { this->moduleIds_ = nullptr;};
+          inline const vector<string> & getModuleIds() const { DARABONBA_PTR_GET_CONST(moduleIds_, vector<string>) };
+          inline vector<string> getModuleIds() { DARABONBA_PTR_GET(moduleIds_, vector<string>) };
+          inline Selection& setModuleIds(const vector<string> & moduleIds) { DARABONBA_PTR_SET_VALUE(moduleIds_, moduleIds) };
+          inline Selection& setModuleIds(vector<string> && moduleIds) { DARABONBA_PTR_SET_RVALUE(moduleIds_, moduleIds) };
+
+
+        protected:
+          // Mode 为 features 时使用。传入所选功能点的 ID 列表。
+          shared_ptr<vector<string>> featureIds_ {};
+          shared_ptr<vector<Selection::FeatureRevisions>> featureRevisions_ {};
+          // 提交 Selection 时必填。modules 按模块选择，features 按功能点选择。
+          shared_ptr<string> mode_ {};
+          // Mode 为 modules 时使用。传入所选模块的 ID 列表。
+          shared_ptr<vector<string>> moduleIds_ {};
+        };
+
         virtual bool empty() const override { return this->digest_ == nullptr
-        && this->id_ == nullptr && this->objectType_ == nullptr && this->refType_ == nullptr && this->revision_ == nullptr; };
+        && this->id_ == nullptr && this->objectType_ == nullptr && this->refType_ == nullptr && this->revision_ == nullptr && this->selection_ == nullptr; };
         // digest Field Functions 
         bool hasDigest() const { return this->digest_ != nullptr;};
         void deleteDigest() { this->digest_ = nullptr;};
@@ -273,6 +390,15 @@ namespace Models
         inline TestObjectRefs& setRevision(int64_t revision) { DARABONBA_PTR_SET_VALUE(revision_, revision) };
 
 
+        // selection Field Functions 
+        bool hasSelection() const { return this->selection_ != nullptr;};
+        void deleteSelection() { this->selection_ = nullptr;};
+        inline const TestObjectRefs::Selection & getSelection() const { DARABONBA_PTR_GET_CONST(selection_, TestObjectRefs::Selection) };
+        inline TestObjectRefs::Selection getSelection() { DARABONBA_PTR_GET(selection_, TestObjectRefs::Selection) };
+        inline TestObjectRefs& setSelection(const TestObjectRefs::Selection & selection) { DARABONBA_PTR_SET_VALUE(selection_, selection) };
+        inline TestObjectRefs& setSelection(TestObjectRefs::Selection && selection) { DARABONBA_PTR_SET_RVALUE(selection_, selection) };
+
+
       protected:
         // 引用内容的摘要，用于核对所引用的版本。
         shared_ptr<string> digest_ {};
@@ -290,6 +416,8 @@ namespace Models
         shared_ptr<string> refType_ {};
         // 修订版本。
         shared_ptr<int64_t> revision_ {};
+        // 为当前对象的新消息选择模块（含子模块）或功能，可提交预期功能修订。服务在受理时固定范围，执行仍需授权。
+        shared_ptr<TestObjectRefs::Selection> selection_ {};
       };
 
       class KnowledgeRefs : public Darabonba::Model {
@@ -475,7 +603,7 @@ namespace Models
     protected:
       // 可选用户消息 UUID。省略时根据 SessionId 和 RunId 稳定派生。原样重试时保留原选择。
       shared_ptr<string> messageId_ {};
-      // 用户的非空白问题，1–200000 个字符。
+      // 用户的非空白问题，长度为 1–200000 个 UTF-16 码元。超长时返回 InvalidText。
       // 
       // This parameter is required.
       shared_ptr<string> text_ {};
