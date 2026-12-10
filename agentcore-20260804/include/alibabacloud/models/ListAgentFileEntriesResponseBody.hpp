@@ -120,9 +120,7 @@ namespace Models
 
 
     protected:
-      // The item type. Valid values:
-      // - FILE: File.
-      // - DIRECTORY: Directory.
+      // The item type. FILE indicates a file, and DIRECTORY indicates a directory.
       shared_ptr<string> kind_ {};
       // The time when the item was last modified, in RFC 3339 format.
       shared_ptr<string> lastModified_ {};
@@ -132,7 +130,7 @@ namespace Models
       shared_ptr<string> path_ {};
       // Specifies whether the file supports text preview.
       shared_ptr<bool> previewable_ {};
-      // The size of the file, in bytes.
+      // The file size in bytes.
       shared_ptr<int64_t> sizeBytes_ {};
     };
 
@@ -215,7 +213,7 @@ namespace Models
     shared_ptr<int32_t> maxResults_ {};
     // The result description of the call.
     shared_ptr<string> message_ {};
-    // The token for the next page. This parameter is empty for the last page.
+    // The token for the next page. Empty for the last page.
     shared_ptr<string> nextToken_ {};
     // The unique identifier of the request, which can be used to locate the call record.
     shared_ptr<string> requestId_ {};

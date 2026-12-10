@@ -77,7 +77,7 @@ namespace Models
 
 
     protected:
-      // The entry type. FILE indicates a file, and DIRECTORY indicates a directory.
+      // The type of the entry. FILE indicates a file, and DIRECTORY indicates a directory.
       shared_ptr<string> kind_ {};
       // The full path of the new directory in the selected file space.
       shared_ptr<string> path_ {};
@@ -134,7 +134,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The business result of creating an agent file directory.
     shared_ptr<CreateAgentDirectoryResponseBody::Data> data_ {};
-    // The HTTP status code returned by the operation.
+    // The HTTP status code returned for the operation.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The result message of the call.
     shared_ptr<string> message_ {};

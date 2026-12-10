@@ -98,10 +98,7 @@ namespace Models
     shared_ptr<string> directory_ {};
     // Filters the current directory by item name. If omitted, all direct children are listed.
     shared_ptr<string> keyword_ {};
-    // The item type. Valid values:
-    // - FILE: File.
-    // - DIRECTORY: Directory.
-    // If omitted, both files and directories are listed.
+    // The item type. FILE indicates a file, and DIRECTORY indicates a directory. If omitted, both files and directories are listed.
     shared_ptr<string> kind_ {};
     // The maximum number of items to return in a single request. If omitted or set to 0, the value defaults to 20. If the value exceeds 100, it is capped at 100. Negative values are invalid.
     shared_ptr<int32_t> maxResults_ {};

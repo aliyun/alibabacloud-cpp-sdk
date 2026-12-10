@@ -51,6 +51,7 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const Items& obj) { 
         DARABONBA_PTR_TO_JSON(agentId, agentId_);
+        DARABONBA_PTR_TO_JSON(appliedProtocolType, appliedProtocolType_);
         DARABONBA_PTR_TO_JSON(channelConfig, channelConfig_);
         DARABONBA_PTR_TO_JSON(channelType, channelType_);
         DARABONBA_PTR_TO_JSON(createTime, createTime_);
@@ -66,6 +67,7 @@ namespace Models
       };
       friend void from_json(const Darabonba::Json& j, Items& obj) { 
         DARABONBA_PTR_FROM_JSON(agentId, agentId_);
+        DARABONBA_PTR_FROM_JSON(appliedProtocolType, appliedProtocolType_);
         DARABONBA_PTR_FROM_JSON(channelConfig, channelConfig_);
         DARABONBA_PTR_FROM_JSON(channelType, channelType_);
         DARABONBA_PTR_FROM_JSON(createTime, createTime_);
@@ -176,21 +178,28 @@ namespace Models
 
 
       protected:
-        // Specifies whether to display the thinking process in IM messages. Default value: false.
+        // Indicates whether to display the thinking process in IM messages. Default value: false.
         shared_ptr<bool> showThinking_ {};
-        // Specifies whether to display the tool calling process in IM messages. Default value: false.
+        // Indicates whether to display the tool calling process in IM messages. Default value: false.
         shared_ptr<bool> showToolCalls_ {};
       };
 
       virtual bool empty() const override { return this->agentId_ == nullptr
-        && this->channelConfig_ == nullptr && this->channelType_ == nullptr && this->createTime_ == nullptr && this->credentialSummary_ == nullptr && this->enabled_ == nullptr
-        && this->endpointUrl_ == nullptr && this->imChannelId_ == nullptr && this->serviceEndpointId_ == nullptr && this->status_ == nullptr && this->statusReason_ == nullptr
-        && this->updateTime_ == nullptr && this->workspaceId_ == nullptr; };
+        && this->appliedProtocolType_ == nullptr && this->channelConfig_ == nullptr && this->channelType_ == nullptr && this->createTime_ == nullptr && this->credentialSummary_ == nullptr
+        && this->enabled_ == nullptr && this->endpointUrl_ == nullptr && this->imChannelId_ == nullptr && this->serviceEndpointId_ == nullptr && this->status_ == nullptr
+        && this->statusReason_ == nullptr && this->updateTime_ == nullptr && this->workspaceId_ == nullptr; };
       // agentId Field Functions 
       bool hasAgentId() const { return this->agentId_ != nullptr;};
       void deleteAgentId() { this->agentId_ = nullptr;};
       inline string getAgentId() const { DARABONBA_PTR_GET_DEFAULT(agentId_, "") };
       inline Items& setAgentId(string agentId) { DARABONBA_PTR_SET_VALUE(agentId_, agentId) };
+
+
+      // appliedProtocolType Field Functions 
+      bool hasAppliedProtocolType() const { return this->appliedProtocolType_ != nullptr;};
+      void deleteAppliedProtocolType() { this->appliedProtocolType_ = nullptr;};
+      inline string getAppliedProtocolType() const { DARABONBA_PTR_GET_DEFAULT(appliedProtocolType_, "") };
+      inline Items& setAppliedProtocolType(string appliedProtocolType) { DARABONBA_PTR_SET_VALUE(appliedProtocolType_, appliedProtocolType) };
 
 
       // channelConfig Field Functions 
@@ -284,23 +293,25 @@ namespace Models
     protected:
       // The agent ID.
       shared_ptr<string> agentId_ {};
+      // The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.
+      shared_ptr<string> appliedProtocolType_ {};
       // The behavior configuration of the channel.
       shared_ptr<Items::ChannelConfig> channelConfig_ {};
-      // The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), WECOM (WeCom).
+      // The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).
       shared_ptr<string> channelType_ {};
       // The creation time in RFC 3339 format.
       shared_ptr<string> createTime_ {};
-      // The channel credential summary. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
+      // The credential summary of the channel. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
       shared_ptr<Items::CredentialSummary> credentialSummary_ {};
-      // Specifies whether the IM channel is enabled. The default value is true upon creation.
+      // Indicates whether the IM channel is enabled. Default value: true.
       shared_ptr<bool> enabled_ {};
       // The public network access URL of the attached ServiceEndpoint.
       shared_ptr<string> endpointUrl_ {};
       // The IM channel ID.
       shared_ptr<string> imChannelId_ {};
-      // The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the Ready state, and have a public network address.
+      // The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public network address.
       shared_ptr<string> serviceEndpointId_ {};
-      // The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), DELETE_FAILED (Deletion failed).
+      // The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).
       shared_ptr<string> status_ {};
       // The reason for the current status of the IM channel.
       shared_ptr<string> statusReason_ {};
@@ -385,7 +396,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The list of IM channels.
     shared_ptr<vector<ListAgentIMChannelsResponseBody::Items>> items_ {};
-    // The maximum number of entries returned per page for the current request.
+    // The maximum number of entries returned on a single page for this request.
     shared_ptr<int32_t> maxResults_ {};
     // The message about the request processing result.
     shared_ptr<string> message_ {};
@@ -395,7 +406,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
-    // The total number of records that meet the conditions.
+    // The total number of records that match the query conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

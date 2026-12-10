@@ -133,7 +133,7 @@ namespace Models
 
 
       protected:
-        // The business error code returned when the deletion of the item fails.
+        // The business error code returned when the item fails to be deleted.
         shared_ptr<string> code_ {};
         // The list of paths that failed to be deleted during recursive deletion.
         shared_ptr<vector<string>> failedPaths_ {};
@@ -201,7 +201,7 @@ namespace Models
       protected:
         // The expiration time of the session or temporary URL, in RFC 3339 format.
         shared_ptr<string> expiresAt_ {};
-        // The recommended file name for downloading.
+        // The recommended file name to use when downloading.
         shared_ptr<string> name_ {};
         // The size of the file, in bytes.
         shared_ptr<int64_t> sizeBytes_ {};
@@ -284,19 +284,19 @@ namespace Models
       shared_ptr<Data::Download> download_ {};
       // The business error code returned when the task fails.
       shared_ptr<string> errorCode_ {};
-      // The number of bytes published to the destination space. This parameter is empty when the progress is unknown.
+      // The number of bytes published to the destination space. This value is empty when the progress is unknown.
       shared_ptr<int64_t> publishedBytes_ {};
       // The list of deletion results returned for the selected items.
       shared_ptr<vector<Data::Results>> results_ {};
-      // The execution status of the current task.
+      // The execution state of the current task.
       shared_ptr<string> state_ {};
       // The ID of the asynchronous task. Call GetAgentFileTask in the same file space to query the progress and results.
       shared_ptr<string> taskId_ {};
       // The task type, which is used to distinguish between file upload, archive download, and recursive deletion.
       shared_ptr<string> taskType_ {};
-      // The total number of bytes of the files in the upload task.
+      // The total number of bytes for the file in the current upload task.
       shared_ptr<int64_t> totalBytes_ {};
-      // The upload session ID of a single file, which is used to commit and publish or stop the upload.
+      // The upload session ID of a single file, which is used to commit or stop the upload.
       shared_ptr<string> uploadId_ {};
     };
 
@@ -349,15 +349,15 @@ namespace Models
   protected:
     // The business result code.
     shared_ptr<string> code_ {};
-    // The business result of querying the agent file task.
+    // The business result of the agent file task query.
     shared_ptr<GetAgentFileTaskResponseBody::Data> data_ {};
     // The HTTP status code returned by the operation.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The result message of the call.
     shared_ptr<string> message_ {};
-    // The unique identifier of the request, which can be used to locate the call record.
+    // The unique identifier of the request, which is used to locate call records.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful.
+    // Indicates whether the call is successful.
     shared_ptr<bool> success_ {};
   };
 

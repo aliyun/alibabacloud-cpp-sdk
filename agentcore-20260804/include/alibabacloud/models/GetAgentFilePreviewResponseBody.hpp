@@ -88,7 +88,7 @@ namespace Models
     protected:
       // The plain text content of the previewed file.
       shared_ptr<string> content_ {};
-      // The path of the entry in the selected file space. A directory path ends with a forward slash (/).
+      // The path of the entry in the selected file space. Directory paths end with a forward slash (/).
       shared_ptr<string> path_ {};
       // Indicates whether only a portion of the file content is returned.
       shared_ptr<bool> truncated_ {};
@@ -143,9 +143,9 @@ namespace Models
   protected:
     // The business result code.
     shared_ptr<string> code_ {};
-    // The business result of previewing the agent text file.
+    // The business result of previewing the text file of the agent.
     shared_ptr<GetAgentFilePreviewResponseBody::Data> data_ {};
-    // The HTTP status code returned for the operation.
+    // The HTTP status code returned by the operation.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The description of the call result.
     shared_ptr<string> message_ {};

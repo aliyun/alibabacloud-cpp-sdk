@@ -53,6 +53,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(roleArn, roleArn_);
         DARABONBA_PTR_TO_JSON(runtime, runtime_);
         DARABONBA_PTR_TO_JSON(useImageCache, useImageCache_);
+        DARABONBA_PTR_TO_JSON(workspaceStorageMountEnabled, workspaceStorageMountEnabled_);
       };
       friend void from_json(const Darabonba::Json& j, Body& obj) { 
         DARABONBA_PTR_FROM_JSON(accessMode, accessMode_);
@@ -72,6 +73,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(roleArn, roleArn_);
         DARABONBA_PTR_FROM_JSON(runtime, runtime_);
         DARABONBA_PTR_FROM_JSON(useImageCache, useImageCache_);
+        DARABONBA_PTR_FROM_JSON(workspaceStorageMountEnabled, workspaceStorageMountEnabled_);
       };
       Body() = default ;
       Body(const Body &) = default ;
@@ -1326,7 +1328,7 @@ namespace Models
         && this->accessScope_ == nullptr && this->agenticFsMounts_ == nullptr && this->artifact_ == nullptr && this->customImage_ == nullptr && this->description_ == nullptr
         && this->environment_ == nullptr && this->healthCheck_ == nullptr && this->logging_ == nullptr && this->name_ == nullptr && this->network_ == nullptr
         && this->observability_ == nullptr && this->ossMounts_ == nullptr && this->protocol_ == nullptr && this->roleArn_ == nullptr && this->runtime_ == nullptr
-        && this->useImageCache_ == nullptr; };
+        && this->useImageCache_ == nullptr && this->workspaceStorageMountEnabled_ == nullptr; };
       // accessMode Field Functions 
       bool hasAccessMode() const { return this->accessMode_ != nullptr;};
       void deleteAccessMode() { this->accessMode_ = nullptr;};
@@ -1468,6 +1470,13 @@ namespace Models
       inline Body& setUseImageCache(bool useImageCache) { DARABONBA_PTR_SET_VALUE(useImageCache_, useImageCache) };
 
 
+      // workspaceStorageMountEnabled Field Functions 
+      bool hasWorkspaceStorageMountEnabled() const { return this->workspaceStorageMountEnabled_ != nullptr;};
+      void deleteWorkspaceStorageMountEnabled() { this->workspaceStorageMountEnabled_ = nullptr;};
+      inline bool getWorkspaceStorageMountEnabled() const { DARABONBA_PTR_GET_DEFAULT(workspaceStorageMountEnabled_, false) };
+      inline Body& setWorkspaceStorageMountEnabled(bool workspaceStorageMountEnabled) { DARABONBA_PTR_SET_VALUE(workspaceStorageMountEnabled_, workspaceStorageMountEnabled) };
+
+
     protected:
       // The inbound access mode.
       shared_ptr<string> accessMode_ {};
@@ -1503,6 +1512,8 @@ namespace Models
       shared_ptr<Body::Runtime> runtime_ {};
       // If omitted during an update, the original value is retained. Explicitly set to `true` or `false`. The system does not automatically default to `false`. New contracts reject `null` and invalid types. Existing compatibility endpoints are handled according to migration agreements.
       shared_ptr<bool> useImageCache_ {};
+      // 省略时保留原值。true 表示挂载当前工作空间配置的平台或私有 OSS，false 表示关闭挂载并保留已存文件。配置随相应版本部署生效。
+      shared_ptr<bool> workspaceStorageMountEnabled_ {};
     };
 
     virtual bool empty() const override { return this->body_ == nullptr

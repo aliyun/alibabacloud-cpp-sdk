@@ -177,17 +177,17 @@ namespace Models
         protected:
           // The channel identifier used for staging upload.
           shared_ptr<string> channel_ {};
-          // The expiration time of the session or temporary URL, in RFC 3339 format.
+          // The expiration time of the session or temporary address, in RFC 3339 format.
           shared_ptr<string> expiresAt_ {};
-          // The request header key-value pairs that must be included as-is during direct upload.
+          // The request header key-value pairs that must be carried as-is during direct upload.
           shared_ptr<map<string, string>> headers_ {};
           // The maximum number of bytes allowed for this staging upload.
           shared_ptr<int64_t> maxSize_ {};
-          // The staging receipt for the current upload session. Pass it back as-is when committing and publishing after the file is directly uploaded.
+          // The staging credential for the current upload session. Pass it back as-is when submitting for publication after the file is directly uploaded.
           shared_ptr<string> receipt_ {};
-          // The HTTP method used for direct upload. Use the value returned in this session.
+          // The HTTP method used for direct upload, subject to the return value of this session.
           shared_ptr<string> uploadMethod_ {};
-          // The short-term upload URL for the current file. Use it before it expires.
+          // The short-term upload URL for the current file, which must be used before expiration.
           shared_ptr<string> uploadUrl_ {};
         };
 
@@ -238,17 +238,17 @@ namespace Models
 
 
       protected:
-        // The unique identifier assigned to the file by the caller in this upload batch. This ID is used to match the returned upload session.
+        // The unique identifier assigned to the file by the caller in this batch upload, used to match the returned upload session.
         shared_ptr<string> clientFileId_ {};
-        // The expiration time of the session or temporary URL, in RFC 3339 format.
+        // The expiration time of the session or temporary address, in RFC 3339 format.
         shared_ptr<string> expiresAt_ {};
-        // The temporary direct upload information for the current file, including the URL, request method, request headers, and commit credentials.
+        // The temporary direct upload information for the current file, including the address, request method, request headers, and commit credentials.
         shared_ptr<Files::Staging> staging_ {};
-        // The status of the current file upload session.
+        // The state of the current file upload session.
         shared_ptr<string> state_ {};
-        // The ID of the asynchronous task. Call GetAgentFileTask in the same file space to query the progress and result.
+        // The asynchronous task ID. Call GetAgentFileTask in the same file space to query the progress and result.
         shared_ptr<string> taskId_ {};
-        // The upload session ID of a single file, used to commit and publish or stop the upload.
+        // The upload session ID of a single file, which is used to submit, publish, or stop the upload.
         shared_ptr<string> uploadId_ {};
       };
 
@@ -324,7 +324,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The unique identifier of the request, which can be used to locate the call record.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful.
+    // Indicates whether the call is successful.
     shared_ptr<bool> success_ {};
   };
 

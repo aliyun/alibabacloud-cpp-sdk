@@ -42,6 +42,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(description, description_);
         DARABONBA_PTR_TO_JSON(environment, environment_);
         DARABONBA_PTR_TO_JSON(harness, harness_);
+        DARABONBA_PTR_TO_JSON(hitl, hitl_);
         DARABONBA_PTR_TO_JSON(instruction, instruction_);
         DARABONBA_PTR_TO_JSON(model, model_);
         DARABONBA_PTR_TO_JSON(name, name_);
@@ -62,6 +63,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(description, description_);
         DARABONBA_PTR_FROM_JSON(environment, environment_);
         DARABONBA_PTR_FROM_JSON(harness, harness_);
+        DARABONBA_PTR_FROM_JSON(hitl, hitl_);
         DARABONBA_PTR_FROM_JSON(instruction, instruction_);
         DARABONBA_PTR_FROM_JSON(model, model_);
         DARABONBA_PTR_FROM_JSON(name, name_);
@@ -123,11 +125,11 @@ namespace Models
 
 
       protected:
-        // The tool name.
+        // The name of the tool.
         // 
         // This parameter is required.
         shared_ptr<string> name_ {};
-        // The tool type.
+        // The type of the tool.
         // 
         // This parameter is required.
         shared_ptr<string> type_ {};
@@ -274,9 +276,9 @@ namespace Models
 
 
         protected:
-          // The skill name.
+          // The name of the skill.
           shared_ptr<string> name_ {};
-          // The skill version.
+          // The version of the skill.
           shared_ptr<string> version_ {};
         };
 
@@ -306,15 +308,15 @@ namespace Models
 
 
       protected:
-        // The sub-agent instruction.
+        // The instruction for the sub-agent.
         // 
         // This parameter is required.
         shared_ptr<string> instruction_ {};
-        // The sub-agent name.
+        // The name of the sub-agent.
         // 
         // This parameter is required.
         shared_ptr<string> name_ {};
-        // The list of sub-agent skills.
+        // The list of skills for the sub-agent.
         shared_ptr<vector<SubAgents::Skills>> skills_ {};
       };
 
@@ -381,9 +383,9 @@ namespace Models
 
 
         protected:
-          // The version selector type.
+          // The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.
           shared_ptr<string> type_ {};
-          // The selector value. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.
+          // The value of the selector. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.
           shared_ptr<string> value_ {};
         };
 
@@ -420,15 +422,15 @@ namespace Models
 
 
       protected:
-        // The skill name.
+        // The name of the skill.
         // 
         // This parameter is required.
         shared_ptr<string> name_ {};
-        // The skill source type.
+        // The source type of the skill. REFERENCE indicates that the skill references the AI Registry. STATIC indicates that the skill is statically provided with the package.
         shared_ptr<string> sourceType_ {};
         // The skill version field for backward compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this field in combination with sourceType.
         shared_ptr<string> version_ {};
-        // The skill reference version selector. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+        // The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
         shared_ptr<Skills::VersionSelector> versionSelector_ {};
       };
 
@@ -493,9 +495,9 @@ namespace Models
 
 
         protected:
-          // The name of the request header for session identification. This parameter is required when type is set to ISOLATED_HEADER_FIELD and must be a valid HTTP request header name. Do not specify this parameter for other policies.
+          // The name of the request header for session identification. Required when type is ISOLATED_HEADER_FIELD, and must be a valid HTTP request header name. Do not specify this field for other policies.
           shared_ptr<string> headerName_ {};
-          // The session policy type.
+          // The type of the session policy.
           // 
           // This parameter is required.
           shared_ptr<string> type_ {};
@@ -570,9 +572,9 @@ namespace Models
           shared_ptr<bool> enabled_ {};
           // The maximum number of concurrent sessions allowed per instance. Valid values: 1 to 20. Default value: 20.
           shared_ptr<int32_t> maxConcurrentSessionsPerSandbox_ {};
-          // The maximum number of instances. Valid values: 0 to 100. Default value: 10. The value cannot be less than minSandboxCount.
+          // The upper limit of the number of instances. Valid values: 0 to 100. Default value: 10. The value cannot be less than minSandboxCount.
           shared_ptr<int32_t> maxSandboxCount_ {};
-          // The minimum number of instances. Valid values: 0 to 100. Default value: 1. The value cannot be greater than maxSandboxCount.
+          // The lower limit of the number of instances. Valid values: 0 to 100. Default value: 1. The value cannot be greater than maxSandboxCount.
           shared_ptr<int32_t> minSandboxCount_ {};
           // The maximum idle time for a session, in seconds. Valid values: 60 to 86400. Default value: 600.
           shared_ptr<int32_t> sessionTtlSeconds_ {};
@@ -606,7 +608,7 @@ namespace Models
 
 
         protected:
-          // The compute specification.
+          // The compute specifications.
           // 
           // This parameter is required.
           shared_ptr<string> computeClass_ {};
@@ -703,9 +705,9 @@ namespace Models
       protected:
         // The default value.
         shared_ptr<string> defaultValue_ {};
-        // The variable description.
+        // The description of the variable.
         shared_ptr<string> description_ {};
-        // The variable name.
+        // The name of the variable.
         shared_ptr<string> name_ {};
       };
 
@@ -765,11 +767,11 @@ namespace Models
 
 
       protected:
-        // The name of the OSS bucket. This field is required and validated by the backend for each mount item.
+        // The name of the OSS bucket. This parameter is required and validated by the backend for each mount item.
         shared_ptr<string> bucketName_ {};
-        // The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform reserved directories.
+        // The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform-reserved directories.
         shared_ptr<string> mountPath_ {};
-        // The non-empty relative object directory prefix in the bucket. This field is required for each mount item.
+        // The non-empty relative directory prefix of the object in the bucket. This parameter is required for each mount item.
         shared_ptr<string> path_ {};
         // Specifies whether the mount is read-only. Default value: false.
         shared_ptr<bool> readOnly_ {};
@@ -824,7 +826,7 @@ namespace Models
 
 
         protected:
-          // Specifies whether to allow VPC access.
+          // Specifies whether to allow access to the VPC.
           shared_ptr<bool> enabled_ {};
         };
 
@@ -856,7 +858,7 @@ namespace Models
 
 
         protected:
-          // Specifies whether to allow Internet access.
+          // Specifies whether to allow access to the Internet.
           shared_ptr<bool> enabled_ {};
         };
 
@@ -968,13 +970,13 @@ namespace Models
 
 
         protected:
-          // Specifies whether to enable the token quota. The default value is true if not specified. Passing false disables the quota and deletes existing quota rules.
+          // Specifies whether to enable the token quota. The default value is true if not specified. Passing false indicates disabling and deleting existing quota rules.
           shared_ptr<bool> enabled_ {};
-          // The quota limit type. Required and validated by the backend when the quota is enabled. Fixed value: token.
+          // The quota limit type. Required and validated by the backend when quota is enabled. Fixed value: token.
           shared_ptr<string> limitType_ {};
-          // The quota statistical period. Required and validated by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).
+          // The quota statistical period. Required and validated by the backend when quota is enabled. Valid values: day (daily) and month (monthly).
           shared_ptr<string> periodType_ {};
-          // The maximum number of tokens allowed to be consumed in a single period. Required and validated by the backend when the quota is enabled. The value must be greater than 0.
+          // The maximum number of tokens allowed to be consumed in a single period. Required and validated by the backend when quota is enabled. Must be greater than 0.
           shared_ptr<int64_t> usageLimit_ {};
         };
 
@@ -1019,8 +1021,74 @@ namespace Models
         shared_ptr<string> modelName_ {};
         // The model token quota configuration. If not passed, no quota is configured.
         shared_ptr<Model::Quota> quota_ {};
-        // Valid values: off, low, medium, high, xhigh, and max. If not passed or set to null during creation, default is used. When updating and submitting the model configuration, if the thinking level is not passed or is null, it reverts to default. Except for off which is converted to none, the value is passed to the runtime framework as is. The system does not validate model support or automatically downgrade the level. If the model does not support the specified level, adjust the level accordingly.
+        // Valid values: off, low, medium, high, xhigh, and max. If not passed or set to null during creation, default is used. When updating and submitting the model configuration, if the thinking level is not passed or is null, it reverts to default. Except for off which is converted to none, it is passed to the runtime framework as is. The model support status is not validated, and no automatic downgrade is performed. If the model does not support it, adjust the level.
         shared_ptr<string> thinkingLevel_ {};
+      };
+
+      class Hitl : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const Hitl& obj) { 
+          DARABONBA_PTR_TO_JSON(askUser, askUser_);
+        };
+        friend void from_json(const Darabonba::Json& j, Hitl& obj) { 
+          DARABONBA_PTR_FROM_JSON(askUser, askUser_);
+        };
+        Hitl() = default ;
+        Hitl(const Hitl &) = default ;
+        Hitl(Hitl &&) = default ;
+        Hitl(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~Hitl() = default ;
+        Hitl& operator=(const Hitl &) = default ;
+        Hitl& operator=(Hitl &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class AskUser : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const AskUser& obj) { 
+            DARABONBA_PTR_TO_JSON(enabled, enabled_);
+          };
+          friend void from_json(const Darabonba::Json& j, AskUser& obj) { 
+            DARABONBA_PTR_FROM_JSON(enabled, enabled_);
+          };
+          AskUser() = default ;
+          AskUser(const AskUser &) = default ;
+          AskUser(AskUser &&) = default ;
+          AskUser(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~AskUser() = default ;
+          AskUser& operator=(const AskUser &) = default ;
+          AskUser& operator=(AskUser &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->enabled_ == nullptr; };
+          // enabled Field Functions 
+          bool hasEnabled() const { return this->enabled_ != nullptr;};
+          void deleteEnabled() { this->enabled_ = nullptr;};
+          inline bool getEnabled() const { DARABONBA_PTR_GET_DEFAULT(enabled_, false) };
+          inline AskUser& setEnabled(bool enabled) { DARABONBA_PTR_SET_VALUE(enabled_, enabled) };
+
+
+        protected:
+          // Specifies whether to allow the Agent to confirm details or collect required information through forms when executing tasks. A value of true indicates enabled, and false indicates explicitly disabled. Omitting the field or setting it to null indicates unspecified, and it cannot be automatically converted to false.
+          shared_ptr<bool> enabled_ {};
+        };
+
+        virtual bool empty() const override { return this->askUser_ == nullptr; };
+        // askUser Field Functions 
+        bool hasAskUser() const { return this->askUser_ != nullptr;};
+        void deleteAskUser() { this->askUser_ = nullptr;};
+        inline const Hitl::AskUser & getAskUser() const { DARABONBA_PTR_GET_CONST(askUser_, Hitl::AskUser) };
+        inline Hitl::AskUser getAskUser() { DARABONBA_PTR_GET(askUser_, Hitl::AskUser) };
+        inline Hitl& setAskUser(const Hitl::AskUser & askUser) { DARABONBA_PTR_SET_VALUE(askUser_, askUser) };
+        inline Hitl& setAskUser(Hitl::AskUser && askUser) { DARABONBA_PTR_SET_RVALUE(askUser_, askUser) };
+
+
+      protected:
+        // The optional Agent questioning configuration. Empty objects or null are allowed. The default value of enabled is not automatically filled.
+        shared_ptr<Hitl::AskUser> askUser_ {};
       };
 
       class Harness : public Darabonba::Model {
@@ -1082,7 +1150,7 @@ namespace Models
 
 
         protected:
-          // The account key record ID in the qodercli connector. You can query it through ListConnectors. It is not the original key. This field can be omitted if there is only one record, but must be specified if there are multiple records. Do not specify this field for qwenpaw.
+          // The account key record ID in the qodercli Connector. Queried through ListConnectors. It is not the original key. This field can be omitted if there is only one record, but must be specified if there are multiple records. Do not specify this field for qwenpaw.
           shared_ptr<string> connectorServiceAccountKey_ {};
           // The connector account name bound to qodercli. Do not specify this field for qwenpaw.
           shared_ptr<string> connectorServiceAccountName_ {};
@@ -1109,7 +1177,7 @@ namespace Models
       protected:
         // The runtime framework configuration.
         shared_ptr<Harness::Configuration> configuration_ {};
-        // The runtime framework type. Required when harness is provided, and must be consistent with that specified during creation.
+        // The runtime framework type. Required when harness is provided. It must be consistent with that during creation.
         shared_ptr<string> type_ {};
       };
 
@@ -1172,11 +1240,11 @@ namespace Models
 
 
         protected:
-          // The environment variable name.
+          // The name of the environment variable.
           // 
           // This parameter is required.
           shared_ptr<string> name_ {};
-          // The environment variable value.
+          // The value of the environment variable.
           // 
           // This parameter is required.
           shared_ptr<string> value_ {};
@@ -1210,7 +1278,7 @@ namespace Models
 
 
         protected:
-          // The credential ID.
+          // The ID of the credential.
           // 
           // This parameter is required.
           shared_ptr<string> credentialId_ {};
@@ -1304,7 +1372,7 @@ namespace Models
         protected:
           // Required and validated by the backend for each binding item. Null, blank, or control characters are not accepted. The backend trims leading and trailing spaces first, and then validates that the length is 1 to 128 characters. The first character must be a letter or digit, and the remaining characters can contain letters, digits, periods, hyphens, or underscores. Only resources in the current workspace can be referenced.
           shared_ptr<string> resourceId_ {};
-          // Required and validated by the backend for each binding item. Only KNOWLEDGE_BASE (knowledge base) or DATA_CONNECTOR (data connector) is accepted. Case-sensitive. Null or blank values are not accepted.
+          // Required and validated by the backend for each binding item. Only KNOWLEDGE_BASE or DATA_CONNECTOR is accepted. Case-sensitive. Null or blank values are not accepted.
           shared_ptr<string> type_ {};
         };
 
@@ -1327,9 +1395,9 @@ namespace Models
 
 
       protected:
-        // An optional array. Null or null items are not accepted. Each item only allows type and resourceId. The combination of the same type and normalized resource ID must not be duplicated. Omitting this field during creation indicates no selection. Omitting it during an update retains the original selection, and a non-empty array entirely replaces it. An empty array can only clear the selections when the merged enabled is false. To disable and clear, pass enabled:false and bindings:[] simultaneously. Explicitly submitted non-empty selections validate resource ownership and readiness status, including selections saved when disabled.
+        // The optional array. Null or null items are not accepted. Each item only allows type and resourceId. The combination of the same type and normalized resource ID must not be duplicated. Omitting this field during creation indicates no selection. Omitting it during an update retains the original selection, and a non-empty array entirely replaces it. An empty array can only be cleared when the merged enabled is false. To disable and clear, pass enabled:false and bindings:[] simultaneously. Explicitly submitted non-empty selections validate resource ownership and readiness status, including selections saved when disabled.
         shared_ptr<vector<ContextConfiguration::Bindings>> bindings_ {};
-        // An optional Boolean value. Null is not accepted. If this field is omitted during creation, the default value is false. If omitted during an update, the current value is retained, and the client must not automatically populate it with false. When updated to true, saved bindings can be reused. The merged enabled configuration must contain at least one resource. When updated to false, it only disables and does not clear the original resource selections.
+        // The optional Boolean value. Null is not accepted. If this field is omitted during creation, the value is false. If it is omitted during an update, the current value is retained, and it cannot be automatically filled with false by the client. When updated to true, saved bindings can be reused. The merged enabled configuration must contain at least one resource. When updated to false, it only disables and does not clear the original resource selections.
         shared_ptr<bool> enabled_ {};
       };
 
@@ -1389,21 +1457,21 @@ namespace Models
 
 
       protected:
-        // The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform reserved directories.
+        // The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform-reserved directories.
         shared_ptr<string> mountPath_ {};
-        // An existing non-empty relative directory under the AccessPoint. Required and validated by the backend for each mount item. Root directories, absolute paths, or parent directory segments are not allowed.
+        // The existing non-empty relative directory under the AccessPoint. Required and validated by the backend for each mount item. Root directories, absolute paths, or parent directory segments are not allowed.
         shared_ptr<string> path_ {};
-        // Specifies whether to mount as read-only. The default value is false if omitted. This is not a RAM role read-only policy.
+        // Specifies whether the mount is read-only. The default value is false if omitted. This is not a RAM role read-only policy.
         shared_ptr<bool> readOnly_ {};
-        // The AccessPoint domain name. Required and validated by the backend for each mount item. It does not contain a protocol, port, or path, and uses the DomainName from the NAS ListAccessPoints response.
+        // The AccessPoint domain name. Required and validated by the backend for each mount item. It does not contain a protocol, port, or path. Use the DomainName from the NAS ListAccessPoints response.
         shared_ptr<string> server_ {};
       };
 
       virtual bool empty() const override { return this->accessMode_ == nullptr
         && this->accessScope_ == nullptr && this->agenticFsMounts_ == nullptr && this->contextConfiguration_ == nullptr && this->description_ == nullptr && this->environment_ == nullptr
-        && this->harness_ == nullptr && this->instruction_ == nullptr && this->model_ == nullptr && this->name_ == nullptr && this->network_ == nullptr
-        && this->ossMounts_ == nullptr && this->promptVariables_ == nullptr && this->runtime_ == nullptr && this->skills_ == nullptr && this->subAgents_ == nullptr
-        && this->template_ == nullptr && this->tools_ == nullptr; };
+        && this->harness_ == nullptr && this->hitl_ == nullptr && this->instruction_ == nullptr && this->model_ == nullptr && this->name_ == nullptr
+        && this->network_ == nullptr && this->ossMounts_ == nullptr && this->promptVariables_ == nullptr && this->runtime_ == nullptr && this->skills_ == nullptr
+        && this->subAgents_ == nullptr && this->template_ == nullptr && this->tools_ == nullptr; };
       // accessMode Field Functions 
       bool hasAccessMode() const { return this->accessMode_ != nullptr;};
       void deleteAccessMode() { this->accessMode_ = nullptr;};
@@ -1459,6 +1527,15 @@ namespace Models
       inline Body::Harness getHarness() { DARABONBA_PTR_GET(harness_, Body::Harness) };
       inline Body& setHarness(const Body::Harness & harness) { DARABONBA_PTR_SET_VALUE(harness_, harness) };
       inline Body& setHarness(Body::Harness && harness) { DARABONBA_PTR_SET_RVALUE(harness_, harness) };
+
+
+      // hitl Field Functions 
+      bool hasHitl() const { return this->hitl_ != nullptr;};
+      void deleteHitl() { this->hitl_ = nullptr;};
+      inline const Body::Hitl & getHitl() const { DARABONBA_PTR_GET_CONST(hitl_, Body::Hitl) };
+      inline Body::Hitl getHitl() { DARABONBA_PTR_GET(hitl_, Body::Hitl) };
+      inline Body& setHitl(const Body::Hitl & hitl) { DARABONBA_PTR_SET_VALUE(hitl_, hitl) };
+      inline Body& setHitl(Body::Hitl && hitl) { DARABONBA_PTR_SET_RVALUE(hitl_, hitl) };
 
 
       // instruction Field Functions 
@@ -1561,17 +1638,19 @@ namespace Models
       shared_ptr<string> accessMode_ {};
       // The user access scope.
       shared_ptr<string> accessScope_ {};
-      // The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. The AgenticFS directory mount list can contain up to 10 items in total with ossMounts. Omitting this field or passing [] during creation indicates no mounts. During an update, omitting this field retains the original configuration, and passing [] clears it. Null is not accepted.
+      // The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to Agent runtime instances. The AgenticFS directory mount list. The total number with ossMounts cannot exceed 10. Omitting this field or passing [] during creation indicates no mounts. Omitting it during an update retains the original configuration, and passing [] clears it. Null is not accepted.
       shared_ptr<vector<Body::AgenticFsMounts>> agenticFsMounts_ {};
-      // An optional JSON object. Null, stringified JSON, or the legacy contextSpaceId field is not accepted. Omitting the entire object or passing {} retains the existing configuration. Omitting enabled or bindings within the object retains their original values respectively. Setting enabled to true can reuse existing non-empty selections, while setting enabled to false only disables and retains the selections. If bindings is a non-empty array, it is entirely replaced. If bindings is [], it is cleared only when the final state is disabled. To disable and clear, pass {enabled:false,bindings:[]}. Explicit null at any level is rejected, and default false or empty arrays must not be automatically populated.
+      // The optional JSON object. Null, stringified JSON, or the legacy contextSpaceId field is not accepted. Omitting the entire object or passing {} retains the existing configuration. Omitting enabled or bindings within the object retains their original values respectively. Setting enabled:true can reuse existing non-empty selections, and setting enabled:false only disables and retains the selections. If bindings is a non-empty array, it is entirely replaced. If it is [], it is cleared only in the final disabled state. To disable and clear, pass {enabled:false,bindings:[]}. Explicit null at any level is rejected, and default false or empty arrays must not be automatically filled.
       shared_ptr<Body::ContextConfiguration> contextConfiguration_ {};
       // The description of the managed Harness agent.
       shared_ptr<string> description_ {};
       // The environment configuration.
       shared_ptr<Body::Environment> environment_ {};
-      // The runtime framework object. If omitted, the original framework is retained. If provided, the type must be the same as that specified during creation. You can update the account binding for the same type of framework.
+      // The runtime framework object. Omitting this field retains the original framework. When provided, the type must be the same as that during creation, and the account binding of the same type of framework can be updated.
       shared_ptr<Body::Harness> harness_ {};
-      // The agent instructions used to guide the behavior of the agent.
+      // The optional HITL configuration. Omitting the entire hitl field retains the original configuration. Setting hitl.askUser.enabled to true enables questioning, and setting it to false explicitly disables it. Explicitly passing hitl:null clears the configuration. Unpassed values must not be automatically filled with false.
+      shared_ptr<Body::Hitl> hitl_ {};
+      // The agent instructions, used to guide the behavior of the agent.
       shared_ptr<string> instruction_ {};
       // The model configuration.
       shared_ptr<Body::Model> model_ {};
@@ -1579,7 +1658,7 @@ namespace Models
       shared_ptr<string> name_ {};
       // The runtime network configuration. If provided, both accessInternet.enabled and accessVpc.enabled must be included. Actual access is subject to workspace network restrictions.
       shared_ptr<Body::Network> network_ {};
-      // The list of OSS directory mounts. A maximum of 10 items in total with agenticFsMounts is allowed. The entire list is replaced during an update. Pass an empty array [] to clear the list.
+      // The list of OSS directory mounts. A maximum of 10 items are allowed in total with agenticFsMounts. This list is completely replaced during updates. Pass an empty array to clear the list.
       shared_ptr<vector<Body::OssMounts>> ossMounts_ {};
       // The prompt variable declarations.
       shared_ptr<vector<Body::PromptVariables>> promptVariables_ {};
@@ -1616,7 +1695,7 @@ namespace Models
   protected:
     // The request body.
     shared_ptr<UpdateManagedAgentRequest::Body> body_ {};
-    // The reserved query parameter. The backend does not currently provide idempotency guarantees for deduplication or result recovery based on this token.
+    // The reserved query parameter. The backend currently does not provide idempotency guarantees, such as deduplication or returning the original processing result, based on this token.
     shared_ptr<string> clientToken_ {};
   };
 

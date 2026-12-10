@@ -52,7 +52,7 @@ namespace Models
 
   protected:
     shared_ptr<map<string, string>> commonHeaders_ {};
-    // The idempotency key for the operation. When retrying a timed-out request, reuse the original key and parameters.
+    // The idempotency key for the operation. To retry a timed-out request, reuse the original key and parameters.
     // 
     // This parameter is required.
     shared_ptr<string> idempotencyKey_ {};

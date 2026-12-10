@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The client token used for idempotence. This parameter is currently not supported.
+    // The client token used for idempotence. This parameter is not supported.
     shared_ptr<string> clientToken_ {};
   };
 

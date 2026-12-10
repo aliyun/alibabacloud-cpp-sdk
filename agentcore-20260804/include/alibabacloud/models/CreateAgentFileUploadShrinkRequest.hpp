@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The request parameters for initiating an agent file upload.
+    // The request parameters for the agent file upload request.
     // 
     // This parameter is required.
     shared_ptr<string> bodyShrink_ {};
-    // The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If provided, the file space of the specified endpoint is selected.
+    // The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If specified, the file space of the endpoint is selected.
     shared_ptr<string> serviceEndpointId_ {};
   };
 

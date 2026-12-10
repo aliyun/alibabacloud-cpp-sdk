@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The request parameters for the agent file download request.
+    // The request parameters for requesting the download of agent files.
     // 
     // This parameter is required.
     shared_ptr<string> bodyShrink_ {};

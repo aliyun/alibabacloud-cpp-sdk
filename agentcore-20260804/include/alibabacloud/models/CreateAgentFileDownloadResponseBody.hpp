@@ -156,7 +156,7 @@ namespace Models
     protected:
       // The information about the downloadable file or archive, including the temporary URL, file name, size, and expiration time.
       shared_ptr<Data::Download> download_ {};
-      // The download mode. DIRECT indicates that the address is directly returned for a single file. TASK indicates a packaged download.
+      // The download mode. DIRECT indicates that the download URL is returned directly for a single file. TASK indicates that an archive task is returned for packaged downloads.
       shared_ptr<string> mode_ {};
       // The ID of the asynchronous task. You can call the GetAgentFileTask operation in the same file space to query the progress and result.
       shared_ptr<string> taskId_ {};
@@ -219,7 +219,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The unique identifier of the request, which can be used to locate the call record.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call is successful.
+    // Indicates whether the call was successful.
     shared_ptr<bool> success_ {};
   };
 

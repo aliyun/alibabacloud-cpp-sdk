@@ -39,6 +39,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(channelType, channelType_);
         DARABONBA_PTR_TO_JSON(credential, credential_);
         DARABONBA_PTR_TO_JSON(enabled, enabled_);
+        DARABONBA_PTR_TO_JSON(protocolType, protocolType_);
         DARABONBA_PTR_TO_JSON(serviceEndpointId, serviceEndpointId_);
       };
       friend void from_json(const Darabonba::Json& j, Body& obj) { 
@@ -46,6 +47,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(channelType, channelType_);
         DARABONBA_PTR_FROM_JSON(credential, credential_);
         DARABONBA_PTR_FROM_JSON(enabled, enabled_);
+        DARABONBA_PTR_FROM_JSON(protocolType, protocolType_);
         DARABONBA_PTR_FROM_JSON(serviceEndpointId, serviceEndpointId_);
       };
       Body() = default ;
@@ -104,7 +106,7 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->channelConfig_ == nullptr
-        && this->channelType_ == nullptr && this->credential_ == nullptr && this->enabled_ == nullptr && this->serviceEndpointId_ == nullptr; };
+        && this->channelType_ == nullptr && this->credential_ == nullptr && this->enabled_ == nullptr && this->protocolType_ == nullptr && this->serviceEndpointId_ == nullptr; };
       // channelConfig Field Functions 
       bool hasChannelConfig() const { return this->channelConfig_ != nullptr;};
       void deleteChannelConfig() { this->channelConfig_ = nullptr;};
@@ -137,6 +139,13 @@ namespace Models
       inline Body& setEnabled(bool enabled) { DARABONBA_PTR_SET_VALUE(enabled_, enabled) };
 
 
+      // protocolType Field Functions 
+      bool hasProtocolType() const { return this->protocolType_ != nullptr;};
+      void deleteProtocolType() { this->protocolType_ = nullptr;};
+      inline string getProtocolType() const { DARABONBA_PTR_GET_DEFAULT(protocolType_, "") };
+      inline Body& setProtocolType(string protocolType) { DARABONBA_PTR_SET_VALUE(protocolType_, protocolType) };
+
+
       // serviceEndpointId Field Functions 
       bool hasServiceEndpointId() const { return this->serviceEndpointId_ != nullptr;};
       void deleteServiceEndpointId() { this->serviceEndpointId_ = nullptr;};
@@ -151,13 +160,15 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> channelType_ {};
-      // The channel credential. All fields must be provided and their values must be non-empty strings. DingTalk uses clientID and clientSecret, Lark uses appId and appSecret, and WeCom uses botId and secret.
+      // The channel credentials. You must pass all credential fields and ensure that the field values are non-empty strings. For DingTalk, use clientID and clientSecret. For Lark, use appId and appSecret. For WeCom, use botId and secret.
       // 
       // This parameter is required.
       shared_ptr<map<string, string>> credential_ {};
       // Specifies whether to enable the IM channel. Default value: true.
       shared_ptr<bool> enabled_ {};
-      // The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.
+      // Optional. For high-code agents, you can specify the protocol supported by the selected service endpoint. If you do not specify this parameter, the system automatically selects a protocol. If both protocols are supported, AG-UI is preferred.
+      shared_ptr<string> protocolType_ {};
+      // The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.
       // 
       // This parameter is required.
       shared_ptr<string> serviceEndpointId_ {};

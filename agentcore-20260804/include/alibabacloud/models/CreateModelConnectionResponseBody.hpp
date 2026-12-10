@@ -178,11 +178,11 @@ namespace Models
 
 
     protected:
-      // The number of API keys configured in the model connection.
+      // The number of API keys configured for the model connection.
       shared_ptr<int32_t> apiKeyCount_ {};
-      // The model connection ID.
+      // The ID of the model connection.
       shared_ptr<string> connectionId_ {};
-      // The time when the resource was created. The time is in the RFC 3339 UTC format.
+      // The time when the resource was created. The time is in RFC 3339 UTC format.
       shared_ptr<string> createdAt_ {};
       // Indicates whether access credentials are configured for the model connection.
       shared_ptr<bool> credentialConfigured_ {};
@@ -190,17 +190,17 @@ namespace Models
       shared_ptr<string> description_ {};
       // The absolute HTTP or HTTPS URL of the upstream model service. The URL can be up to 1,024 characters in length.
       shared_ptr<string> endpoint_ {};
-      // The name of the model connection. It must be 1 to 128 non-whitespace characters in length.
+      // The name of the model connection. The name must be 1 to 128 non-whitespace characters in length.
       shared_ptr<string> name_ {};
-      // The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified when you create a model connection, this default value is used for model creation.
+      // The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.
       shared_ptr<string> protocol_ {};
       // The model provider type.
       shared_ptr<string> providerType_ {};
       // The resource status.
       shared_ptr<string> status_ {};
-      // The failure summary returned when the model connection fails to be published, or when the deletion fails but the connection remains in the deleting state. This field is empty in other states.
+      // The failure summary returned when the model connection fails to be published, or when the deletion fails but the connection is still in the deleting state. This field is empty in other states.
       shared_ptr<string> statusReason_ {};
-      // The time when the resource was last updated. The time is in the RFC 3339 UTC format.
+      // The time when the resource was last updated. The time is in RFC 3339 UTC format.
       shared_ptr<string> updatedAt_ {};
       // The workspace ID.
       shared_ptr<string> workspaceId_ {};
@@ -253,11 +253,11 @@ namespace Models
 
 
   protected:
-    // The business status code. The value is SUCCESS if the request is successful.
+    // The business status code. A value of SUCCESS indicates success.
     shared_ptr<string> code_ {};
     // The information about the created model connection.
     shared_ptr<CreateModelConnectionResponseBody::Data> data_ {};
-    // The HTTP status code. The value is 200 if the request is successful.
+    // The HTTP status code. A value of 200 indicates success.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The message about the request processing result.
     shared_ptr<string> message_ {};

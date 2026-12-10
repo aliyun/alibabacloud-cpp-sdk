@@ -88,9 +88,9 @@ namespace Models
     protected:
       // The state of the current file upload session.
       shared_ptr<string> state_ {};
-      // The ID of the asynchronous task. You can call the GetAgentFileTask operation in the same file space to query the progress and result.
+      // The ID of the asynchronous task. You can call GetAgentFileTask in the same file space to query the progress and result.
       shared_ptr<string> taskId_ {};
-      // The ID of the upload session for a single file, used to submit and publish or stop the upload.
+      // The upload session ID of a single file, which is used to submit and publish or stop the upload.
       shared_ptr<string> uploadId_ {};
     };
 
@@ -143,15 +143,15 @@ namespace Models
   protected:
     // The business result code.
     shared_ptr<string> code_ {};
-    // The business result of stopping the agent file upload.
+    // The business result of stopping the file upload for the agent.
     shared_ptr<CancelAgentFileUploadResponseBody::Data> data_ {};
     // The HTTP status code returned by the operation.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The description of the call result.
+    // The result description of the call.
     shared_ptr<string> message_ {};
     // The unique identifier of the request, which can be used to locate the call record.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful.
+    // Indicates whether the call is successful.
     shared_ptr<bool> success_ {};
   };
 

@@ -128,7 +128,7 @@ namespace Models
       shared_ptr<Body::ChannelConfig> channelConfig_ {};
       // Specifies whether to enable the IM channel. Default value: true.
       shared_ptr<bool> enabled_ {};
-      // The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public IP address.
+      // The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.
       shared_ptr<string> serviceEndpointId_ {};
     };
 
@@ -153,7 +153,7 @@ namespace Models
   protected:
     // The request body.
     shared_ptr<UpdateAgentIMChannelRequest::Body> body_ {};
-    // The reserved idempotence token. The backend does not provide persistent idempotence guarantees in the current phase.
+    // The reserved idempotency token. The backend does not provide persistent idempotency guarantees in the current phase.
     shared_ptr<string> clientToken_ {};
   };
 

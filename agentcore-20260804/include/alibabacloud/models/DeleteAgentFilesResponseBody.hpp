@@ -123,7 +123,7 @@ namespace Models
 
 
       protected:
-        // The business error code when the item fails to be deleted.
+        // The business error code returned when the item fails to be deleted.
         shared_ptr<string> code_ {};
         // The list of paths that failed to be deleted during recursive deletion.
         shared_ptr<vector<string>> failedPaths_ {};
@@ -166,9 +166,9 @@ namespace Models
 
 
     protected:
-      // The mode. DONE indicates that the deletion is completed, and TASK indicates asynchronous processing.
+      // The deletion mode. Valid values: DONE: indicates that the deletion is completed. TASK: indicates that the deletion is processed asynchronously.
       shared_ptr<string> mode_ {};
-      // The list of deletion results returned for the selected items.
+      // The list of deletion results returned for each selected item.
       shared_ptr<vector<Data::Results>> results_ {};
       // The overall state of the deletion.
       shared_ptr<string> state_ {};

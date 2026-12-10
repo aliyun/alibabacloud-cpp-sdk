@@ -45,6 +45,7 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
         DARABONBA_PTR_TO_JSON(agentId, agentId_);
+        DARABONBA_PTR_TO_JSON(appliedProtocolType, appliedProtocolType_);
         DARABONBA_PTR_TO_JSON(channelConfig, channelConfig_);
         DARABONBA_PTR_TO_JSON(channelType, channelType_);
         DARABONBA_PTR_TO_JSON(createTime, createTime_);
@@ -60,6 +61,7 @@ namespace Models
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(agentId, agentId_);
+        DARABONBA_PTR_FROM_JSON(appliedProtocolType, appliedProtocolType_);
         DARABONBA_PTR_FROM_JSON(channelConfig, channelConfig_);
         DARABONBA_PTR_FROM_JSON(channelType, channelType_);
         DARABONBA_PTR_FROM_JSON(createTime, createTime_);
@@ -177,14 +179,21 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->agentId_ == nullptr
-        && this->channelConfig_ == nullptr && this->channelType_ == nullptr && this->createTime_ == nullptr && this->credentialSummary_ == nullptr && this->enabled_ == nullptr
-        && this->endpointUrl_ == nullptr && this->imChannelId_ == nullptr && this->serviceEndpointId_ == nullptr && this->status_ == nullptr && this->statusReason_ == nullptr
-        && this->updateTime_ == nullptr && this->workspaceId_ == nullptr; };
+        && this->appliedProtocolType_ == nullptr && this->channelConfig_ == nullptr && this->channelType_ == nullptr && this->createTime_ == nullptr && this->credentialSummary_ == nullptr
+        && this->enabled_ == nullptr && this->endpointUrl_ == nullptr && this->imChannelId_ == nullptr && this->serviceEndpointId_ == nullptr && this->status_ == nullptr
+        && this->statusReason_ == nullptr && this->updateTime_ == nullptr && this->workspaceId_ == nullptr; };
       // agentId Field Functions 
       bool hasAgentId() const { return this->agentId_ != nullptr;};
       void deleteAgentId() { this->agentId_ = nullptr;};
       inline string getAgentId() const { DARABONBA_PTR_GET_DEFAULT(agentId_, "") };
       inline Data& setAgentId(string agentId) { DARABONBA_PTR_SET_VALUE(agentId_, agentId) };
+
+
+      // appliedProtocolType Field Functions 
+      bool hasAppliedProtocolType() const { return this->appliedProtocolType_ != nullptr;};
+      void deleteAppliedProtocolType() { this->appliedProtocolType_ = nullptr;};
+      inline string getAppliedProtocolType() const { DARABONBA_PTR_GET_DEFAULT(appliedProtocolType_, "") };
+      inline Data& setAppliedProtocolType(string appliedProtocolType) { DARABONBA_PTR_SET_VALUE(appliedProtocolType_, appliedProtocolType) };
 
 
       // channelConfig Field Functions 
@@ -278,23 +287,25 @@ namespace Models
     protected:
       // The agent ID.
       shared_ptr<string> agentId_ {};
+      // The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.
+      shared_ptr<string> appliedProtocolType_ {};
       // The channel behavior configuration.
       shared_ptr<Data::ChannelConfig> channelConfig_ {};
       // The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).
       shared_ptr<string> channelType_ {};
       // The creation time in RFC 3339 format.
       shared_ptr<string> createTime_ {};
-      // The channel credential summary. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.
+      // The summary of the channel credentials. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.
       shared_ptr<Data::CredentialSummary> credentialSummary_ {};
       // Specifies whether to enable the IM channel. Default value: true.
       shared_ptr<bool> enabled_ {};
-      // The public network access URL of the attached ServiceEndpoint.
+      // The public network access URL of the attached service endpoint.
       shared_ptr<string> endpointUrl_ {};
       // The IM channel ID.
       shared_ptr<string> imChannelId_ {};
-      // The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.
+      // The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.
       shared_ptr<string> serviceEndpointId_ {};
-      // The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Deletion failed).
+      // The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).
       shared_ptr<string> status_ {};
       // The reason for the current status of the IM channel.
       shared_ptr<string> statusReason_ {};
@@ -353,11 +364,11 @@ namespace Models
   protected:
     // The business status code. The value is SUCCESS if the request is successful.
     shared_ptr<string> code_ {};
-    // The IM channel information after creation.
+    // The information about the created IM channel.
     shared_ptr<CreateAgentIMChannelResponseBody::Data> data_ {};
     // The HTTP status code. The value is 200 if the request is successful.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The request processing result message.
+    // The message about the request processing result.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

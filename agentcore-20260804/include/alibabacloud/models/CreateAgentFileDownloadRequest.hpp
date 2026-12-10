@@ -93,7 +93,7 @@ namespace Models
         // 
         // This parameter is required.
         shared_ptr<string> kind_ {};
-        // The path of the item in the selected file space. A directory path must end with a forward slash (/).
+        // The path of the item in the selected file space. Directory paths must end with a forward slash (/).
         // 
         // This parameter is required.
         shared_ptr<string> path_ {};
@@ -135,7 +135,7 @@ namespace Models
 
 
   protected:
-    // The request parameters for the agent file download request.
+    // The request parameters for requesting the download of agent files.
     // 
     // This parameter is required.
     shared_ptr<CreateAgentFileDownloadRequest::Body> body_ {};

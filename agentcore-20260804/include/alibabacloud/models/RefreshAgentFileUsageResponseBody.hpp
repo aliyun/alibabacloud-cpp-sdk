@@ -67,7 +67,7 @@ namespace Models
 
 
     protected:
-      // The identifier of the capacity refresh. You can use this ID to match the refresh in subsequent usage queries.
+      // The identifier of the capacity refresh, which can be used to match the refresh in subsequent usage queries.
       shared_ptr<string> refreshId_ {};
     };
 
@@ -120,13 +120,13 @@ namespace Models
   protected:
     // The business result code.
     shared_ptr<string> code_ {};
-    // The business result of refreshing the agent file space usage.
+    // The business result of refreshing the file space usage of the agent.
     shared_ptr<RefreshAgentFileUsageResponseBody::Data> data_ {};
     // The HTTP status code returned by the operation.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The result message of the call.
+    // The description of the call result.
     shared_ptr<string> message_ {};
-    // The unique identifier of the request. You can use this ID to locate the call record.
+    // The unique identifier of the request, which can be used to locate the call record.
     shared_ptr<string> requestId_ {};
     // Indicates whether the call was successful.
     shared_ptr<bool> success_ {};

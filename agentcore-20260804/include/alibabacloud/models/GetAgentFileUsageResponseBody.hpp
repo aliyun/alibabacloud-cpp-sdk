@@ -172,29 +172,29 @@ namespace Models
 
 
     protected:
-      // The list of operations allowed based on the current capacity and availability state.
+      // The list of operations allowed under the current capacity and availability state.
       shared_ptr<vector<string>> allowedActions_ {};
       // The number of available bytes for the current agent after deducting the total used and reserved bytes.
       shared_ptr<int64_t> availableBytes_ {};
       // The time when the capacity was last successfully checked, in RFC 3339 format.
       shared_ptr<string> lastCheckedAt_ {};
-      // The shared byte limit of the current agent.
+      // The byte limit shared by the current agent.
       shared_ptr<int64_t> limitBytes_ {};
       // The URL of the storage management page.
       shared_ptr<string> manageUrl_ {};
-      // The identifier of the capacity recheck. You can use this identifier to match the recheck in subsequent usage queries.
+      // The identifier of the capacity recheck, which can be used to match the recheck in subsequent usage queries.
       shared_ptr<string> refreshId_ {};
       // The state of the latest capacity recheck.
       shared_ptr<string> refreshState_ {};
       // The total number of reserved bytes across all file spaces of the current agent.
       shared_ptr<int64_t> reservedBytes_ {};
-      // The number of used bytes in the currently selected space. This value is empty if unknown.
+      // The number of bytes used in the currently selected space. This field is empty if the value is unknown.
       shared_ptr<int64_t> scopeUsedBytes_ {};
       // The capacity availability state of the current agent.
       shared_ptr<string> state_ {};
       // The storage mode of the file space.
       shared_ptr<string> storageMode_ {};
-      // The total number of used bytes across all file spaces of the current agent.
+      // The total number of bytes used across all file spaces of the current agent.
       shared_ptr<int64_t> usedBytes_ {};
     };
 
@@ -247,13 +247,13 @@ namespace Models
   protected:
     // The business result code.
     shared_ptr<string> code_ {};
-    // The business result of the agent file space usage query.
+    // The business result of querying the file space usage of the agent.
     shared_ptr<GetAgentFileUsageResponseBody::Data> data_ {};
     // The HTTP status code returned by the operation.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The description of the call result.
+    // The result description of the call.
     shared_ptr<string> message_ {};
-    // The unique identifier of the request, used to locate the call record.
+    // The unique identifier of the request, which can be used to locate the call record.
     shared_ptr<string> requestId_ {};
     // Indicates whether the call was successful.
     shared_ptr<bool> success_ {};

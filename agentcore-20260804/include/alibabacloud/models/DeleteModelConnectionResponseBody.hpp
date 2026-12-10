@@ -132,11 +132,11 @@ namespace Models
   protected:
     // The business status code. The value is SUCCESS if the request succeeds.
     shared_ptr<string> code_ {};
-    // The ID of the model connection for which the deletion request is accepted.
+    // The identifier of the model connection accepted for deletion.
     shared_ptr<DeleteModelConnectionResponseBody::Data> data_ {};
     // The HTTP status code. The value is 200 if the request succeeds.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The message about the request processing result.
+    // The request processing result message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -89,11 +89,11 @@ namespace Models
 
 
       protected:
-        // The type of the item. Valid values: FILE (file) and DIRECTORY (directory).
+        // The type of the item. FILE indicates a file, and DIRECTORY indicates a directory.
         // 
         // This parameter is required.
         shared_ptr<string> kind_ {};
-        // The path of the item in the selected file space. A directory path must end with a forward slash (/).
+        // The path of the item in the selected file space. Directory paths end with a forward slash (/).
         // 
         // This parameter is required.
         shared_ptr<string> path_ {};
@@ -110,7 +110,7 @@ namespace Models
 
 
     protected:
-      // The items selected for this operation. At least one item is required. If a directory is selected, all its descendants are included.
+      // The selected items for this operation. At least one item is required. When a directory is selected, all its descendants are included.
       // 
       // This parameter is required.
       shared_ptr<vector<Body::Items>> items_ {};

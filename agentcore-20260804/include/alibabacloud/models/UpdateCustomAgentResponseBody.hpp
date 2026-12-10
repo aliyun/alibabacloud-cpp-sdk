@@ -2153,8 +2153,6 @@ namespace Models
       // The purpose description of the agent.
       shared_ptr<string> description_ {};
       // The effective configuration version.
-      // 
-      // This parameter is required.
       shared_ptr<int64_t> effectiveSpecVersion_ {};
       // The environment variable configuration of the agent process.
       shared_ptr<Data::Environment> environment_ {};

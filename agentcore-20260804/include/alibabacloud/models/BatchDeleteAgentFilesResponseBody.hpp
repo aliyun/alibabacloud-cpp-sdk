@@ -123,11 +123,11 @@ namespace Models
 
 
       protected:
-        // The service error code returned when the deletion of the item fails.
+        // The business error code returned when the deletion of the item fails.
         shared_ptr<string> code_ {};
         // The list of paths that failed to be deleted during recursive deletion.
         shared_ptr<vector<string>> failedPaths_ {};
-        // The path of the item in the selected file space. A directory path must end with a forward slash (/).
+        // The path of the item in the selected file space. Directory paths end with a forward slash (/).
         shared_ptr<string> path_ {};
         // The deletion result status of a single item.
         shared_ptr<string> status_ {};
@@ -166,13 +166,13 @@ namespace Models
 
 
     protected:
-      // The processing mode. Valid values: DONE (the deletion is completed) and TASK (the deletion is processed asynchronously).
+      // The deletion mode. Valid values: DONE if the deletion is completed, TASK if the deletion is processed asynchronously.
       shared_ptr<string> mode_ {};
-      // The list of deletion results returned for each selected item.
+      // The list of deletion results returned for the selected items.
       shared_ptr<vector<Data::Results>> results_ {};
       // The overall status of the deletion.
       shared_ptr<string> state_ {};
-      // The ID of the asynchronous task. You can call the GetAgentFileTask operation in the same file space to query the progress and result.
+      // The ID of the asynchronous task. You can call GetAgentFileTask in the same file space to query the progress and results.
       shared_ptr<string> taskId_ {};
     };
 
@@ -223,7 +223,7 @@ namespace Models
 
 
   protected:
-    // The service result code.
+    // The business result code.
     shared_ptr<string> code_ {};
     // The business result of deleting agent files or directories.
     shared_ptr<BatchDeleteAgentFilesResponseBody::Data> data_ {};
