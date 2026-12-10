@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ForceFlush, forceFlush_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SearchInfo, searchInfo_);
       DARABONBA_PTR_TO_JSON(SearchItem, searchItem_);
     };
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ForceFlush, forceFlush_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SearchInfo, searchInfo_);
       DARABONBA_PTR_FROM_JSON(SearchItem, searchItem_);
     };
@@ -42,8 +44,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->biz_ == nullptr
-        && this->currentPage_ == nullptr && this->forceFlush_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->searchInfo_ == nullptr
-        && this->searchItem_ == nullptr; };
+        && this->currentPage_ == nullptr && this->forceFlush_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->searchInfo_ == nullptr && this->searchItem_ == nullptr; };
     // biz Field Functions 
     bool hasBiz() const { return this->biz_ != nullptr;};
     void deleteBiz() { this->biz_ = nullptr;};
@@ -79,6 +81,13 @@ namespace Models
     inline GetAssetsPropertyItemRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline GetAssetsPropertyItemRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // searchInfo Field Functions 
     bool hasSearchInfo() const { return this->searchInfo_ != nullptr;};
     void deleteSearchInfo() { this->searchInfo_ = nullptr;};
@@ -98,39 +107,42 @@ namespace Models
     // 
     // - **lkm**: kernel module
     // - **autorun**: startup item
-    // - **web_server**: website.
+    // - **web_server**: website
     // 
     // This parameter is required.
     shared_ptr<string> biz_ {};
     // The page number of the page to return. Default value: **1**, which indicates the first page.
     shared_ptr<int32_t> currentPage_ {};
-    // Specifies whether to forcefully refresh the data to be queried. Valid values:
-    // - **true**: Forcefully refresh.
-    // - **false**: Do not forcefully refresh.
+    // Specifies whether to forcibly refresh the data to be queried. Valid values:
+    // - **true**: Forcibly refreshes the data.
+    // - **false**: Does not forcibly refresh the data.
     shared_ptr<bool> forceFlush_ {};
-    // The language type for the request and response messages. Default value: **zh**. Valid values:
+    // Specifies the language of the request and response. Default value: **zh**. Valid values:
     // 
-    // - zh: Chinese
+    // - zh: Chinese.
     // - en: English.
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return on each page when using paging. Default value: 20. If the PageSize parameter is left empty, 20 entries are returned by default.
-    // > Do not leave PageSize empty.
+    // The maximum number of entries to return per page during paging in a paged query. The default number of entries per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default.
+    // > We recommend that you specify a value for PageSize.
     shared_ptr<int32_t> pageSize_ {};
-    // The content to query. Specify different query content based on the value of **SearchItem**:
-    // - If **SearchItem** is set to **domain**, enter the domain name of the Asset Fingerprints entry.
-    // - If **SearchItem** is set to **module_name**, enter the module name of the Asset Fingerprints entry.
-    // - If **SearchItem** is set to **path**, enter the startup item path of the Asset Fingerprints entry.
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The content to query. You must enter different query content based on the value of **SearchItem**:
+    // - If **SearchItem** is set to **domain**, enter the domain name of the Asset Fingerprints.
+    // - If **SearchItem** is set to **module_name**, enter the module name of the Asset Fingerprints.
+    // - If **SearchItem** is set to **path**, enter the path of the startup item for the Asset Fingerprints.
     // 
-    // > The **SearchItem** and **SearchInfo** parameters must be used together. Both parameters must be set at the same time for the query to take effect. Setting only one parameter does not take effect. You can use these parameters to query all data of a specific Asset Fingerprints entry by name.
+    // > You must use **SearchItem** and **SearchInfo** together. By specifying both parameters at the same time (Settings for only one parameter is invalid), you can view all data of the Asset Fingerprints with the specified name.
     shared_ptr<string> searchInfo_ {};
-    // The type of query condition. Set different aggregation search conditions based on the **Biz** parameter. Valid values:
-    // - If **Biz** is set to **web_server**, the following search conditions are supported for **SearchItem**:
+    // The Settings for the conditional search type. You can specify different aggregation search conditions based on the **Biz** parameter. Valid values:
+    // - If **Biz** is set to **web_server**, **SearchItem** supports the following search conditions:
     //     - **domain**: domain name
-    // - If **Biz** is set to **lkm**, the following search conditions are supported for **SearchItem**:
+    // - If **Biz** is set to **lkm**, **SearchItem** supports the following search conditions:
     //     - **module_name**: module name
-    // - If **Biz** is set to **autorun**, the following search conditions are supported for **SearchItem**:
-    //     - **path**: startup item path
-    // > The **SearchItem** and **SearchInfo** parameters must be used together. Both parameters must be set at the same time for the query to take effect. Setting only one parameter does not take effect. You can use these parameters to query all data of a specific Asset Fingerprints entry by name.
+    // - If **Biz** is set to **autorun**, **SearchItem** supports the following search conditions:
+    //     - **path**: path of the startup item
+    // > You must use **SearchItem** and **SearchInfo** together. By specifying both parameters at the same time (Settings for only one parameter is invalid), you can view all data of the Asset Fingerprints with the specified name.
     shared_ptr<string> searchItem_ {};
   };
 

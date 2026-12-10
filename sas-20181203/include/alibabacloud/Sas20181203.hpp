@@ -5936,11 +5936,11 @@ namespace Sas20181203
       Models::DescribeInstallCodeResponse describeInstallCode(const Models::DescribeInstallCodeRequest &request);
 
       /**
-       * @summary Queries the installation commands for manually installing the Security Center agent.
+       * @summary Queries the list of installation commands for manually installing the Security Center agent.
        *
-       * @description This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
-       * ### QPS limits
-       * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+       * @description This operation queries the installation commands for manually installing the Security Center agent on a server. The query results include the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
+       * ### QPS limit
+       * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
        *
        * @param request DescribeInstallCodesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5949,11 +5949,11 @@ namespace Sas20181203
       Models::DescribeInstallCodesResponse describeInstallCodesWithOptions(const Models::DescribeInstallCodesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the installation commands for manually installing the Security Center agent.
+       * @summary Queries the list of installation commands for manually installing the Security Center agent.
        *
-       * @description This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
-       * ### QPS limits
-       * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+       * @description This operation queries the installation commands for manually installing the Security Center agent on a server. The query results include the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
+       * ### QPS limit
+       * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
        *
        * @param request DescribeInstallCodesRequest
        * @return DescribeInstallCodesResponse
@@ -6509,7 +6509,7 @@ namespace Sas20181203
       Models::DescribePropertyScheduleConfigResponse describePropertyScheduleConfig(const Models::DescribePropertyScheduleConfigRequest &request);
 
       /**
-       * @summary Query details of asset fingerprint software collection
+       * @summary Queries the details of a specific software asset in the software list.
        *
        * @param request DescribePropertySoftwareDetailRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6518,7 +6518,7 @@ namespace Sas20181203
       Models::DescribePropertySoftwareDetailResponse describePropertySoftwareDetailWithOptions(const Models::DescribePropertySoftwareDetailRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Query details of asset fingerprint software collection
+       * @summary Queries the details of a specific software asset in the software list.
        *
        * @param request DescribePropertySoftwareDetailRequest
        * @return DescribePropertySoftwareDetailResponse
@@ -6526,7 +6526,7 @@ namespace Sas20181203
       Models::DescribePropertySoftwareDetailResponse describePropertySoftwareDetail(const Models::DescribePropertySoftwareDetailRequest &request);
 
       /**
-       * @summary Queries information about all software assets.
+       * @summary Retrieves the list of all software.
        *
        * @param request DescribePropertySoftwareItemRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6535,7 +6535,7 @@ namespace Sas20181203
       Models::DescribePropertySoftwareItemResponse describePropertySoftwareItemWithOptions(const Models::DescribePropertySoftwareItemRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries information about all software assets.
+       * @summary Retrieves the list of all software.
        *
        * @param request DescribePropertySoftwareItemRequest
        * @return DescribePropertySoftwareItemResponse
@@ -9158,7 +9158,7 @@ namespace Sas20181203
       Models::GetAssetSelectionConfigResponse getAssetSelectionConfig(const Models::GetAssetSelectionConfigRequest &request);
 
       /**
-       * @summary Queries the details of asset fingerprints for startup items, kernel modules, or web servers.
+       * @summary Queries the details of startup items, kernel modules, or websites in Asset Fingerprints.
        *
        * @param request GetAssetsPropertyDetailRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -9167,7 +9167,7 @@ namespace Sas20181203
       Models::GetAssetsPropertyDetailResponse getAssetsPropertyDetailWithOptions(const Models::GetAssetsPropertyDetailRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of asset fingerprints for startup items, kernel modules, or web servers.
+       * @summary Queries the details of startup items, kernel modules, or websites in Asset Fingerprints.
        *
        * @param request GetAssetsPropertyDetailRequest
        * @return GetAssetsPropertyDetailResponse
@@ -9175,7 +9175,7 @@ namespace Sas20181203
       Models::GetAssetsPropertyDetailResponse getAssetsPropertyDetail(const Models::GetAssetsPropertyDetailRequest &request);
 
       /**
-       * @summary Queries the aggregated list of Asset Fingerprints for startup items, kernel modules, or websites.
+       * @summary Queries the aggregated list of asset fingerprints for startup items, kernel modules, or websites.
        *
        * @param request GetAssetsPropertyItemRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -9184,7 +9184,7 @@ namespace Sas20181203
       Models::GetAssetsPropertyItemResponse getAssetsPropertyItemWithOptions(const Models::GetAssetsPropertyItemRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the aggregated list of Asset Fingerprints for startup items, kernel modules, or websites.
+       * @summary Queries the aggregated list of asset fingerprints for startup items, kernel modules, or websites.
        *
        * @param request GetAssetsPropertyItemRequest
        * @return GetAssetsPropertyItemResponse

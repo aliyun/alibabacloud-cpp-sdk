@@ -206,14 +206,14 @@ namespace Models
   protected:
     // The operation type. Valid values:
     // 
-    // - **0**: Add to the allowlist.
-    // - **1**: Add to the blocklist.
+    // - **0**: Adds to the whitelist.
+    // - **1**: Adds to the blacklist.
     // 
     // This parameter is required.
     shared_ptr<int32_t> actionType_ {};
     // The command line.
     shared_ptr<string> cmdline_ {};
-    // The traffic direction for common IP rules (Type 9). in indicates inbound traffic, and out indicates outbound traffic.
+    // The traffic direction for common IP rules (Type 9). in indicates the inbound direction, and out indicates the outbound direction.
     shared_ptr<string> direction_ {};
     // The domain name.
     shared_ptr<string> domain_ {};
@@ -223,14 +223,14 @@ namespace Models
     shared_ptr<string> IP_ {};
     // The ID of the custom rule.
     // 
-    // > You can call the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) operation to retrieve this parameter.
+    // > You can call the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) operation to retrieve the value of this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
     // The list of process hashes.
     shared_ptr<string> md5List_ {};
     // The rule name.
-    // > Note: If the name length exceeds the limit, the operation returns UserDefineRuleNameTooLong (HTTP 400) with the error message "The custom rule name is too long."
+    // > Note: If the name length exceeds the limit, the operation returns UserDefineRuleNameTooLong (HTTP 400) with the error message "The name of the custom rule is too long."
     shared_ptr<string> name_ {};
     // The new file path for file renaming.
     shared_ptr<string> newFilePath_ {};
@@ -238,11 +238,11 @@ namespace Models
     shared_ptr<string> parentCmdline_ {};
     // The parent process path.
     shared_ptr<string> parentProcPath_ {};
-    // The operating system type. Valid values:
+    // The operating system to which the rule applies. Specify the platform based on the rule type (Type). Valid values:
     // 
-    // - **windows**: Windows.
-    // - **linux**: Linux.
-    // - **all**: All.
+    // - **linux**: Linux operating system. Supported rule types are 2, 3, 4, 6, 7, 8, and 9.
+    // - **windows**: Windows operating system. Supported rule types are 2, 3, 4, 5, 6, 7, 8, and 9.
+    // - **all**: All operating systems. Supported rule types are 1 and 10.
     shared_ptr<string> platform_ {};
     // **[Deprecated]** The port number.
     shared_ptr<int32_t> port_ {};
@@ -262,9 +262,9 @@ namespace Models
     // - **4**: File read and write.
     // - **5**: Registry operation.
     // - **6**: Dynamic-link library loading.
-    // - **7**: File rename.
+    // - **7**: File renaming.
     // 
-    // This parameter is required. If it is not provided, the service returns InvalidUserDefineRuleType (HTTP 400) with the error message "Invalid Type value."
+    // This parameter is required. If you do not specify this parameter, the service returns InvalidUserDefineRuleType (HTTP 400) with the error message Invalid Type value.
     shared_ptr<int32_t> type_ {};
   };
 

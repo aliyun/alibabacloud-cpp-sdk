@@ -72,9 +72,9 @@ namespace Models
 
 
     protected:
-      // The number of servers on which the software is installed.
+      // The number of servers that correspond to the software asset in the returned results.
       shared_ptr<int32_t> count_ {};
-      // The name of the software.
+      // The name of the software asset.
       shared_ptr<string> name_ {};
     };
 
@@ -136,11 +136,11 @@ namespace Models
     protected:
       // The number of entries returned on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number of the returned page.
+      // The current page number of the returned results.
       shared_ptr<int32_t> currentPage_ {};
       // The number of entries returned per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries returned.
+      // The total number of returned entries.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -172,11 +172,11 @@ namespace Models
 
 
   protected:
-    // The pagination information.
+    // The pagination information of the returned results.
     shared_ptr<DescribePropertySoftwareItemResponseBody::PageInfo> pageInfo_ {};
-    // An array that consists of the software assets returned.
+    // The returned list of software.
     shared_ptr<vector<DescribePropertySoftwareItemResponseBody::PropertyItems>> propertyItems_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

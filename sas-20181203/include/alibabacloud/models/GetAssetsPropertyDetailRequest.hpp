@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(NextToken, nextToken_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SearchCriteriaList, searchCriteriaList_);
       DARABONBA_PTR_TO_JSON(UseNextToken, useNextToken_);
       DARABONBA_PTR_TO_JSON(Uuid, uuid_);
@@ -33,6 +34,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(NextToken, nextToken_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SearchCriteriaList, searchCriteriaList_);
       DARABONBA_PTR_FROM_JSON(UseNextToken, useNextToken_);
       DARABONBA_PTR_FROM_JSON(Uuid, uuid_);
@@ -86,21 +88,21 @@ namespace Models
 
 
     protected:
-      // The name of the search criterion. Valid values:
+      // The name of the condition to query. Valid values:
       // - **remarkItemName**: the name of the aggregation item for Asset Fingerprints. Fuzzy match is supported.
       // 
       // 
-      // > - If **Biz** is set to **web_server**, **remarkItemName** specifies the domain name.
-      // > - If **Biz** is set to **lkm**, **remarkItemName** specifies the module name.
-      // > - If **Biz** is set to **autorun**, **remarkItemName** specifies the path of the startup item.
+      // > - If **Biz** is set to **web_server**, **remarkItemName** specifies that the search condition is the domain name.
+      // > - If **Biz** is set to **lkm**, **remarkItemName** specifies that the search condition is the module name.
+      // > - If **Biz** is set to **autorun**, **remarkItemName** specifies that the search condition is the path of the startup item.
       shared_ptr<string> name_ {};
-      // The value of the search criterion.
+      // The value of the condition.
       shared_ptr<string> value_ {};
     };
 
     virtual bool empty() const override { return this->biz_ == nullptr
         && this->currentPage_ == nullptr && this->itemName_ == nullptr && this->lang_ == nullptr && this->nextToken_ == nullptr && this->pageSize_ == nullptr
-        && this->remark_ == nullptr && this->searchCriteriaList_ == nullptr && this->useNextToken_ == nullptr && this->uuid_ == nullptr; };
+        && this->remark_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->searchCriteriaList_ == nullptr && this->useNextToken_ == nullptr && this->uuid_ == nullptr; };
     // biz Field Functions 
     bool hasBiz() const { return this->biz_ != nullptr;};
     void deleteBiz() { this->biz_ = nullptr;};
@@ -150,6 +152,13 @@ namespace Models
     inline GetAssetsPropertyDetailRequest& setRemark(string remark) { DARABONBA_PTR_SET_VALUE(remark_, remark) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline GetAssetsPropertyDetailRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // searchCriteriaList Field Functions 
     bool hasSearchCriteriaList() const { return this->searchCriteriaList_ != nullptr;};
     void deleteSearchCriteriaList() { this->searchCriteriaList_ = nullptr;};
@@ -178,7 +187,7 @@ namespace Models
     // 
     // - **lkm**: kernel module
     // - **autorun**: startup item
-    // - **web_server**: web site
+    // - **web_server**: website
     // 
     // This parameter is required.
     shared_ptr<string> biz_ {};
@@ -191,18 +200,21 @@ namespace Models
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The token that marks the starting position of the current read operation. If this parameter is left empty, the read operation starts from the beginning.
+    // The token that marks the position from which to start reading. If this parameter is left empty, the reading starts from the beginning.
     // 
-    // > You do not need to specify this parameter for the first call. The response to the first call contains the NextToken value for the second call, and the response to each subsequent call contains the NextToken value for the next call.
+    // > You do not need to specify this parameter for the first call. The response to the first call contains the NextToken value for the second call. The response to each subsequent call contains the NextToken value for the next call.
     shared_ptr<string> nextToken_ {};
-    // The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned on each page during paging.
-    // > Do not leave this parameter empty.
+    // Specifies the maximum number of entries to return on each page for a paged query. The default number of entries returned per page for paging is 20. If this parameter is left empty, 20 entries are returned.
+    // > Specify a value for this parameter.
     shared_ptr<int32_t> pageSize_ {};
-    // The name or IP address of the server.
+    // The server name or IP address.
     shared_ptr<string> remark_ {};
-    // The collection of search criteria for querying Asset Fingerprints details.
+    // The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The collection of conditions for querying Asset Fingerprints details.
     shared_ptr<vector<GetAssetsPropertyDetailRequest::SearchCriteriaList>> searchCriteriaList_ {};
-    // Specifies whether to use the NextToken method to retrieve list data. If you use this parameter, TotalCount is not returned. Valid values:
+    // Specifies whether to use the NextToken method to retrieve the vulnerability list. If you use this method, TotalCount is not returned. Valid values:
     // 
     // - **true**: uses the NextToken method.
     // - **false**: does not use the NextToken method.

@@ -19047,11 +19047,11 @@ DescribeInstallCodeResponse Client::describeInstallCode(const DescribeInstallCod
 }
 
 /**
- * @summary Queries the installation commands for manually installing the Security Center agent.
+ * @summary Queries the list of installation commands for manually installing the Security Center agent.
  *
- * @description This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
- * ### QPS limits
- * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+ * @description This operation queries the installation commands for manually installing the Security Center agent on a server. The query results include the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
+ * ### QPS limit
+ * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
  *
  * @param request DescribeInstallCodesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19082,11 +19082,11 @@ DescribeInstallCodesResponse Client::describeInstallCodesWithOptions(const Descr
 }
 
 /**
- * @summary Queries the installation commands for manually installing the Security Center agent.
+ * @summary Queries the list of installation commands for manually installing the Security Center agent.
  *
- * @description This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
- * ### QPS limits
- * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+ * @description This operation queries the installation commands for manually installing the Security Center agent on a server. The query results include the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
+ * ### QPS limit
+ * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
  *
  * @param request DescribeInstallCodesRequest
  * @return DescribeInstallCodesResponse
@@ -20957,7 +20957,7 @@ DescribePropertyScheduleConfigResponse Client::describePropertyScheduleConfig(co
 }
 
 /**
- * @summary Query details of asset fingerprint software collection
+ * @summary Queries the details of a specific software asset in the software list.
  *
  * @param request DescribePropertySoftwareDetailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -21002,6 +21002,10 @@ DescribePropertySoftwareDetailResponse Client::describePropertySoftwareDetailWit
     query["Remark"] = request.getRemark();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasSoftwareVersion()) {
     query["SoftwareVersion"] = request.getSoftwareVersion();
   }
@@ -21032,7 +21036,7 @@ DescribePropertySoftwareDetailResponse Client::describePropertySoftwareDetailWit
 }
 
 /**
- * @summary Query details of asset fingerprint software collection
+ * @summary Queries the details of a specific software asset in the software list.
  *
  * @param request DescribePropertySoftwareDetailRequest
  * @return DescribePropertySoftwareDetailResponse
@@ -21043,7 +21047,7 @@ DescribePropertySoftwareDetailResponse Client::describePropertySoftwareDetail(co
 }
 
 /**
- * @summary Queries information about all software assets.
+ * @summary Retrieves the list of all software.
  *
  * @param request DescribePropertySoftwareItemRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -21068,6 +21072,10 @@ DescribePropertySoftwareItemResponse Client::describePropertySoftwareItemWithOpt
     query["PageSize"] = request.getPageSize();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -21086,7 +21094,7 @@ DescribePropertySoftwareItemResponse Client::describePropertySoftwareItemWithOpt
 }
 
 /**
- * @summary Queries information about all software assets.
+ * @summary Retrieves the list of all software.
  *
  * @param request DescribePropertySoftwareItemRequest
  * @return DescribePropertySoftwareItemResponse
@@ -29119,7 +29127,7 @@ GetAssetSelectionConfigResponse Client::getAssetSelectionConfig(const GetAssetSe
 }
 
 /**
- * @summary Queries the details of asset fingerprints for startup items, kernel modules, or web servers.
+ * @summary Queries the details of startup items, kernel modules, or websites in Asset Fingerprints.
  *
  * @param request GetAssetsPropertyDetailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -29156,6 +29164,10 @@ GetAssetsPropertyDetailResponse Client::getAssetsPropertyDetailWithOptions(const
     query["Remark"] = request.getRemark();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasSearchCriteriaList()) {
     query["SearchCriteriaList"] = request.getSearchCriteriaList();
   }
@@ -29186,7 +29198,7 @@ GetAssetsPropertyDetailResponse Client::getAssetsPropertyDetailWithOptions(const
 }
 
 /**
- * @summary Queries the details of asset fingerprints for startup items, kernel modules, or web servers.
+ * @summary Queries the details of startup items, kernel modules, or websites in Asset Fingerprints.
  *
  * @param request GetAssetsPropertyDetailRequest
  * @return GetAssetsPropertyDetailResponse
@@ -29197,7 +29209,7 @@ GetAssetsPropertyDetailResponse Client::getAssetsPropertyDetail(const GetAssetsP
 }
 
 /**
- * @summary Queries the aggregated list of Asset Fingerprints for startup items, kernel modules, or websites.
+ * @summary Queries the aggregated list of asset fingerprints for startup items, kernel modules, or websites.
  *
  * @param request GetAssetsPropertyItemRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -29226,6 +29238,10 @@ GetAssetsPropertyItemResponse Client::getAssetsPropertyItemWithOptions(const Get
     query["PageSize"] = request.getPageSize();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasSearchInfo()) {
     query["SearchInfo"] = request.getSearchInfo();
   }
@@ -29252,7 +29268,7 @@ GetAssetsPropertyItemResponse Client::getAssetsPropertyItemWithOptions(const Get
 }
 
 /**
- * @summary Queries the aggregated list of Asset Fingerprints for startup items, kernel modules, or websites.
+ * @summary Queries the aggregated list of asset fingerprints for startup items, kernel modules, or websites.
  *
  * @param request GetAssetsPropertyItemRequest
  * @return GetAssetsPropertyItemResponse

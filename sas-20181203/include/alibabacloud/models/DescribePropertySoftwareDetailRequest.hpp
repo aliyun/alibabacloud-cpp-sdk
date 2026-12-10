@@ -22,6 +22,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(Path, path_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SoftwareVersion, softwareVersion_);
       DARABONBA_PTR_TO_JSON(UseNextToken, useNextToken_);
       DARABONBA_PTR_TO_JSON(Uuid, uuid_);
@@ -36,6 +37,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(Path, path_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SoftwareVersion, softwareVersion_);
       DARABONBA_PTR_FROM_JSON(UseNextToken, useNextToken_);
       DARABONBA_PTR_FROM_JSON(Uuid, uuid_);
@@ -53,8 +55,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
         && this->extend_ == nullptr && this->installTimeEnd_ == nullptr && this->installTimeStart_ == nullptr && this->name_ == nullptr && this->nextToken_ == nullptr
-        && this->pageSize_ == nullptr && this->path_ == nullptr && this->remark_ == nullptr && this->softwareVersion_ == nullptr && this->useNextToken_ == nullptr
-        && this->uuid_ == nullptr; };
+        && this->pageSize_ == nullptr && this->path_ == nullptr && this->remark_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->softwareVersion_ == nullptr
+        && this->useNextToken_ == nullptr && this->uuid_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -118,6 +120,13 @@ namespace Models
     inline DescribePropertySoftwareDetailRequest& setRemark(string remark) { DARABONBA_PTR_SET_VALUE(remark_, remark) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribePropertySoftwareDetailRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // softwareVersion Field Functions 
     bool hasSoftwareVersion() const { return this->softwareVersion_ != nullptr;};
     void deleteSoftwareVersion() { this->softwareVersion_ = nullptr;};
@@ -140,32 +149,35 @@ namespace Models
 
 
   protected:
-    // Set which page of the returned results to start displaying the query results. The default value is **1**, indicating that the display starts from the first page.
+    // The page number of the returned results. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // Whether the software name supports fuzzy search. To enable fuzzy search, set the value of this parameter to 1; other values or an empty value indicate that fuzzy search is not supported.
+    // Specifies whether fuzzy match is supported for the software name. Set the value to 1 to enable fuzzy match. Any other value or an empty value disables fuzzy match.
     shared_ptr<string> extend_ {};
-    // The timestamp when the software update ended. Unit: milliseconds.
+    // The end timestamp of the software update. Unit: milliseconds.
     shared_ptr<int64_t> installTimeEnd_ {};
-    // The timestamp when the software update started. Unit: milliseconds.
+    // The start timestamp of the software update. Unit: milliseconds.
     shared_ptr<int64_t> installTimeStart_ {};
-    // The name of the software to be queried.
+    // The name of the software to query.
     shared_ptr<string> name_ {};
-    // Used to mark the starting position for reading. Leave it blank to start from the beginning.
+    // The token that marks the starting position for the current read operation. An empty value indicates that the read operation starts from the beginning.
     // 
-    // > For the first call, you do not need to fill this in; the response will include the NextToken for the second call, and each subsequent call\"s response will contain the NextToken for the next call.
+    // > You do not need to specify this parameter for the first call. The response will include a NextToken for the second call. Subsequent calls will also return a NextToken for the next call.
     shared_ptr<string> nextToken_ {};
-    // Set the number of software asset fingerprint information items displayed per page during pagination. The default value is **10**, indicating that 10 items of software asset fingerprint information are displayed per page.
+    // The Settings for paging in a paged query. The number of Asset Fingerprints entries for software assets to return on each page. Default value: **10**, which indicates that 10 Asset Fingerprints entries for software assets are returned on each page.
     shared_ptr<int32_t> pageSize_ {};
     // The installation path of the software.
     shared_ptr<string> path_ {};
-    // The name or IP address of the server to be queried.
+    // The name or IP address of the server to query.
     shared_ptr<string> remark_ {};
+    // The ID of the member accounts in the Resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The version information of the software.
     shared_ptr<string> softwareVersion_ {};
-    // Whether to use the NextToken method to pull asset list data. If this parameter is used, TotalCount will no longer be returned. Values:
+    // Specifies whether to use the NextToken method to retrieve the asset list. If this parameter is used, TotalCount is not returned. Valid values:
     // 
-    // - **true**: Use the NextToken method.
-    // - **false**: Do not use the NextToken method.
+    // - **true**: uses the NextToken method.
+    // - **false**: does not use the NextToken method.
     shared_ptr<bool> useNextToken_ {};
     // The UUID of the server.
     shared_ptr<string> uuid_ {};
