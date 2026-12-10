@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AndroidInstanceIdList, androidInstanceIdList_);
       DARABONBA_PTR_TO_JSON(BackupFileName, backupFileName_);
       DARABONBA_PTR_TO_JSON(BackupFilePath, backupFilePath_);
+      DARABONBA_PTR_TO_JSON(BackupType, backupType_);
       DARABONBA_PTR_TO_JSON(Description, description_);
       DARABONBA_PTR_TO_JSON(ExcludeAppList, excludeAppList_);
       DARABONBA_PTR_TO_JSON(UploadEndpoint, uploadEndpoint_);
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(AndroidInstanceIdList, androidInstanceIdList_);
       DARABONBA_PTR_FROM_JSON(BackupFileName, backupFileName_);
       DARABONBA_PTR_FROM_JSON(BackupFilePath, backupFilePath_);
+      DARABONBA_PTR_FROM_JSON(BackupType, backupType_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
       DARABONBA_PTR_FROM_JSON(ExcludeAppList, excludeAppList_);
       DARABONBA_PTR_FROM_JSON(UploadEndpoint, uploadEndpoint_);
@@ -41,7 +43,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->androidInstanceIdList_ == nullptr
-        && this->backupFileName_ == nullptr && this->backupFilePath_ == nullptr && this->description_ == nullptr && this->excludeAppList_ == nullptr && this->uploadEndpoint_ == nullptr; };
+        && this->backupFileName_ == nullptr && this->backupFilePath_ == nullptr && this->backupType_ == nullptr && this->description_ == nullptr && this->excludeAppList_ == nullptr
+        && this->uploadEndpoint_ == nullptr; };
     // androidInstanceIdList Field Functions 
     bool hasAndroidInstanceIdList() const { return this->androidInstanceIdList_ != nullptr;};
     void deleteAndroidInstanceIdList() { this->androidInstanceIdList_ = nullptr;};
@@ -63,6 +66,13 @@ namespace Models
     void deleteBackupFilePath() { this->backupFilePath_ = nullptr;};
     inline string getBackupFilePath() const { DARABONBA_PTR_GET_DEFAULT(backupFilePath_, "") };
     inline BackupAndroidInstanceRequest& setBackupFilePath(string backupFilePath) { DARABONBA_PTR_SET_VALUE(backupFilePath_, backupFilePath) };
+
+
+    // backupType Field Functions 
+    bool hasBackupType() const { return this->backupType_ != nullptr;};
+    void deleteBackupType() { this->backupType_ = nullptr;};
+    inline string getBackupType() const { DARABONBA_PTR_GET_DEFAULT(backupType_, "") };
+    inline BackupAndroidInstanceRequest& setBackupType(string backupType) { DARABONBA_PTR_SET_VALUE(backupType_, backupType) };
 
 
     // description Field Functions 
@@ -99,9 +109,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> backupFilePath_ {};
-    // The description of the full backup.
+    // The full instance backup mode. This parameter is optional and specifies the backup method used for the full instance backup. Different methods have different instance version requirements. PARTIAL_FILE (default): if not specified, the system selects the method based on existing policies. FULL_FILE: full instance backup, which requires an image version later than 26.04 and Android 12, 14, or 17. FILE_SYSTEM: block-level file system image backup, which fully retains file system data to resolve application compatibility issues and requires an image version of 26.09 or later and Android 12 or 14. If the corresponding version requirements are not met, the default method is used. This parameter takes effect only for full instance backups of VM instances.
+    shared_ptr<string> backupType_ {};
+    // The description of the full instance backup.
     shared_ptr<string> description_ {};
-    // The list of application package names to exclude from the full backup. For matched applications, only APK collection is skipped, and user data is backed up as usual. If this parameter is not specified, no applications are excluded.
+    // The list of excluded application package names for full instance backup. Matched applications skip APK collection while user data is backed up as usual. If this parameter is not specified, no applications are excluded.
     shared_ptr<vector<string>> excludeAppList_ {};
     // The backup region.
     // 

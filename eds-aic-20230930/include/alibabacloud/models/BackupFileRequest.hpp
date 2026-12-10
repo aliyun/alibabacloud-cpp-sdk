@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(BackupAll, backupAll_);
       DARABONBA_PTR_TO_JSON(BackupFileName, backupFileName_);
       DARABONBA_PTR_TO_JSON(BackupFilePath, backupFilePath_);
+      DARABONBA_PTR_TO_JSON(BackupType, backupType_);
       DARABONBA_PTR_TO_JSON(CustomScripts, customScripts_);
       DARABONBA_PTR_TO_JSON(Description, description_);
       DARABONBA_PTR_TO_JSON(ExcludeAppList, excludeAppList_);
@@ -32,6 +33,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(BackupAll, backupAll_);
       DARABONBA_PTR_FROM_JSON(BackupFileName, backupFileName_);
       DARABONBA_PTR_FROM_JSON(BackupFilePath, backupFilePath_);
+      DARABONBA_PTR_FROM_JSON(BackupType, backupType_);
       DARABONBA_PTR_FROM_JSON(CustomScripts, customScripts_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
       DARABONBA_PTR_FROM_JSON(ExcludeAppList, excludeAppList_);
@@ -121,20 +123,20 @@ namespace Models
     protected:
       // The name of the user OSS bucket.
       shared_ptr<string> ossBucket_ {};
-      // The internal endpoint of the user OSS, which must end with -internal.aliyuncs.com.
+      // The internal endpoint of the user OSS (must end with -internal.aliyuncs.com).
       shared_ptr<string> ossEndpoint_ {};
-      // The objectKey of the user OSS, which is the path of the script in the bucket.
+      // The objectKey of the user OSS (the path of the script in the bucket).
       shared_ptr<string> ossObjectKey_ {};
-      // The region of the user OSS bucket, which must be the same as the instance region.
+      // The region of the user OSS bucket (must be the same as the instance region).
       shared_ptr<string> ossRegion_ {};
-      // Optional. The list of instance IDs bound to this script, which must be a subset of the current AndroidInstanceIdList. If this parameter is not specified, the script serves as the full fallback script for the current task. The maximum number of instance IDs is 100.
+      // Optional. The list of instance IDs bound to this script, which must be a subset of the current AndroidInstanceIdList. If this parameter is not specified, the script serves as the full fallback script for this task. Maximum 100.
       shared_ptr<vector<string>> testInstanceIds_ {};
     };
 
     virtual bool empty() const override { return this->androidInstanceIdList_ == nullptr
-        && this->backupAll_ == nullptr && this->backupFileName_ == nullptr && this->backupFilePath_ == nullptr && this->customScripts_ == nullptr && this->description_ == nullptr
-        && this->excludeAppList_ == nullptr && this->excludeSourceFilePathList_ == nullptr && this->sourceAppList_ == nullptr && this->sourceFilePathList_ == nullptr && this->uploadEndpoint_ == nullptr
-        && this->uploadType_ == nullptr; };
+        && this->backupAll_ == nullptr && this->backupFileName_ == nullptr && this->backupFilePath_ == nullptr && this->backupType_ == nullptr && this->customScripts_ == nullptr
+        && this->description_ == nullptr && this->excludeAppList_ == nullptr && this->excludeSourceFilePathList_ == nullptr && this->sourceAppList_ == nullptr && this->sourceFilePathList_ == nullptr
+        && this->uploadEndpoint_ == nullptr && this->uploadType_ == nullptr; };
     // androidInstanceIdList Field Functions 
     bool hasAndroidInstanceIdList() const { return this->androidInstanceIdList_ != nullptr;};
     void deleteAndroidInstanceIdList() { this->androidInstanceIdList_ = nullptr;};
@@ -163,6 +165,13 @@ namespace Models
     void deleteBackupFilePath() { this->backupFilePath_ = nullptr;};
     inline string getBackupFilePath() const { DARABONBA_PTR_GET_DEFAULT(backupFilePath_, "") };
     inline BackupFileRequest& setBackupFilePath(string backupFilePath) { DARABONBA_PTR_SET_VALUE(backupFilePath_, backupFilePath) };
+
+
+    // backupType Field Functions 
+    bool hasBackupType() const { return this->backupType_ != nullptr;};
+    void deleteBackupType() { this->backupType_ = nullptr;};
+    inline string getBackupType() const { DARABONBA_PTR_GET_DEFAULT(backupType_, "") };
+    inline BackupFileRequest& setBackupType(string backupType) { DARABONBA_PTR_SET_VALUE(backupType_, backupType) };
 
 
     // customScripts Field Functions 
@@ -236,28 +245,31 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<vector<string>> androidInstanceIdList_ {};
-    // Specifies whether to back up the entire instance.
+    // Specifies whether to perform a full-device backup.
     shared_ptr<bool> backupAll_ {};
     // The name of the backup file.
     shared_ptr<string> backupFileName_ {};
-    // The upload path for the backup file.
+    // The upload address of the backup file.
     // > If you upload the file to an OSS bucket, call the describeBuckets operation to obtain the bucketName, and select ossObjectList to obtain the key. The key is the folder path in the OSS bucket. Concatenate them into `oss://${bucketName}/${key}`.
     // 
     // This parameter is required.
     shared_ptr<string> backupFilePath_ {};
-    // The user-defined backup scripts (optional). If this parameter is not specified, all instances use the built-in scripts of the platform, and the behavior remains exactly the same as before. Each item represents a script. If TestInstanceIds is specified, only the instances in the list use this script, and the list must be a subset of AndroidInstanceIdList. If TestInstanceIds is not specified, the script serves as the full fallback script for this task, and at most one item without TestInstanceIds is allowed per task. The array limit is 11. Contact Wuying technical support to use this field.
+    // The full-device backup link mode (optional). Specifies the backup method used for full-device backup. Different methods have different instance version requirements. PARTIAL_FILE (default): if not specified, the system selects based on the existing policy. FULL_FILE: full-device backup, which requires image version > 26.04 and Android system version 12, 14, or 17. FILE_SYSTEM: block-level file system image backup (fully retains file system data to resolve some app compatibility issues), which requires image version >= 26.09 and Android system version 12 or 14. If the corresponding version requirements are not met, the default method is used. This parameter takes effect only for full-device backup of VM instances.
+    shared_ptr<string> backupType_ {};
+    // The user-defined backup scripts (optional). If this parameter is not specified, all instances use the built-in scripts of the platform, and the behavior remains exactly the same as before. Each item represents a script: if TestInstanceIds is specified, only the instances in the list use this script (which must be a subset of AndroidInstanceIdList); if not specified, the script serves as the full fallback script for this task (a task can have at most one item without TestInstanceIds). The array limit is 11. Contact Wuying technical support to use this field.
     shared_ptr<vector<BackupFileRequest::CustomScripts>> customScripts_ {};
     // The description of the backup file.
     shared_ptr<string> description_ {};
-    // The list of application package names excluded from full-instance backup. For matched applications, only APK collection is skipped, and user data is backed up as usual. If this parameter is not specified, no applications are excluded.
+    // The list of application package names excluded from full-device backup. For matched applications, only APK collection is skipped, and user data is backed up as usual. If this parameter is not specified, no applications are excluded.
     shared_ptr<vector<string>> excludeAppList_ {};
-    // The list of file paths in the Android container to exclude from the backup.
+    // The list of file paths in the Android container to exclude during backup.
     shared_ptr<vector<string>> excludeSourceFilePathList_ {};
     // The list of application package names to back up.
     shared_ptr<vector<string>> sourceAppList_ {};
     // The list of file paths to back up.
     shared_ptr<vector<string>> sourceFilePathList_ {};
-    // The domain name of the backup endpoint.
+    // The domain name of the backup address.
+    // 
     // > If you upload the file to an OSS bucket, call the describeBuckets operation to obtain the bucket. If the cloud phone and the bucket are in the same region, obtain the intranetEndpoint field. If they are in different regions, obtain the extranetEndpoint field.
     shared_ptr<string> uploadEndpoint_ {};
     // The backup type.

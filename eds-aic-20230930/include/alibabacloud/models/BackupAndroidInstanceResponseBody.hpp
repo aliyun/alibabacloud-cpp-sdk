@@ -92,13 +92,13 @@ namespace Models
 
 
     protected:
-      // The cloud phone instance ID.
+      // The instance ID of the cloud phone.
       shared_ptr<string> androidInstanceId_ {};
-      // The backup file ID.
+      // The ID of the backup file.
       shared_ptr<string> backupFileId_ {};
       // The name of the backup file.
       shared_ptr<string> backupFileName_ {};
-      // The task ID.
+      // The ID of the task.
       shared_ptr<string> taskId_ {};
     };
 
@@ -137,11 +137,11 @@ namespace Models
   protected:
     // The number of backed-up instances.
     shared_ptr<int64_t> count_ {};
-    // The returned result object.
+    // The result object.
     shared_ptr<vector<BackupAndroidInstanceResponseBody::Data>> data_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The task ID.
+    // The ID of the task.
     shared_ptr<string> taskId_ {};
   };
 

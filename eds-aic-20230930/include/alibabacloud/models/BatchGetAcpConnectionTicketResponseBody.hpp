@@ -148,7 +148,7 @@ namespace Models
       shared_ptr<int32_t> port_ {};
       // The task ID.
       shared_ptr<string> taskId_ {};
-      // The task status. A value of FINISHED indicates that you can obtain the ticket from the Ticket field. Otherwise, you must use the TaskId to call this operation and query the ticket generation result.
+      // The task status. A value of FINISHED indicates that you can obtain the ticket from the Ticket field. Otherwise, you must call this operation by using the TaskId to query the ticket generation result.
       shared_ptr<string> taskStatus_ {};
       // The ticket used to connect to the user instance.
       shared_ptr<string> ticket_ {};

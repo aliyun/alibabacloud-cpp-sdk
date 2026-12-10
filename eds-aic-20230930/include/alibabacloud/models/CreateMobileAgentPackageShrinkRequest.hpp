@@ -264,29 +264,29 @@ namespace Models
     shared_ptr<string> amount_ {};
     // Specifies whether to enable automatic payment. Valid values:
     // 
-    // - **true**: enables automatic payment. Make sure that your account balance is sufficient.
-    // - **false** (default): generates an order without deducting the fee.
+    // - **true**: Automatic payment is enabled. Make sure that your account balance is sufficient.
+    // - **false** (default): Only an order is generated and no payment is deducted.
     // 
-    // > If your payment method has an insufficient balance, you can set this parameter to false. An unpaid order is generated, and you can log on to the WUYING Cloud Phone console to complete the payment.
+    // > If your payment method has an insufficient balance, you can set this parameter to false. In this case, an unpaid order is generated, and you can log on to the WUYING Cloud Phone console to complete the payment.
     // >
     shared_ptr<bool> autoPay_ {};
     // Specifies whether to enable auto-renewal for the instance. Valid values:
     // 
-    // - **true**: yes.
-    // - **false** (default): no.
+    // - **true**: Yes.
+    // - **false** (default): No.
     shared_ptr<bool> autoRenew_ {};
     // The bandwidth plan ID.
     shared_ptr<string> bandwidthPackageId_ {};
-    // The region where the instance is deployed. Only cn-hangzhou is supported.
+    // The region where the instance resides. Only cn-hangzhou is supported.
     shared_ptr<string> bizRegionId_ {};
     shared_ptr<string> channelCookie_ {};
-    // The order channel type, which is used to identify the actual product purchased in this package. The value is case-sensitive. Valid values: MobileAgent (default, uses the original order pipeline for MobileAgent packages) and CloudPhone (uses the traditional cloud phone instance group order pipeline, where aic-manager completes the order and provisioning). If an empty string or any other value is passed, a parameter error is returned instead of silently falling back to the default value.
+    // The order channel type.
     shared_ptr<string> cloudPhoneType_ {};
-    // The credit amount.
+    // The credit quota.
     shared_ptr<string> creditAmount_ {};
     // The credit limit configuration.
     shared_ptr<string> creditConfig_ {};
-    // The custom display configuration. This parameter is optional. If this parameter is not specified, the existing default display configuration is used. ResolutionWidth and ResolutionHeight must be specified in pairs. If only one of them is specified, InvalidDisplayConfig is returned. Dpi is supported only for the matrix (CPS) form. The instance group (VM) form does not support display density. If Dpi is specified for the VM form, InvalidDpi is returned, and the display density for this form is derived from the resolution.
+    // The custom display configuration. This parameter is optional. If this parameter is not specified, the existing default display configuration is used. ResolutionWidth and ResolutionHeight must be specified in pairs. If only one of them is specified, InvalidDisplayConfig is returned. Dpi is supported only for the matrix (CPS) form. The instance group (VM) form does not support display density. If Dpi is specified for the VM form, InvalidDpi is returned. For the VM form, the display density is derived from the resolution.
     shared_ptr<string> displayConfigShrink_ {};
     // The image ID.
     shared_ptr<string> imageId_ {};
@@ -299,11 +299,11 @@ namespace Models
     shared_ptr<string> paidCallbackUrl_ {};
     // The subscription duration of the resource. The unit is specified by PeriodUnit.
     shared_ptr<int32_t> period_ {};
-    // The unit of the subscription duration. Valid values:
-    // - **Month**: month.
-    // - **Year**: year.
+    // The unit of the subscription duration of the resource. Valid values:
+    // - **Month**: Month.
+    // - **Year**: Year.
     shared_ptr<string> periodUnit_ {};
-    // The ID of the promotion.
+    // The promotion ID.
     shared_ptr<string> promotionId_ {};
     // The tag.
     shared_ptr<vector<CreateMobileAgentPackageShrinkRequest::Tag>> tag_ {};
