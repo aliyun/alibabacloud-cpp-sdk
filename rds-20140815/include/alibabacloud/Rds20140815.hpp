@@ -129,6 +129,67 @@ namespace Rds20140815
       Models::AddTagsToResourceResponse addTagsToResource(const Models::AddTagsToResourceRequest &request);
 
       /**
+       * @summary Aggregates the details of SQL assets.
+       *
+       * @description The time range is a half-open interval with a time zone. GroupBy, Measures, TimeBucket, Filter, and OrderBy use complete JSON values. Do not pass the Field parameter for COUNT. Other functions must be allowed for the current field. The unit of the execution duration field exec_latency_us is microseconds. The result Records are dynamically decoded based on Columns. NextToken maintains a fixed snapshot and cannot be reused across different conditions. NodeId filters data based on the current topology. Watermarks, scan budgets, and response budgets must be interpreted separately.
+       * ### Request example
+       * The following is a sanitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "AggregateAuditLogs",
+       *   "RegionId": "cn-beijing",
+       *   "DBInstanceId": "rm-example",
+       *   "StartTime": "2026-12-01T00:00:00Z",
+       *   "EndTime": "2026-12-01T01:00:00Z",
+       *   "GroupBy": [
+       *     "account"
+       *   ],
+       *   "Measures": [
+       *     {
+       *       "Function": "COUNT",
+       *       "Alias": "execution_count"
+       *     }
+       *   ]
+       * }
+       * ```
+       *
+       * @param tmpReq AggregateAuditLogsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return AggregateAuditLogsResponse
+       */
+      Models::AggregateAuditLogsResponse aggregateAuditLogsWithOptions(const Models::AggregateAuditLogsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Aggregates the details of SQL assets.
+       *
+       * @description The time range is a half-open interval with a time zone. GroupBy, Measures, TimeBucket, Filter, and OrderBy use complete JSON values. Do not pass the Field parameter for COUNT. Other functions must be allowed for the current field. The unit of the execution duration field exec_latency_us is microseconds. The result Records are dynamically decoded based on Columns. NextToken maintains a fixed snapshot and cannot be reused across different conditions. NodeId filters data based on the current topology. Watermarks, scan budgets, and response budgets must be interpreted separately.
+       * ### Request example
+       * The following is a sanitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "AggregateAuditLogs",
+       *   "RegionId": "cn-beijing",
+       *   "DBInstanceId": "rm-example",
+       *   "StartTime": "2026-12-01T00:00:00Z",
+       *   "EndTime": "2026-12-01T01:00:00Z",
+       *   "GroupBy": [
+       *     "account"
+       *   ],
+       *   "Measures": [
+       *     {
+       *       "Function": "COUNT",
+       *       "Alias": "execution_count"
+       *     }
+       *   ]
+       * }
+       * ```
+       *
+       * @param request AggregateAuditLogsRequest
+       * @return AggregateAuditLogsResponse
+       */
+      Models::AggregateAuditLogsResponse aggregateAuditLogs(const Models::AggregateAuditLogsRequest &request);
+
+      /**
        * @summary Allocates a public endpoint for an ApsaraDB RDS instance.
        *
        * @description ### Supported engines
@@ -902,6 +963,53 @@ namespace Rds20140815
        * @return CreateAccountResponse
        */
       Models::CreateAccountResponse createAccount(const Models::CreateAccountRequest &request);
+
+      /**
+       * @summary Creates an export task for SQL asset details.
+       *
+       * @description Creates an asynchronous export task. For network retries of the same logical request, reuse the ClientToken. If parameters are modified, use a new token. After the ExportId is returned, call DescribeAuditLogExport. The PENDING or RUNNING status does not indicate completion. You can download the file only when the status is SUCCESS and a DownloadUrl is provided. Supported formats include CSV, JSONL, and PARQUET. The actual downloaded file is a compressed artifact and must be decompressed and parsed based on the file content. The scan budget differs from the file size. Narrowing the time window on the same day does not guarantee a decrease in the estimated size. A failure does not result in a false success or a partial download.
+       * ### Request example
+       * The following is a sample request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "CreateAuditLogExport",
+       *   "RegionId": "cn-beijing",
+       *   "DBInstanceId": "rm-example",
+       *   "StartTime": "2026-12-01T00:00:00Z",
+       *   "EndTime": "2026-12-01T01:00:00Z",
+       *   "ClientToken": "example-export-request-1",
+       *   "ExportFormat": "CSV"
+       * }
+       * ```
+       *
+       * @param tmpReq CreateAuditLogExportRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateAuditLogExportResponse
+       */
+      Models::CreateAuditLogExportResponse createAuditLogExportWithOptions(const Models::CreateAuditLogExportRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates an export task for SQL asset details.
+       *
+       * @description Creates an asynchronous export task. For network retries of the same logical request, reuse the ClientToken. If parameters are modified, use a new token. After the ExportId is returned, call DescribeAuditLogExport. The PENDING or RUNNING status does not indicate completion. You can download the file only when the status is SUCCESS and a DownloadUrl is provided. Supported formats include CSV, JSONL, and PARQUET. The actual downloaded file is a compressed artifact and must be decompressed and parsed based on the file content. The scan budget differs from the file size. Narrowing the time window on the same day does not guarantee a decrease in the estimated size. A failure does not result in a false success or a partial download.
+       * ### Request example
+       * The following is a sample request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "CreateAuditLogExport",
+       *   "RegionId": "cn-beijing",
+       *   "DBInstanceId": "rm-example",
+       *   "StartTime": "2026-12-01T00:00:00Z",
+       *   "EndTime": "2026-12-01T01:00:00Z",
+       *   "ClientToken": "example-export-request-1",
+       *   "ExportFormat": "CSV"
+       * }
+       * ```
+       *
+       * @param request CreateAuditLogExportRequest
+       * @return CreateAuditLogExportResponse
+       */
+      Models::CreateAuditLogExportResponse createAuditLogExport(const Models::CreateAuditLogExportRequest &request);
 
       /**
        * @summary Creates a backup set for an ApsaraDB RDS instance.
@@ -3029,6 +3137,162 @@ namespace Rds20140815
       Models::DescribeAnalyticdbByPrimaryDBInstanceResponse describeAnalyticdbByPrimaryDBInstance(const Models::DescribeAnalyticdbByPrimaryDBInstanceRequest &request);
 
       /**
+       * @summary Queries the data freshness of SQL assets.
+       *
+       * @description Data freshness indicates the range of data that has been discovered or submitted, which does not prove end-to-end zero loss from the source to the data lake. When CompleteThrough does not cover the end of the request, an empty query cannot be interpreted as an absence of SQL statements in the entire time window. Time is interpreted in the ISO 8601 format with a time zone.
+       * ### Request example
+       * The following is a redacted request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "DescribeAuditDataFreshness",
+       *   "RegionId": "cn-beijing",
+       *   "DBInstanceId": "rm-example"
+       * }
+       * ```
+       *
+       * @param request DescribeAuditDataFreshnessRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeAuditDataFreshnessResponse
+       */
+      Models::DescribeAuditDataFreshnessResponse describeAuditDataFreshnessWithOptions(const Models::DescribeAuditDataFreshnessRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the data freshness of SQL assets.
+       *
+       * @description Data freshness indicates the range of data that has been discovered or submitted, which does not prove end-to-end zero loss from the source to the data lake. When CompleteThrough does not cover the end of the request, an empty query cannot be interpreted as an absence of SQL statements in the entire time window. Time is interpreted in the ISO 8601 format with a time zone.
+       * ### Request example
+       * The following is a redacted request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "DescribeAuditDataFreshness",
+       *   "RegionId": "cn-beijing",
+       *   "DBInstanceId": "rm-example"
+       * }
+       * ```
+       *
+       * @param request DescribeAuditDataFreshnessRequest
+       * @return DescribeAuditDataFreshnessResponse
+       */
+      Models::DescribeAuditDataFreshnessResponse describeAuditDataFreshness(const Models::DescribeAuditDataFreshnessRequest &request);
+
+      /**
+       * @summary Queries the export tasks for SQL asset details.
+       *
+       * @description Query the ExportId returned by the create operation for the same instance. If the status is PENDING or RUNNING, continue limited polling. Use the short-lived DownloadUrl only when the status is SUCCESS. If the status is FAILED or EXPIRED, read the fault or initiate an appropriate request. Refresh the URL before downloading, and do not persist the URL or write it to logs. FileSize represents the size of the downloaded artifact in bytes, not the audit scan volume or billing storage volume.
+       * ### Request example
+       * The following is a redacted request structure, not an actual invoke receipt. Replace the instance ID, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "DescribeAuditLogExport",
+       *   "RegionId": "cn-beijing",
+       *   "DBInstanceId": "rm-example",
+       *   "ExportId": "example"
+       * }
+       * ```
+       *
+       * @param request DescribeAuditLogExportRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeAuditLogExportResponse
+       */
+      Models::DescribeAuditLogExportResponse describeAuditLogExportWithOptions(const Models::DescribeAuditLogExportRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the export tasks for SQL asset details.
+       *
+       * @description Query the ExportId returned by the create operation for the same instance. If the status is PENDING or RUNNING, continue limited polling. Use the short-lived DownloadUrl only when the status is SUCCESS. If the status is FAILED or EXPIRED, read the fault or initiate an appropriate request. Refresh the URL before downloading, and do not persist the URL or write it to logs. FileSize represents the size of the downloaded artifact in bytes, not the audit scan volume or billing storage volume.
+       * ### Request example
+       * The following is a redacted request structure, not an actual invoke receipt. Replace the instance ID, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "DescribeAuditLogExport",
+       *   "RegionId": "cn-beijing",
+       *   "DBInstanceId": "rm-example",
+       *   "ExportId": "example"
+       * }
+       * ```
+       *
+       * @param request DescribeAuditLogExportRequest
+       * @return DescribeAuditLogExportResponse
+       */
+      Models::DescribeAuditLogExportResponse describeAuditLogExport(const Models::DescribeAuditLogExportRequest &request);
+
+      /**
+       * @summary Queries SQL asset fields and capability limits.
+       *
+       * @description Reads the current schema for the same instance and identity before constructing a query. The readability of a field does not imply that it can be filtered, sorted, grouped, or aggregated. Refer to the specific capabilities of each column and the Max* limits. Re-read the schema when the version changes instead of fixing an old schemaVersion. NodeId applies only to QueryAuditLogs and AggregateAuditLogs, attributing based on the current node topology without tracing historical ownership.
+       * ### Request example
+       * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "DescribeAuditLogSchema",
+       *   "RegionId": "cn-beijing",
+       *   "DBInstanceId": "rm-example"
+       * }
+       * ```
+       *
+       * @param request DescribeAuditLogSchemaRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeAuditLogSchemaResponse
+       */
+      Models::DescribeAuditLogSchemaResponse describeAuditLogSchemaWithOptions(const Models::DescribeAuditLogSchemaRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries SQL asset fields and capability limits.
+       *
+       * @description Reads the current schema for the same instance and identity before constructing a query. The readability of a field does not imply that it can be filtered, sorted, grouped, or aggregated. Refer to the specific capabilities of each column and the Max* limits. Re-read the schema when the version changes instead of fixing an old schemaVersion. NodeId applies only to QueryAuditLogs and AggregateAuditLogs, attributing based on the current node topology without tracing historical ownership.
+       * ### Request example
+       * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "DescribeAuditLogSchema",
+       *   "RegionId": "cn-beijing",
+       *   "DBInstanceId": "rm-example"
+       * }
+       * ```
+       *
+       * @param request DescribeAuditLogSchemaRequest
+       * @return DescribeAuditLogSchemaResponse
+       */
+      Models::DescribeAuditLogSchemaResponse describeAuditLogSchema(const Models::DescribeAuditLogSchemaRequest &request);
+
+      /**
+       * @summary Queries the storage usage of SQL assets.
+       *
+       * @description The effective region is determined by the host of the region-specific RDS endpoint. A RegionId parameter with the same name in the query cannot override the host. The SDK must select the endpoint that corresponds to the region of the instance. This operation reads the most recent fully sealed sample and does not trigger a new scan. When the status is PENDING, the capacity and time are unknown and must not be displayed as 0. When the status is STALE, the old value is retained and marked as delayed. StorageBytes and BillableStorageBytes are measured in bytes. Time fields are measured in UNIX seconds. When Billable is false, the billable usage can be an actual 0. The usage is not the billing amount.
+       * ### Request example
+       * The following is a desensitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "DescribeAuditStorageUsage",
+       *   "DBInstanceId": "rm-example"
+       * }
+       * ```
+       *
+       * @param request DescribeAuditStorageUsageRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeAuditStorageUsageResponse
+       */
+      Models::DescribeAuditStorageUsageResponse describeAuditStorageUsageWithOptions(const Models::DescribeAuditStorageUsageRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the storage usage of SQL assets.
+       *
+       * @description The effective region is determined by the host of the region-specific RDS endpoint. A RegionId parameter with the same name in the query cannot override the host. The SDK must select the endpoint that corresponds to the region of the instance. This operation reads the most recent fully sealed sample and does not trigger a new scan. When the status is PENDING, the capacity and time are unknown and must not be displayed as 0. When the status is STALE, the old value is retained and marked as delayed. StorageBytes and BillableStorageBytes are measured in bytes. Time fields are measured in UNIX seconds. When Billable is false, the billable usage can be an actual 0. The usage is not the billing amount.
+       * ### Request example
+       * The following is a desensitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "DescribeAuditStorageUsage",
+       *   "DBInstanceId": "rm-example"
+       * }
+       * ```
+       *
+       * @param request DescribeAuditStorageUsageRequest
+       * @return DescribeAuditStorageUsageResponse
+       */
+      Models::DescribeAuditStorageUsageResponse describeAuditStorageUsage(const Models::DescribeAuditStorageUsageRequest &request);
+
+      /**
        * @summary Queries the available specifications and storage space of an ApsaraDB RDS instance.
        *
        * @description ### Applicable engines
@@ -5126,6 +5390,41 @@ namespace Rds20140815
       Models::DescribeInstanceLinkedWhitelistTemplateResponse describeInstanceLinkedWhitelistTemplate(const Models::DescribeInstanceLinkedWhitelistTemplateRequest &request);
 
       /**
+       * @summary Queries the SQL asset configurations of instances.
+       *
+       * @description If DBInstanceNames is not specified, the discovery mode for the account and region is used. By default, ACTIVE instances are filtered, and pagination is based on MaxResults and NextToken. In the specified instance mode, up to 100 instances can be queried at a time. PageCount and status counts reflect the results of the current page or the current specified set. The discovery mode does not provide the account-wide TotalCount. Pagination is a dynamic list and does not guarantee a point-in-time snapshot. Changing the query conditions clears the cursor. The ErrorCode for each item must not be ignored.
+       * ### Request example
+       * The following is a desensitized request structure, not an actual call response. Replace the instance ID, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "DescribeIntelligentAuditConfigs"
+       * }
+       * ```
+       *
+       * @param request DescribeIntelligentAuditConfigsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeIntelligentAuditConfigsResponse
+       */
+      Models::DescribeIntelligentAuditConfigsResponse describeIntelligentAuditConfigsWithOptions(const Models::DescribeIntelligentAuditConfigsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the SQL asset configurations of instances.
+       *
+       * @description If DBInstanceNames is not specified, the discovery mode for the account and region is used. By default, ACTIVE instances are filtered, and pagination is based on MaxResults and NextToken. In the specified instance mode, up to 100 instances can be queried at a time. PageCount and status counts reflect the results of the current page or the current specified set. The discovery mode does not provide the account-wide TotalCount. Pagination is a dynamic list and does not guarantee a point-in-time snapshot. Changing the query conditions clears the cursor. The ErrorCode for each item must not be ignored.
+       * ### Request example
+       * The following is a desensitized request structure, not an actual call response. Replace the instance ID, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "DescribeIntelligentAuditConfigs"
+       * }
+       * ```
+       *
+       * @param request DescribeIntelligentAuditConfigsRequest
+       * @return DescribeIntelligentAuditConfigsResponse
+       */
+      Models::DescribeIntelligentAuditConfigsResponse describeIntelligentAuditConfigs(const Models::DescribeIntelligentAuditConfigsRequest &request);
+
+      /**
        * @summary Queries whether a specified Key Management Service (KMS) resource is associated with an ApsaraDB RDS instance.
        *
        * @description ### Supported engines
@@ -6387,6 +6686,86 @@ namespace Rds20140815
       Models::DescribeResourceUsageResponse describeResourceUsage(const Models::DescribeResourceUsageRequest &request);
 
       /**
+       * @summary Queries the details of an SQL asset template.
+       *
+       * @description Obtain the complete TemplateId from the current instance list. IncludeSQL and IncludeAnomalyEvidence default to false. Request sensitive information only on demand. The 7-day metrics and fact coverage are explained separately. Legacy cumulative, 30-day, and percentile fields may not be returned, and missing values are not padded with zeros. ProfileStatus and ProfileTaskId are used to read back profiling tasks. A profile is not an execution plan or verified business semantics. Dynamic profile container members may be returned as JSON strings.
+       * ### Request example
+       * The following is a desensitized request shape, not an actual call receipt. Replace the instance, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "DescribeSQLCatalogTemplate",
+       *   "RegionId": "cn-beijing",
+       *   "DBInstanceId": "rm-example",
+       *   "TemplateId": "t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+       * }
+       * ```
+       *
+       * @param request DescribeSQLCatalogTemplateRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeSQLCatalogTemplateResponse
+       */
+      Models::DescribeSQLCatalogTemplateResponse describeSQLCatalogTemplateWithOptions(const Models::DescribeSQLCatalogTemplateRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the details of an SQL asset template.
+       *
+       * @description Obtain the complete TemplateId from the current instance list. IncludeSQL and IncludeAnomalyEvidence default to false. Request sensitive information only on demand. The 7-day metrics and fact coverage are explained separately. Legacy cumulative, 30-day, and percentile fields may not be returned, and missing values are not padded with zeros. ProfileStatus and ProfileTaskId are used to read back profiling tasks. A profile is not an execution plan or verified business semantics. Dynamic profile container members may be returned as JSON strings.
+       * ### Request example
+       * The following is a desensitized request shape, not an actual call receipt. Replace the instance, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "DescribeSQLCatalogTemplate",
+       *   "RegionId": "cn-beijing",
+       *   "DBInstanceId": "rm-example",
+       *   "TemplateId": "t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+       * }
+       * ```
+       *
+       * @param request DescribeSQLCatalogTemplateRequest
+       * @return DescribeSQLCatalogTemplateResponse
+       */
+      Models::DescribeSQLCatalogTemplateResponse describeSQLCatalogTemplate(const Models::DescribeSQLCatalogTemplateRequest &request);
+
+      /**
+       * @summary Queries SQL asset templates.
+       *
+       * @description In normal mode, this operation returns catalog facts for the current 7 calendar days, with a default page size of 100 and a maximum of 500. The results are interpreted based on generation and watermark. If the NextToken becomes invalid, the query restarts from the first page. When WindowAnalysis is set to true, a specified positive time window of up to 7 days is used, MaxResults ranges from 1 to 10, and NextToken, SQLType, SortOrder, and TableKeyword are prohibited. The WindowMetrics in this mode differ from the 7-day fields. Window trends select a fixed top 5 with up to 1,000 data points. In normal mode, trends are based on existing calendar day facts, and uncovered periods cannot be padded with zeros. The SQL text is not returned by default. For details, call DescribeSQLCatalogTemplate as needed.
+       * ### Request example
+       * The following is a desensitized request shape, not an actual call receipt. Replace the instance ID, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "DescribeSQLCatalogTemplates",
+       *   "RegionId": "cn-beijing",
+       *   "DBInstanceId": "rm-example"
+       * }
+       * ```
+       *
+       * @param request DescribeSQLCatalogTemplatesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeSQLCatalogTemplatesResponse
+       */
+      Models::DescribeSQLCatalogTemplatesResponse describeSQLCatalogTemplatesWithOptions(const Models::DescribeSQLCatalogTemplatesRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries SQL asset templates.
+       *
+       * @description In normal mode, this operation returns catalog facts for the current 7 calendar days, with a default page size of 100 and a maximum of 500. The results are interpreted based on generation and watermark. If the NextToken becomes invalid, the query restarts from the first page. When WindowAnalysis is set to true, a specified positive time window of up to 7 days is used, MaxResults ranges from 1 to 10, and NextToken, SQLType, SortOrder, and TableKeyword are prohibited. The WindowMetrics in this mode differ from the 7-day fields. Window trends select a fixed top 5 with up to 1,000 data points. In normal mode, trends are based on existing calendar day facts, and uncovered periods cannot be padded with zeros. The SQL text is not returned by default. For details, call DescribeSQLCatalogTemplate as needed.
+       * ### Request example
+       * The following is a desensitized request shape, not an actual call receipt. Replace the instance ID, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "DescribeSQLCatalogTemplates",
+       *   "RegionId": "cn-beijing",
+       *   "DBInstanceId": "rm-example"
+       * }
+       * ```
+       *
+       * @param request DescribeSQLCatalogTemplatesRequest
+       * @return DescribeSQLCatalogTemplatesResponse
+       */
+      Models::DescribeSQLCatalogTemplatesResponse describeSQLCatalogTemplates(const Models::DescribeSQLCatalogTemplatesRequest &request);
+
+      /**
        * @summary Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This operation is deprecated. You can still call it, but it is no longer maintained.
        *
        * @description This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation instead.
@@ -7086,6 +7465,51 @@ namespace Rds20140815
        * @return EvaluateLocalExtendDiskResponse
        */
       Models::EvaluateLocalExtendDiskResponse evaluateLocalExtendDisk(const Models::EvaluateLocalExtendDiskRequest &request);
+
+      /**
+       * @summary Generates SQL asset template profiles.
+       *
+       * @description Submit 1 to 100 templates of the current instance at a time. If Force is set to false and a profile already exists, the system directly returns READY. Otherwise, an asynchronous task is created. Read the Status and TaskId of each item in Tasks[], and then call DescribeSQLCatalogTemplate to retrieve ProfileStatus, ProfileTaskId, and ProfileVersion. The TaskId of a profile task cannot be used in DescribeTaskInfo. If a task fails or the response is uncertain, check the details first instead of blindly creating a new task. AI profiles serve as analytical materials and do not indicate that the SQL statements have been optimized or that changes can be directly applied.
+       * ### Request example
+       * The following is a redacted request structure, not an actual API response. Replace the instance ID, template IDs, and time window.
+       * ```json
+       * {
+       *   "Action": "GenerateSQLCatalogProfiles",
+       *   "RegionId": "cn-beijing",
+       *   "DBInstanceId": "rm-example",
+       *   "TemplateIds": [
+       *     "t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+       *   ]
+       * }
+       * ```
+       *
+       * @param tmpReq GenerateSQLCatalogProfilesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GenerateSQLCatalogProfilesResponse
+       */
+      Models::GenerateSQLCatalogProfilesResponse generateSQLCatalogProfilesWithOptions(const Models::GenerateSQLCatalogProfilesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Generates SQL asset template profiles.
+       *
+       * @description Submit 1 to 100 templates of the current instance at a time. If Force is set to false and a profile already exists, the system directly returns READY. Otherwise, an asynchronous task is created. Read the Status and TaskId of each item in Tasks[], and then call DescribeSQLCatalogTemplate to retrieve ProfileStatus, ProfileTaskId, and ProfileVersion. The TaskId of a profile task cannot be used in DescribeTaskInfo. If a task fails or the response is uncertain, check the details first instead of blindly creating a new task. AI profiles serve as analytical materials and do not indicate that the SQL statements have been optimized or that changes can be directly applied.
+       * ### Request example
+       * The following is a redacted request structure, not an actual API response. Replace the instance ID, template IDs, and time window.
+       * ```json
+       * {
+       *   "Action": "GenerateSQLCatalogProfiles",
+       *   "RegionId": "cn-beijing",
+       *   "DBInstanceId": "rm-example",
+       *   "TemplateIds": [
+       *     "t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+       *   ]
+       * }
+       * ```
+       *
+       * @param request GenerateSQLCatalogProfilesRequest
+       * @return GenerateSQLCatalogProfilesResponse
+       */
+      Models::GenerateSQLCatalogProfilesResponse generateSQLCatalogProfiles(const Models::GenerateSQLCatalogProfilesRequest &request);
 
       /**
        * @summary Queries the topology of an ApsaraDB RDS instance.
@@ -9208,6 +9632,45 @@ namespace Rds20140815
       Models::ModifyInstanceCrossBackupPolicyResponse modifyInstanceCrossBackupPolicy(const Models::ModifyInstanceCrossBackupPolicyRequest &request);
 
       /**
+       * @summary Modifies the SQL asset configuration of an instance.
+       *
+       * @description Changes to the switch and retention period are asynchronous operations. Returning a TaskId or PENDING status only indicates that the request is accepted. Use the existing DescribeTaskInfo operation to poll the task status, and then call DescribeIntelligentAuditConfigs to read the configuration. If the retention period is omitted, the current value is retained. The default value for the first time is 7 days. Data disposal after disabling is subject to the actual product policies, and immediate deletion of all data is not guaranteed. Before use, confirm the billing method for SQL assets. Capacity usage is not the billed amount.
+       * ### Request example
+       * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "ModifyIntelligentAudit",
+       *   "DBInstanceName": "rm-example",
+       *   "AuditSwitch": "enable"
+       * }
+       * ```
+       *
+       * @param request ModifyIntelligentAuditRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ModifyIntelligentAuditResponse
+       */
+      Models::ModifyIntelligentAuditResponse modifyIntelligentAuditWithOptions(const Models::ModifyIntelligentAuditRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Modifies the SQL asset configuration of an instance.
+       *
+       * @description Changes to the switch and retention period are asynchronous operations. Returning a TaskId or PENDING status only indicates that the request is accepted. Use the existing DescribeTaskInfo operation to poll the task status, and then call DescribeIntelligentAuditConfigs to read the configuration. If the retention period is omitted, the current value is retained. The default value for the first time is 7 days. Data disposal after disabling is subject to the actual product policies, and immediate deletion of all data is not guaranteed. Before use, confirm the billing method for SQL assets. Capacity usage is not the billed amount.
+       * ### Request example
+       * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "ModifyIntelligentAudit",
+       *   "DBInstanceName": "rm-example",
+       *   "AuditSwitch": "enable"
+       * }
+       * ```
+       *
+       * @param request ModifyIntelligentAuditRequest
+       * @return ModifyIntelligentAuditResponse
+       */
+      Models::ModifyIntelligentAuditResponse modifyIntelligentAudit(const Models::ModifyIntelligentAuditRequest &request);
+
+      /**
        * @summary Modifies the encryption or masking rules for a specified instance.
        *
        * @description ## Request description
@@ -9770,6 +10233,53 @@ namespace Rds20140815
       Models::ModifyResourceGroupResponse modifyResourceGroup(const Models::ModifyResourceGroupRequest &request);
 
       /**
+       * @summary Modifies the profile and tags of an SQL asset template.
+       *
+       * @description You must specify TemplateId, ManualProfile, Tags, and ExpectedProfileVersion. Set ManualProfile to {} to clear the manual profile, and set Tags to [] to clear tags. You can specify up to 20 tags. Each tag must be 1 to 64 UTF-8 bytes in length. The manual profile can be up to 16,384 UTF-8 bytes in length. Use the most recently read non-negative version. If a conflict occurs, read the details first. A READY status indicates that the task is complete, whereas PROCESSING indicates that you must read the result back. Do not consider the modification complete simply because a TaskId is returned. Do not blindly overwrite modifications made by others with a new version.
+       * ### Request example
+       * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "ModifySQLCatalogProfile",
+       *   "RegionId": "cn-beijing",
+       *   "DBInstanceId": "rm-example",
+       *   "TemplateId": "t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       *   "ManualProfile": {},
+       *   "Tags": [],
+       *   "ExpectedProfileVersion": 1
+       * }
+       * ```
+       *
+       * @param tmpReq ModifySQLCatalogProfileRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ModifySQLCatalogProfileResponse
+       */
+      Models::ModifySQLCatalogProfileResponse modifySQLCatalogProfileWithOptions(const Models::ModifySQLCatalogProfileRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Modifies the profile and tags of an SQL asset template.
+       *
+       * @description You must specify TemplateId, ManualProfile, Tags, and ExpectedProfileVersion. Set ManualProfile to {} to clear the manual profile, and set Tags to [] to clear tags. You can specify up to 20 tags. Each tag must be 1 to 64 UTF-8 bytes in length. The manual profile can be up to 16,384 UTF-8 bytes in length. Use the most recently read non-negative version. If a conflict occurs, read the details first. A READY status indicates that the task is complete, whereas PROCESSING indicates that you must read the result back. Do not consider the modification complete simply because a TaskId is returned. Do not blindly overwrite modifications made by others with a new version.
+       * ### Request example
+       * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "ModifySQLCatalogProfile",
+       *   "RegionId": "cn-beijing",
+       *   "DBInstanceId": "rm-example",
+       *   "TemplateId": "t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       *   "ManualProfile": {},
+       *   "Tags": [],
+       *   "ExpectedProfileVersion": 1
+       * }
+       * ```
+       *
+       * @param request ModifySQLCatalogProfileRequest
+       * @return ModifySQLCatalogProfileResponse
+       */
+      Models::ModifySQLCatalogProfileResponse modifySQLCatalogProfile(const Models::ModifySQLCatalogProfileRequest &request);
+
+      /**
        * @summary Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated and no longer maintained, but can still be called.
        *
        * @description This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [ModifySqlLogConfig](https://help.aliyun.com/document_detail/2778835.html) operation instead.
@@ -10015,6 +10525,49 @@ namespace Rds20140815
        * @return PurgeDBInstanceLogResponse
        */
       Models::PurgeDBInstanceLogResponse purgeDBInstanceLog(const Models::PurgeDBInstanceLogRequest &request);
+
+      /**
+       * @summary Queries the details of SQL assets.
+       *
+       * @description The time window is [StartTime, EndTime) with a time zone, and the end time is exclusive. Fields, Filter, and OrderBy are serialized as complete JSON values. Filter supports single conditions or one-level logical scalar sub-conditions, but does not support arbitrary recursive expressions. Records are dynamic objects whose types are interpreted by Columns. NextToken is bound to a fixed snapshot and the original conditions, and pagination only changes the token. NodeId is the current customer-facing RN node of the MySQL cluster, and historical ownership is not traced. The scan budget is independent of the result size; MaxResults or LIMIT does not indicate a small scan size.
+       * ### Request example
+       * The following is a redacted request structure, not an actual call response. Replace the instance ID, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "QueryAuditLogs",
+       *   "RegionId": "cn-beijing",
+       *   "DBInstanceId": "rm-example",
+       *   "StartTime": "2026-12-01T00:00:00Z",
+       *   "EndTime": "2026-12-01T01:00:00Z"
+       * }
+       * ```
+       *
+       * @param tmpReq QueryAuditLogsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return QueryAuditLogsResponse
+       */
+      Models::QueryAuditLogsResponse queryAuditLogsWithOptions(const Models::QueryAuditLogsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the details of SQL assets.
+       *
+       * @description The time window is [StartTime, EndTime) with a time zone, and the end time is exclusive. Fields, Filter, and OrderBy are serialized as complete JSON values. Filter supports single conditions or one-level logical scalar sub-conditions, but does not support arbitrary recursive expressions. Records are dynamic objects whose types are interpreted by Columns. NextToken is bound to a fixed snapshot and the original conditions, and pagination only changes the token. NodeId is the current customer-facing RN node of the MySQL cluster, and historical ownership is not traced. The scan budget is independent of the result size; MaxResults or LIMIT does not indicate a small scan size.
+       * ### Request example
+       * The following is a redacted request structure, not an actual call response. Replace the instance ID, template ID, and time window.
+       * ```json
+       * {
+       *   "Action": "QueryAuditLogs",
+       *   "RegionId": "cn-beijing",
+       *   "DBInstanceId": "rm-example",
+       *   "StartTime": "2026-12-01T00:00:00Z",
+       *   "EndTime": "2026-12-01T01:00:00Z"
+       * }
+       * ```
+       *
+       * @param request QueryAuditLogsRequest
+       * @return QueryAuditLogsResponse
+       */
+      Models::QueryAuditLogsResponse queryAuditLogs(const Models::QueryAuditLogsRequest &request);
 
       /**
        * @summary Queries notifications for ApsaraDB RDS.
