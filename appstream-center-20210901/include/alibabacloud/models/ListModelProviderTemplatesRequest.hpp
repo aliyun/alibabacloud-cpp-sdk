@@ -22,6 +22,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(ProviderName, providerName_);
       DARABONBA_PTR_TO_JSON(ProviderTemplateIds, providerTemplateIds_);
+      DARABONBA_PTR_TO_JSON(ProviderTypes, providerTypes_);
     };
     friend void from_json(const Darabonba::Json& j, ListModelProviderTemplatesRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AgentPlatform, agentPlatform_);
@@ -32,6 +33,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(ProviderName, providerName_);
       DARABONBA_PTR_FROM_JSON(ProviderTemplateIds, providerTemplateIds_);
+      DARABONBA_PTR_FROM_JSON(ProviderTypes, providerTypes_);
     };
     ListModelProviderTemplatesRequest() = default ;
     ListModelProviderTemplatesRequest(const ListModelProviderTemplatesRequest &) = default ;
@@ -46,7 +48,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->agentPlatform_ == nullptr
         && this->agentProvider_ == nullptr && this->bizType_ == nullptr && this->modelTemplateId_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr
-        && this->providerName_ == nullptr && this->providerTemplateIds_ == nullptr; };
+        && this->providerName_ == nullptr && this->providerTemplateIds_ == nullptr && this->providerTypes_ == nullptr; };
     // agentPlatform Field Functions 
     bool hasAgentPlatform() const { return this->agentPlatform_ != nullptr;};
     void deleteAgentPlatform() { this->agentPlatform_ = nullptr;};
@@ -105,6 +107,15 @@ namespace Models
     inline ListModelProviderTemplatesRequest& setProviderTemplateIds(vector<string> && providerTemplateIds) { DARABONBA_PTR_SET_RVALUE(providerTemplateIds_, providerTemplateIds) };
 
 
+    // providerTypes Field Functions 
+    bool hasProviderTypes() const { return this->providerTypes_ != nullptr;};
+    void deleteProviderTypes() { this->providerTypes_ = nullptr;};
+    inline const vector<string> & getProviderTypes() const { DARABONBA_PTR_GET_CONST(providerTypes_, vector<string>) };
+    inline vector<string> getProviderTypes() { DARABONBA_PTR_GET(providerTypes_, vector<string>) };
+    inline ListModelProviderTemplatesRequest& setProviderTypes(const vector<string> & providerTypes) { DARABONBA_PTR_SET_VALUE(providerTypes_, providerTypes) };
+    inline ListModelProviderTemplatesRequest& setProviderTypes(vector<string> && providerTypes) { DARABONBA_PTR_SET_RVALUE(providerTypes_, providerTypes) };
+
+
   protected:
     // The Agent platform.
     shared_ptr<string> agentPlatform_ {};
@@ -112,20 +123,22 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> agentProvider_ {};
-    // The business type. Not all business types are supported. Only specific BizType values are supported. Refer to the valid values for the supported scope.
+    // The business type. Not all business types are supported. Only specific BizType values are supported. Refer to the valid values for details.
     // 
     // This parameter is required.
     shared_ptr<int32_t> bizType_ {};
-    // The model group ID.
+    // The filter for the model group ID.
     shared_ptr<string> modelTemplateId_ {};
-    // The page number. The value starts from 1. Entering 0 or 1 returns the same result.
+    // The page number. Pages start from 1. Entering 0 or 1 returns the same result.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The model provider name.
+    // The filter for the model provider name.
     shared_ptr<string> providerName_ {};
-    // The model provider template IDs.
+    // The filter for the model provider template IDs.
     shared_ptr<vector<string>> providerTemplateIds_ {};
+    // Filters by provider type. Valid values: WuyingPlan, WuyingCredit, Managed, Custom, WuyingPreset, and WuyingRouting. The results match any of the selected types. If this parameter is not specified or is an empty array, no filtering by type is applied. If only WuyingPlan is selected and no filtering by model group or configuration ID is applied, only the latest matching configuration is displayed, and TotalCount is 0 or 1.
+    shared_ptr<vector<string>> providerTypes_ {};
   };
 
   } // namespace Models

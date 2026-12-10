@@ -117,11 +117,11 @@ namespace Models
 
 
   protected:
-    // The ID of the delivery group. Queries the command execution results under this delivery group. This parameter must be specified when AppInstanceGroupIds is not specified. If both are specified, AppInstanceGroupIds takes precedence and this parameter does not take effect.
+    // The app instance group ID used to query the command execution results under the group. You must specify this parameter when AppInstanceGroupIds is not specified. If both are specified, AppInstanceGroupIds takes precedence and this parameter does not take effect.
     shared_ptr<string> appInstanceGroupId_ {};
-    // The list of delivery group IDs. A maximum of 200 IDs can be specified, and all delivery groups must be in the same region. When specified, it takes precedence over AppInstanceGroupId and queries the command execution results of all persistent sessions under these delivery groups. The list cannot contain null values.
+    // The list of app instance group IDs. A maximum of 200 IDs can be specified, and all app instance groups must reside in the same region. If specified, this parameter takes precedence over AppInstanceGroupId and is used to query the command execution results of all persistent sessions under these app instance groups. The list cannot contain null values.
     shared_ptr<vector<string>> appInstanceGroupIds_ {};
-    // The list of persistent session IDs. A maximum of 100 IDs can be specified. It is used to query only the command execution results of the specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions belonging to these delivery groups are retained. If no matching persistent sessions are found, an empty list is returned.
+    // The list of persistent session IDs. A maximum of 100 IDs can be specified to query the command execution results of only the specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions belonging to these app instance groups are retained. If no matching persistent sessions are found, an empty list is returned.
     shared_ptr<vector<string>> appInstancePersistentIds_ {};
     // The command execution ID, which is the InvocationId returned when you call RunAppInstanceCommand to deliver a command.
     // 
@@ -131,11 +131,11 @@ namespace Models
     shared_ptr<int32_t> maxResults_ {};
     // This parameter does not take effect in the current version and does not affect the query results if passed. Use PageNumber and PageSize for pagination.
     shared_ptr<string> nextToken_ {};
-    // The page number of the query results to display. It is used together with PageSize for paging in a paged query. If not specified, the default value is 0, which indicates the first page.
+    // The page number of the query results to return. This parameter is used together with PageSize for a paged query. If this parameter is not passed, the default value is 0, which indicates the first page of the paging results.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of query results per page. Default value: 200.
+    // The number of entries to return on each page. Default value: 200.
     shared_ptr<int32_t> pageSize_ {};
-    // The product type. Currently, only WuyingServer is supported. If you specify other values, a parameter error is returned.
+    // The product type. Currently, only WuyingServer is supported. If you pass other values, a parameter error is returned.
     // 
     // This parameter is required.
     shared_ptr<string> productType_ {};

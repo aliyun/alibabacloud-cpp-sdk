@@ -1036,7 +1036,7 @@ namespace Models
       shared_ptr<string> chargeResourceMode_ {};
       // The billing method.
       shared_ptr<string> chargeType_ {};
-      // The expiration time of the app instance group. The time is displayed in the ISO 8601 date and time format, including milliseconds and time zone offset. Format template: yyyy-MM-dd\\"T\\"HH:mm:ss.SSSXXX.
+      // The expiration time of the app instance group. The time is displayed in the ISO 8601 date and time format, including milliseconds and time zone offset. Format template: yyyy-MM-dd\"T\"HH:mm:ss.SSSXXX.
       shared_ptr<string> expiredTime_ {};
       // The creation time.
       shared_ptr<string> gmtCreate_ {};
@@ -1072,7 +1072,7 @@ namespace Models
       shared_ptr<int32_t> scalingStep_ {};
       // The upper limit threshold for session usage (%). When the session usage exceeds this threshold, automatic scale-out is triggered. Session usage is calculated as: Session usage = Number of active sessions / Total number of sessions × 100%. Valid values: 0 to 99.
       shared_ptr<string> scalingUsageThreshold_ {};
-      // The session disconnection retention period, in minutes. After an end user\\"s session is disconnected, the session is retained for the specified period before being logged off. To retain the session indefinitely, set this parameter to `-1`. Valid values: -1 and 3 to 300. Default value: `15`.
+      // The session disconnection retention period, in minutes. After an end user\"s session is disconnected, the session is retained for the specified period before being logged off. To retain the session indefinitely, set this parameter to `-1`. Valid values: -1 and 3 to 300. Default value: `15`.
       shared_ptr<string> sessionTimeout_ {};
       // Specifies whether to skip user authorization verification.
       shared_ptr<bool> skipUserAuthCheck_ {};

@@ -66,15 +66,15 @@ namespace Models
 
 
   protected:
-    // The application image ID. You can obtain this value from the Image Management page in the WUYING Cloud Application console.
+    // The ID of the application image. You can obtain the ID from the Image Management page in the Wuying Cloud App console.
     // 
     // This parameter is required.
     shared_ptr<string> appCenterImageId_ {};
-    // The delivery group ID.
+    // The ID of the app instance group.
     // 
     // This parameter is required.
     shared_ptr<string> appInstanceGroupId_ {};
-    // The region ID of the delivery group. For more information about supported regions, see [Limits](https://help.aliyun.com/document_detail/426036.html).
+    // The region ID of the app instance group. For more information about supported regions, see [Limits](https://help.aliyun.com/document_detail/426036.html).
     // 
     // This parameter is required.
     shared_ptr<string> bizRegionId_ {};

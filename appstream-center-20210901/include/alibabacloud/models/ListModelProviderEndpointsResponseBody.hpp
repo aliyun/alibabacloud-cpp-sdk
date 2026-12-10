@@ -137,11 +137,11 @@ namespace Models
         shared_ptr<string> apiType_ {};
         // The base URL of the API, such as https://coding.dashscope.aliyuncs.com/v1.
         shared_ptr<string> baseUrl_ {};
-        // The description of the endpoint, such as Coding Plan - OpenAI-compatible protocol.
+        // The description of the endpoint, such as Coding Plan - OpenAI compatible protocol.
         shared_ptr<string> description_ {};
         // The identifier name of the endpoint, such as coding-openai or cn-beijing.
         shared_ptr<string> name_ {};
-        // The provider URL.
+        // The URL of the provider.
         shared_ptr<string> providerUrl_ {};
         // The list of tags used for classification and filtering, such as coding-plan, on-demand, or cn-beijing.
         shared_ptr<vector<string>> tags_ {};
@@ -182,11 +182,11 @@ namespace Models
     protected:
       // The description of the provider, such as Alibaba Cloud Model Studio.
       shared_ptr<string> description_ {};
-      // The list of all endpoints under this provider.
+      // The list of all endpoints under the provider.
       shared_ptr<vector<Data::Endpoints>> endpoints_ {};
       // The name of the provider, such as bailian or moonshot.
       shared_ptr<string> providerName_ {};
-      // The URL of the provider\\"s official website, which directs users to obtain an API key.
+      // The URL of the provider\"s official website, used to prompt users to obtain an API key.
       shared_ptr<string> providerUrl_ {};
     };
 
@@ -211,7 +211,7 @@ namespace Models
   protected:
     // The data object.
     shared_ptr<vector<ListModelProviderEndpointsResponseBody::Data>> data_ {};
-    // The unique ID of the request.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

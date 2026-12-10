@@ -121,15 +121,15 @@ namespace Models
 
 
   protected:
-    // The response code. A value of 200 indicates success. If the call fails, the corresponding error code is returned.
+    // The return code of the API. A value of 200 indicates success. If the call fails, the corresponding error code is returned.
     shared_ptr<string> code_ {};
-    // The image identifiers returned for the import request.
+    // The image identifier returned by the import request.
     shared_ptr<ImportImageResponseBody::Data> data_ {};
     // The processing message returned by the API.
     shared_ptr<string> message_ {};
     // The request ID, which is used to locate and troubleshoot the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call is successful. Valid values:
+    // Indicates whether the API call was successful. Valid values:
     // - true: Successful.
     // - false: Failed.
     shared_ptr<bool> success_ {};

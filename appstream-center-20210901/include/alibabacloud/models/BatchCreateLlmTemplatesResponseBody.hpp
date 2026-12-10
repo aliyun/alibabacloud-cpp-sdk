@@ -140,7 +140,7 @@ namespace Models
       shared_ptr<vector<string>> llmTemplateIds_ {};
       // The list of skipped model configuration items.
       shared_ptr<vector<Data::SkippedItems>> skippedItems_ {};
-      // The number of successfully created items.
+      // The number of successfully created templates.
       shared_ptr<int32_t> successCount_ {};
       // The total number of requested items.
       shared_ptr<int32_t> totalCount_ {};

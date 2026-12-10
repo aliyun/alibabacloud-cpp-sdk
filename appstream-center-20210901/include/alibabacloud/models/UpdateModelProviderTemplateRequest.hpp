@@ -84,11 +84,11 @@ namespace Models
 
 
     protected:
-      // The API key of the model service, used for authentication. The key is stored in encrypted form after creation.
+      // The API key of the model service, used for authentication. The key is encrypted and stored after creation.
       shared_ptr<string> apiKey_ {};
       // The API protocol type.
       shared_ptr<string> apiType_ {};
-      // The base URL of the model service API.
+      // The base API URL of the model service.
       shared_ptr<string> baseUrl_ {};
     };
 
@@ -136,7 +136,7 @@ namespace Models
     shared_ptr<UpdateModelProviderTemplateRequest::Config> config_ {};
     // The description of the model provider template.
     shared_ptr<string> description_ {};
-    // Specifies whether to enable the WUYING security gateway proxy.
+    // Specifies whether to enable the Wuying secure gateway proxy.
     shared_ptr<bool> enableWuyingProxy_ {};
     // The name of the model provider template.
     shared_ptr<string> name_ {};

@@ -110,7 +110,7 @@ namespace Models
 
 
     protected:
-      // Authorized user identifier of authorized user to be authorized.
+      // Authorized user ID of authorized user to be authorized.
       shared_ptr<string> endUserId_ {};
     };
 
@@ -145,7 +145,7 @@ namespace Models
       // The account type of the authorized user.
       // 
       // Valid values:
-      // - `simple`: Convenience account.
+      // - `simple`: convenience account.
       // - `ad`: AD domain account.
       // 
       // The account type must match the user and office network account types.
@@ -190,9 +190,9 @@ namespace Models
 
 
     protected:
-      // Not supported. Leave this parameter empty.
+      // Not supported. You do not need to specify this parameter.
       shared_ptr<int32_t> interval_ {};
-      // Not supported. Leave this parameter empty.
+      // Not supported. You do not need to specify this parameter.
       shared_ptr<string> timerType_ {};
     };
 
@@ -234,9 +234,9 @@ namespace Models
 
 
     protected:
-      // Not supported. Leave this parameter empty.
+      // Not supported. You do not need to specify this parameter.
       shared_ptr<string> key_ {};
-      // Not supported. Leave this parameter empty.
+      // Not supported. You do not need to specify this parameter.
       shared_ptr<string> value_ {};
     };
 
@@ -297,15 +297,15 @@ namespace Models
 
 
       protected:
-        // The disk size for user data roaming, in GB.
+        // The size of the user data roaming disk. Unit: GB.
         shared_ptr<int64_t> userProfileSize_ {};
         // Specifies whether to enable user data roaming.
         // 
         // Valid values:
-        // - `true`: Enables user data roaming.
-        // - `false`: Disables user data roaming.
+        // - `true`: enables user data roaming.
+        // - `false`: disables user data roaming.
         // 
-        // In Windows scenarios, if this parameter is explicitly specified, the specified value is used. If this parameter is omitted, the user roaming configuration of the current account is used.
+        // In Windows scenarios, if you explicitly specify this parameter, the specified value is used. If you omit this parameter, the user roaming configuration of the current account is used.
         shared_ptr<bool> userProfileSwitch_ {};
       };
 
@@ -355,10 +355,10 @@ namespace Models
       // Specifies whether to skip the user authorization check when connecting to the application.
       // 
       // Valid values:
-      // - `true`: Skips the check.
-      // - `false`: Performs the check.
+      // - `true`: skips the check.
+      // - `false`: performs the check.
       // 
-      // If you configure SecurityPolicy but omit this field, the user authorization check is performed.
+      // If you configure `SecurityPolicy` but omit this field, the user authorization check is performed.
       // 
       // **Note:** This field cannot be used to skip OpenAPI authentication and RAM permission verification.
       shared_ptr<bool> skipUserAuthCheck_ {};
@@ -449,20 +449,20 @@ namespace Models
 
 
       protected:
-        // The watermark switch. The value is case-insensitive.
+        // Specifies whether to enable the watermark. The value is case-insensitive.
         // 
         // Valid values:
-        // - `ON`: Enables the watermark.
-        // - `OFF`: Disables the watermark.
+        // - `ON`: enables the watermark.
+        // - `OFF`: disables the watermark.
         // 
-        // When the watermark is disabled, the watermark content type list is not used.
+        // When the watermark is disabled, the list of watermark content types is not used.
         shared_ptr<string> watermarkSwitch_ {};
         // The list of watermark content types.
         // 
         // Valid values:
-        // - `EndUserId`: The user identifier.
-        // - `InstanceGroupId`: The delivery group identifier.
-        // - `ClientTime`: The current client time.
+        // - `EndUserId`: the user ID.
+        // - `InstanceGroupId`: the delivery group ID.
+        // - `ClientTime`: the current time of the client.
         // 
         // Use the watermark types supported by the browser and the client.
         shared_ptr<vector<string>> watermarkTypes_ {};
@@ -686,22 +686,25 @@ namespace Models
 
       protected:
         // The clipboard transfer direction. The value is not case-sensitive. Valid values:
-        // - `off`: Bidirectional transfer is prohibited.
-        // - `read`: Allows copy and paste from the local PC to the cloud browser.
-        // - `write`: Allows copy and paste from the cloud browser to the local PC.
+        // 
+        // - `off`: Bidirectional transfer is disabled.
+        // - `read`: Copy and paste from the local PC to the cloud browser is allowed.
+        // - `write`: Copy and paste from the cloud browser to the local PC is allowed.
         // - `readwrite`: Bidirectional transfer is allowed.
         shared_ptr<string> clipboard_ {};
         // The clipboard size limit for inbound transfer from the local PC to the cloud browser.
         // 
         // **Value limits:** The value ranges from 1 to 102400. The unit is specified by ClipboardSizeUnit.
         // 
-        // The value range remains unchanged regardless of the unit.
+        // The value range does not change with unit conversion.
         shared_ptr<int32_t> clipboardReadLimit_ {};
         // The clipboard control granularity. Valid values:
+        // 
         // - `global`: Unified control.
         // - `grained`: Separate control for text, rich text, and files.
         shared_ptr<string> clipboardScope_ {};
         // The clipboard size unit. Valid values:
+        // 
         // - `B`: Bytes.
         // - `KB`: 1024 bytes.
         shared_ptr<string> clipboardSizeUnit_ {};
@@ -709,39 +712,43 @@ namespace Models
         // 
         // **Value limits:** The value ranges from 1 to 102400. The unit is specified by ClipboardSizeUnit.
         // 
-        // The value range remains unchanged regardless of the unit.
+        // The value range does not change with unit conversion.
         shared_ptr<int32_t> clipboardWriteLimit_ {};
         // The clipboard transfer direction. The value is not case-sensitive. Valid values:
-        // - `off`: Bidirectional transfer is prohibited.
-        // - `read`: Allows copy and paste from the local PC to the cloud browser.
-        // - `write`: Allows copy and paste from the cloud browser to the local PC.
+        // 
+        // - `off`: Bidirectional transfer is disabled.
+        // - `read`: Copy and paste from the local PC to the cloud browser is allowed.
+        // - `write`: Copy and paste from the cloud browser to the local PC is allowed.
         // - `readwrite`: Bidirectional transfer is allowed.
         shared_ptr<string> fileClipboard_ {};
         // The clipboard transfer direction. The value is not case-sensitive. Valid values:
-        // - `off`: Bidirectional transfer is prohibited.
-        // - `read`: Allows copy and paste from the local PC to the cloud browser.
-        // - `write`: Allows copy and paste from the cloud browser to the local PC.
+        // 
+        // - `off`: Bidirectional transfer is disabled.
+        // - `read`: Copy and paste from the local PC to the cloud browser is allowed.
+        // - `write`: Copy and paste from the cloud browser to the local PC is allowed.
         // - `readwrite`: Bidirectional transfer is allowed.
         shared_ptr<string> richTextClipboard_ {};
         // The clipboard size limit for rich text.
         // 
         // **Value limits:** The value ranges from 1 to 204800. The unit is specified by RichTextClipboardSizeUnit.
         // 
-        // The value range remains unchanged regardless of the unit.
+        // The value range does not change with unit conversion.
         shared_ptr<int32_t> richTextClipboardLimit_ {};
         // The clipboard size limit for inbound rich text transfer from the local PC to the cloud browser.
         // 
         // **Value limits:** The value ranges from 1 to 204800. The unit is specified by RichTextClipboardReadSizeUnit.
         // 
-        // The value range remains unchanged regardless of the unit.
+        // The value range does not change with unit conversion.
         shared_ptr<int32_t> richTextClipboardReadLimit_ {};
         // The clipboard size unit. Valid values:
+        // 
         // - `B`: Bytes.
         // - `KB`: 1024 bytes.
         // 
         // **Default value:** `KB`.
         shared_ptr<string> richTextClipboardReadSizeUnit_ {};
         // The clipboard size unit. Valid values:
+        // 
         // - `B`: Bytes.
         // - `KB`: 1024 bytes.
         shared_ptr<string> richTextClipboardSizeUnit_ {};
@@ -749,27 +756,30 @@ namespace Models
         // 
         // **Value limits:** The value ranges from 1 to 204800. The unit is specified by RichTextClipboardWriteSizeUnit.
         // 
-        // The value range remains unchanged regardless of the unit.
+        // The value range does not change with unit conversion.
         shared_ptr<int32_t> richTextClipboardWriteLimit_ {};
         // The clipboard size unit. Valid values:
+        // 
         // - `B`: Bytes.
         // - `KB`: 1024 bytes.
         // 
         // **Default value:** `KB`.
         shared_ptr<string> richTextClipboardWriteSizeUnit_ {};
         // The clipboard transfer direction. The value is not case-sensitive. Valid values:
-        // - `off`: Bidirectional transfer is prohibited.
-        // - `read`: Allows copy and paste from the local PC to the cloud browser.
-        // - `write`: Allows copy and paste from the cloud browser to the local PC.
+        // 
+        // - `off`: Bidirectional transfer is disabled.
+        // - `read`: Copy and paste from the local PC to the cloud browser is allowed.
+        // - `write`: Copy and paste from the cloud browser to the local PC is allowed.
         // - `readwrite`: Bidirectional transfer is allowed.
         shared_ptr<string> textClipboard_ {};
         // The clipboard size limit for inbound text transfer from the local PC to the cloud browser.
         // 
         // **Value limits:** The value ranges from 1 to 102400. The unit is specified by TextClipboardReadSizeUnit.
         // 
-        // The value range remains unchanged regardless of the unit.
+        // The value range does not change with unit conversion.
         shared_ptr<int32_t> textClipboardReadLimit_ {};
         // The clipboard size unit. Valid values:
+        // 
         // - `B`: Bytes.
         // - `KB`: 1024 bytes.
         // 
@@ -779,9 +789,10 @@ namespace Models
         // 
         // **Value limits:** The value ranges from 1 to 102400. The unit is specified by TextClipboardWriteSizeUnit.
         // 
-        // The value range remains unchanged regardless of the unit.
+        // The value range does not change with unit conversion.
         shared_ptr<int32_t> textClipboardWriteLimit_ {};
         // The clipboard size unit. Valid values:
+        // 
         // - `B`: Bytes.
         // - `KB`: 1024 bytes.
         // 
@@ -829,16 +840,16 @@ namespace Models
       protected:
         // The type of the client for which you want to configure an access policy.
         // 
-        // - `windows`: Windows client.
-        // - `macos`: macOS client.
-        // - `html5`: Web client.
-        // - `android`: Android client.
-        // - `ios`: iOS client.
+        // - windows: Windows client.
+        // - macos: macOS client.
+        // - html5: Web client.
+        // - android: Android client.
+        // - ios: iOS client.
         shared_ptr<string> clientType_ {};
         // The access policy switch for the client type.
         // 
-        // - `on`: allows access from this type of client.
-        // - `off`: denies access from this type of client.
+        // - on: allows access from this type of client.
+        // - off: denies access from this type of client.
         shared_ptr<string> status_ {};
       };
 
@@ -1001,52 +1012,58 @@ namespace Models
     protected:
       // The screen capture prevention switch.
       // 
-      // - `on`: enables screen capture prevention.
-      // - `off`: disables screen capture prevention.
+      // - on: enables screen capture prevention.
+      // - off: disables screen capture prevention.
       shared_ptr<string> appContentProtection_ {};
       // The client access IP address whitelist, which is used to restrict the source IP addresses of clients that can access the cloud browser.
       shared_ptr<vector<Policy::AuthorizeAccessPolicyRules>> authorizeAccessPolicyRules_ {};
       // The client access control list.
       shared_ptr<vector<Policy::ClientTypes>> clientTypes_ {};
-      // Sets the clipboard transfer direction, content types, and size limits. The value `read` indicates transfer from the local PC to the cloud browser, and `write` indicates transfer from the cloud browser to the local PC.
+      // Configures the clipboard transfer direction, content types, and size limits. The `read` value indicates transfer from the local PC to the cloud browser, and the `write` value indicates transfer from the cloud browser to the local PC.
       shared_ptr<Policy::ClipboardPolicy> clipboardPolicy_ {};
-      // The session data retention policy after disconnection. Valid values:
-      // - `customTime`: Retains the session based on the session data retention policy. Custom durations through `DisconnectKeepSessionTime` are not supported.
-      // - `persistent`: The session is not subject to automatic release based on the disconnection duration.
+      // The data retention policy for sessions after disconnection. Valid values:
+      // 
+      // - `customTime`: Retains the session based on the session retention policy. Custom durations through `DisconnectKeepSessionTime` are not supported.
+      // - `persistent`: Sessions are not subject to automatic release based on the disconnection duration.
       // 
       // **Note:** The `persistent` value is still subject to authorization and other release policies.
       shared_ptr<string> disconnectKeepSession_ {};
-      // Not supported. Leave this parameter empty.
+      // Not supported. You do not need to specify this parameter.
       shared_ptr<int32_t> disconnectKeepSessionTime_ {};
-      // Specifies whether to enable the file manager floating button. Valid values:
+      // The file manager toggle on the floating button. Valid values:
+      // 
       // - `on`: Enabled.
       // - `off`: Disabled.
       // 
       // **Default value:** `off`.
       shared_ptr<string> fileManager_ {};
       // The file transfer policy for the web client. Valid values:
-      // - `off`: Prohibits file transfer.
-      // - `upload`: Allows only uploads.
-      // - `download`: Allows only downloads.
-      // - `full`: Allows both uploads and downloads.
+      // 
+      // - `off`: Transfer is disabled.
+      // - `upload`: Only uploads are allowed.
+      // - `download`: Only downloads are allowed.
+      // - `full`: Both uploads and downloads are allowed.
       // 
       // Configure this parameter in conjunction with the clipboard policy.
       shared_ptr<string> html5FileTransfer_ {};
-      // Specifies whether to enable the dual-screen mode for the cloud browser. Valid values:
-      // - `on`: Enables dual-screen mode.
-      // - `off`: Disables dual-screen mode.
+      // The dual-screen toggle for the cloud browser. Valid values:
+      // 
+      // - `on`: Enables dual screens.
+      // - `off`: Disables dual screens.
       shared_ptr<string> multiScreen_ {};
-      // Specifies whether to automatically disconnect the session after a period of inactivity. The value is not case-sensitive. Valid values:
+      // The automatic disconnection toggle for idle sessions. The value is not case-sensitive. Valid values:
+      // 
       // - `on`: Enabled.
       // - `off`: Disabled.
       // 
       // When enabled, use `NoOperationDisconnectTime` to set the idle timeout.
       shared_ptr<string> noOperationDisconnect_ {};
-      // The idle timeout in seconds before the session is automatically disconnected.
+      // The idle timeout in seconds before the session is disconnected.
       // 
       // **Prerequisites:** When `NoOperationDisconnect` is enabled, you must specify a value greater than 0.
       shared_ptr<int32_t> noOperationDisconnectTime_ {};
       // The policy version. The value is not case-sensitive. Valid values:
+      // 
       // - `DEFAULT`: Legacy policy.
       // - `CENTER`: Centralized policy.
       // 
@@ -1222,28 +1239,28 @@ namespace Models
     protected:
       // The website access restriction mode.
       // 
-      // - `ALLOW_ALL`: allows access to all domain names.
-      // - `ALLOW_LIST`: allows access only to websites in the list.
+      // - ALLOW_ALL: allows access to all domain names.
+      // - ALLOW_LIST: allows access only to websites in the whitelist.
       shared_ptr<string> accessRestriction_ {};
-      // The identifier of the created office network. The office network must belong to the current account and the target region specified by BizRegionId. You can view the office network ID on the Network & Storage > Office Networks page in the Wuying Workspace Enterprise Edition console, or call the DescribeOfficeSites operation of Wuying Workspace Enterprise Edition to query it.
+      // The ID of the created office network. The office network must belong to the current account and reside in the target region specified by BizRegionId. You can view the office network ID on the Office Networks page in the Wuying Workspace Enterprise Edition console, or call the DescribeOfficeSites operation of Wuying Workspace Enterprise Edition to query the ID.
       shared_ptr<string> officeSiteId_ {};
-      // The list of websites that are allowed for access. This parameter is used in `ALLOW_LIST` mode.
+      // The list of websites that are allowed for access. This parameter is used in ALLOW_LIST mode.
       // 
       // **Limits:**
       // 
-      // - You can specify up to 20 URLs directly. To specify more than 20 URLs, use `RestrictedURLsFilePath` to import them from a file.
-      // - This parameter cannot be specified together with `RestrictedURLsFilePath`.
-      // - URLs in the list cannot be duplicated.
+      // - You can specify up to 20 URLs directly. To specify more than 20 URLs, use RestrictedURLsFilePath to import them from a file.
+      // - This parameter cannot be specified together with RestrictedURLsFilePath.
+      // - The URLs in the list cannot be duplicated.
       shared_ptr<vector<Network::RestrictedURLs>> restrictedURLs_ {};
-      // The path of the uploaded website allowlist file. This parameter is used in `ALLOW_LIST` mode.
+      // The path of the uploaded website whitelist file. This parameter is used in ALLOW_LIST mode.
       // 
-      // To specify more than 20 URLs, import them from a file. By default, you can configure up to 1,000 URLs.
+      // If you need to specify more than 20 URLs, import them from a file. By default, you can configure up to 1,000 URLs.
       // 
-      // This parameter cannot be specified together with `RestrictedURLs`.
+      // This parameter cannot be specified together with RestrictedURLs.
       shared_ptr<string> restrictedURLsFilePath_ {};
-      // The list of vSwitch identifiers.
+      // The list of vSwitch IDs.
       // 
-      // **Conditions:** This parameter is required only when a custom office network is used. Do not specify this parameter for other types of office networks.
+      // **Conditions:** This parameter is required only when you use a custom office network. Do not specify this parameter for other types of office networks.
       // 
       // Select vSwitches that match the target business region and the custom office network.
       shared_ptr<vector<string>> vSwitchIds_ {};
@@ -1325,7 +1342,7 @@ namespace Models
       protected:
         // The folder where the bookmark is located. The length cannot exceed 64 characters after leading and trailing spaces are removed.
         shared_ptr<string> bookmarkFolder_ {};
-        // The bookmark name. This parameter is required and cannot be empty when you create a bookmark. The length cannot exceed 64 characters after leading and trailing spaces are removed.
+        // The name of the bookmark. This parameter is required and cannot be empty when you create a bookmark. The length cannot exceed 64 characters after leading and trailing spaces are removed.
         // 
         // This parameter is required.
         shared_ptr<string> bookmarkName_ {};
@@ -1377,9 +1394,9 @@ namespace Models
     protected:
       // The list of browser bookmarks.
       // 
-      // **Limits:** This parameter cannot be specified together with a non-empty BookmarksFilePath, and bookmark URLs cannot be duplicated.
+      // **Limits:** This parameter cannot be specified together with a non-empty `BookmarksFilePath`, and bookmark URLs cannot be duplicated.
       shared_ptr<vector<BrowserConfig::Bookmarks>> bookmarks_ {};
-      // The path of the uploaded bookmark file. This parameter cannot be specified together with a non-empty Bookmarks parameter.
+      // The path of the uploaded bookmark file. This parameter cannot be specified together with a non-empty `Bookmarks` parameter.
       // 
       // **File format:** A CSV file without a header. Specify the following four columns in order:
       // 
@@ -1620,15 +1637,15 @@ namespace Models
 
 
   protected:
-    // The package identifier.
+    // The package ID.
     // 
     // You do not need to specify this parameter.
     shared_ptr<string> appPackageType_ {};
     // Specifies whether to send notification emails for authorization and deauthorization.
     // 
     // Valid values:
-    // - `true`: Sends notification emails.
-    // - `false`: Does not send notification emails.
+    // - `true`: sends notification emails.
+    // - `false`: does not send notification emails.
     shared_ptr<bool> authNotificationEnabled_ {};
     // The automatic payment parameter.
     // 
@@ -1638,7 +1655,7 @@ namespace Models
     // 
     // You do not need to specify this parameter.
     shared_ptr<bool> autoRenew_ {};
-    // The business region identifier. This parameter is required.
+    // The ID of the business region. This parameter is required.
     // 
     // This parameter is required.
     shared_ptr<string> bizRegionId_ {};
@@ -1650,7 +1667,7 @@ namespace Models
     shared_ptr<string> chargeResourceMode_ {};
     // The billing method.
     // 
-    // **For MAU scenarios:** Set this parameter to `PostPaid`, which indicates pay-as-you-go.
+    // **For MAU scenarios:** Set this parameter to PostPaid, which indicates pay-as-you-go.
     shared_ptr<string> chargeType_ {};
     // The name of the cloud browser group. This parameter cannot be empty. It is used to distinguish different browser groups in business management scenarios.
     // 
@@ -1658,17 +1675,17 @@ namespace Models
     shared_ptr<string> cloudBrowserName_ {};
     // The image ID used by the cloud browser. The image must be compatible with the operating system.
     // 
-    // If this parameter is omitted, the default image available for the account is used. If no default image is available, the creation may fail.
+    // If you omit this parameter, the default image available for the account is used. If no default image is available, the creation may fail.
     // 
-    // **Usage condition:** When CookiesSync is enabled, explicitly specify an image that supports cookie synchronization.
+    // **Usage conditions:** When `CookiesSync` is enabled, explicitly specify an image that supports cookie synchronization.
     shared_ptr<string> imageId_ {};
-    // The instance type identifier. Select an instance type that matches the target region, operating system, and inventory conditions.
+    // The instance type ID. Select an instance type that matches the target region, operating system, and inventory conditions.
     // 
-    // If this parameter is omitted, the default instance type is used.
+    // If you omit this parameter, the default instance type is used.
     shared_ptr<string> instanceType_ {};
     // The capacity configuration for MAU billing scenarios.
     shared_ptr<int32_t> maxAmount_ {};
-    // The configurations for the office network and website access restrictions. The selected office network must belong to the current account and be located in the region specified by `BizRegionId`.
+    // The configurations of the office network and website access restrictions. The selected office network must belong to the current account and reside in the region specified by BizRegionId.
     shared_ptr<CreateBrowserInstanceGroupRequest::Network> network_ {};
     // The node pool configuration.
     // 
@@ -1676,19 +1693,19 @@ namespace Models
     shared_ptr<CreateBrowserInstanceGroupRequest::NodePool> nodePool_ {};
     // The operating system type. This parameter is required.
     // 
-    // Only Windows is supported. Other operating systems are not supported.
+    // Only `Windows` is supported. Other operating systems are not supported.
     shared_ptr<string> osType_ {};
-    // The number of billing cycles for the purchase.
+    // The number of billing cycles.
     // 
     // You do not need to specify this parameter.
     shared_ptr<int32_t> period_ {};
-    // The unit of the billing cycle for the purchase.
+    // The unit of the billing cycle.
     // 
     // You do not need to specify this parameter.
     shared_ptr<string> periodUnit_ {};
-    // The configurations for clipboard, video, watermark, session, and client access policies.
+    // Configures policies for the clipboard, video, watermark, session, and client access.
     shared_ptr<CreateBrowserInstanceGroupRequest::Policy> policy_ {};
-    // The promotion identifier, which is used to specify the promotional offer applied to the order.
+    // The promotion ID, which is used to specify the promotional offer applied to the order.
     // 
     // Applicability and specific discounts are subject to the promotion rules. You do not need to specify this parameter if no promotional offer is applied.
     shared_ptr<string> promotionId_ {};
@@ -1698,21 +1715,21 @@ namespace Models
     shared_ptr<CreateBrowserInstanceGroupRequest::StoragePolicy> storagePolicy_ {};
     // The billing sub-type.
     // 
-    // **You must explicitly set this parameter to `mau`, which indicates billing by monthly active users.** Omitting this field does not enable MAU billing.
+    // **You must explicitly set this parameter to mau, which indicates billing by monthly active users.** Omitting this parameter does not enable MAU billing.
     shared_ptr<string> subPayType_ {};
-    // Not supported. Leave this parameter empty.
+    // Not supported. You do not need to specify this parameter.
     shared_ptr<vector<CreateBrowserInstanceGroupRequest::Tag>> tag_ {};
-    // Not supported. Leave this parameter empty.
+    // Not supported. You do not need to specify this parameter.
     shared_ptr<vector<CreateBrowserInstanceGroupRequest::Timers>> timers_ {};
     // The list of authorized user group IDs. You can specify up to 10 user group IDs. The user groups must belong to the current account and match the office network account type.
     // 
-    // **Limits:** This parameter cannot be specified together with a non-empty Users parameter.
+    // **Limits:** This parameter cannot be specified together with a non-empty `Users` parameter.
     shared_ptr<vector<string>> userGroupIds_ {};
     // The authorized user account information. The information must match the user and office network types.
     shared_ptr<CreateBrowserInstanceGroupRequest::UserInfo> userInfo_ {};
-    // The list of authorized users. You can specify up to 200 users. Users must be created in advance and match the account type.
+    // The list of authorized users. You can specify up to 200 users. The users must be created in advance and match the account type.
     // 
-    // **Limits:** This parameter cannot be specified together with a non-empty `UserGroupIds` parameter.
+    // **Limits:** This parameter cannot be specified together with a non-empty UserGroupIds parameter.
     shared_ptr<vector<CreateBrowserInstanceGroupRequest::Users>> users_ {};
   };
 

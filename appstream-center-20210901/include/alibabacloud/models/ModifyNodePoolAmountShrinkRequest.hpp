@@ -61,7 +61,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> appInstanceGroupId_ {};
-    // The parameters for node pool specification changes.
+    // The parameters for changing the specifications of the node pool.
     // 
     // This parameter is required.
     shared_ptr<string> nodePoolShrink_ {};

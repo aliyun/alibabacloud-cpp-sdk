@@ -103,11 +103,11 @@ namespace Models
       shared_ptr<string> code_ {};
       // The error message when the sending fails. This parameter is not returned when the sending is successful.
       shared_ptr<string> message_ {};
-      // The access URL of the QR code configuration channel page. It carries the taskId, channel code, and region parameters for the current process, and has been sent to the authorized user of the runtime by email and SMS. This parameter is returned only when the sending is successful. The taskId is valid for 1 hour.
+      // The access URL of the QR code configuration channel page. The URL contains the taskId, channel code, and region parameters for the current process, and has been sent to the authorized user of the runtime by email and SMS. This parameter is returned only when the sending is successful. The taskId is valid for 1 hour.
       shared_ptr<string> qrCodeNotifyUrl_ {};
       // The ID of the runtime resource.
       shared_ptr<string> runtimeId_ {};
-      // Indicates whether the QR code configuration channel message for the runtime was initiated successfully. If the value is false, you can check the Code and Message fields for the cause of the failure.
+      // Indicates whether the QR code configuration channel message for the runtime is successfully initiated. If the value is false, you can check Code and Message for the cause of the failure.
       shared_ptr<bool> success_ {};
     };
 

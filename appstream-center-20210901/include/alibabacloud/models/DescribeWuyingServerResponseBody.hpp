@@ -49,6 +49,8 @@ namespace Models
         DARABONBA_PTR_TO_JSON(OfficeSiteType, officeSiteType_);
         DARABONBA_PTR_TO_JSON(OsType, osType_);
         DARABONBA_PTR_TO_JSON(PrivateIpSets, privateIpSets_);
+        DARABONBA_PTR_TO_JSON(ServerInstanceTypeInfo, serverInstanceTypeInfo_);
+        DARABONBA_PTR_TO_JSON(ServerModelInfo, serverModelInfo_);
         DARABONBA_PTR_TO_JSON(Status, status_);
         DARABONBA_PTR_TO_JSON(SupportASP, supportASP_);
         DARABONBA_PTR_TO_JSON(SystemDiskCategory, systemDiskCategory_);
@@ -71,6 +73,8 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(OfficeSiteType, officeSiteType_);
         DARABONBA_PTR_FROM_JSON(OsType, osType_);
         DARABONBA_PTR_FROM_JSON(PrivateIpSets, privateIpSets_);
+        DARABONBA_PTR_FROM_JSON(ServerInstanceTypeInfo, serverInstanceTypeInfo_);
+        DARABONBA_PTR_FROM_JSON(ServerModelInfo, serverModelInfo_);
         DARABONBA_PTR_FROM_JSON(Status, status_);
         DARABONBA_PTR_FROM_JSON(SupportASP, supportASP_);
         DARABONBA_PTR_FROM_JSON(SystemDiskCategory, systemDiskCategory_);
@@ -89,6 +93,231 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class ServerModelInfo : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const ServerModelInfo& obj) { 
+          DARABONBA_PTR_TO_JSON(InferenceEngine, inferenceEngine_);
+          DARABONBA_PTR_TO_JSON(InputModalities, inputModalities_);
+          DARABONBA_PTR_TO_JSON(MaxModelLen, maxModelLen_);
+          DARABONBA_PTR_TO_JSON(MaxNumSeqs, maxNumSeqs_);
+          DARABONBA_PTR_TO_JSON(ModelAccessMethod, modelAccessMethod_);
+          DARABONBA_PTR_TO_JSON(ModelId, modelId_);
+          DARABONBA_PTR_TO_JSON(ModelName, modelName_);
+          DARABONBA_PTR_TO_JSON(ModelServiceInferenceStatus, modelServiceInferenceStatus_);
+          DARABONBA_PTR_TO_JSON(OutputModalities, outputModalities_);
+          DARABONBA_PTR_TO_JSON(ServedModelName, servedModelName_);
+        };
+        friend void from_json(const Darabonba::Json& j, ServerModelInfo& obj) { 
+          DARABONBA_PTR_FROM_JSON(InferenceEngine, inferenceEngine_);
+          DARABONBA_PTR_FROM_JSON(InputModalities, inputModalities_);
+          DARABONBA_PTR_FROM_JSON(MaxModelLen, maxModelLen_);
+          DARABONBA_PTR_FROM_JSON(MaxNumSeqs, maxNumSeqs_);
+          DARABONBA_PTR_FROM_JSON(ModelAccessMethod, modelAccessMethod_);
+          DARABONBA_PTR_FROM_JSON(ModelId, modelId_);
+          DARABONBA_PTR_FROM_JSON(ModelName, modelName_);
+          DARABONBA_PTR_FROM_JSON(ModelServiceInferenceStatus, modelServiceInferenceStatus_);
+          DARABONBA_PTR_FROM_JSON(OutputModalities, outputModalities_);
+          DARABONBA_PTR_FROM_JSON(ServedModelName, servedModelName_);
+        };
+        ServerModelInfo() = default ;
+        ServerModelInfo(const ServerModelInfo &) = default ;
+        ServerModelInfo(ServerModelInfo &&) = default ;
+        ServerModelInfo(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~ServerModelInfo() = default ;
+        ServerModelInfo& operator=(const ServerModelInfo &) = default ;
+        ServerModelInfo& operator=(ServerModelInfo &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->inferenceEngine_ == nullptr
+        && this->inputModalities_ == nullptr && this->maxModelLen_ == nullptr && this->maxNumSeqs_ == nullptr && this->modelAccessMethod_ == nullptr && this->modelId_ == nullptr
+        && this->modelName_ == nullptr && this->modelServiceInferenceStatus_ == nullptr && this->outputModalities_ == nullptr && this->servedModelName_ == nullptr; };
+        // inferenceEngine Field Functions 
+        bool hasInferenceEngine() const { return this->inferenceEngine_ != nullptr;};
+        void deleteInferenceEngine() { this->inferenceEngine_ = nullptr;};
+        inline string getInferenceEngine() const { DARABONBA_PTR_GET_DEFAULT(inferenceEngine_, "") };
+        inline ServerModelInfo& setInferenceEngine(string inferenceEngine) { DARABONBA_PTR_SET_VALUE(inferenceEngine_, inferenceEngine) };
+
+
+        // inputModalities Field Functions 
+        bool hasInputModalities() const { return this->inputModalities_ != nullptr;};
+        void deleteInputModalities() { this->inputModalities_ = nullptr;};
+        inline const vector<string> & getInputModalities() const { DARABONBA_PTR_GET_CONST(inputModalities_, vector<string>) };
+        inline vector<string> getInputModalities() { DARABONBA_PTR_GET(inputModalities_, vector<string>) };
+        inline ServerModelInfo& setInputModalities(const vector<string> & inputModalities) { DARABONBA_PTR_SET_VALUE(inputModalities_, inputModalities) };
+        inline ServerModelInfo& setInputModalities(vector<string> && inputModalities) { DARABONBA_PTR_SET_RVALUE(inputModalities_, inputModalities) };
+
+
+        // maxModelLen Field Functions 
+        bool hasMaxModelLen() const { return this->maxModelLen_ != nullptr;};
+        void deleteMaxModelLen() { this->maxModelLen_ = nullptr;};
+        inline int64_t getMaxModelLen() const { DARABONBA_PTR_GET_DEFAULT(maxModelLen_, 0L) };
+        inline ServerModelInfo& setMaxModelLen(int64_t maxModelLen) { DARABONBA_PTR_SET_VALUE(maxModelLen_, maxModelLen) };
+
+
+        // maxNumSeqs Field Functions 
+        bool hasMaxNumSeqs() const { return this->maxNumSeqs_ != nullptr;};
+        void deleteMaxNumSeqs() { this->maxNumSeqs_ = nullptr;};
+        inline int32_t getMaxNumSeqs() const { DARABONBA_PTR_GET_DEFAULT(maxNumSeqs_, 0) };
+        inline ServerModelInfo& setMaxNumSeqs(int32_t maxNumSeqs) { DARABONBA_PTR_SET_VALUE(maxNumSeqs_, maxNumSeqs) };
+
+
+        // modelAccessMethod Field Functions 
+        bool hasModelAccessMethod() const { return this->modelAccessMethod_ != nullptr;};
+        void deleteModelAccessMethod() { this->modelAccessMethod_ = nullptr;};
+        inline string getModelAccessMethod() const { DARABONBA_PTR_GET_DEFAULT(modelAccessMethod_, "") };
+        inline ServerModelInfo& setModelAccessMethod(string modelAccessMethod) { DARABONBA_PTR_SET_VALUE(modelAccessMethod_, modelAccessMethod) };
+
+
+        // modelId Field Functions 
+        bool hasModelId() const { return this->modelId_ != nullptr;};
+        void deleteModelId() { this->modelId_ = nullptr;};
+        inline string getModelId() const { DARABONBA_PTR_GET_DEFAULT(modelId_, "") };
+        inline ServerModelInfo& setModelId(string modelId) { DARABONBA_PTR_SET_VALUE(modelId_, modelId) };
+
+
+        // modelName Field Functions 
+        bool hasModelName() const { return this->modelName_ != nullptr;};
+        void deleteModelName() { this->modelName_ = nullptr;};
+        inline string getModelName() const { DARABONBA_PTR_GET_DEFAULT(modelName_, "") };
+        inline ServerModelInfo& setModelName(string modelName) { DARABONBA_PTR_SET_VALUE(modelName_, modelName) };
+
+
+        // modelServiceInferenceStatus Field Functions 
+        bool hasModelServiceInferenceStatus() const { return this->modelServiceInferenceStatus_ != nullptr;};
+        void deleteModelServiceInferenceStatus() { this->modelServiceInferenceStatus_ = nullptr;};
+        inline string getModelServiceInferenceStatus() const { DARABONBA_PTR_GET_DEFAULT(modelServiceInferenceStatus_, "") };
+        inline ServerModelInfo& setModelServiceInferenceStatus(string modelServiceInferenceStatus) { DARABONBA_PTR_SET_VALUE(modelServiceInferenceStatus_, modelServiceInferenceStatus) };
+
+
+        // outputModalities Field Functions 
+        bool hasOutputModalities() const { return this->outputModalities_ != nullptr;};
+        void deleteOutputModalities() { this->outputModalities_ = nullptr;};
+        inline const vector<string> & getOutputModalities() const { DARABONBA_PTR_GET_CONST(outputModalities_, vector<string>) };
+        inline vector<string> getOutputModalities() { DARABONBA_PTR_GET(outputModalities_, vector<string>) };
+        inline ServerModelInfo& setOutputModalities(const vector<string> & outputModalities) { DARABONBA_PTR_SET_VALUE(outputModalities_, outputModalities) };
+        inline ServerModelInfo& setOutputModalities(vector<string> && outputModalities) { DARABONBA_PTR_SET_RVALUE(outputModalities_, outputModalities) };
+
+
+        // servedModelName Field Functions 
+        bool hasServedModelName() const { return this->servedModelName_ != nullptr;};
+        void deleteServedModelName() { this->servedModelName_ = nullptr;};
+        inline string getServedModelName() const { DARABONBA_PTR_GET_DEFAULT(servedModelName_, "") };
+        inline ServerModelInfo& setServedModelName(string servedModelName) { DARABONBA_PTR_SET_VALUE(servedModelName_, servedModelName) };
+
+
+      protected:
+        // The default inference engine in the deployment configuration.
+        shared_ptr<string> inferenceEngine_ {};
+        // The list of input modalities for the model.
+        shared_ptr<vector<string>> inputModalities_ {};
+        // The maximum context length in the runtime configuration. Unit: tokens.
+        shared_ptr<int64_t> maxModelLen_ {};
+        // The maximum concurrency in the runtime configuration.
+        shared_ptr<int32_t> maxNumSeqs_ {};
+        // The model access method. Valid values: Normal (standard access) and Lan (LAN access).
+        shared_ptr<string> modelAccessMethod_ {};
+        // The real model ID associated with the workstation.
+        shared_ptr<string> modelId_ {};
+        // The display name of the model.
+        shared_ptr<string> modelName_ {};
+        // The model service inference status reported by the unique persistent session of the workstation. This parameter is omitted when no status is available.
+        shared_ptr<string> modelServiceInferenceStatus_ {};
+        // The list of output modalities for the model.
+        shared_ptr<vector<string>> outputModalities_ {};
+        // The custom model ID used when integrating with the model service.
+        shared_ptr<string> servedModelName_ {};
+      };
+
+      class ServerInstanceTypeInfo : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const ServerInstanceTypeInfo& obj) { 
+          DARABONBA_PTR_TO_JSON(Cpu, cpu_);
+          DARABONBA_PTR_TO_JSON(Gpu, gpu_);
+          DARABONBA_PTR_TO_JSON(GpuMemory, gpuMemory_);
+          DARABONBA_PTR_TO_JSON(GpuSpec, gpuSpec_);
+          DARABONBA_PTR_TO_JSON(Memory, memory_);
+          DARABONBA_PTR_TO_JSON(ServerInstanceType, serverInstanceType_);
+        };
+        friend void from_json(const Darabonba::Json& j, ServerInstanceTypeInfo& obj) { 
+          DARABONBA_PTR_FROM_JSON(Cpu, cpu_);
+          DARABONBA_PTR_FROM_JSON(Gpu, gpu_);
+          DARABONBA_PTR_FROM_JSON(GpuMemory, gpuMemory_);
+          DARABONBA_PTR_FROM_JSON(GpuSpec, gpuSpec_);
+          DARABONBA_PTR_FROM_JSON(Memory, memory_);
+          DARABONBA_PTR_FROM_JSON(ServerInstanceType, serverInstanceType_);
+        };
+        ServerInstanceTypeInfo() = default ;
+        ServerInstanceTypeInfo(const ServerInstanceTypeInfo &) = default ;
+        ServerInstanceTypeInfo(ServerInstanceTypeInfo &&) = default ;
+        ServerInstanceTypeInfo(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~ServerInstanceTypeInfo() = default ;
+        ServerInstanceTypeInfo& operator=(const ServerInstanceTypeInfo &) = default ;
+        ServerInstanceTypeInfo& operator=(ServerInstanceTypeInfo &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->cpu_ == nullptr
+        && this->gpu_ == nullptr && this->gpuMemory_ == nullptr && this->gpuSpec_ == nullptr && this->memory_ == nullptr && this->serverInstanceType_ == nullptr; };
+        // cpu Field Functions 
+        bool hasCpu() const { return this->cpu_ != nullptr;};
+        void deleteCpu() { this->cpu_ = nullptr;};
+        inline string getCpu() const { DARABONBA_PTR_GET_DEFAULT(cpu_, "") };
+        inline ServerInstanceTypeInfo& setCpu(string cpu) { DARABONBA_PTR_SET_VALUE(cpu_, cpu) };
+
+
+        // gpu Field Functions 
+        bool hasGpu() const { return this->gpu_ != nullptr;};
+        void deleteGpu() { this->gpu_ = nullptr;};
+        inline string getGpu() const { DARABONBA_PTR_GET_DEFAULT(gpu_, "") };
+        inline ServerInstanceTypeInfo& setGpu(string gpu) { DARABONBA_PTR_SET_VALUE(gpu_, gpu) };
+
+
+        // gpuMemory Field Functions 
+        bool hasGpuMemory() const { return this->gpuMemory_ != nullptr;};
+        void deleteGpuMemory() { this->gpuMemory_ = nullptr;};
+        inline int32_t getGpuMemory() const { DARABONBA_PTR_GET_DEFAULT(gpuMemory_, 0) };
+        inline ServerInstanceTypeInfo& setGpuMemory(int32_t gpuMemory) { DARABONBA_PTR_SET_VALUE(gpuMemory_, gpuMemory) };
+
+
+        // gpuSpec Field Functions 
+        bool hasGpuSpec() const { return this->gpuSpec_ != nullptr;};
+        void deleteGpuSpec() { this->gpuSpec_ = nullptr;};
+        inline string getGpuSpec() const { DARABONBA_PTR_GET_DEFAULT(gpuSpec_, "") };
+        inline ServerInstanceTypeInfo& setGpuSpec(string gpuSpec) { DARABONBA_PTR_SET_VALUE(gpuSpec_, gpuSpec) };
+
+
+        // memory Field Functions 
+        bool hasMemory() const { return this->memory_ != nullptr;};
+        void deleteMemory() { this->memory_ = nullptr;};
+        inline int32_t getMemory() const { DARABONBA_PTR_GET_DEFAULT(memory_, 0) };
+        inline ServerInstanceTypeInfo& setMemory(int32_t memory) { DARABONBA_PTR_SET_VALUE(memory_, memory) };
+
+
+        // serverInstanceType Field Functions 
+        bool hasServerInstanceType() const { return this->serverInstanceType_ != nullptr;};
+        void deleteServerInstanceType() { this->serverInstanceType_ = nullptr;};
+        inline string getServerInstanceType() const { DARABONBA_PTR_GET_DEFAULT(serverInstanceType_, "") };
+        inline ServerInstanceTypeInfo& setServerInstanceType(string serverInstanceType) { DARABONBA_PTR_SET_VALUE(serverInstanceType_, serverInstanceType) };
+
+
+      protected:
+        // The number of CPU cores.
+        shared_ptr<string> cpu_ {};
+        // The number of GPUs, represented as a string.
+        shared_ptr<string> gpu_ {};
+        // The GPU memory size of the instance type, in MB.
+        shared_ptr<int32_t> gpuMemory_ {};
+        // The description of the GPU specifications.
+        shared_ptr<string> gpuSpec_ {};
+        // The memory size. Unit: MB.
+        shared_ptr<int32_t> memory_ {};
+        // The instance type.
+        shared_ptr<string> serverInstanceType_ {};
+      };
+
       class PrivateIpSets : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const PrivateIpSets& obj) { 
@@ -127,7 +356,7 @@ namespace Models
 
 
       protected:
-        // Indicates whether the IP address is the primary private IP address. Valid values: true: The IP address is the primary private IP address. false: The IP address is a secondary private IP address.
+        // Specifies whether the IP address is the primary private IP address. A value of true indicates that the IP address is the primary private IP address. A value of false indicates that the IP address is a secondary private IP address.
         shared_ptr<bool> primary_ {};
         // The private IP address.
         shared_ptr<string> privateIpAddress_ {};
@@ -136,8 +365,9 @@ namespace Models
       virtual bool empty() const override { return this->bandwidth_ == nullptr
         && this->bizRegionId_ == nullptr && this->chargeType_ == nullptr && this->createTime_ == nullptr && this->eniPrivateIpAddressQuantity_ == nullptr && this->expiredTime_ == nullptr
         && this->imageId_ == nullptr && this->imageName_ == nullptr && this->networkInterfaceIp_ == nullptr && this->officeSiteId_ == nullptr && this->officeSiteName_ == nullptr
-        && this->officeSiteType_ == nullptr && this->osType_ == nullptr && this->privateIpSets_ == nullptr && this->status_ == nullptr && this->supportASP_ == nullptr
-        && this->systemDiskCategory_ == nullptr && this->systemDiskSize_ == nullptr && this->wuyingServerId_ == nullptr && this->wuyingServerName_ == nullptr; };
+        && this->officeSiteType_ == nullptr && this->osType_ == nullptr && this->privateIpSets_ == nullptr && this->serverInstanceTypeInfo_ == nullptr && this->serverModelInfo_ == nullptr
+        && this->status_ == nullptr && this->supportASP_ == nullptr && this->systemDiskCategory_ == nullptr && this->systemDiskSize_ == nullptr && this->wuyingServerId_ == nullptr
+        && this->wuyingServerName_ == nullptr; };
       // bandwidth Field Functions 
       bool hasBandwidth() const { return this->bandwidth_ != nullptr;};
       void deleteBandwidth() { this->bandwidth_ = nullptr;};
@@ -238,6 +468,24 @@ namespace Models
       inline Data& setPrivateIpSets(vector<Data::PrivateIpSets> && privateIpSets) { DARABONBA_PTR_SET_RVALUE(privateIpSets_, privateIpSets) };
 
 
+      // serverInstanceTypeInfo Field Functions 
+      bool hasServerInstanceTypeInfo() const { return this->serverInstanceTypeInfo_ != nullptr;};
+      void deleteServerInstanceTypeInfo() { this->serverInstanceTypeInfo_ = nullptr;};
+      inline const Data::ServerInstanceTypeInfo & getServerInstanceTypeInfo() const { DARABONBA_PTR_GET_CONST(serverInstanceTypeInfo_, Data::ServerInstanceTypeInfo) };
+      inline Data::ServerInstanceTypeInfo getServerInstanceTypeInfo() { DARABONBA_PTR_GET(serverInstanceTypeInfo_, Data::ServerInstanceTypeInfo) };
+      inline Data& setServerInstanceTypeInfo(const Data::ServerInstanceTypeInfo & serverInstanceTypeInfo) { DARABONBA_PTR_SET_VALUE(serverInstanceTypeInfo_, serverInstanceTypeInfo) };
+      inline Data& setServerInstanceTypeInfo(Data::ServerInstanceTypeInfo && serverInstanceTypeInfo) { DARABONBA_PTR_SET_RVALUE(serverInstanceTypeInfo_, serverInstanceTypeInfo) };
+
+
+      // serverModelInfo Field Functions 
+      bool hasServerModelInfo() const { return this->serverModelInfo_ != nullptr;};
+      void deleteServerModelInfo() { this->serverModelInfo_ = nullptr;};
+      inline const Data::ServerModelInfo & getServerModelInfo() const { DARABONBA_PTR_GET_CONST(serverModelInfo_, Data::ServerModelInfo) };
+      inline Data::ServerModelInfo getServerModelInfo() { DARABONBA_PTR_GET(serverModelInfo_, Data::ServerModelInfo) };
+      inline Data& setServerModelInfo(const Data::ServerModelInfo & serverModelInfo) { DARABONBA_PTR_SET_VALUE(serverModelInfo_, serverModelInfo) };
+      inline Data& setServerModelInfo(Data::ServerModelInfo && serverModelInfo) { DARABONBA_PTR_SET_RVALUE(serverModelInfo_, serverModelInfo) };
+
+
       // status Field Functions 
       bool hasStatus() const { return this->status_ != nullptr;};
       void deleteStatus() { this->status_ = nullptr;};
@@ -287,11 +535,11 @@ namespace Models
       shared_ptr<string> bizRegionId_ {};
       // The billing method.
       shared_ptr<string> chargeType_ {};
-      // The creation time. The time is displayed in the 12-hour US English date and time format.
+      // The creation time in the US English date and time format, using the 12-hour clock.
       shared_ptr<string> createTime_ {};
       // The maximum number of private IP addresses per elastic network interface (ENI), including the primary IP address.
       shared_ptr<int32_t> eniPrivateIpAddressQuantity_ {};
-      // The expiration time. The time is displayed in the 12-hour US English date and time format.
+      // The expiration time in the US English date and time format, using the 12-hour clock.
       shared_ptr<string> expiredTime_ {};
       // The image ID.
       shared_ptr<string> imageId_ {};
@@ -309,11 +557,15 @@ namespace Models
       shared_ptr<string> osType_ {};
       // The set of private IP addresses, including the primary and secondary IP addresses.
       shared_ptr<vector<Data::PrivateIpSets>> privateIpSets_ {};
+      // The instance type information.
+      shared_ptr<Data::ServerInstanceTypeInfo> serverInstanceTypeInfo_ {};
+      // The model workstation information. This parameter is returned when a real model ID is configured for the delivery group.
+      shared_ptr<Data::ServerModelInfo> serverModelInfo_ {};
       // The status of the development host.
       shared_ptr<string> status_ {};
       // Whether ASP streaming connection is supported.
       shared_ptr<bool> supportASP_ {};
-      // The category of the system cloud disk.
+      // The type of the system cloud disk.
       shared_ptr<string> systemDiskCategory_ {};
       // The size of the system cloud disk. Unit: GB.
       shared_ptr<int32_t> systemDiskSize_ {};
@@ -342,7 +594,7 @@ namespace Models
 
 
   protected:
-    // The details of the development host.
+    // The development host details.
     shared_ptr<DescribeWuyingServerResponseBody::Data> data_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

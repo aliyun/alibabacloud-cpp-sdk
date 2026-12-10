@@ -50,6 +50,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ModelTemplateId, modelTemplateId_);
         DARABONBA_PTR_TO_JSON(Name, name_);
         DARABONBA_PTR_TO_JSON(RefScope, refScope_);
+        DARABONBA_PTR_TO_JSON(Source, source_);
         DARABONBA_PTR_TO_JSON(UserCount, userCount_);
         DARABONBA_PTR_TO_JSON(UserGroupCount, userGroupCount_);
       };
@@ -63,6 +64,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(ModelTemplateId, modelTemplateId_);
         DARABONBA_PTR_FROM_JSON(Name, name_);
         DARABONBA_PTR_FROM_JSON(RefScope, refScope_);
+        DARABONBA_PTR_FROM_JSON(Source, source_);
         DARABONBA_PTR_FROM_JSON(UserCount, userCount_);
         DARABONBA_PTR_FROM_JSON(UserGroupCount, userGroupCount_);
       };
@@ -79,7 +81,8 @@ namespace Models
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->agentPlatform_ == nullptr
         && this->agentProvider_ == nullptr && this->config_ == nullptr && this->description_ == nullptr && this->hasModel_ == nullptr && this->modelCount_ == nullptr
-        && this->modelTemplateId_ == nullptr && this->name_ == nullptr && this->refScope_ == nullptr && this->userCount_ == nullptr && this->userGroupCount_ == nullptr; };
+        && this->modelTemplateId_ == nullptr && this->name_ == nullptr && this->refScope_ == nullptr && this->source_ == nullptr && this->userCount_ == nullptr
+        && this->userGroupCount_ == nullptr; };
       // agentPlatform Field Functions 
       bool hasAgentPlatform() const { return this->agentPlatform_ != nullptr;};
       void deleteAgentPlatform() { this->agentPlatform_ = nullptr;};
@@ -143,6 +146,13 @@ namespace Models
       inline Data& setRefScope(string refScope) { DARABONBA_PTR_SET_VALUE(refScope_, refScope) };
 
 
+      // source Field Functions 
+      bool hasSource() const { return this->source_ != nullptr;};
+      void deleteSource() { this->source_ = nullptr;};
+      inline string getSource() const { DARABONBA_PTR_GET_DEFAULT(source_, "") };
+      inline Data& setSource(string source) { DARABONBA_PTR_SET_VALUE(source_, source) };
+
+
       // userCount Field Functions 
       bool hasUserCount() const { return this->userCount_ != nullptr;};
       void deleteUserCount() { this->userCount_ = nullptr;};
@@ -158,27 +168,29 @@ namespace Models
 
 
     protected:
-      // The Agent platform (such as ENTERPRISE or ENTERPRISE_JVS).
+      // The Agent platform, such as ENTERPRISE or ENTERPRISE_JVS.
       shared_ptr<string> agentPlatform_ {};
-      // The Agent provider name.
+      // The name of the agent provider.
       shared_ptr<string> agentProvider_ {};
-      // The model group configuration JSON object.
+      // The JSON object for the model group configuration.
       shared_ptr<string> config_ {};
-      // The template group description.
+      // The description of the template group.
       shared_ptr<string> description_ {};
-      // Specifies whether models are configured in the group.
+      // Specifies whether a model is configured in the group.
       shared_ptr<bool> hasModel_ {};
-      // The number of models in the model group, including referenced system provider models.
+      // The number of models in the model group, including the number of referenced system provider models.
       shared_ptr<int32_t> modelCount_ {};
-      // The model group ID.
+      // The ID of the model group.
       shared_ptr<string> modelTemplateId_ {};
-      // The template group name.
+      // The name of the template group.
       shared_ptr<string> name_ {};
-      // The group authorization scope. Valid values: ALL_USER (all users) and USER_MIXED (a mix of user groups and users, only for Common groups).
+      // The authorization scope of the group. Valid values: ALL_USER: all users. USER_MIXED: a mix of user groups and users, which applies only to Common groups.
       shared_ptr<string> refScope_ {};
-      // The number of authorized users in the group. This value is returned only when ListModelTemplates is called and refScope is USER_MIXED. Otherwise, the value is null.
+      // The source of the group. A value of User indicates a custom group, and a value of System indicates a system group.
+      shared_ptr<string> source_ {};
+      // The number of authorized users in the group. This parameter is returned only when ListModelTemplates is called and refScope is set to USER_MIXED. Otherwise, null is returned.
       shared_ptr<int32_t> userCount_ {};
-      // The number of authorized user groups in the group. This value is returned only when ListModelTemplates is called and refScope is USER_MIXED. Otherwise, the value is null.
+      // The number of authorized user groups in the group. This parameter is returned only when ListModelTemplates is called and refScope is set to USER_MIXED. Otherwise, null is returned.
       shared_ptr<int32_t> userGroupCount_ {};
     };
 
@@ -224,7 +236,7 @@ namespace Models
   protected:
     // The list of returned data objects.
     shared_ptr<vector<ListModelTemplatesResponseBody::Data>> data_ {};
-    // The page number of the current query results.
+    // The current page number of the query results.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of query results per page.
     shared_ptr<int32_t> pageSize_ {};

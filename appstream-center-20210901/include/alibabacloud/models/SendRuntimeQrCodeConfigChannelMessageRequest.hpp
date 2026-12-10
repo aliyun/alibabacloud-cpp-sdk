@@ -90,11 +90,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> code_ {};
-    // The IDs of the runtime resources, such as cloud desktop IDs. You can specify 1 to 200 IDs.
+    // The list of runtime resource IDs, such as cloud desktop IDs. You can specify 1 to 200 IDs.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> runtimeIds_ {};
-    // The runtime environment type of the runtime resource. Currently, only CloudDesktop is supported.
+    // The runtime environment type. Only CloudDesktop (cloud desktop) is supported.
     // 
     // This parameter is required.
     shared_ptr<string> runtimeType_ {};

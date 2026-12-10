@@ -74,7 +74,9 @@ namespace Models
     protected:
       // The order ID.
       shared_ptr<string> orderId_ {};
-      // The list of workstation IDs.
+      // The list of WUYING server IDs.
+      // 
+      // **When AutoPay is set to false and the order is unpaid, these IDs are pre-allocated for the order. The actual WUYING servers are not yet created, and you cannot perform deletion or other resource operations based on these IDs.** Pay the order corresponding to the returned OrderId first, and then call [ListWuyingServer](~~ListWuyingServer~~) to confirm that the WUYING servers are created and check their current status.
       shared_ptr<vector<string>> wuyingServerIdList_ {};
     };
 

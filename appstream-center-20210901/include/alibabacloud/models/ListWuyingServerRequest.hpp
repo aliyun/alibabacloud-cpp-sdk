@@ -23,6 +23,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ExpiredTimeEnd, expiredTimeEnd_);
       DARABONBA_PTR_TO_JSON(ExpiredTimeStart, expiredTimeStart_);
       DARABONBA_PTR_TO_JSON(ImageId, imageId_);
+      DARABONBA_PTR_TO_JSON(ModelName, modelName_);
       DARABONBA_PTR_TO_JSON(NetworkInterfaceIp, networkInterfaceIp_);
       DARABONBA_PTR_TO_JSON(OfficeSiteId, officeSiteId_);
       DARABONBA_PTR_TO_JSON(PageNumber, pageNumber_);
@@ -46,6 +47,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ExpiredTimeEnd, expiredTimeEnd_);
       DARABONBA_PTR_FROM_JSON(ExpiredTimeStart, expiredTimeStart_);
       DARABONBA_PTR_FROM_JSON(ImageId, imageId_);
+      DARABONBA_PTR_FROM_JSON(ModelName, modelName_);
       DARABONBA_PTR_FROM_JSON(NetworkInterfaceIp, networkInterfaceIp_);
       DARABONBA_PTR_FROM_JSON(OfficeSiteId, officeSiteId_);
       DARABONBA_PTR_FROM_JSON(PageNumber, pageNumber_);
@@ -72,9 +74,10 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->addVirtualNodePoolStatusList_ == nullptr
         && this->bizRegionId_ == nullptr && this->bizType_ == nullptr && this->chargeType_ == nullptr && this->createTimeEnd_ == nullptr && this->createTimeStart_ == nullptr
-        && this->expiredTimeEnd_ == nullptr && this->expiredTimeStart_ == nullptr && this->imageId_ == nullptr && this->networkInterfaceIp_ == nullptr && this->officeSiteId_ == nullptr
-        && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->productType_ == nullptr && this->serverInstanceType_ == nullptr && this->status_ == nullptr
-        && this->users_ == nullptr && this->virtualNodePoolId_ == nullptr && this->wuyingServerIdList_ == nullptr && this->wuyingServerNameOrId_ == nullptr && this->zoneId_ == nullptr; };
+        && this->expiredTimeEnd_ == nullptr && this->expiredTimeStart_ == nullptr && this->imageId_ == nullptr && this->modelName_ == nullptr && this->networkInterfaceIp_ == nullptr
+        && this->officeSiteId_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->productType_ == nullptr && this->serverInstanceType_ == nullptr
+        && this->status_ == nullptr && this->users_ == nullptr && this->virtualNodePoolId_ == nullptr && this->wuyingServerIdList_ == nullptr && this->wuyingServerNameOrId_ == nullptr
+        && this->zoneId_ == nullptr; };
     // addVirtualNodePoolStatusList Field Functions 
     bool hasAddVirtualNodePoolStatusList() const { return this->addVirtualNodePoolStatusList_ != nullptr;};
     void deleteAddVirtualNodePoolStatusList() { this->addVirtualNodePoolStatusList_ = nullptr;};
@@ -138,6 +141,13 @@ namespace Models
     void deleteImageId() { this->imageId_ = nullptr;};
     inline string getImageId() const { DARABONBA_PTR_GET_DEFAULT(imageId_, "") };
     inline ListWuyingServerRequest& setImageId(string imageId) { DARABONBA_PTR_SET_VALUE(imageId_, imageId) };
+
+
+    // modelName Field Functions 
+    bool hasModelName() const { return this->modelName_ != nullptr;};
+    void deleteModelName() { this->modelName_ = nullptr;};
+    inline string getModelName() const { DARABONBA_PTR_GET_DEFAULT(modelName_, "") };
+    inline ListWuyingServerRequest& setModelName(string modelName) { DARABONBA_PTR_SET_VALUE(modelName_, modelName) };
 
 
     // networkInterfaceIp Field Functions 
@@ -237,16 +247,18 @@ namespace Models
     shared_ptr<int32_t> bizType_ {};
     // The billing method.
     shared_ptr<string> chargeType_ {};
-    // The end time of the creation time range. The time is in ISO 8601 format and exclusive.
+    // The end time of the creation time range in ISO 8601 format, exclusive.
     shared_ptr<string> createTimeEnd_ {};
-    // The start time of the creation time range. The time is in ISO 8601 format and inclusive.
+    // The start time of the creation time range in ISO 8601 format, inclusive.
     shared_ptr<string> createTimeStart_ {};
-    // The end time of the expiration time range. The time is in ISO 8601 format and exclusive.
+    // The end time of the expiration time range in ISO 8601 format, exclusive.
     shared_ptr<string> expiredTimeEnd_ {};
-    // The start time of the expiration time range. The time is in ISO 8601 format and inclusive.
+    // The start time of the expiration time range in ISO 8601 format, inclusive.
     shared_ptr<string> expiredTimeStart_ {};
     // The image ID.
     shared_ptr<string> imageId_ {};
+    // The substring of the model display name. This parameter is used for filtering only when ProductType is set to WuyingModelServer.
+    shared_ptr<string> modelName_ {};
     // The internal IP address.
     shared_ptr<string> networkInterfaceIp_ {};
     // The office network ID.

@@ -110,9 +110,9 @@ namespace Models
 
 
     protected:
-      // The user-defined tag key.
+      // The custom tag key.
       shared_ptr<string> key_ {};
-      // The user-defined tag value.
+      // The custom tag value.
       shared_ptr<string> value_ {};
     };
 
@@ -289,12 +289,13 @@ namespace Models
 
 
   protected:
-    // The list of supported regions. WUYING images are centralized. Use this parameter to query the regions where the image is deployed.
+    // The list of supported regions. WUYING images are centralized. You can use this parameter to query the regions where the image is deployed.
     shared_ptr<vector<string>> bizRegionIdList_ {};
-    // The business type. This parameter is not publicly available.
+    // The business type. This parameter is not exposed for external use.
     shared_ptr<int32_t> bizType_ {};
-    // The list of all business types. This parameter is not publicly available.
+    // The list of all business types. This parameter is not exposed for external use.
     shared_ptr<vector<int32_t>> bizTypeList_ {};
+    // The image distribution identifier. Used to filter images by inclusion relationship. Fuzzy match is supported. Example: AgenticComputer. If this parameter is omitted, images are not filtered by distribution. It can be used together with other query conditions.
     shared_ptr<string> distro_ {};
     // The list of features supported by the image.
     shared_ptr<vector<string>> featureList_ {};
@@ -302,7 +303,7 @@ namespace Models
     shared_ptr<string> fotaVersion_ {};
     // The image ID.
     shared_ptr<string> imageId_ {};
-    // The image name. Fuzzy match is supported.
+    // The image name. Fuzzy search is supported.
     shared_ptr<string> imageName_ {};
     // The image type.
     shared_ptr<string> imageType_ {};
@@ -314,23 +315,23 @@ namespace Models
     shared_ptr<string> packageType_ {};
     // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page for paging queries. Maximum value: 100. Default value: 10.
+    // The number of entries per page for paging in a paged query. Maximum value: 100. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
     // The operating system platform name.
     shared_ptr<string> platformName_ {};
-    // The list of supported platform types. For valid values, refer to PlatformName above.
+    // The list of supported platform types. For valid values, refer to PlatformName.
     shared_ptr<vector<string>> platformNameList_ {};
     // The product type.
     shared_ptr<string> productType_ {};
-    // The list of products supported when the image supports multiple products.
+    // The list of supported products when the image supports multiple products.
     shared_ptr<vector<string>> productTypeList_ {};
-    // The protocol type of the image.
+    // The image protocol type.
     shared_ptr<string> protocolType_ {};
-    // Queries images of specific defined specifications.
+    // The defined specifications of the images to query.
     shared_ptr<string> resourceInstanceType_ {};
-    // The image status. Specifies the status of images to query. By default, all images that are not deleted are queried.
+    // The image status. Specifies the status of the images to query. By default, all non-deleted images are queried.
     shared_ptr<string> status_ {};
-    // The tags for query.
+    // The tags used for the query.
     shared_ptr<vector<ListImageRequest::TagList>> tagList_ {};
   };
 

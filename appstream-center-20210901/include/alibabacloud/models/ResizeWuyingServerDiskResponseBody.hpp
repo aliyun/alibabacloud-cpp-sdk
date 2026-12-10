@@ -59,7 +59,7 @@ namespace Models
 
 
     protected:
-      // The ID of the order.
+      // The order ID.
       shared_ptr<string> orderId_ {};
     };
 

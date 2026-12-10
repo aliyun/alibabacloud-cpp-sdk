@@ -81,11 +81,11 @@ namespace Models
     // 
     // This option applies to Enterprise Edition or container workstations that support this setting.
     shared_ptr<string> afterStatus_ {};
-    // The product type of the target workstation. It must match the actual type of the resource. For Enterprise Edition workstations, use `WuyingServer`. If this parameter is omitted, `WuyingServer` is used by default.
+    // The product type of the target workstation, which must match the actual type of the resource. For Enterprise Edition workstations, use `WuyingServer`. If this parameter is omitted, `WuyingServer` is used by default.
     shared_ptr<string> productType_ {};
-    // The ID of the promotion. It is used to identify a promotional event or coupon.
+    // The ID of the promotion, which is used to identify a promotional event or coupon.
     shared_ptr<string> promotionId_ {};
-    // The ID of the target workstation specification. This parameter is required when you call the operation. Select a specification that is available in the region where the workstation is located and compatible with existing resources.
+    // The ID of the target workstation specification. This parameter is required when you call the operation. Select a specification that is available in the region where the workstation resides and is compatible with existing resources.
     // 
     // **Limits:** Conversion between CPU specifications and GPU specifications is not supported.
     shared_ptr<string> serverInstanceType_ {};

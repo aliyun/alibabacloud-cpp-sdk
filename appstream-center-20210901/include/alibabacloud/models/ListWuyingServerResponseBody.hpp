@@ -66,6 +66,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ResourceSessionStatus, resourceSessionStatus_);
         DARABONBA_PTR_TO_JSON(SecurityGroupIds, securityGroupIds_);
         DARABONBA_PTR_TO_JSON(ServerInstanceTypeInfo, serverInstanceTypeInfo_);
+        DARABONBA_PTR_TO_JSON(ServerModelInfo, serverModelInfo_);
         DARABONBA_PTR_TO_JSON(Sessions, sessions_);
         DARABONBA_PTR_TO_JSON(Status, status_);
         DARABONBA_PTR_TO_JSON(SubPayType, subPayType_);
@@ -110,6 +111,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(ResourceSessionStatus, resourceSessionStatus_);
         DARABONBA_PTR_FROM_JSON(SecurityGroupIds, securityGroupIds_);
         DARABONBA_PTR_FROM_JSON(ServerInstanceTypeInfo, serverInstanceTypeInfo_);
+        DARABONBA_PTR_FROM_JSON(ServerModelInfo, serverModelInfo_);
         DARABONBA_PTR_FROM_JSON(Sessions, sessions_);
         DARABONBA_PTR_FROM_JSON(Status, status_);
         DARABONBA_PTR_FROM_JSON(SubPayType, subPayType_);
@@ -179,8 +181,145 @@ namespace Models
       protected:
         // The start time of the session in ISO 8601 format.
         shared_ptr<string> resourceSessionStartTime_ {};
-        // The user ID.
+        // The ID of the user.
         shared_ptr<string> userId_ {};
+      };
+
+      class ServerModelInfo : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const ServerModelInfo& obj) { 
+          DARABONBA_PTR_TO_JSON(InferenceEngine, inferenceEngine_);
+          DARABONBA_PTR_TO_JSON(InputModalities, inputModalities_);
+          DARABONBA_PTR_TO_JSON(MaxModelLen, maxModelLen_);
+          DARABONBA_PTR_TO_JSON(MaxNumSeqs, maxNumSeqs_);
+          DARABONBA_PTR_TO_JSON(ModelAccessMethod, modelAccessMethod_);
+          DARABONBA_PTR_TO_JSON(ModelId, modelId_);
+          DARABONBA_PTR_TO_JSON(ModelName, modelName_);
+          DARABONBA_PTR_TO_JSON(ModelServiceInferenceStatus, modelServiceInferenceStatus_);
+          DARABONBA_PTR_TO_JSON(OutputModalities, outputModalities_);
+          DARABONBA_PTR_TO_JSON(ServedModelName, servedModelName_);
+        };
+        friend void from_json(const Darabonba::Json& j, ServerModelInfo& obj) { 
+          DARABONBA_PTR_FROM_JSON(InferenceEngine, inferenceEngine_);
+          DARABONBA_PTR_FROM_JSON(InputModalities, inputModalities_);
+          DARABONBA_PTR_FROM_JSON(MaxModelLen, maxModelLen_);
+          DARABONBA_PTR_FROM_JSON(MaxNumSeqs, maxNumSeqs_);
+          DARABONBA_PTR_FROM_JSON(ModelAccessMethod, modelAccessMethod_);
+          DARABONBA_PTR_FROM_JSON(ModelId, modelId_);
+          DARABONBA_PTR_FROM_JSON(ModelName, modelName_);
+          DARABONBA_PTR_FROM_JSON(ModelServiceInferenceStatus, modelServiceInferenceStatus_);
+          DARABONBA_PTR_FROM_JSON(OutputModalities, outputModalities_);
+          DARABONBA_PTR_FROM_JSON(ServedModelName, servedModelName_);
+        };
+        ServerModelInfo() = default ;
+        ServerModelInfo(const ServerModelInfo &) = default ;
+        ServerModelInfo(ServerModelInfo &&) = default ;
+        ServerModelInfo(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~ServerModelInfo() = default ;
+        ServerModelInfo& operator=(const ServerModelInfo &) = default ;
+        ServerModelInfo& operator=(ServerModelInfo &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->inferenceEngine_ == nullptr
+        && this->inputModalities_ == nullptr && this->maxModelLen_ == nullptr && this->maxNumSeqs_ == nullptr && this->modelAccessMethod_ == nullptr && this->modelId_ == nullptr
+        && this->modelName_ == nullptr && this->modelServiceInferenceStatus_ == nullptr && this->outputModalities_ == nullptr && this->servedModelName_ == nullptr; };
+        // inferenceEngine Field Functions 
+        bool hasInferenceEngine() const { return this->inferenceEngine_ != nullptr;};
+        void deleteInferenceEngine() { this->inferenceEngine_ = nullptr;};
+        inline string getInferenceEngine() const { DARABONBA_PTR_GET_DEFAULT(inferenceEngine_, "") };
+        inline ServerModelInfo& setInferenceEngine(string inferenceEngine) { DARABONBA_PTR_SET_VALUE(inferenceEngine_, inferenceEngine) };
+
+
+        // inputModalities Field Functions 
+        bool hasInputModalities() const { return this->inputModalities_ != nullptr;};
+        void deleteInputModalities() { this->inputModalities_ = nullptr;};
+        inline const vector<string> & getInputModalities() const { DARABONBA_PTR_GET_CONST(inputModalities_, vector<string>) };
+        inline vector<string> getInputModalities() { DARABONBA_PTR_GET(inputModalities_, vector<string>) };
+        inline ServerModelInfo& setInputModalities(const vector<string> & inputModalities) { DARABONBA_PTR_SET_VALUE(inputModalities_, inputModalities) };
+        inline ServerModelInfo& setInputModalities(vector<string> && inputModalities) { DARABONBA_PTR_SET_RVALUE(inputModalities_, inputModalities) };
+
+
+        // maxModelLen Field Functions 
+        bool hasMaxModelLen() const { return this->maxModelLen_ != nullptr;};
+        void deleteMaxModelLen() { this->maxModelLen_ = nullptr;};
+        inline int64_t getMaxModelLen() const { DARABONBA_PTR_GET_DEFAULT(maxModelLen_, 0L) };
+        inline ServerModelInfo& setMaxModelLen(int64_t maxModelLen) { DARABONBA_PTR_SET_VALUE(maxModelLen_, maxModelLen) };
+
+
+        // maxNumSeqs Field Functions 
+        bool hasMaxNumSeqs() const { return this->maxNumSeqs_ != nullptr;};
+        void deleteMaxNumSeqs() { this->maxNumSeqs_ = nullptr;};
+        inline int32_t getMaxNumSeqs() const { DARABONBA_PTR_GET_DEFAULT(maxNumSeqs_, 0) };
+        inline ServerModelInfo& setMaxNumSeqs(int32_t maxNumSeqs) { DARABONBA_PTR_SET_VALUE(maxNumSeqs_, maxNumSeqs) };
+
+
+        // modelAccessMethod Field Functions 
+        bool hasModelAccessMethod() const { return this->modelAccessMethod_ != nullptr;};
+        void deleteModelAccessMethod() { this->modelAccessMethod_ = nullptr;};
+        inline string getModelAccessMethod() const { DARABONBA_PTR_GET_DEFAULT(modelAccessMethod_, "") };
+        inline ServerModelInfo& setModelAccessMethod(string modelAccessMethod) { DARABONBA_PTR_SET_VALUE(modelAccessMethod_, modelAccessMethod) };
+
+
+        // modelId Field Functions 
+        bool hasModelId() const { return this->modelId_ != nullptr;};
+        void deleteModelId() { this->modelId_ = nullptr;};
+        inline string getModelId() const { DARABONBA_PTR_GET_DEFAULT(modelId_, "") };
+        inline ServerModelInfo& setModelId(string modelId) { DARABONBA_PTR_SET_VALUE(modelId_, modelId) };
+
+
+        // modelName Field Functions 
+        bool hasModelName() const { return this->modelName_ != nullptr;};
+        void deleteModelName() { this->modelName_ = nullptr;};
+        inline string getModelName() const { DARABONBA_PTR_GET_DEFAULT(modelName_, "") };
+        inline ServerModelInfo& setModelName(string modelName) { DARABONBA_PTR_SET_VALUE(modelName_, modelName) };
+
+
+        // modelServiceInferenceStatus Field Functions 
+        bool hasModelServiceInferenceStatus() const { return this->modelServiceInferenceStatus_ != nullptr;};
+        void deleteModelServiceInferenceStatus() { this->modelServiceInferenceStatus_ = nullptr;};
+        inline string getModelServiceInferenceStatus() const { DARABONBA_PTR_GET_DEFAULT(modelServiceInferenceStatus_, "") };
+        inline ServerModelInfo& setModelServiceInferenceStatus(string modelServiceInferenceStatus) { DARABONBA_PTR_SET_VALUE(modelServiceInferenceStatus_, modelServiceInferenceStatus) };
+
+
+        // outputModalities Field Functions 
+        bool hasOutputModalities() const { return this->outputModalities_ != nullptr;};
+        void deleteOutputModalities() { this->outputModalities_ = nullptr;};
+        inline const vector<string> & getOutputModalities() const { DARABONBA_PTR_GET_CONST(outputModalities_, vector<string>) };
+        inline vector<string> getOutputModalities() { DARABONBA_PTR_GET(outputModalities_, vector<string>) };
+        inline ServerModelInfo& setOutputModalities(const vector<string> & outputModalities) { DARABONBA_PTR_SET_VALUE(outputModalities_, outputModalities) };
+        inline ServerModelInfo& setOutputModalities(vector<string> && outputModalities) { DARABONBA_PTR_SET_RVALUE(outputModalities_, outputModalities) };
+
+
+        // servedModelName Field Functions 
+        bool hasServedModelName() const { return this->servedModelName_ != nullptr;};
+        void deleteServedModelName() { this->servedModelName_ = nullptr;};
+        inline string getServedModelName() const { DARABONBA_PTR_GET_DEFAULT(servedModelName_, "") };
+        inline ServerModelInfo& setServedModelName(string servedModelName) { DARABONBA_PTR_SET_VALUE(servedModelName_, servedModelName) };
+
+
+      protected:
+        // The default inference engine in the deployment configuration.
+        shared_ptr<string> inferenceEngine_ {};
+        // The list of model input modalities.
+        shared_ptr<vector<string>> inputModalities_ {};
+        // The maximum context length in the runtime configuration, in tokens.
+        shared_ptr<int64_t> maxModelLen_ {};
+        // The maximum concurrency in the runtime configuration.
+        shared_ptr<int32_t> maxNumSeqs_ {};
+        // The model access method. A value of Normal indicates standard access, and a value of Lan indicates local area network (LAN) access.
+        shared_ptr<string> modelAccessMethod_ {};
+        // The ID of the real model associated with the workspace.
+        shared_ptr<string> modelId_ {};
+        // The display name of the model.
+        shared_ptr<string> modelName_ {};
+        // The model service inference status reported by the unique persistent session of the workstation. This field is omitted when no available status is present.
+        shared_ptr<string> modelServiceInferenceStatus_ {};
+        // The list of model output modalities.
+        shared_ptr<vector<string>> outputModalities_ {};
+        // The custom model ID used when accessing the model service.
+        shared_ptr<string> servedModelName_ {};
       };
 
       class ServerInstanceTypeInfo : public Darabonba::Model {
@@ -263,7 +402,7 @@ namespace Models
         shared_ptr<string> gpu_ {};
         // The GPU memory size in MB.
         shared_ptr<int32_t> gpuMemory_ {};
-        // The description of the GPU specifications.
+        // The GPU specification description.
         shared_ptr<string> gpuSpec_ {};
         // The memory size in MB.
         shared_ptr<int32_t> memory_ {};
@@ -309,7 +448,7 @@ namespace Models
 
 
       protected:
-        // Indicates whether the IP address is the primary private IP address. A value of true indicates that it is the primary private IP address. A value of false indicates that it is a secondary private IP address.
+        // Specifies whether the IP address is the primary private IP address. A value of true indicates the primary private IP address, and a value of false indicates a secondary private IP address.
         shared_ptr<bool> primary_ {};
         // The private IP address.
         shared_ptr<string> privateIpAddress_ {};
@@ -355,7 +494,7 @@ namespace Models
       protected:
         // The instance ID.
         shared_ptr<string> instanceId_ {};
-        // The ID of the ENI.
+        // The ID of the elastic network interface.
         shared_ptr<string> networkInterfaceId_ {};
       };
 
@@ -424,15 +563,15 @@ namespace Models
 
 
       protected:
-        // The category of the data cloud disk.
+        // The data cloud disk type.
         shared_ptr<string> dataDiskCategory_ {};
-        // The ID of the data cloud disk.
+        // The data cloud disk ID.
         shared_ptr<string> dataDiskId_ {};
-        // The serial number of the data cloud disk.
+        // The data cloud disk sequence number.
         shared_ptr<string> dataDiskNo_ {};
-        // The performance level of the data cloud disk.
+        // The data cloud disk performance level.
         shared_ptr<string> dataDiskPerformanceLevel_ {};
-        // The size of the data cloud disk, in GB.
+        // The data cloud disk size in GB.
         shared_ptr<int32_t> dataDiskSize_ {};
       };
 
@@ -441,11 +580,11 @@ namespace Models
         && this->dataDisk_ == nullptr && this->eniPrivateIpAddressQuantity_ == nullptr && this->erdmaStatus_ == nullptr && this->expiredTime_ == nullptr && this->fotaVersion_ == nullptr
         && this->imageId_ == nullptr && this->imageName_ == nullptr && this->instanceInfoList_ == nullptr && this->maxPrice_ == nullptr && this->networkInterfaceIp_ == nullptr
         && this->officeSiteId_ == nullptr && this->officeSiteName_ == nullptr && this->officeSiteType_ == nullptr && this->osType_ == nullptr && this->policyGroupIdList_ == nullptr
-        && this->privateIpSets_ == nullptr && this->resourceSessionStatus_ == nullptr && this->securityGroupIds_ == nullptr && this->serverInstanceTypeInfo_ == nullptr && this->sessions_ == nullptr
-        && this->status_ == nullptr && this->subPayType_ == nullptr && this->supportASP_ == nullptr && this->systemDiskCategory_ == nullptr && this->systemDiskId_ == nullptr
-        && this->systemDiskPerformanceLevel_ == nullptr && this->systemDiskSize_ == nullptr && this->timerGroupId_ == nullptr && this->users_ == nullptr && this->virtualKubeletIp_ == nullptr
-        && this->virtualNodePoolId_ == nullptr && this->vkUpgradeNeeded_ == nullptr && this->vkVersion_ == nullptr && this->wuyingServerId_ == nullptr && this->wuyingServerName_ == nullptr
-        && this->zoneId_ == nullptr; };
+        && this->privateIpSets_ == nullptr && this->resourceSessionStatus_ == nullptr && this->securityGroupIds_ == nullptr && this->serverInstanceTypeInfo_ == nullptr && this->serverModelInfo_ == nullptr
+        && this->sessions_ == nullptr && this->status_ == nullptr && this->subPayType_ == nullptr && this->supportASP_ == nullptr && this->systemDiskCategory_ == nullptr
+        && this->systemDiskId_ == nullptr && this->systemDiskPerformanceLevel_ == nullptr && this->systemDiskSize_ == nullptr && this->timerGroupId_ == nullptr && this->users_ == nullptr
+        && this->virtualKubeletIp_ == nullptr && this->virtualNodePoolId_ == nullptr && this->vkUpgradeNeeded_ == nullptr && this->vkVersion_ == nullptr && this->wuyingServerId_ == nullptr
+        && this->wuyingServerName_ == nullptr && this->zoneId_ == nullptr; };
       // addVirtualNodePoolStatus Field Functions 
       bool hasAddVirtualNodePoolStatus() const { return this->addVirtualNodePoolStatus_ != nullptr;};
       void deleteAddVirtualNodePoolStatus() { this->addVirtualNodePoolStatus_ = nullptr;};
@@ -633,6 +772,15 @@ namespace Models
       inline WuyingServerList& setServerInstanceTypeInfo(WuyingServerList::ServerInstanceTypeInfo && serverInstanceTypeInfo) { DARABONBA_PTR_SET_RVALUE(serverInstanceTypeInfo_, serverInstanceTypeInfo) };
 
 
+      // serverModelInfo Field Functions 
+      bool hasServerModelInfo() const { return this->serverModelInfo_ != nullptr;};
+      void deleteServerModelInfo() { this->serverModelInfo_ = nullptr;};
+      inline const WuyingServerList::ServerModelInfo & getServerModelInfo() const { DARABONBA_PTR_GET_CONST(serverModelInfo_, WuyingServerList::ServerModelInfo) };
+      inline WuyingServerList::ServerModelInfo getServerModelInfo() { DARABONBA_PTR_GET(serverModelInfo_, WuyingServerList::ServerModelInfo) };
+      inline WuyingServerList& setServerModelInfo(const WuyingServerList::ServerModelInfo & serverModelInfo) { DARABONBA_PTR_SET_VALUE(serverModelInfo_, serverModelInfo) };
+      inline WuyingServerList& setServerModelInfo(WuyingServerList::ServerModelInfo && serverModelInfo) { DARABONBA_PTR_SET_RVALUE(serverModelInfo_, serverModelInfo) };
+
+
       // sessions Field Functions 
       bool hasSessions() const { return this->sessions_ != nullptr;};
       void deleteSessions() { this->sessions_ = nullptr;};
@@ -757,13 +905,13 @@ namespace Models
 
 
     protected:
-      // The status of adding to the virtual node pool.
+      // The status of joining a virtual node pool.
       shared_ptr<string> addVirtualNodePoolStatus_ {};
-      // The UID of the tenant.
+      // The tenant UID.
       shared_ptr<int64_t> aliUid_ {};
-      // The bandwidth, in Mbit/s.
+      // The bandwidth in Mbit/s.
       shared_ptr<int32_t> bandwidth_ {};
-      // The region ID.
+      // The region.
       shared_ptr<string> bizRegionId_ {};
       // The billing method.
       shared_ptr<string> chargeType_ {};
@@ -777,36 +925,38 @@ namespace Models
       shared_ptr<string> erdmaStatus_ {};
       // The expiration time in ISO 8601 format.
       shared_ptr<string> expiredTime_ {};
-      // The FOTA version number.
+      // The FOTA version.
       shared_ptr<string> fotaVersion_ {};
       // The image ID.
       shared_ptr<string> imageId_ {};
-      // The name of the image.
+      // The image name.
       shared_ptr<string> imageName_ {};
-      // The list of workstation instance information.
+      // The list of workspace instance information.
       shared_ptr<vector<WuyingServerList::InstanceInfoList>> instanceInfoList_ {};
-      // The maximum price for the spot instance.
+      // The maximum price of a spot instance.
       shared_ptr<float> maxPrice_ {};
       // The internal IP address.
       shared_ptr<string> networkInterfaceIp_ {};
       // The office network ID.
       shared_ptr<string> officeSiteId_ {};
-      // The name of the office network.
+      // The office network name.
       shared_ptr<string> officeSiteName_ {};
-      // The network type.
+      // The office network type.
       shared_ptr<string> officeSiteType_ {};
-      // The type of the operating system.
+      // The operating system type.
       shared_ptr<string> osType_ {};
       // The list of policy group IDs.
       shared_ptr<vector<string>> policyGroupIdList_ {};
       // The set of private IP addresses, including the primary and secondary IP addresses.
       shared_ptr<vector<WuyingServerList::PrivateIpSets>> privateIpSets_ {};
-      // The resource session status.
+      // The status of the resource session.
       shared_ptr<string> resourceSessionStatus_ {};
       // The list of security group IDs.
       shared_ptr<vector<string>> securityGroupIds_ {};
       // The instance type information.
       shared_ptr<WuyingServerList::ServerInstanceTypeInfo> serverInstanceTypeInfo_ {};
+      // The model workspace information. This parameter is returned when a real model ID is configured for the delivery group.
+      shared_ptr<WuyingServerList::ServerModelInfo> serverModelInfo_ {};
       // The list of sessions.
       shared_ptr<vector<WuyingServerList::Sessions>> sessions_ {};
       // The workstation status.
@@ -815,13 +965,13 @@ namespace Models
       shared_ptr<string> subPayType_ {};
       // Whether ASP streaming connection is supported.
       shared_ptr<bool> supportASP_ {};
-      // The category of the system cloud disk.
+      // The system cloud disk type.
       shared_ptr<string> systemDiskCategory_ {};
       // The ID of the system cloud disk.
       shared_ptr<string> systemDiskId_ {};
-      // The performance level of the system cloud disk.
+      // The system cloud disk performance level.
       shared_ptr<string> systemDiskPerformanceLevel_ {};
-      // The size of the system cloud disk in GB.
+      // The system cloud disk size in GB.
       shared_ptr<int32_t> systemDiskSize_ {};
       // The ID of the scheduled task group.
       shared_ptr<string> timerGroupId_ {};
@@ -831,13 +981,13 @@ namespace Models
       shared_ptr<string> virtualKubeletIp_ {};
       // The virtual node pool ID.
       shared_ptr<string> virtualNodePoolId_ {};
-      // Indicates whether a Virtual Kubelet upgrade is required.
+      // Specifies whether a Virtual Kubelet upgrade is required.
       shared_ptr<bool> vkUpgradeNeeded_ {};
       // The Virtual Kubelet version.
       shared_ptr<string> vkVersion_ {};
       // The workstation ID.
       shared_ptr<string> wuyingServerId_ {};
-      // The name of the workstation.
+      // The workstation name.
       shared_ptr<string> wuyingServerName_ {};
       // The zone ID.
       shared_ptr<string> zoneId_ {};
@@ -891,7 +1041,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The total count.
     shared_ptr<int32_t> totalCount_ {};
-    // The workstation information list.
+    // The list of workstation information.
     shared_ptr<vector<ListWuyingServerResponseBody::WuyingServerList>> wuyingServerList_ {};
   };
 

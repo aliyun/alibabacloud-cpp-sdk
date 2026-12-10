@@ -144,7 +144,7 @@ namespace Models
     shared_ptr<vector<BatchConfigRuntimeChannelResponseBody::Data>> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The number of configuration results, which is the same as the number of configuration items in ChannelConfigs.
+    // The total number of configuration results, which is the same as the number of configuration items in ChannelConfigs.
     shared_ptr<int32_t> totalCount_ {};
   };
 

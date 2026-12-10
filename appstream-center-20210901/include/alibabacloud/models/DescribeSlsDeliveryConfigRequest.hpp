@@ -64,7 +64,9 @@ namespace Models
 
 
     protected:
-      // The query condition for the product type to which the logs belong. If you specify this parameter, delivery scopes are filtered by the specified product type. The value must be consistent with the existing delivery configurations. For example, `WuyingServer` indicates Enterprise Edition workstations.
+      // The query condition for the product type to which the logs belong. If specified, delivery scopes are filtered by this product type, which must be consistent with the existing delivery configurations.
+      // 
+      // For example, `WuyingServer` indicates Enterprise Edition workstations.
       // 
       // This parameter is required.
       shared_ptr<string> productType_ {};
@@ -105,11 +107,11 @@ namespace Models
   protected:
     // Filters delivery scopes by the product type to which the logs belong. If this parameter is omitted or an empty list is passed, delivery scopes are not filtered by product type.
     shared_ptr<vector<DescribeSlsDeliveryConfigRequest::DeliveryScopes>> deliveryScopes_ {};
-    // The name of the SLS Logstore. Exact match is used. If this parameter is omitted, delivery scopes are not filtered by Logstore name.
+    // The name of the SLS Logstore. Exact match. If this parameter is omitted, delivery scopes are not filtered by Logstore name.
     shared_ptr<string> logStoreName_ {};
-    // The name of the SLS project. Exact match is used. If this parameter is omitted, delivery scopes are not filtered by project name.
+    // The name of the SLS project. Exact match. If this parameter is omitted, delivery scopes are not filtered by project name.
     shared_ptr<string> projectName_ {};
-    // The ID of the region where the SLS project is located. Exact match is used. If this parameter is omitted, delivery scopes are not filtered by region.
+    // The ID of the region where the SLS project is located. Exact match. If this parameter is omitted, delivery scopes are not filtered by region.
     shared_ptr<string> slsRegionId_ {};
   };
 

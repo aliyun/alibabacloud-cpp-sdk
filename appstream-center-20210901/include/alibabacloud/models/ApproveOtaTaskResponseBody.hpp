@@ -57,9 +57,9 @@ namespace Models
 
 
   protected:
-    // The execution result. A value of `success` indicates success. Otherwise, an error message is returned.
+    // The execution result. A value of `success` indicates that the call was successful. Otherwise, an error message is returned.
     shared_ptr<string> code_ {};
-    // The error message. This parameter is not returned if `Code` is `success`.
+    // The error message. This parameter is not returned when `Code` is `success`.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

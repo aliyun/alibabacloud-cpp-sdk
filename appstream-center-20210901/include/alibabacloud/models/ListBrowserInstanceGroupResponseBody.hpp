@@ -1037,7 +1037,7 @@ namespace Models
       shared_ptr<BrowserInstanceGroupModels::Duration> duration_ {};
       // The expiration time of the browser instance group. This parameter is not applicable to the MAU scenario and is not returned.
       shared_ptr<string> expiredTime_ {};
-      // The creation time of the browser instance group. The time follows the RFC 3339 standard in the `yyyy-MM-dd\\"T\\"HH:mm:ss.SSSXXX` format, which includes milliseconds and time zone offsets. The actual response uses the UTC offset `+00:00`.
+      // The creation time of the browser instance group. The time follows the RFC 3339 standard in the `yyyy-MM-dd\"T\"HH:mm:ss.SSSXXX` format, which includes milliseconds and time zone offsets. The actual response uses the UTC offset `+00:00`.
       shared_ptr<string> gmtCreate_ {};
       // The homepage URL of the browser instance group.
       shared_ptr<string> homepage_ {};

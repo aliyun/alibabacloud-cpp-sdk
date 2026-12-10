@@ -80,15 +80,15 @@ namespace Models
 
 
   protected:
-    // The Alibaba Cloud account IDs to add for sharing.
+    // The list of destination Alibaba Cloud account IDs to which you want to share the image. When you call this operation, you must specify at least one of AddAccount and RemoveAccount, and at least one of the lists must not be empty. If both lists are empty (not specifying a parameter is also considered empty), the operation returns the InvalidParameter.AddAccount/RemoveAccount error.
     shared_ptr<vector<int64_t>> addAccount_ {};
     // The business line. Only the Enterprise Edition scenario is supported. Default value: 1.
     shared_ptr<int32_t> bizType_ {};
-    // The source image ID.
+    // The ID of the source image.
     shared_ptr<string> imageId_ {};
-    // The product type, such as cloud desktop, cloud application, and workstation.
+    // The product type, such as cloud desktop, cloud application, or workstation.
     shared_ptr<string> productType_ {};
-    // The Alibaba Cloud account IDs to remove from sharing.
+    // The list of destination Alibaba Cloud account IDs from which you want to cancel image sharing. When you call this operation, you must specify at least one of AddAccount and RemoveAccount, and at least one of the lists must not be empty. If both lists are empty (not specifying a parameter is also considered empty), the operation returns the InvalidParameter.AddAccount/RemoveAccount error.
     shared_ptr<vector<int64_t>> removeAccount_ {};
   };
 

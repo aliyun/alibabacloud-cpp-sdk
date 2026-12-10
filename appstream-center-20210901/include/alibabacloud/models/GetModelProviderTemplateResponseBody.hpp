@@ -109,7 +109,7 @@ namespace Models
       shared_ptr<string> config_ {};
       // The description of the model provider template.
       shared_ptr<string> description_ {};
-      // Indicates whether the Wuying security gateway proxy is enabled.
+      // Specifies whether the Wuying secure gateway proxy is enabled.
       shared_ptr<bool> enableWuyingProxy_ {};
       // The name of the model provider template.
       shared_ptr<string> name_ {};

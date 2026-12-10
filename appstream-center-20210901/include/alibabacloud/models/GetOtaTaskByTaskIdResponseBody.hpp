@@ -84,13 +84,13 @@ namespace Models
 
 
   protected:
-    // The error code returned if the request failed.
+    // The error code returned when an error occurs.
     shared_ptr<string> code_ {};
-    // The error message returned if the request failed.
+    // The error message returned when an error occurs.
     shared_ptr<string> message_ {};
     // The OTA version.
     shared_ptr<string> otaVersion_ {};
-    // The release note that describes the content of the over-the-air update.
+    // The release notes that describe the content of the over-the-air update.
     shared_ptr<string> releaseNote_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

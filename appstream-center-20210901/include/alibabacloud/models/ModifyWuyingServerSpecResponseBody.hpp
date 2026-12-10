@@ -59,7 +59,7 @@ namespace Models
 
 
     protected:
-      // The ID of the order generated for this specification change. Returning an order ID does not mean that the specification change is complete.
+      // The ID of the order generated for the specification change. Returning an order ID does not indicate that the specification change is complete.
       shared_ptr<string> orderId_ {};
     };
 
@@ -84,7 +84,7 @@ namespace Models
   protected:
     // The processing result of the specification change.
     shared_ptr<ModifyWuyingServerSpecResponseBody::ModifyWuyingServerSpecModel> modifyWuyingServerSpecModel_ {};
-    // The ID of the request. It is used for troubleshooting.
+    // The ID of the request, which is used for troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

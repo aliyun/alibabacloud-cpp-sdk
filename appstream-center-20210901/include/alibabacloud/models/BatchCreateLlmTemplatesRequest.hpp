@@ -16,11 +16,13 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const BatchCreateLlmTemplatesRequest& obj) { 
       DARABONBA_PTR_TO_JSON(LlmTemplateItems, llmTemplateItems_);
       DARABONBA_PTR_TO_JSON(ModelTemplateId, modelTemplateId_);
+      DARABONBA_PTR_TO_JSON(ProviderName, providerName_);
       DARABONBA_PTR_TO_JSON(ProviderTemplateId, providerTemplateId_);
     };
     friend void from_json(const Darabonba::Json& j, BatchCreateLlmTemplatesRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(LlmTemplateItems, llmTemplateItems_);
       DARABONBA_PTR_FROM_JSON(ModelTemplateId, modelTemplateId_);
+      DARABONBA_PTR_FROM_JSON(ProviderName, providerName_);
       DARABONBA_PTR_FROM_JSON(ProviderTemplateId, providerTemplateId_);
     };
     BatchCreateLlmTemplatesRequest() = default ;
@@ -99,20 +101,20 @@ namespace Models
 
 
     protected:
-      // The model configuration JSON object.
+      // The JSON object for the model configuration.
       shared_ptr<string> config_ {};
-      // The model description.
+      // The description of the model.
       shared_ptr<string> description_ {};
       // Specifies whether to set the model as the default model. A model group can have at most one default model.
       shared_ptr<bool> isDefaultModel_ {};
-      // The model code. The code must be unique under the same provider.
+      // The model code, which must be unique under the same provider.
       shared_ptr<string> llmCode_ {};
-      // The model name.
+      // The name of the model.
       shared_ptr<string> name_ {};
     };
 
     virtual bool empty() const override { return this->llmTemplateItems_ == nullptr
-        && this->modelTemplateId_ == nullptr && this->providerTemplateId_ == nullptr; };
+        && this->modelTemplateId_ == nullptr && this->providerName_ == nullptr && this->providerTemplateId_ == nullptr; };
     // llmTemplateItems Field Functions 
     bool hasLlmTemplateItems() const { return this->llmTemplateItems_ != nullptr;};
     void deleteLlmTemplateItems() { this->llmTemplateItems_ = nullptr;};
@@ -129,6 +131,13 @@ namespace Models
     inline BatchCreateLlmTemplatesRequest& setModelTemplateId(string modelTemplateId) { DARABONBA_PTR_SET_VALUE(modelTemplateId_, modelTemplateId) };
 
 
+    // providerName Field Functions 
+    bool hasProviderName() const { return this->providerName_ != nullptr;};
+    void deleteProviderName() { this->providerName_ = nullptr;};
+    inline string getProviderName() const { DARABONBA_PTR_GET_DEFAULT(providerName_, "") };
+    inline BatchCreateLlmTemplatesRequest& setProviderName(string providerName) { DARABONBA_PTR_SET_VALUE(providerName_, providerName) };
+
+
     // providerTemplateId Field Functions 
     bool hasProviderTemplateId() const { return this->providerTemplateId_ != nullptr;};
     void deleteProviderTemplateId() { this->providerTemplateId_ = nullptr;};
@@ -141,9 +150,9 @@ namespace Models
     shared_ptr<vector<BatchCreateLlmTemplatesRequest::LlmTemplateItems>> llmTemplateItems_ {};
     // The ID of the associated model group.
     shared_ptr<string> modelTemplateId_ {};
-    // The ID of the model provider template.
-    // 
-    // This parameter is required.
+    // To add an intelligent tier to the target business model group, set this parameter to wuying-preset. To add a configured route, set this parameter to wuying-routing, where the LlmCode of each item is RouterModelId. In this case, ModelTemplateId is required and is mutually exclusive with ProviderTemplateId.
+    shared_ptr<string> providerName_ {};
+    // The ID of the associated model provider template.
     shared_ptr<string> providerTemplateId_ {};
   };
 

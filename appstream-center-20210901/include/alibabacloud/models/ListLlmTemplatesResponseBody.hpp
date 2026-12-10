@@ -56,6 +56,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(PublishedTime, publishedTime_);
         DARABONBA_PTR_TO_JSON(RefScope, refScope_);
         DARABONBA_PTR_TO_JSON(RoutePolicyCount, routePolicyCount_);
+        DARABONBA_PTR_TO_JSON(Status, status_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(Config, config_);
@@ -73,6 +74,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(PublishedTime, publishedTime_);
         DARABONBA_PTR_FROM_JSON(RefScope, refScope_);
         DARABONBA_PTR_FROM_JSON(RoutePolicyCount, routePolicyCount_);
+        DARABONBA_PTR_FROM_JSON(Status, status_);
       };
       Data() = default ;
       Data(const Data &) = default ;
@@ -272,16 +274,16 @@ namespace Models
 
 
       protected:
-        // The upper limit of the multiplier. An empty value indicates no upper limit. For example, if Min=1 and Max is empty, it is displayed as starting from 1x.
+        // The upper limit of the multiplier. If this field is empty, there is no upper limit. For example, if Min is 1 and Max is empty, it is displayed as starting from 1x.
         shared_ptr<float> max_ {};
-        // The lower limit of the multiplier. When it is equal to the maximum value, it is a fixed multiplier. For example, if Min=Max=2, it is displayed as 2x.
+        // The lower limit of the multiplier. When this value is equal to the maximum multiplier, it is a fixed multiplier. For example, if Min and Max are both 2, it is displayed as 2x.
         shared_ptr<float> min_ {};
       };
 
       virtual bool empty() const override { return this->config_ == nullptr
         && this->creditMultiplier_ == nullptr && this->description_ == nullptr && this->features_ == nullptr && this->inferenceMetadata_ == nullptr && this->isDefaultModel_ == nullptr
         && this->llmCode_ == nullptr && this->llmTemplateId_ == nullptr && this->modelInfo_ == nullptr && this->name_ == nullptr && this->prices_ == nullptr
-        && this->providerTemplateId_ == nullptr && this->publishedTime_ == nullptr && this->refScope_ == nullptr && this->routePolicyCount_ == nullptr; };
+        && this->providerTemplateId_ == nullptr && this->publishedTime_ == nullptr && this->refScope_ == nullptr && this->routePolicyCount_ == nullptr && this->status_ == nullptr; };
       // config Field Functions 
       bool hasConfig() const { return this->config_ != nullptr;};
       void deleteConfig() { this->config_ = nullptr;};
@@ -397,10 +399,17 @@ namespace Models
       inline Data& setRoutePolicyCount(int32_t routePolicyCount) { DARABONBA_PTR_SET_VALUE(routePolicyCount_, routePolicyCount) };
 
 
+      // status Field Functions 
+      bool hasStatus() const { return this->status_ != nullptr;};
+      void deleteStatus() { this->status_ = nullptr;};
+      inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+      inline Data& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
     protected:
       // The model configuration JSON object.
       shared_ptr<string> config_ {};
-      // The credit consumption multiplier. An empty value indicates that the model is not billed by credits.
+      // The credit consumption multiplier. If this field is empty, the model does not participate in credit billing.
       shared_ptr<Data::CreditMultiplier> creditMultiplier_ {};
       // The template description.
       shared_ptr<string> description_ {};
@@ -418,16 +427,18 @@ namespace Models
       Darabonba::Json modelInfo_ {};
       // The template name.
       shared_ptr<string> name_ {};
-      // The list of price information.
+      // The list of pricing information.
       shared_ptr<vector<Data::Prices>> prices_ {};
-      // The model provider template ID.
+      // The ID of the parent model provider template.
       shared_ptr<string> providerTemplateId_ {};
       // The time when the model was published. The time follows the ISO 8601 standard, such as 2026-03-04T06:25:17.000+00:00.
       shared_ptr<string> publishedTime_ {};
-      // The authorization scope of the associated model group. Valid values: ALL_USER (all users), USER_MIXED (specified users and user groups), and RESOURCE_MIXED (specified resources). This parameter is returned only when SmartModel is true.
+      // The authorization scope of the associated model group. This field is returned only when SmartModel is set to true. Valid values: ALL_USER (all users), USER_MIXED (specified users and user groups), and RESOURCE_MIXED (specified resources).
       shared_ptr<string> refScope_ {};
-      // The number of route policies. This is the number of route policies configured for the model tier. This parameter is returned only when SmartModel is true. If no policies are configured for the tier, 0 is returned.
+      // The number of route policies configured for the model tier. This field is returned only when SmartModel is set to true. If no policies are configured for the tier, 0 is returned.
       shared_ptr<int32_t> routePolicyCount_ {};
+      // The listing status of the model in the associated provider directory when you query common groups by ModelTemplateId. Enabled indicates that the model is listed. Disabled indicates that the model is explicitly delisted. This field is omitted when no authoritative basis is available.
+      shared_ptr<string> status_ {};
     };
 
     virtual bool empty() const override { return this->data_ == nullptr

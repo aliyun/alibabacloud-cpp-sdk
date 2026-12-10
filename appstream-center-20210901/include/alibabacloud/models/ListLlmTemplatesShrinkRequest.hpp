@@ -114,19 +114,24 @@ namespace Models
   protected:
     // The business type. This parameter is required when SmartModel is set to true.
     shared_ptr<int32_t> bizType_ {};
-    // The display language of the model. Valid values: zh-CN (Simplified Chinese), en-US (English), ja-JP (Japanese), and zh-TW (Traditional Chinese). Default value: zh-CN. Currently, zh-TW returns Simplified Chinese, and ja-JP returns English. If the model is not recorded in Model Studio or the English copy is missing, the original source copy is retained without automatic translation.
+    // The display language of the model. Valid values:
+    // - zh-CN: Simplified Chinese.
+    // - en-US: English.
+    // - ja-JP: Japanese.
+    // - zh-TW: Traditional Chinese.
+    // Default value: zh-CN. Currently, zh-TW returns Simplified Chinese, and ja-JP returns English. If the text is not included in Model Studio or the English text is missing, the original source text is retained without automatic translation.
     shared_ptr<string> language_ {};
-    // The model code for filtering. Fuzzy match is supported.
+    // The filter for model codes. Fuzzy match is supported.
     shared_ptr<string> llmCode_ {};
-    // The model template IDs for filtering.
+    // The filter for model template IDs.
     shared_ptr<string> llmTemplateIdsShrink_ {};
-    // The associated model group ID.
+    // The ID of the associated model group.
     shared_ptr<string> modelTemplateId_ {};
-    // The page number. Pages start from page 1. If you set this parameter to 0, the system returns the same result as when you set it to 1.
+    // The page number. Pages start from page 1. If you set this parameter to 0, the system returns the same result as page 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The model provider template ID.
+    // The ID of the parent model provider template.
     shared_ptr<string> providerTemplateId_ {};
     // Specifies whether to query smart models. If you set this parameter to true, only LLMs under system-preset smart models are returned, and BizType is required. Default value: false.
     shared_ptr<bool> smartModel_ {};

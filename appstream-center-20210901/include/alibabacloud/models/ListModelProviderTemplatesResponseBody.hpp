@@ -44,20 +44,26 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Config, config_);
         DARABONBA_PTR_TO_JSON(Description, description_);
         DARABONBA_PTR_TO_JSON(EnableWuyingProxy, enableWuyingProxy_);
+        DARABONBA_PTR_TO_JSON(ModelCount, modelCount_);
+        DARABONBA_PTR_TO_JSON(ModelTemplates, modelTemplates_);
         DARABONBA_PTR_TO_JSON(Name, name_);
         DARABONBA_PTR_TO_JSON(ProviderName, providerName_);
         DARABONBA_PTR_TO_JSON(ProviderTemplateId, providerTemplateId_);
         DARABONBA_PTR_TO_JSON(ProviderType, providerType_);
+        DARABONBA_PTR_TO_JSON(SupportConnectionTest, supportConnectionTest_);
         DARABONBA_PTR_TO_JSON(WuyingProviderKey, wuyingProviderKey_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(Config, config_);
         DARABONBA_PTR_FROM_JSON(Description, description_);
         DARABONBA_PTR_FROM_JSON(EnableWuyingProxy, enableWuyingProxy_);
+        DARABONBA_PTR_FROM_JSON(ModelCount, modelCount_);
+        DARABONBA_PTR_FROM_JSON(ModelTemplates, modelTemplates_);
         DARABONBA_PTR_FROM_JSON(Name, name_);
         DARABONBA_PTR_FROM_JSON(ProviderName, providerName_);
         DARABONBA_PTR_FROM_JSON(ProviderTemplateId, providerTemplateId_);
         DARABONBA_PTR_FROM_JSON(ProviderType, providerType_);
+        DARABONBA_PTR_FROM_JSON(SupportConnectionTest, supportConnectionTest_);
         DARABONBA_PTR_FROM_JSON(WuyingProviderKey, wuyingProviderKey_);
       };
       Data() = default ;
@@ -71,9 +77,53 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class ModelTemplates : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const ModelTemplates& obj) { 
+          DARABONBA_PTR_TO_JSON(ModelTemplateId, modelTemplateId_);
+          DARABONBA_PTR_TO_JSON(ModelTemplateName, modelTemplateName_);
+        };
+        friend void from_json(const Darabonba::Json& j, ModelTemplates& obj) { 
+          DARABONBA_PTR_FROM_JSON(ModelTemplateId, modelTemplateId_);
+          DARABONBA_PTR_FROM_JSON(ModelTemplateName, modelTemplateName_);
+        };
+        ModelTemplates() = default ;
+        ModelTemplates(const ModelTemplates &) = default ;
+        ModelTemplates(ModelTemplates &&) = default ;
+        ModelTemplates(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~ModelTemplates() = default ;
+        ModelTemplates& operator=(const ModelTemplates &) = default ;
+        ModelTemplates& operator=(ModelTemplates &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->modelTemplateId_ == nullptr
+        && this->modelTemplateName_ == nullptr; };
+        // modelTemplateId Field Functions 
+        bool hasModelTemplateId() const { return this->modelTemplateId_ != nullptr;};
+        void deleteModelTemplateId() { this->modelTemplateId_ = nullptr;};
+        inline string getModelTemplateId() const { DARABONBA_PTR_GET_DEFAULT(modelTemplateId_, "") };
+        inline ModelTemplates& setModelTemplateId(string modelTemplateId) { DARABONBA_PTR_SET_VALUE(modelTemplateId_, modelTemplateId) };
+
+
+        // modelTemplateName Field Functions 
+        bool hasModelTemplateName() const { return this->modelTemplateName_ != nullptr;};
+        void deleteModelTemplateName() { this->modelTemplateName_ = nullptr;};
+        inline string getModelTemplateName() const { DARABONBA_PTR_GET_DEFAULT(modelTemplateName_, "") };
+        inline ModelTemplates& setModelTemplateName(string modelTemplateName) { DARABONBA_PTR_SET_VALUE(modelTemplateName_, modelTemplateName) };
+
+
+      protected:
+        // The model group ID.
+        shared_ptr<string> modelTemplateId_ {};
+        // The current name of the model group.
+        shared_ptr<string> modelTemplateName_ {};
+      };
+
       virtual bool empty() const override { return this->config_ == nullptr
-        && this->description_ == nullptr && this->enableWuyingProxy_ == nullptr && this->name_ == nullptr && this->providerName_ == nullptr && this->providerTemplateId_ == nullptr
-        && this->providerType_ == nullptr && this->wuyingProviderKey_ == nullptr; };
+        && this->description_ == nullptr && this->enableWuyingProxy_ == nullptr && this->modelCount_ == nullptr && this->modelTemplates_ == nullptr && this->name_ == nullptr
+        && this->providerName_ == nullptr && this->providerTemplateId_ == nullptr && this->providerType_ == nullptr && this->supportConnectionTest_ == nullptr && this->wuyingProviderKey_ == nullptr; };
       // config Field Functions 
       bool hasConfig() const { return this->config_ != nullptr;};
       void deleteConfig() { this->config_ = nullptr;};
@@ -93,6 +143,22 @@ namespace Models
       void deleteEnableWuyingProxy() { this->enableWuyingProxy_ = nullptr;};
       inline bool getEnableWuyingProxy() const { DARABONBA_PTR_GET_DEFAULT(enableWuyingProxy_, false) };
       inline Data& setEnableWuyingProxy(bool enableWuyingProxy) { DARABONBA_PTR_SET_VALUE(enableWuyingProxy_, enableWuyingProxy) };
+
+
+      // modelCount Field Functions 
+      bool hasModelCount() const { return this->modelCount_ != nullptr;};
+      void deleteModelCount() { this->modelCount_ = nullptr;};
+      inline int32_t getModelCount() const { DARABONBA_PTR_GET_DEFAULT(modelCount_, 0) };
+      inline Data& setModelCount(int32_t modelCount) { DARABONBA_PTR_SET_VALUE(modelCount_, modelCount) };
+
+
+      // modelTemplates Field Functions 
+      bool hasModelTemplates() const { return this->modelTemplates_ != nullptr;};
+      void deleteModelTemplates() { this->modelTemplates_ = nullptr;};
+      inline const vector<Data::ModelTemplates> & getModelTemplates() const { DARABONBA_PTR_GET_CONST(modelTemplates_, vector<Data::ModelTemplates>) };
+      inline vector<Data::ModelTemplates> getModelTemplates() { DARABONBA_PTR_GET(modelTemplates_, vector<Data::ModelTemplates>) };
+      inline Data& setModelTemplates(const vector<Data::ModelTemplates> & modelTemplates) { DARABONBA_PTR_SET_VALUE(modelTemplates_, modelTemplates) };
+      inline Data& setModelTemplates(vector<Data::ModelTemplates> && modelTemplates) { DARABONBA_PTR_SET_RVALUE(modelTemplates_, modelTemplates) };
 
 
       // name Field Functions 
@@ -123,6 +189,13 @@ namespace Models
       inline Data& setProviderType(string providerType) { DARABONBA_PTR_SET_VALUE(providerType_, providerType) };
 
 
+      // supportConnectionTest Field Functions 
+      bool hasSupportConnectionTest() const { return this->supportConnectionTest_ != nullptr;};
+      void deleteSupportConnectionTest() { this->supportConnectionTest_ = nullptr;};
+      inline bool getSupportConnectionTest() const { DARABONBA_PTR_GET_DEFAULT(supportConnectionTest_, false) };
+      inline Data& setSupportConnectionTest(bool supportConnectionTest) { DARABONBA_PTR_SET_VALUE(supportConnectionTest_, supportConnectionTest) };
+
+
       // wuyingProviderKey Field Functions 
       bool hasWuyingProviderKey() const { return this->wuyingProviderKey_ != nullptr;};
       void deleteWuyingProviderKey() { this->wuyingProviderKey_ = nullptr;};
@@ -131,20 +204,32 @@ namespace Models
 
 
     protected:
-      // The JSON object for the model provider configuration.
+      // The JSON object of the model provider configuration.
       shared_ptr<string> config_ {};
-      // The model provider template description.
+      // The description of the model provider template.
       shared_ptr<string> description_ {};
-      // Specifies whether the Wuying security gateway proxy is enabled.
+      // Indicates whether the Wuying security gateway proxy is enabled.
       shared_ptr<bool> enableWuyingProxy_ {};
-      // The model provider template name.
+      // The number of added models visible to the caller under this configuration. If the configuration is empty, 0 is returned.
+      // 
+      // This parameter is required.
+      shared_ptr<int32_t> modelCount_ {};
+      // The visible model groups that the provider configuration has joined. The groups are sorted by group ID in ascending order. If no groups are joined, an empty array is returned.
+      // 
+      // This parameter is required.
+      shared_ptr<vector<Data::ModelTemplates>> modelTemplates_ {};
+      // The name of the model provider template.
       shared_ptr<string> name_ {};
-      // The model provider name.
+      // The name of the model provider.
       shared_ptr<string> providerName_ {};
       // The model provider template ID.
       shared_ptr<string> providerTemplateId_ {};
       // The model provider type.
       shared_ptr<string> providerType_ {};
+      // Indicates whether the platform supports connection tests for the provider configuration. A value of true indicates that connection tests are supported. A value of false indicates that connection tests are not supported. This field does not indicate whether the current credentials are valid.
+      // 
+      // This parameter is required.
+      shared_ptr<bool> supportConnectionTest_ {};
       // The ProviderKey of the Wuying security gateway proxy.
       shared_ptr<string> wuyingProviderKey_ {};
     };
@@ -191,13 +276,13 @@ namespace Models
   protected:
     // The list of returned data objects.
     shared_ptr<vector<ListModelProviderTemplatesResponseBody::Data>> data_ {};
-    // The page number of the current returned page.
+    // The current page number of the query results.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries returned per page.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of returned entries.
+    // The total number of query results.
     shared_ptr<int32_t> totalCount_ {};
   };
 

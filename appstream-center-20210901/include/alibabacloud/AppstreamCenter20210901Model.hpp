@@ -2,6 +2,9 @@
 #ifndef ALIBABACLOUD_APPSTREAMCENTER20210901MODEL_HPP_
 #define ALIBABACLOUD_APPSTREAMCENTER20210901MODEL_HPP_
 #include <darabonba/Core.hpp>
+#include <alibabacloud/models/AddProviderTemplateToModelTemplateRequest.hpp>
+#include <alibabacloud/models/AddProviderTemplateToModelTemplateResponseBody.hpp>
+#include <alibabacloud/models/AddProviderTemplateToModelTemplateResponse.hpp>
 #include <alibabacloud/models/ApproveOtaTaskRequest.hpp>
 #include <alibabacloud/models/ApproveOtaTaskResponseBody.hpp>
 #include <alibabacloud/models/ApproveOtaTaskResponse.hpp>
@@ -65,6 +68,7 @@
 #include <alibabacloud/models/CreateModelTemplateResponseBody.hpp>
 #include <alibabacloud/models/CreateModelTemplateResponse.hpp>
 #include <alibabacloud/models/CreateWuyingServerRequest.hpp>
+#include <alibabacloud/models/CreateWuyingServerShrinkRequest.hpp>
 #include <alibabacloud/models/CreateWuyingServerResponseBody.hpp>
 #include <alibabacloud/models/CreateWuyingServerResponse.hpp>
 #include <alibabacloud/models/DeleteAdaptorRequest.hpp>
@@ -272,6 +276,9 @@
 #include <alibabacloud/models/ListModelProviderTemplatesShrinkRequest.hpp>
 #include <alibabacloud/models/ListModelProviderTemplatesResponseBody.hpp>
 #include <alibabacloud/models/ListModelProviderTemplatesResponse.hpp>
+#include <alibabacloud/models/ListModelProvidersForRoutingRequest.hpp>
+#include <alibabacloud/models/ListModelProvidersForRoutingResponseBody.hpp>
+#include <alibabacloud/models/ListModelProvidersForRoutingResponse.hpp>
 #include <alibabacloud/models/ListModelTemplateResourceGroupRequest.hpp>
 #include <alibabacloud/models/ListModelTemplateResourceGroupResponseBody.hpp>
 #include <alibabacloud/models/ListModelTemplateResourceGroupResponse.hpp>
@@ -386,6 +393,12 @@
 #include <alibabacloud/models/QueryMauReportDataRequest.hpp>
 #include <alibabacloud/models/QueryMauReportDataResponseBody.hpp>
 #include <alibabacloud/models/QueryMauReportDataResponse.hpp>
+#include <alibabacloud/models/QueryModelUsageInfoRequest.hpp>
+#include <alibabacloud/models/QueryModelUsageInfoResponseBody.hpp>
+#include <alibabacloud/models/QueryModelUsageInfoResponse.hpp>
+#include <alibabacloud/models/QueryModelUsageListRequest.hpp>
+#include <alibabacloud/models/QueryModelUsageListResponseBody.hpp>
+#include <alibabacloud/models/QueryModelUsageListResponse.hpp>
 #include <alibabacloud/models/QueryNetworkRttReportRequest.hpp>
 #include <alibabacloud/models/QueryNetworkRttReportResponseBody.hpp>
 #include <alibabacloud/models/QueryNetworkRttReportResponse.hpp>
@@ -407,6 +420,9 @@
 #include <alibabacloud/models/QueryUserUsageReportRequest.hpp>
 #include <alibabacloud/models/QueryUserUsageReportResponseBody.hpp>
 #include <alibabacloud/models/QueryUserUsageReportResponse.hpp>
+#include <alibabacloud/models/RemoveProviderTemplateFromModelTemplateRequest.hpp>
+#include <alibabacloud/models/RemoveProviderTemplateFromModelTemplateResponseBody.hpp>
+#include <alibabacloud/models/RemoveProviderTemplateFromModelTemplateResponse.hpp>
 #include <alibabacloud/models/RemoveResourceGroupModelTemplateRequest.hpp>
 #include <alibabacloud/models/RemoveResourceGroupModelTemplateResponseBody.hpp>
 #include <alibabacloud/models/RemoveResourceGroupModelTemplateResponse.hpp>
@@ -460,6 +476,9 @@
 #include <alibabacloud/models/TagResourcesRequest.hpp>
 #include <alibabacloud/models/TagResourcesResponseBody.hpp>
 #include <alibabacloud/models/TagResourcesResponse.hpp>
+#include <alibabacloud/models/TestModelProviderConnectionRequest.hpp>
+#include <alibabacloud/models/TestModelProviderConnectionResponseBody.hpp>
+#include <alibabacloud/models/TestModelProviderConnectionResponse.hpp>
 #include <alibabacloud/models/UnassignWuyingServerPrivateAddressesRequest.hpp>
 #include <alibabacloud/models/UnassignWuyingServerPrivateAddressesResponseBody.hpp>
 #include <alibabacloud/models/UnassignWuyingServerPrivateAddressesResponse.hpp>

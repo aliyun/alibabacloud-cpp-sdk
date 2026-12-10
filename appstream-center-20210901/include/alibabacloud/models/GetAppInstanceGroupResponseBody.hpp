@@ -980,7 +980,7 @@ namespace Models
       shared_ptr<string> chargeResourceMode_ {};
       // The billing method.
       shared_ptr<string> chargeType_ {};
-      // The expiration time of the delivery group. The time is in ISO 8601 format, including milliseconds and time zone offset. Format: yyyy-MM-dd\\"T\\"HH:mm:ss.SSSXXX.
+      // The expiration time of the delivery group. The time is in ISO 8601 format, including milliseconds and time zone offset. Format: yyyy-MM-dd\"T\"HH:mm:ss.SSSXXX.
       shared_ptr<string> expiredTime_ {};
       // The creation time.
       shared_ptr<string> gmtCreate_ {};

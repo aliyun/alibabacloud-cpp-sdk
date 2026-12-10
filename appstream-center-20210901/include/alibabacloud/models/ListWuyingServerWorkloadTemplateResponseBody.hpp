@@ -83,9 +83,9 @@ namespace Models
 
 
     protected:
-      // The rendered template content. The original text is Base64-encoded after being encoded in UTF-8. You must decode the Base64 string before use.
+      // The rendered template content. The original text is Base64-encoded after UTF-8 encoding. You must perform Base64 decoding before use.
       shared_ptr<string> content_ {};
-      // The description of the workload template.
+      // The purpose description of the workload template.
       shared_ptr<string> description_ {};
       // The name of the workload template.
       shared_ptr<string> name_ {};
@@ -124,13 +124,13 @@ namespace Models
 
 
   protected:
-    // The compatibility field. The current version does not use this field to indicate the number of returned entries.
+    // A compatibility field. The current version does not use this field to indicate the number of returned entries.
     shared_ptr<int32_t> maxResults_ {};
-    // The compatibility field. The current version does not generate a next page token.
+    // A compatibility field. The current version does not generate a next page token.
     shared_ptr<string> nextToken_ {};
-    // The unique identifier of the request. You can use this ID to troubleshoot request issues.
+    // The unique identifier of the request, which can be used to troubleshoot request issues.
     shared_ptr<string> requestId_ {};
-    // The list of workload templates. The templates are returned in the order of their configuration, with a maximum of 100 entries.
+    // The list of workload templates. A maximum of 100 templates are returned, sorted by template configuration order.
     shared_ptr<vector<ListWuyingServerWorkloadTemplateResponseBody::WorkloadTemplates>> workloadTemplates_ {};
   };
 

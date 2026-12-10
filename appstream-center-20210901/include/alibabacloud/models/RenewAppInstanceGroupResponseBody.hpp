@@ -70,9 +70,9 @@ namespace Models
     shared_ptr<string> code_ {};
     // The error message returned when an error occurs.
     shared_ptr<string> message_ {};
-    // The order ID.
+    // The ID of the order.
     shared_ptr<string> orderId_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

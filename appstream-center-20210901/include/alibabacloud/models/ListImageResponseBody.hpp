@@ -195,7 +195,9 @@ namespace Models
 
 
       protected:
+        // The tag key.
         shared_ptr<string> key_ {};
+        // The tag value.
         shared_ptr<string> value_ {};
       };
 
@@ -283,12 +285,38 @@ namespace Models
 
 
       protected:
+        // The object type to which the disk associated with the snapshot is attached.
+        // - `user`: Attached to a user.
+        // - `node`: Attached to a resource node.
+        // - `appInstancePersistent`: Attached to a persistent session.
         shared_ptr<string> bindType_ {};
+        // The cloud disk type of the disk corresponding to the snapshot. Valid values:
+        // - `cloud`: Standard cloud disk.
+        // - `cloud_efficiency`: Ultra disk.
+        // - `cloud_ssd`: Standard SSD.
+        // - `cloud_essd`: ESSD.
+        // - `cloud_auto`: ESSD AutoPL.
         shared_ptr<string> diskCategory_ {};
+        // The specific purpose classification of the cloud disk. Valid values:
+        // - `COMPONENT_WY`: WUYING component disk.
+        // - `COMPONENT_BIZ`: business component disk.
+        // - `COMPONENT_GPU`: GPU component disk.
+        // - `USER_SYSTEM`: user system cloud disk.
+        // - `USER_DATA`: user data cloud disk.
+        // - `CONTAINER_IMAGE`: container image disk.
+        // - `CACHE_OSS`: Object Storage Service (OSS) cache disk.
         shared_ptr<string> diskSubType_ {};
+        // The purpose of the cloud disk corresponding to the snapshot. Valid values:
+        // - `SYSTEM`: system cloud disk.
+        // - `DATA`: data cloud disk that retains data.
+        // - `IMMUTABLE_DATA`: read-only data cloud disk that does not retain data.
+        // - `COMPONENT`: component disk used to provide runtime components.
         shared_ptr<string> diskType_ {};
+        // The size of the disk corresponding to the snapshot, in GB.
         shared_ptr<int32_t> size_ {};
+        // The snapshot ID, which is used together with VersionId to identify the snapshot and its version.
         shared_ptr<string> snapshotId_ {};
+        // The snapshot version identifier, which is used together with SnapshotId.
         shared_ptr<string> versionId_ {};
       };
 
@@ -357,7 +385,7 @@ namespace Models
 
 
       protected:
-        // The image ID. System image IDs are meaningful, while custom image IDs are auto-generated.
+        // The image ID. System image IDs have specific meanings, while custom image IDs are automatically generated.
         shared_ptr<string> imageId_ {};
         // The progress percentage.
         shared_ptr<string> progress_ {};
@@ -787,20 +815,21 @@ namespace Models
       shared_ptr<string> baseImageVersion_ {};
       // The business type.
       shared_ptr<int32_t> bizType_ {};
-      // Indicates whether the compatibility mode is enabled.
+      // Indicates whether compatibility mode is enabled.
       shared_ptr<bool> compatibleMode_ {};
-      // The data cloud disk size. Unit: GiB.
+      // The size of the data cloud disk. Unit: GiB.
       shared_ptr<int32_t> dataDiskSize_ {};
       // The image description.
       shared_ptr<string> description_ {};
       // The distribution name.
       shared_ptr<string> distro_ {};
-      // The list of driver information.
+      // The driver information list.
       shared_ptr<vector<string>> driverList_ {};
+      // The ID of the environment where the image is used.
       shared_ptr<string> environmentId_ {};
       // The list of image feature tags.
       shared_ptr<vector<string>> featureList_ {};
-      // > This parameter is not publicly available.
+      // > This parameter is not available for public use.
       shared_ptr<string> fotaChannel_ {};
       // The FOTA version.
       shared_ptr<string> fotaVersion_ {};
@@ -808,38 +837,39 @@ namespace Models
       shared_ptr<string> gmtCreate_ {};
       // The update time.
       shared_ptr<string> gmtModified_ {};
-      // The image creation type.
+      // The image creation mode.
       shared_ptr<string> imageCreateMode_ {};
+      // The URL of the image icon.
       shared_ptr<string> imageIconUrl_ {};
-      // The image ID. System image IDs are meaningful, while custom image IDs are auto-generated.
+      // The image ID. System image IDs have specific meanings, while custom image IDs are automatically generated.
       shared_ptr<string> imageId_ {};
       // The image name.
       shared_ptr<string> imageName_ {};
-      // The overlay effective region information.
+      // The layered valid region information.
       shared_ptr<vector<Data::ImageRegionDistributeList>> imageRegionDistributeList_ {};
-      // The regions.
+      // The region.
       shared_ptr<vector<string>> imageRegionList_ {};
       // The image type.
       shared_ptr<string> imageType_ {};
-      // The image language. If the package type is VHD/Container, this property is inherited from the ECS package type image in the image combination.
+      // The image language. If the package type is VHD or Container, this property is inherited from the image whose package type is ECS in the same image combination.
       shared_ptr<string> language_ {};
       // The latest sub-version of the image. An image consists of multiple sub-versions.
       shared_ptr<string> latestVersionId_ {};
-      // Indicates whether the current version is the active version.
+      // Specifies whether the current version is the active version.
       shared_ptr<bool> onlineVersion_ {};
-      // The sub-version from which the current image reads the main image information. An image consists of multiple sub-versions.
+      // The online version ID of the current image. The main image information is read from this sub-version. An image consists of multiple sub-versions.
       shared_ptr<string> onlineVersionId_ {};
       // The image type.
       shared_ptr<string> osType_ {};
       // The image package type.
       shared_ptr<string> packageType_ {};
-      // The parent image ID. This only indicates the inheritance relationship. System images have no parent image.
+      // The parent image ID. This ID only indicates the inheritance relationship. System images do not have parent images.
       shared_ptr<string> parentImageId_ {};
       // The parent image version.
       shared_ptr<string> parentImageVersion_ {};
-      // The image operating system platform.
+      // The operating system platform of the image.
       // 
-      // > If the package type is VHD/Container, this property is inherited from the ECS package type image in the image combination.
+      // > If the package type is VHD or Container, this property is inherited from the image whose package type is ECS in the same image combination.
       shared_ptr<int32_t> platform_ {};
       // The system platform name.
       shared_ptr<string> platformName_ {};
@@ -847,29 +877,33 @@ namespace Models
       shared_ptr<string> productType_ {};
       // The protocol type.
       shared_ptr<string> protocolType_ {};
+      // The image rating out of 100.
       shared_ptr<int32_t> rating_ {};
-      // The resource type supported by the image.
+      // The supported resource type of the image.
       shared_ptr<string> resourceInstanceCategory_ {};
+      // The scenario description.
       shared_ptr<string> scene_ {};
       // The session type.
       shared_ptr<string> sessionType_ {};
+      // The list of cloud disk snapshots associated with the image, including the version, purpose, binding type, disk medium, and capacity of each snapshot. This field may be omitted or return an empty list if the image has no associated snapshots or if the snapshots have no available region distribution information.
       shared_ptr<vector<Data::SnapshotList>> snapshotList_ {};
       // The image status.
       shared_ptr<string> status_ {};
-      // The list of supported languages.
+      // The supported language list.
       shared_ptr<vector<string>> supportedLanguageList_ {};
-      // The system cloud disk size. Unit: GiB.
+      // The size of the system cloud disk. Unit: GiB.
       // 
       // > The system cloud disk size cannot be smaller than the image file.
       shared_ptr<int32_t> systemDiskSize_ {};
+      // The tag list.
       shared_ptr<vector<Data::TagList>> tagList_ {};
       // The image version.
       shared_ptr<string> versionId_ {};
       // The version name.
       shared_ptr<string> versionName_ {};
-      // Indicates whether disk encryption is enabled.
+      // Indicates whether cloud disk encryption is enabled.
       shared_ptr<bool> volumeEncryptionEnabled_ {};
-      // The KMS key ID used when disk encryption is enabled.
+      // The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled.
       shared_ptr<string> volumeEncryptionKey_ {};
     };
 
@@ -937,15 +971,15 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The total number of entries.
+    // The total count.
     shared_ptr<int32_t> count_ {};
     // The returned data object.
     shared_ptr<vector<ListImageResponseBody::Data>> data_ {};
-    // The message returned for the API request.
+    // The message returned in the response.
     shared_ptr<string> message_ {};
     // The page number of the returned data.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page.
+    // The number of items returned per page.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

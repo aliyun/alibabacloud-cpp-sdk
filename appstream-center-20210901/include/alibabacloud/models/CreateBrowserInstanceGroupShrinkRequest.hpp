@@ -281,15 +281,15 @@ namespace Models
 
 
   protected:
-    // The package identifier.
+    // The package ID.
     // 
     // You do not need to specify this parameter.
     shared_ptr<string> appPackageType_ {};
     // Specifies whether to send notification emails for authorization and deauthorization.
     // 
     // Valid values:
-    // - `true`: Sends notification emails.
-    // - `false`: Does not send notification emails.
+    // - `true`: sends notification emails.
+    // - `false`: does not send notification emails.
     shared_ptr<bool> authNotificationEnabled_ {};
     // The automatic payment parameter.
     // 
@@ -299,7 +299,7 @@ namespace Models
     // 
     // You do not need to specify this parameter.
     shared_ptr<bool> autoRenew_ {};
-    // The business region identifier. This parameter is required.
+    // The ID of the business region. This parameter is required.
     // 
     // This parameter is required.
     shared_ptr<string> bizRegionId_ {};
@@ -311,7 +311,7 @@ namespace Models
     shared_ptr<string> chargeResourceMode_ {};
     // The billing method.
     // 
-    // **For MAU scenarios:** Set this parameter to `PostPaid`, which indicates pay-as-you-go.
+    // **For MAU scenarios:** Set this parameter to PostPaid, which indicates pay-as-you-go.
     shared_ptr<string> chargeType_ {};
     // The name of the cloud browser group. This parameter cannot be empty. It is used to distinguish different browser groups in business management scenarios.
     // 
@@ -319,17 +319,17 @@ namespace Models
     shared_ptr<string> cloudBrowserName_ {};
     // The image ID used by the cloud browser. The image must be compatible with the operating system.
     // 
-    // If this parameter is omitted, the default image available for the account is used. If no default image is available, the creation may fail.
+    // If you omit this parameter, the default image available for the account is used. If no default image is available, the creation may fail.
     // 
-    // **Usage condition:** When CookiesSync is enabled, explicitly specify an image that supports cookie synchronization.
+    // **Usage conditions:** When `CookiesSync` is enabled, explicitly specify an image that supports cookie synchronization.
     shared_ptr<string> imageId_ {};
-    // The instance type identifier. Select an instance type that matches the target region, operating system, and inventory conditions.
+    // The instance type ID. Select an instance type that matches the target region, operating system, and inventory conditions.
     // 
-    // If this parameter is omitted, the default instance type is used.
+    // If you omit this parameter, the default instance type is used.
     shared_ptr<string> instanceType_ {};
     // The capacity configuration for MAU billing scenarios.
     shared_ptr<int32_t> maxAmount_ {};
-    // The configurations for the office network and website access restrictions. The selected office network must belong to the current account and be located in the region specified by `BizRegionId`.
+    // The configurations of the office network and website access restrictions. The selected office network must belong to the current account and reside in the region specified by BizRegionId.
     shared_ptr<string> networkShrink_ {};
     // The node pool configuration.
     // 
@@ -337,19 +337,19 @@ namespace Models
     shared_ptr<string> nodePoolShrink_ {};
     // The operating system type. This parameter is required.
     // 
-    // Only Windows is supported. Other operating systems are not supported.
+    // Only `Windows` is supported. Other operating systems are not supported.
     shared_ptr<string> osType_ {};
-    // The number of billing cycles for the purchase.
+    // The number of billing cycles.
     // 
     // You do not need to specify this parameter.
     shared_ptr<int32_t> period_ {};
-    // The unit of the billing cycle for the purchase.
+    // The unit of the billing cycle.
     // 
     // You do not need to specify this parameter.
     shared_ptr<string> periodUnit_ {};
-    // The configurations for clipboard, video, watermark, session, and client access policies.
+    // Configures policies for the clipboard, video, watermark, session, and client access.
     shared_ptr<string> policyShrink_ {};
-    // The promotion identifier, which is used to specify the promotional offer applied to the order.
+    // The promotion ID, which is used to specify the promotional offer applied to the order.
     // 
     // Applicability and specific discounts are subject to the promotion rules. You do not need to specify this parameter if no promotional offer is applied.
     shared_ptr<string> promotionId_ {};
@@ -359,21 +359,21 @@ namespace Models
     shared_ptr<string> storagePolicyShrink_ {};
     // The billing sub-type.
     // 
-    // **You must explicitly set this parameter to `mau`, which indicates billing by monthly active users.** Omitting this field does not enable MAU billing.
+    // **You must explicitly set this parameter to mau, which indicates billing by monthly active users.** Omitting this parameter does not enable MAU billing.
     shared_ptr<string> subPayType_ {};
-    // Not supported. Leave this parameter empty.
+    // Not supported. You do not need to specify this parameter.
     shared_ptr<string> tagShrink_ {};
-    // Not supported. Leave this parameter empty.
+    // Not supported. You do not need to specify this parameter.
     shared_ptr<string> timersShrink_ {};
     // The list of authorized user group IDs. You can specify up to 10 user group IDs. The user groups must belong to the current account and match the office network account type.
     // 
-    // **Limits:** This parameter cannot be specified together with a non-empty Users parameter.
+    // **Limits:** This parameter cannot be specified together with a non-empty `Users` parameter.
     shared_ptr<vector<string>> userGroupIds_ {};
     // The authorized user account information. The information must match the user and office network types.
     shared_ptr<string> userInfoShrink_ {};
-    // The list of authorized users. You can specify up to 200 users. Users must be created in advance and match the account type.
+    // The list of authorized users. You can specify up to 200 users. The users must be created in advance and match the account type.
     // 
-    // **Limits:** This parameter cannot be specified together with a non-empty `UserGroupIds` parameter.
+    // **Limits:** This parameter cannot be specified together with a non-empty UserGroupIds parameter.
     shared_ptr<string> usersShrink_ {};
   };
 

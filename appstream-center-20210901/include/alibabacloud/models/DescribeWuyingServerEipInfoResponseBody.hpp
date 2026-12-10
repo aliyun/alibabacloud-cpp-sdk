@@ -91,7 +91,7 @@ namespace Models
       shared_ptr<string> eipId_ {};
       // The public IP address.
       shared_ptr<string> ipAddress_ {};
-      // The ID of the network interface.
+      // The ID of the network interface controller (NIC).
       shared_ptr<string> networkInterfaceId_ {};
       // The port range.
       shared_ptr<string> serverPortRange_ {};

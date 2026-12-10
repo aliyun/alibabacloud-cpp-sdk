@@ -20,6 +20,8 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AgentProviderList, agentProviderList_);
       DARABONBA_PTR_TO_JSON(BizType, bizType_);
       DARABONBA_PTR_TO_JSON(HasModel, hasModel_);
+      DARABONBA_PTR_TO_JSON(IncludeSystemDefaultGroup, includeSystemDefaultGroup_);
+      DARABONBA_PTR_TO_JSON(Language, language_);
       DARABONBA_PTR_TO_JSON(ModelTemplateIdList, modelTemplateIdListShrink_);
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(PageNumber, pageNumber_);
@@ -34,6 +36,8 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(AgentProviderList, agentProviderList_);
       DARABONBA_PTR_FROM_JSON(BizType, bizType_);
       DARABONBA_PTR_FROM_JSON(HasModel, hasModel_);
+      DARABONBA_PTR_FROM_JSON(IncludeSystemDefaultGroup, includeSystemDefaultGroup_);
+      DARABONBA_PTR_FROM_JSON(Language, language_);
       DARABONBA_PTR_FROM_JSON(ModelTemplateIdList, modelTemplateIdListShrink_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(PageNumber, pageNumber_);
@@ -54,8 +58,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->agentPlatform_ == nullptr
         && this->agentPlatformList_ == nullptr && this->agentProvider_ == nullptr && this->agentProviderList_ == nullptr && this->bizType_ == nullptr && this->hasModel_ == nullptr
-        && this->modelTemplateIdListShrink_ == nullptr && this->name_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->refScope_ == nullptr
-        && this->source_ == nullptr; };
+        && this->includeSystemDefaultGroup_ == nullptr && this->language_ == nullptr && this->modelTemplateIdListShrink_ == nullptr && this->name_ == nullptr && this->pageNumber_ == nullptr
+        && this->pageSize_ == nullptr && this->refScope_ == nullptr && this->source_ == nullptr; };
     // agentPlatform Field Functions 
     bool hasAgentPlatform() const { return this->agentPlatform_ != nullptr;};
     void deleteAgentPlatform() { this->agentPlatform_ = nullptr;};
@@ -102,6 +106,20 @@ namespace Models
     inline ListModelTemplatesShrinkRequest& setHasModel(bool hasModel) { DARABONBA_PTR_SET_VALUE(hasModel_, hasModel) };
 
 
+    // includeSystemDefaultGroup Field Functions 
+    bool hasIncludeSystemDefaultGroup() const { return this->includeSystemDefaultGroup_ != nullptr;};
+    void deleteIncludeSystemDefaultGroup() { this->includeSystemDefaultGroup_ = nullptr;};
+    inline bool getIncludeSystemDefaultGroup() const { DARABONBA_PTR_GET_DEFAULT(includeSystemDefaultGroup_, false) };
+    inline ListModelTemplatesShrinkRequest& setIncludeSystemDefaultGroup(bool includeSystemDefaultGroup) { DARABONBA_PTR_SET_VALUE(includeSystemDefaultGroup_, includeSystemDefaultGroup) };
+
+
+    // language Field Functions 
+    bool hasLanguage() const { return this->language_ != nullptr;};
+    void deleteLanguage() { this->language_ = nullptr;};
+    inline string getLanguage() const { DARABONBA_PTR_GET_DEFAULT(language_, "") };
+    inline ListModelTemplatesShrinkRequest& setLanguage(string language) { DARABONBA_PTR_SET_VALUE(language_, language) };
+
+
     // modelTemplateIdListShrink Field Functions 
     bool hasModelTemplateIdListShrink() const { return this->modelTemplateIdListShrink_ != nullptr;};
     void deleteModelTemplateIdListShrink() { this->modelTemplateIdListShrink_ = nullptr;};
@@ -145,31 +163,35 @@ namespace Models
 
 
   protected:
-    // The Agent platform.
+    // The agent platform.
     shared_ptr<string> agentPlatform_ {};
-    // The list of Agent platforms. Supports COMMON. If specified together with AgentPlatform, AgentPlatform takes precedence and this list is ignored. If neither platform filter is specified, the default value is ENTERPRISE. To query Common model groups, explicitly include COMMON. If filtering by Provider at the same time, set the value to Common.
+    // The list of agent platforms. This parameter supports Common. If both AgentPlatform and this list are specified, AgentPlatform takes precedence and this list is ignored. If no platform filter is specified, ENTERPRISE is used by default, and you must explicitly include COMMON to query Common model groups. If you also filter by provider, set the value to Common.
     shared_ptr<vector<string>> agentPlatformList_ {};
-    // The Agent provider name.
+    // The name of the agent provider.
     shared_ptr<string> agentProvider_ {};
-    // The list of Agent providers. Supports Common. If specified together with AgentProvider, AgentProvider takes precedence and this list is ignored. To query Common model groups, explicitly include COMMON in the platform filter.
+    // The list of agent providers. This parameter supports Common. If both AgentProvider and this list are specified, AgentProvider takes precedence and this list is ignored. You must explicitly include COMMON in the platform filter when querying Common model groups.
     shared_ptr<vector<string>> agentProviderList_ {};
     // The business type.
     // 
     // This parameter is required.
     shared_ptr<int32_t> bizType_ {};
-    // Specifies whether models are configured in the group.
+    // Specifies whether a model is configured in the group.
     shared_ptr<bool> hasModel_ {};
-    // The list of template group IDs used for filtering.
+    // Specifies whether to include the system default group when querying User in the Enterprise and Commercial Edition COMMON or Common authorization list. Default value: false. Matched default groups are ranked after all tenant-created groups.
+    shared_ptr<bool> includeSystemDefaultGroup_ {};
+    // The display language for the names and descriptions of system default groups. This parameter is also used for name-based searches. Valid values: zh-CN, en-US, ja-JP, and zh-TW. If this parameter is not specified or an unsupported value is provided, Simplified Chinese is used.
+    shared_ptr<string> language_ {};
+    // The list of template group IDs to filter.
     shared_ptr<string> modelTemplateIdListShrink_ {};
-    // The model group name. Fuzzy match is supported.
+    // The name of the model group. Fuzzy match is supported.
     shared_ptr<string> name_ {};
-    // The page number, starting from 1. Values 0 and 1 return the same result.
+    // The page number. Pages start from 1. Specifying 0 or 1 returns the same result.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The authorization scope filter. Valid values: ALL_USER, USER_MIXED, and RESOURCE_MIXED (strictly uppercase. Case variants and unknown values return InvalidParameter). If not specified, no filtering is applied. Unlike the create/update operations, the filter scenario allows RESOURCE_MIXED (to filter non-Common model groups).
+    // The authorization scope filter. Valid values: ALL_USER, USER_MIXED, and RESOURCE_MIXED in strict uppercase. Case variants and unknown values return an InvalidParameter error. If this parameter is not specified, no filtering is applied. Unlike the create and update operations, RESOURCE_MIXED is allowed in filter scenarios to filter non-Common model groups.
     shared_ptr<string> refScope_ {};
-    // The template source filter. Valid values: User (tenant-created, default if not specified) and System (system preset).
+    // The template source filter. Valid values: User for tenant-created templates (default if not specified) and System for system-preset templates.
     shared_ptr<string> source_ {};
   };
 

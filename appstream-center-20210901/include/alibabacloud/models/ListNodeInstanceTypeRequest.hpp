@@ -14,13 +14,16 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ListNodeInstanceTypeRequest& obj) { 
       DARABONBA_PTR_TO_JSON(BizRegionId, bizRegionId_);
+      DARABONBA_PTR_TO_JSON(BizType, bizType_);
       DARABONBA_PTR_TO_JSON(ChargeType, chargeType_);
       DARABONBA_PTR_TO_JSON(Cpu, cpu_);
       DARABONBA_PTR_TO_JSON(Gpu, gpu_);
       DARABONBA_PTR_TO_JSON(GpuMemory, gpuMemory_);
+      DARABONBA_PTR_TO_JSON(GpuSpec, gpuSpec_);
       DARABONBA_PTR_TO_JSON(InstanceTypeForModify, instanceTypeForModify_);
       DARABONBA_PTR_TO_JSON(Language, language_);
       DARABONBA_PTR_TO_JSON(Memory, memory_);
+      DARABONBA_PTR_TO_JSON(ModelId, modelId_);
       DARABONBA_PTR_TO_JSON(NodeInstanceType, nodeInstanceType_);
       DARABONBA_PTR_TO_JSON(NodeInstanceTypeFamily, nodeInstanceTypeFamily_);
       DARABONBA_PTR_TO_JSON(OrderBy, orderBy_);
@@ -33,13 +36,16 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, ListNodeInstanceTypeRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(BizRegionId, bizRegionId_);
+      DARABONBA_PTR_FROM_JSON(BizType, bizType_);
       DARABONBA_PTR_FROM_JSON(ChargeType, chargeType_);
       DARABONBA_PTR_FROM_JSON(Cpu, cpu_);
       DARABONBA_PTR_FROM_JSON(Gpu, gpu_);
       DARABONBA_PTR_FROM_JSON(GpuMemory, gpuMemory_);
+      DARABONBA_PTR_FROM_JSON(GpuSpec, gpuSpec_);
       DARABONBA_PTR_FROM_JSON(InstanceTypeForModify, instanceTypeForModify_);
       DARABONBA_PTR_FROM_JSON(Language, language_);
       DARABONBA_PTR_FROM_JSON(Memory, memory_);
+      DARABONBA_PTR_FROM_JSON(ModelId, modelId_);
       DARABONBA_PTR_FROM_JSON(NodeInstanceType, nodeInstanceType_);
       DARABONBA_PTR_FROM_JSON(NodeInstanceTypeFamily, nodeInstanceTypeFamily_);
       DARABONBA_PTR_FROM_JSON(OrderBy, orderBy_);
@@ -62,15 +68,22 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->bizRegionId_ == nullptr
-        && this->chargeType_ == nullptr && this->cpu_ == nullptr && this->gpu_ == nullptr && this->gpuMemory_ == nullptr && this->instanceTypeForModify_ == nullptr
-        && this->language_ == nullptr && this->memory_ == nullptr && this->nodeInstanceType_ == nullptr && this->nodeInstanceTypeFamily_ == nullptr && this->orderBy_ == nullptr
-        && this->orderType_ == nullptr && this->osType_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->productType_ == nullptr
-        && this->sortType_ == nullptr; };
+        && this->bizType_ == nullptr && this->chargeType_ == nullptr && this->cpu_ == nullptr && this->gpu_ == nullptr && this->gpuMemory_ == nullptr
+        && this->gpuSpec_ == nullptr && this->instanceTypeForModify_ == nullptr && this->language_ == nullptr && this->memory_ == nullptr && this->modelId_ == nullptr
+        && this->nodeInstanceType_ == nullptr && this->nodeInstanceTypeFamily_ == nullptr && this->orderBy_ == nullptr && this->orderType_ == nullptr && this->osType_ == nullptr
+        && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->productType_ == nullptr && this->sortType_ == nullptr; };
     // bizRegionId Field Functions 
     bool hasBizRegionId() const { return this->bizRegionId_ != nullptr;};
     void deleteBizRegionId() { this->bizRegionId_ = nullptr;};
     inline string getBizRegionId() const { DARABONBA_PTR_GET_DEFAULT(bizRegionId_, "") };
     inline ListNodeInstanceTypeRequest& setBizRegionId(string bizRegionId) { DARABONBA_PTR_SET_VALUE(bizRegionId_, bizRegionId) };
+
+
+    // bizType Field Functions 
+    bool hasBizType() const { return this->bizType_ != nullptr;};
+    void deleteBizType() { this->bizType_ = nullptr;};
+    inline int32_t getBizType() const { DARABONBA_PTR_GET_DEFAULT(bizType_, 0) };
+    inline ListNodeInstanceTypeRequest& setBizType(int32_t bizType) { DARABONBA_PTR_SET_VALUE(bizType_, bizType) };
 
 
     // chargeType Field Functions 
@@ -101,6 +114,13 @@ namespace Models
     inline ListNodeInstanceTypeRequest& setGpuMemory(int32_t gpuMemory) { DARABONBA_PTR_SET_VALUE(gpuMemory_, gpuMemory) };
 
 
+    // gpuSpec Field Functions 
+    bool hasGpuSpec() const { return this->gpuSpec_ != nullptr;};
+    void deleteGpuSpec() { this->gpuSpec_ = nullptr;};
+    inline string getGpuSpec() const { DARABONBA_PTR_GET_DEFAULT(gpuSpec_, "") };
+    inline ListNodeInstanceTypeRequest& setGpuSpec(string gpuSpec) { DARABONBA_PTR_SET_VALUE(gpuSpec_, gpuSpec) };
+
+
     // instanceTypeForModify Field Functions 
     bool hasInstanceTypeForModify() const { return this->instanceTypeForModify_ != nullptr;};
     void deleteInstanceTypeForModify() { this->instanceTypeForModify_ = nullptr;};
@@ -120,6 +140,13 @@ namespace Models
     void deleteMemory() { this->memory_ = nullptr;};
     inline int32_t getMemory() const { DARABONBA_PTR_GET_DEFAULT(memory_, 0) };
     inline ListNodeInstanceTypeRequest& setMemory(int32_t memory) { DARABONBA_PTR_SET_VALUE(memory_, memory) };
+
+
+    // modelId Field Functions 
+    bool hasModelId() const { return this->modelId_ != nullptr;};
+    void deleteModelId() { this->modelId_ = nullptr;};
+    inline string getModelId() const { DARABONBA_PTR_GET_DEFAULT(modelId_, "") };
+    inline ListNodeInstanceTypeRequest& setModelId(string modelId) { DARABONBA_PTR_SET_VALUE(modelId_, modelId) };
 
 
     // nodeInstanceType Field Functions 
@@ -188,35 +215,41 @@ namespace Models
   protected:
     // The region ID of the resource. For more information about supported regions, see [Limits](https://help.aliyun.com/document_detail/426036.html).
     shared_ptr<string> bizRegionId_ {};
-    // The billing type.
+    // The business type. This parameter is associated only when ProductType is set to WuyingModelServer and ModelId is specified. Default value: 1.
+    shared_ptr<int32_t> bizType_ {};
+    // The billing method.
     shared_ptr<string> chargeType_ {};
     // The number of CPU cores.
     shared_ptr<float> cpu_ {};
     // The number of GPUs.
     shared_ptr<float> gpu_ {};
-    // The GPU memory size. This value is meaningful for GPU-accelerated cloud desktops. Unit: MB.
+    // The GPU memory size. This value is meaningful for GPU-accelerated cloud computers. Unit: MB.
     shared_ptr<int32_t> gpuMemory_ {};
-    // The current specification of the instance for specification change.
+    // The GPU model. Exact match is performed based on a single model. This parameter takes effect only when you configure a Wuying Model Server by model.
+    shared_ptr<string> gpuSpec_ {};
+    // The current instance type of the instance to be modified.
     shared_ptr<string> instanceTypeForModify_ {};
     // The language type.
     shared_ptr<string> language_ {};
     // The memory size. Unit: MB.
     shared_ptr<int32_t> memory_ {};
-    // The resource specification type to query. If this parameter is not specified, all specification types are returned.
+    // The model ID. Specify this parameter when you configure a Wuying Model Server by model.
+    shared_ptr<string> modelId_ {};
+    // The resource specification type to query. If you do not specify this parameter, all specification types are returned.
     shared_ptr<string> nodeInstanceType_ {};
     // The instance family.
     shared_ptr<string> nodeInstanceTypeFamily_ {};
     // CPU/Memory
     shared_ptr<string> orderBy_ {};
-    // The specification change type.
+    // The modification type.
     shared_ptr<string> orderType_ {};
     // The supported operating system type.
     shared_ptr<string> osType_ {};
-    // The page number of the query results to display.
+    // The page number of the page to return.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of query results per page. Valid values: 1 to 100.
+    // The number of entries to return on each page. Valid values: 1 to 100.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};

@@ -162,7 +162,7 @@ namespace Models
     shared_ptr<string> bizRegionId_ {};
     // The business line to which the image belongs. Default value: 1.
     shared_ptr<int32_t> bizType_ {};
-    // The image boot mode. Valid values:
+    // The boot mode of the image. Valid values:
     // - BIOS: Legacy BIOS boot.
     // - UEFI: UEFI boot.
     shared_ptr<string> bootMode_ {};
@@ -191,11 +191,11 @@ namespace Models
     shared_ptr<string> licenseType_ {};
     // The operating system type of the image file. It must be consistent with the actual operating system of the image, such as Windows or Linux.
     shared_ptr<string> osType_ {};
-    // The complete OSS object URL of the image file to be imported, including the bucket domain name and file path. The file must be uploaded before you call this operation. Example: https://BucketName.oss-cn-hangzhou.aliyuncs.com/FilePath.
+    // The complete OSS object address of the image file to be imported, including the bucket domain name and file path. The file must be uploaded before you call this operation. You can obtain this address in the OSS console.
     shared_ptr<string> ossObjectPath_ {};
-    // The product type. Currently, only CloudDesktop (Cloud Desktop) is supported.
+    // The product type. Currently, only CloudDesktop is supported.
     shared_ptr<string> productType_ {};
-    // The image connection protocol. Valid values: ASP and HDX. Default value: ASP.
+    // The connection protocol of the image. Valid values: ASP and HDX. Default value: ASP.
     shared_ptr<string> protocolType_ {};
     // The size of the system cloud disk. Unit: GiB.
     shared_ptr<int32_t> systemDiskSize_ {};

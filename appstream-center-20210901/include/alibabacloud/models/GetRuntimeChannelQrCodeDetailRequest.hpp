@@ -83,15 +83,15 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> agentProvider_ {};
-    // The channel code. It must be the same as the channel code used when initiating the QR code configuration channel, such as dingtalk-connector (DingTalk), feishu (Lark), or wecom (WeCom).
+    // The channel code. It must be the same as the channel code used when initiating the QR code configuration channel, such as dingtalk-connector (DingTalk), feishu (Lark), and wecom (WeCom).
     // 
     // This parameter is required.
     shared_ptr<string> code_ {};
-    // The ID of the runtime, such as the ID of a cloud desktop.
+    // The ID of the runtime, such as a cloud desktop ID.
     // 
     // This parameter is required.
     shared_ptr<string> runtimeId_ {};
-    // The runtime environment type of the runtime resource.
+    // The runtime environment type.
     // 
     // This parameter is required.
     shared_ptr<string> runtimeType_ {};

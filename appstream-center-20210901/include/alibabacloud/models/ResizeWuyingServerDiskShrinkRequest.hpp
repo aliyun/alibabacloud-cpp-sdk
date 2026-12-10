@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The size and specifications of the data cloud disks.
+    // The size and specification configurations of the data cloud disks.
     shared_ptr<string> dataDiskListShrink_ {};
     // The product type.
     shared_ptr<string> productType_ {};
-    // The new size of the system cloud disk, in GB.
+    // The new capacity of the system cloud disk, in GB.
     shared_ptr<int32_t> systemDiskNewSize_ {};
-    // The ID of the WUYING Workspace.
+    // The workstation ID.
     shared_ptr<string> wuyingServerId_ {};
   };
 

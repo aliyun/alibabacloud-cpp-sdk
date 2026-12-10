@@ -91,9 +91,9 @@ namespace Models
 
 
       protected:
-        // The pricing rule description.
+        // The description of the price calculation rule.
         shared_ptr<string> description_ {};
-        // The pricing rule ID.
+        // The ID of the price calculation rule.
         shared_ptr<int64_t> ruleId_ {};
       };
 
@@ -189,9 +189,9 @@ namespace Models
 
 
         protected:
-          // The coupon code.
+          // The coupon option code.
           shared_ptr<string> optionCode_ {};
-          // The coupon descriptions.
+          // The coupon description.
           shared_ptr<string> promotionDesc_ {};
           // The coupon ID.
           shared_ptr<string> promotionId_ {};
@@ -243,13 +243,13 @@ namespace Models
       protected:
         // The currency.
         shared_ptr<string> currency_ {};
-        // The discount amount. The actual price equals the original price minus the discount amount.
+        // The discount amount. The actual price is the original price minus the discount amount.
         shared_ptr<string> discountPrice_ {};
         // The original price.
         shared_ptr<string> originalPrice_ {};
-        // The coupon descriptions.
+        // The coupon description.
         shared_ptr<vector<Price::Promotions>> promotions_ {};
-        // The actual price. The actual price equals the original price minus the discount amount.
+        // The transaction price. The actual price is the original price minus the discount amount.
         shared_ptr<string> tradePrice_ {};
       };
 
@@ -276,7 +276,7 @@ namespace Models
     protected:
       // The price details.
       shared_ptr<Data::Price> price_ {};
-      // The pricing rules.
+      // The price calculation rules.
       shared_ptr<vector<Data::Rules>> rules_ {};
     };
 

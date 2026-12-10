@@ -16,12 +16,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AgentPlatform, agentPlatform_);
       DARABONBA_PTR_TO_JSON(AgentProvider, agentProvider_);
       DARABONBA_PTR_TO_JSON(BizType, bizType_);
+      DARABONBA_PTR_TO_JSON(Language, language_);
       DARABONBA_PTR_TO_JSON(ProviderName, providerName_);
     };
     friend void from_json(const Darabonba::Json& j, ListModelProviderEndpointsRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AgentPlatform, agentPlatform_);
       DARABONBA_PTR_FROM_JSON(AgentProvider, agentProvider_);
       DARABONBA_PTR_FROM_JSON(BizType, bizType_);
+      DARABONBA_PTR_FROM_JSON(Language, language_);
       DARABONBA_PTR_FROM_JSON(ProviderName, providerName_);
     };
     ListModelProviderEndpointsRequest() = default ;
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->agentPlatform_ == nullptr
-        && this->agentProvider_ == nullptr && this->bizType_ == nullptr && this->providerName_ == nullptr; };
+        && this->agentProvider_ == nullptr && this->bizType_ == nullptr && this->language_ == nullptr && this->providerName_ == nullptr; };
     // agentPlatform Field Functions 
     bool hasAgentPlatform() const { return this->agentPlatform_ != nullptr;};
     void deleteAgentPlatform() { this->agentPlatform_ = nullptr;};
@@ -58,6 +60,13 @@ namespace Models
     inline ListModelProviderEndpointsRequest& setBizType(int32_t bizType) { DARABONBA_PTR_SET_VALUE(bizType_, bizType) };
 
 
+    // language Field Functions 
+    bool hasLanguage() const { return this->language_ != nullptr;};
+    void deleteLanguage() { this->language_ = nullptr;};
+    inline string getLanguage() const { DARABONBA_PTR_GET_DEFAULT(language_, "") };
+    inline ListModelProviderEndpointsRequest& setLanguage(string language) { DARABONBA_PTR_SET_VALUE(language_, language) };
+
+
     // providerName Field Functions 
     bool hasProviderName() const { return this->providerName_ != nullptr;};
     void deleteProviderName() { this->providerName_ = nullptr;};
@@ -66,12 +75,14 @@ namespace Models
 
 
   protected:
-    // The name of the agent platform. This parameter is not processed and is only passed through for redundancy, such as ENTERPRISE.
+    // The name of the agent platform. This parameter is not processed and is passed through only for redundancy, such as ENTERPRISE.
     shared_ptr<string> agentPlatform_ {};
-    // The name of the agent provider, such as HermesAgent or OpenClaw. If this parameter is specified, the providerName of the returned endpoint is the alias from the perspective of the specified agent provider.
+    // The name of the agent provider, such as HermesAgent or OpenClaw. If specified, the providerName of the returned endpoint is the alias from the perspective of the specified agent provider.
     shared_ptr<string> agentProvider_ {};
     // The business type.
     shared_ptr<int32_t> bizType_ {};
+    // The display language for provider and endpoint descriptions. Valid values: zh-CN, en-US, ja-JP, and zh-TW. Default value: zh-CN.
+    shared_ptr<string> language_ {};
     // The name of the model provider, such as bailian, moonshot, or siliconflow. If you do not specify this parameter, the endpoint configurations of all managed providers are returned.
     shared_ptr<string> providerName_ {};
   };

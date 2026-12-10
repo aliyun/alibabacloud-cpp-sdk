@@ -96,9 +96,9 @@ namespace Models
       shared_ptr<string> diskNo_ {};
       // The disk subtype.
       shared_ptr<string> diskSubType_ {};
-      // The type of disk data included in the image. By default, the system cloud disk and data cloud disks of the instance are included.
+      // The types of disk data included in the image. By default, the system cloud disk and data cloud disks of the instance are included.
       shared_ptr<string> diskType_ {};
-      // The new size.
+      // The new capacity.
       shared_ptr<int32_t> newSize_ {};
     };
 
@@ -135,13 +135,13 @@ namespace Models
 
 
   protected:
-    // The size and specifications of the data cloud disks.
+    // The size and specification configurations of the data cloud disks.
     shared_ptr<vector<ResizeWuyingServerDiskRequest::DataDiskList>> dataDiskList_ {};
     // The product type.
     shared_ptr<string> productType_ {};
-    // The new size of the system cloud disk, in GB.
+    // The new capacity of the system cloud disk, in GB.
     shared_ptr<int32_t> systemDiskNewSize_ {};
-    // The ID of the WUYING Workspace.
+    // The workstation ID.
     shared_ptr<string> wuyingServerId_ {};
   };
 

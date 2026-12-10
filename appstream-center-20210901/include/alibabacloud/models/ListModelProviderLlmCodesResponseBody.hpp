@@ -60,6 +60,7 @@ namespace Models
       class LlmInfoList : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const LlmInfoList& obj) { 
+          DARABONBA_PTR_TO_JSON(Capabilities, capabilities_);
           DARABONBA_PTR_TO_JSON(CreditMultiplier, creditMultiplier_);
           DARABONBA_PTR_TO_JSON(Description, description_);
           DARABONBA_PTR_TO_JSON(Features, features_);
@@ -75,6 +76,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(RiskType, riskType_);
         };
         friend void from_json(const Darabonba::Json& j, LlmInfoList& obj) { 
+          DARABONBA_PTR_FROM_JSON(Capabilities, capabilities_);
           DARABONBA_PTR_FROM_JSON(CreditMultiplier, creditMultiplier_);
           DARABONBA_PTR_FROM_JSON(Description, description_);
           DARABONBA_PTR_FROM_JSON(Features, features_);
@@ -287,16 +289,25 @@ namespace Models
 
 
         protected:
-          // The upper limit of the multiplier. An empty value indicates no upper limit. For example, if the minimum multiplier is 1 and the maximum multiplier is empty, it is displayed as starting from 1x.
+          // The upper limit of the multiplier. An empty value indicates no upper limit. For example, if the minimum value is 1 and the maximum value is empty, it is displayed as starting from 1x.
           shared_ptr<float> max_ {};
-          // The lower limit of the multiplier. When this value is equal to the maximum multiplier, it represents a fixed multiplier. For example, if both the minimum and maximum multipliers are 2, it is displayed as 2x.
+          // The lower limit of the multiplier. If this value is equal to the maximum value, it is a fixed multiplier. For example, if both the minimum and maximum values are 2, it is displayed as 2x.
           shared_ptr<float> min_ {};
         };
 
-        virtual bool empty() const override { return this->creditMultiplier_ == nullptr
-        && this->description_ == nullptr && this->features_ == nullptr && this->inferenceMetadata_ == nullptr && this->llmCode_ == nullptr && this->modelBrand_ == nullptr
-        && this->modelInfo_ == nullptr && this->modelSeries_ == nullptr && this->name_ == nullptr && this->prices_ == nullptr && this->publishedTime_ == nullptr
-        && this->recommended_ == nullptr && this->riskType_ == nullptr; };
+        virtual bool empty() const override { return this->capabilities_ == nullptr
+        && this->creditMultiplier_ == nullptr && this->description_ == nullptr && this->features_ == nullptr && this->inferenceMetadata_ == nullptr && this->llmCode_ == nullptr
+        && this->modelBrand_ == nullptr && this->modelInfo_ == nullptr && this->modelSeries_ == nullptr && this->name_ == nullptr && this->prices_ == nullptr
+        && this->publishedTime_ == nullptr && this->recommended_ == nullptr && this->riskType_ == nullptr; };
+        // capabilities Field Functions 
+        bool hasCapabilities() const { return this->capabilities_ != nullptr;};
+        void deleteCapabilities() { this->capabilities_ = nullptr;};
+        inline const vector<string> & getCapabilities() const { DARABONBA_PTR_GET_CONST(capabilities_, vector<string>) };
+        inline vector<string> getCapabilities() { DARABONBA_PTR_GET(capabilities_, vector<string>) };
+        inline LlmInfoList& setCapabilities(const vector<string> & capabilities) { DARABONBA_PTR_SET_VALUE(capabilities_, capabilities) };
+        inline LlmInfoList& setCapabilities(vector<string> && capabilities) { DARABONBA_PTR_SET_RVALUE(capabilities_, capabilities) };
+
+
         // creditMultiplier Field Functions 
         bool hasCreditMultiplier() const { return this->creditMultiplier_ != nullptr;};
         void deleteCreditMultiplier() { this->creditMultiplier_ = nullptr;};
@@ -399,6 +410,8 @@ namespace Models
 
 
       protected:
+        // The catalog capability codes matched by the model. This parameter is returned only for wuying-plan. An empty array is returned if no capabilities are matched.
+        shared_ptr<vector<string>> capabilities_ {};
         // The credit consumption multiplier. An empty value indicates that the model does not participate in credit billing.
         shared_ptr<LlmInfoList::CreditMultiplier> creditMultiplier_ {};
         // The model description.
@@ -411,7 +424,7 @@ namespace Models
         shared_ptr<string> llmCode_ {};
         // The model brand, such as Qwen, Wanx, or DeepSeek. This parameter is returned only for models annotated in the platform-side model pool.
         shared_ptr<string> modelBrand_ {};
-        // The model information, such as context window size and maximum input/output tokens.
+        // The model information, such as the context window size and the maximum number of input/output tokens.
         Darabonba::Json modelInfo_ {};
         // The model series, such as Qwen-Max or DeepSeek. This parameter is returned only for the wuying-credit provider.
         shared_ptr<string> modelSeries_ {};
@@ -421,7 +434,7 @@ namespace Models
         shared_ptr<vector<LlmInfoList::Prices>> prices_ {};
         // The time when the model was published, in ISO 8601 format, such as 2026-03-04T06:25:17.000+00:00.
         shared_ptr<string> publishedTime_ {};
-        // Specifies whether the model is recommended. This is a tri-state parameter. A value of true indicates that the model is recommended for display. A value of false indicates that the model is explicitly not recommended. A value of null indicates that the parameter is not applicable, such as for non-Bailian models or unannotated models.
+        // Indicates whether the model is recommended. This is a tri-state parameter. Valid values: true (recommended for display), false (explicitly not recommended), and null (not applicable, such as non-Bailian or unannotated models).
         shared_ptr<bool> recommended_ {};
         // The model risk type. This parameter is returned only when includeRiskInfo is set to true.
         shared_ptr<string> riskType_ {};
@@ -438,7 +451,7 @@ namespace Models
 
 
     protected:
-      // The list of LLM information.
+      // The LLM information list.
       shared_ptr<vector<Data::LlmInfoList>> llmInfoList_ {};
     };
 
@@ -482,13 +495,13 @@ namespace Models
 
 
   protected:
-    // The paginated data object that contains the list of LLM information.
+    // The paginated data object that contains a list of LLM information.
     shared_ptr<ListModelProviderLlmCodesResponseBody::Data> data_ {};
     // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The request ID, which is used to uniquely identify the request.
+    // The unique ID of the request.
     shared_ptr<string> requestId_ {};
     // The total number of records after filtering.
     shared_ptr<int32_t> totalCount_ {};
