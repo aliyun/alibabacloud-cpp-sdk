@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(EndpointDescription, endpointDescription_);
       DARABONBA_PTR_TO_JSON(EndpointId, endpointId_);
       DARABONBA_PTR_TO_JSON(EndpointName, endpointName_);
+      DARABONBA_PTR_TO_JSON(LinkType, linkType_);
       DARABONBA_PTR_TO_JSON(PolicyDocument, policyDocument_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(ResetPolicy, resetPolicy_);
@@ -33,6 +34,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(EndpointDescription, endpointDescription_);
       DARABONBA_PTR_FROM_JSON(EndpointId, endpointId_);
       DARABONBA_PTR_FROM_JSON(EndpointName, endpointName_);
+      DARABONBA_PTR_FROM_JSON(LinkType, linkType_);
       DARABONBA_PTR_FROM_JSON(PolicyDocument, policyDocument_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(ResetPolicy, resetPolicy_);
@@ -51,7 +53,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->addressIpVersion_ == nullptr
         && this->clientToken_ == nullptr && this->crossRegionBandwidth_ == nullptr && this->dryRun_ == nullptr && this->endpointDescription_ == nullptr && this->endpointId_ == nullptr
-        && this->endpointName_ == nullptr && this->policyDocument_ == nullptr && this->regionId_ == nullptr && this->resetPolicy_ == nullptr && this->zoneAffinityEnabled_ == nullptr; };
+        && this->endpointName_ == nullptr && this->linkType_ == nullptr && this->policyDocument_ == nullptr && this->regionId_ == nullptr && this->resetPolicy_ == nullptr
+        && this->zoneAffinityEnabled_ == nullptr; };
     // addressIpVersion Field Functions 
     bool hasAddressIpVersion() const { return this->addressIpVersion_ != nullptr;};
     void deleteAddressIpVersion() { this->addressIpVersion_ = nullptr;};
@@ -101,6 +104,13 @@ namespace Models
     inline UpdateVpcEndpointAttributeRequest& setEndpointName(string endpointName) { DARABONBA_PTR_SET_VALUE(endpointName_, endpointName) };
 
 
+    // linkType Field Functions 
+    bool hasLinkType() const { return this->linkType_ != nullptr;};
+    void deleteLinkType() { this->linkType_ = nullptr;};
+    inline string getLinkType() const { DARABONBA_PTR_GET_DEFAULT(linkType_, "") };
+    inline UpdateVpcEndpointAttributeRequest& setLinkType(string linkType) { DARABONBA_PTR_SET_VALUE(linkType_, linkType) };
+
+
     // policyDocument Field Functions 
     bool hasPolicyDocument() const { return this->policyDocument_ != nullptr;};
     void deletePolicyDocument() { this->policyDocument_ = nullptr;};
@@ -134,33 +144,41 @@ namespace Models
     // 
     // - **IPv4**: IPv4.
     // - **DualStack**: dual-stack.
-    // > To enable dual-stack for an endpoint, both the endpoint service to which the endpoint is connected and the VPC where the endpoint is deployed must support dual-stack.
+    // > To use dual-stack endpoints, both the associated endpoint service and the VPC where the endpoint resides must support dual-stack.
     shared_ptr<string> addressIpVersion_ {};
-    // The client token that is used to ensure the idempotence of the request. You can generate the value on your client, but you must ensure that the value is unique among different requests. The **ClientToken** parameter supports only ASCII characters.
+    // The client token that is used to ensure the idempotence of the request.
+    // 
+    // You can use the client to generate the value, but you must make sure that it is unique among different requests. The **ClientToken** parameter can contain only ASCII characters.
     shared_ptr<string> clientToken_ {};
     // The cross-region bandwidth. This parameter is required only when the endpoint and the endpoint service are in different regions. Unit: Mbit/s. Valid values:
     // 
     // - **Minimum value**: 100.
     // - **Maximum value**: limited by the quota of the current account. For more information, see [Quotas and limits](https://www.alibabacloud.com/help/en/privatelink/quotas-and-limits).
-    // > To specify this parameter, make sure that the endpoint is a cross-region endpoint.
+    // > To specify this parameter, make sure that you are operating on a cross-region endpoint.
     shared_ptr<int32_t> crossRegionBandwidth_ {};
     // Specifies whether to perform a dry run. Valid values:
-    // - **true**: sends a dry run request. The system does not update gateway endpoint attribute. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+    // - **true**: performs a dry run and does not update the properties of the endpoint. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
     // - **false** (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
     shared_ptr<bool> dryRun_ {};
     // The description of the endpoint.
     // 
-    // The description must be 2 to 256 characters in length, and cannot start with `http://` or `https://`.
+    // The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
     shared_ptr<string> endpointDescription_ {};
-    // The ID of the endpoint that you want to modify.
+    // The ID of the endpoint that you want to update.
     // 
     // This parameter is required.
     shared_ptr<string> endpointId_ {};
-    // The name of the endpoint. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain digits, hyphens (-), and underscores (_).
+    // The name of the endpoint. The name must be 2 to 128 characters in length, start with a letter or a Chinese character, and can contain digits, hyphens (-), and underscores (_).
     shared_ptr<string> endpointName_ {};
-    // The RAM access policy. For more information about access policy definitions, see [Basic elements of an access policy](https://help.aliyun.com/document_detail/93738.html).
+    // The link type for the cross-region bandwidth of the endpoint. This parameter takes effect only for cross-region endpoints. If this parameter is not specified, the default value is Gold. Valid values:
+    // - Platinum: Platinum.
+    // - Gold: Gold.
+    // 
+    // If you need other link types, contact your account manager.
+    shared_ptr<string> linkType_ {};
+    // The Resource Access Management (RAM) access policy. For more information about access policy definitions, see [Basic elements of access policies](https://help.aliyun.com/document_detail/93738.html).
     shared_ptr<string> policyDocument_ {};
-    // The region ID of the endpoint that you want to modify. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the region ID.
+    // The region ID of the endpoint that you want to update. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

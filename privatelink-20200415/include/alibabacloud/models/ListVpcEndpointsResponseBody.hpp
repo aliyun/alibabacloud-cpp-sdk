@@ -53,9 +53,11 @@ namespace Models
         DARABONBA_PTR_TO_JSON(EndpointName, endpointName_);
         DARABONBA_PTR_TO_JSON(EndpointStatus, endpointStatus_);
         DARABONBA_PTR_TO_JSON(EndpointType, endpointType_);
+        DARABONBA_PTR_TO_JSON(LinkType, linkType_);
         DARABONBA_PTR_TO_JSON(PolicyDocument, policyDocument_);
         DARABONBA_PTR_TO_JSON(ProtectedEnabled, protectedEnabled_);
         DARABONBA_PTR_TO_JSON(RegionId, regionId_);
+        DARABONBA_PTR_TO_JSON(ResourceConfigurationId, resourceConfigurationId_);
         DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
         DARABONBA_PTR_TO_JSON(ResourceOwner, resourceOwner_);
         DARABONBA_PTR_TO_JSON(ServiceId, serviceId_);
@@ -78,9 +80,11 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(EndpointName, endpointName_);
         DARABONBA_PTR_FROM_JSON(EndpointStatus, endpointStatus_);
         DARABONBA_PTR_FROM_JSON(EndpointType, endpointType_);
+        DARABONBA_PTR_FROM_JSON(LinkType, linkType_);
         DARABONBA_PTR_FROM_JSON(PolicyDocument, policyDocument_);
         DARABONBA_PTR_FROM_JSON(ProtectedEnabled, protectedEnabled_);
         DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
+        DARABONBA_PTR_FROM_JSON(ResourceConfigurationId, resourceConfigurationId_);
         DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
         DARABONBA_PTR_FROM_JSON(ResourceOwner, resourceOwner_);
         DARABONBA_PTR_FROM_JSON(ServiceId, serviceId_);
@@ -148,9 +152,9 @@ namespace Models
       virtual bool empty() const override { return this->addressIpVersion_ == nullptr
         && this->bandwidth_ == nullptr && this->connectionStatus_ == nullptr && this->createTime_ == nullptr && this->crossRegionBandwidth_ == nullptr && this->endpointBusinessStatus_ == nullptr
         && this->endpointDescription_ == nullptr && this->endpointDomain_ == nullptr && this->endpointId_ == nullptr && this->endpointName_ == nullptr && this->endpointStatus_ == nullptr
-        && this->endpointType_ == nullptr && this->policyDocument_ == nullptr && this->protectedEnabled_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr
-        && this->resourceOwner_ == nullptr && this->serviceId_ == nullptr && this->serviceName_ == nullptr && this->serviceRegionId_ == nullptr && this->tags_ == nullptr
-        && this->vpcId_ == nullptr && this->zoneAffinityEnabled_ == nullptr; };
+        && this->endpointType_ == nullptr && this->linkType_ == nullptr && this->policyDocument_ == nullptr && this->protectedEnabled_ == nullptr && this->regionId_ == nullptr
+        && this->resourceConfigurationId_ == nullptr && this->resourceGroupId_ == nullptr && this->resourceOwner_ == nullptr && this->serviceId_ == nullptr && this->serviceName_ == nullptr
+        && this->serviceRegionId_ == nullptr && this->tags_ == nullptr && this->vpcId_ == nullptr && this->zoneAffinityEnabled_ == nullptr; };
       // addressIpVersion Field Functions 
       bool hasAddressIpVersion() const { return this->addressIpVersion_ != nullptr;};
       void deleteAddressIpVersion() { this->addressIpVersion_ = nullptr;};
@@ -235,6 +239,13 @@ namespace Models
       inline Endpoints& setEndpointType(string endpointType) { DARABONBA_PTR_SET_VALUE(endpointType_, endpointType) };
 
 
+      // linkType Field Functions 
+      bool hasLinkType() const { return this->linkType_ != nullptr;};
+      void deleteLinkType() { this->linkType_ = nullptr;};
+      inline string getLinkType() const { DARABONBA_PTR_GET_DEFAULT(linkType_, "") };
+      inline Endpoints& setLinkType(string linkType) { DARABONBA_PTR_SET_VALUE(linkType_, linkType) };
+
+
       // policyDocument Field Functions 
       bool hasPolicyDocument() const { return this->policyDocument_ != nullptr;};
       void deletePolicyDocument() { this->policyDocument_ = nullptr;};
@@ -254,6 +265,13 @@ namespace Models
       void deleteRegionId() { this->regionId_ = nullptr;};
       inline string getRegionId() const { DARABONBA_PTR_GET_DEFAULT(regionId_, "") };
       inline Endpoints& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
+
+
+      // resourceConfigurationId Field Functions 
+      bool hasResourceConfigurationId() const { return this->resourceConfigurationId_ != nullptr;};
+      void deleteResourceConfigurationId() { this->resourceConfigurationId_ = nullptr;};
+      inline string getResourceConfigurationId() const { DARABONBA_PTR_GET_DEFAULT(resourceConfigurationId_, "") };
+      inline Endpoints& setResourceConfigurationId(string resourceConfigurationId) { DARABONBA_PTR_SET_VALUE(resourceConfigurationId_, resourceConfigurationId) };
 
 
       // resourceGroupId Field Functions 
@@ -322,9 +340,9 @@ namespace Models
       shared_ptr<string> addressIpVersion_ {};
       // The connection bandwidth of the endpoint. Unit: Mbit/s.
       shared_ptr<int64_t> bandwidth_ {};
-      // Endpoint connection status of the endpoint. Valid values:
+      // The endpoint connection status. Valid values:
       // 
-      // - **Pending**: Endpoint connection is being modified.
+      // - **Pending**: The connection is being modified.
       // 
       // - **Connecting**: The endpoint is being connected.
       // 
@@ -334,7 +352,7 @@ namespace Models
       // 
       // - **Disconnected**: The endpoint is disconnected.
       // 
-      // - **Deleting**: Endpoint connection is being deleted.
+      // - **Deleting**: The connection is being deleted.
       // 
       // - **ServiceDeleted**: The endpoint service corresponding to the endpoint is deleted.
       shared_ptr<string> connectionStatus_ {};
@@ -346,7 +364,7 @@ namespace Models
       // 
       // - **Normal**: normal.
       // 
-      // - **FinancialLocked**: financial lock due to overdue payment.
+      // - **FinancialLocked**: financial lock.
       shared_ptr<string> endpointBusinessStatus_ {};
       // The description of the endpoint.
       shared_ptr<string> endpointDescription_ {};
@@ -373,9 +391,13 @@ namespace Models
       // - **Reverse**: reverse endpoint.
       // - **GatewayLoadBalancer**: Gateway Load Balancer (GWLB) endpoint.
       shared_ptr<string> endpointType_ {};
+      // The cross-region bandwidth link type of the endpoint. This parameter takes effect only for cross-region endpoints. Valid values:
+      // - Platinum: Platinum.
+      // - Gold: Gold.
+      shared_ptr<string> linkType_ {};
       // The RAM access policy. For more information about access policy definitions, see [Access policy elements](https://help.aliyun.com/document_detail/93738.html).
       shared_ptr<string> policyDocument_ {};
-      // Specifies whether to enable managed protection, which takes effect for STS calls. Valid values:
+      // Specifies whether to enable managed protection. This parameter takes effect only for Security Token Service (STS) calls. Valid values:
       // 
       // - **true**: enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.
       // 
@@ -383,6 +405,8 @@ namespace Models
       shared_ptr<bool> protectedEnabled_ {};
       // The region ID of the endpoint.
       shared_ptr<string> regionId_ {};
+      // The ID of the resource configuration associated with the endpoint.
+      shared_ptr<string> resourceConfigurationId_ {};
       // The resource instance ID.
       shared_ptr<string> resourceGroupId_ {};
       // Specifies whether the endpoint and the endpoint service belong to the same account. Valid values:
@@ -401,7 +425,7 @@ namespace Models
       shared_ptr<vector<Endpoints::Tags>> tags_ {};
       // The VPC to which the endpoint belongs.
       shared_ptr<string> vpcId_ {};
-      // Specifies whether nearest access resolution is supported for the endpoint domain name of the connected service. Valid values:
+      // Specifies whether to support nearest access resolution for the endpoint domain name of the connected service. Valid values:
       // - **true**: yes.
       // 
       // - **false**: no.
@@ -448,15 +472,15 @@ namespace Models
 
 
   protected:
-    // The endpoint information.
+    // The endpoints.
     shared_ptr<vector<ListVpcEndpointsResponseBody::Endpoints>> endpoints_ {};
     // The number of entries per page.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token for the next query. Valid values:
-    // - If **NextToken** is empty, no subsequent query is required.
+    // - If **NextToken** is empty, no next query is required.
     // - If **NextToken** is returned, the value indicates the token for the next query.
     shared_ptr<string> nextToken_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};

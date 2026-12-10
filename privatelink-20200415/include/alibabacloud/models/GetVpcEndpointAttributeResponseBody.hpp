@@ -25,11 +25,13 @@ namespace Models
       DARABONBA_PTR_TO_JSON(EndpointName, endpointName_);
       DARABONBA_PTR_TO_JSON(EndpointStatus, endpointStatus_);
       DARABONBA_PTR_TO_JSON(EndpointType, endpointType_);
+      DARABONBA_PTR_TO_JSON(LinkType, linkType_);
       DARABONBA_PTR_TO_JSON(Payer, payer_);
       DARABONBA_PTR_TO_JSON(PolicyDocument, policyDocument_);
       DARABONBA_PTR_TO_JSON(ProtectedEnabled, protectedEnabled_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
+      DARABONBA_PTR_TO_JSON(ResourceConfigurationId, resourceConfigurationId_);
       DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_TO_JSON(ResourceOwner, resourceOwner_);
       DARABONBA_PTR_TO_JSON(ServiceId, serviceId_);
@@ -52,11 +54,13 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(EndpointName, endpointName_);
       DARABONBA_PTR_FROM_JSON(EndpointStatus, endpointStatus_);
       DARABONBA_PTR_FROM_JSON(EndpointType, endpointType_);
+      DARABONBA_PTR_FROM_JSON(LinkType, linkType_);
       DARABONBA_PTR_FROM_JSON(Payer, payer_);
       DARABONBA_PTR_FROM_JSON(PolicyDocument, policyDocument_);
       DARABONBA_PTR_FROM_JSON(ProtectedEnabled, protectedEnabled_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
+      DARABONBA_PTR_FROM_JSON(ResourceConfigurationId, resourceConfigurationId_);
       DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_FROM_JSON(ResourceOwner, resourceOwner_);
       DARABONBA_PTR_FROM_JSON(ServiceId, serviceId_);
@@ -80,9 +84,10 @@ namespace Models
     virtual bool empty() const override { return this->addressIpVersion_ == nullptr
         && this->bandwidth_ == nullptr && this->connectionStatus_ == nullptr && this->createTime_ == nullptr && this->crossRegionBandwidth_ == nullptr && this->endpointBusinessStatus_ == nullptr
         && this->endpointDescription_ == nullptr && this->endpointDomain_ == nullptr && this->endpointId_ == nullptr && this->endpointName_ == nullptr && this->endpointStatus_ == nullptr
-        && this->endpointType_ == nullptr && this->payer_ == nullptr && this->policyDocument_ == nullptr && this->protectedEnabled_ == nullptr && this->regionId_ == nullptr
-        && this->requestId_ == nullptr && this->resourceGroupId_ == nullptr && this->resourceOwner_ == nullptr && this->serviceId_ == nullptr && this->serviceName_ == nullptr
-        && this->serviceRegionId_ == nullptr && this->vpcId_ == nullptr && this->zoneAffinityEnabled_ == nullptr && this->zonePrivateIpAddressCount_ == nullptr; };
+        && this->endpointType_ == nullptr && this->linkType_ == nullptr && this->payer_ == nullptr && this->policyDocument_ == nullptr && this->protectedEnabled_ == nullptr
+        && this->regionId_ == nullptr && this->requestId_ == nullptr && this->resourceConfigurationId_ == nullptr && this->resourceGroupId_ == nullptr && this->resourceOwner_ == nullptr
+        && this->serviceId_ == nullptr && this->serviceName_ == nullptr && this->serviceRegionId_ == nullptr && this->vpcId_ == nullptr && this->zoneAffinityEnabled_ == nullptr
+        && this->zonePrivateIpAddressCount_ == nullptr; };
     // addressIpVersion Field Functions 
     bool hasAddressIpVersion() const { return this->addressIpVersion_ != nullptr;};
     void deleteAddressIpVersion() { this->addressIpVersion_ = nullptr;};
@@ -167,6 +172,13 @@ namespace Models
     inline GetVpcEndpointAttributeResponseBody& setEndpointType(string endpointType) { DARABONBA_PTR_SET_VALUE(endpointType_, endpointType) };
 
 
+    // linkType Field Functions 
+    bool hasLinkType() const { return this->linkType_ != nullptr;};
+    void deleteLinkType() { this->linkType_ = nullptr;};
+    inline string getLinkType() const { DARABONBA_PTR_GET_DEFAULT(linkType_, "") };
+    inline GetVpcEndpointAttributeResponseBody& setLinkType(string linkType) { DARABONBA_PTR_SET_VALUE(linkType_, linkType) };
+
+
     // payer Field Functions 
     bool hasPayer() const { return this->payer_ != nullptr;};
     void deletePayer() { this->payer_ = nullptr;};
@@ -200,6 +212,13 @@ namespace Models
     void deleteRequestId() { this->requestId_ = nullptr;};
     inline string getRequestId() const { DARABONBA_PTR_GET_DEFAULT(requestId_, "") };
     inline GetVpcEndpointAttributeResponseBody& setRequestId(string requestId) { DARABONBA_PTR_SET_VALUE(requestId_, requestId) };
+
+
+    // resourceConfigurationId Field Functions 
+    bool hasResourceConfigurationId() const { return this->resourceConfigurationId_ != nullptr;};
+    void deleteResourceConfigurationId() { this->resourceConfigurationId_ = nullptr;};
+    inline string getResourceConfigurationId() const { DARABONBA_PTR_GET_DEFAULT(resourceConfigurationId_, "") };
+    inline GetVpcEndpointAttributeResponseBody& setResourceConfigurationId(string resourceConfigurationId) { DARABONBA_PTR_SET_VALUE(resourceConfigurationId_, resourceConfigurationId) };
 
 
     // resourceGroupId Field Functions 
@@ -269,17 +288,17 @@ namespace Models
     shared_ptr<int32_t> bandwidth_ {};
     // The endpoint connection status. Valid values:
     // 
-    // - **Pending**: The endpoint is being modified.
+    // - **Pending**: Updating.
     // 
-    // - **Connecting**: The endpoint is being connected.
+    // - **Connecting**: Connecting.
     // 
-    // - **Connected**: The endpoint is connected.
+    // - **Connected**: Connected.
     // 
-    // - **Disconnecting**: The endpoint is being disconnected.
+    // - **Disconnecting**: Disconnecting.
     // 
-    // - **Disconnected**: The endpoint is disconnected.
+    // - **Disconnected**: Disconnected.
     // 
-    // - **Deleting**: The endpoint is being deleted.
+    // - **Deleting**: Deleting.
     // 
     // - **ServiceDeleted**: The associated endpoint service is deleted.
     shared_ptr<string> connectionStatus_ {};
@@ -291,25 +310,25 @@ namespace Models
     // 
     // - **Normal**: Normal.
     // 
-    // - **FinancialLocked**: Locked due to overdue payments.
+    // - **FinancialLocked**: Locked due to an overdue payment.
     shared_ptr<string> endpointBusinessStatus_ {};
     // The description of the endpoint.
     shared_ptr<string> endpointDescription_ {};
-    // The domain name of the endpoint.
+    // The endpoint domain name.
     shared_ptr<string> endpointDomain_ {};
-    // The ID of the endpoint.
+    // The endpoint ID.
     shared_ptr<string> endpointId_ {};
     // The name of the endpoint.
     shared_ptr<string> endpointName_ {};
     // The status of the endpoint. Valid values:
     // 
-    // - **Creating**: The endpoint is being created.
+    // - **Creating**: Creating.
     // 
-    // - **Active**: The endpoint is active.
+    // - **Active**: Active.
     // 
-    // - **Pending**: The endpoint is being modified.
+    // - **Pending**: Updating.
     // 
-    // - **Deleting**: The endpoint is being deleted.
+    // - **Deleting**: Deleting.
     shared_ptr<string> endpointStatus_ {};
     // The endpoint type. Valid values:
     // 
@@ -317,17 +336,23 @@ namespace Models
     // 
     // - **Reverse**: Reverse endpoint.
     // 
-    // - **GatewayLoadBalancer**: Gateway Load Balancer (GWLB) endpoint.
+    // - **GatewayLoadBalancer**: Gateway Load Balancer endpoint.
     shared_ptr<string> endpointType_ {};
+    // The link type of the cross-region bandwidth for the endpoint. This parameter takes effect only for cross-region endpoints. Valid values:
+    // 
+    // - **Platinum**: Platinum.
+    // 
+    // - **Gold**: Gold.
+    shared_ptr<string> linkType_ {};
     // The payer. Valid values:
     // 
     // - **Endpoint**: The service consumer.
     // 
     // - **EndpointService**: The service provider.
     shared_ptr<string> payer_ {};
-    // The RAM access policy. For more information about policy definitions, see [Policy elements](https://help.aliyun.com/document_detail/93738.html).
+    // The Resource Access Management (RAM) access policy. For more information about access policy definitions, see [Access policy elements](https://help.aliyun.com/document_detail/93738.html).
     shared_ptr<string> policyDocument_ {};
-    // Indicates whether managed protection is enabled for STS calls. Valid values:
+    // Indicates whether managed protection is enabled. This takes effect only for Security Token Service (STS) calls. Valid values:
     // 
     // - **true**: Enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.
     // 
@@ -335,11 +360,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<bool> protectedEnabled_ {};
-    // The region ID of the endpoint.
+    // The ID of the region to which the endpoint belongs.
     shared_ptr<string> regionId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The ID of the resource group.
+    // The ID of the resource configuration associated with the endpoint.
+    shared_ptr<string> resourceConfigurationId_ {};
+    // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
     // Indicates whether the endpoint and the endpoint service belong to the same account. Valid values:
     // 
@@ -351,17 +378,17 @@ namespace Models
     shared_ptr<string> serviceId_ {};
     // The name of the endpoint service associated with the endpoint.
     shared_ptr<string> serviceName_ {};
-    // The region ID of the endpoint service associated with the endpoint.
+    // The ID of the region to which the endpoint service associated with the endpoint belongs.
     shared_ptr<string> serviceRegionId_ {};
     // The ID of the virtual private cloud (VPC) to which the endpoint belongs.
     shared_ptr<string> vpcId_ {};
-    // Indicates whether nearest resolution is supported for the domain name of the endpoint service. Valid values:
+    // Indicates whether nearest resolution is supported for the endpoint domain name. Valid values:
     // 
     // - **true**: Yes.
     // 
     // - **false**: No.
     shared_ptr<bool> zoneAffinityEnabled_ {};
-    // The number of private IP addresses of the elastic network interface (ENI) in each zone. Valid value: **1**.
+    // The number of private IP addresses for the elastic network interface (ENI) in each zone. Valid value: **1**.
     shared_ptr<int64_t> zonePrivateIpAddressCount_ {};
   };
 

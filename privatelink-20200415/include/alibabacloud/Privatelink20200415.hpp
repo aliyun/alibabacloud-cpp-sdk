@@ -155,9 +155,9 @@ namespace Privatelink20200415
       /**
        * @summary Creates an endpoint.
        *
-       * @description The **CreateVpcEndpoint** operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) operation to query the creation status of the endpoint:
-       * - If the endpoint is in the **Creating** state, the endpoint is being created.
-       * - If the endpoint is in the **Active** state, the endpoint is created.
+       * @description The **CreateVpcEndpoint** operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still running. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) operation to query the creation status of the endpoint:
+       * - When the endpoint is in the **Creating** state, the endpoint is being created.
+       * - When the endpoint is in the **Active** state, the endpoint is created.
        *
        * @param request CreateVpcEndpointRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -168,9 +168,9 @@ namespace Privatelink20200415
       /**
        * @summary Creates an endpoint.
        *
-       * @description The **CreateVpcEndpoint** operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) operation to query the creation status of the endpoint:
-       * - If the endpoint is in the **Creating** state, the endpoint is being created.
-       * - If the endpoint is in the **Active** state, the endpoint is created.
+       * @description The **CreateVpcEndpoint** operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still running. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) operation to query the creation status of the endpoint:
+       * - When the endpoint is in the **Creating** state, the endpoint is being created.
+       * - When the endpoint is in the **Active** state, the endpoint is created.
        *
        * @param request CreateVpcEndpointRequest
        * @return CreateVpcEndpointResponse
@@ -765,9 +765,9 @@ namespace Privatelink20200415
       Models::UntagResourcesResponse untagResources(const Models::UntagResourcesRequest &request);
 
       /**
-       * @summary Modifies the attributes of an endpoint.
+       * @summary Updates the attributes of an endpoint.
        *
-       * @description The **UpdateVpcEndpointAttribute** operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.
+       * @description The **UpdateVpcEndpointAttribute** operation does not support concurrent updates to endpoint attributes within the same Alibaba Cloud account.
        *
        * @param request UpdateVpcEndpointAttributeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -776,9 +776,9 @@ namespace Privatelink20200415
       Models::UpdateVpcEndpointAttributeResponse updateVpcEndpointAttributeWithOptions(const Models::UpdateVpcEndpointAttributeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the attributes of an endpoint.
+       * @summary Updates the attributes of an endpoint.
        *
-       * @description The **UpdateVpcEndpointAttribute** operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.
+       * @description The **UpdateVpcEndpointAttribute** operation does not support concurrent updates to endpoint attributes within the same Alibaba Cloud account.
        *
        * @param request UpdateVpcEndpointAttributeRequest
        * @return UpdateVpcEndpointAttributeResponse

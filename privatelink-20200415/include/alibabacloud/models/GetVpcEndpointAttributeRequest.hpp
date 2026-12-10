@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> endpointId_ {};
-    // The region ID of the endpoint whose attributes you want to retrieve.
+    // The ID of the region to which the endpoint belongs.
     // 
     // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/448570.html) operation to query the region ID.
     // 

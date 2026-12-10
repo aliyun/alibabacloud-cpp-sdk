@@ -23,6 +23,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(MaxResults, maxResults_);
       DARABONBA_PTR_TO_JSON(NextToken, nextToken_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
+      DARABONBA_PTR_TO_JSON(ResourceConfigurationId, resourceConfigurationId_);
       DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_TO_JSON(ServiceName, serviceName_);
       DARABONBA_PTR_TO_JSON(ServiceRegionId, serviceRegionId_);
@@ -39,6 +40,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(MaxResults, maxResults_);
       DARABONBA_PTR_FROM_JSON(NextToken, nextToken_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
+      DARABONBA_PTR_FROM_JSON(ResourceConfigurationId, resourceConfigurationId_);
       DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_FROM_JSON(ServiceName, serviceName_);
       DARABONBA_PTR_FROM_JSON(ServiceRegionId, serviceRegionId_);
@@ -106,8 +108,8 @@ namespace Models
 
     virtual bool empty() const override { return this->addressIpVersion_ == nullptr
         && this->connectionStatus_ == nullptr && this->endpointId_ == nullptr && this->endpointName_ == nullptr && this->endpointStatus_ == nullptr && this->endpointType_ == nullptr
-        && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->serviceName_ == nullptr
-        && this->serviceRegionId_ == nullptr && this->tag_ == nullptr && this->vpcId_ == nullptr; };
+        && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->regionId_ == nullptr && this->resourceConfigurationId_ == nullptr && this->resourceGroupId_ == nullptr
+        && this->serviceName_ == nullptr && this->serviceRegionId_ == nullptr && this->tag_ == nullptr && this->vpcId_ == nullptr; };
     // addressIpVersion Field Functions 
     bool hasAddressIpVersion() const { return this->addressIpVersion_ != nullptr;};
     void deleteAddressIpVersion() { this->addressIpVersion_ = nullptr;};
@@ -171,6 +173,13 @@ namespace Models
     inline ListVpcEndpointsRequest& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
 
 
+    // resourceConfigurationId Field Functions 
+    bool hasResourceConfigurationId() const { return this->resourceConfigurationId_ != nullptr;};
+    void deleteResourceConfigurationId() { this->resourceConfigurationId_ = nullptr;};
+    inline string getResourceConfigurationId() const { DARABONBA_PTR_GET_DEFAULT(resourceConfigurationId_, "") };
+    inline ListVpcEndpointsRequest& setResourceConfigurationId(string resourceConfigurationId) { DARABONBA_PTR_SET_VALUE(resourceConfigurationId_, resourceConfigurationId) };
+
+
     // resourceGroupId Field Functions 
     bool hasResourceGroupId() const { return this->resourceGroupId_ != nullptr;};
     void deleteResourceGroupId() { this->resourceGroupId_ = nullptr;};
@@ -214,9 +223,9 @@ namespace Models
     // - **IPv4**: IPv4.
     // - **DualStack**: dual-stack.
     shared_ptr<string> addressIpVersion_ {};
-    // Endpoint connection status of the endpoint. Valid values:
+    // The endpoint connection status. Valid values:
     // 
-    // - **Pending**: Endpoint connection is being modified.
+    // - **Pending**: The connection is being modified.
     // 
     // - **Connecting**: The endpoint is being connected.
     // 
@@ -226,7 +235,7 @@ namespace Models
     // 
     // - **Disconnected**: The endpoint is disconnected.
     // 
-    // - **Deleting**: Endpoint connection is being deleted.
+    // - **Deleting**: The connection is being deleted.
     // 
     // - **ServiceDeleted**: The endpoint service corresponding to the endpoint is deleted.
     shared_ptr<string> connectionStatus_ {};
@@ -254,15 +263,15 @@ namespace Models
     // The number of entries per page. Valid values: **1** to **1000**. Default value: **50**.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token for the next query. Valid values:
-    // - For the first query or when no subsequent query is required, leave this parameter empty.
-    // - For a subsequent query, set the value to the **NextToken** value returned from the previous API call.
+    // - If this is the first query or no next query is required, leave this parameter empty.
+    // - If a next query is required, set this parameter to the value of **NextToken** returned from the previous API call.
     shared_ptr<string> nextToken_ {};
-    // The region ID of the endpoints to query.
-    // 
-    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to obtain the region ID.
+    // The region ID of the endpoints to be queried. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
+    // The ID of the resource configuration associated with the endpoint to query.
+    shared_ptr<string> resourceConfigurationId_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
     // The service name of the endpoint service associated with the endpoint to query.

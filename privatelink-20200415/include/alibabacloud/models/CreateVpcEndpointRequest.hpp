@@ -21,9 +21,11 @@ namespace Models
       DARABONBA_PTR_TO_JSON(EndpointDescription, endpointDescription_);
       DARABONBA_PTR_TO_JSON(EndpointName, endpointName_);
       DARABONBA_PTR_TO_JSON(EndpointType, endpointType_);
+      DARABONBA_PTR_TO_JSON(LinkType, linkType_);
       DARABONBA_PTR_TO_JSON(PolicyDocument, policyDocument_);
       DARABONBA_PTR_TO_JSON(ProtectedEnabled, protectedEnabled_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
+      DARABONBA_PTR_TO_JSON(ResourceConfigurationId, resourceConfigurationId_);
       DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_TO_JSON(SecurityGroupId, securityGroupId_);
       DARABONBA_PTR_TO_JSON(ServiceId, serviceId_);
@@ -43,9 +45,11 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(EndpointDescription, endpointDescription_);
       DARABONBA_PTR_FROM_JSON(EndpointName, endpointName_);
       DARABONBA_PTR_FROM_JSON(EndpointType, endpointType_);
+      DARABONBA_PTR_FROM_JSON(LinkType, linkType_);
       DARABONBA_PTR_FROM_JSON(PolicyDocument, policyDocument_);
       DARABONBA_PTR_FROM_JSON(ProtectedEnabled, protectedEnabled_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
+      DARABONBA_PTR_FROM_JSON(ResourceConfigurationId, resourceConfigurationId_);
       DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_FROM_JSON(SecurityGroupId, securityGroupId_);
       DARABONBA_PTR_FROM_JSON(ServiceId, serviceId_);
@@ -124,17 +128,16 @@ namespace Models
 
 
     protected:
-      // The IPv6 address of the endpoint elastic network interface (ENI) in the specified endpoint zone.
+      // The IPv6 address of the elastic network interface (ENI) in the specified endpoint zone.
       // > You can specify this parameter only when the AddressIpVersion property is set to DualStack.
       shared_ptr<string> ipv6Address_ {};
-      // The vSwitch in which you create an endpoint elastic network interface (ENI) in the zone.
-      // You can configure settings for up to 10 vSwitches.
+      // The vSwitch in the zone where you want to create an endpoint elastic network interface (ENI). You can specify up to 10 vSwitches.
       shared_ptr<string> vSwitchId_ {};
       // The zone of the endpoint.
       // 
       // You can specify up to 10 zones.
       shared_ptr<string> zoneId_ {};
-      // The IPv4 address of the endpoint elastic network interface (ENI) in the specified endpoint zone.
+      // The IPv4 address of the elastic network interface (ENI) in the specified endpoint zone.
       shared_ptr<string> ip_ {};
     };
 
@@ -184,9 +187,10 @@ namespace Models
 
     virtual bool empty() const override { return this->addressIpVersion_ == nullptr
         && this->clientToken_ == nullptr && this->crossRegionBandwidth_ == nullptr && this->dryRun_ == nullptr && this->endpointDescription_ == nullptr && this->endpointName_ == nullptr
-        && this->endpointType_ == nullptr && this->policyDocument_ == nullptr && this->protectedEnabled_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr
-        && this->securityGroupId_ == nullptr && this->serviceId_ == nullptr && this->serviceName_ == nullptr && this->serviceRegionId_ == nullptr && this->tag_ == nullptr
-        && this->vpcId_ == nullptr && this->zone_ == nullptr && this->zoneAffinityEnabled_ == nullptr && this->zonePrivateIpAddressCount_ == nullptr; };
+        && this->endpointType_ == nullptr && this->linkType_ == nullptr && this->policyDocument_ == nullptr && this->protectedEnabled_ == nullptr && this->regionId_ == nullptr
+        && this->resourceConfigurationId_ == nullptr && this->resourceGroupId_ == nullptr && this->securityGroupId_ == nullptr && this->serviceId_ == nullptr && this->serviceName_ == nullptr
+        && this->serviceRegionId_ == nullptr && this->tag_ == nullptr && this->vpcId_ == nullptr && this->zone_ == nullptr && this->zoneAffinityEnabled_ == nullptr
+        && this->zonePrivateIpAddressCount_ == nullptr; };
     // addressIpVersion Field Functions 
     bool hasAddressIpVersion() const { return this->addressIpVersion_ != nullptr;};
     void deleteAddressIpVersion() { this->addressIpVersion_ = nullptr;};
@@ -236,6 +240,13 @@ namespace Models
     inline CreateVpcEndpointRequest& setEndpointType(string endpointType) { DARABONBA_PTR_SET_VALUE(endpointType_, endpointType) };
 
 
+    // linkType Field Functions 
+    bool hasLinkType() const { return this->linkType_ != nullptr;};
+    void deleteLinkType() { this->linkType_ = nullptr;};
+    inline string getLinkType() const { DARABONBA_PTR_GET_DEFAULT(linkType_, "") };
+    inline CreateVpcEndpointRequest& setLinkType(string linkType) { DARABONBA_PTR_SET_VALUE(linkType_, linkType) };
+
+
     // policyDocument Field Functions 
     bool hasPolicyDocument() const { return this->policyDocument_ != nullptr;};
     void deletePolicyDocument() { this->policyDocument_ = nullptr;};
@@ -255,6 +266,13 @@ namespace Models
     void deleteRegionId() { this->regionId_ = nullptr;};
     inline string getRegionId() const { DARABONBA_PTR_GET_DEFAULT(regionId_, "") };
     inline CreateVpcEndpointRequest& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
+
+
+    // resourceConfigurationId Field Functions 
+    bool hasResourceConfigurationId() const { return this->resourceConfigurationId_ != nullptr;};
+    void deleteResourceConfigurationId() { this->resourceConfigurationId_ = nullptr;};
+    inline string getResourceConfigurationId() const { DARABONBA_PTR_GET_DEFAULT(resourceConfigurationId_, "") };
+    inline CreateVpcEndpointRequest& setResourceConfigurationId(string resourceConfigurationId) { DARABONBA_PTR_SET_VALUE(resourceConfigurationId_, resourceConfigurationId) };
 
 
     // resourceGroupId Field Functions 
@@ -338,77 +356,79 @@ namespace Models
     // 
     // - **IPv4**: IPv4 (default).
     // - **DualStack**: dual-stack.
-    // > For an endpoint to support dual-stack, both the associated endpoint service and the VPC where the endpoint resides must support dual-stack.
+    // > To use a dual-stack endpoint, both the connected endpoint service and the VPC where the endpoint resides must support dual-stack.
     shared_ptr<string> addressIpVersion_ {};
     // The client token that is used to ensure the idempotence of the request.
     // 
-    // You can generate the parameter value from your client to ensure that the value is unique across different requests. The **ClientToken** parameter supports only ASCII characters.
+    // You can generate the value from your client. Make sure that the value is unique across different requests. The **ClientToken** parameter supports only ASCII characters.
     shared_ptr<string> clientToken_ {};
     // The cross-region bandwidth. This parameter is required only when the endpoint and the endpoint service are in different regions. Unit: Mbit/s. Valid values:
     // 
-    // - **Default value**: 1000 for cross-region connections within the Chinese mainland, and 100 for other scenarios.
+    // - **Default value**: 1000 for cross-region connections within the Chinese mainland, and 100 for other regions.
     // - **Minimum value**: 100.
-    // - **Maximum value**: Subject to the quota of the current account. For more information, see the [Quotas and limits](https://www.alibabacloud.com/help/en/privatelink/quotas-and-limits) section.
+    // - **Maximum value**: limited by the quota of the current account. For more information, see [Quotas and limits](https://www.alibabacloud.com/help/en/privatelink/quotas-and-limits).
     // > To specify this parameter, make sure that you are creating a cross-region endpoint.
     shared_ptr<int32_t> crossRegionBandwidth_ {};
-    // Specifies whether to perform a dry run on the request. Valid values:
-    // - **true**: The system performs a dry run and does not create an endpoint. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-    // - **false** (default): The system sends a normal request. If the request passes the dry run, the system returns an HTTP 2xx status code and performs the operation.
+    // Specifies whether to only perform a dry run for the request. Valid values:
+    // - **true**: performs a dry run for the request without creating the endpoint. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+    // - **false** (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
     shared_ptr<bool> dryRun_ {};
     // The description of the endpoint.
     // 
-    // The description must be 2 to 256 characters in length, and cannot start with `http://` or `https://`.
+    // The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
     shared_ptr<string> endpointDescription_ {};
     // The name of the endpoint.
     // 
-    // The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, hyphens (-), and underscores (_).
+    // The name must be 2 to 128 characters in length and start with a letter or a Chinese character. It can contain digits, hyphens (-), and underscores (_).
     shared_ptr<string> endpointName_ {};
     // The endpoint type. Valid values:
     // 
-    // - **Interface**: interface endpoint. You can add service resources of the Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) EPS resource types.
+    // - **Interface**: interface endpoint. You can add service resources of the Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) types.
     // 
     // - **Reverse**: reverse endpoint. You can add a VPC NAT gateway as a service resource.
     // - **GatewayLoadBalancer**: Gateway Load Balancer endpoint (GWLBe). You can add a Gateway Load Balancer (GWLB) as a service resource.
     // 
-    // > Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners. By default, you cannot create reverse endpoints yourself. To create a reverse endpoint, contact your account manager.
+    // > Services that support reverse endpoints are provided only by Alibaba Cloud and ecosystem partners. By default, you cannot create them yourself. To create one, contact your account manager.
     shared_ptr<string> endpointType_ {};
-    // The Resource Access Management (RAM) access policy. For more information about access policy definitions, see [Basic elements of an access policy](https://help.aliyun.com/document_detail/93738.html).
+    shared_ptr<string> linkType_ {};
+    // The RAM access policy. For more information about policy definitions, see [Policy elements](https://help.aliyun.com/document_detail/93738.html).
     shared_ptr<string> policyDocument_ {};
-    // Specifies whether to enable managed protection. This parameter takes effect only for Security Token Service (STS) calls. Valid values:
+    // Specifies whether to enable managed protection. This parameter takes effect only when you use STS to call the operation. Valid values:
     //  
-    // - **true**: Enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.
-    // - **false** (default): Disabled.
+    // - **true**: enables managed protection. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.
+    // - **false** (default): disables managed protection.
     shared_ptr<bool> protectedEnabled_ {};
     // The region ID of the endpoint.
     // 
-    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query region IDs.
+    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to obtain the region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
+    shared_ptr<string> resourceConfigurationId_ {};
     // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
-    // The list of security groups associated with the endpoint elastic network interface (ENI).
+    // The list of security groups that are associated with the endpoint elastic network interface (ENI).
     shared_ptr<vector<string>> securityGroupId_ {};
-    // The endpoint service that is associated with the endpoint.
+    // The ID of the endpoint service that is associated with the endpoint.
     shared_ptr<string> serviceId_ {};
     // The name of the endpoint service that is associated with the endpoint.
     shared_ptr<string> serviceName_ {};
-    // The region ID of the endpoint service. The default value is the current region, which is the region where you create an endpoint.
+    // The region ID of the endpoint service. The default value is the current region, which is the region where you create the endpoint.
     shared_ptr<string> serviceRegionId_ {};
     // The list of tags.
     shared_ptr<vector<CreateVpcEndpointRequest::Tag>> tag_ {};
-    // The VPC to which the endpoint belongs.
+    // The ID of the VPC to which the endpoint belongs.
     // 
     // This parameter is required.
     shared_ptr<string> vpcId_ {};
     // The list of endpoint zones. The specified zones must be supported by the endpoint service. Otherwise, the EndpointServiceNotSupportedZone error is returned.
     shared_ptr<vector<CreateVpcEndpointRequest::Zone>> zone_ {};
-    // Specifies whether to support nearest resolution for the endpoint domain name of the connected service. Valid values:
+    // Specifies whether to support nearest access resolution for the endpoint domain name of the connected service. Valid values:
     // 
-    // - **true**: Yes.
-    // - **false** (default): No.
+    // - **true**: yes.
+    // - **false** (default): no.
     shared_ptr<bool> zoneAffinityEnabled_ {};
-    // The number of private IP addresses for the elastic network interface (ENI) in each zone. Valid value: **1**.
+    // The number of private IP addresses for the endpoint elastic network interface (ENI) in each zone. Valid value: **1**.
     shared_ptr<int64_t> zonePrivateIpAddressCount_ {};
   };
 
