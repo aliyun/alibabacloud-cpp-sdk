@@ -75,13 +75,13 @@ namespace Models
 
 
   protected:
-    // The number of preceding log entries to retrieve. Default value: 25. Valid values: [0, 100).
+    // The number of log entries to retrieve before the specified log entry. Default value: 25. The value must be in the range of [0, 100).
     shared_ptr<int32_t> backLines_ {};
-    // The number of subsequent log entries to retrieve. Default value: 100. Valid values: [0, 100).
+    // The number of log entries to retrieve after the specified log entry. Default value: 100. The value must be in the range of [0, 100).
     shared_ptr<int32_t> forwardLines_ {};
     // The ID of the log.
     shared_ptr<string> id_ {};
-    // Specifies whether to truncate logs. If IgnoreTruncate is set to false, a single log entry that exceeds a specific threshold is truncated in the response. If IgnoreTruncate is set to true, no log entries are truncated, but the logs may be returned early.
+    // Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific threshold are truncated in the response. If this parameter is set to true, no log entries are truncated, but the logs may be returned early.
     shared_ptr<bool> ignoreTruncate_ {};
     // The temporary token used for authentication.
     shared_ptr<string> token_ {};

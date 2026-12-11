@@ -70,13 +70,13 @@ namespace Models
 
 
   protected:
-    // The list of context events returned by this query.
+    // The list of context events retrieved in this query.
     shared_ptr<vector<EventInfo>> events_ {};
     // The job ID.
     shared_ptr<string> jobId_ {};
     // The ID of the task node to which the queried event belongs.
     shared_ptr<string> podId_ {};
-    // The request ID used for diagnostics and troubleshooting.
+    // The ID of the request, which is used for diagnostics and troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

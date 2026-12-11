@@ -103,19 +103,19 @@ namespace Models
 
 
   protected:
-    // The end time of the query range. Events within the [StartTime, EndTime) range are queried. The time is in UTC. If the job is running, the default value is the current time. If the job has finished or stopped, the default value is the end time of the job.
+    // The end time of the time range for the query. Events within the [StartTime, EndTime) range are queried. The time is in UTC. If the job is running, the default value is the current time. If the job has finished or stopped, the default value is the end time of the job.
     shared_ptr<string> endTime_ {};
-    // The search keyword. If this parameter is specified, the filtered events are returned. By default, this parameter is empty and all events are returned.
+    // The search keyword. If this parameter is specified, the filtered events are returned. By default, this parameter is empty and all events are retrieved.
     shared_ptr<string> keyWords_ {};
     // The maximum number of events to return.
     shared_ptr<int32_t> maxLines_ {};
-    // The bias value for paging in the paged query of events. The starting value is 0. Default value: 0.
+    // The bias for paging in the paged query of events. The starting value is 0. Default value: 0.
     shared_ptr<int32_t> offset_ {};
-    // The UIDs of the historical nodes to query. If this parameter is left empty, the events of the current pod and historical pods are queried by default. Separate multiple UIDs with commas (,).
+    // The list of UIDs of the historical nodes to query. If this parameter is left empty, the events of the current pod and historical pods are queried by default. Multiple UIDs are concatenated into a string with commas (,).
     shared_ptr<string> podUids_ {};
-    // Specifies whether to search logs in reverse order. If this parameter is set to true, the system searches for logs with an offset less than the specified value and returns the logs in reverse chronological order. If this parameter is set to false, the logs are returned in chronological order.
+    // Specifies whether to search logs in reverse order. If this parameter is set to true, logs with an offset less than the specified value are searched, and the returned logs are sorted in reverse chronological order. If this parameter is set to false, logs are returned in normal order.
     shared_ptr<bool> reverse_ {};
-    // The start time of the query range. Events within the [StartTime, EndTime) range are queried. If this parameter is left empty, the start time of the job is used by default.
+    // The start time of the time range for the query. Events within the [StartTime, EndTime) range are queried. If this parameter is left empty, the start time of the job is used by default.
     shared_ptr<string> startTime_ {};
     // The temporary token used for authentication.
     shared_ptr<string> token_ {};

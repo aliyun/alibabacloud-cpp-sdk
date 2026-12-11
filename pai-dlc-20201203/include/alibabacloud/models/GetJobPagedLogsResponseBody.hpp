@@ -149,7 +149,7 @@ namespace Models
 
 
   protected:
-    // The information about the containers that may be involved in the node.
+    // The container information associated with the node.
     shared_ptr<ContainerInfo> containerInfo_ {};
     // The names of the containers whose logs are filtered. Separate multiple container names with commas (,).
     shared_ptr<string> containers_ {};
@@ -161,14 +161,13 @@ namespace Models
     shared_ptr<int32_t> latestLogOffset_ {};
     // The list of DLC job logs returned in this query.
     shared_ptr<vector<LogInfo>> logs_ {};
-    // The number of log entries returned in the current query.
+    // The number of logs returned in the current query.
     shared_ptr<int32_t> maxLines_ {};
     // The list of requested pod IDs.
     shared_ptr<vector<string>> pods_ {};
     // The request ID, which is used for diagnostics and troubleshooting.
     shared_ptr<string> requestId_ {};
-    // Specifies whether the logs are sorted in descending order. Valid values:
-    // 
+    // Indicates whether the logs are sorted in descending order. Valid values:
     // - **true**: The logs are sorted in descending order.
     // - **false**: The logs are sorted in ascending order.
     shared_ptr<bool> reverse_ {};

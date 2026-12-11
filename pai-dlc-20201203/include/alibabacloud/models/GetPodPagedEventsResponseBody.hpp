@@ -136,9 +136,9 @@ namespace Models
 
 
   protected:
-    // The end time of this event query. The time is in UTC.
+    // The end time of the event query. The time is in UTC.
     shared_ptr<string> endTime_ {};
-    // The job events returned in this query.
+    // The list of job events returned in this query.
     shared_ptr<vector<EventInfo>> events_ {};
     // The job ID.
     shared_ptr<string> jobId_ {};
@@ -146,20 +146,20 @@ namespace Models
     shared_ptr<int32_t> latestEventOffset_ {};
     // The number of events returned in this query.
     shared_ptr<int32_t> maxLines_ {};
-    // The ID of the job node to which the events to be queried belong.
+    // The ID of the job node to which the events belong.
     shared_ptr<string> podId_ {};
-    // The UIDs of the requested pods.
+    // The list of requested pod UIDs.
     shared_ptr<vector<string>> podUids_ {};
-    // The request ID, which is used for diagnostics and troubleshooting.
+    // The ID of the request, which is used for diagnostics and troubleshooting.
     shared_ptr<string> requestId_ {};
     // Specifies whether to sort events in descending order. Valid values:
     // 
-    //   - **true**: Sorts events in descending order.
-    //   - **false**: Sorts events in ascending order.
+    // - **true**: Sorts events in descending order.
+    // - **false**: Sorts events in ascending order.
     shared_ptr<bool> reverse_ {};
-    // The start time of this event query. The time is in UTC.
+    // The start time of the event query. The time is in UTC.
     shared_ptr<string> startTime_ {};
-    // The total number of events that match this query.
+    // The total number of events that match the query.
     shared_ptr<int32_t> totalEventsCount_ {};
   };
 

@@ -133,18 +133,18 @@ namespace Models
     shared_ptr<vector<EventInfo>> events_ {};
     // The job ID.
     shared_ptr<string> jobId_ {};
-    // The offset of the last event in this query.
+    // The offset of the last event returned in this query.
     shared_ptr<int32_t> latestEventOffest_ {};
     // The number of events returned in this query.
     shared_ptr<int32_t> maxLines_ {};
     // The list of requested pod IDs.
     shared_ptr<vector<string>> pods_ {};
-    // The ID of the request.
+    // The ID of the request, which can be used for troubleshooting and support.
     shared_ptr<string> requestId_ {};
-    // Specifies whether to sort events in descending order. Valid values:
+    // Indicates whether the events are sorted in descending order. Valid values:
     // 
-    //   - **true**: Sorts events in descending order.
-    //   - **false**: Sorts events in ascending order.
+    // - **true**: The events are sorted in descending order.
+    // - **false**: The events are sorted in ascending order.
     shared_ptr<bool> reverse_ {};
     // The start time of the event query. The time is in UTC.
     shared_ptr<string> startTime_ {};

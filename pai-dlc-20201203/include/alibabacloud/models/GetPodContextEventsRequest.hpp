@@ -66,11 +66,11 @@ namespace Models
 
 
   protected:
-    // The number of preceding context events to retrieve.
+    // The number of context events to retrieve before the event.
     shared_ptr<int32_t> backLines_ {};
-    // The number of subsequent context events to retrieve.
+    // The number of context events to retrieve after the event.
     shared_ptr<int32_t> forwardLines_ {};
-    // The ID of the event used to retrieve the related context.
+    // The ID of the event, which is used to retrieve the related context.
     shared_ptr<string> id_ {};
     // The temporary token used for authentication.
     shared_ptr<string> token_ {};

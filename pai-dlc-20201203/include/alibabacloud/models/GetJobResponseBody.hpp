@@ -65,6 +65,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Status, status_);
       DARABONBA_PTR_TO_JSON(StatusHistory, statusHistory_);
       DARABONBA_PTR_TO_JSON(SubStatus, subStatus_);
+      DARABONBA_PTR_TO_JSON(SuccessPolicy, successPolicy_);
       DARABONBA_PTR_TO_JSON(TenantId, tenantId_);
       DARABONBA_PTR_TO_JSON(ThirdpartyLibDir, thirdpartyLibDir_);
       DARABONBA_PTR_TO_JSON(ThirdpartyLibs, thirdpartyLibs_);
@@ -119,6 +120,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Status, status_);
       DARABONBA_PTR_FROM_JSON(StatusHistory, statusHistory_);
       DARABONBA_PTR_FROM_JSON(SubStatus, subStatus_);
+      DARABONBA_PTR_FROM_JSON(SuccessPolicy, successPolicy_);
       DARABONBA_PTR_FROM_JSON(TenantId, tenantId_);
       DARABONBA_PTR_FROM_JSON(ThirdpartyLibDir, thirdpartyLibDir_);
       DARABONBA_PTR_FROM_JSON(ThirdpartyLibs, thirdpartyLibs_);
@@ -209,10 +211,11 @@ namespace Models
 
     protected:
       // The default route. This parameter is valid only for general compute resources. Valid values:
-      // - eth0: uses the default network interface controller (NIC) to access the external network through the public gateway.
-      // - eth1: uses user elastic network interfaces (ENIs) to access the external network through the private gateway.
+      // 
+      // eth0: Uses the default network interface controller (NIC) to access the external network through the public gateway.
+      // eth1: Uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.
       shared_ptr<string> defaultRoute_ {};
-      // The extended CIDR block. Example: 192.168.0.1/24.
+      // The extended CIDR blocks. Example: 192.168.0.1/24.
       shared_ptr<vector<string>> extendedCidrs_ {};
       // The ID of the user security group.
       shared_ptr<string> securityGroupId_ {};
@@ -369,7 +372,7 @@ namespace Models
         shared_ptr<string> detailErrorMsg_ {};
         // The error code.
         shared_ptr<string> errorCode_ {};
-        // The error message.
+        // The fault information.
         shared_ptr<string> errorMsg_ {};
         // The error source.
         shared_ptr<string> errorSource_ {};
@@ -457,7 +460,7 @@ namespace Models
 
 
     protected:
-      // The error message list.
+      // The fault information list.
       shared_ptr<vector<RestartRecord::DetailErrorInfoList>> detailErrorInfoList_ {};
       // The number of job restarts.
       shared_ptr<int64_t> jobRestartCount_ {};
@@ -471,7 +474,7 @@ namespace Models
       shared_ptr<int64_t> restartDurationInSec_ {};
       // The reason for the restart failure.
       shared_ptr<string> restartFailReason_ {};
-      // The restart level, such as pod-level restart or job-level restart.
+      // The restart level, which can be a pod-level restart or a job-level restart.
       shared_ptr<string> restartLevelType_ {};
       // The restart status.
       shared_ptr<string> restartStatus_ {};
@@ -696,13 +699,13 @@ namespace Models
         shared_ptr<string> podUid_ {};
         // The resource usage type of the pod.
         shared_ptr<string> resourceType_ {};
-        // The status of the pod.
+        // The pod status.
         shared_ptr<string> status_ {};
         // The sub-status of the pod, such as the preemption status. Valid values:
         // - Normal
         // - Evicted
         shared_ptr<string> subStatus_ {};
-        // The type of the pod.
+        // The pod type.
         shared_ptr<string> type_ {};
         // The list of supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.
         shared_ptr<string> supportedProfilingTypes_ {};
@@ -836,7 +839,7 @@ namespace Models
       shared_ptr<string> ip_ {};
       // The name of the node.
       shared_ptr<string> nodeName_ {};
-      // The ID of the pod. You can use this ID to call the GetPodLogs and GetPodEvents operations to obtain the detailed logs and events of the pod.
+      // The pod ID. You can use this ID to call the GetPodLogs and GetPodEvents operations to obtain detailed logs and events of the pod.
       shared_ptr<string> podId_ {};
       // The IP addresses of the pod.
       shared_ptr<vector<PodNetworkInterface>> podIps_ {};
@@ -844,7 +847,7 @@ namespace Models
       shared_ptr<string> podUid_ {};
       // The resource usage type of the pod.
       shared_ptr<string> resourceType_ {};
-      // The status of the pod. Valid values:
+      // The pod status. Valid values:
       // 
       // - Pending
       // - Running
@@ -856,7 +859,7 @@ namespace Models
       // - Normal
       // - Evicted
       shared_ptr<string> subStatus_ {};
-      // The type of the pod, which corresponds to a JobSpec in the JobSpecs parameter of the CreateJob operation.
+      // The pod type, which corresponds to a JobSpec in the JobSpecs parameter of the CreateJob operation.
       shared_ptr<string> type_ {};
       // The list of supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.
       shared_ptr<string> supportedProfilingTypes_ {};
@@ -911,7 +914,7 @@ namespace Models
     protected:
       // The ID of the data source.
       shared_ptr<string> dataSourceId_ {};
-      // The local mount path. This parameter is optional. Default value: empty, which indicates that the mount path in the data source is used.
+      // The local mount path. This parameter is optional. Default value: empty (which indicates that the mount path in the data source is used).
       shared_ptr<string> mountPath_ {};
       // The URI of the data source.
       shared_ptr<string> uri_ {};
@@ -968,7 +971,7 @@ namespace Models
       shared_ptr<string> key_ {};
       // The value of the environment variable.
       shared_ptr<string> value_ {};
-      // The visibility of the environment variable. A value of public indicates public visibility, and a value of private indicates private visibility.
+      // The visibility of the environment variable. A value of public indicates that the variable is public, and a value of private indicates that the variable is private.
       shared_ptr<string> visible_ {};
     };
 
@@ -1047,9 +1050,9 @@ namespace Models
         && this->reasonMessage_ == nullptr && this->requestCPU_ == nullptr && this->requestGPU_ == nullptr && this->requestId_ == nullptr && this->requestMemory_ == nullptr
         && this->resourceId_ == nullptr && this->resourceLevel_ == nullptr && this->resourceType_ == nullptr && this->restartRecord_ == nullptr && this->restartTimes_ == nullptr
         && this->roleSystemEnvs_ == nullptr && this->schedulingStrategy_ == nullptr && this->settings_ == nullptr && this->status_ == nullptr && this->statusHistory_ == nullptr
-        && this->subStatus_ == nullptr && this->tenantId_ == nullptr && this->thirdpartyLibDir_ == nullptr && this->thirdpartyLibs_ == nullptr && this->updateJobContext_ == nullptr
-        && this->userCommand_ == nullptr && this->userId_ == nullptr && this->userVpc_ == nullptr && this->workspaceId_ == nullptr && this->workspaceName_ == nullptr
-        && this->supportedProfilingTypes_ == nullptr; };
+        && this->subStatus_ == nullptr && this->successPolicy_ == nullptr && this->tenantId_ == nullptr && this->thirdpartyLibDir_ == nullptr && this->thirdpartyLibs_ == nullptr
+        && this->updateJobContext_ == nullptr && this->userCommand_ == nullptr && this->userId_ == nullptr && this->userVpc_ == nullptr && this->workspaceId_ == nullptr
+        && this->workspaceName_ == nullptr && this->supportedProfilingTypes_ == nullptr; };
     // accessibility Field Functions 
     bool hasAccessibility() const { return this->accessibility_ != nullptr;};
     void deleteAccessibility() { this->accessibility_ = nullptr;};
@@ -1370,6 +1373,13 @@ namespace Models
     inline GetJobResponseBody& setSubStatus(string subStatus) { DARABONBA_PTR_SET_VALUE(subStatus_, subStatus) };
 
 
+    // successPolicy Field Functions 
+    bool hasSuccessPolicy() const { return this->successPolicy_ != nullptr;};
+    void deleteSuccessPolicy() { this->successPolicy_ = nullptr;};
+    inline string getSuccessPolicy() const { DARABONBA_PTR_GET_DEFAULT(successPolicy_, "") };
+    inline GetJobResponseBody& setSuccessPolicy(string successPolicy) { DARABONBA_PTR_SET_VALUE(successPolicy_, successPolicy) };
+
+
     // tenantId Field Functions 
     bool hasTenantId() const { return this->tenantId_ != nullptr;};
     void deleteTenantId() { this->tenantId_ = nullptr;};
@@ -1447,11 +1457,11 @@ namespace Models
 
 
   protected:
-    // The visibility of the job. Valid values:
+    // The visibility of the task. Valid values:
     // - PUBLIC: Visible to all users in this workspace.
     // - PRIVATE: Visible only to you and administrators in this workspace. This is the default value.
     shared_ptr<string> accessibility_ {};
-    // The ID of the cluster.
+    // The cluster ID.
     shared_ptr<string> clusterId_ {};
     // The code source.
     shared_ptr<GetJobResponseBody::CodeSource> codeSource_ {};
@@ -1461,7 +1471,7 @@ namespace Models
     shared_ptr<vector<GetJobResponseBody::CustomEnvs>> customEnvs_ {};
     // The list of data sources.
     shared_ptr<vector<GetJobResponseBody::DataSources>> dataSources_ {};
-    // The description of the job.
+    // The description of the task.
     shared_ptr<string> description_ {};
     // The job name.
     shared_ptr<string> displayName_ {};
@@ -1473,19 +1483,19 @@ namespace Models
     shared_ptr<bool> enabledDebugger_ {};
     // The environment variable configurations.
     shared_ptr<map<string, string>> envs_ {};
-    // The time when the job was created. The time is displayed in UTC.
+    // The time when the job was created (UTC).
     shared_ptr<string> gmtCreateTime_ {};
     // The time when the job failed (UTC).
     shared_ptr<string> gmtFailedTime_ {};
-    // The end time of the job in UTC.
+    // The job end time in UTC.
     shared_ptr<string> gmtFinishTime_ {};
-    // The time when the job started to run. The time is displayed in UTC.
+    // The time when the job started running (UTC).
     shared_ptr<string> gmtRunningTime_ {};
-    // The time when the job was stopped. The time is displayed in UTC.
+    // The time when the job was stopped (UTC).
     shared_ptr<string> gmtStoppedTime_ {};
-    // The time when the job was submitted to the cluster. The time is displayed in UTC.
+    // The time when the job was submitted to the cluster (UTC).
     shared_ptr<string> gmtSubmittedTime_ {};
-    // The time when the job ended normally. The time is displayed in UTC.
+    // The time when the job ended normally (UTC).
     shared_ptr<string> gmtSuccessedTime_ {};
     // The job ID.
     shared_ptr<string> jobId_ {};
@@ -1495,21 +1505,21 @@ namespace Models
     shared_ptr<vector<JobSpec>> jobSpecs_ {};
     // The job type. It is specified by the JobType parameter in the [CreateJob](https://help.aliyun.com/document_detail/459672.html) API.
     shared_ptr<string> jobType_ {};
-    // All pods that run the job.
+    // All pods running in the job.
     shared_ptr<vector<GetJobResponseBody::Pods>> pods_ {};
     // The priority of the job. Valid values: 1 to 9.
     shared_ptr<int32_t> priority_ {};
-    // The reason code, which categorizes the sub-status under the current status.
+    // The reason code, which classifies the sub-status under the current status.
     shared_ptr<string> reasonCode_ {};
-    // The detailed description of the status.
+    // The detailed description of the reason message.
     shared_ptr<string> reasonMessage_ {};
-    // The amount of CPU resources requested by the job.
+    // The amount of CPU resources required by the job.
     shared_ptr<int32_t> requestCPU_ {};
-    // The amount of GPU resources requested by the job.
+    // The amount of GPU resources required by the job.
     shared_ptr<double> requestGPU_ {};
-    // The ID of the request, which is used for troubleshooting and support.
+    // The request ID, which is used for troubleshooting and diagnostics.
     shared_ptr<string> requestId_ {};
-    // The amount of memory resources requested by the job.
+    // The amount of memory resources required by the job.
     shared_ptr<double> requestMemory_ {};
     // The ID of the resource group where the job runs.
     shared_ptr<string> resourceId_ {};
@@ -1521,16 +1531,16 @@ namespace Models
     shared_ptr<vector<GetJobResponseBody::RestartRecord>> restartRecord_ {};
     // The number of retries used and the maximum number of retries for the job.
     shared_ptr<string> restartTimes_ {};
-    // The system environment variables grouped by job role.
+    // The system environment variables grouped by task role.
     shared_ptr<map<string, Darabonba::Json>> roleSystemEnvs_ {};
     // The scheduling strategy configuration.
     shared_ptr<string> schedulingStrategy_ {};
     // The additional parameter settings for the job.
     shared_ptr<JobSettings> settings_ {};
-    // The running status of the job. Valid values:
+    // The job status. Valid values:
     // - Creating
     // - Queuing
-    // - Bidding (currently applicable only to Lingjun spot jobs)
+    // - Bidding (currently only for Lingjun spot jobs)
     // - EnvPreparing
     // - SanityChecking
     // - Running
@@ -1542,13 +1552,15 @@ namespace Models
     // - Failed
     // - Stopped
     shared_ptr<string> status_ {};
-    // The historical statuses of the job.
+    // The historical statuses.
     shared_ptr<vector<StatusTransitionItem>> statusHistory_ {};
     // The sub-status of the job, such as the preemption retry status.
     shared_ptr<string> subStatus_ {};
-    // The ID of the tenant.
+    // The job success policy.
+    shared_ptr<string> successPolicy_ {};
+    // The tenant ID.
     shared_ptr<string> tenantId_ {};
-    // The directory where the requirements.txt file is located.
+    // The directory where the third-party library (requirements.txt) file is located.
     shared_ptr<string> thirdpartyLibDir_ {};
     // The list of third-party Python libraries to be installed.
     shared_ptr<vector<string>> thirdpartyLibs_ {};

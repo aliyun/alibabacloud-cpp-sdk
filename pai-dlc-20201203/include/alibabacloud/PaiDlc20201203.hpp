@@ -285,7 +285,7 @@ namespace PaiDlc20201203
       Models::GetJobMetricsResponse getJobMetrics(const string &JobId, const Models::GetJobMetricsRequest &request);
 
       /**
-       * @summary Queries the system events of a job by page.
+       * @summary Retrieves the system events of a task with pagination.
        *
        * @param request GetJobPagedEventsRequest
        * @param headers map
@@ -295,7 +295,7 @@ namespace PaiDlc20201203
       Models::GetJobPagedEventsResponse getJobPagedEventsWithOptions(const string &JobId, const Models::GetJobPagedEventsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the system events of a job by page.
+       * @summary Retrieves the system events of a task with pagination.
        *
        * @param request GetJobPagedEventsRequest
        * @return GetJobPagedEventsResponse
@@ -303,10 +303,10 @@ namespace PaiDlc20201203
       Models::GetJobPagedEventsResponse getJobPagedEvents(const string &JobId, const Models::GetJobPagedEventsRequest &request);
 
       /**
-       * @summary Retrieves a paginated list of task-level aggregated logs.
+       * @summary Retrieves paginated task-level aggregated logs.
        *
        * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-       * >Notice: The total length of parameters in the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
+       * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request GetJobPagedLogsRequest
        * @param headers map
@@ -316,10 +316,10 @@ namespace PaiDlc20201203
       Models::GetJobPagedLogsResponse getJobPagedLogsWithOptions(const string &JobId, const Models::GetJobPagedLogsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a paginated list of task-level aggregated logs.
+       * @summary Retrieves paginated task-level aggregated logs.
        *
        * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-       * >Notice: The total length of parameters in the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
+       * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request GetJobPagedLogsRequest
        * @return GetJobPagedLogsResponse
@@ -397,7 +397,7 @@ namespace PaiDlc20201203
       Models::GetMetricsResponse getMetrics(const Models::GetMetricsRequest &request);
 
       /**
-       * @summary Retrieves the context of an event.
+       * @summary Retrieves the context of a specific event.
        *
        * @param request GetPodContextEventsRequest
        * @param headers map
@@ -407,7 +407,7 @@ namespace PaiDlc20201203
       Models::GetPodContextEventsResponse getPodContextEventsWithOptions(const string &JobId, const string &PodId, const Models::GetPodContextEventsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the context of an event.
+       * @summary Retrieves the context of a specific event.
        *
        * @param request GetPodContextEventsRequest
        * @return GetPodContextEventsResponse
@@ -809,7 +809,7 @@ namespace PaiDlc20201203
       Models::ListJobTemplatesResponse listJobTemplates(const Models::ListJobTemplatesRequest &request);
 
       /**
-       * @summary Queries a list of jobs with pagination, sorting, and conditional filtering.
+       * @summary Queries a list of jobs with support for pagination, sorting, and conditional filtering.
        *
        * @param tmpReq ListJobsRequest
        * @param headers map
@@ -819,7 +819,7 @@ namespace PaiDlc20201203
       Models::ListJobsResponse listJobsWithOptions(const Models::ListJobsRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of jobs with pagination, sorting, and conditional filtering.
+       * @summary Queries a list of jobs with support for pagination, sorting, and conditional filtering.
        *
        * @param request ListJobsRequest
        * @return ListJobsResponse

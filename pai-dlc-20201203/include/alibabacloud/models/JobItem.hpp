@@ -68,6 +68,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Status, status_);
       DARABONBA_PTR_TO_JSON(StatusHistory, statusHistory_);
       DARABONBA_PTR_TO_JSON(SubStatus, subStatus_);
+      DARABONBA_PTR_TO_JSON(SuccessPolicy, successPolicy_);
       DARABONBA_PTR_TO_JSON(SystemEnvs, systemEnvs_);
       DARABONBA_PTR_TO_JSON(TemplateId, templateId_);
       DARABONBA_PTR_TO_JSON(TemplateName, templateName_);
@@ -132,6 +133,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Status, status_);
       DARABONBA_PTR_FROM_JSON(StatusHistory, statusHistory_);
       DARABONBA_PTR_FROM_JSON(SubStatus, subStatus_);
+      DARABONBA_PTR_FROM_JSON(SuccessPolicy, successPolicy_);
       DARABONBA_PTR_FROM_JSON(SystemEnvs, systemEnvs_);
       DARABONBA_PTR_FROM_JSON(TemplateId, templateId_);
       DARABONBA_PTR_FROM_JSON(TemplateName, templateName_);
@@ -228,8 +230,8 @@ namespace Models
 
     protected:
       // The default routing. Valid values:
-      // - eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.
-      // - eth1: Uses the user elastic network interfaces (ENIs) to access external networks through the private gateway.
+      // - eth0: Uses the default network interface controller (NIC) to access the external network through the public gateway.
+      // - eth1: Uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.
       shared_ptr<string> defaultRoute_ {};
       // The extended CIDR blocks to connect.
       shared_ptr<vector<string>> extendedCidrs_ {};
@@ -361,10 +363,10 @@ namespace Models
         && this->requestCPU_ == nullptr && this->requestGPU_ == nullptr && this->requestMemory_ == nullptr && this->resourceId_ == nullptr && this->resourceLevel_ == nullptr
         && this->resourceName_ == nullptr && this->resourceQuotaName_ == nullptr && this->resourceType_ == nullptr && this->restartTimes_ == nullptr && this->retryCount_ == nullptr
         && this->schedulingStrategy_ == nullptr && this->settings_ == nullptr && this->status_ == nullptr && this->statusHistory_ == nullptr && this->subStatus_ == nullptr
-        && this->systemEnvs_ == nullptr && this->templateId_ == nullptr && this->templateName_ == nullptr && this->tenantId_ == nullptr && this->thirdpartyLibDir_ == nullptr
-        && this->thirdpartyLibs_ == nullptr && this->useOversoldResource_ == nullptr && this->userCommand_ == nullptr && this->userId_ == nullptr && this->userScript_ == nullptr
-        && this->userVpc_ == nullptr && this->username_ == nullptr && this->workingDir_ == nullptr && this->workspaceId_ == nullptr && this->workspaceName_ == nullptr
-        && this->supportedProfilingTypes_ == nullptr; };
+        && this->successPolicy_ == nullptr && this->systemEnvs_ == nullptr && this->templateId_ == nullptr && this->templateName_ == nullptr && this->tenantId_ == nullptr
+        && this->thirdpartyLibDir_ == nullptr && this->thirdpartyLibs_ == nullptr && this->useOversoldResource_ == nullptr && this->userCommand_ == nullptr && this->userId_ == nullptr
+        && this->userScript_ == nullptr && this->userVpc_ == nullptr && this->username_ == nullptr && this->workingDir_ == nullptr && this->workspaceId_ == nullptr
+        && this->workspaceName_ == nullptr && this->supportedProfilingTypes_ == nullptr; };
     // accessibility Field Functions 
     bool hasAccessibility() const { return this->accessibility_ != nullptr;};
     void deleteAccessibility() { this->accessibility_ = nullptr;};
@@ -709,6 +711,13 @@ namespace Models
     inline JobItem& setSubStatus(string subStatus) { DARABONBA_PTR_SET_VALUE(subStatus_, subStatus) };
 
 
+    // successPolicy Field Functions 
+    bool hasSuccessPolicy() const { return this->successPolicy_ != nullptr;};
+    void deleteSuccessPolicy() { this->successPolicy_ = nullptr;};
+    inline string getSuccessPolicy() const { DARABONBA_PTR_GET_DEFAULT(successPolicy_, "") };
+    inline JobItem& setSuccessPolicy(string successPolicy) { DARABONBA_PTR_SET_VALUE(successPolicy_, successPolicy) };
+
+
     // systemEnvs Field Functions 
     bool hasSystemEnvs() const { return this->systemEnvs_ != nullptr;};
     void deleteSystemEnvs() { this->systemEnvs_ = nullptr;};
@@ -838,11 +847,11 @@ namespace Models
     shared_ptr<CredentialConfig> credentialConfig_ {};
     // The list of all datasource configs used by the job.
     shared_ptr<vector<JobItem::DataSources>> dataSources_ {};
-    // The job name.
+    // The display name of the job.
     shared_ptr<string> displayName_ {};
-    // The runtime of the job, in seconds.
+    // The job runtime in seconds.
     shared_ptr<int64_t> duration_ {};
-    // The parameters for the elastic job.
+    // The elastic job parameters.
     shared_ptr<JobElasticSpec> elasticSpec_ {};
     // Specifies whether the preemptible job feature is enabled.
     shared_ptr<bool> enablePreemptibleJob_ {};
@@ -852,25 +861,25 @@ namespace Models
     shared_ptr<map<string, string>> envs_ {};
     // The time when the job was created, in UTC format.
     shared_ptr<string> gmtCreateTime_ {};
-    // The time when the job failed (UTC).
+    // The job failure time (UTC).
     shared_ptr<string> gmtFailedTime_ {};
-    // The time when the job was completed (UTC).
+    // The job completion time (UTC).
     shared_ptr<string> gmtFinishTime_ {};
-    // The time when the job was modified (UTC).
+    // The job modification time (UTC).
     shared_ptr<string> gmtModifiedTime_ {};
-    // The time when the job started running, in UTC format.
+    // The time when the job started to run, in UTC format.
     shared_ptr<string> gmtRunningTime_ {};
-    // The time when the job was stopped (UTC).
+    // The job stop time (UTC).
     shared_ptr<string> gmtStoppedTime_ {};
     // The time when the job was submitted, in UTC format.
     shared_ptr<string> gmtSubmittedTime_ {};
     // The time when the job was successfully completed, in UTC format.
     shared_ptr<string> gmtSuccessedTime_ {};
-    // Specifies whether the job is deleted.
+    // Indicates whether the job is deleted.
     shared_ptr<bool> isDeleted_ {};
     // The job ID.
     shared_ptr<string> jobId_ {};
-    // The maximum runtime of the job.
+    // The maximum job runtime.
     shared_ptr<int64_t> jobMaxRunningTimeMinutes_ {};
     // The running statuses of replicas for each job role.
     shared_ptr<vector<JobReplicaStatus>> jobReplicaStatuses_ {};
@@ -892,7 +901,7 @@ namespace Models
     shared_ptr<vector<string>> nodeNames_ {};
     // The pods.
     shared_ptr<vector<PodItem>> pods_ {};
-    // The priority of the job.
+    // The job priority.
     shared_ptr<int32_t> priority_ {};
     // The reason code for the current status of the job. Valid values:
     // - InvalidParameter
@@ -913,27 +922,29 @@ namespace Models
     shared_ptr<string> resourceLevel_ {};
     // The name of the resource where the job runs.
     shared_ptr<string> resourceName_ {};
-    // The name of the resource quota.
+    // The resource quota name.
     shared_ptr<string> resourceQuotaName_ {};
-    // The type of the resource. Valid values include ECS, Lingjun, and ACS.
+    // The resource type. Valid values include ECS, Lingjun, and ACS.
     shared_ptr<string> resourceType_ {};
-    // The number of times the job has been restarted.
+    // The number of job restarts.
     shared_ptr<string> restartTimes_ {};
-    // The configured number of retries for the job.
+    // The number of retries configured for the job.
     shared_ptr<int32_t> retryCount_ {};
-    // The scheduling strategy of the job.
+    // The job scheduling strategy.
     shared_ptr<string> schedulingStrategy_ {};
-    // The additional parameters of the job.
+    // The additional job parameters.
     shared_ptr<JobSettings> settings_ {};
     // The job status. Valid values:
     // - Succeeded
     // - Failed
     shared_ptr<string> status_ {};
-    // The status transition information of the job.
+    // The job status transition information.
     shared_ptr<vector<StatusTransitionItem>> statusHistory_ {};
-    // The substatus of the job, such as the preemption retry status.
+    // The job substatus, such as the preemption retry status.
     shared_ptr<string> subStatus_ {};
-    // The system environment variables.
+    // The job success policy.
+    shared_ptr<string> successPolicy_ {};
+    // The system environment variable configurations.
     shared_ptr<map<string, string>> systemEnvs_ {};
     // The ID of the job template used to create the job.
     shared_ptr<string> templateId_ {};
@@ -945,7 +956,7 @@ namespace Models
     shared_ptr<string> thirdpartyLibDir_ {};
     // The list of third-party Python libraries installed before the job runs.
     shared_ptr<vector<string>> thirdpartyLibs_ {};
-    // Specifies whether the job uses oversold resources.
+    // Specifies whether the job uses idle resources.
     shared_ptr<bool> useOversoldResource_ {};
     // The startup command run by each node of the job.
     shared_ptr<string> userCommand_ {};
@@ -955,7 +966,7 @@ namespace Models
     shared_ptr<string> userScript_ {};
     // The user VPC.
     shared_ptr<JobItem::UserVpc> userVpc_ {};
-    // The username of the job submitter.
+    // The username of the user who submitted the job.
     shared_ptr<string> username_ {};
     // The working directory.
     shared_ptr<string> workingDir_ {};

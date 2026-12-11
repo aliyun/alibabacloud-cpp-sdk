@@ -132,28 +132,26 @@ namespace Models
   protected:
     // The names of the containers whose logs you want to filter. Separate multiple container names with commas (,).
     shared_ptr<string> containers_ {};
-    // The end time of the time range for the query. The system queries logs within the [StartTime, EndTime) time range. The time must be in UTC.
-    // If the job is running, the default value is the current time. If the job is completed or stopped, the default value is the end time of the job.
+    // The end time of the time range for the query. Logs within the [StartTime, EndTime) range are queried. The time is in UTC. If the job is running, the default value is the current time. If the job has finished or stopped, the default value is the end time of the job.
     shared_ptr<string> endTime_ {};
-    // Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific length threshold are truncated in the response. If this parameter is set to true, no logs are truncated, but the logs may be returned in advance.
+    // Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific length threshold are truncated in the response. If this parameter is set to true, no logs are truncated, but the logs may be returned early.
     shared_ptr<bool> ignoreTruncate_ {};
-    // The keyword used for search. If this parameter is not empty, only logs that contain the keyword are returned. The default value is empty, which means all logs are retrieved. For more information about search rules, see [View node logs](https://www.alibabacloud.com/help/en/pai/view-training-jobs#2d60e12b946si).
+    // The search keyword. If this parameter is not empty, only logs that contain the keyword are returned. Default value: empty. If this parameter is left empty, all logs are retrieved. For more information about search rules, see [View task logs of the node](https://www.alibabacloud.com/help/en/pai/view-training-jobs#2d60e12b946si).
     shared_ptr<string> keyWords_ {};
-    // The number of log entries to return for paging in a paged query of logs. Valid values: 0 to 500. Default value: 100. A larger value results in a longer response time. The recommended value is 100.
+    // The number of logs to return for paging in a paged query. Valid values: 0 to 500. Default value: 100. A larger value results in a longer response time. The recommended value is 100.
     shared_ptr<int32_t> maxLines_ {};
-    // The bias for paging in a paged query of logs. The starting value is 0. Default value: 0.
+    // The bias value for paging in a paged query of logs. The starting value is 0. Default value: 0.
     shared_ptr<int32_t> offset_ {};
-    // The IDs of the pods whose logs are to be aggregated. Separate multiple pod IDs with commas (,). If this parameter is left empty, the aggregated logs of all nodes are returned.
+    // The IDs of the pods to be aggregated. Multiple pod IDs are concatenated into a string separated by commas (,). Default value: empty. If this parameter is left empty, the aggregated logs of all nodes are returned.
     shared_ptr<string> pods_ {};
-    // Specifies whether to search logs in reverse order. If this parameter is set to true, the system searches for logs with an offset less than the specified value and returns the logs in reverse chronological order. If this parameter is set to false, the logs are returned in normal chronological order.
+    // Specifies whether to search logs in reverse order. If this parameter is set to true, logs with an offset less than the specified value are searched, and the returned logs are sorted in reverse chronological order. If this parameter is set to false, logs are returned in normal order.
     shared_ptr<bool> reverse_ {};
     // The log source. Valid values:
-    // - stdout: standard output. 
-    // - stderr: standard error.
-    // - Empty: all sources.
+    // - stdout: standard output 
+    // - stderr: standard error
+    // - empty: all sources
     shared_ptr<string> source_ {};
-    // The start time of the time range for the query. The system queries logs within the [StartTime, EndTime) time range. The time must be in UTC.
-    // If this parameter is left empty, the default value is the start time of the job.
+    // The start time of the time range for the query. Logs within the [StartTime, EndTime) range are queried. The time is in UTC. If this parameter is left empty, the default value is the start time of the job.
     shared_ptr<string> startTime_ {};
     // The temporary token used for authentication.
     shared_ptr<string> token_ {};

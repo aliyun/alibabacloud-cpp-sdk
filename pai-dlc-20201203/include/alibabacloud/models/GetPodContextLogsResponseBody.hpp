@@ -70,13 +70,13 @@ namespace Models
 
 
   protected:
-    // The job ID.
+    // The ID of the job.
     shared_ptr<string> jobId_ {};
-    // The list of DLC job logs returned in this query.
+    // The list of DLC job logs returned by this query.
     shared_ptr<vector<LogInfo>> logs_ {};
-    // The ID of the task node to which the log to be queried belongs.
+    // The ID of the node to which the log to be queried belongs.
     shared_ptr<string> podId_ {};
-    // The ID of the request, which is used for diagnostics and troubleshooting.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 
