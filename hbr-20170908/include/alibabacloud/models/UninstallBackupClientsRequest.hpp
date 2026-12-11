@@ -79,17 +79,17 @@ namespace Models
 
 
   protected:
-    // The IDs of the backup clients. The total number of client IDs and ECS instance IDs cannot exceed 20. Otherwise, an error is reported.
+    // The list of backup client IDs. The total number of client IDs and ECS instance IDs cannot exceed 20. Otherwise, an error is reported. The actual data type of this parameter is a list of strings. Pass the value in JSON array format, such as ["c-xxx1","c-xxx2"]. If you pass the value in object format, a BadRequest error is returned.
     Darabonba::Json clientIds_ {};
-    // The name of the role created in Resource Access Management (RAM) of the source account for cross-account backup.
+    // The name of the RAM role created in the source account for cross-account backup.
     shared_ptr<string> crossAccountRoleName_ {};
     // The cross-account backup type. Valid values: 
-    // - SELF_ACCOUNT: backup within the current account
+    // - SELF_ACCOUNT: current account backup
     // - CROSS_ACCOUNT: cross-account backup
     shared_ptr<string> crossAccountType_ {};
-    // The ID of the source account used for the cross-account backup feature.
+    // The ID of the source account used for cross-account backup.
     shared_ptr<int64_t> crossAccountUserId_ {};
-    // The ECS instance IDs. You can specify up to 20 instance IDs.
+    // The list of ECS instance IDs. The total number of ECS instance IDs and backup client IDs cannot exceed 20. Otherwise, an error is reported. The actual data type of this parameter is a list of strings. Pass the value in JSON array format, such as ["i-xxx1","i-xxx2"]. If you pass the value in object format, a BadRequest error is returned.
     Darabonba::Json instanceIds_ {};
   };
 

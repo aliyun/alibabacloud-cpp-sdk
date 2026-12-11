@@ -1219,7 +1219,7 @@ namespace Hbr20170908
       Models::DescribeTaskResponse describeTask(const Models::DescribeTaskRequest &request);
 
       /**
-       * @summary Queries the snapshots of full backups.
+       * @summary Queries instance backup snapshots.
        *
        * @param tmpReq DescribeUdmSnapshotsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1228,7 +1228,7 @@ namespace Hbr20170908
       Models::DescribeUdmSnapshotsResponse describeUdmSnapshotsWithOptions(const Models::DescribeUdmSnapshotsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the snapshots of full backups.
+       * @summary Queries instance backup snapshots.
        *
        * @param request DescribeUdmSnapshotsRequest
        * @return DescribeUdmSnapshotsResponse
@@ -1449,6 +1449,23 @@ namespace Hbr20170908
       Models::GetBasicStatisticsResponse getBasicStatistics(const Models::GetBasicStatisticsRequest &request);
 
       /**
+       * @summary Retrieves the download URL of the error file for a backup point, which records backup failure information.
+       *
+       * @param request GetSnapshotErrorFileDownloadLinkRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetSnapshotErrorFileDownloadLinkResponse
+       */
+      Models::GetSnapshotErrorFileDownloadLinkResponse getSnapshotErrorFileDownloadLinkWithOptions(const Models::GetSnapshotErrorFileDownloadLinkRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the download URL of the error file for a backup point, which records backup failure information.
+       *
+       * @param request GetSnapshotErrorFileDownloadLinkRequest
+       * @return GetSnapshotErrorFileDownloadLinkResponse
+       */
+      Models::GetSnapshotErrorFileDownloadLinkResponse getSnapshotErrorFileDownloadLink(const Models::GetSnapshotErrorFileDownloadLinkRequest &request);
+
+      /**
        * @summary Retrieves the download links for files such as task reports.
        *
        * @param request GetTempFileDownloadLinkRequest
@@ -1485,8 +1502,8 @@ namespace Hbr20170908
       /**
        * @summary Installs the backup client on one or more ECS instances.
        *
-       * @description - This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.
-       * - You can call [DescribeTask](https://help.aliyun.com/document_detail/431265.html) to obtain the task result.
+       * @description - This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on ECS instances.
+       * - You can obtain the task result by calling [DescribeTask](https://help.aliyun.com/document_detail/431265.html).
        * - The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.
        *
        * @param tmpReq InstallBackupClientsRequest
@@ -1498,8 +1515,8 @@ namespace Hbr20170908
       /**
        * @summary Installs the backup client on one or more ECS instances.
        *
-       * @description - This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.
-       * - You can call [DescribeTask](https://help.aliyun.com/document_detail/431265.html) to obtain the task result.
+       * @description - This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on ECS instances.
+       * - You can obtain the task result by calling [DescribeTask](https://help.aliyun.com/document_detail/431265.html).
        * - The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.
        *
        * @param request InstallBackupClientsRequest
@@ -1640,8 +1657,8 @@ namespace Hbr20170908
        * @summary Uninstalls the backup client from one or more ECS instances.
        *
        * @description - This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.
-       * - You can call the DescribeTask operation to obtain the task result.
-       * - The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.
+       * - You can call the DescribeTask operation to query the task result.
+       * - The task timeout period is 15 minutes. Wait 30 seconds after the task is created before you query the result for the first time, and then query the result every 30 seconds.
        *
        * @param tmpReq UninstallBackupClientsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1653,8 +1670,8 @@ namespace Hbr20170908
        * @summary Uninstalls the backup client from one or more ECS instances.
        *
        * @description - This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.
-       * - You can call the DescribeTask operation to obtain the task result.
-       * - The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.
+       * - You can call the DescribeTask operation to query the task result.
+       * - The task timeout period is 15 minutes. Wait 30 seconds after the task is created before you query the result for the first time, and then query the result every 30 seconds.
        *
        * @param request UninstallBackupClientsRequest
        * @return UninstallBackupClientsResponse
@@ -1901,7 +1918,7 @@ namespace Hbr20170908
        * @summary Upgrades the backup client for one or more ECS instances.
        *
        * @description - This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.
-       * - You can call DescribeTask to obtain the task result.
+       * - You can call the DescribeTask operation to obtain the task result.
        * - The task timeout period is 15 minutes.
        *
        * @param tmpReq UpgradeBackupClientsRequest
@@ -1914,7 +1931,7 @@ namespace Hbr20170908
        * @summary Upgrades the backup client for one or more ECS instances.
        *
        * @description - This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.
-       * - You can call DescribeTask to obtain the task result.
+       * - You can call the DescribeTask operation to obtain the task result.
        * - The task timeout period is 15 minutes.
        *
        * @param request UpgradeBackupClientsRequest

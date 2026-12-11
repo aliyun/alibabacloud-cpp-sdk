@@ -105,33 +105,31 @@ namespace Models
 
 
   protected:
-    // The ID of the disk.
+    // The ID of the cloud disk.
     shared_ptr<string> diskId_ {};
-    // The end of the time range to query. This value is a UNIX timestamp in seconds.
+    // The end time of the query. The value is a UNIX timestamp in seconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> endTime_ {};
-    // The ID of the ECS instance.
+    // The ECS instance ID.
     shared_ptr<string> instanceId_ {};
     // The ID of the backup job.
     shared_ptr<string> jobId_ {};
-    // The list of snapshot IDs.
+    // The list of snapshot IDs. This parameter takes effect as a list of strings. Pass it in JSON array format, such as ["s-xxx1","s-xxx2"]. Passing it in object format returns a BadRequest error. Use JobId or InstanceId to filter and query snapshots.
     Darabonba::Json snapshotIds_ {};
-    // The type of the data source. Valid values:
+    // The data source type. Valid values:
     // 
-    // - **UDM_ECS**: ECS instance backup
-    // 
-    // - **UDM_ECS_DISK**: a disk backup subtask of an ECS instance backup
-    // 
-    // - **UDM_DISK**: disk backup
+    // - **UDM_ECS**: Instance backup.
+    // - **UDM_ECS_DISK**: Cloud disk subtask for instance backup.
+    // - **UDM_DISK**: Cloud disk backup.
     // 
     // This parameter is required.
     shared_ptr<string> sourceType_ {};
-    // The beginning of the time range to query. This value is a UNIX timestamp in seconds.
+    // The start time of the query. The value is a UNIX timestamp in seconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> startTime_ {};
-    // The region ID of the ECS instance.
+    // The region ID of the instance.
     // 
     // This parameter is required.
     shared_ptr<string> udmRegionId_ {};

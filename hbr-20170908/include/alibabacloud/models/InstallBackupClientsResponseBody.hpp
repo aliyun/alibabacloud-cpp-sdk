@@ -87,8 +87,8 @@ namespace Models
 
 
     protected:
-      // The error code returned. Valid values:
-      // - Empty: The request is successful.
+      // The returned error code. Valid values:
+      // - Empty: The call is successful.
       // - **InstanceNotExists**: The ECS instance does not exist.
       // - **InstanceNotRunning**: The ECS instance is not in the Running state.
       // - **CloudAssistNotRunningOnInstance**: Cloud Assistant is unavailable.
@@ -152,7 +152,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The ECS instance status.
     shared_ptr<vector<InstallBackupClientsResponseBody::InstanceStatuses>> instanceStatuses_ {};
-    // The return message. Generally, successful is returned when the request is successful, and a specific error message is returned when an error occurs.
+    // The returned message. successful is returned if the request is successful, and an error message is returned if an error occurs.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

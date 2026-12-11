@@ -788,22 +788,23 @@ namespace Models
 
 
   protected:
-    // The HTTP status code. A status code of 200 indicates that the request is successful.
+    // The return code. A value of 200 indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // The message returned. If the request is successful, successful is returned. If the request fails, an error message is returned.
+    // The return message. If the request is successful, "successful" is returned. If the request fails, an error message is returned.
     shared_ptr<string> message_ {};
     // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     shared_ptr<DescribeRestoreJobs2ResponseBody::RestoreJobs> restoreJobs_ {};
     // Indicates whether the request is successful. Valid values:
+    // 
     // - true: The request is successful.
     // - false: The request fails.
     shared_ptr<bool> success_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

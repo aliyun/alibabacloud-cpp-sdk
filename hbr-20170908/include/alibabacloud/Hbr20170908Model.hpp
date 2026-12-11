@@ -234,6 +234,9 @@
 #include <alibabacloud/models/GetBasicStatisticsRequest.hpp>
 #include <alibabacloud/models/GetBasicStatisticsResponseBody.hpp>
 #include <alibabacloud/models/GetBasicStatisticsResponse.hpp>
+#include <alibabacloud/models/GetSnapshotErrorFileDownloadLinkRequest.hpp>
+#include <alibabacloud/models/GetSnapshotErrorFileDownloadLinkResponseBody.hpp>
+#include <alibabacloud/models/GetSnapshotErrorFileDownloadLinkResponse.hpp>
 #include <alibabacloud/models/GetTempFileDownloadLinkRequest.hpp>
 #include <alibabacloud/models/GetTempFileDownloadLinkResponseBody.hpp>
 #include <alibabacloud/models/GetTempFileDownloadLinkResponse.hpp>

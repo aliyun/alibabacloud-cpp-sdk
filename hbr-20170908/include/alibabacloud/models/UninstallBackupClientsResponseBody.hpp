@@ -88,6 +88,7 @@ namespace Models
 
     protected:
       // The returned error code. Valid values:
+      // 
       // - Empty: The request is successful.
       // - **InstanceNotExists**: The ECS instance does not exist.
       // - **InstanceNotRunning**: The ECS instance is not in the Running state.
@@ -96,6 +97,7 @@ namespace Models
       // The ECS instance ID.
       shared_ptr<string> instanceId_ {};
       // Indicates whether the backup client can be installed on the ECS instance. Valid values:
+      // 
       // - true: The backup client can be installed.
       // - false: The backup client cannot be installed.
       shared_ptr<bool> validInstance_ {};
@@ -150,17 +152,18 @@ namespace Models
   protected:
     // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The ECS instance statuses.
+    // The ECS instance status.
     shared_ptr<vector<UninstallBackupClientsResponseBody::InstanceStatuses>> instanceStatuses_ {};
-    // The returned message. successful is returned if the request is successful. If an error occurs, the corresponding error message is returned.
+    // The returned message. If the request is successful, successful is returned. If the request fails, an error message is returned.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful. Valid values:
+    // 
     // - true: The request is successful.
     // - false: The request fails.
     shared_ptr<bool> success_ {};
-    // The ID of the asynchronous task. You can call the DescribeTask operation to obtain the task result.
+    // The ID of the asynchronous task. You can call the DescribeTask operation to query the task result.
     shared_ptr<string> taskId_ {};
   };
 

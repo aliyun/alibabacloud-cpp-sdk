@@ -4138,7 +4138,7 @@ DescribeTaskResponse Client::describeTask(const DescribeTaskRequest &request) {
 }
 
 /**
- * @summary Queries the snapshots of full backups.
+ * @summary Queries instance backup snapshots.
  *
  * @param tmpReq DescribeUdmSnapshotsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4205,7 +4205,7 @@ DescribeUdmSnapshotsResponse Client::describeUdmSnapshotsWithOptions(const Descr
 }
 
 /**
- * @summary Queries the snapshots of full backups.
+ * @summary Queries instance backup snapshots.
  *
  * @param request DescribeUdmSnapshotsRequest
  * @return DescribeUdmSnapshotsResponse
@@ -4860,6 +4860,60 @@ GetBasicStatisticsResponse Client::getBasicStatistics(const GetBasicStatisticsRe
 }
 
 /**
+ * @summary Retrieves the download URL of the error file for a backup point, which records backup failure information.
+ *
+ * @param request GetSnapshotErrorFileDownloadLinkRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetSnapshotErrorFileDownloadLinkResponse
+ */
+GetSnapshotErrorFileDownloadLinkResponse Client::getSnapshotErrorFileDownloadLinkWithOptions(const GetSnapshotErrorFileDownloadLinkRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasClientId()) {
+    query["ClientId"] = request.getClientId();
+  }
+
+  if (!!request.hasErrorFile()) {
+    query["ErrorFile"] = request.getErrorFile();
+  }
+
+  if (!!request.hasToken()) {
+    query["Token"] = request.getToken();
+  }
+
+  if (!!request.hasVaultId()) {
+    query["VaultId"] = request.getVaultId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetSnapshotErrorFileDownloadLink"},
+    {"version" , "2017-09-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetSnapshotErrorFileDownloadLinkResponse>();
+}
+
+/**
+ * @summary Retrieves the download URL of the error file for a backup point, which records backup failure information.
+ *
+ * @param request GetSnapshotErrorFileDownloadLinkRequest
+ * @return GetSnapshotErrorFileDownloadLinkResponse
+ */
+GetSnapshotErrorFileDownloadLinkResponse Client::getSnapshotErrorFileDownloadLink(const GetSnapshotErrorFileDownloadLinkRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getSnapshotErrorFileDownloadLinkWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves the download links for files such as task reports.
  *
  * @param request GetTempFileDownloadLinkRequest
@@ -4958,8 +5012,8 @@ GetTrialInfoResponse Client::getTrialInfo(const GetTrialInfoRequest &request) {
 /**
  * @summary Installs the backup client on one or more ECS instances.
  *
- * @description - This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.
- * - You can call [DescribeTask](https://help.aliyun.com/document_detail/431265.html) to obtain the task result.
+ * @description - This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on ECS instances.
+ * - You can obtain the task result by calling [DescribeTask](https://help.aliyun.com/document_detail/431265.html).
  * - The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.
  *
  * @param tmpReq InstallBackupClientsRequest
@@ -5011,8 +5065,8 @@ InstallBackupClientsResponse Client::installBackupClientsWithOptions(const Insta
 /**
  * @summary Installs the backup client on one or more ECS instances.
  *
- * @description - This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.
- * - You can call [DescribeTask](https://help.aliyun.com/document_detail/431265.html) to obtain the task result.
+ * @description - This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on ECS instances.
+ * - You can obtain the task result by calling [DescribeTask](https://help.aliyun.com/document_detail/431265.html).
  * - The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.
  *
  * @param request InstallBackupClientsRequest
@@ -5425,8 +5479,8 @@ StopHanaDatabaseAsyncResponse Client::stopHanaDatabaseAsync(const StopHanaDataba
  * @summary Uninstalls the backup client from one or more ECS instances.
  *
  * @description - This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.
- * - You can call the DescribeTask operation to obtain the task result.
- * - The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.
+ * - You can call the DescribeTask operation to query the task result.
+ * - The task timeout period is 15 minutes. Wait 30 seconds after the task is created before you query the result for the first time, and then query the result every 30 seconds.
  *
  * @param tmpReq UninstallBackupClientsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5486,8 +5540,8 @@ UninstallBackupClientsResponse Client::uninstallBackupClientsWithOptions(const U
  * @summary Uninstalls the backup client from one or more ECS instances.
  *
  * @description - This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.
- * - You can call the DescribeTask operation to obtain the task result.
- * - The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.
+ * - You can call the DescribeTask operation to query the task result.
+ * - The task timeout period is 15 minutes. Wait 30 seconds after the task is created before you query the result for the first time, and then query the result every 30 seconds.
  *
  * @param request UninstallBackupClientsRequest
  * @return UninstallBackupClientsResponse
@@ -6439,7 +6493,7 @@ UpdateVaultResponse Client::updateVault(const UpdateVaultRequest &request) {
  * @summary Upgrades the backup client for one or more ECS instances.
  *
  * @description - This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.
- * - You can call DescribeTask to obtain the task result.
+ * - You can call the DescribeTask operation to obtain the task result.
  * - The task timeout period is 15 minutes.
  *
  * @param tmpReq UpgradeBackupClientsRequest
@@ -6500,7 +6554,7 @@ UpgradeBackupClientsResponse Client::upgradeBackupClientsWithOptions(const Upgra
  * @summary Upgrades the backup client for one or more ECS instances.
  *
  * @description - This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.
- * - You can call DescribeTask to obtain the task result.
+ * - You can call the DescribeTask operation to obtain the task result.
  * - The task timeout period is 15 minutes.
  *
  * @param request UpgradeBackupClientsRequest

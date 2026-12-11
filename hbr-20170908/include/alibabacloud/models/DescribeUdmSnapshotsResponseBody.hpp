@@ -345,45 +345,45 @@ namespace Models
       protected:
         // The consistency level.
         shared_ptr<string> consistentLevel_ {};
-        // Indicates whether the system disk is included.
+        // Indicates whether the system cloud disk is included.
         shared_ptr<bool> containOsDisk_ {};
-        // The type of the source disk.
+        // The category of the source disk.
         shared_ptr<string> diskCategory_ {};
-        // The name of the disk device.
+        // The name of the disk.
         shared_ptr<string> diskDevName_ {};
-        // The mapping between devices and backup point IDs.
+        // The mapping between devices and restore point IDs.
         Darabonba::Json diskHbrSnapshotIdWithDeviceMap_ {};
-        // The list of disk IDs that are included in the backup point.
+        // The list of cloud disk IDs backed up by the restore point.
         shared_ptr<vector<string>> diskIdList_ {};
-        // The reason for the downgrade.
+        // The reason for downgrade.
         shared_ptr<string> downgradeReason_ {};
         // The hostname.
         shared_ptr<string> hostName_ {};
-        // The mapping between instance IDs and disk IDs.
+        // The mapping between instance IDs and cloud disk IDs.
         Darabonba::Json instanceIdWithDiskIdListMap_ {};
         // The name of the instance.
         shared_ptr<string> instanceName_ {};
         // The instance type of the source instance.
         shared_ptr<string> instanceType_ {};
-        // Indicates whether the backup is created for the instant clone feature.
+        // Indicates whether the backup is created by the instant clone feature.
         shared_ptr<bool> instantAccess_ {};
-        // The list of native snapshot IDs. The native snapshot IDs in this list have a one-to-one correspondence with the disk IDs in the DiskIdList.
+        // The list of snapshot IDs, which correspond one-to-one with DiskIdList.
         shared_ptr<vector<string>> nativeSnapshotIdList_ {};
-        // The ID of the system disk.
+        // The ID of the system cloud disk.
         shared_ptr<string> osDiskId_ {};
         // The name of the operating system.
         shared_ptr<string> osName_ {};
         // The English name of the operating system.
         shared_ptr<string> osNameEn_ {};
-        // The type of the operating system. Valid values: linux, windows.
+        // The operating system type, such as Linux or Windows.
         shared_ptr<string> osType_ {};
         // The performance level of the source disk.
         shared_ptr<string> performanceLevel_ {};
-        // The operating system.
+        // The system platform.
         shared_ptr<string> platform_ {};
         // The ID of the snapshot group.
         shared_ptr<string> snapshotGroupId_ {};
-        // Indicates whether the disk is a system disk.
+        // Indicates whether the disk is a system cloud disk.
         shared_ptr<bool> systemDisk_ {};
         // The name of the instance.
         shared_ptr<string> vmName_ {};
@@ -597,77 +597,71 @@ namespace Models
     protected:
       // The actual size of the snapshot. Unit: bytes.
       shared_ptr<string> actualBytes_ {};
-      // The special retention type. This parameter is valid only for special retention backups. Valid values:
+      // The advanced retention type. This parameter is valid only for backups with advanced retention. Valid values:
       // 
-      // - **WEEKLY**: weekly special retention backup
-      // 
-      // - **MONTHLY**: monthly special retention backup
-      // 
-      // - **YEARLY**: yearly special retention backup
+      // - **WEEKLY**: Weekly advanced retention backup.
+      // - **MONTHLY**: Monthly advanced retention backup.
+      // - **YEARLY**: Yearly advanced retention backup.
       shared_ptr<string> advancedRetentionType_ {};
-      // The error message that is returned if the archiving fails.
+      // The archive error message.
       shared_ptr<string> archiveErrorMessage_ {};
-      // The archiving status.
+      // The archive status.
       shared_ptr<string> archiveStatus_ {};
-      // The time when the archiving was triggered.
+      // The time when the archive is triggered.
       shared_ptr<int64_t> archiveTriggerTime_ {};
-      // The backup type. The value **COMPLETE** indicates a full backup.
+      // The backup type. A value of **COMPLETE** indicates a full backup.
       shared_ptr<string> backupType_ {};
       // The total size of the data source. Unit: bytes.
       shared_ptr<int64_t> bytesTotal_ {};
-      // Indicates whether the disk backup point can be deleted. This parameter is valid only if **SourceType** is set to **UDM_ECS_DISK**.
+      // Indicates whether the cloud disk backup point can be deleted. This parameter is valid only when SourceType is set to UDM_ECS_DISK.
       shared_ptr<bool> canBeDeleted_ {};
-      // The time when the backup snapshot was completed. This value is a UNIX timestamp in seconds.
+      // The completion time of the backup snapshot. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> completeTime_ {};
       // The time when the backup snapshot was created.
       shared_ptr<int64_t> createTime_ {};
-      // The time when the backup snapshot was created. This value is a UNIX timestamp in seconds.
+      // The creation time of the backup snapshot. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> createdTime_ {};
-      // The details of the snapshot.
+      // The snapshot details.
       shared_ptr<Snapshots::Detail> detail_ {};
-      // The ID of the disk. The disk can be a cloud disk or a local disk.
+      // The ID of the cloud disk or local disk.
       shared_ptr<string> diskId_ {};
-      // The time when the backup expires.
+      // The expiration time of the backup.
       shared_ptr<int64_t> expireTime_ {};
-      // The ID of the ECS instance.
+      // The ECS instance ID.
       shared_ptr<string> instanceId_ {};
       // The ID of the backup job.
       shared_ptr<string> jobId_ {};
-      // The ID of the native snapshot.
+      // The ID of the snapshot.
       shared_ptr<string> nativeSnapshotId_ {};
-      // The information about the native snapshot.
+      // The snapshot information.
       shared_ptr<string> nativeSnapshotInfo_ {};
       // The hash value of the parent snapshot.
       shared_ptr<string> parentSnapshotHash_ {};
       // The prefix of the snapshot.
       shared_ptr<string> prefix_ {};
-      // The timestamp of the snapshot. This value is a UNIX timestamp in seconds.
+      // The timestamp of the snapshot. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> realSnapshotTime_ {};
-      // The retention period of the snapshot in days.
+      // The retention period of the snapshot. Unit: days.
       shared_ptr<int64_t> retention_ {};
       // The hash value of the snapshot.
       shared_ptr<string> snapshotHash_ {};
       // The ID of the backup snapshot.
       shared_ptr<string> snapshotId_ {};
-      // The type of the data source. Valid values:
+      // The data source type. Valid values:
       // 
-      // - **UDM_ECS**: ECS instance backup
-      // 
-      // - **UDM_ECS_DISK**: a disk backup subtask of an ECS instance backup
-      // 
-      // - **UDM_DISK**: disk backup
+      // - **UDM_ECS**: Instance backup.
+      // - **UDM_ECS_DISK**: Cloud disk subtask for instance backup.
+      // - **UDM_DISK**: Cloud disk backup.
       shared_ptr<string> sourceType_ {};
-      // The time when the snapshot was started. This value is a UNIX timestamp in seconds.
+      // The start time of the snapshot. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> startTime_ {};
-      // The status of the backup snapshot. Valid values:
+      // The status of the backup snapshot job. Valid values:
       // 
-      // - **COMPLETE**: The backup is successful.
-      // 
-      // - **PARTIAL_COMPLETE**: The backup is partially successful.
-      // 
-      // - **FAILED**: The backup failed.
+      // - **COMPLETE**: Successful.
+      // - **PARTIAL_COMPLETE**: Partially successful.
+      // - **FAILED**: Failed.
       shared_ptr<string> status_ {};
-      // The time when the backup snapshot was updated. This value is a UNIX timestamp in seconds.
+      // The update time of the backup snapshot. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> updatedTime_ {};
     };
 
@@ -718,19 +712,18 @@ namespace Models
 
 
   protected:
-    // The HTTP status code. A value of 200 indicates that the request was successful.
+    // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The message that is returned. If the request was successful, **successful** is returned. If the request failed, an error message is returned.
+    // The returned message. A value of successful is returned for successful calls, and an error message is returned for failed calls.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The details of the snapshots.
+    // The collection of snapshot details.
     shared_ptr<vector<DescribeUdmSnapshotsResponseBody::Snapshots>> snapshots_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful. Valid values:
     // 
-    // - true: The request was successful.
-    // 
-    // - false: The request failed.
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
     // The total number of snapshots.
     shared_ptr<int64_t> totalCount_ {};
