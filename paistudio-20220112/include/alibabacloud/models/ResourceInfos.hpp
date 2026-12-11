@@ -131,7 +131,7 @@ namespace Models
     shared_ptr<string> machineModel_ {};
     // The maximum quota.
     shared_ptr<int64_t> maxQuota_ {};
-    // The network pod ID.
+    // The network Pod ID.
     shared_ptr<string> networkPodId_ {};
     // The region.
     shared_ptr<string> regionId_ {};

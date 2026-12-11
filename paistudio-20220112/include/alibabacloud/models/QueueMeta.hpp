@@ -133,27 +133,27 @@ namespace Models
 
 
   protected:
-    // The time when the task was dequeued.
+    // The time when the task is dequeued.
     shared_ptr<string> gmtDequeuedTime_ {};
-    // The time when the task was enqueued.
+    // The time when the task is enqueued.
     shared_ptr<string> gmtEnqueuedTime_ {};
-    // The time when the position of the task in the queue was changed.
+    // The time when the position of the task in the queue changes.
     shared_ptr<string> gmtPositionModifiedTime_ {};
     // The name of the task in the queue.
     shared_ptr<string> name_ {};
-    // The position of the task in the queue. This parameter takes effect only when the task is queued.
+    // The position of the task in the queue. This takes effect only when the task is queued.
     shared_ptr<string> position_ {};
-    // The dequeue strategy.
+    // The dequeue policy.
     shared_ptr<string> queueStrategy_ {};
     // The resource quota queue to which the task belongs.
     shared_ptr<string> quotaId_ {};
-    // The resources occupied by the task in the queue.
+    // The information about the resources occupied by the task in the queue.
     shared_ptr<ResourceAmount> resource_ {};
-    // The scheduled resources occupied by the task in the queue.
+    // The information about the scheduled resources occupied by the task in the queue.
     shared_ptr<string> scheduledResource_ {};
     // The status of the task in the queue, such as enqueued or dequeued.
     shared_ptr<string> status_ {};
-    // Specifies whether the task uses idle resources.
+    // Indicates whether the task uses idle resources.
     shared_ptr<bool> useOversoldResource_ {};
   };
 

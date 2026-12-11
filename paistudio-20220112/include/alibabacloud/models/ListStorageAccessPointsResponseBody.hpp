@@ -117,9 +117,9 @@ namespace Models
 
 
       protected:
-        // The key of the tag.
+        // The tag key.
         shared_ptr<string> key_ {};
-        // The value of the tag.
+        // The tag value.
         shared_ptr<string> value_ {};
       };
 
@@ -260,35 +260,35 @@ namespace Models
 
 
     protected:
-      // The ARN of the access point returned by NAS, which is the same as AccessPointArn.
+      // The access point ARN returned by NAS, which is the same as AccessPointArn.
       shared_ptr<string> ARN_ {};
       // The full ARN of the access point.
       // 
       // This parameter is required.
       shared_ptr<string> accessPointArn_ {};
-      // The ID of the access point.
+      // The access point ID.
       // 
       // This parameter is required.
       shared_ptr<string> accessPointId_ {};
-      // Indicates whether the role has write permissions for the access point. This write capability prompt is generated based on the RAM batch authentication result of the selected role and may come from a short-term cache. Actual write permissions must still be verified when a task is submitted.
+      // Indicates whether the role has write permissions for the access point.
       // 
       // This parameter is required.
       shared_ptr<bool> canWrite_ {};
-      // The time when the NAS resource was created. The value is a UTC ISO 8601 string.
+      // The time when the NAS resource was created, in UTC ISO 8601 format.
       shared_ptr<string> createTime_ {};
       // The description of the NAS access point, which is used as the display name of the access point.
       shared_ptr<string> description_ {};
       // The file system ID.
       shared_ptr<string> fileSystemId_ {};
-      // The time when the NAS resource was modified. The value is a UTC ISO 8601 string.
+      // The time when the NAS resource was modified, in UTC ISO 8601 format.
       shared_ptr<string> modifyTime_ {};
       // The region to which the access point belongs.
       shared_ptr<string> regionId_ {};
-      // The root directory information of the NAS access point.
+      // The root directory information of the NAS resource.
       shared_ptr<AccessPoints::RootDirectory> rootDirectory_ {};
       // The status of the NAS access point. The original value and case are preserved and are not changed based on CanWrite.
       shared_ptr<string> status_ {};
-      // The list of NAS tags. The value can be null if NAS does not return tags.
+      // The list of NAS tags. This value can be null if NAS does not return tags.
       shared_ptr<vector<AccessPoints::Tags>> tags_ {};
     };
 
@@ -336,15 +336,15 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<vector<ListStorageAccessPointsResponseBody::AccessPoints>> accessPoints_ {};
-    // Always returns the actual page number used. If the page number exceeds the last page, the list is empty, but TotalCount still represents the total number of matched items.
+    // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // Always returns the actual page size used, which may be greater than the actual number of entries returned on the current page.
+    // The number of items per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The unique identifier of the request, which is used to locate and troubleshoot issues.
+    // The request ID.
     // 
     // This parameter is required.
     shared_ptr<string> requestId_ {};
-    // The total number of access points for which the role has mount permissions and that match the keyword.
+    // The total number of access points that have mount permissions and match the keyword.
     // 
     // This parameter is required.
     shared_ptr<int32_t> totalCount_ {};

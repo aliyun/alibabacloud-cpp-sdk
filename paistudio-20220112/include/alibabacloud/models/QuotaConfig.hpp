@@ -244,39 +244,39 @@ namespace Models
   protected:
     // The ACS-related configuration.
     shared_ptr<ACS> ACS_ {};
-    // The ID of the cluster where the quota resides.
+    // The cluster ID of the quota.
     shared_ptr<string> clusterId_ {};
-    // The ID of the control plane cluster.
+    // The control plane cluster ID.
     shared_ptr<string> controlPlaneClusterId_ {};
-    // The default driver version for the resource quota.
+    // The default GPU driver version of the resource quota.
     shared_ptr<string> defaultGPUDriver_ {};
     // Specifies whether GPU sharing is enabled.
     shared_ptr<bool> enableGPUShare_ {};
-    // Specifies whether subquota resources can be preempted.
+    // Specifies whether sub-quota resources can be preempted.
     shared_ptr<bool> enablePreemptSubquotaWorkloads_ {};
-    // Specifies whether guaranteed resource preemption within the quota is enabled.
+    // Specifies whether self-quota guaranteed resource preemption is enabled.
     shared_ptr<bool> enableSelfQuotaPreemption_ {};
-    // Specifies whether subquota resources can be preempted.
+    // Specifies whether sub-quota resources can be preempted.
     shared_ptr<bool> enableSubQuotaPreemption_ {};
     // The elastic network interface controller (NIC) cache configuration.
     shared_ptr<EniCacheConfig> eniCacheConfig_ {};
     // Specifies whether the resource is encrypted.
     shared_ptr<bool> isEncryptedResource_ {};
-    // The off-peak resource usage configuration.
+    // The oversold resource usage configuration.
     shared_ptr<OversoldUsageConfig> oversoldUsageConfig_ {};
-    // The resource specification template.
+    // The resource specification templates.
     shared_ptr<vector<WorkspaceSpecs>> resourceSpecs_ {};
     // The sandbox cache configuration.
     shared_ptr<SandboxCacheConfig> sandboxCacheConfig_ {};
-    // The preemption configuration for the current quota.
+    // The self-quota preemption configuration.
     shared_ptr<SelfQuotaPreemptionConfig> selfQuotaPreemptionConfig_ {};
-    // The subquota workload preemption configuration.
+    // The sub-quota task preemption configuration.
     shared_ptr<SubQuotaPreemptionConfig> subQuotaPreemptionConfig_ {};
-    // The driver versions supported by the resource quota.
+    // The GPU driver versions supported by the resource quota.
     shared_ptr<vector<string>> supportGPUDrivers_ {};
     // Specifies whether RDMA is supported.
     shared_ptr<bool> supportRDMA_ {};
-    // The scenarios for the resource quota.
+    // The usage scenarios of the resource quota.
     shared_ptr<string> useCase_ {};
     // The user VPC information.
     shared_ptr<UserVpc> userVpc_ {};

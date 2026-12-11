@@ -63,7 +63,7 @@ namespace Models
     shared_ptr<string> GCLevel_ {};
     // The resource limit details.
     Darabonba::Json resourceLimit_ {};
-    // Specifies whether to ignore resource checks.
+    // Specifies whether to ignore the resource check.
     shared_ptr<bool> shouldIgnoreResourceCheck_ {};
   };
 

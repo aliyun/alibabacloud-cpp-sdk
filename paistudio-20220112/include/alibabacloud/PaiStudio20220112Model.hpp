@@ -157,6 +157,9 @@
 #include <alibabacloud/models/GetQuotaRequest.hpp>
 #include <alibabacloud/models/GetQuotaResponseBody.hpp>
 #include <alibabacloud/models/GetQuotaResponse.hpp>
+#include <alibabacloud/models/GetQuotaWorkloadDiagnosisRequest.hpp>
+#include <alibabacloud/models/GetQuotaWorkloadDiagnosisResponseBody.hpp>
+#include <alibabacloud/models/GetQuotaWorkloadDiagnosisResponse.hpp>
 #include <alibabacloud/models/GetResourceGroupRequest.hpp>
 #include <alibabacloud/models/GetResourceGroupShrinkRequest.hpp>
 #include <alibabacloud/models/GetResourceGroupResponseBody.hpp>

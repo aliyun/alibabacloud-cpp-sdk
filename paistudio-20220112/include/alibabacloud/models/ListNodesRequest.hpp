@@ -129,7 +129,7 @@ namespace Models
     protected:
       // The comparison operator. Valid values: ge, gte, eq, lte, and lt.
       shared_ptr<string> operation_ {};
-      // The health rate threshold. Unit: percentage.
+      // The health rate threshold, in percentage.
       shared_ptr<int32_t> value_ {};
     };
 
@@ -411,11 +411,11 @@ namespace Models
     // - CPU
     // - GPU
     // 
-    // If this parameter is left empty, all types are queried.
+    // Default value: empty, which indicates all types.
     shared_ptr<string> acceleratorType_ {};
     // The zone where the nodes reside.
     shared_ptr<string> availabilityZone_ {};
-    // The clique ID.
+    // The Clique ID.
     shared_ptr<string> cliqueID_ {};
     // The performance level of the cloud disk.
     shared_ptr<string> diskPL_ {};
@@ -423,7 +423,7 @@ namespace Models
     shared_ptr<string> filterByQuotaId_ {};
     // Used together with QuotaId to display nodes in the quota that belong to specific resource groups.
     shared_ptr<string> filterByResourceGroupIds_ {};
-    // The GPU card type. Fuzzy match is supported.
+    // The GPU type. Fuzzy match is supported.
     shared_ptr<string> GPUType_ {};
     // The number of healthy nodes.
     shared_ptr<ListNodesRequest::HealthCount> healthCount_ {};
@@ -431,29 +431,29 @@ namespace Models
     shared_ptr<ListNodesRequest::HealthRate> healthRate_ {};
     // The name of the hypernode.
     shared_ptr<string> hyperNode_ {};
-    // The hyperzone where the nodes reside.
+    // The HyperZone where the nodes reside.
     shared_ptr<string> hyperZone_ {};
     // The layout mode.
     shared_ptr<string> layoutMode_ {};
     // The IDs of the machine groups to which the nodes belong.
     shared_ptr<string> machineGroupIds_ {};
-    // The names of the nodes to display. Separate multiple names with commas.
+    // The names of the nodes to display, separated by commas.
     shared_ptr<string> nodeNames_ {};
-    // The status of the node. Separate multiple statuses with commas. If you do not specify this parameter, the system returns a list of nodes in all statuses.
+    // The status of the nodes. Separate multiple values with commas. If you do not specify this parameter, the system returns a list of nodes in all states.
     shared_ptr<string> nodeStatuses_ {};
-    // The list of resource node specifications. Separate multiple specifications with commas. If you do not specify this parameter, the system returns a list of machines of all resource node specifications.
+    // The list of resource node specifications, separated by commas. If you do not specify this parameter, the system returns a list of machines of all resource node specifications.
     shared_ptr<string> nodeTypes_ {};
-    // The sort order. Valid values:
+    // The sorting order. Valid values:
     // - desc: descending order.
     // - asc: ascending order.
     shared_ptr<string> order_ {};
     // The order ID information.
     shared_ptr<string> orderInstanceIds_ {};
-    // The order status of the node.
+    // The order status of the nodes.
     shared_ptr<string> orderStatuses_ {};
     // The page number. Pages start from 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return per page in a paging query.
+    // The number of entries per page in a paging query.
     shared_ptr<int32_t> pageSize_ {};
     // The billing method of the node orders.
     shared_ptr<string> paymentType_ {};
@@ -463,11 +463,14 @@ namespace Models
     shared_ptr<string> quotaId_ {};
     // The reason codes for the current status of the nodes.
     shared_ptr<string> reasonCodes_ {};
-    // The list of resource group IDs. Separate multiple IDs with commas. You must specify either this parameter or the QuotaId parameter. Constraints: 1. The user ID of the specified resource group must be the same as the user ID of the request. 2. The specified resource groups must be of the same type. 3. The VPCs associated with the specified resource groups must be the same.
+    // The list of resource group IDs, separated by commas. You must specify either this parameter or QuotaId. Constraints:
+    // 1. The user ID of the specified resource group must match the user ID of the request.
+    // 2. The resource groups in the list must be of the same type.
+    // 3. The VPCs recorded for the resource groups in the list must be the same.
     shared_ptr<string> resourceGroupIds_ {};
     // The name of the resource group.
     shared_ptr<string> resourceGroupName_ {};
-    // The field by which to sort the results.
+    // The sorting criterion.
     shared_ptr<string> sortBy_ {};
     // Specifies whether to return resource usage information. This parameter takes effect only when QuotaId is specified.
     shared_ptr<bool> verbose_ {};

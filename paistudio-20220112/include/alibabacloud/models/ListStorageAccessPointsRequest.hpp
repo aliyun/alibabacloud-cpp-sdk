@@ -75,17 +75,17 @@ namespace Models
 
 
   protected:
-    // Performs a case-insensitive inclusion match on the NAS Description (the display name of the access point) or AccessPointId. A match on either field is sufficient. Leading and trailing whitespace is removed. If the parameter is omitted or empty, no filtering is applied. The results are filtered before pagination. TotalCount represents the total number of matched items.
+    // The search keyword.
     shared_ptr<string> accessPointName_ {};
-    // Initially supports BMCPFS file systems. Pass the actual file system ID. Do not pass a mount domain name or URI.
+    // The file system ID.
     // 
     // This parameter is required.
     shared_ptr<string> fileSystemId_ {};
-    // Valid values: 1 to 2147483647. Default value: 1. If pagination parameters are omitted, the first page is returned with 100 entries per page.
+    // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // Valid values: 1 to 100. Default value: 100.
+    // The number of items per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The specific ARN of the role under the current authenticated account. Wildcards are not allowed.
+    // The ARN of the role.
     // 
     // This parameter is required.
     shared_ptr<string> roleArn_ {};
