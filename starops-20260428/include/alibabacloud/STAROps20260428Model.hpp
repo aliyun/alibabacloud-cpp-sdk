@@ -28,6 +28,9 @@
 #include <alibabacloud/models/CreateMcpServiceRequest.hpp>
 #include <alibabacloud/models/CreateMcpServiceResponseBody.hpp>
 #include <alibabacloud/models/CreateMcpServiceResponse.hpp>
+#include <alibabacloud/models/CreateMissionRequest.hpp>
+#include <alibabacloud/models/CreateMissionResponseBody.hpp>
+#include <alibabacloud/models/CreateMissionResponse.hpp>
 #include <alibabacloud/models/CreateSatelliteRequest.hpp>
 #include <alibabacloud/models/CreateSatelliteResponseBody.hpp>
 #include <alibabacloud/models/CreateSatelliteResponse.hpp>
@@ -52,6 +55,9 @@
 #include <alibabacloud/models/DeleteMcpServiceRequest.hpp>
 #include <alibabacloud/models/DeleteMcpServiceResponseBody.hpp>
 #include <alibabacloud/models/DeleteMcpServiceResponse.hpp>
+#include <alibabacloud/models/DeleteMissionRequest.hpp>
+#include <alibabacloud/models/DeleteMissionResponseBody.hpp>
+#include <alibabacloud/models/DeleteMissionResponse.hpp>
 #include <alibabacloud/models/DeleteSatelliteRequest.hpp>
 #include <alibabacloud/models/DeleteSatelliteResponseBody.hpp>
 #include <alibabacloud/models/DeleteSatelliteResponse.hpp>
@@ -87,6 +93,9 @@
 #include <alibabacloud/models/GetMcpServiceRequest.hpp>
 #include <alibabacloud/models/GetMcpServiceResponseBody.hpp>
 #include <alibabacloud/models/GetMcpServiceResponse.hpp>
+#include <alibabacloud/models/GetMissionRequest.hpp>
+#include <alibabacloud/models/GetMissionResponseBody.hpp>
+#include <alibabacloud/models/GetMissionResponse.hpp>
 #include <alibabacloud/models/GetSatelliteRequest.hpp>
 #include <alibabacloud/models/GetSatelliteResponseBody.hpp>
 #include <alibabacloud/models/GetSatelliteResponse.hpp>
@@ -115,6 +124,9 @@
 #include <alibabacloud/models/ListMcpServicesRequest.hpp>
 #include <alibabacloud/models/ListMcpServicesResponseBody.hpp>
 #include <alibabacloud/models/ListMcpServicesResponse.hpp>
+#include <alibabacloud/models/ListMissionsRequest.hpp>
+#include <alibabacloud/models/ListMissionsResponseBody.hpp>
+#include <alibabacloud/models/ListMissionsResponse.hpp>
 #include <alibabacloud/models/ListSatelliteExtensionsRequest.hpp>
 #include <alibabacloud/models/ListSatelliteExtensionsResponseBody.hpp>
 #include <alibabacloud/models/ListSatelliteExtensionsResponse.hpp>
@@ -131,6 +143,9 @@
 #include <alibabacloud/models/RecheckSatelliteExtensionRequest.hpp>
 #include <alibabacloud/models/RecheckSatelliteExtensionResponseBody.hpp>
 #include <alibabacloud/models/RecheckSatelliteExtensionResponse.hpp>
+#include <alibabacloud/models/RunMissionTaskRequest.hpp>
+#include <alibabacloud/models/RunMissionTaskResponseBody.hpp>
+#include <alibabacloud/models/RunMissionTaskResponse.hpp>
 #include <alibabacloud/models/UnbindSatelliteMachineRequest.hpp>
 #include <alibabacloud/models/UnbindSatelliteMachineResponseBody.hpp>
 #include <alibabacloud/models/UnbindSatelliteMachineResponse.hpp>
@@ -146,6 +161,9 @@
 #include <alibabacloud/models/UpdateMcpServiceRequest.hpp>
 #include <alibabacloud/models/UpdateMcpServiceResponseBody.hpp>
 #include <alibabacloud/models/UpdateMcpServiceResponse.hpp>
+#include <alibabacloud/models/UpdateMissionRequest.hpp>
+#include <alibabacloud/models/UpdateMissionResponseBody.hpp>
+#include <alibabacloud/models/UpdateMissionResponse.hpp>
 #include <alibabacloud/models/UpdateSatelliteRequest.hpp>
 #include <alibabacloud/models/UpdateSatelliteResponseBody.hpp>
 #include <alibabacloud/models/UpdateSatelliteResponse.hpp>

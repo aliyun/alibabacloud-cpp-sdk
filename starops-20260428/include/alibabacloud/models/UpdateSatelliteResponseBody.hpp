@@ -105,17 +105,17 @@ namespace Models
 
 
     protected:
-      // The creation time in ISO 8601 format (UTC), accurate to seconds.
+      // The creation time in ISO 8601 format (UTC), accurate to the second.
       shared_ptr<string> createTime_ {};
-      // The description of the environment agent. If not set, it is an empty string.
+      // The description of the environment agent. If not set, this field is an empty string.
       shared_ptr<string> description_ {};
       // The ID of the environment agent (Satellite).
       shared_ptr<string> satelliteId_ {};
       // The name of the environment agent.
       shared_ptr<string> satelliteName_ {};
-      // The binding token. The format is st- followed by 32 lowercase hexadecimal characters. It is used to bind an environment agent to a machine. Holding this token allows you to bind a machine to this environment agent. Store it securely. After a machine is unbound, you can use the same token to rebind another machine.
+      // The binding token. The format is st- followed by 32 lowercase hexadecimal characters. This token is used to bind the environment agent to a machine. Possession of this token allows you to bind a machine to this environment agent. Keep it secure. After a machine is unbound, you can use the same token to rebind another machine.
       shared_ptr<string> token_ {};
-      // The last update time in ISO 8601 format (UTC), accurate to seconds.
+      // The last update time in ISO 8601 format (UTC), accurate to the second.
       shared_ptr<string> updateTime_ {};
     };
 

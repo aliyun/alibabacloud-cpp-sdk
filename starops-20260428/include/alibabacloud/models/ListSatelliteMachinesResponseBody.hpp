@@ -129,15 +129,15 @@ namespace Models
     protected:
       // The time when the machine was bound to the environment agent. The time is in ISO 8601 format (UTC) and accurate to seconds.
       shared_ptr<string> boundAt_ {};
-      // The list of capabilities reported by the machine. This is an empty array if no capabilities are reported.
+      // The list of capabilities reported by the machine. An empty array indicates that no capabilities are reported.
       shared_ptr<vector<Darabonba::Json>> capabilities_ {};
-      // The time when the machine was last online. The time is in ISO 8601 format (UTC) and accurate to seconds. This is an empty string if the machine has never reported status.
+      // The last time the machine was online. The time is in ISO 8601 format (UTC) and accurate to seconds. An empty string indicates that the machine has never reported.
       shared_ptr<string> lastSeenTime_ {};
       // The machine ID.
       shared_ptr<string> machineId_ {};
       // The basic information reported by the machine, such as the hostname, IP address, and operating system. This is an empty object if the machine has not reported any information.
       shared_ptr<map<string, string>> machineInfo_ {};
-      // The reason why the machine is offline. Valid values: NEVER_REPORTED (the machine has never reported status), DISCONNECTED (the connection is disconnected), and HEARTBEAT_TIMEOUT (the heartbeat timed out). This is an empty string when the machine is online.
+      // The reason why the machine is offline. Valid values: NEVER_REPORTED (never reported), DISCONNECTED (disconnected), and HEARTBEAT_TIMEOUT (heartbeat timeout). An empty string indicates that the machine is online.
       shared_ptr<string> offlineReason_ {};
       // Indicates whether the machine is currently online.
       shared_ptr<bool> online_ {};
@@ -185,7 +185,7 @@ namespace Models
   protected:
     // The list of machines bound to the environment agent. Currently, an environment agent can be bound to at most one machine.
     shared_ptr<vector<ListSatelliteMachinesResponseBody::Machines>> machines_ {};
-    // The maximum number of entries per page used for this query.
+    // The maximum number of entries returned on a single page for this query.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token for the next page. An empty string indicates that no more results are available.
     shared_ptr<string> nextToken_ {};

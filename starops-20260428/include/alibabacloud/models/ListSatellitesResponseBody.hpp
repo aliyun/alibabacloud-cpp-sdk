@@ -103,15 +103,15 @@ namespace Models
 
 
     protected:
-      // The creation time in ISO 8601 format (UTC), accurate to seconds.
+      // The creation time in ISO 8601 format (UTC), accurate to the second.
       shared_ptr<string> createTime_ {};
-      // The description of the environment agent. If not set, the value is an empty string.
+      // The description of the satellite. If no description is set, an empty string is returned.
       shared_ptr<string> description_ {};
-      // The ID of the environment agent.
+      // The satellite ID.
       shared_ptr<string> satelliteId_ {};
-      // The name of the environment agent.
+      // The satellite name.
       shared_ptr<string> satelliteName_ {};
-      // The last update time in ISO 8601 format (UTC), accurate to seconds.
+      // The last update time in ISO 8601 format (UTC), accurate to the second.
       shared_ptr<string> updateTime_ {};
     };
 
@@ -155,15 +155,15 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries per page used for this query.
+    // The maximum number of entries returned on a single page for this request.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token for the next page. An empty string indicates that no more results are available.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The list of environment agents. Bound tokens are not included.
+    // The list of satellites. Bound tokens are not included.
     shared_ptr<vector<ListSatellitesResponseBody::Satellites>> satellites_ {};
-    // The total number of environment agents.
+    // The total number of satellites.
     shared_ptr<int64_t> total_ {};
   };
 

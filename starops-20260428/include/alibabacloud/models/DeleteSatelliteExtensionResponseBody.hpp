@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The extension configuration version after deletion.
+    // The version of the extension configuration after the deletion.
     shared_ptr<int64_t> configRevision_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

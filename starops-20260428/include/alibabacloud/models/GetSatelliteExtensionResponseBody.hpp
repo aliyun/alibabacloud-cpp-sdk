@@ -122,7 +122,10 @@ namespace Models
 
 
       protected:
-        // The target mode for the tool. Valid values: auto, hil, and disabled.
+        // The target mode for the tool. Valid values:
+        // - auto: The automatic mode.
+        // - hil: The human-in-the-loop mode.
+        // - disabled: The disabled mode.
         shared_ptr<string> mode_ {};
         // The name of the tool.
         shared_ptr<string> toolName_ {};
@@ -208,11 +211,14 @@ namespace Models
 
 
         protected:
-          // The effective mode of the tool. Valid values: auto, hil, and disabled.
+          // The effective mode of the tool. Valid values:
+          // - auto: The automatic mode.
+          // - hil: The human-in-the-loop mode.
+          // - disabled: The disabled mode.
           shared_ptr<string> effectiveMode_ {};
           // The name of the tool.
           shared_ptr<string> name_ {};
-          // The tool definition, which is the JSON text of the MCP Tool object. Numbers must be preserved as-is during parsing.
+          // The tool definition, which is the JSON text of the MCP Tool object. Preserve the original numbers when parsing.
           shared_ptr<string> toolJson_ {};
         };
 
@@ -256,7 +262,12 @@ namespace Models
         protected:
           // The name of the tool.
           shared_ptr<string> name_ {};
-          // The reason why the tool is not provided. Valid values: TASK_REQUIRED, INVALID_X_MCP_HEADER, DUPLICATE_NAME, INVALID_NAME, and TOO_LARGE.
+          // The reason why the tool is not provided. Valid values:
+          // - TASK_REQUIRED: A task is required.
+          // - INVALID_X_MCP_HEADER: The X-MCP header is invalid.
+          // - DUPLICATE_NAME: The name is duplicated.
+          // - INVALID_NAME: The name is invalid.
+          // - TOO_LARGE: The tool is too large.
           shared_ptr<string> reason_ {};
         };
 
@@ -357,7 +368,9 @@ namespace Models
           shared_ptr<string> protocolVersion_ {};
           // The service information self-reported by the MCP server.
           shared_ptr<Mcp::ServerInfo> serverInfo_ {};
-          // The actual transport method used. Valid values: streamable-http and sse.
+          // The actual transport method used. Valid values:
+          // - streamable-http: Streamable HTTP.
+          // - sse: Server-Sent Events.
           shared_ptr<string> transport_ {};
         };
 
@@ -431,22 +444,27 @@ namespace Models
         shared_ptr<string> catalogAt_ {};
         // The error code. The value is an empty string if no error occurs.
         shared_ptr<string> errorCode_ {};
-        // The error message. The message is in English, up to 2 KiB in size, and credentials are replaced with ***. Callers must not parse its content. The value is an empty string if no error occurs.
+        // The error message. The message is in English, up to 2 KiB in size, and credentials are replaced with ***. Callers should not parse the content. The value is an empty string if no error occurs.
         shared_ptr<string> errorMessage_ {};
         // The connection information of the MCP server. This information is for display purposes only.
         shared_ptr<State::Mcp> mcp_ {};
         // The tools that are not provided.
         shared_ptr<vector<State::SkippedTools>> skippedTools_ {};
-        // The current stage. Valid values: CONFIG, START, INITIALIZE, and LIST_TOOLS. If status is STARTING, this field indicates the current stage. If status is ERROR, this field indicates the failed stage. In other states, the value is an empty string.
+        // The current stage. Valid values:
+        // - CONFIG: The configuration stage.
+        // - START: The start stage.
+        // - INITIALIZE: The initialization stage.
+        // - LIST_TOOLS: The tool listing stage.
+        // When the status is STARTING, this field indicates the current stage. When the status is ERROR, this field indicates the stage where the failure occurred. In other states, the value is an empty string.
         shared_ptr<string> stage_ {};
         // The runtime status. Valid values:
-        // - STARTING: Connecting.
-        // - READY: Ready.
+        // - STARTING: The extension is connecting.
+        // - READY: The extension is ready.
         // - ERROR: An error occurred.
-        // - DISABLED: Disabled.
+        // - DISABLED: The extension is disabled.
         // - UNSUPPORTED_TYPE: The machine does not support the extension type.
         shared_ptr<string> status_ {};
-        // The tool catalog last successfully read. If status is not READY, the catalog may be outdated. Refer to catalogAt for the actual time.
+        // The tool catalog that was last successfully read. The catalog may be outdated if the status is not READY. Refer to the catalogAt field for the exact time.
         shared_ptr<vector<State::Tools>> tools_ {};
       };
 
@@ -515,7 +533,9 @@ namespace Models
         protected:
           // The authentication information. The saved credentials are returned as-is.
           shared_ptr<map<string, string>> keyInfo_ {};
-          // The authentication method. Valid values: bearer and basic.
+          // The authentication method. Valid values:
+          // - bearer: Bearer authentication.
+          // - basic: Basic authentication.
           shared_ptr<string> type_ {};
         };
 
@@ -549,7 +569,7 @@ namespace Models
       protected:
         // The authentication configuration for accessing the MCP server.
         shared_ptr<Mcp::Auth> auth_ {};
-        // The additional request headers added when connecting to the MCP server. The key is the request header name.
+        // The additional request headers used when connecting to the MCP server. The key is the request header name.
         shared_ptr<map<string, string>> headers_ {};
         // The URL of the MCP server.
         shared_ptr<string> url_ {};
@@ -644,7 +664,10 @@ namespace Models
     protected:
       // The creation time. The time is in ISO 8601 format (UTC) and accurate to seconds.
       shared_ptr<string> createTime_ {};
-      // The mode used for tools not listed in toolPolicies. Valid values: auto, hil, and disabled.
+      // The mode used for tools not listed in toolPolicies. Valid values:
+      // - auto: The automatic mode.
+      // - hil: The human-in-the-loop mode.
+      // - disabled: The disabled mode.
       shared_ptr<string> defaultToolMode_ {};
       // The description of the extension. The value is an empty string if it is not set.
       shared_ptr<string> description_ {};
@@ -656,11 +679,11 @@ namespace Models
       shared_ptr<string> extensionName_ {};
       // The connection configuration of the MCP server, including the saved authentication credentials.
       shared_ptr<Extension::Mcp> mcp_ {};
-      // The runtime status of the extension. This status is asynchronously reported by the machine and may lag behind the current configuration. To determine whether the current configuration is applied, check appliedConfigRevision. The value is an empty object if the machine has not reported the extension.
+      // The runtime status of the extension. This status is asynchronously reported by the machine and may lag behind the current configuration. To determine whether the current configuration is applied, check the appliedConfigRevision field. The value is an empty object if the machine has not reported the extension.
       shared_ptr<Extension::State> state_ {};
       // The mode settings for individual tools.
       shared_ptr<vector<Extension::ToolPolicies>> toolPolicies_ {};
-      // The type of the extension. The current valid value is mcp.
+      // The type of the extension. The current value is mcp.
       shared_ptr<string> type_ {};
       // The last update time. The time is in ISO 8601 format (UTC) and accurate to seconds.
       shared_ptr<string> updateTime_ {};
@@ -728,23 +751,27 @@ namespace Models
 
 
   protected:
-    // The applied configuration version last reported by the machine. The value is 0 if no report has been submitted.
+    // The applied configuration version last reported by the machine. The value is 0 if no report is received.
     shared_ptr<int64_t> appliedConfigRevision_ {};
-    // The current extension configuration version of the Satellite. The version increments when any extension is created, updated, deleted, or rechecked.
+    // The current extension configuration version of the environment agent. The version increases when any extension is created, updated, deleted, or rechecked.
     shared_ptr<int64_t> configRevision_ {};
     // The configuration and runtime status of the extension.
     shared_ptr<GetSatelliteExtensionResponseBody::Extension> extension_ {};
     // The ID of the currently bound machine. The value is an empty string if no machine is bound.
     shared_ptr<string> machineId_ {};
-    // Indicates whether the currently bound machine is online. Valid values: ONLINE, OFFLINE, and UNKNOWN. The value is UNKNOWN if no machine is bound or the online status is temporarily unavailable. The machine may be offline even if syncStatus is SYNCED. Refer to this field as well.
+    // Indicates whether the currently bound machine is online. Valid values:
+    // - ONLINE: The machine is online.
+    // - OFFLINE: The machine is offline.
+    // - UNKNOWN: The status is unknown.
+    // The value is UNKNOWN if no machine is bound or the online status is temporarily unavailable. A machine may be offline even when the syncStatus is SYNCED, so you should also check this field.
     shared_ptr<string> machinePresence_ {};
-    // The time when the machine last reported the extension status. The time is in ISO 8601 format (UTC) and accurate to seconds. The value is an empty string if no report has been submitted.
+    // The time when the machine last reported the extension status. The time is in ISO 8601 format (UTC) and accurate to seconds. The value is an empty string if no report is received.
     shared_ptr<string> reportedAt_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The configuration synchronization status. Valid values:
     // - SYNCED: The machine has applied the current configuration.
-    // - PENDING: Waiting for the machine to apply the configuration.
+    // - PENDING: The configuration is waiting to be applied by the machine.
     // - OFFLINE: The machine is offline.
     // - NO_MACHINE: No machine is bound.
     shared_ptr<string> syncStatus_ {};

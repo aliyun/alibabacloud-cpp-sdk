@@ -86,7 +86,7 @@ namespace Models
     protected:
       // The name of the tool.
       shared_ptr<string> name_ {};
-      // The tool definition in the JSON text format of the MCP Tool object. Original numbers must be preserved during parsing.
+      // The tool definition, which is the JSON text of the MCP Tool object. The original numbers must be preserved during parsing.
       shared_ptr<string> toolJson_ {};
     };
 
@@ -130,7 +130,7 @@ namespace Models
     protected:
       // The name of the tool.
       shared_ptr<string> name_ {};
-      // The reason why the tool is not provided. Valid values: TASK_REQUIRED, INVALID_X_MCP_HEADER, DUPLICATE_NAME, INVALID_NAME, TOO_LARGE.
+      // The reason why the tool is not provided: TASK_REQUIRED, INVALID_X_MCP_HEADER, DUPLICATE_NAME, INVALID_NAME, or TOO_LARGE.
       shared_ptr<string> reason_ {};
     };
 
@@ -227,11 +227,11 @@ namespace Models
 
 
     protected:
-      // The MCP protocol version actually used.
+      // The actual MCP protocol version used.
       shared_ptr<string> protocolVersion_ {};
-      // The service information self-reported by the MCP server.
+      // The service information reported by the MCP server.
       shared_ptr<Mcp::ServerInfo> serverInfo_ {};
-      // The transport method actually used. Valid values: streamable-http, sse.
+      // The actual transport method used: streamable-http or sse.
       shared_ptr<string> transport_ {};
     };
 
@@ -308,9 +308,9 @@ namespace Models
 
 
   protected:
-    // The error code. Examples: STARTUP_TIMEOUT (retrieval timed out), FETCH_BUSY (too many ongoing retrievals on the machine). If the retrieval is successful, an empty string is returned.
+    // The error code, such as STARTUP_TIMEOUT (retrieval timed out) or FETCH_BUSY (too many ongoing retrievals on the machine). This field is an empty string if the retrieval succeeds.
     shared_ptr<string> errorCode_ {};
-    // The error message. It is an English technical message of up to 2 KiB in size, in which credentials are replaced with ***. Callers must not parse its content. If the retrieval is successful, an empty string is returned.
+    // The error message. It is an English technical message of up to 2 KiB, where credentials are replaced with ***. Callers must not parse its content. This field is an empty string if the retrieval succeeds.
     shared_ptr<string> errorMessage_ {};
     // The ID of the machine that performs the retrieval.
     shared_ptr<string> machineId_ {};
@@ -320,11 +320,11 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The tools that are not provided.
     shared_ptr<vector<FetchSatelliteExtensionToolsResponseBody::SkippedTools>> skippedTools_ {};
-    // The stage where the failure occurred. Valid values: CONFIG, START, INITIALIZE, LIST_TOOLS. If the retrieval is successful, an empty string is returned.
+    // The stage of the failure: CONFIG, START, INITIALIZE, or LIST_TOOLS. This field is an empty string if the retrieval succeeds.
     shared_ptr<string> stage_ {};
-    // The retrieval result. Valid values: READY (retrieval succeeded), ERROR (retrieval failed), UNSUPPORTED_TYPE (the machine does not support the extension type). Failures on the MCP server side, such as connection or authentication failures, are returned in this field while the HTTP status code remains 200.
+    // The retrieval result: READY (retrieval succeeded), ERROR (retrieval failed), or UNSUPPORTED_TYPE (the machine does not support the extension type). Failures on the MCP server side (such as connection failures or authentication failures) are returned in this field, and the HTTP status code is still 200.
     shared_ptr<string> status_ {};
-    // The retrieved tool catalog. If the retrieval fails, an empty array is returned.
+    // The retrieved tool catalog. An empty array is returned if the retrieval fails.
     shared_ptr<vector<FetchSatelliteExtensionToolsResponseBody::Tools>> tools_ {};
   };
 

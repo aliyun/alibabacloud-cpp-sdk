@@ -459,9 +459,94 @@ CreateMcpServiceResponse Client::createMcpService(const string &name, const Crea
 }
 
 /**
+ * @summary Creates a mission and its scheduling and notification configurations.
+ *
+ * @description Creates a mission under a specified digital employee. You can configure cron-based or event-triggered blueprint scheduling, runtime parameters, and notification channels.
+ *
+ * @param request CreateMissionRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateMissionResponse
+ */
+CreateMissionResponse Client::createMissionWithOptions(const CreateMissionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasBlueprint()) {
+    body["blueprint"] = request.getBlueprint();
+  }
+
+  if (!!request.hasConfiguration()) {
+    body["configuration"] = request.getConfiguration();
+  }
+
+  if (!!request.hasDescription()) {
+    body["description"] = request.getDescription();
+  }
+
+  if (!!request.hasDigitalEmployeeName()) {
+    body["digitalEmployeeName"] = request.getDigitalEmployeeName();
+  }
+
+  if (!!request.hasDisplayName()) {
+    body["displayName"] = request.getDisplayName();
+  }
+
+  if (!!request.hasEnabled()) {
+    body["enabled"] = request.getEnabled();
+  }
+
+  if (!!request.hasName()) {
+    body["name"] = request.getName();
+  }
+
+  if (!!request.hasNotification()) {
+    body["notification"] = request.getNotification();
+  }
+
+  if (!!request.hasNotificationPolicy()) {
+    body["notificationPolicy"] = request.getNotificationPolicy();
+  }
+
+  if (!!request.hasVariables()) {
+    body["variables"] = request.getVariables();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateMission"},
+    {"version" , "2026-04-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/mission")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateMissionResponse>();
+}
+
+/**
+ * @summary Creates a mission and its scheduling and notification configurations.
+ *
+ * @description Creates a mission under a specified digital employee. You can configure cron-based or event-triggered blueprint scheduling, runtime parameters, and notification channels.
+ *
+ * @param request CreateMissionRequest
+ * @return CreateMissionResponse
+ */
+CreateMissionResponse Client::createMission(const CreateMissionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return createMissionWithOptions(request, headers, runtime);
+}
+
+/**
  * @summary Creates an environment agent.
  *
- * @description Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.
+ * @description Creates an environment agent (Satellite) under a specified digital worker and returns a token used to bind a machine.
  *
  * @param request CreateSatelliteRequest
  * @param headers map
@@ -500,7 +585,7 @@ CreateSatelliteResponse Client::createSatelliteWithOptions(const string &name, c
 /**
  * @summary Creates an environment agent.
  *
- * @description Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.
+ * @description Creates an environment agent (Satellite) under a specified digital worker and returns a token used to bind a machine.
  *
  * @param request CreateSatelliteRequest
  * @return CreateSatelliteResponse
@@ -859,9 +944,52 @@ DeleteMcpServiceResponse Client::deleteMcpService(const string &name, const stri
 }
 
 /**
+ * @summary Deletes a mission.
+ *
+ * @description Deletes a specified mission and its associated scheduling configurations.
+ *
+ * @param request DeleteMissionRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteMissionResponse
+ */
+DeleteMissionResponse Client::deleteMissionWithOptions(const string &name, const DeleteMissionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteMission"},
+    {"version" , "2026-04-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/mission/" , Darabonba::Encode::Encoder::percentEncode(name))},
+    {"method" , "DELETE"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteMissionResponse>();
+}
+
+/**
+ * @summary Deletes a mission.
+ *
+ * @description Deletes a specified mission and its associated scheduling configurations.
+ *
+ * @param request DeleteMissionRequest
+ * @return DeleteMissionResponse
+ */
+DeleteMissionResponse Client::deleteMission(const string &name, const DeleteMissionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return deleteMissionWithOptions(name, request, headers, runtime);
+}
+
+/**
  * @summary Deletes an environment agent.
  *
- * @description Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.
+ * @description Deletes an environment agent under a specified digital employee, dissociates the bound machines, and clears the associated extension configurations.
  *
  * @param request DeleteSatelliteRequest
  * @param headers map
@@ -890,7 +1018,7 @@ DeleteSatelliteResponse Client::deleteSatelliteWithOptions(const string &name, c
 /**
  * @summary Deletes an environment agent.
  *
- * @description Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.
+ * @description Deletes an environment agent under a specified digital employee, dissociates the bound machines, and clears the associated extension configurations.
  *
  * @param request DeleteSatelliteRequest
  * @return DeleteSatelliteResponse
@@ -1041,9 +1169,9 @@ FetchRemoteMcpToolsResponse Client::fetchRemoteMcpTools(const FetchRemoteMcpTool
 }
 
 /**
- * @summary Retrieves the tool catalog of an environment agent extension by using the connection configuration.
+ * @summary Retrieves the tool catalog of the environment agent extension by using the connection configuration.
  *
- * @description Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.
+ * @description Temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters before saving the configuration.
  *
  * @param request FetchSatelliteExtensionToolsRequest
  * @param headers map
@@ -1080,9 +1208,9 @@ FetchSatelliteExtensionToolsResponse Client::fetchSatelliteExtensionToolsWithOpt
 }
 
 /**
- * @summary Retrieves the tool catalog of an environment agent extension by using the connection configuration.
+ * @summary Retrieves the tool catalog of the environment agent extension by using the connection configuration.
  *
- * @description Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.
+ * @description Temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters before saving the configuration.
  *
  * @param request FetchSatelliteExtensionToolsRequest
  * @return FetchSatelliteExtensionToolsResponse
@@ -1440,6 +1568,49 @@ GetMcpServiceResponse Client::getMcpService(const string &name, const string &mc
 }
 
 /**
+ * @summary Queries the complete configuration information of a specified mission.
+ *
+ * @description Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
+ *
+ * @param request GetMissionRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetMissionResponse
+ */
+GetMissionResponse Client::getMissionWithOptions(const string &name, const GetMissionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetMission"},
+    {"version" , "2026-04-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/mission/" , Darabonba::Encode::Encoder::percentEncode(name))},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetMissionResponse>();
+}
+
+/**
+ * @summary Queries the complete configuration information of a specified mission.
+ *
+ * @description Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
+ *
+ * @param request GetMissionRequest
+ * @return GetMissionResponse
+ */
+GetMissionResponse Client::getMission(const string &name, const GetMissionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getMissionWithOptions(name, request, headers, runtime);
+}
+
+/**
  * @summary Queries the details of a specified environment agent.
  *
  * @description Queries the configuration information and binding token of an environment agent under a specified digital worker.
@@ -1483,9 +1654,9 @@ GetSatelliteResponse Client::getSatellite(const string &name, const string &sate
 }
 
 /**
- * @summary Retrieves the details of a Satellite extension.
+ * @summary Retrieves the details of an environment agent extension.
  *
- * @description Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.
+ * @description Queries the configuration information, synchronization status, and runtime reported tool catalog of a specified environment agent extension.
  *
  * @param request GetSatelliteExtensionRequest
  * @param headers map
@@ -1512,9 +1683,9 @@ GetSatelliteExtensionResponse Client::getSatelliteExtensionWithOptions(const str
 }
 
 /**
- * @summary Retrieves the details of a Satellite extension.
+ * @summary Retrieves the details of an environment agent extension.
  *
- * @description Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.
+ * @description Queries the configuration information, synchronization status, and runtime reported tool catalog of a specified environment agent extension.
  *
  * @param request GetSatelliteExtensionRequest
  * @return GetSatelliteExtensionResponse
@@ -1569,9 +1740,9 @@ GetThreadResponse Client::getThread(const string &name, const string &threadId, 
 }
 
 /**
- * @summary Get session data
+ * @summary Retrieves session data.
  *
- * @description Gets session data.
+ * @description Retrieves session data.
  *
  * @param request GetThreadDataRequest
  * @param headers map
@@ -1608,9 +1779,9 @@ GetThreadDataResponse Client::getThreadDataWithOptions(const string &name, const
 }
 
 /**
- * @summary Get session data
+ * @summary Retrieves session data.
  *
- * @description Gets session data.
+ * @description Retrieves session data.
  *
  * @param request GetThreadDataRequest
  * @return GetThreadDataResponse
@@ -1915,6 +2086,63 @@ ListMcpServicesResponse Client::listMcpServices(const string &name, const ListMc
 }
 
 /**
+ * @summary Lists missions.
+ *
+ * @description Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.
+ *
+ * @param request ListMissionsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListMissionsResponse
+ */
+ListMissionsResponse Client::listMissionsWithOptions(const ListMissionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDigitalEmployeeName()) {
+    query["digitalEmployeeName"] = request.getDigitalEmployeeName();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["maxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["nextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListMissions"},
+    {"version" , "2026-04-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/missions")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListMissionsResponse>();
+}
+
+/**
+ * @summary Lists missions.
+ *
+ * @description Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.
+ *
+ * @param request ListMissionsRequest
+ * @return ListMissionsResponse
+ */
+ListMissionsResponse Client::listMissions(const ListMissionsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listMissionsWithOptions(request, headers, runtime);
+}
+
+/**
  * @summary Lists all extensions under the environment agent.
  *
  * @description Queries the configurations, synchronization progress, and running statuses of all extensions under a specified environment agent.
@@ -1960,7 +2188,7 @@ ListSatelliteExtensionsResponse Client::listSatelliteExtensions(const string &na
 /**
  * @summary Lists the machines bound to an environment agent.
  *
- * @description Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.
+ * @description Queries the information, capabilities, and online status of the machines bound to a specified environment agent.
  *
  * @param request ListSatelliteMachinesRequest
  * @param headers map
@@ -1999,7 +2227,7 @@ ListSatelliteMachinesResponse Client::listSatelliteMachinesWithOptions(const str
 /**
  * @summary Lists the machines bound to an environment agent.
  *
- * @description Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.
+ * @description Queries the information, capabilities, and online status of the machines bound to a specified environment agent.
  *
  * @param request ListSatelliteMachinesRequest
  * @return ListSatelliteMachinesResponse
@@ -2011,9 +2239,9 @@ ListSatelliteMachinesResponse Client::listSatelliteMachines(const string &name, 
 }
 
 /**
- * @summary Lists the environment agents of a digital worker.
+ * @summary Lists the satellites of a digital employee.
  *
- * @description Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.
+ * @description Performs a paged query to list the satellites for a specified digital employee. The list response does not return bound tokens.
  *
  * @param request ListSatellitesRequest
  * @param headers map
@@ -2050,9 +2278,9 @@ ListSatellitesResponse Client::listSatellitesWithOptions(const string &name, con
 }
 
 /**
- * @summary Lists the environment agents of a digital worker.
+ * @summary Lists the satellites of a digital employee.
  *
- * @description Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.
+ * @description Performs a paged query to list the satellites for a specified digital employee. The list response does not return bound tokens.
  *
  * @param request ListSatellitesRequest
  * @return ListSatellitesResponse
@@ -2182,9 +2410,52 @@ RecheckSatelliteExtensionResponse Client::recheckSatelliteExtension(const string
 }
 
 /**
- * @summary Dissociates a machine from an environment proxy.
+ * @summary Runs a Mission blueprint.
  *
- * @description Dissociates the specified machine from the environment proxy.
+ * @description Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.
+ *
+ * @param request RunMissionTaskRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return RunMissionTaskResponse
+ */
+RunMissionTaskResponse Client::runMissionTaskWithOptions(const string &name, const string &blueprintId, const RunMissionTaskRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "RunMissionTask"},
+    {"version" , "2026-04-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/mission/" , Darabonba::Encode::Encoder::percentEncode(name) , "/blueprint/" , Darabonba::Encode::Encoder::percentEncode(blueprintId) , "/run")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<RunMissionTaskResponse>();
+}
+
+/**
+ * @summary Runs a Mission blueprint.
+ *
+ * @description Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.
+ *
+ * @param request RunMissionTaskRequest
+ * @return RunMissionTaskResponse
+ */
+RunMissionTaskResponse Client::runMissionTask(const string &name, const string &blueprintId, const RunMissionTaskRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return runMissionTaskWithOptions(name, blueprintId, request, headers, runtime);
+}
+
+/**
+ * @summary Dissociates a machine from an environment agent.
+ *
+ * @description Dissociates a specified machine from an environment agent.
  *
  * @param request UnbindSatelliteMachineRequest
  * @param headers map
@@ -2211,9 +2482,9 @@ UnbindSatelliteMachineResponse Client::unbindSatelliteMachineWithOptions(const s
 }
 
 /**
- * @summary Dissociates a machine from an environment proxy.
+ * @summary Dissociates a machine from an environment agent.
  *
- * @description Dissociates the specified machine from the environment proxy.
+ * @description Dissociates a specified machine from an environment agent.
  *
  * @param request UnbindSatelliteMachineRequest
  * @return UnbindSatelliteMachineResponse
@@ -2481,9 +2752,90 @@ UpdateMcpServiceResponse Client::updateMcpService(const string &name, const stri
 }
 
 /**
+ * @summary Updates the configuration of a specified mission.
+ *
+ * @description Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.
+ *
+ * @param request UpdateMissionRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateMissionResponse
+ */
+UpdateMissionResponse Client::updateMissionWithOptions(const string &name, const UpdateMissionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasBlueprint()) {
+    body["blueprint"] = request.getBlueprint();
+  }
+
+  if (!!request.hasConfiguration()) {
+    body["configuration"] = request.getConfiguration();
+  }
+
+  if (!!request.hasDescription()) {
+    body["description"] = request.getDescription();
+  }
+
+  if (!!request.hasDigitalEmployeeName()) {
+    body["digitalEmployeeName"] = request.getDigitalEmployeeName();
+  }
+
+  if (!!request.hasDisplayName()) {
+    body["displayName"] = request.getDisplayName();
+  }
+
+  if (!!request.hasEnabled()) {
+    body["enabled"] = request.getEnabled();
+  }
+
+  if (!!request.hasNotification()) {
+    body["notification"] = request.getNotification();
+  }
+
+  if (!!request.hasNotificationPolicy()) {
+    body["notificationPolicy"] = request.getNotificationPolicy();
+  }
+
+  if (!!request.hasVariables()) {
+    body["variables"] = request.getVariables();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateMission"},
+    {"version" , "2026-04-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/mission/" , Darabonba::Encode::Encoder::percentEncode(name))},
+    {"method" , "PUT"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateMissionResponse>();
+}
+
+/**
+ * @summary Updates the configuration of a specified mission.
+ *
+ * @description Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.
+ *
+ * @param request UpdateMissionRequest
+ * @return UpdateMissionResponse
+ */
+UpdateMissionResponse Client::updateMission(const string &name, const UpdateMissionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return updateMissionWithOptions(name, request, headers, runtime);
+}
+
+/**
  * @summary Updates the name and description of an environment agent.
  *
- * @description Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.
+ * @description Modifies the name or description of a specified environment agent. Fields that are not specified remain unchanged.
  *
  * @param request UpdateSatelliteRequest
  * @param headers map
@@ -2522,7 +2874,7 @@ UpdateSatelliteResponse Client::updateSatelliteWithOptions(const string &name, c
 /**
  * @summary Updates the name and description of an environment agent.
  *
- * @description Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.
+ * @description Modifies the name or description of a specified environment agent. Fields that are not specified remain unchanged.
  *
  * @param request UpdateSatelliteRequest
  * @return UpdateSatelliteResponse
@@ -2534,9 +2886,9 @@ UpdateSatelliteResponse Client::updateSatellite(const string &name, const string
 }
 
 /**
- * @summary Fully updates the configuration of an environment agent extension.
+ * @summary Updates the entire configuration of a satellite extension.
  *
- * @description Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.
+ * @description Replaces the entire configuration and tool policies of a specified satellite extension. Optional fields that are not provided are restored to their default values.
  *
  * @param request UpdateSatelliteExtensionRequest
  * @param headers map
@@ -2597,9 +2949,9 @@ UpdateSatelliteExtensionResponse Client::updateSatelliteExtensionWithOptions(con
 }
 
 /**
- * @summary Fully updates the configuration of an environment agent extension.
+ * @summary Updates the entire configuration of a satellite extension.
  *
- * @description Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.
+ * @description Replaces the entire configuration and tool policies of a specified satellite extension. Optional fields that are not provided are restored to their default values.
  *
  * @param request UpdateSatelliteExtensionRequest
  * @return UpdateSatelliteExtensionResponse

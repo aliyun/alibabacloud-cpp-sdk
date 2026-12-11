@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries to return per page. Valid values: 1 to 500. Default value: 20.
+    // The maximum number of entries to return on a single page. Valid values: 1 to 500. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Leave this parameter empty for the first request. To query the next page, specify the nextToken value returned in the previous response.
+    // The pagination token. Leave this parameter empty for the first request. To retrieve the next page, specify the nextToken value returned in the previous response.
     shared_ptr<string> nextToken_ {};
   };
 

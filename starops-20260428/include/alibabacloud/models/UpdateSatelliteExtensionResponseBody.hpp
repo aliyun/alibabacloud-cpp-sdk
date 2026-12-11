@@ -110,7 +110,7 @@ namespace Models
 
 
       protected:
-        // The target mode of the tool. Valid values: auto, hil, or disabled.
+        // The target mode of the tool. Valid values: auto, hil, and disabled.
         shared_ptr<string> mode_ {};
         // The name of the tool.
         shared_ptr<string> toolName_ {};
@@ -181,7 +181,7 @@ namespace Models
         protected:
           // The authentication information. The saved credentials are returned as-is.
           shared_ptr<map<string, string>> keyInfo_ {};
-          // The authentication method: bearer or basic.
+          // The authentication method. Valid values: bearer and basic.
           shared_ptr<string> type_ {};
         };
 
@@ -215,7 +215,7 @@ namespace Models
       protected:
         // The authentication configuration for accessing the MCP server.
         shared_ptr<Mcp::Auth> auth_ {};
-        // The additional request headers added when connecting to the MCP server. The key is the header name.
+        // The additional request headers used when connecting to the MCP server. The key is the header name.
         shared_ptr<map<string, string>> headers_ {};
         // The URL of the MCP server.
         shared_ptr<string> url_ {};
@@ -299,13 +299,13 @@ namespace Models
 
 
     protected:
-      // The creation time in ISO 8601 format (UTC), accurate to seconds.
+      // The creation time. The time is in ISO 8601 format (UTC) and accurate to seconds.
       shared_ptr<string> createTime_ {};
-      // The mode used for tools not listed in toolPolicies. Valid values: auto, hil, or disabled.
+      // The mode used for tools that are not listed in toolPolicies. Valid values: auto, hil, and disabled.
       shared_ptr<string> defaultToolMode_ {};
-      // The description of the extension. If not set, it is an empty string.
+      // The description of the extension. If not set, the value is an empty string.
       shared_ptr<string> description_ {};
-      // The display name. If not set, it is an empty string.
+      // The display name. If not set, the value is an empty string.
       shared_ptr<string> displayName_ {};
       // Indicates whether the extension is enabled.
       shared_ptr<bool> enabled_ {};
@@ -317,7 +317,7 @@ namespace Models
       shared_ptr<vector<Extension::ToolPolicies>> toolPolicies_ {};
       // The type of the extension. Currently, the value is mcp.
       shared_ptr<string> type_ {};
-      // The last update time in ISO 8601 format (UTC), accurate to seconds.
+      // The last update time. The time is in ISO 8601 format (UTC) and accurate to seconds.
       shared_ptr<string> updateTime_ {};
     };
 
@@ -347,7 +347,7 @@ namespace Models
 
 
   protected:
-    // The updated version of the extension configuration. You can compare it with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied this configuration.
+    // The version of the updated extension configuration. You can compare this version with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied the configuration.
     shared_ptr<int64_t> configRevision_ {};
     // The updated extension configuration, excluding the running status.
     shared_ptr<UpdateSatelliteExtensionResponseBody::Extension> extension_ {};

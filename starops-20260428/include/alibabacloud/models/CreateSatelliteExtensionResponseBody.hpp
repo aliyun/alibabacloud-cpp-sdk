@@ -181,7 +181,7 @@ namespace Models
         protected:
           // The authentication information. The saved credentials are returned as-is.
           shared_ptr<map<string, string>> keyInfo_ {};
-          // The authentication method. Valid values: bearer and basic.
+          // The authentication method: bearer or basic.
           shared_ptr<string> type_ {};
         };
 
@@ -315,7 +315,7 @@ namespace Models
       shared_ptr<Extension::Mcp> mcp_ {};
       // The mode settings for an individual tool.
       shared_ptr<vector<Extension::ToolPolicies>> toolPolicies_ {};
-      // The type of the extension. The current value is mcp.
+      // The type of the extension. Currently, the value is mcp.
       shared_ptr<string> type_ {};
       // The last update time in ISO 8601 format (UTC), accurate to seconds.
       shared_ptr<string> updateTime_ {};
@@ -347,7 +347,7 @@ namespace Models
 
 
   protected:
-    // The version of the extension configuration after creation. You can compare this version with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied the configuration.
+    // The version of the extension configuration after creation. You can compare it with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied this configuration.
     shared_ptr<int64_t> configRevision_ {};
     // The extension configuration after creation, excluding the running status.
     shared_ptr<CreateSatelliteExtensionResponseBody::Extension> extension_ {};

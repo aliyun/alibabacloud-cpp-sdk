@@ -105,17 +105,17 @@ namespace Models
 
 
     protected:
-      // The creation time in ISO 8601 format (UTC), accurate to the second.
+      // The creation time in ISO 8601 format (UTC), accurate to seconds.
       shared_ptr<string> createTime_ {};
-      // The description of the environment agent. If not set, this value is an empty string.
+      // The description of the environment agent. If not set, the value is an empty string.
       shared_ptr<string> description_ {};
       // The ID of the environment agent (Satellite).
       shared_ptr<string> satelliteId_ {};
       // The name of the environment agent.
       shared_ptr<string> satelliteName_ {};
-      // The binding token, in the format of st- followed by 32 lowercase hexadecimal characters. It is used to bind a machine to the environment agent. Keep this token secure because anyone with the token can bind a machine to this environment agent. After a machine is unbound, you can use the same token to bind a different machine.
+      // The binding token, in the format of st- followed by 32 lowercase hexadecimal characters. It is used to bind the environment agent to a machine. Anyone holding this token can bind a machine to this environment agent, so keep it secure. After a machine is unbound, you can use the same token to bind another machine.
       shared_ptr<string> token_ {};
-      // The last update time in ISO 8601 format (UTC), accurate to the second.
+      // The last update time in ISO 8601 format (UTC), accurate to seconds.
       shared_ptr<string> updateTime_ {};
     };
 
@@ -140,7 +140,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The newly created environment agent, which includes the binding token.
+    // The newly created environment agent, including the binding token.
     shared_ptr<CreateSatelliteResponseBody::Satellite> satellite_ {};
   };
 

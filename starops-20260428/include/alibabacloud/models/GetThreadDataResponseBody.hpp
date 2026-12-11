@@ -212,31 +212,31 @@ namespace Models
 
 
       protected:
-        // A list of called agents.
+        // The list of invoked agents.
         shared_ptr<vector<Darabonba::Json>> agents_ {};
-        // A list of generated artifacts.
+        // The artifact output information.
         shared_ptr<vector<Darabonba::Json>> artifacts_ {};
         // The current call ID.
         shared_ptr<string> callId_ {};
-        // The contents of the message.
+        // The content information.
         shared_ptr<vector<Darabonba::Json>> contents_ {};
         // The message details.
         shared_ptr<string> detail_ {};
-        // A list of events.
+        // The list of events.
         shared_ptr<vector<Darabonba::Json>> events_ {};
-        // The parent call ID.
+        // The call ID of the parent level.
         shared_ptr<string> parentCallId_ {};
-        // The role that initiates the message.
+        // The role that initiated the message.
         shared_ptr<string> role_ {};
         // The sequence number of the message.
         shared_ptr<int32_t> seq_ {};
-        // The message creation time in nanoseconds since the Unix epoch.
+        // The timestamp in nanoseconds.
         shared_ptr<string> timestamp_ {};
-        // A list of tools used to generate the message.
+        // The list of tools used.
         shared_ptr<vector<Darabonba::Json>> tools_ {};
-        // The message type.
+        // The specific type of the message.
         shared_ptr<string> type_ {};
-        // The message data version.
+        // The version number of the message data.
         shared_ptr<string> version_ {};
       };
 
@@ -266,11 +266,11 @@ namespace Models
 
 
     protected:
-      // A list of messages in the thread.
+      // The list of messages in the session.
       shared_ptr<vector<Data::Messages>> messages_ {};
-      // The ID of the original request that generated this message.
+      // The first request ID in the root data of the current message request.
       shared_ptr<string> requestId_ {};
-      // The unique ID that identifies the entire trace of a request.
+      // The first trace ID in the root data of the current message request.
       shared_ptr<string> traceId_ {};
     };
 
@@ -323,15 +323,15 @@ namespace Models
   protected:
     // The message data.
     shared_ptr<vector<GetThreadDataResponseBody::Data>> data_ {};
-    // The name of the current digital employee.
+    // The current digital employee information.
     shared_ptr<string> digitalEmployeeName_ {};
-    // The maximum number of results to return.
+    // The maximum number of results.
     shared_ptr<int64_t> maxResults_ {};
-    // The token to retrieve the next page of results. If this parameter is not returned, there are no more results.
+    // The pagination token for the next page.
     shared_ptr<string> nextToken_ {};
-    // The unique ID for this GetThreadData API request.
+    // The current request ID.
     shared_ptr<string> requestId_ {};
-    // The unique ID of the thread.
+    // The current session ID.
     shared_ptr<string> threadId_ {};
   };
 
