@@ -79,15 +79,15 @@ namespace Models
 
 
   protected:
-    // The basic information about the training gyms on the current page. Deep-level fields such as params and result in config, assets, and actions are omitted.
+    // The basic information about the gyms on the current page. Deep-level fields such as params and result in config, assets, and actions are omitted.
     shared_ptr<vector<Gym>> gyms_ {};
-    // The maximum number of items per page used in the current query.
+    // The maximum number of items per page used in this query.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next page. A valid value is returned only when more matching results exist.
+    // The token for the next page. A valid value is returned only when more matching results exist.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of training gyms that meet all filter conditions.
+    // The total number of gyms that meet all filter conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

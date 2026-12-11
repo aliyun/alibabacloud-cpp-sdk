@@ -75,7 +75,7 @@ namespace Models
     shared_ptr<Gym> gym_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The trigger ID for the action. You can use this ID to query the execution results in the gym.actions list of the GetGym response.
+    // The trigger ID of the current action. You can use this ID to query the execution result in the gym.actions list of the GetGym response.
     shared_ptr<string> triggerId_ {};
   };
 

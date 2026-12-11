@@ -121,6 +121,9 @@
 #include <alibabacloud/models/DeletePipelineRequest.hpp>
 #include <alibabacloud/models/DeletePipelineResponseBody.hpp>
 #include <alibabacloud/models/DeletePipelineResponse.hpp>
+#include <alibabacloud/models/DeletePipelineDraftRequest.hpp>
+#include <alibabacloud/models/DeletePipelineDraftResponseBody.hpp>
+#include <alibabacloud/models/DeletePipelineDraftResponse.hpp>
 #include <alibabacloud/models/DescribeRegionsRequest.hpp>
 #include <alibabacloud/models/DescribeRegionsResponseBody.hpp>
 #include <alibabacloud/models/DescribeRegionsResponse.hpp>
@@ -172,6 +175,9 @@
 #include <alibabacloud/models/GetPipelineRequest.hpp>
 #include <alibabacloud/models/GetPipelineResponseBody.hpp>
 #include <alibabacloud/models/GetPipelineResponse.hpp>
+#include <alibabacloud/models/GetPipelineDraftRequest.hpp>
+#include <alibabacloud/models/GetPipelineDraftResponseBody.hpp>
+#include <alibabacloud/models/GetPipelineDraftResponse.hpp>
 #include <alibabacloud/models/GetPipelineRunRequest.hpp>
 #include <alibabacloud/models/GetPipelineRunResponseBody.hpp>
 #include <alibabacloud/models/GetPipelineRunResponse.hpp>
@@ -225,6 +231,9 @@
 #include <alibabacloud/models/ListOptimizeTasksRequest.hpp>
 #include <alibabacloud/models/ListOptimizeTasksResponseBody.hpp>
 #include <alibabacloud/models/ListOptimizeTasksResponse.hpp>
+#include <alibabacloud/models/ListPipelineDraftsRequest.hpp>
+#include <alibabacloud/models/ListPipelineDraftsResponseBody.hpp>
+#include <alibabacloud/models/ListPipelineDraftsResponse.hpp>
 #include <alibabacloud/models/ListPipelineRunsRequest.hpp>
 #include <alibabacloud/models/ListPipelineRunsResponseBody.hpp>
 #include <alibabacloud/models/ListPipelineRunsResponse.hpp>
@@ -241,6 +250,9 @@
 #include <alibabacloud/models/PreviewPipelineRequest.hpp>
 #include <alibabacloud/models/PreviewPipelineResponseBody.hpp>
 #include <alibabacloud/models/PreviewPipelineResponse.hpp>
+#include <alibabacloud/models/PutPipelineDraftRequest.hpp>
+#include <alibabacloud/models/PutPipelineDraftResponseBody.hpp>
+#include <alibabacloud/models/PutPipelineDraftResponse.hpp>
 #include <alibabacloud/models/RemoveAuditConversionSourceRequest.hpp>
 #include <alibabacloud/models/RemoveAuditConversionSourceResponse.hpp>
 #include <alibabacloud/models/ResumePipelineRequest.hpp>

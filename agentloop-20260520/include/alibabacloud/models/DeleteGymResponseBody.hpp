@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // Indicates whether the gym is deleted. true is returned if the deletion succeeds or the gym does not exist.
+    // Indicates whether the deletion was successful or the target no longer exists. A value of true is returned in both cases.
     shared_ptr<bool> deleted_ {};
     // The ID of the deleted gym.
     shared_ptr<string> gymId_ {};

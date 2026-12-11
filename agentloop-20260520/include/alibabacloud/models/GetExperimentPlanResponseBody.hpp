@@ -189,7 +189,7 @@ namespace Models
 
 
   protected:
-    // The experiment-level common configuration. The evaluation.scoringCount field specifies the number of evaluation times for each data item.
+    // The experiment-level common configuration. The evaluation.scoringCount field indicates the number of evaluations per data item.
     Darabonba::Json config_ {};
     // The creation time. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> createdAt_ {};
@@ -205,7 +205,7 @@ namespace Models
     shared_ptr<vector<ExperimentConfig>> experiments_ {};
     // Optional.
     Darabonba::Json input_ {};
-    // The name of the associated data processing pipeline. This field is empty if no pipeline is associated.
+    // The name of the associated data processing pipeline. This parameter is empty if no pipeline is associated.
     shared_ptr<string> pipelineName_ {};
     // The ID of the experiment plan.
     shared_ptr<string> planId_ {};

@@ -51,7 +51,7 @@ namespace Models
 
 
   protected:
-    // The gym details. The asset snapshot content is returned based on the value of the includeAssets parameter.
+    // The gym details. The asset snapshot body is returned based on the value of includeAssets.
     shared_ptr<Gym> gym_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

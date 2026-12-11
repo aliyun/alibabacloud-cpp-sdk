@@ -1,0 +1,131 @@
+// This file is auto-generated, don't edit it. Thanks.
+#ifndef ALIBABACLOUD_MODELS_PUTPIPELINEDRAFTRESPONSEBODY_HPP_
+#define ALIBABACLOUD_MODELS_PUTPIPELINEDRAFTRESPONSEBODY_HPP_
+#include <darabonba/Core.hpp>
+using namespace std;
+using json = nlohmann::json;
+namespace AlibabaCloud
+{
+namespace AgentLoop20260520
+{
+namespace Models
+{
+  class PutPipelineDraftResponseBody : public Darabonba::Model {
+  public:
+    friend void to_json(Darabonba::Json& j, const PutPipelineDraftResponseBody& obj) { 
+      DARABONBA_PTR_TO_JSON(createTime, createTime_);
+      DARABONBA_PTR_TO_JSON(draftId, draftId_);
+      DARABONBA_PTR_TO_JSON(draftType, draftType_);
+      DARABONBA_ANY_TO_JSON(payload, payload_);
+      DARABONBA_PTR_TO_JSON(pipelineName, pipelineName_);
+      DARABONBA_PTR_TO_JSON(requestId, requestId_);
+      DARABONBA_ANY_TO_JSON(summary, summary_);
+      DARABONBA_PTR_TO_JSON(updateTime, updateTime_);
+    };
+    friend void from_json(const Darabonba::Json& j, PutPipelineDraftResponseBody& obj) { 
+      DARABONBA_PTR_FROM_JSON(createTime, createTime_);
+      DARABONBA_PTR_FROM_JSON(draftId, draftId_);
+      DARABONBA_PTR_FROM_JSON(draftType, draftType_);
+      DARABONBA_ANY_FROM_JSON(payload, payload_);
+      DARABONBA_PTR_FROM_JSON(pipelineName, pipelineName_);
+      DARABONBA_PTR_FROM_JSON(requestId, requestId_);
+      DARABONBA_ANY_FROM_JSON(summary, summary_);
+      DARABONBA_PTR_FROM_JSON(updateTime, updateTime_);
+    };
+    PutPipelineDraftResponseBody() = default ;
+    PutPipelineDraftResponseBody(const PutPipelineDraftResponseBody &) = default ;
+    PutPipelineDraftResponseBody(PutPipelineDraftResponseBody &&) = default ;
+    PutPipelineDraftResponseBody(const Darabonba::Json & obj) { from_json(obj, *this); };
+    virtual ~PutPipelineDraftResponseBody() = default ;
+    PutPipelineDraftResponseBody& operator=(const PutPipelineDraftResponseBody &) = default ;
+    PutPipelineDraftResponseBody& operator=(PutPipelineDraftResponseBody &&) = default ;
+    virtual void validate() const override {
+    };
+    virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+    virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    virtual bool empty() const override { return this->createTime_ == nullptr
+        && this->draftId_ == nullptr && this->draftType_ == nullptr && this->payload_ == nullptr && this->pipelineName_ == nullptr && this->requestId_ == nullptr
+        && this->summary_ == nullptr && this->updateTime_ == nullptr; };
+    // createTime Field Functions 
+    bool hasCreateTime() const { return this->createTime_ != nullptr;};
+    void deleteCreateTime() { this->createTime_ = nullptr;};
+    inline string getCreateTime() const { DARABONBA_PTR_GET_DEFAULT(createTime_, "") };
+    inline PutPipelineDraftResponseBody& setCreateTime(string createTime) { DARABONBA_PTR_SET_VALUE(createTime_, createTime) };
+
+
+    // draftId Field Functions 
+    bool hasDraftId() const { return this->draftId_ != nullptr;};
+    void deleteDraftId() { this->draftId_ = nullptr;};
+    inline string getDraftId() const { DARABONBA_PTR_GET_DEFAULT(draftId_, "") };
+    inline PutPipelineDraftResponseBody& setDraftId(string draftId) { DARABONBA_PTR_SET_VALUE(draftId_, draftId) };
+
+
+    // draftType Field Functions 
+    bool hasDraftType() const { return this->draftType_ != nullptr;};
+    void deleteDraftType() { this->draftType_ = nullptr;};
+    inline string getDraftType() const { DARABONBA_PTR_GET_DEFAULT(draftType_, "") };
+    inline PutPipelineDraftResponseBody& setDraftType(string draftType) { DARABONBA_PTR_SET_VALUE(draftType_, draftType) };
+
+
+    // payload Field Functions 
+    bool hasPayload() const { return this->payload_ != nullptr;};
+    void deletePayload() { this->payload_ = nullptr;};
+    inline     const Darabonba::Json & getPayload() const { DARABONBA_GET(payload_) };
+    Darabonba::Json & getPayload() { DARABONBA_GET(payload_) };
+    inline PutPipelineDraftResponseBody& setPayload(const Darabonba::Json & payload) { DARABONBA_SET_VALUE(payload_, payload) };
+    inline PutPipelineDraftResponseBody& setPayload(Darabonba::Json && payload) { DARABONBA_SET_RVALUE(payload_, payload) };
+
+
+    // pipelineName Field Functions 
+    bool hasPipelineName() const { return this->pipelineName_ != nullptr;};
+    void deletePipelineName() { this->pipelineName_ = nullptr;};
+    inline string getPipelineName() const { DARABONBA_PTR_GET_DEFAULT(pipelineName_, "") };
+    inline PutPipelineDraftResponseBody& setPipelineName(string pipelineName) { DARABONBA_PTR_SET_VALUE(pipelineName_, pipelineName) };
+
+
+    // requestId Field Functions 
+    bool hasRequestId() const { return this->requestId_ != nullptr;};
+    void deleteRequestId() { this->requestId_ = nullptr;};
+    inline string getRequestId() const { DARABONBA_PTR_GET_DEFAULT(requestId_, "") };
+    inline PutPipelineDraftResponseBody& setRequestId(string requestId) { DARABONBA_PTR_SET_VALUE(requestId_, requestId) };
+
+
+    // summary Field Functions 
+    bool hasSummary() const { return this->summary_ != nullptr;};
+    void deleteSummary() { this->summary_ = nullptr;};
+    inline     const Darabonba::Json & getSummary() const { DARABONBA_GET(summary_) };
+    Darabonba::Json & getSummary() { DARABONBA_GET(summary_) };
+    inline PutPipelineDraftResponseBody& setSummary(const Darabonba::Json & summary) { DARABONBA_SET_VALUE(summary_, summary) };
+    inline PutPipelineDraftResponseBody& setSummary(Darabonba::Json && summary) { DARABONBA_SET_RVALUE(summary_, summary) };
+
+
+    // updateTime Field Functions 
+    bool hasUpdateTime() const { return this->updateTime_ != nullptr;};
+    void deleteUpdateTime() { this->updateTime_ = nullptr;};
+    inline string getUpdateTime() const { DARABONBA_PTR_GET_DEFAULT(updateTime_, "") };
+    inline PutPipelineDraftResponseBody& setUpdateTime(string updateTime) { DARABONBA_PTR_SET_VALUE(updateTime_, updateTime) };
+
+
+  protected:
+    // The creation time of the draft, in UTC RFC 3339 format.
+    shared_ptr<string> createTime_ {};
+    // The draft ID after saving. For published snapshots, the value is published:<pipelineName>.
+    shared_ptr<string> draftId_ {};
+    // The draft type after saving. DRAFT indicates an unpublished draft, and PUBLISHED indicates a published snapshot.
+    shared_ptr<string> draftType_ {};
+    // The full JSON content of the draft after saving, used to restore the edit state.
+    Darabonba::Json payload_ {};
+    // The associated pipeline name. An empty string is returned for newly created drafts.
+    shared_ptr<string> pipelineName_ {};
+    // The request ID used to trace this call.
+    shared_ptr<string> requestId_ {};
+    // The lightweight JSON summary after saving, used for list display.
+    Darabonba::Json summary_ {};
+    // The time when the draft was last saved, in UTC RFC 3339 format.
+    shared_ptr<string> updateTime_ {};
+  };
+
+  } // namespace Models
+} // namespace AlibabaCloud
+} // namespace AgentLoop20260520
+#endif

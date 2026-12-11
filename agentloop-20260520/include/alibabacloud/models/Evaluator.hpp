@@ -24,6 +24,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(type, type_);
       DARABONBA_PTR_TO_JSON(variableExtractorMapping, variableExtractorMapping_);
       DARABONBA_PTR_TO_JSON(variableMapping, variableMapping_);
+      DARABONBA_PTR_TO_JSON(variableValueMapping, variableValueMapping_);
     };
     friend void from_json(const Darabonba::Json& j, Evaluator& obj) { 
       DARABONBA_ANY_FROM_JSON(config, config_);
@@ -35,6 +36,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(type, type_);
       DARABONBA_PTR_FROM_JSON(variableExtractorMapping, variableExtractorMapping_);
       DARABONBA_PTR_FROM_JSON(variableMapping, variableMapping_);
+      DARABONBA_PTR_FROM_JSON(variableValueMapping, variableValueMapping_);
     };
     Evaluator() = default ;
     Evaluator(const Evaluator &) = default ;
@@ -49,7 +51,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->config_ == nullptr
         && this->evaluatorRef_ == nullptr && this->filters_ == nullptr && this->name_ == nullptr && this->resultName_ == nullptr && this->resultType_ == nullptr
-        && this->type_ == nullptr && this->variableExtractorMapping_ == nullptr && this->variableMapping_ == nullptr; };
+        && this->type_ == nullptr && this->variableExtractorMapping_ == nullptr && this->variableMapping_ == nullptr && this->variableValueMapping_ == nullptr; };
     // config Field Functions 
     bool hasConfig() const { return this->config_ != nullptr;};
     void deleteConfig() { this->config_ = nullptr;};
@@ -121,25 +123,36 @@ namespace Models
     inline Evaluator& setVariableMapping(map<string, string> && variableMapping) { DARABONBA_PTR_SET_RVALUE(variableMapping_, variableMapping) };
 
 
+    // variableValueMapping Field Functions 
+    bool hasVariableValueMapping() const { return this->variableValueMapping_ != nullptr;};
+    void deleteVariableValueMapping() { this->variableValueMapping_ = nullptr;};
+    inline const map<string, string> & getVariableValueMapping() const { DARABONBA_PTR_GET_CONST(variableValueMapping_, map<string, string>) };
+    inline map<string, string> getVariableValueMapping() { DARABONBA_PTR_GET(variableValueMapping_, map<string, string>) };
+    inline Evaluator& setVariableValueMapping(const map<string, string> & variableValueMapping) { DARABONBA_PTR_SET_VALUE(variableValueMapping_, variableValueMapping) };
+    inline Evaluator& setVariableValueMapping(map<string, string> && variableValueMapping) { DARABONBA_PTR_SET_RVALUE(variableValueMapping_, variableValueMapping) };
+
+
   protected:
-    // The runtime configuration of the evaluator. For inline LLM evaluators, this must include configurations such as prompt. When referencing an existing evaluator, this parameter is typically not required and should only be specified when runtime parameters such as version need to be set.
+    // The runtime configuration of the evaluator. For inline LLM evaluators, configurations such as prompt must be included. This parameter is usually not specified when referencing an existing evaluator, unless runtime parameters such as the version need to be specified.
     Darabonba::Json config_ {};
-    // The reference name of a registered evaluator. When specified, the evaluator definition is loaded by this reference with higher priority. Both built-in evaluators and custom evaluators are supported.
+    // The reference name of a registered evaluator. If specified, the evaluator definition is loaded based on this reference first. Both built-in and custom evaluators are supported.
     shared_ptr<string> evaluatorRef_ {};
-    // The evaluator-level data filter conditions. These take effect together with the task-level dataFilter.query.
+    // The evaluator-level data filtering conditions. These conditions take effect together with the task-level dataFilter.query.
     Darabonba::Json filters_ {};
-    // The evaluator name. Required for inline evaluators when evaluatorRef is not specified. The evaluatorRef or name must be unique within the same task.
+    // The name of the evaluator. This parameter is required for inline evaluators when evaluatorRef is not specified. The evaluatorRef or name must be unique within the same task.
     shared_ptr<string> name_ {};
-    // The field name for the evaluation result. Required for inline evaluators. When referencing an existing evaluator, the metricName defined in the evaluator definition is used if this parameter is not specified.
+    // The field name of the evaluation result. This parameter is required for inline evaluators. If not specified when referencing an existing evaluator, the metricName in the evaluator definition is used.
     shared_ptr<string> resultName_ {};
-    // The evaluation result type. Required for inline evaluators. When referencing an existing evaluator, defaults to score if not specified.
+    // The type of the evaluation result. This parameter is required for inline evaluators. If not specified when referencing an existing evaluator, the default value is score.
     shared_ptr<string> resultType_ {};
-    // The evaluator type. Defaults to LLM if not specified. Inline CODE evaluators are not currently supported. For the CODE type, reference a previously created evaluator by using evaluatorRef.
+    // The type of the evaluator. Default value: LLM. Inline CODE evaluators are not supported. For the CODE type, reference an existing evaluator by using evaluatorRef.
     shared_ptr<string> type_ {};
-    // The variable extraction rule mapping that maps evaluator variables to a portion of the content within an evaluation data field. This is applicable when the variable value is not the entire field but a subset of the field content. This parameter shares the same variable name key space as variableMapping. Each variable can use only one of the two. Duplicate configurations cause an error. When referencing an existing evaluator, the variable names must exist in the evaluator definition. Call ListTraceFieldExtractionsPreview to perform a trial run for validation before saving.
+    // The mapping relationship of variable extraction rules, which maps evaluator variables to a portion of the evaluation data field content. This is applicable when the variable value is a small segment of the field content rather than the entire field. This parameter shares the same variable name key space with variableMapping. You can only choose one of them for the same variable. Duplicate configurations cause an error. When referencing an existing evaluator, the variable names must exist in the evaluator definition. You can call ListTraceFieldExtractionsPreview to run a test and verify the configuration before saving it.
     shared_ptr<map<string, EvaluatorVariableExtractorMappingValue>> variableExtractorMapping_ {};
-    // The variable mapping that maps evaluator variables to evaluation data fields. Required for LLM/AGENT inline evaluators. When referencing an existing evaluator, the variable names must exist in the evaluator definition.
+    // The variable mapping relationship, which maps evaluator variables to evaluation data fields. This parameter is required for inline LLM or AGENT evaluators. When referencing an existing evaluator, the variable names must exist in the evaluator definition.
     shared_ptr<map<string, string>> variableMapping_ {};
+    // The fixed literal mapping of evaluator variables. The key is the variable name declared in the variables of the evaluator configuration, and the value is the string passed directly to the evaluator. For multi-select variables, encode the values of the selected options as a JSON array string, such as `{"check_items":"[\"PIC-01\",\"DLG-02\"]"}`.
+    shared_ptr<map<string, string>> variableValueMapping_ {};
   };
 
   } // namespace Models

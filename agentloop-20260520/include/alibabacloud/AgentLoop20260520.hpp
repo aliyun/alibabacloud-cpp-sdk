@@ -24,13 +24,13 @@ namespace AgentLoop20260520
        * @summary Adds an audit transformation object to the list.
        *
        * @description ## Request description
-       * - PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID}. This operation requires only three mandatory path parameters. It does not require a JSON request body or query parameters.
-       * - Resources are isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
+       * - PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.
+       * - Isolation is based on the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
        * - If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration are retained.
-       * - You can select up to 100 different objects for each list. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. The limits are verified by the backend.
+       * - Each list can contain up to 100 different objects. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. These limits are verified by the backend.
        * - An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return 204 without duplicate writes.
-       * - The addition only modifies the list membership and does not indicate the synchronous start of a transformation task. The coordinator subsequently processes task changes asynchronously. A 204 response does not mean that the task has started or is running healthily.
-       * - The error response is ErrorResponse, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+       * - The addition only modifies the list membership and does not indicate the synchronous start of a transformation task. The coordinator subsequently processes task changes asynchronously. A 204 response does not mean that the task has started or is running normally.
+       * - The error response is an ErrorResponse object containing requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
        *
        * @param request AddAuditConversionSourceRequest
        * @param headers map
@@ -43,13 +43,13 @@ namespace AgentLoop20260520
        * @summary Adds an audit transformation object to the list.
        *
        * @description ## Request description
-       * - PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID}. This operation requires only three mandatory path parameters. It does not require a JSON request body or query parameters.
-       * - Resources are isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
+       * - PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.
+       * - Isolation is based on the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
        * - If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration are retained.
-       * - You can select up to 100 different objects for each list. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. The limits are verified by the backend.
+       * - Each list can contain up to 100 different objects. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. These limits are verified by the backend.
        * - An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return 204 without duplicate writes.
-       * - The addition only modifies the list membership and does not indicate the synchronous start of a transformation task. The coordinator subsequently processes task changes asynchronously. A 204 response does not mean that the task has started or is running healthily.
-       * - The error response is ErrorResponse, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+       * - The addition only modifies the list membership and does not indicate the synchronous start of a transformation task. The coordinator subsequently processes task changes asynchronously. A 204 response does not mean that the task has started or is running normally.
+       * - The error response is an ErrorResponse object containing requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
        *
        * @param request AddAuditConversionSourceRequest
        * @return AddAuditConversionSourceResponse
@@ -669,6 +669,28 @@ namespace AgentLoop20260520
       Models::DeletePipelineResponse deletePipeline(const string &agentSpace, const string &pipelineName, const Models::DeletePipelineRequest &request);
 
       /**
+       * @summary Deletes a historical user pipeline draft.
+       *
+       * @description Deletes a single draft or published snapshot in a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response and uses the deleted field to indicate whether a record was actually deleted.
+       *
+       * @param request DeletePipelineDraftRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeletePipelineDraftResponse
+       */
+      Models::DeletePipelineDraftResponse deletePipelineDraftWithOptions(const string &agentSpace, const string &draftId, const Models::DeletePipelineDraftRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a historical user pipeline draft.
+       *
+       * @description Deletes a single draft or published snapshot in a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response and uses the deleted field to indicate whether a record was actually deleted.
+       *
+       * @param request DeletePipelineDraftRequest
+       * @return DeletePipelineDraftResponse
+       */
+      Models::DeletePipelineDraftResponse deletePipelineDraft(const string &agentSpace, const string &draftId, const Models::DeletePipelineDraftRequest &request);
+
+      /**
        * @summary Queries regions.
        *
        * @param request DescribeRegionsRequest
@@ -729,13 +751,13 @@ namespace AgentLoop20260520
       Models::GetAgentSpaceResponse getAgentSpace(const string &agentSpace, const Models::GetAgentSpaceRequest &request);
 
       /**
-       * @summary Queries whether an audit transformation object is selected.
+       * @summary Queries whether an audit conversion object is selected.
        *
        * @description ## Request description
        * - GET /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.
        * - Isolates data by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
-       * - Reads only the transformation list of the corresponding type. It does not create audit configurations or check whether the transformation object is online or the transformation task is healthy.
-       * - An HTTP 200 response returns id and selected, but does not include requestId. If the object is not selected or the current AgentSpace does not have an audit configuration, selected is set to false instead of returning a 404 error.
+       * - Reads only the conversion list of the corresponding type. It does not create audit configurations or check whether the conversion object is online or the conversion task is healthy.
+       * - An HTTP 200 response returns the id and selected fields, excluding requestId. If the object is not selected or the current AgentSpace does not have an audit configuration, selected is set to false instead of returning a 404 error.
        * - An error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
        *
        * @param request GetAuditConversionSourceRequest
@@ -746,13 +768,13 @@ namespace AgentLoop20260520
       Models::GetAuditConversionSourceResponse getAuditConversionSourceWithOptions(const string &agentSpace, const string &type, const string &instanceID, const Models::GetAuditConversionSourceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries whether an audit transformation object is selected.
+       * @summary Queries whether an audit conversion object is selected.
        *
        * @description ## Request description
        * - GET /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.
        * - Isolates data by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
-       * - Reads only the transformation list of the corresponding type. It does not create audit configurations or check whether the transformation object is online or the transformation task is healthy.
-       * - An HTTP 200 response returns id and selected, but does not include requestId. If the object is not selected or the current AgentSpace does not have an audit configuration, selected is set to false instead of returning a 404 error.
+       * - Reads only the conversion list of the corresponding type. It does not create audit configurations or check whether the conversion object is online or the conversion task is healthy.
+       * - An HTTP 200 response returns the id and selected fields, excluding requestId. If the object is not selected or the current AgentSpace does not have an audit configuration, selected is set to false instead of returning a 404 error.
        * - An error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
        *
        * @param request GetAuditConversionSourceRequest
@@ -893,7 +915,7 @@ namespace AgentLoop20260520
       /**
        * @summary Queries an experiment plan.
        *
-       * @description Calls GetExperimentPlan to retrieve the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.
+       * @description Retrieves the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.
        *
        * @param request GetExperimentPlanRequest
        * @param headers map
@@ -905,7 +927,7 @@ namespace AgentLoop20260520
       /**
        * @summary Queries an experiment plan.
        *
-       * @description Calls GetExperimentPlan to retrieve the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.
+       * @description Retrieves the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.
        *
        * @param request GetExperimentPlanRequest
        * @return GetExperimentPlanResponse
@@ -1005,6 +1027,28 @@ namespace AgentLoop20260520
        * @return GetPipelineResponse
        */
       Models::GetPipelineResponse getPipeline(const string &agentSpace, const string &pipelineName, const Models::GetPipelineRequest &request);
+
+      /**
+       * @summary Retrieves the details of a single pipeline draft, including the full payload.
+       *
+       * @description Queries a single draft or published snapshot in a specified AgentSpace by draft ID and returns the summary and full draft content. Returns a 404 error if the draft does not exist.
+       *
+       * @param request GetPipelineDraftRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetPipelineDraftResponse
+       */
+      Models::GetPipelineDraftResponse getPipelineDraftWithOptions(const string &agentSpace, const string &draftId, const Models::GetPipelineDraftRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the details of a single pipeline draft, including the full payload.
+       *
+       * @description Queries a single draft or published snapshot in a specified AgentSpace by draft ID and returns the summary and full draft content. Returns a 404 error if the draft does not exist.
+       *
+       * @param request GetPipelineDraftRequest
+       * @return GetPipelineDraftResponse
+       */
+      Models::GetPipelineDraftResponse getPipelineDraft(const string &agentSpace, const string &draftId, const Models::GetPipelineDraftRequest &request);
 
       /**
        * @summary Queries the details of a single run, including the data window, execute status, retry information, run statistics, and error message of the fault.
@@ -1261,9 +1305,9 @@ namespace AgentLoop20260520
       Models::ListExperimentPlansResponse listExperimentPlans(const string &agentSpace, const Models::ListExperimentPlansRequest &request);
 
       /**
-       * @summary Queries a list of experiment runs.
+       * @summary Queries the list of experiment runs.
        *
-       * @description Calls ListExperimentRuns to query the experiment execution records of the current account in a specified AgentSpace. Supports filtering by status, dataset, plan name, and experiment name, and pagination by using `page` and `pageSize`.
+       * @description Calls ListExperimentRuns to query the experiment execution records of the current account in a specified AgentSpace. You can filter records by status, dataset, plan name, and experiment name, and use `page` and `pageSize` for pagination.
        *
        * @param request ListExperimentRunsRequest
        * @param headers map
@@ -1273,9 +1317,9 @@ namespace AgentLoop20260520
       Models::ListExperimentRunsResponse listExperimentRunsWithOptions(const string &agentSpace, const Models::ListExperimentRunsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of experiment runs.
+       * @summary Queries the list of experiment runs.
        *
-       * @description Calls ListExperimentRuns to query the experiment execution records of the current account in a specified AgentSpace. Supports filtering by status, dataset, plan name, and experiment name, and pagination by using `page` and `pageSize`.
+       * @description Calls ListExperimentRuns to query the experiment execution records of the current account in a specified AgentSpace. You can filter records by status, dataset, plan name, and experiment name, and use `page` and `pageSize` for pagination.
        *
        * @param request ListExperimentRunsRequest
        * @return ListExperimentRunsResponse
@@ -1283,7 +1327,7 @@ namespace AgentLoop20260520
       Models::ListExperimentRunsResponse listExperimentRuns(const string &agentSpace, const Models::ListExperimentRunsRequest &request);
 
       /**
-       * @summary Queries a list of training gyms.
+       * @summary Queries a list of gyms.
        *
        * @param request ListGymsRequest
        * @param headers map
@@ -1293,7 +1337,7 @@ namespace AgentLoop20260520
       Models::ListGymsResponse listGymsWithOptions(const string &agentSpace, const Models::ListGymsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of training gyms.
+       * @summary Queries a list of gyms.
        *
        * @param request ListGymsRequest
        * @return ListGymsResponse
@@ -1335,6 +1379,28 @@ namespace AgentLoop20260520
        * @return ListOptimizeTasksResponse
        */
       Models::ListOptimizeTasksResponse listOptimizeTasks(const string &agentSpace, const Models::ListOptimizeTasksRequest &request);
+
+      /**
+       * @summary Queries pipeline draft summaries. You can filter the results by the associated pipeline name and draft type.
+       *
+       * @description Queries draft or published snapshot summaries for a specified AgentSpace by associated pipeline name and draft type. The list does not return the full draft content.
+       *
+       * @param request ListPipelineDraftsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListPipelineDraftsResponse
+       */
+      Models::ListPipelineDraftsResponse listPipelineDraftsWithOptions(const string &agentSpace, const Models::ListPipelineDraftsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries pipeline draft summaries. You can filter the results by the associated pipeline name and draft type.
+       *
+       * @description Queries draft or published snapshot summaries for a specified AgentSpace by associated pipeline name and draft type. The list does not return the full draft content.
+       *
+       * @param request ListPipelineDraftsRequest
+       * @return ListPipelineDraftsResponse
+       */
+      Models::ListPipelineDraftsResponse listPipelineDrafts(const string &agentSpace, const Models::ListPipelineDraftsRequest &request);
 
       /**
        * @summary Queries the pipeline run history. This operation supports filtering by status, trigger type, and time range, and uses cursor-based pagination.
@@ -1449,15 +1515,37 @@ namespace AgentLoop20260520
       Models::PreviewPipelineResponse previewPipeline(const string &agentSpace, const Models::PreviewPipelineRequest &request);
 
       /**
+       * @summary Saves or updates a single pipeline draft or published snapshot.
+       *
+       * @description Creates or updates a draft by draft ID in the specified AgentSpace. To save a published snapshot, provide the pipeline name and use published:<pipelineName> as the draft ID.
+       *
+       * @param request PutPipelineDraftRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return PutPipelineDraftResponse
+       */
+      Models::PutPipelineDraftResponse putPipelineDraftWithOptions(const string &agentSpace, const string &draftId, const Models::PutPipelineDraftRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Saves or updates a single pipeline draft or published snapshot.
+       *
+       * @description Creates or updates a draft by draft ID in the specified AgentSpace. To save a published snapshot, provide the pipeline name and use published:<pipelineName> as the draft ID.
+       *
+       * @param request PutPipelineDraftRequest
+       * @return PutPipelineDraftResponse
+       */
+      Models::PutPipelineDraftResponse putPipelineDraft(const string &agentSpace, const string &draftId, const Models::PutPipelineDraftRequest &request);
+
+      /**
        * @summary Removes an audit transformation object from the list.
        *
        * @description ## Request description
-       * - DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.
+       * - DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} includes only three required path parameters and does not include a JSON request body or query parameters.
        * - Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
        * - If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed. Other configuration fields are retained.
-       * - An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, no new configuration is created for the delete operation.
-       * - The removal operation only modifies the membership of the list and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.
-       * - The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+       * - An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, a new configuration is not created for the delete operation.
+       * - The removal operation only modifies the list membership and does not synchronously stop the transformation task. After the change takes effect, the coordinator asynchronously processes the task changes.
+       * - The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through from the backend as-is.
        *
        * @param request RemoveAuditConversionSourceRequest
        * @param headers map
@@ -1470,12 +1558,12 @@ namespace AgentLoop20260520
        * @summary Removes an audit transformation object from the list.
        *
        * @description ## Request description
-       * - DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.
+       * - DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} includes only three required path parameters and does not include a JSON request body or query parameters.
        * - Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
        * - If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed. Other configuration fields are retained.
-       * - An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, no new configuration is created for the delete operation.
-       * - The removal operation only modifies the membership of the list and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.
-       * - The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+       * - An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, a new configuration is not created for the delete operation.
+       * - The removal operation only modifies the list membership and does not synchronously stop the transformation task. After the change takes effect, the coordinator asynchronously processes the task changes.
+       * - The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through from the backend as-is.
        *
        * @param request RemoveAuditConversionSourceRequest
        * @return RemoveAuditConversionSourceResponse

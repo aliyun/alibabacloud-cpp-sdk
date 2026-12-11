@@ -51,9 +51,9 @@ namespace Models
 
 
   protected:
-    // The updated gym resource. The assets field is omitted.
+    // The updated gym resource. The assets are omitted.
     shared_ptr<Gym> gym_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

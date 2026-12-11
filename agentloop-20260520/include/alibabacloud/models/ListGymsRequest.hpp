@@ -84,17 +84,17 @@ namespace Models
 
 
   protected:
-    // The desired O&M state used for filtering. Valid values: active, draining, and disabled.
+    // Filters gyms by desired O&M state. Valid values: active, draining, and disabled.
     shared_ptr<string> desiredState_ {};
     // The keyword used to match the displayName or gymId. Maximum length: 64 characters.
     shared_ptr<string> keyword_ {};
-    // The maximum number of training gyms to return per page. Valid values: 1 to 100. Default value: 50.
+    // The maximum number of gyms to return per page. Valid values: 1 to 100. Default value: 50.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token returned from the previous request. Omit this parameter for the first request.
     shared_ptr<string> nextToken_ {};
-    // The running status used for filtering. The value is case-insensitive. Valid values: pending, online, degraded, and offline.
+    // Filters gyms by running status. The value is case-insensitive. Valid values: pending, online, degraded, and offline.
     shared_ptr<string> status_ {};
-    // The type of the training gym used for filtering. Currently, only local_gym is supported.
+    // Filters gyms by type. Currently, only local_gym is supported.
     shared_ptr<string> type_ {};
   };
 
