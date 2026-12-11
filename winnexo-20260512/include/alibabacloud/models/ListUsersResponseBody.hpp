@@ -206,7 +206,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The user information.
     shared_ptr<vector<ListUsersResponseBody::Items>> items_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The current page number.
     shared_ptr<int64_t> page_ {};

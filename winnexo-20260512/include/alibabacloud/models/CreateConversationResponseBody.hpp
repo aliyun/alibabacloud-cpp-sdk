@@ -100,7 +100,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The session ID.
     shared_ptr<string> conversationId_ {};
-    // The time when the share was created.
+    // The creation time of the share.
     shared_ptr<string> createdAt_ {};
     // The status code description.
     shared_ptr<string> message_ {};

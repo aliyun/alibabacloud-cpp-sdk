@@ -70,7 +70,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The category ID, which is echoed from the request parameter.
     shared_ptr<string> directoryId_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

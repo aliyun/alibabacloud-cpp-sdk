@@ -106,19 +106,19 @@ namespace Models
 
 
   protected:
-    // The list of node keys affected by this rerun, which the caller can use to refresh the nodes. This list is always included in a success response and may be omitted in an error response.
+    // The list of node keys affected by this rerun, which the caller can use to refresh the state. This list is always included in a success response and may be omitted in an error response.
     shared_ptr<vector<string>> affectedNodeKeys_ {};
     // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
     // The error description.
     shared_ptr<string> message_ {};
-    // The current physical plan ID after the rerun. Rerunning a fixed planning node may generate a new plan. Use this value for subsequent queries.
+    // The ID of the current physical plan after the rerun. Rerunning a fixed planning node may generate a new plan. Use this value for subsequent queries.
     shared_ptr<string> planId_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};
     // The current plan revision number after the rerun.
     shared_ptr<int64_t> revision_ {};
-    // The current workflow run ID. This ID remains unchanged when a fixed node generates a new revision.
+    // The current workflow run ID. This value remains unchanged when a fixed node generates a new revision.
     shared_ptr<string> runId_ {};
     // The workflow state version after the rerun is accepted.
     shared_ptr<int64_t> stateVersion_ {};

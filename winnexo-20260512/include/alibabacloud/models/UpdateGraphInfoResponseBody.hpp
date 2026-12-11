@@ -94,15 +94,15 @@ namespace Models
 
 
   protected:
-    // The business description of the graph. If this parameter is not specified, the value is an empty string.
+    // The business description of the graph. If not configured, this parameter is an empty string.
     shared_ptr<string> businessProfile_ {};
     // The status code. A value of SUCCESS indicates success. If the request fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
     shared_ptr<string> code_ {};
     // The display name.
     shared_ptr<string> displayName_ {};
-    // The name of the graph.
+    // The graph name.
     shared_ptr<string> graphName_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

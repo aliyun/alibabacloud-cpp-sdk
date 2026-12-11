@@ -84,19 +84,19 @@ namespace Models
 
 
   protected:
-    // The platform application token issued by the console. If you specify this parameter, the operation is performed as the user specified by opsUserId or opsUserCode.
+    // The platform application token issued by the console. If this parameter is passed, the operation is performed as the user specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
-    // The tenant ID. This is a common parameter. You can explicitly pass this parameter by using the `--tenant-id` option in winnexo-cli.
+    // The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using `--tenant-id`.
     shared_ptr<string> tenantId_ {};
     // The ID of the target user group.
     // 
     // This parameter is required.
     shared_ptr<string> userGroupId_ {};
-    // The list of platform user IDs to be added. You can specify one or more user IDs. Duplicate IDs are processed in an idempotent manner.
+    // The list of platform user IDs to be added. You can specify one or more user IDs. Duplicate IDs are processed idempotently.
     // 
     // This parameter is required.
     shared_ptr<string> userIdsShrink_ {};

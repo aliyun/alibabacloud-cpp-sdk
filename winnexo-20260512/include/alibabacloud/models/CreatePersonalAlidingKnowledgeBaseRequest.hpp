@@ -90,7 +90,7 @@ namespace Models
     protected:
       // The cron expression for the timed scheduling node.
       shared_ptr<string> cron_ {};
-      // Specifies whether to enable or disable synchronization.
+      // Specifies whether to **enable or disable** the feature.
       shared_ptr<bool> enabled_ {};
     };
 
@@ -132,7 +132,7 @@ namespace Models
 
 
     protected:
-      // The ID of the recommended item, which can be a **feedId** or a micro-application ID.
+      // The ID of the recommended item. The value can be a **feedId** or a micro-app ID.
       shared_ptr<string> objectId_ {};
       // The advanced field type.
       shared_ptr<string> objectType_ {};
@@ -223,11 +223,11 @@ namespace Models
 
 
   protected:
-    // The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.
+    // The platform application token issued by the console. If provided, the operation is performed as the user specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
     // The directory ID.
     shared_ptr<string> directoryId_ {};
-    // The display name of the knowledge base. If not provided, it is automatically populated with the root node name pulled from the remote server.
+    // The display name of the knowledge base. If not provided, it is automatically populated with the root node name retrieved from the remote end.
     shared_ptr<string> kbName_ {};
     // The publicly accessible URL of the DingTalk knowledge base.
     // 
@@ -237,9 +237,9 @@ namespace Models
     shared_ptr<vector<CreatePersonalAlidingKnowledgeBaseRequest::ObjectBindings>> objectBindings_ {};
     // The name of the digital employee, which is the operating object name. This parameter is optional.
     shared_ptr<string> operatingObjectName_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The proxy user identifier, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The proxy user identifier, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
     // The list of JSON strings for resource tags applied to all child sources created during knowledge base synchronization.
     shared_ptr<string> sourceTags_ {};

@@ -116,13 +116,13 @@ namespace Models
       shared_ptr<string> description_ {};
       // The directory ID, which includes the queried root directory and its descendants.
       shared_ptr<string> directoryId_ {};
-      // The original directory type. The value is GROUP for physical directories in the workspace. Referenced directories retain their original types.
+      // The original directory type. The type is GROUP for physical directories in the workspace. Referenced directories retain their original types.
       shared_ptr<string> directoryType_ {};
       // The directory name.
       shared_ptr<string> name_ {};
-      // The parent directory ID. This value is empty for the internal root directory of the workspace.
+      // The parent directory ID. This parameter is empty for the internal root of the workspace.
       shared_ptr<string> parentDirectoryId_ {};
-      // Specifies whether the directory is a read-only referenced directory. If the value is false, creator or administrator permissions are still required to modify the directory. The internal root directory is always unmodifiable.
+      // Specifies whether the directory is a read-only referenced directory. A value of false indicates that creator or administrator permissions are still required for modifications. The internal root is always unmodifiable.
       shared_ptr<bool> readOnly_ {};
     };
 
@@ -174,7 +174,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};
-    // The number of returned directories, which is equal to the length of the directories array.
+    // The number of returned directories, which equals the length of the directories array.
     shared_ptr<int64_t> totalCount_ {};
   };
 

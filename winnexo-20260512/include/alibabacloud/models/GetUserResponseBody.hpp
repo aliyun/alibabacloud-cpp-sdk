@@ -149,7 +149,7 @@ namespace Models
     shared_ptr<bool> isActive_ {};
     // The last logon time.
     shared_ptr<string> lastLoginTime_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

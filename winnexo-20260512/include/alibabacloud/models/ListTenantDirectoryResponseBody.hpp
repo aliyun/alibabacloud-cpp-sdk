@@ -270,7 +270,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The file information.
     shared_ptr<vector<ListTenantDirectoryResponseBody::Items>> items_ {};
-    // The status code description.
+    // The description of the status code.
     shared_ptr<string> message_ {};
     // The page number. Default value: 1. Minimum value: 1. Maximum value: 200.
     shared_ptr<int64_t> page_ {};

@@ -115,7 +115,7 @@ namespace Models
     shared_ptr<int64_t> retrievedSourceCount_ {};
     // The number of rows in the source data.
     shared_ptr<int64_t> sourceCount_ {};
-    // The number of times the source has been used in agents.
+    // The number of times the source is used in agents.
     shared_ptr<int64_t> usageCount_ {};
     // The deduplicated number of sources with usage events.
     shared_ptr<int64_t> usedSourceCount_ {};

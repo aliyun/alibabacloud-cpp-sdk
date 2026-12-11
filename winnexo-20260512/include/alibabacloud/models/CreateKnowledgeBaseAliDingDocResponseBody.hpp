@@ -125,7 +125,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The directory ID.
     shared_ptr<string> directoryId_ {};
-    // The public URL of the document. This value is echoed from the request parameter.
+    // The public URL of the document (echoed from the request parameter).
     shared_ptr<string> filePublicUrl_ {};
     // The creation time.
     shared_ptr<string> gmtCreate_ {};
@@ -137,10 +137,10 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The permission scope.
     shared_ptr<string> scope_ {};
-    // The unique identifier on the business system side, which is the business ID.
+    // The unique identifier in the business system, which is the business ID.
     shared_ptr<string> sourceId_ {};
     // The refund status. If the refund is in progress, you must query and confirm the refund status. Valid values:
-    // - SUCCESS: Succeeded.
+    // - SUCCESS: All succeeded.
     // - FAIL: Failed.
     // - WAIT_PAY: Waiting for refund.
     // - EXPIRE: Expired.

@@ -133,13 +133,13 @@ namespace Models
     shared_ptr<string> name_ {};
     // The URL of the submitted public web page.
     shared_ptr<string> originalUrl_ {};
-    // The request ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
     // The scope of the resource. The value is fixed to TENANT.
     shared_ptr<string> scope_ {};
     // The ID of the newly created source.
     shared_ptr<string> sourceId_ {};
-    // The status of the resource. A value of RUNNING indicates that the request is accepted but the crawling and parsing are not completed.
+    // The status of the resource. A value of RUNNING indicates that the request is accepted, but the crawling and parsing processes are not completed.
     shared_ptr<string> status_ {};
   };
 

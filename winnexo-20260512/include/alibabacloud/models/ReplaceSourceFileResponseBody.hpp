@@ -123,11 +123,11 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // The OSS persistence address of the file after the replacement.
+    // The OSS persistence address of the file after replacement.
     shared_ptr<string> filePath_ {};
-    // The OSS persistence address of the file after the replacement.
+    // The OSS persistence address of the file after replacement.
     shared_ptr<string> filePublicUrl_ {};
-    // The file record ID after the replacement.
+    // The file record ID after replacement.
     shared_ptr<string> fileRecordId_ {};
     // The status code description.
     shared_ptr<string> message_ {};
@@ -141,7 +141,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> sourceId_ {};
-    // The data source type. The value is fixed as FILE.
+    // The data source type. The value is fixed to FILE.
     shared_ptr<string> sourceType_ {};
     // The data source status after reparsing.
     shared_ptr<string> status_ {};

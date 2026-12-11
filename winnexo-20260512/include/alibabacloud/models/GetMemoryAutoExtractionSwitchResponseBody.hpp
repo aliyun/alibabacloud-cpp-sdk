@@ -68,7 +68,7 @@ namespace Models
   protected:
     // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The status of the automatic memory collection switch for the current memory scope. A value of true indicates that the switch is enabled, and a value of false indicates that the switch is disabled.
+    // The status of the automatic memory collection switch for the current memory scope. A value of true indicates that the switch is enabled. A value of false indicates that the switch is disabled.
     shared_ptr<bool> enabled_ {};
     // The error description.
     shared_ptr<string> message_ {};

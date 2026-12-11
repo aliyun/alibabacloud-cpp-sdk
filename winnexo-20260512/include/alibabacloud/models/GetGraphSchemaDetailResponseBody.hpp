@@ -158,7 +158,7 @@ namespace Models
 
 
   protected:
-    // The business description of the graph. This is an empty string if not configured.
+    // The business description of the graph. If not configured, this field is an empty string.
     shared_ptr<string> businessProfile_ {};
     // The status code.
     shared_ptr<string> code_ {};
@@ -176,7 +176,7 @@ namespace Models
     shared_ptr<string> graphName_ {};
     // The status of the semantic graph.
     shared_ptr<string> graphStatus_ {};
-    // Indicates whether a draft is included.
+    // Indicates whether the graph contains a draft.
     shared_ptr<bool> hasDraft_ {};
     // The message.
     shared_ptr<string> message_ {};
@@ -184,7 +184,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The version.
     shared_ptr<string> schemaVersion_ {};
-    // The original YAML text of the graph schema trimmed based on READ permissions. The $ref within the authorized subgraph is retained.
+    // The original YAML text of the graph schema trimmed based on READ permissions. The `$ref` within the authorized subgraph is retained.
     shared_ptr<string> yamlEdit_ {};
   };
 

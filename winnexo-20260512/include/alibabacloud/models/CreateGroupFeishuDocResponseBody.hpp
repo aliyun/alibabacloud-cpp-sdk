@@ -142,7 +142,7 @@ namespace Models
     shared_ptr<string> groupId_ {};
     // The status code description.
     shared_ptr<string> message_ {};
-    // The mirror name.
+    // The name.
     shared_ptr<string> name_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
@@ -151,9 +151,9 @@ namespace Models
     // The original project ID.
     shared_ptr<string> sourceId_ {};
     // The signing status. Valid values:
-    // - CREATED: created but not signed
-    // - SUCCESS: signed successfully
-    // - STOP: terminated
+    // - CREATED: Created but not signed.
+    // - SUCCESS: Signed successfully.
+    // - STOP: Terminated.
     shared_ptr<string> status_ {};
   };
 

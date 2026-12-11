@@ -98,9 +98,9 @@ namespace Models
     shared_ptr<string> appToken_ {};
     // The abstract model name, which indicates the model tier. If not specified, the current model of the session is not modified.
     shared_ptr<string> model_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
     // The session ID.
     // 

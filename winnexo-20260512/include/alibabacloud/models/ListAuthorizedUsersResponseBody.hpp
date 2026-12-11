@@ -191,15 +191,13 @@ namespace Models
       shared_ptr<int64_t> grantedBy_ {};
       // The ID of the grantee.
       shared_ptr<string> granteeId_ {};
-      // The authorization object type. Valid values:
-      // - USER: User.
-      // - USER_GROUP: User group.
+      // The authorization object type. Valid values: USER, USER_GROUP.
       shared_ptr<string> granteeType_ {};
       // The Operation logs ID.
       shared_ptr<int64_t> id_ {};
       // The number of members.
       shared_ptr<int64_t> memberCount_ {};
-      // The permission member types. Valid values:
+      // The permission member type. Valid values:
       // 
       // - **ORG**: Enterprise.
       // 
@@ -274,7 +272,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The details.
     shared_ptr<vector<ListAuthorizedUsersResponseBody::Items>> items_ {};
-    // The status code description.
+    // The description of the status code.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -140,13 +140,13 @@ namespace Models
     protected:
       // The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.
       shared_ptr<string> action_ {};
-      // The saved original record content. Tool invoke and artifact metadata are JSON character strings.
+      // The saved original record content. Tool invocations and artifact metadata are JSON character strings.
       shared_ptr<string> detail_ {};
       // The time consumed by this work record, in milliseconds. The value is 0 for artifact records.
       shared_ptr<int64_t> duration_ {};
       // The key of the associated node. This is not the conversation ID.
       shared_ptr<string> nodeId_ {};
-      // The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
+      // The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
       shared_ptr<string> timestamp_ {};
     };
 
@@ -226,11 +226,11 @@ namespace Models
 
 
     protected:
-      // The registered artifact ID. This value may be empty only for artifacts from the result summary.
+      // The registered artifact ID. This parameter may be empty only for artifacts from the result summary.
       shared_ptr<string> artifactId_ {};
       // The unique key of the artifact in the node result.
       shared_ptr<string> artifactKey_ {};
-      // The stable reference of the artifact, which includes the kind, ID, and URL. The registered artifact URL serves as the re-authentication entry point and can be empty.
+      // The stable reference of the artifact, including kind, id, and url. The URL of a registered artifact is a re-authentication entry and can be empty.
       shared_ptr<map<string, string>> ref_ {};
       // The artifact summary, excluding inline content.
       shared_ptr<string> summary_ {};
@@ -334,13 +334,13 @@ namespace Models
       protected:
         // The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.
         shared_ptr<string> action_ {};
-        // The saved original record content. Tool invoke and artifact metadata are JSON character strings.
+        // The saved original record content. Tool invocations and artifact metadata are JSON character strings.
         shared_ptr<string> detail_ {};
         // The time consumed by this work record, in milliseconds. The value is 0 for artifact records.
         shared_ptr<int64_t> duration_ {};
         // The key of the associated node. This is not the conversation ID.
         shared_ptr<string> nodeId_ {};
-        // The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
+        // The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
         shared_ptr<string> timestamp_ {};
       };
 
@@ -411,13 +411,13 @@ namespace Models
       protected:
         // The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.
         shared_ptr<string> action_ {};
-        // The saved original record content. Tool invoke and artifact metadata are JSON character strings.
+        // The saved original record content. Tool invocations and artifact metadata are JSON character strings.
         shared_ptr<string> detail_ {};
         // The time consumed by this work record, in milliseconds. The value is 0 for artifact records.
         shared_ptr<int64_t> duration_ {};
         // The key of the associated node. This is not the conversation ID.
         shared_ptr<string> nodeId_ {};
-        // The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
+        // The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
         shared_ptr<string> timestamp_ {};
       };
 
@@ -488,13 +488,13 @@ namespace Models
       protected:
         // The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.
         shared_ptr<string> action_ {};
-        // The saved original record content. Tool invoke and artifact metadata are JSON character strings.
+        // The saved original record content. Tool invocations and artifact metadata are JSON character strings.
         shared_ptr<string> detail_ {};
         // The time consumed by this work record, in milliseconds. The value is 0 for artifact records.
         shared_ptr<int64_t> duration_ {};
         // The key of the associated node. This is not the conversation ID.
         shared_ptr<string> nodeId_ {};
-        // The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
+        // The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
         shared_ptr<string> timestamp_ {};
       };
 
@@ -565,13 +565,13 @@ namespace Models
       protected:
         // The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.
         shared_ptr<string> action_ {};
-        // The saved original record content. Tool invoke and artifact metadata are JSON character strings.
+        // The saved original record content. Tool invocations and artifact metadata are JSON character strings.
         shared_ptr<string> detail_ {};
         // The time consumed by this work record, in milliseconds. The value is 0 for artifact records.
         shared_ptr<int64_t> duration_ {};
         // The key of the associated node. This is not the conversation ID.
         shared_ptr<string> nodeId_ {};
-        // The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
+        // The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
         shared_ptr<string> timestamp_ {};
       };
 
@@ -651,11 +651,11 @@ namespace Models
 
 
       protected:
-        // The registered artifact ID. This value may be empty only for artifacts from the result summary.
+        // The registered artifact ID. This parameter may be empty only for artifacts from the result summary.
         shared_ptr<string> artifactId_ {};
         // The unique key of the artifact in the node result.
         shared_ptr<string> artifactKey_ {};
-        // The stable reference of the artifact, which includes the kind, ID, and URL. The registered artifact URL serves as the re-authentication entry point and can be empty.
+        // The stable reference of the artifact, including kind, id, and url. The URL of a registered artifact is a re-authentication entry and can be empty.
         shared_ptr<map<string, string>> ref_ {};
         // The artifact summary, excluding inline content.
         shared_ptr<string> summary_ {};
@@ -713,15 +713,15 @@ namespace Models
 
 
     protected:
-      // The artifacts. These include the saved node work records and artifacts.
+      // The artifacts, which are saved node work records or outputs.
       shared_ptr<vector<AgentWorkProcess::Artifacts>> artifacts_ {};
-      // The replies. These include the saved node work records and artifacts.
+      // The replies, which are saved node work records or outputs.
       shared_ptr<vector<AgentWorkProcess::Replies>> replies_ {};
-      // The skill calls. These include the saved node work records and artifacts.
+      // The skill calls, which are saved node work records or outputs.
       shared_ptr<vector<AgentWorkProcess::SkillCalls>> skillCalls_ {};
-      // The thoughts. These include the saved node work records and artifacts.
+      // The thoughts, which are saved node work records or outputs.
       shared_ptr<vector<AgentWorkProcess::Thoughts>> thoughts_ {};
-      // The tool calls. These include the saved node work records and artifacts.
+      // The tool calls, which are saved node work records or outputs.
       shared_ptr<vector<AgentWorkProcess::ToolCalls>> toolCalls_ {};
     };
 
@@ -898,7 +898,7 @@ namespace Models
   protected:
     // The actual work process grouped by thoughts, skills, tools, replies, and artifacts.
     shared_ptr<GetNodeDetailResponseBody::AgentWorkProcess> agentWorkProcess_ {};
-    // The artifacts. These include the saved node work records and artifacts.
+    // The artifacts, which are saved node work records or outputs.
     shared_ptr<vector<GetNodeDetailResponseBody::Artifacts>> artifacts_ {};
     // The sequence number of the node execution attempt.
     shared_ptr<int64_t> attemptSeq_ {};
@@ -906,11 +906,11 @@ namespace Models
     shared_ptr<string> code_ {};
     // The conversation archive status. Valid values: ACTIVE, ARCHIVING, and ARCHIVED.
     shared_ptr<string> conversationArchiveStatus_ {};
-    // The timestamp when the conversation archiving is completed, in seconds.
+    // The timestamp when the conversation archiving is completed. Unit: seconds.
     shared_ptr<int64_t> conversationArchivedTime_ {};
     // The node conversation ID. This parameter is empty if the conversation is not created.
     shared_ptr<string> conversationId_ {};
-    // Indicates whether the current node conversation accepts further input.
+    // Specifies whether the current node conversation can continue to receive input.
     shared_ptr<bool> conversationWritable_ {};
     // The display name of the node owner. This parameter is empty if the owner is unknown.
     shared_ptr<string> handler_ {};
@@ -926,9 +926,9 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The node result summary, excluding inline content.
     Darabonba::Json result_ {};
-    // Indicates whether a follow-up turn is pending dispatch.
+    // Specifies whether there is a pending follow-up turn to be dispatched.
     shared_ptr<bool> resumePending_ {};
-    // The run log. This includes the saved node work records and artifacts.
+    // The run log, which contains saved node work records or outputs.
     shared_ptr<vector<GetNodeDetailResponseBody::RunLog>> runLog_ {};
     // stateVersion
     shared_ptr<int64_t> stateVersion_ {};

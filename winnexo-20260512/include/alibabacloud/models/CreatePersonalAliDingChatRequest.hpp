@@ -102,9 +102,9 @@ namespace Models
     protected:
       // The cron expression for the timed scheduling node.
       shared_ptr<string> cron_ {};
-      // **Enable or disable**
+      // **Enable/Disable**
       shared_ptr<bool> enabled_ {};
-      // The preset mode, which can be ignored.
+      // The preset mode. You can ignore this parameter.
       shared_ptr<string> preset_ {};
     };
 
@@ -206,9 +206,9 @@ namespace Models
 
 
   protected:
-    // The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.
+    // The platform application token issued by the console. If this parameter is passed, the operation is performed as the user specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The ID of the DingTalk group chat session.
+    // The ID of the group chat session in DingTalk.
     // 
     // This parameter is required.
     shared_ptr<string> chatId_ {};
@@ -222,17 +222,17 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> historyStartTime_ {};
-    // The content of meeting notes (optional), which is used for auxiliary analysis.
+    // The content of the meeting notes. This parameter is optional and is used for auxiliary analysis.
     shared_ptr<string> notes_ {};
     // The name of the digital employee (the name of the operating object, optional).
     shared_ptr<string> operatingObjectName_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
-    // The resource tags (optional). The value is a JSON string list, such as ["tagA","tagB"].
+    // The resource tags. This parameter is optional and accepts a JSON string list, such as ["tagA","tagB"].
     shared_ptr<string> sourceTags_ {};
-    // The tenant ID. This is a common parameter and is explicitly passed by using the --tenant-id option in winnexo-cli.
+    // The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using --tenant-id.
     shared_ptr<string> tenantId_ {};
     // The feature update frequency.
     shared_ptr<CreatePersonalAliDingChatRequest::UpdateFrequency> updateFrequency_ {};

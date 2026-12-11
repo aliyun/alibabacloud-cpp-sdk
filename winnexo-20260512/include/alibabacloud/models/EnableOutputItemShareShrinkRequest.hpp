@@ -123,21 +123,23 @@ namespace Models
   protected:
     // The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Specify either opsUserId or opsUserCode. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Specify either opsUserId or opsUserCode. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
-    // The output item ID.
+    // The ID of the output item.
     shared_ptr<string> outputItemId_ {};
-    // The output item name. This parameter must be used together with sessionId. If multiple output items share the same name, the request is rejected and a prompt is returned to use outputItemId instead.
+    // The name of the output item. This parameter must be used together with sessionId. If multiple output items share the same name, the request is rejected and you are prompted to use outputItemId instead.
     shared_ptr<string> outputItemName_ {};
     // The session ID used for exact filtering. The length is 1 to 128 characters. This parameter applies to common sessions, skill sessions, and the executionId of task executions.
     shared_ptr<string> sessionId_ {};
-    // The sharing scope. Valid values: PUBLIC (accessible to all users) and SPECIFIED (accessible to specified users or user groups).
+    // The sharing scope. Valid values:
+    // - PUBLIC: Accessible to all users.
+    // - SPECIFIED: Accessible to specified users or user groups.
     shared_ptr<string> shareAccessType_ {};
-    // The list of user group IDs for the specified scope.
+    // The list of user group IDs within the specified scope.
     shared_ptr<string> shareUserGroupIdsShrink_ {};
-    // The list of platform user IDs for the specified scope.
+    // The list of platform user IDs within the specified scope.
     shared_ptr<string> shareUserIdsShrink_ {};
     // The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
     shared_ptr<string> tenantId_ {};

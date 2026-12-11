@@ -158,33 +158,33 @@ namespace Models
 
 
   protected:
-    // The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.
+    // The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The business status filter, which supports seven states.
+    // The business statuses to filter by.
     shared_ptr<string> businessStatusesShrink_ {};
     // The collaboration workspace ID.
     // 
     // This parameter is required.
     shared_ptr<string> collaborationGroupId_ {};
-    // The work item type filter.
+    // The work item types to filter by.
     shared_ptr<string> itemTypesShrink_ {};
     // The keyword for fuzzy search in the title or description.
     shared_ptr<string> keyword_ {};
-    // The maximum number of entries to return per page. Valid values: 1 to 100. This parameter takes precedence over pageSize if both are specified.
+    // The maximum number of entries to return per page. Valid values: 1 to 100. This parameter takes precedence over pageSize if both are provided.
     shared_ptr<int64_t> maxResults_ {};
-    // The pagination token, which is obtained from the nextToken value returned in the previous response. This parameter takes precedence over page if both are specified.
+    // The pagination token returned from the previous response. This parameter takes precedence over page if both are provided.
     shared_ptr<string> nextToken_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Pass either this parameter or opsUserId. If both are provided, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Pass either this parameter or opsUserCode. If both are provided, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
-    // The page number. This parameter is ignored if nextToken is specified.
+    // The page number. This parameter is ignored if nextToken is provided.
     shared_ptr<int64_t> page_ {};
     // The number of entries per page. Valid values: 1 to 100.
     shared_ptr<int64_t> pageSize_ {};
-    // The priority filter.
+    // The priorities to filter by.
     shared_ptr<string> prioritiesShrink_ {};
-    // The personal scope filter.
+    // The personal scope to filter by.
     shared_ptr<string> scope_ {};
     // The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
     shared_ptr<string> tenantId_ {};

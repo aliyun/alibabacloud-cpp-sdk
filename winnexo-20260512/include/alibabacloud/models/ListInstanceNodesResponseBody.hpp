@@ -179,15 +179,15 @@ namespace Models
 
 
     protected:
-      // The conclusion of the node result. This parameter is empty if there is no conclusion.
+      // The conclusion of the node result. Empty if there is no conclusion.
       shared_ptr<string> conclusion_ {};
-      // The total number of seconds from the first execution to the terminal state. This parameter is empty if the time is missing.
+      // The total number of seconds from the first run to the terminal state. Empty if the time is missing.
       shared_ptr<int64_t> duration_ {};
-      // The time when the node was first executed. This parameter is empty for historical or unexecuted nodes.
+      // The time when the node was first run. Empty for historical or unrun nodes.
       shared_ptr<string> enteredAt_ {};
-      // The time when the node actually entered the terminal state. This parameter is empty if the node has not finished.
+      // The time when the node actually entered the terminal state. Empty if the node has not finished.
       shared_ptr<string> finishedAt_ {};
-      // The display name of the node handler. This parameter is empty if the handler is unknown.
+      // The display name of the node owner. Empty if unknown.
       shared_ptr<string> handler_ {};
       // The lane position of the node in the workflow graph.
       shared_ptr<int64_t> lane_ {};
@@ -203,7 +203,7 @@ namespace Models
       shared_ptr<int64_t> rank_ {};
       // The original running status of the node, such as READY, RUNNING, WAITING, SUCCEEDED, or FAILED.
       shared_ptr<string> status_ {};
-      // The reason for waiting, such as HUMAN_INPUT, HUMAN_STEP, REVIEW, MANUAL_PAUSE, or UNBLOCK. This parameter is empty if the node is not waiting.
+      // The wait reason, such as HUMAN_INPUT, HUMAN_STEP, REVIEW, MANUAL_PAUSE, or UNBLOCK. Empty if the node is not waiting.
       shared_ptr<string> waitType_ {};
     };
 
@@ -256,7 +256,7 @@ namespace Models
   protected:
     // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The physical workflow instance ID, which is the planId.
+    // The physical workflow instance ID (planId).
     shared_ptr<string> instanceId_ {};
     // The error description.
     shared_ptr<string> message_ {};

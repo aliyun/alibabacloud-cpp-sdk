@@ -212,7 +212,7 @@ namespace Models
       shared_ptr<string> attachmentId_ {};
       // The content type.
       shared_ptr<string> contentType_ {};
-      // The access URL of the attachment (OpenAPI 302 redirect).
+      // The access URL of the attachment (prefixed with an OpenAPI 302 redirect).
       shared_ptr<string> refUrl_ {};
       // The resource ID of the attachment.
       shared_ptr<string> resourceId_ {};
@@ -598,7 +598,7 @@ namespace Models
     shared_ptr<bool> canRename_ {};
     // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The ID of the collaboration workspace.
+    // The ID of the collaboration space.
     shared_ptr<string> collaborationGroupId_ {};
     // The list of user IDs of the collaborators.
     shared_ptr<vector<int64_t>> collaboratorUserIds_ {};
@@ -628,7 +628,7 @@ namespace Models
     shared_ptr<string> itemType_ {};
     // The time when the work item last entered the processing state, in ISO 8601 format.
     shared_ptr<string> lastProcessingAt_ {};
-    // Indicates whether the topic is a free exploration topic during the compatibility period.
+    // Indicates whether the topic is a legacy free exploration topic during the compatibility period.
     shared_ptr<bool> legacyTopic_ {};
     // The list of user IDs of the visible members.
     shared_ptr<vector<int64_t>> memberUserIds_ {};
@@ -662,7 +662,7 @@ namespace Models
     shared_ptr<string> title_ {};
     // The time zone when the task was triggered.
     shared_ptr<string> triggerTimezone_ {};
-    // The time when the task was triggered, in ISO 8601 format.
+    // The trigger time of the task, in ISO 8601 format.
     shared_ptr<string> triggeredAt_ {};
     // The optimistic version number.
     shared_ptr<int64_t> version_ {};
@@ -672,7 +672,7 @@ namespace Models
     shared_ptr<string> visibilitySource_ {};
     // The ID of the work item.
     shared_ptr<string> workItemId_ {};
-    // The workflow status projection (four states).
+    // The four-state workflow projection.
     shared_ptr<string> workflowStatus_ {};
     // The list of IDs of the bound workflow templates.
     shared_ptr<vector<string>> workflowTemplateIds_ {};

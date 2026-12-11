@@ -96,17 +96,17 @@ namespace Models
   protected:
     // The response code.
     shared_ptr<string> code_ {};
-    // The target knowledge base ID, which is echoed back from the request parameters.
+    // The target knowledge base ID, echoed from the request parameters.
     shared_ptr<string> knowledgeId_ {};
     // The status code description.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The source directory ID, which is echoed back from the request parameters.
+    // The source directory ID, echoed from the request parameters.
     shared_ptr<string> sourceDirectoryId_ {};
     // The unique identifier on the business system side, which is the business ID.
     shared_ptr<string> sourceId_ {};
-    // The target directory ID, which is echoed back from the request parameters.
+    // The target directory ID, echoed from the request parameters.
     shared_ptr<string> targetDirectoryId_ {};
   };
 

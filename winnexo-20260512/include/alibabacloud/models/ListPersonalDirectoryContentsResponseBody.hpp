@@ -145,13 +145,13 @@ namespace Models
 
 
       protected:
-        // The ID of the bound object.
+        // The bound object ID.
         shared_ptr<string> objectId_ {};
-        // The name of the object.
+        // The object name.
         shared_ptr<string> objectName_ {};
-        // The object type of the attached object, such as customer or project.
+        // The bound object type, such as customer or project.
         shared_ptr<string> objectType_ {};
-        // The display name of the object type, such as "Customer". This name is parsed from the graph schema. If the cache is missing, the value is null.
+        // The display name of the object type, such as Customer. This name is parsed from the graph schema. If the cache is missing, the value is null.
         shared_ptr<string> objectTypeName_ {};
       };
 
@@ -287,7 +287,7 @@ namespace Models
       shared_ptr<vector<Items::ObjectBindings>> objectBindings_ {};
       // The number of resources in the FAILED state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
       shared_ptr<int64_t> sourceFailedCount_ {};
-      // The ownership type of the knowledge base. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).
+      // The knowledge base ownership type. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).
       shared_ptr<string> sourceKind_ {};
       // The number of resources in the READY state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
       shared_ptr<int64_t> sourceReadyCount_ {};

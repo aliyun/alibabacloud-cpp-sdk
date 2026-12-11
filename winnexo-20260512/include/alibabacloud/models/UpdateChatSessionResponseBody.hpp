@@ -178,7 +178,7 @@ namespace Models
       shared_ptr<int64_t> createdAt_ {};
       // The message ID.
       shared_ptr<string> id_ {};
-      // Indicates whether the session has expired, which means the creation time is more than 30 days ago.
+      // Indicates whether the creation time is more than 30 days ago.
       shared_ptr<bool> isExpired_ {};
       // The associated object ID.
       Darabonba::Json metadata_ {};
@@ -188,7 +188,7 @@ namespace Models
       shared_ptr<string> object_ {};
       // The associated object ID.
       shared_ptr<string> objectId_ {};
-      // The operation object name.
+      // The name of the operation object.
       shared_ptr<vector<string>> operatingObjectName_ {};
       // The title.
       shared_ptr<string> title_ {};
@@ -229,9 +229,9 @@ namespace Models
 
 
   protected:
-    // The business status code. A value of 200 indicates success. A backend error code such as ERR.* or InvalidParameter.* indicates failure.
+    // The business status code. A value of 200 indicates success. A backend error code (ERR.* or InvalidParameter.*) indicates failure.
     shared_ptr<string> code_ {};
-    // The error description. This field is empty if the request is successful.
+    // The error message. This parameter is empty if the request is successful.
     shared_ptr<string> message_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};

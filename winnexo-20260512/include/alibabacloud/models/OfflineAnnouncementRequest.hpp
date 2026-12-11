@@ -79,13 +79,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> announcementId_ {};
-    // The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
+    // The platform application token issued by the console. If specified, the operation is executed as the user identity specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
-    // The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using --tenant-id.
+    // The tenant ID. This is a common parameter. For winnexo-cli, explicitly pass this parameter by using --tenant-id.
     shared_ptr<string> tenantId_ {};
   };
 

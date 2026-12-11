@@ -114,9 +114,9 @@ namespace Models
   protected:
     // The response code.
     shared_ptr<string> code_ {};
-    // The bound directory ID. If this parameter is passed in the request body, the value is echoed back. If the default root directory is used, the value is null.
+    // The ID of the bound directory. If this parameter is passed in the request body, it is echoed back. If the default root directory is used, the value is null.
     shared_ptr<string> directoryId_ {};
-    // The creation time in ISO 8601 format.
+    // The creation time in ISO8601 format.
     shared_ptr<string> gmtCreate_ {};
     // The status code description.
     shared_ptr<string> message_ {};
@@ -124,9 +124,9 @@ namespace Models
     shared_ptr<string> name_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The resource scope. This value is fixed to PERSONAL.
+    // The resource scope, which is fixed to PERSONAL.
     shared_ptr<string> scope_ {};
-    // The unique identifier on the business system side, which is the business ID.
+    // The unique identifier in the business system, which is the business ID.
     shared_ptr<string> sourceId_ {};
     // The resource status. The initial status in the creation pipeline is mostly PENDING. If the on_create operation fails, the status is FAILED.
     shared_ptr<string> status_ {};

@@ -130,7 +130,7 @@ namespace Models
 
 
   protected:
-    // The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.
+    // The platform application token issued by the console. If this parameter is passed, the operation is performed as the user specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
     // The credential ID.
     // 
@@ -140,7 +140,7 @@ namespace Models
     shared_ptr<string> description_ {};
     // The directory ID.
     shared_ptr<string> directoryId_ {};
-    // The Lark Minutes token, which is the unique identifier of the minutes. This parameter is required.
+    // The Lark Minutes token (the unique identifier of the Lark Minutes record, required).
     // 
     // This parameter is required.
     shared_ptr<string> minuteToken_ {};
@@ -148,11 +148,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The name of the digital employee, which is the name of the operating object. This parameter is optional.
+    // The name of the digital worker (the name of the operating object, optional).
     shared_ptr<string> operatingObjectName_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
     // The list of resource tag JSON strings.
     shared_ptr<string> sourceTags_ {};

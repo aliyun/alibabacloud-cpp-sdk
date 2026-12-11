@@ -121,13 +121,13 @@ namespace Models
 
 
   protected:
-    // The platform application token issued by the console. If specified, the request is executed as the user specified by opsUserId or opsUserCode.
+    // The platform application token issued by the console. If this parameter is provided, the request is executed as the user specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
     // The directory ID.
     shared_ptr<string> directoryId_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must provide either this parameter or opsUserId. If both are provided, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must provide either this parameter or opsUserCode. If both are provided, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
     // The current page number.
     shared_ptr<int64_t> page_ {};
@@ -135,15 +135,15 @@ namespace Models
     shared_ptr<int64_t> pageSize_ {};
     // The field by which to sort the returned results. Valid values:
     // 
-    // - event_time: The time when the event was created.
-    // - event_execute_start_time: The time when the event execution started.
-    // - event_execute_finish_time: The time when the event execution was completed.
+    // - event_time: the creation time of the event.
+    // - event_execute_start_time: the start time of the event execution.
+    // - event_execute_finish_time: the completion time of the event execution.
     shared_ptr<string> sortField_ {};
-    // Specifies the sort order. This parameter takes effect only when sortBy is specified. Valid values: ASC and DESC (case-insensitive).
+    // The sort order. This parameter takes effect only when the sorting field is specified. Valid values: ASC and DESC. The values are case-insensitive.
     shared_ptr<string> sortOrder_ {};
     // The list of service source types.
     shared_ptr<string> sourceTypes_ {};
-    // The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
+    // The tenant ID. This is a common parameter. If this parameter is not specified, the default tenant of the caller is used.
     shared_ptr<string> tenantId_ {};
   };
 

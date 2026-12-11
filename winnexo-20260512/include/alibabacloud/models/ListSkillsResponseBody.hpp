@@ -189,9 +189,9 @@ namespace Models
       shared_ptr<string> description_ {};
       // The execution mode, such as CODE_AGENT or SYSTEM.
       shared_ptr<string> executeMode_ {};
-      // Specifies whether global access is allowed.
+      // Specifies whether the skill is globally accessible.
       shared_ptr<bool> globalAccess_ {};
-      // Specifies whether unpublished draft modifications exist.
+      // Specifies whether unpublished draft changes exist.
       shared_ptr<bool> hasDraftChanges_ {};
       // The file name.
       shared_ptr<string> name_ {};
@@ -270,7 +270,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The list of skill cards.
     shared_ptr<vector<ListSkillsResponseBody::Items>> items_ {};
-    // The prompt message.
+    // The message.
     shared_ptr<string> message_ {};
     // The page number.
     shared_ptr<int32_t> page_ {};

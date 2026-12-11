@@ -123,13 +123,13 @@ namespace Models
   protected:
     // The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The name of the new file. This parameter is optional. If this parameter is not specified or is left empty, the original file name is retained.
+    // The name of the new file. This parameter is optional. If you do not specify this parameter or specify an empty string, the original file name is retained.
     shared_ptr<string> fileName_ {};
-    // The OSS persistence address of the new file, which is returned by the upload signature operation.
+    // The OSS persistence address of the new file, which is returned by the upload signature API operation.
     // 
     // This parameter is required.
     shared_ptr<string> filePath_ {};
-    // The public access URL of the new file. The URL may contain a temporary signature.
+    // The public access URL of the new file, which may contain a temporary signature.
     // 
     // This parameter is required.
     shared_ptr<string> filePublicUrl_ {};
@@ -137,17 +137,17 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> fileRecordId_ {};
-    // Specifies whether to synchronously wait for the reparsing to complete. Default value: false, which indicates asynchronous queuing.
+    // Specifies whether to synchronously wait for reparsing to complete. Default value: false, which indicates asynchronous queuing.
     shared_ptr<bool> forceSync_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
     // The ID of the personal FILE data source to be replaced. The ID is unique within the tenant.
     // 
     // This parameter is required.
     shared_ptr<string> sourceId_ {};
-    // The tenant ID. This is a common parameter. For winnexo-cli, it is explicitly passed by using the --tenant-id option.
+    // The tenant ID, which is a common parameter. Explicitly pass this parameter by using --tenant-id in winnexo-cli.
     shared_ptr<string> tenantId_ {};
   };
 

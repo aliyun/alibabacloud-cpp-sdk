@@ -96,19 +96,19 @@ namespace Models
   protected:
     // The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The ID of the collaboration workspace.
+    // The collaboration space ID.
     // 
     // This parameter is required.
     shared_ptr<string> collaborationGroupId_ {};
-    // The key of the starting node for the rerun, which includes fixed planning nodes and business execution nodes.
+    // The key of the starting node for the rerun, including fixed planning nodes and business execution nodes.
     // 
     // This parameter is required.
     shared_ptr<string> nodeKey_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
-    // The current physical plan ID after the rerun. Rerunning a fixed planning node may generate a new plan. Use this value for subsequent queries.
+    // The ID of the current physical plan after the rerun. Rerunning a fixed planning node may generate a new plan. Use this value for subsequent queries.
     // 
     // This parameter is required.
     shared_ptr<string> planId_ {};

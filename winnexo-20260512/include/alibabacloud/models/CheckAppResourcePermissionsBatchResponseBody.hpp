@@ -96,7 +96,7 @@ namespace Models
       shared_ptr<bool> allowed_ {};
       // The target permission.
       shared_ptr<string> permission_ {};
-      // The dot-separated resource key. The first segment is the APP application key.
+      // The dot-separated resource key with the APP application key as the first segment.
       shared_ptr<string> resourceKey_ {};
       // The resource type. Set the value to APP_RESOURCE.
       shared_ptr<string> resourceType_ {};
@@ -137,7 +137,7 @@ namespace Models
   protected:
     // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The error description. This field is empty if the request is successful.
+    // The error description. This parameter is empty if the request is successful.
     shared_ptr<string> message_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};

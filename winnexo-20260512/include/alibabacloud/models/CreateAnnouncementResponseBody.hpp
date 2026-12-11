@@ -109,20 +109,20 @@ namespace Models
     shared_ptr<string> code_ {};
     // The creator.
     shared_ptr<int64_t> createdBy_ {};
-    // The message.
+    // The prompt message.
     shared_ptr<string> message_ {};
-    // The publish time in ISO 8601 format. This parameter is empty for drafts.
+    // The publish time. The value is empty for drafts and is in ISO 8601 format.
     shared_ptr<string> publishedAt_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The source type of the dictionary file. Valid values: OSS: Object Storage Service (OSS). ORIGIN: The previously uploaded dictionary is retained.
+    // The source type of the dictionary file. Valid values: OSS: OSS open storage. ORIGIN: Retain the previously uploaded dictionary.
     shared_ptr<string> sourceType_ {};
     // The refund status. If a refund is in progress, you must query and confirm the refund status. Valid values:
-    // - SUCCESS: All successful.
+    // - SUCCESS: All succeeded.
     // - FAIL: Failed.
     // - WAIT_PAY: Waiting for refund.
     // - EXPIRE: Expired.
-    // - PAYING: Refund in progress.
+    // - PAYING: Refunding.
     // - TERMINATE: Refund terminated.
     shared_ptr<string> status_ {};
   };

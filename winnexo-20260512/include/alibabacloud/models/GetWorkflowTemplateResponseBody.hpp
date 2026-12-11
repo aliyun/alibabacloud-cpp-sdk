@@ -188,27 +188,25 @@ namespace Models
     protected:
       // The model tier.
       shared_ptr<string> modelMode_ {};
-      // The name of the step.
+      // The step name.
       shared_ptr<string> name_ {};
       // The name of the agent owner.
       shared_ptr<string> ownerAgentName_ {};
-      // The owner type. Valid values:
-      // - MEMBER: Human.
-      // - AGENT: Agent.
+      // The owner type. Valid values: MEMBER: Human. AGENT: Agent.
       shared_ptr<string> ownerType_ {};
       // The user ID of the human owner.
       shared_ptr<int64_t> ownerUserId_ {};
-      // Specifies whether to manually review the output. Default value: false. This can be enabled only for digital workers. Review tasks are automatically sent to the owner.
+      // Specifies whether to manually review the output. Default value: false. This can only be enabled for digital employees. Review tasks are automatically sent to the person in charge.
       shared_ptr<bool> reviewOutput_ {};
-      // The list of user IDs of the reviewers.
+      // The list of reviewer user IDs.
       shared_ptr<vector<int64_t>> reviewerUserIds_ {};
-      // The order of the step.
+      // The step order.
       shared_ptr<int64_t> sortOrder_ {};
-      // The processing instructions for the step.
+      // The step processing description.
       shared_ptr<string> specification_ {};
-      // The array of structured segments for the step instructions. Supports text, mention, skill, app, files, and web_search. The fields and nested attachments of each segment are preserved as returned by the backend.
+      // The structured segment array for the step description. Supports text, mention, skill, app, files, and web_search. The fields and nested attachments of each segment are retained as returned by the backend.
       shared_ptr<vector<Darabonba::Json>> specificationJson_ {};
-      // The ID of the step.
+      // The step ID.
       shared_ptr<string> stepId_ {};
     };
 
@@ -347,37 +345,35 @@ namespace Models
     shared_ptr<string> code_ {};
     // The user ID of the creator.
     shared_ptr<int64_t> createdByUserId_ {};
-    // The description of the template.
+    // The template description.
     shared_ptr<string> description_ {};
     // The node dependency edges. Each item contains from and to fields that reference stable stepIds. An explicit empty array indicates no dependencies.
     shared_ptr<vector<Darabonba::Json>> edges_ {};
-    // The current effective version number of the template. An empty value indicates that only a draft exists and the template cannot be used for work items.
+    // The current effective version number of the template. An empty value indicates that only a draft exists and it cannot be used for work items.
     shared_ptr<string> effectiveVersion_ {};
     // The creation time in ISO 8601 format.
     shared_ptr<string> gmtCreate_ {};
     // The modification time in ISO 8601 format.
     shared_ptr<string> gmtModified_ {};
-    // The optional canvas layout, indexed by stepId. This affects only the display and does not determine dependencies.
+    // The optional canvas layout, indexed by stepId. This only affects the display and does not determine dependencies.
     Darabonba::Json layout_ {};
     // The error description.
     shared_ptr<string> message_ {};
-    // The name of the template.
+    // The template name.
     shared_ptr<string> name_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};
-    // The schema version of the template. The current value is 2, which is independent of the business version vN.
+    // The template schema version. The current value is 2, which is independent of the business version vN.
     shared_ptr<int64_t> schemaVersion_ {};
     // The ordered steps.
     shared_ptr<vector<GetWorkflowTemplateResponseBody::Steps>> steps_ {};
-    // The ID of the template.
+    // The template ID.
     shared_ptr<string> templateId_ {};
-    // The optimistic version number.
+    // The optimistic lock version number.
     shared_ptr<string> version_ {};
     // The version description.
     shared_ptr<string> versionDescription_ {};
-    // The version status. Valid values:
-    // - DRAFT: Draft.
-    // - SUBMITTED: Submitted.
+    // The version status. Valid values: DRAFT: Draft. SUBMITTED: Submitted.
     shared_ptr<string> versionStatus_ {};
   };
 

@@ -96,7 +96,7 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // The status code description.
+    // The description of the status code.
     shared_ptr<string> message_ {};
     // The file name.
     shared_ptr<string> name_ {};

@@ -106,7 +106,7 @@ namespace Models
       shared_ptr<string> name_ {};
       // The skill code.
       shared_ptr<string> skillCode_ {};
-      // The source ID list of the related skill.
+      // The list of associated skill source IDs.
       shared_ptr<vector<string>> sourceIds_ {};
     };
 
@@ -287,11 +287,11 @@ namespace Models
     shared_ptr<string> code_ {};
     // The status code description.
     shared_ptr<string> message_ {};
-    // The related objects.
+    // The associated objects.
     shared_ptr<vector<GetScheduledTaskUnderstandDetailResponseBody::RelatedObjects>> relatedObjects_ {};
-    // The related semantics.
+    // The associated semantics.
     shared_ptr<vector<GetScheduledTaskUnderstandDetailResponseBody::RelatedSemantics>> relatedSemantics_ {};
-    // The related skills.
+    // The associated skills.
     shared_ptr<vector<GetScheduledTaskUnderstandDetailResponseBody::RelatedSkills>> relatedSkills_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

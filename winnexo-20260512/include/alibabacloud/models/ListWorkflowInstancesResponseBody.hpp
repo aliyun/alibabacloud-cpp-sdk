@@ -141,7 +141,7 @@ namespace Models
       protected:
         // The number of visible nodes that have succeeded or been skipped.
         shared_ptr<int64_t> completedCount_ {};
-        // The total number of visible nodes in the current graph. This number is not fixed at six.
+        // The total number of visible nodes in the current graph. This value is not fixed to six.
         shared_ptr<int64_t> totalCount_ {};
       };
 
@@ -221,7 +221,7 @@ namespace Models
       protected:
         // The display name of the current handler.
         shared_ptr<string> handler_ {};
-        // The identifier of the handler or digital employee.
+        // The identifier of the handler or digital worker.
         shared_ptr<string> handlerId_ {};
         // The nodeKey of the actual running node.
         shared_ptr<string> nodeId_ {};
@@ -309,7 +309,7 @@ namespace Models
       protected:
         // The display name of the current handler.
         shared_ptr<string> handler_ {};
-        // The identifier of the handler or digital employee.
+        // The identifier of the handler or digital worker.
         shared_ptr<string> handlerId_ {};
         // The nodeKey of the actual running node.
         shared_ptr<string> nodeId_ {};
@@ -480,21 +480,21 @@ namespace Models
 
 
     protected:
-      // The unique external requirement ID within the space.
+      // The unique external requirement ID in the space.
       shared_ptr<string> businessId_ {};
-      // The ID of the collaboration space.
+      // The collaboration space ID.
       shared_ptr<string> collaborationGroupId_ {};
-      // The time when the logical instance was created. The time follows the ISO 8601 standard.
+      // The time when the logical instance was created, in ISO 8601 format.
       shared_ptr<string> createdAt_ {};
-      // The first active node. The value is null if the instance is in a terminal state.
+      // The first active node. This value is null if the instance is in a terminal state.
       shared_ptr<Items::CurrentNode> currentNode_ {};
       // All active nodes. Parallel DAGs are supported.
       shared_ptr<vector<Items::CurrentNodes>> currentNodes_ {};
-      // The time when the current plan reached a terminal state. The value is null if the plan has not ended.
+      // The time when the current plan reached a terminal state. This value is null if the plan has not ended.
       shared_ptr<string> endedAt_ {};
-      // The external initiator tag. This tag is not used for authentication.
+      // The external initiator label, which is not used for authentication.
       shared_ptr<string> initiator_ {};
-      // The stable logical instance ID. This ID does not change when the work item is restarted.
+      // The stable logical instance ID, which remains unchanged when the work item is restarted.
       shared_ptr<string> instanceId_ {};
       // The original plan pause scope.
       shared_ptr<string> pauseScope_ {};
@@ -506,17 +506,17 @@ namespace Models
       shared_ptr<string> reviewStatus_ {};
       // The revision number of the current physical plan.
       shared_ptr<int64_t> revision_ {};
-      // The current run ID. This ID changes after a restart.
+      // The current run ID, which changes after a restart.
       shared_ptr<string> runId_ {};
       // The original runtime status. Valid values: BUILDING, RUNNING, SUCCEEDED, FAILED, and CANCELLED.
       shared_ptr<string> runtimeStatus_ {};
-      // The time when the current plan node started for the first time. The value is null if the node has not been executed.
+      // The time when the current plan node started for the first time. This value is null if the node has not been executed.
       shared_ptr<string> startedAt_ {};
       // The runtime status version.
       shared_ptr<int64_t> stateVersion_ {};
       // Running/Completed/Failed/Terminated
       shared_ptr<string> status_ {};
-      // The ID of the workflow template bound during creation.
+      // The ID of the workflow template bound at creation.
       shared_ptr<string> templateId_ {};
       // The current requirement title.
       shared_ptr<string> title_ {};

@@ -121,7 +121,7 @@ namespace Models
 
 
   protected:
-    // The ID of the DingTalk group chat session.
+    // The ID of the group chat session in DingTalk.
     shared_ptr<string> chatId_ {};
     // The status code.
     shared_ptr<string> code_ {};
@@ -137,13 +137,13 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The permission scope.
     shared_ptr<string> scope_ {};
-    // The source project ID.
+    // The original project ID.
     shared_ptr<string> sourceId_ {};
     // The call status. Valid values:
-    // - **PENDING**: Awaiting acknowledgment.
-    // - **SUCCESS**: Success.
+    // - **PENDING**: Waiting for receipt.
+    // - **SUCCESS**: Successful.
     // - **FAILED**: Failed.
-    // - **TIMEOUT**: Timeout.
+    // - **TIMEOUT**: Timed out.
     shared_ptr<string> status_ {};
   };
 

@@ -94,7 +94,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The version.
     shared_ptr<string> schemaVersion_ {};
-    // The raw YAML text of the graph schema trimmed based on READ permissions, which retains $ref within the authorized subgraph.
+    // The raw YAML text of the graph schema trimmed by READ permissions, which retains $ref within the authorized subgraph.
     // 
     // This parameter is required.
     shared_ptr<string> yamlEdit_ {};

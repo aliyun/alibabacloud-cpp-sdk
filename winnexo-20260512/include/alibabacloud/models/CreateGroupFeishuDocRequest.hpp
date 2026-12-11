@@ -293,7 +293,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> groupId_ {};
-    // The mirror name.
+    // The name.
     shared_ptr<string> name_ {};
     // The meeting notes content. This parameter is optional and is used for auxiliary analysis.
     shared_ptr<string> notes_ {};
@@ -301,15 +301,15 @@ namespace Models
     shared_ptr<vector<CreateGroupFeishuDocRequest::ObjectBindings>> objectBindings_ {};
     // The name of the operation object.
     shared_ptr<string> operatingObjectName_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either opsUserId or opsUserCode. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either opsUserId or opsUserCode. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
-    // The resource tags. This parameter is optional and accepts a JSON string list, such as ["tagA","tagB"].
+    // The resource tags. This parameter is optional. Specify a JSON string list, such as ["tagA","tagB"].
     shared_ptr<string> sourceTags_ {};
     // The synchronization settings.
     shared_ptr<CreateGroupFeishuDocRequest::SyncConfig> syncConfig_ {};
-    // The tenant ID. This is a common parameter. For winnexo-cli, this parameter is explicitly passed by using the --tenant-id option.
+    // The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using --tenant-id.
     shared_ptr<string> tenantId_ {};
   };
 

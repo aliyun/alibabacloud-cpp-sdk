@@ -189,17 +189,17 @@ namespace Models
       protected:
         // The ID of the Ray job.
         shared_ptr<string> submissionId_ {};
-        // The user ID of the submitter.
+        // The user ID of the timesheet submitter.
         shared_ptr<int64_t> submitterId_ {};
         // The name of the submitter.
         shared_ptr<string> submitterName_ {};
-        // The ID of the target directory.
+        // The target directory ID.
         shared_ptr<string> targetDirectoryId_ {};
-        // The name of the target directory.
+        // The target directory name.
         shared_ptr<string> targetDirectoryName_ {};
-        // The ID of the root directory of the target enterprise knowledge base.
+        // The target enterprise knowledge base root directory ID.
         shared_ptr<string> targetKbRootDirectoryId_ {};
-        // The name of the target enterprise knowledge base.
+        // The target enterprise knowledge base name.
         shared_ptr<string> targetKbRootDirectoryName_ {};
       };
 
@@ -384,7 +384,7 @@ namespace Models
       shared_ptr<string> itemId_ {};
       // The item type.
       shared_ptr<string> itemType_ {};
-      // Indicates whether the resource has a pending knowledge base submission record for approval.
+      // Specifies whether the resource has a pending knowledge base submission record for approval.
       shared_ptr<bool> kbSubmissionPending_ {};
       // The name of the modifier.
       shared_ptr<string> modifierName_ {};
@@ -392,13 +392,13 @@ namespace Models
       shared_ptr<string> name_ {};
       // The object bindings.
       shared_ptr<vector<Darabonba::Json>> objectBindings_ {};
-      // The visibility mode of the knowledge base for digital workers.
+      // The visibility mode of the knowledge base for digital employees.
       shared_ptr<string> ooVisibilityMode_ {};
-      // Indicates whether the resource is read-only.
+      // Specifies whether the resource is read-only.
       shared_ptr<bool> readOnly_ {};
       // The sharing information.
       shared_ptr<vector<Items::ShareInfos>> shareInfos_ {};
-      // Indicates whether shared access is allowed.
+      // Specifies whether shared access is allowed.
       shared_ptr<bool> shared_ {};
       // The number of resources in the FAILED state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
       shared_ptr<int64_t> sourceFailedCount_ {};
@@ -473,9 +473,9 @@ namespace Models
     shared_ptr<string> code_ {};
     // The list of skill cards.
     shared_ptr<vector<ListUserVisibleKnowledgeBaseContentsResponseBody::Items>> items_ {};
-    // The description of the status code.
+    // The status code description.
     shared_ptr<string> message_ {};
-    // The page number. Default value: 1. The pages start from page 1.
+    // The page number. Default value: 1. Pages start from 1.
     shared_ptr<int64_t> page_ {};
     // The number of entries per page.
     shared_ptr<int64_t> pageSize_ {};

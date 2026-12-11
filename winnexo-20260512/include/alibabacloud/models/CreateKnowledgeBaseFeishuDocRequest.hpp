@@ -103,7 +103,7 @@ namespace Models
     protected:
       // The cron expression for the timed scheduling node.
       shared_ptr<string> cron_ {};
-      // **Enable/Disable**
+      // Specifies whether to **enable or disable** the feature.
       // 
       // This parameter is required.
       shared_ptr<bool> enabled_ {};
@@ -270,7 +270,7 @@ namespace Models
 
 
   protected:
-    // The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.
+    // The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
     // The description of the alias.
     shared_ptr<string> description_ {};
@@ -278,23 +278,23 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> directoryId_ {};
-    // The URL of the document.
+    // The document URL.
     // 
     // This parameter is required.
     shared_ptr<string> docUrl_ {};
     // The mirror name.
     shared_ptr<string> name_ {};
-    // The content of the meeting notes (optional), which is used for auxiliary analysis.
+    // The meeting notes content (optional), which is used for auxiliary analysis.
     shared_ptr<string> notes_ {};
     // The object bindings.
     shared_ptr<vector<CreateKnowledgeBaseFeishuDocRequest::ObjectBindings>> objectBindings_ {};
-    // The name of the digital employee (operating object name, optional).
+    // The name of the digital employee (the name of the operating object, optional).
     shared_ptr<string> operatingObjectName_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
-    // The resource tags (optional). The value is a JSON string list, such as ["tagA","tagB"].
+    // The resource tags (optional). The value is a JSON string array, such as ["tagA","tagB"].
     shared_ptr<string> sourceTags_ {};
     // The synchronization settings.
     shared_ptr<CreateKnowledgeBaseFeishuDocRequest::SyncConfig> syncConfig_ {};

@@ -103,21 +103,21 @@ namespace Models
 
 
   protected:
-    // The platform application token issued by the console. If you pass this parameter, the operation is executed as the user specified by opsUserId or opsUserCode.
+    // The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The ID of the collaboration group to which the task belongs, such as cg_101. If you pass this parameter, a group space task is created, and the caller must be a valid group member. If this parameter is empty, a personal task is created.
+    // The ID of the associated collaboration group, such as cg_101. If this parameter is passed, a group workspace task is created, and the caller must be a valid group member. If this parameter is empty, a personal task is created.
     shared_ptr<string> collaborationGroupId_ {};
-    // The name of the active digital employee. This parameter is empty if no digital employee is configured.
+    // The name of the currently effective digital employee. This parameter is empty if it is not configured.
     // 
     // This parameter is required.
     shared_ptr<string> digitalEmployeeNameShrink_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
     // The segments.
     shared_ptr<string> segmentsShrink_ {};
-    // The ID of the effective tenant.
+    // The effective tenant ID.
     shared_ptr<string> tenantId_ {};
     // The natural language task description.
     shared_ptr<string> userInput_ {};

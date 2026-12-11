@@ -103,21 +103,21 @@ namespace Models
 
 
   protected:
-    // 业务状态码，成功为200
+    // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // 节点已有会话ID
+    // The existing session ID of the node.
     shared_ptr<string> conversationId_ {};
-    // 当前物理计划ID
+    // The current physical plan ID.
     shared_ptr<string> instanceId_ {};
-    // 业务状态说明
+    // The business status description.
     shared_ptr<string> message_ {};
-    // 工作流节点key
+    // The workflow node key.
     shared_ptr<string> nodeId_ {};
-    // 消息已入队，可继续查询节点详情
+    // Indicates whether the message is queued. You can continue to query the node details.
     shared_ptr<bool> queued_ {};
-    // 请求追踪ID
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
-    // 已持久化的用户消息ID
+    // The ID of the persisted user message.
     shared_ptr<string> userMessageId_ {};
   };
 

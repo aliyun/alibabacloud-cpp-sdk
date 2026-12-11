@@ -116,9 +116,9 @@ namespace Models
     shared_ptr<string> code_ {};
     // The directory ID.
     shared_ptr<string> directoryId_ {};
-    // The creation time in ISO8601 format.
+    // The creation time in ISO 8601 format.
     shared_ptr<string> gmtCreate_ {};
-    // The knowledge base URL. This parameter echoes the input parameter to facilitate alignment for the caller.
+    // The knowledge base URL, which is echoed from the request parameter for caller alignment.
     shared_ptr<string> kbUrl_ {};
     // The returned message.
     shared_ptr<string> message_ {};

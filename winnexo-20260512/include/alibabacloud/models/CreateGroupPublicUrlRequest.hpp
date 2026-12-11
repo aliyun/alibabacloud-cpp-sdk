@@ -144,29 +144,29 @@ namespace Models
     shared_ptr<string> appToken_ {};
     // The description of the AI assistant.
     shared_ptr<string> description_ {};
-    // The ID of the folder.
+    // The directory ID.
     shared_ptr<string> directoryId_ {};
     // The ID of the project group.
     // 
     // This parameter is required.
     shared_ptr<string> groupId_ {};
-    // The name of the resource.
+    // The name.
     shared_ptr<string> name_ {};
-    // The content of the meeting notes. This parameter is optional and is used for auxiliary analysis.
+    // The content of the meeting notes. Optional. This content is used for auxiliary analysis.
     shared_ptr<string> notes_ {};
-    // The name of the digital employee. This parameter is optional.
+    // The name of the digital worker (the name of the operating object). Optional.
     shared_ptr<string> operatingObjectName_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The identifier of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The identifier of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
     // The URL of the web page.
     // 
     // This parameter is required.
     shared_ptr<string> originalUrl_ {};
-    // The resource tags. This parameter is optional. Specify a JSON array of strings, such as ["tagA","tagB"].
+    // The resource tags. Optional. The value is a JSON array of strings, such as ["tagA","tagB"].
     shared_ptr<string> sourceTags_ {};
-    // The ID of the tenant where the operation takes effect.
+    // The ID of the tenant.
     shared_ptr<string> tenantId_ {};
   };
 

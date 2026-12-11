@@ -135,19 +135,19 @@ namespace Models
 
 
   protected:
-    // The technical names of the selected digital workers.
+    // The technical names of the selected digital employees.
     shared_ptr<vector<string>> agentNames_ {};
     // The business status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The ID of the collaboration workspace to which the work item belongs.
+    // The ID of the collaboration workspace.
     shared_ptr<string> collaborationGroupId_ {};
     // The actual group topic ID, which can be associated in queryWorkItemFeed. This ID cannot be used as a Workflow workItemId.
     shared_ptr<string> conversationId_ {};
-    // The platform user ID of the creator.
+    // The user ID of the creator on the platform.
     shared_ptr<int64_t> createdByUserId_ {};
-    // The work item mode. The value is fixed as FREE_EXPLORATION.
+    // The work item mode. The value is fixed to FREE_EXPLORATION.
     shared_ptr<string> itemType_ {};
-    // The actual topic members, including the creator. For public profiles, members of the entire workspace are not enumerated.
+    // The actual members of the topic, including the creator. For public topics, members of the entire workspace are not enumerated.
     shared_ptr<vector<int64_t>> memberUserIds_ {};
     // The error description.
     shared_ptr<string> message_ {};

@@ -128,10 +128,10 @@ namespace Models
     shared_ptr<string> scope_ {};
     // The unique identifier on the business system side, which is the business ID.
     shared_ptr<string> sourceId_ {};
-    // The signing status. Valid values:
-    // - CREATED: Created but not signed.
-    // - SUCCESS: Signed successfully.
-    // - STOP: Terminated.
+    // The contract status. Valid values:
+    // - CREATED: Created but not contracted.
+    // - SUCCESS: Contracted successfully.
+    // - STOP: Contract terminated.
     shared_ptr<string> status_ {};
   };
 

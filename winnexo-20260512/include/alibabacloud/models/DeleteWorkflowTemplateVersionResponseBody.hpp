@@ -188,29 +188,29 @@ namespace Models
 
 
     protected:
-      // The user ID of the creator of the version.
+      // The user ID of the creator of this version.
       shared_ptr<int64_t> createdByUserId_ {};
-      // The template description of the version. This can be displayed when v1 has no version description.
+      // The template description of this version. This can be displayed when v1 has no version description.
       shared_ptr<string> description_ {};
-      // The time when the version was created. The time is in the ISO 8601 format.
+      // The time when this version was created. The time is in the ISO 8601 format.
       shared_ptr<string> gmtCreate_ {};
-      // The time when the version was modified. The time is in the ISO 8601 format.
+      // The time when this version was modified. The time is in the ISO 8601 format.
       shared_ptr<string> gmtModified_ {};
-      // The time when the version was submitted. The time is in the ISO 8601 format. This is empty for a draft.
+      // The time when this version was submitted. The time is in the ISO 8601 format. This is empty for a draft.
       shared_ptr<string> gmtSubmitted_ {};
-      // Indicates whether this is the only current active version.
+      // Specifies whether this is the only current active version.
       shared_ptr<bool> isEffective_ {};
-      // The template name of the version.
+      // The template name of this version.
       shared_ptr<string> name_ {};
       // The submitted version number on which this version is based. This is empty for a newly created v1. Saving or submitting a draft retains the original source version.
       shared_ptr<string> sourceVersion_ {};
-      // The version status. Valid values: DRAFT and SUBMITTED.
+      // The version status. Valid values: DRAFT: Draft. SUBMITTED: Submitted.
       shared_ptr<string> status_ {};
-      // The number of steps in the version.
+      // The number of steps in this version.
       shared_ptr<int64_t> stepCount_ {};
-      // The user ID of the user who submitted the version. This is empty for a draft.
+      // The user ID of the user who submitted this version. This is empty for a draft.
       shared_ptr<int64_t> submittedByUserId_ {};
-      // The user ID of the last user who modified the version.
+      // The user ID of the user who last modified this version.
       shared_ptr<int64_t> updatedByUserId_ {};
       // The version number.
       shared_ptr<string> version_ {};

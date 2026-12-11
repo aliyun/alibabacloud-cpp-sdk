@@ -177,17 +177,17 @@ namespace Models
 
 
       protected:
-        // Specifies whether the version can be opened in a browser.
+        // Indicates whether the version can be opened in a browser.
         shared_ptr<bool> canBrowserOpen_ {};
-        // Specifies whether the version can be downloaded.
+        // Indicates whether the version can be downloaded.
         shared_ptr<bool> canDownload_ {};
-        // Specifies whether the course can be edited or deleted.
+        // Indicates whether the course can be edited or deleted.
         shared_ptr<bool> canEdit_ {};
-        // Specifies whether the version can be restored to the latest version.
+        // Indicates whether the version can be restored to the latest version.
         shared_ptr<bool> canRestore_ {};
-        // Specifies whether the version can be saved as knowledge.
+        // Indicates whether the version can be saved as knowledge.
         shared_ptr<bool> canSaveAsKnowledge_ {};
-        // Specifies whether the version can be shared.
+        // Indicates whether the version can be shared.
         shared_ptr<bool> canShare_ {};
       };
 
@@ -267,9 +267,9 @@ namespace Models
 
 
     protected:
-      // The number of remaining seats.
+      // The number of available seats.
       shared_ptr<string> availability_ {};
-      // Specifies whether the model supports initiating multiple tool calls in a single response.
+      // Specifies whether the model supports multiple tool calls in a single response.
       shared_ptr<Version::Capabilities> capabilities_ {};
       // The content revision number.
       shared_ptr<int64_t> contentRevision_ {};
@@ -362,7 +362,7 @@ namespace Models
       shared_ptr<string> slideId_ {};
       // The slide order.
       shared_ptr<int64_t> slideIndex_ {};
-      // The signing status. Valid values:
+      // The contract signing status. Valid values:
       // - CREATED: Created but not signed.
       // - SUCCESS: Signed.
       // - STOP: Terminated.
@@ -514,23 +514,23 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The text content. This parameter is used for the CONTENT type.
+    // The text content. This parameter is used when the preview type is CONTENT.
     shared_ptr<string> content_ {};
-    // Indicates whether the preview is degraded to a download. A value of true indicates that the preview is degraded to a download and cannot be opened in an online previewer.
+    // Indicates whether the preview is downgraded to a download. A value of true indicates that the preview is downgraded to a download and cannot be opened in the online previewer.
     shared_ptr<bool> degraded_ {};
     // The expiration time of the download ticket.
     shared_ptr<string> downloadExpiresAt_ {};
     // The short-term signed download URL for the output. You can send a GET request to this URL before it expires.
     shared_ptr<string> downloadUrl_ {};
-    // The file name extension. This parameter is used for the OSS_IMM type.
+    // The file name extension. This parameter is used when the preview type is OSS_IMM.
     shared_ptr<string> fileExt_ {};
-    // The modification time in ISO 8601 format.
+    // The modification time in ISO8601 format.
     shared_ptr<string> gmtModified_ {};
     // The output name.
     shared_ptr<string> itemName_ {};
     // The output item type. Valid values: ppt, html, document, picture, slides, video, audio, email, and others.
     shared_ptr<string> itemType_ {};
-    // The message.
+    // The prompt message.
     shared_ptr<string> message_ {};
     // The output item ID.
     shared_ptr<string> outputItemId_ {};
@@ -538,7 +538,7 @@ namespace Models
     shared_ptr<string> previewExpiresAt_ {};
     // The preview type. Valid values: OSS_IMM, IMAGE, AUDIO, VIDEO, HTML, DING_TALK, VOICE_MEETING, and CONTENT.
     shared_ptr<string> previewType_ {};
-    // The preview URL. This parameter is used for OSS_IMM, DING_TALK, and VOICE_MEETING.
+    // The preview URL. This parameter is used when the preview type is OSS_IMM, DING_TALK, or VOICE_MEETING.
     shared_ptr<string> previewUrl_ {};
     // The read state. Valid values: AVAILABLE, PRUNED, PENDING, and UNVERSIONED.
     shared_ptr<string> readState_ {};

@@ -121,7 +121,7 @@ namespace Models
       protected:
         // The reason why the option is disabled.
         shared_ptr<string> disabledReason_ {};
-        // Specifies whether the feature is enabled. This parameter is available when type is set to web_search.
+        // Indicates whether the feature is enabled. This parameter is available when type is set to web_search.
         // 
         // This parameter is required.
         shared_ptr<bool> enabled_ {};
@@ -235,10 +235,10 @@ namespace Models
       shared_ptr<string> channelName_ {};
       // The notification method. Valid values:
       // 
-      // - **hdm_alarm_sms**: SMS
-      // - **dingtalk**: DingTalk chatbot
-      // - **hdm_alarm_sms_and_email**: SMS and email
-      // - **hdm_alarm_sms,dingtalk**: SMS and DingTalk chatbot
+      // - **hdm_alarm_sms**: SMS.
+      // - **dingtalk**: DingTalk chatbot.
+      // - **hdm_alarm_sms_and_email**: SMS and email.
+      // - **hdm_alarm_sms,dingtalk**: SMS and DingTalk chatbot.
       // 
       // This parameter is required.
       shared_ptr<string> channelType_ {};
@@ -292,7 +292,7 @@ namespace Models
     shared_ptr<vector<GetScheduledTaskPushOptionsResponseBody::Channels>> channels_ {};
     // The status code.
     shared_ptr<string> code_ {};
-    // The prompt message displayed when no third-party account is bound.
+    // The prompt displayed when no third-party account is bound.
     shared_ptr<string> emptyHint_ {};
     // The message.
     shared_ptr<string> message_ {};

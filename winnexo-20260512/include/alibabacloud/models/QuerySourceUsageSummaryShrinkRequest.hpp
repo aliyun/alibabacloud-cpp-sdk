@@ -152,9 +152,9 @@ namespace Models
     shared_ptr<string> eventType_ {};
     // The IDs of the knowledge base folders.
     shared_ptr<string> knowledgeBaseIdsShrink_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
     // The role scope type. Valid values:
     // - **ALL_VISIBLE**: All members.
@@ -170,7 +170,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};
-    // The tenant ID. This is a common parameter. For winnexo-cli, this parameter is explicitly passed by using --tenant-id.
+    // The tenant ID. This is a common parameter. For winnexo-cli, explicitly pass this parameter by using --tenant-id.
     shared_ptr<string> tenantId_ {};
   };
 

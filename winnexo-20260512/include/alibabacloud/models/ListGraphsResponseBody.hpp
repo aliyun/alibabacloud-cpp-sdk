@@ -92,11 +92,11 @@ namespace Models
 
 
     protected:
-      // The business description of the graph. This is an empty string if not configured.
+      // The business description of the graph. If not configured, an empty string is returned.
       // 
       // This parameter is required.
       shared_ptr<string> businessProfile_ {};
-      // The tool display name.
+      // The display name of the tool.
       // 
       // This parameter is required.
       shared_ptr<string> displayName_ {};
@@ -104,7 +104,7 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> graphName_ {};
-      // Specifies whether it is the default group.
+      // Indicates whether this is the default group.
       // 
       // This parameter is required.
       shared_ptr<bool> isDefault_ {};

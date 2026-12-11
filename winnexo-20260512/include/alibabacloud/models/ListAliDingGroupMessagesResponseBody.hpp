@@ -170,13 +170,13 @@ namespace Models
         shared_ptr<string> attachmentType_ {};
         // The execution duration of the asynchronous task.
         shared_ptr<int64_t> durationMs_ {};
-        // The new file name. This parameter is optional. If this parameter is not specified or is an empty string, the original file name is retained.
+        // The new file name. This parameter is optional. If it is not specified or is an empty string, the original file name is retained.
         shared_ptr<string> fileName_ {};
-        // The file size in **bytes**.
+        // The file size in bytes.
         shared_ptr<int64_t> fileSize_ {};
         // The thumbnail height in pixels.
         shared_ptr<int64_t> height_ {};
-        // The media type. The file name extension must be in uppercase, such as XLS, DOC, DOCX, PDF, and XLSX.
+        // The media type. The file name extension must be in uppercase, such as XLS, DOC, DOCX, PDF, or XLSX.
         shared_ptr<string> mimeType_ {};
         // The image width in pixels.
         shared_ptr<int64_t> width_ {};
@@ -249,9 +249,9 @@ namespace Models
       // - **MARKDOWN**: Markdown message.
       // - **ACTIONCARD**: Card message.
       // 
-      // > Message buttons are not supported in Markdown messages.
+      // > Markdown messages cannot use message buttons.
       shared_ptr<string> messageType_ {};
-      // The DingTalk ID of the enterprise customer service representative.
+      // The DingTalk ID of the customer service representative.
       shared_ptr<string> senderId_ {};
       // The name of the message sender.
       shared_ptr<string> senderName_ {};
@@ -306,7 +306,7 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // Indicates whether there is a next page.
+    // Specifies whether there is a next page.
     shared_ptr<bool> hasMore_ {};
     // The file information.
     shared_ptr<vector<ListAliDingGroupMessagesResponseBody::Items>> items_ {};

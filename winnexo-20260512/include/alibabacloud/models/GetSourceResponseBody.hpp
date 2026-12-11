@@ -166,9 +166,9 @@ namespace Models
       // - **file**: File.
       // - **folder**: Folder.
       shared_ptr<string> fileType_ {};
-      // The session analysis result in the form of an OSS URL. The URL expires in one hour.
+      // The session analysis result in the form of an OSS URL. The URL expires after one hour.
       shared_ptr<string> ossUrl_ {};
-      // The DocumentAgent semantic ID.
+      // The semantic ID of DocumentAgent.
       shared_ptr<string> semanticsId_ {};
     };
 
@@ -221,7 +221,7 @@ namespace Models
     protected:
       // The name of the semantic graph to which the object belongs.
       shared_ptr<string> graphName_ {};
-      // The ID of the recommended item, which can be a **feedId** or a mini-app ID.
+      // The ID of the recommended item, which can be a **feedId** or a micro-application ID.
       shared_ptr<string> objectId_ {};
       // The object type, such as customer. This field has a value only when type is set to mention.
       shared_ptr<string> objectType_ {};
@@ -452,7 +452,7 @@ namespace Models
     shared_ptr<bool> hasUnstructuredDocs_ {};
     // The status code description.
     shared_ptr<string> message_ {};
-    // The user name.
+    // The username.
     shared_ptr<string> name_ {};
     // The meeting notes content. This field is optional and is used for auxiliary analysis.
     shared_ptr<string> notes_ {};
@@ -470,13 +470,15 @@ namespace Models
     shared_ptr<string> scope_ {};
     // The datasource config. This field is returned only when includeDetails is set to true. The specific fields vary based on the data source type.
     Darabonba::Json settings_ {};
-    // The skill output ID, which is included when the output is saved as a resource.
+    // The ID of the skill output. This field is included when the output is saved as a resource.
     shared_ptr<string> skillOutputId_ {};
     // The data source ID.
     shared_ptr<string> sourceId_ {};
-    // The ownership type of the knowledge base. Valid values: aliding_kb_doc (Alibaba DingTalk knowledge base document) and normal (common knowledge).
+    // The ownership type of the knowledge base. Valid values:
+    // - aliding_kb_doc: Alibaba DingTalk knowledge base document.
+    // - normal: Common knowledge.
     shared_ptr<string> sourceKind_ {};
-    // The resource tags. This field is optional and is a JSON string list, such as ["tagA","tagB"].
+    // The resource tags. This field is optional and contains a list of JSON strings, such as ["tagA","tagB"].
     shared_ptr<string> sourceTags_ {};
     // The resource type.
     shared_ptr<string> sourceType_ {};

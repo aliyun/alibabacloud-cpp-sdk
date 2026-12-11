@@ -132,7 +132,7 @@ namespace Models
   protected:
     // The common business status code.
     shared_ptr<string> code_ {};
-    // The text content or preview prompt. This field can be empty.
+    // The text body or preview prompt. This field can be empty.
     shared_ptr<string> content_ {};
     // Indicates whether the preview is degraded to a download preview.
     shared_ptr<bool> degraded_ {};

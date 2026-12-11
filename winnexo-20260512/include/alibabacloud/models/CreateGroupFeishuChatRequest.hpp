@@ -102,9 +102,9 @@ namespace Models
     protected:
       // The cron expression for the timed scheduling node.
       shared_ptr<string> cron_ {};
-      // **Enable or disable**.
+      // **Specifies whether to enable or disable the feature.**
       shared_ptr<bool> enabled_ {};
-      // The synchronization preset. Valid values: hourly and daily_2am.
+      // The synchronization preset. Valid values: hourly, daily_2am.
       shared_ptr<string> preset_ {};
     };
 
@@ -206,9 +206,9 @@ namespace Models
 
 
   protected:
-    // The platform application token issued by the console. If you specify this parameter, the operation is executed as the user identified by opsUserId or opsUserCode.
+    // The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // The group chat ID.
+    // The DingTalk group chat ID.
     // 
     // This parameter is required.
     shared_ptr<string> chatId_ {};
@@ -220,15 +220,15 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> groupId_ {};
-    // The start time of historical messages. The format can be YYYY-MM-DD or YYYY-MM-DD HH:MM:SS. If you do not specify this parameter, all visible historical messages are retrieved.
+    // The start time of historical messages. The format is YYYY-MM-DD or YYYY-MM-DD HH:MM:SS. If you do not specify this parameter, all visible historical messages are pulled.
     shared_ptr<string> historyStartTime_ {};
-    // The content of the meeting notes. This parameter is optional and is used for auxiliary analysis.
+    // The meeting notes content (optional). This content is used for auxiliary analysis.
     shared_ptr<string> notes_ {};
-    // The name of the digital employee, which is the name of the operating object. This parameter is optional.
+    // The name of the digital worker (the name of the operating object, optional).
     shared_ptr<string> operatingObjectName_ {};
-    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+    // The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+    // The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
     // The source tags.
     shared_ptr<string> sourceTags_ {};

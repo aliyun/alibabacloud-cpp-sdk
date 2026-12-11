@@ -77,9 +77,9 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // Indicates whether the thread was deleted.
+    // Indicates whether the thread is deleted.
     shared_ptr<bool> deleted_ {};
-    // The status code description.
+    // The description of the status code.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -96,7 +96,7 @@ namespace Models
       shared_ptr<string> authMode_ {};
       // The display name of the tool.
       shared_ptr<string> displayName_ {};
-      // Specifies whether the account is activated.
+      // Indicates whether the account is activated.
       shared_ptr<bool> isActive_ {};
       // The name of the digital employee.
       shared_ptr<string> operatingObjectName_ {};
@@ -137,7 +137,7 @@ namespace Models
   protected:
     // The response status code.
     shared_ptr<string> code_ {};
-    // The list of Skill cards.
+    // The list of skill cards.
     shared_ptr<vector<ListAgentsResponseBody::Items>> items_ {};
     // The message.
     shared_ptr<string> message_ {};

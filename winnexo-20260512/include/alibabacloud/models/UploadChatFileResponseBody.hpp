@@ -124,20 +124,20 @@ namespace Models
     // The status code.
     shared_ptr<string> code_ {};
     // The content type of the file. Valid values:
-    // - **image**: image
-    // - **document**: general document
-    // - **alidoc**: AliDoc
-    // - **text**: text
-    // - **video**: video
-    // - **audio**: audio
-    // - **archive**: archive
-    // - **app**: application
-    // - **link**: shortcut
-    // - **other**: other
+    // - **image**: Image.
+    // - **document**: General document.
+    // - **alidoc**: AliDoc.
+    // - **text**: Text.
+    // - **video**: Video.
+    // - **audio**: Audio.
+    // - **archive**: Archive.
+    // - **app**: Application.
+    // - **link**: Shortcut.
+    // - **other**: Other.
     shared_ptr<string> contentType_ {};
     // The full path name of the file.
     shared_ptr<string> fileName_ {};
-    // The publicly accessible URL of the DingTalk online document.
+    // The publicly accessible URL of the AliDing online document.
     shared_ptr<string> filePublicUrl_ {};
     // The file record ID. This parameter is optional and corresponds to settings.file_record_id.
     shared_ptr<string> fileRecordId_ {};

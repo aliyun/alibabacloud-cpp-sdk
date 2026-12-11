@@ -132,7 +132,7 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The ID of the folder.
+    // The directory ID.
     shared_ptr<string> directoryId_ {};
     // The creation time.
     shared_ptr<string> gmtCreate_ {};
@@ -144,13 +144,13 @@ namespace Models
     shared_ptr<string> name_ {};
     // The URL of the web page.
     shared_ptr<string> originalUrl_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The scope of permissions.
+    // The permission scope.
     shared_ptr<string> scope_ {};
-    // The ID of the source.
+    // The source ID.
     shared_ptr<string> sourceId_ {};
-    // The refund status. If a refund is in progress, you must query and confirm the refund status. Valid values:
+    // The refund status. If a refund is in progress, you must query to confirm the refund status. Valid values:
     // - SUCCESS: All operations succeeded.
     // - FAIL: Failed.
     // - WAIT_PAY: Waiting for refund.

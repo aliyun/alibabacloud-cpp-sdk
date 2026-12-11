@@ -123,9 +123,9 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // The OSS persistent storage address of the replacement file.
+    // The OSS persistence address of the replacement file.
     shared_ptr<string> filePath_ {};
-    // The OSS persistent storage address of the replacement file.
+    // The OSS persistence address of the replacement file.
     shared_ptr<string> filePublicUrl_ {};
     // The ID of the replacement file record.
     shared_ptr<string> fileRecordId_ {};

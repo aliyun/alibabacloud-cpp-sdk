@@ -50,13 +50,167 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
+ * @summary Incrementally binds digital employees that the caller is authorized to use based on the current workspace list. Already bound employees are excluded from the affected count, and the current workspace version is returned upon success.
+ *
+ * @description Incrementally binds digital employees that the caller is authorized to use to the workspace. Already bound items are not included in the affected count.
+ *
+ * @param tmpReq AddCollaborationGroupAgentsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return AddCollaborationGroupAgentsResponse
+ */
+AddCollaborationGroupAgentsResponse Client::addCollaborationGroupAgentsWithOptions(const AddCollaborationGroupAgentsRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  AddCollaborationGroupAgentsShrinkRequest request = AddCollaborationGroupAgentsShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasAgentNames()) {
+    request.setAgentNamesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAgentNames(), "agentNames", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  json body = {};
+  if (!!request.hasAgentNamesShrink()) {
+    body["agentNames"] = request.getAgentNamesShrink();
+  }
+
+  if (!!request.hasCollaborationGroupId()) {
+    body["collaborationGroupId"] = request.getCollaborationGroupId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "AddCollaborationGroupAgents"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/addCollaborationGroupAgents")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<AddCollaborationGroupAgentsResponse>();
+}
+
+/**
+ * @summary Incrementally binds digital employees that the caller is authorized to use based on the current workspace list. Already bound employees are excluded from the affected count, and the current workspace version is returned upon success.
+ *
+ * @description Incrementally binds digital employees that the caller is authorized to use to the workspace. Already bound items are not included in the affected count.
+ *
+ * @param request AddCollaborationGroupAgentsRequest
+ * @return AddCollaborationGroupAgentsResponse
+ */
+AddCollaborationGroupAgentsResponse Client::addCollaborationGroupAgents(const AddCollaborationGroupAgentsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return addCollaborationGroupAgentsWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Adds regular members to a collaboration workspace for valid platform users in the current tenant. Existing members retain their current roles. The response counts only the newly added members.
+ *
+ * @description Adds real users in the current tenant as regular members in batches and returns the number of members that are actually added.
+ *
+ * @param tmpReq AddCollaborationGroupMembersRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return AddCollaborationGroupMembersResponse
+ */
+AddCollaborationGroupMembersResponse Client::addCollaborationGroupMembersWithOptions(const AddCollaborationGroupMembersRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  AddCollaborationGroupMembersShrinkRequest request = AddCollaborationGroupMembersShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasMemberUserIds()) {
+    request.setMemberUserIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getMemberUserIds(), "memberUserIds", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  json body = {};
+  if (!!request.hasCollaborationGroupId()) {
+    body["collaborationGroupId"] = request.getCollaborationGroupId();
+  }
+
+  if (!!request.hasMemberUserIdsShrink()) {
+    body["memberUserIds"] = request.getMemberUserIdsShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "AddCollaborationGroupMembers"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/addCollaborationGroupMembers")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<AddCollaborationGroupMembersResponse>();
+}
+
+/**
+ * @summary Adds regular members to a collaboration workspace for valid platform users in the current tenant. Existing members retain their current roles. The response counts only the newly added members.
+ *
+ * @description Adds real users in the current tenant as regular members in batches and returns the number of members that are actually added.
+ *
+ * @param request AddCollaborationGroupMembersRequest
+ * @return AddCollaborationGroupMembersResponse
+ */
+AddCollaborationGroupMembersResponse Client::addCollaborationGroupMembers(const AddCollaborationGroupMembersRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return addCollaborationGroupMembersWithOptions(request, headers, runtime);
+}
+
+/**
  * @summary Adds multiple tenant members to a specified user group at a time.
  *
  * @description ## Request description
- * - This operation supports adding members in batches by providing a user group ID and one or more user IDs.
- * - Duplicate items in the user ID list do not cause a fault. The system automatically processes the list to ensure that each user is added only once.
+ * - This operation supports the batch addition of members by providing a user group ID and one or more user IDs.
+ * - Duplicate items in the user ID list do not cause faults. The system automatically processes the list to ensure that each user is added only once.
  * - The invoker must have the required permissions to execute this operation.
- * - This API operation is applicable to scenarios where you need to quickly manage team structures or adjust an access control policy.
+ * - This API operation is suitable for scenarios where you need to quickly manage team structures or adjust access control policy.
  *
  * @param tmpReq AddUserGroupMembersRequest
  * @param headers map
@@ -120,10 +274,10 @@ AddUserGroupMembersResponse Client::addUserGroupMembersWithOptions(const AddUser
  * @summary Adds multiple tenant members to a specified user group at a time.
  *
  * @description ## Request description
- * - This operation supports adding members in batches by providing a user group ID and one or more user IDs.
- * - Duplicate items in the user ID list do not cause a fault. The system automatically processes the list to ensure that each user is added only once.
+ * - This operation supports the batch addition of members by providing a user group ID and one or more user IDs.
+ * - Duplicate items in the user ID list do not cause faults. The system automatically processes the list to ensure that each user is added only once.
  * - The invoker must have the required permissions to execute this operation.
- * - This API operation is applicable to scenarios where you need to quickly manage team structures or adjust an access control policy.
+ * - This API operation is suitable for scenarios where you need to quickly manage team structures or adjust access control policy.
  *
  * @param request AddUserGroupMembersRequest
  * @return AddUserGroupMembersResponse
@@ -135,9 +289,9 @@ AddUserGroupMembersResponse Client::addUserGroupMembers(const AddUserGroupMember
 }
 
 /**
- * @summary Invalidates to-do items in batches.
+ * @summary Invalidates to-do items in bulk.
  *
- * @description Invalidates to-do items in batches by a collection of IDs. No error is returned for completed or non-existent items, ensuring idempotence.
+ * @description Invalidates to-do items in bulk by a list of IDs. No error is reported for completed or non-existent items to ensure idempotence.
  *
  * @param tmpReq BatchCancelTodosRequest
  * @param headers map
@@ -194,9 +348,9 @@ BatchCancelTodosResponse Client::batchCancelTodosWithOptions(const BatchCancelTo
 }
 
 /**
- * @summary Invalidates to-do items in batches.
+ * @summary Invalidates to-do items in bulk.
  *
- * @description Invalidates to-do items in batches by a collection of IDs. No error is returned for completed or non-existent items, ensuring idempotence.
+ * @description Invalidates to-do items in bulk by a list of IDs. No error is reported for completed or non-existent items to ensure idempotence.
  *
  * @param request BatchCancelTodosRequest
  * @return BatchCancelTodosResponse
@@ -536,9 +690,9 @@ CheckAppResourcePermissionResponse Client::checkAppResourcePermission(const Chec
 }
 
 /**
- * @summary Checks the resource permissions within applications in batches.
+ * @summary Checks the resource permissions within an application in batches.
  *
- * @description Authenticates applications in a batch and reuses constant-time service queries.
+ * @description Reuses constant-time service queries after authenticating applications in batches.
  *
  * @param tmpReq CheckAppResourcePermissionsBatchRequest
  * @param headers map
@@ -607,9 +761,9 @@ CheckAppResourcePermissionsBatchResponse Client::checkAppResourcePermissionsBatc
 }
 
 /**
- * @summary Checks the resource permissions within applications in batches.
+ * @summary Checks the resource permissions within an application in batches.
  *
- * @description Authenticates applications in a batch and reuses constant-time service queries.
+ * @description Reuses constant-time service queries after authenticating applications in batches.
  *
  * @param request CheckAppResourcePermissionsBatchRequest
  * @return CheckAppResourcePermissionsBatchResponse
@@ -753,9 +907,9 @@ ClearAutoMemoryResponse Client::clearAutoMemory(const ClearAutoMemoryRequest &re
 }
 
 /**
- * @summary Clears all subscriptions of the digital employee for the exact object type.
+ * @summary Clears all followed objects of the specified object type for a digital employee.
  *
- * @description Clears all persistent subscriptions of the current calling user across three independent dimensions: graphName, operatingObjectName, and objectType. This includes historical, MISSING, and permission-hidden records that are invisible in the list. The API does not return the IDs of invisible objects and verifies that the remaining physical records are zero within the same transaction.
+ * @description Clears all persistent follow records of the current calling user based on three independent dimensions: graphName, operatingObjectName, and objectType. This includes historical, MISSING, and permission-hidden records that are invisible in lists. The operation does not return the IDs of invisible objects and verifies that the remaining physical records are zero within the same transaction.
  *
  * @param request ClearOperatingObjectFavoritesRequest
  * @param headers map
@@ -814,9 +968,9 @@ ClearOperatingObjectFavoritesResponse Client::clearOperatingObjectFavoritesWithO
 }
 
 /**
- * @summary Clears all subscriptions of the digital employee for the exact object type.
+ * @summary Clears all followed objects of the specified object type for a digital employee.
  *
- * @description Clears all persistent subscriptions of the current calling user across three independent dimensions: graphName, operatingObjectName, and objectType. This includes historical, MISSING, and permission-hidden records that are invisible in the list. The API does not return the IDs of invisible objects and verifies that the remaining physical records are zero within the same transaction.
+ * @description Clears all persistent follow records of the current calling user based on three independent dimensions: graphName, operatingObjectName, and objectType. This includes historical, MISSING, and permission-hidden records that are invisible in lists. The operation does not return the IDs of invisible objects and verifies that the remaining physical records are zero within the same transaction.
  *
  * @param request ClearOperatingObjectFavoritesRequest
  * @return ClearOperatingObjectFavoritesResponse
@@ -830,7 +984,7 @@ ClearOperatingObjectFavoritesResponse Client::clearOperatingObjectFavorites(cons
 /**
  * @summary Closes workflow to-do items in batches.
  *
- * @description Closes to-do items in batches by workflow. This operation matches all PENDING to-do items for the specified workflow run in the workspace and is idempotent.
+ * @description Closes to-do items in batches by workflow. This operation targets all PENDING to-do items of the specified workflow run in the workspace and is idempotent.
  *
  * @param request CloseWorkflowTodosRequest
  * @param headers map
@@ -887,7 +1041,7 @@ CloseWorkflowTodosResponse Client::closeWorkflowTodosWithOptions(const CloseWork
 /**
  * @summary Closes workflow to-do items in batches.
  *
- * @description Closes to-do items in batches by workflow. This operation matches all PENDING to-do items for the specified workflow run in the workspace and is idempotent.
+ * @description Closes to-do items in batches by workflow. This operation targets all PENDING to-do items of the specified workflow run in the workspace and is idempotent.
  *
  * @param request CloseWorkflowTodosRequest
  * @return CloseWorkflowTodosResponse
@@ -1033,14 +1187,167 @@ CountTodosResponse Client::countTodos(const CountTodosRequest &request) {
 }
 
 /**
- * @summary Creates a product announcement.
+ * @summary Creates a digital employee in the current tenant and returns the employee ID. The caller must have development or management permissions for digital employees. By default, specified user authorization is used, and the creator is granted usage and management permissions.
+ *
+ * @description Creates a digital employee based on business configurations and returns the digital employee ID. The creator is granted usage and management permissions, and can query the details by ID later.
+ *
+ * @param tmpReq CreateAgentRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateAgentResponse
+ */
+CreateAgentResponse Client::createAgentWithOptions(const CreateAgentRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateAgentShrinkRequest request = CreateAgentShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasBusinessAnalysis()) {
+    request.setBusinessAnalysisShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBusinessAnalysis(), "businessAnalysis", "json"));
+  }
+
+  if (!!tmpReq.hasBusinessLogics()) {
+    request.setBusinessLogicsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBusinessLogics(), "businessLogics", "json"));
+  }
+
+  if (!!tmpReq.hasConnectionCodes()) {
+    request.setConnectionCodesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getConnectionCodes(), "connectionCodes", "json"));
+  }
+
+  if (!!tmpReq.hasLinkedDirectories()) {
+    request.setLinkedDirectoriesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getLinkedDirectories(), "linkedDirectories", "json"));
+  }
+
+  if (!!tmpReq.hasRecommendedSkills()) {
+    request.setRecommendedSkillsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getRecommendedSkills(), "recommendedSkills", "json"));
+  }
+
+  if (!!tmpReq.hasRelationObjectTypes()) {
+    request.setRelationObjectTypesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getRelationObjectTypes(), "relationObjectTypes", "json"));
+  }
+
+  if (!!tmpReq.hasSkills()) {
+    request.setSkillsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSkills(), "skills", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  json body = {};
+  if (!!request.hasAvatarUrl()) {
+    body["avatarUrl"] = request.getAvatarUrl();
+  }
+
+  if (!!request.hasBusinessAnalysisShrink()) {
+    body["businessAnalysis"] = request.getBusinessAnalysisShrink();
+  }
+
+  if (!!request.hasBusinessLogicsShrink()) {
+    body["businessLogics"] = request.getBusinessLogicsShrink();
+  }
+
+  if (!!request.hasConnectionCodesShrink()) {
+    body["connectionCodes"] = request.getConnectionCodesShrink();
+  }
+
+  if (!!request.hasDepartmentId()) {
+    body["departmentId"] = request.getDepartmentId();
+  }
+
+  if (!!request.hasDescription()) {
+    body["description"] = request.getDescription();
+  }
+
+  if (!!request.hasDisplayName()) {
+    body["displayName"] = request.getDisplayName();
+  }
+
+  if (!!request.hasGraphName()) {
+    body["graphName"] = request.getGraphName();
+  }
+
+  if (!!request.hasJobDescription()) {
+    body["jobDescription"] = request.getJobDescription();
+  }
+
+  if (!!request.hasLinkedDirectoriesShrink()) {
+    body["linkedDirectories"] = request.getLinkedDirectoriesShrink();
+  }
+
+  if (!!request.hasOperatingObjectName()) {
+    body["operatingObjectName"] = request.getOperatingObjectName();
+  }
+
+  if (!!request.hasPrimaryObjectType()) {
+    body["primaryObjectType"] = request.getPrimaryObjectType();
+  }
+
+  if (!!request.hasRecommendedSkillsShrink()) {
+    body["recommendedSkills"] = request.getRecommendedSkillsShrink();
+  }
+
+  if (!!request.hasRelationObjectTypesShrink()) {
+    body["relationObjectTypes"] = request.getRelationObjectTypesShrink();
+  }
+
+  if (!!request.hasSkillsShrink()) {
+    body["skills"] = request.getSkillsShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateAgent"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/createAgent")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateAgentResponse>();
+}
+
+/**
+ * @summary Creates a digital employee in the current tenant and returns the employee ID. The caller must have development or management permissions for digital employees. By default, specified user authorization is used, and the creator is granted usage and management permissions.
+ *
+ * @description Creates a digital employee based on business configurations and returns the digital employee ID. The creator is granted usage and management permissions, and can query the details by ID later.
+ *
+ * @param request CreateAgentRequest
+ * @return CreateAgentResponse
+ */
+CreateAgentResponse Client::createAgent(const CreateAgentRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return createAgentWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Creates Service notices.
  *
  * @description ## Request description
- * Creates a platform announcement. The caller identity must be mapped to a real platform user in the system O&M tenant and have the announcement management permission.
+ * Creates a platform announcement. The calling identity must be mapped to a real platform user in the system O&M tenant and have the announcement management permission.
  * - `priority`: the importance of the announcement. Valid values: URGENT, IMPORTANT, and GENERAL.
- * - `targetTenantIds` or `targetRoleCodes`: used only when the corresponding target mode is SPECIFIED. Pass the values as a JSON array.
- * - `effectiveStart` or `effectiveEnd`: the time in ISO 8601 format with a time zone.
- * - `publishNow`: specifies whether to publish the announcement immediately after creation. If set to true, the announcement is published immediately. Otherwise, it is saved as a draft.
+ * - `targetTenantIds` / `targetRoleCodes`: used only when the corresponding target mode is SPECIFIED. Pass the values as a JSON array.
+ * - `effectiveStart` / `effectiveEnd`: the time in ISO 8601 format with a time zone.
+ * - `publishNow`: if set to true, the announcement is published immediately after creation. Otherwise, it is saved as a draft.
  *
  * @param tmpReq CreateAnnouncementRequest
  * @param headers map
@@ -1145,14 +1452,14 @@ CreateAnnouncementResponse Client::createAnnouncementWithOptions(const CreateAnn
 }
 
 /**
- * @summary Creates a product announcement.
+ * @summary Creates Service notices.
  *
  * @description ## Request description
- * Creates a platform announcement. The caller identity must be mapped to a real platform user in the system O&M tenant and have the announcement management permission.
+ * Creates a platform announcement. The calling identity must be mapped to a real platform user in the system O&M tenant and have the announcement management permission.
  * - `priority`: the importance of the announcement. Valid values: URGENT, IMPORTANT, and GENERAL.
- * - `targetTenantIds` or `targetRoleCodes`: used only when the corresponding target mode is SPECIFIED. Pass the values as a JSON array.
- * - `effectiveStart` or `effectiveEnd`: the time in ISO 8601 format with a time zone.
- * - `publishNow`: specifies whether to publish the announcement immediately after creation. If set to true, the announcement is published immediately. Otherwise, it is saved as a draft.
+ * - `targetTenantIds` / `targetRoleCodes`: used only when the corresponding target mode is SPECIFIED. Pass the values as a JSON array.
+ * - `effectiveStart` / `effectiveEnd`: the time in ISO 8601 format with a time zone.
+ * - `publishNow`: if set to true, the announcement is published immediately after creation. Otherwise, it is saved as a draft.
  *
  * @param request CreateAnnouncementRequest
  * @return CreateAnnouncementResponse
@@ -1161,6 +1468,95 @@ CreateAnnouncementResponse Client::createAnnouncement(const CreateAnnouncementRe
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return createAnnouncementWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Creates a collaboration workspace and binds one to ten digital employees. You can also specify the workspace goal and additional human members. The creator automatically becomes the primary administrator, and the scope version is initialized to 0. Do not automatically retry if the creation result is unknown.
+ *
+ * @description Binds initial digital employees and optional human members. The creator automatically becomes the primary administrator, and the initial scope version is 0.
+ *
+ * @param tmpReq CreateCollaborationGroupRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateCollaborationGroupResponse
+ */
+CreateCollaborationGroupResponse Client::createCollaborationGroupWithOptions(const CreateCollaborationGroupRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateCollaborationGroupShrinkRequest request = CreateCollaborationGroupShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasAgentNames()) {
+    request.setAgentNamesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAgentNames(), "agentNames", "json"));
+  }
+
+  if (!!tmpReq.hasMemberUserIds()) {
+    request.setMemberUserIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getMemberUserIds(), "memberUserIds", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  json body = {};
+  if (!!request.hasAgentNamesShrink()) {
+    body["agentNames"] = request.getAgentNamesShrink();
+  }
+
+  if (!!request.hasGoal()) {
+    body["goal"] = request.getGoal();
+  }
+
+  if (!!request.hasMemberUserIdsShrink()) {
+    body["memberUserIds"] = request.getMemberUserIdsShrink();
+  }
+
+  if (!!request.hasName()) {
+    body["name"] = request.getName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateCollaborationGroup"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/createCollaborationGroup")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateCollaborationGroupResponse>();
+}
+
+/**
+ * @summary Creates a collaboration workspace and binds one to ten digital employees. You can also specify the workspace goal and additional human members. The creator automatically becomes the primary administrator, and the scope version is initialized to 0. Do not automatically retry if the creation result is unknown.
+ *
+ * @description Binds initial digital employees and optional human members. The creator automatically becomes the primary administrator, and the initial scope version is 0.
+ *
+ * @param request CreateCollaborationGroupRequest
+ * @return CreateCollaborationGroupResponse
+ */
+CreateCollaborationGroupResponse Client::createCollaborationGroup(const CreateCollaborationGroupRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return createCollaborationGroupWithOptions(request, headers, runtime);
 }
 
 /**
@@ -1322,9 +1718,9 @@ CreateCustomOrgResponse Client::createCustomOrg(const CreateCustomOrgRequest &re
 }
 
 /**
- * @summary Creates a free exploration work item and group topic consistent with the page, and configures digital workers and the visibility scope.
+ * @summary Creates a free exploration work item and a group topic consistent with the page, and configures digital employees and the visibility scope.
  *
- * @description Creates a free exploration work item and group topic consistent with the page, and configures digital workers and the visibility scope. This operation does not send messages or execute automatically. It is not idempotent. If a timeout occurs, query queryWorkItemFeed first.
+ * @description Creates a free exploration work item and a group topic consistent with the page, and configures digital employees and the visibility scope. This operation does not send messages or execute automatically. It is not idempotent. If a timeout occurs, query queryWorkItemFeed first.
  *
  * @param tmpReq CreateFreeExplorationWorkItemRequest
  * @param headers map
@@ -1401,9 +1797,9 @@ CreateFreeExplorationWorkItemResponse Client::createFreeExplorationWorkItemWithO
 }
 
 /**
- * @summary Creates a free exploration work item and group topic consistent with the page, and configures digital workers and the visibility scope.
+ * @summary Creates a free exploration work item and a group topic consistent with the page, and configures digital employees and the visibility scope.
  *
- * @description Creates a free exploration work item and group topic consistent with the page, and configures digital workers and the visibility scope. This operation does not send messages or execute automatically. It is not idempotent. If a timeout occurs, query queryWorkItemFeed first.
+ * @description Creates a free exploration work item and a group topic consistent with the page, and configures digital employees and the visibility scope. This operation does not send messages or execute automatically. It is not idempotent. If a timeout occurs, query queryWorkItemFeed first.
  *
  * @param request CreateFreeExplorationWorkItemRequest
  * @return CreateFreeExplorationWorkItemResponse
@@ -1417,17 +1813,17 @@ CreateFreeExplorationWorkItemResponse Client::createFreeExplorationWorkItem(cons
 /**
  * @summary Creates a semantic graph and binds a data source.
  *
- * @description Creates a semantic graph through OpenAPI (synchronously creates a placeholder record with version 0.0.0) and binds a data source upon creation.
- *     Edit content by using the personal draft API, and publish it officially by using the product console.
+ * @description Creates a semantic graph by using OpenAPI (synchronously creates a placeholder record with version 0.0.0) and binds a data source during creation.
+ *     Content editing is performed by using the personal draft API, and official publishing is performed in the product console.
  *     Business orchestration:
- *     1. Permission check: verifies semantic management permissions for personal tokens and allows deployment or system-level tokens.
- *     2. Synchronously writes an active placeholder record to the database (schemaVersion is fixed to 0.0.0) and binds the data source. This step does not write to history or trigger runtime rebuilding.
+ *     1. Permission verification: verifies semantic management permissions for personal tokens, and allows deployment or system-level tokens.
+ *     2. Synchronously writes an active placeholder record to the database (schemaVersion is fixed to 0.0.0) and binds the data source. History is not written, and runtime reconstruction is not triggered.
  *     3. The graph content is subsequently edited through personal drafts and officially published in the console.
  *     Error codes:
  *     - ERR.GraphSchema.GraphNameInvalid: The graph name is invalid.
  *     - ERR.GraphSchema.GraphNameDuplicated: The graph name already exists.
  *     - ERR.GraphSchema.DisplayNameInvalid: The display name is invalid or duplicated.
- *     - ERR.GraphDataSource.*: The data source does not exist, or it cannot be bound because it is not an RDB type.
+ *     - ERR.GraphDataSource.*: The data source does not exist or cannot be bound because it is not of the RDB type.
  *
  * @param request CreateGraphRequest
  * @param headers map
@@ -1492,17 +1888,17 @@ CreateGraphResponse Client::createGraphWithOptions(const CreateGraphRequest &req
 /**
  * @summary Creates a semantic graph and binds a data source.
  *
- * @description Creates a semantic graph through OpenAPI (synchronously creates a placeholder record with version 0.0.0) and binds a data source upon creation.
- *     Edit content by using the personal draft API, and publish it officially by using the product console.
+ * @description Creates a semantic graph by using OpenAPI (synchronously creates a placeholder record with version 0.0.0) and binds a data source during creation.
+ *     Content editing is performed by using the personal draft API, and official publishing is performed in the product console.
  *     Business orchestration:
- *     1. Permission check: verifies semantic management permissions for personal tokens and allows deployment or system-level tokens.
- *     2. Synchronously writes an active placeholder record to the database (schemaVersion is fixed to 0.0.0) and binds the data source. This step does not write to history or trigger runtime rebuilding.
+ *     1. Permission verification: verifies semantic management permissions for personal tokens, and allows deployment or system-level tokens.
+ *     2. Synchronously writes an active placeholder record to the database (schemaVersion is fixed to 0.0.0) and binds the data source. History is not written, and runtime reconstruction is not triggered.
  *     3. The graph content is subsequently edited through personal drafts and officially published in the console.
  *     Error codes:
  *     - ERR.GraphSchema.GraphNameInvalid: The graph name is invalid.
  *     - ERR.GraphSchema.GraphNameDuplicated: The graph name already exists.
  *     - ERR.GraphSchema.DisplayNameInvalid: The display name is invalid or duplicated.
- *     - ERR.GraphDataSource.*: The data source does not exist, or it cannot be bound because it is not an RDB type.
+ *     - ERR.GraphDataSource.*: The data source does not exist or cannot be bound because it is not of the RDB type.
  *
  * @param request CreateGraphRequest
  * @return CreateGraphResponse
@@ -1521,7 +1917,7 @@ CreateGraphResponse Client::createGraph(const CreateGraphRequest &request) {
  * - The resource type is fixed to ALI_DING, the scope is fixed to GROUP, and the owning user is parsed from the gateway authentication identity.
  * - groupId, chatId, and historyStartTime are required.
  * - You can configure the subsequent synchronization frequency for updateFrequency by using preset or a five-part cron expression.
- * - The server verifies the caller\\"s group member identity, the target group directory permissions, and the uniqueness of the chatId within the scope.
+ * - The server verifies the group membership of the caller, the directory permissions of the target group, and the uniqueness of the chatId within the scope.
  *
  * @param tmpReq CreateGroupAliDingChatRequest
  * @param headers map
@@ -1621,7 +2017,7 @@ CreateGroupAliDingChatResponse Client::createGroupAliDingChatWithOptions(const C
  * - The resource type is fixed to ALI_DING, the scope is fixed to GROUP, and the owning user is parsed from the gateway authentication identity.
  * - groupId, chatId, and historyStartTime are required.
  * - You can configure the subsequent synchronization frequency for updateFrequency by using preset or a five-part cron expression.
- * - The server verifies the caller\\"s group member identity, the target group directory permissions, and the uniqueness of the chatId within the scope.
+ * - The server verifies the group membership of the caller, the directory permissions of the target group, and the uniqueness of the chatId within the scope.
  *
  * @param request CreateGroupAliDingChatRequest
  * @return CreateGroupAliDingChatResponse
@@ -1720,14 +2116,14 @@ CreateGroupAliDingDocResponse Client::createGroupAliDingDoc(const CreateGroupAli
 }
 
 /**
- * @summary Creates common DingTalk group chat knowledge for a group.
+ * @summary Creates standard DingTalk group chat knowledge for a group.
  *
  * @description ## Request description
- * - Connects a specified common DingTalk group chat to the group knowledge base that the caller has joined.
+ * - Connects a specified standard DingTalk group chat to the group knowledge base that the caller has joined.
  * - The resource type is fixed to DINGTALK, the scope is fixed to GROUP, and the owning user is parsed from the gateway authentication identity.
  * - groupId, chatId, and historyStartTime are required.
- * - You can configure the subsequent synchronization frequency for updateFrequency by using a preset or a five-part cron expression.
- * - The server verifies the caller\\"s group member identity and the target group directory permissions. The same group chat can be created as different sources.
+ * - You can configure the subsequent synchronization frequency for updateFrequency by using preset or a five-part cron expression.
+ * - The server verifies the group member identity of the caller and the target group directory permissions. The same group chat can be created as different sources.
  *
  * @param tmpReq CreateGroupDingtalkChatRequest
  * @param headers map
@@ -1820,14 +2216,14 @@ CreateGroupDingtalkChatResponse Client::createGroupDingtalkChatWithOptions(const
 }
 
 /**
- * @summary Creates common DingTalk group chat knowledge for a group.
+ * @summary Creates standard DingTalk group chat knowledge for a group.
  *
  * @description ## Request description
- * - Connects a specified common DingTalk group chat to the group knowledge base that the caller has joined.
+ * - Connects a specified standard DingTalk group chat to the group knowledge base that the caller has joined.
  * - The resource type is fixed to DINGTALK, the scope is fixed to GROUP, and the owning user is parsed from the gateway authentication identity.
  * - groupId, chatId, and historyStartTime are required.
- * - You can configure the subsequent synchronization frequency for updateFrequency by using a preset or a five-part cron expression.
- * - The server verifies the caller\\"s group member identity and the target group directory permissions. The same group chat can be created as different sources.
+ * - You can configure the subsequent synchronization frequency for updateFrequency by using preset or a five-part cron expression.
+ * - The server verifies the group member identity of the caller and the target group directory permissions. The same group chat can be created as different sources.
  *
  * @param request CreateGroupDingtalkChatRequest
  * @return CreateGroupDingtalkChatResponse
@@ -1839,7 +2235,7 @@ CreateGroupDingtalkChatResponse Client::createGroupDingtalkChat(const CreateGrou
 }
 
 /**
- * @summary Creates a material directory for a collaboration workspace.
+ * @summary Creates a material directory in a collaborative workspace.
  *
  * @description Valid workspace members can create physical subdirectories. If the parent directory is omitted or set to root, the internal root is used and created lazily on the first attempt. The parent directory must belong to the current workspace.
  *
@@ -1904,7 +2300,7 @@ CreateGroupDirectoryResponse Client::createGroupDirectoryWithOptions(const Creat
 }
 
 /**
- * @summary Creates a material directory for a collaboration workspace.
+ * @summary Creates a material directory in a collaborative workspace.
  *
  * @description Valid workspace members can create physical subdirectories. If the parent directory is omitted or set to root, the internal root is used and created lazily on the first attempt. The parent directory must belong to the current workspace.
  *
@@ -2223,9 +2619,9 @@ CreateGroupFileResponse Client::createGroupFile(const CreateGroupFileRequest &re
 }
 
 /**
- * @summary Collects a public web page into a collaborative workspace.
+ * @summary Collects public web pages into a collaboration workspace.
  *
- * @description Allows valid members to collect web pages into a physical directory of the workspace. The resource type is fixed to PUBLIC_URL or GROUP. Use the getGroupSource operation to query the backend status.
+ * @description Allows valid members to collect web pages into the physical directory of a workspace. Uses a fixed PUBLIC_URL or GROUP and the getGroupSource operation to query the backend status.
  *
  * @param request CreateGroupPublicUrlRequest
  * @param headers map
@@ -2304,9 +2700,9 @@ CreateGroupPublicUrlResponse Client::createGroupPublicUrlWithOptions(const Creat
 }
 
 /**
- * @summary Collects a public web page into a collaborative workspace.
+ * @summary Collects public web pages into a collaboration workspace.
  *
- * @description Allows valid members to collect web pages into a physical directory of the workspace. The resource type is fixed to PUBLIC_URL or GROUP. Use the getGroupSource operation to query the backend status.
+ * @description Allows valid members to collect web pages into the physical directory of a workspace. Uses a fixed PUBLIC_URL or GROUP and the getGroupSource operation to query the backend status.
  *
  * @param request CreateGroupPublicUrlRequest
  * @return CreateGroupPublicUrlResponse
@@ -2405,16 +2801,16 @@ CreateGroupTextResponse Client::createGroupText(const CreateGroupTextRequest &re
 }
 
 /**
- * @summary Uploads an AliDing online document to an enterprise knowledge base. Management permissions are required.
+ * @summary Uploads an Ali Ding online document to the enterprise knowledge base. Management permissions are required.
  *
- * @description ## Operation description
- * - Adds an AliDing online document to a specified enterprise knowledge base.
- * - The caller must have the `DEVELOPMENT_KB_MANAGE` feature permission.
- * - The `source_type` parameter is fixed to `ONLINE_DOC`, `platform` is fixed to `ALI_DING`, and `scope` is fixed to `TENANT`.
- * - If `directoryId` is not provided, the document is bound to the root directory of the current digital employee by default. If provided, it must be a valid directory ID under the current tenant.
- * - The `filePublicUrl` parameter is required and specifies the public access URL of the AliDing online document to be uploaded.
- * - Optional parameters include `operatingObjectName` (digital employee name), `description` (resource description), `knowledgeId` (knowledge base ID), and `sourceTags` (resource tags).
- * - A successful response returns information about the newly created resource, such as `sourceId`, `name`, `status`, `directoryId`, and creation time.
+ * @description ## Request description
+ * - This operation adds an Ali Ding online document to a specified enterprise knowledge base.
+ * - The caller must have the DEVELOPMENT_KB_MANAGE feature permission.
+ * - Set source_type to ONLINE_DOC, platform to ALI_DING, and scope to TENANT.
+ * - If directoryId is not provided, the document is bound to the root directory of the current digital employee by default. If provided, it must be a valid directory ID under the current tenant.
+ * - The filePublicUrl parameter is required and specifies the public access URL of the Ali Ding online document to be uploaded.
+ * - Optional parameters include operatingObjectName (digital employee name), description (resource description), knowledgeId (knowledge base ID), and sourceTags (resource tags).
+ * - A successful response returns information about the newly created resource, such as sourceId, name, status, directoryId, and creation time.
  *
  * @param request CreateKnowledgeBaseAliDingDocRequest
  * @param headers map
@@ -2489,16 +2885,16 @@ CreateKnowledgeBaseAliDingDocResponse Client::createKnowledgeBaseAliDingDocWithO
 }
 
 /**
- * @summary Uploads an AliDing online document to an enterprise knowledge base. Management permissions are required.
+ * @summary Uploads an Ali Ding online document to the enterprise knowledge base. Management permissions are required.
  *
- * @description ## Operation description
- * - Adds an AliDing online document to a specified enterprise knowledge base.
- * - The caller must have the `DEVELOPMENT_KB_MANAGE` feature permission.
- * - The `source_type` parameter is fixed to `ONLINE_DOC`, `platform` is fixed to `ALI_DING`, and `scope` is fixed to `TENANT`.
- * - If `directoryId` is not provided, the document is bound to the root directory of the current digital employee by default. If provided, it must be a valid directory ID under the current tenant.
- * - The `filePublicUrl` parameter is required and specifies the public access URL of the AliDing online document to be uploaded.
- * - Optional parameters include `operatingObjectName` (digital employee name), `description` (resource description), `knowledgeId` (knowledge base ID), and `sourceTags` (resource tags).
- * - A successful response returns information about the newly created resource, such as `sourceId`, `name`, `status`, `directoryId`, and creation time.
+ * @description ## Request description
+ * - This operation adds an Ali Ding online document to a specified enterprise knowledge base.
+ * - The caller must have the DEVELOPMENT_KB_MANAGE feature permission.
+ * - Set source_type to ONLINE_DOC, platform to ALI_DING, and scope to TENANT.
+ * - If directoryId is not provided, the document is bound to the root directory of the current digital employee by default. If provided, it must be a valid directory ID under the current tenant.
+ * - The filePublicUrl parameter is required and specifies the public access URL of the Ali Ding online document to be uploaded.
+ * - Optional parameters include operatingObjectName (digital employee name), description (resource description), knowledgeId (knowledge base ID), and sourceTags (resource tags).
+ * - A successful response returns information about the newly created resource, such as sourceId, name, status, directoryId, and creation time.
  *
  * @param request CreateKnowledgeBaseAliDingDocRequest
  * @return CreateKnowledgeBaseAliDingDocResponse
@@ -2513,11 +2909,11 @@ CreateKnowledgeBaseAliDingDocResponse Client::createKnowledgeBaseAliDingDoc(cons
  * @summary Creates a new category directory in the enterprise knowledge base.
  *
  * @description ## Request description
- * - This operation allows users with the `DEVELOPMENT_KB_MANAGE` permission to create a new category for the enterprise knowledge base.
+ * - This operation allows users with the DEVELOPMENT_KB_MANAGE permission to create a new category for the enterprise knowledge base.
  * - You can specify a parent category ID during creation. If not specified, the new category is mounted directly under the root directory of the enterprise knowledge base.
  * - The system automatically checks for issues such as name conflicts and directory depth limits.
- * - The `tenant_id` and `user_id` are obtained only through the authenticated identity. Even if provided in the request body, they are ignored.
- * - Ensure that the provided `parentDirectoryId`, if any, belongs to the current tenant.
+ * - The tenant_id and user_id are obtained only through the authenticated identity. Even if provided in the request body, they are ignored.
+ * - Ensure that the provided parentDirectoryId, if any, belongs to the current tenant.
  *
  * @param request CreateKnowledgeBaseDirectoryRequest
  * @param headers map
@@ -2579,11 +2975,11 @@ CreateKnowledgeBaseDirectoryResponse Client::createKnowledgeBaseDirectoryWithOpt
  * @summary Creates a new category directory in the enterprise knowledge base.
  *
  * @description ## Request description
- * - This operation allows users with the `DEVELOPMENT_KB_MANAGE` permission to create a new category for the enterprise knowledge base.
+ * - This operation allows users with the DEVELOPMENT_KB_MANAGE permission to create a new category for the enterprise knowledge base.
  * - You can specify a parent category ID during creation. If not specified, the new category is mounted directly under the root directory of the enterprise knowledge base.
  * - The system automatically checks for issues such as name conflicts and directory depth limits.
- * - The `tenant_id` and `user_id` are obtained only through the authenticated identity. Even if provided in the request body, they are ignored.
- * - Ensure that the provided `parentDirectoryId`, if any, belongs to the current tenant.
+ * - The tenant_id and user_id are obtained only through the authenticated identity. Even if provided in the request body, they are ignored.
+ * - Ensure that the provided parentDirectoryId, if any, belongs to the current tenant.
  *
  * @param request CreateKnowledgeBaseDirectoryRequest
  * @return CreateKnowledgeBaseDirectoryResponse
@@ -2825,9 +3221,9 @@ CreateKnowledgeBaseFileResponse Client::createKnowledgeBaseFile(const CreateKnow
 }
 
 /**
- * @summary Collects a single public web page into the enterprise knowledge base of the current user.
+ * @summary Ingests a single public web page into the enterprise knowledge base of the current user.
  *
- * @description ## Request description\\n\\nThe PUBLIC_URL + TENANT combination is fixed, and the user is determined by the trusted OpenAPI identity. A successful creation only indicates that the request is accepted. Invoke getKnowledgeBaseSource to query the background collection status. directoryId is required, and the caller must have knowledge base management permissions on the target knowledge base.
+ * @description ## Request description\\n\\nThe scope is fixed to `PUBLIC_URL + TENANT`, and the user is determined by the trusted OpenAPI identity. A successful creation only indicates that the request is accepted. You can invoke the getKnowledgeBaseSource operation to query the background ingestion status. The `directoryId` parameter is required, and the caller must have knowledge base management permissions for the target knowledge base.
  *
  * @param request CreateKnowledgeBasePublicUrlRequest
  * @param headers map
@@ -2902,9 +3298,9 @@ CreateKnowledgeBasePublicUrlResponse Client::createKnowledgeBasePublicUrlWithOpt
 }
 
 /**
- * @summary Collects a single public web page into the enterprise knowledge base of the current user.
+ * @summary Ingests a single public web page into the enterprise knowledge base of the current user.
  *
- * @description ## Request description\\n\\nThe PUBLIC_URL + TENANT combination is fixed, and the user is determined by the trusted OpenAPI identity. A successful creation only indicates that the request is accepted. Invoke getKnowledgeBaseSource to query the background collection status. directoryId is required, and the caller must have knowledge base management permissions on the target knowledge base.
+ * @description ## Request description\\n\\nThe scope is fixed to `PUBLIC_URL + TENANT`, and the user is determined by the trusted OpenAPI identity. A successful creation only indicates that the request is accepted. You can invoke the getKnowledgeBaseSource operation to query the background ingestion status. The `directoryId` parameter is required, and the caller must have knowledge base management permissions for the target knowledge base.
  *
  * @param request CreateKnowledgeBasePublicUrlRequest
  * @return CreateKnowledgeBasePublicUrlResponse
@@ -2919,12 +3315,12 @@ CreateKnowledgeBasePublicUrlResponse Client::createKnowledgeBasePublicUrl(const 
  * @summary Adds plain text content to a specified enterprise knowledge base.
  *
  * @description ## Request description
- * - This API operation uploads plain text information to an enterprise knowledge base. The caller must have the corresponding management permissions.
- * - The `textContent` field is required and specifies the plain text content to be uploaded.
- * - Optional parameters include the digital employee name (`operatingObjectName`) and resource description (`description`), which allow you to customize more details.
- * - If `directoryId` is provided, the uploaded text is attached to the specified knowledge base folder. If it is not provided, the text is attached to the root folder of the current digital employee by default.
- * - You can use `sourceTags` to label resources for subsequent management and to retrieve them.
- * - Before you invoke this operation, ensure that the method used to authenticate your identity (AK, BearerToken, or APP authentication) is correctly configured and that you have the `DEVELOPMENT_KB_MANAGE` permission.
+ * - This API operation is used to upload plain text information to an enterprise knowledge base. The invoker must have the corresponding management permissions.
+ * - The textContent field is required and represents the plain text content to be uploaded.
+ * - Optional parameters include the digital employee name (operatingObjectName) and resource description (description), which allow users to customize more details.
+ * - If directoryId is provided, the uploaded text is attached to the specified knowledge base folder. If not provided, it is attached to the root folder of the current digital employee by default.
+ * - You can use sourceTags to label resources, making it easier to manage and retrieve them later.
+ * - Before invoking this API operation, ensure that the identity verification method is correctly configured to authenticate via AK, BearerToken, or APP, and that you have the DEVELOPMENT_KB_MANAGE permission.
  *
  * @param request CreateKnowledgeBaseTextRequest
  * @param headers map
@@ -3002,12 +3398,12 @@ CreateKnowledgeBaseTextResponse Client::createKnowledgeBaseTextWithOptions(const
  * @summary Adds plain text content to a specified enterprise knowledge base.
  *
  * @description ## Request description
- * - This API operation uploads plain text information to an enterprise knowledge base. The caller must have the corresponding management permissions.
- * - The `textContent` field is required and specifies the plain text content to be uploaded.
- * - Optional parameters include the digital employee name (`operatingObjectName`) and resource description (`description`), which allow you to customize more details.
- * - If `directoryId` is provided, the uploaded text is attached to the specified knowledge base folder. If it is not provided, the text is attached to the root folder of the current digital employee by default.
- * - You can use `sourceTags` to label resources for subsequent management and to retrieve them.
- * - Before you invoke this operation, ensure that the method used to authenticate your identity (AK, BearerToken, or APP authentication) is correctly configured and that you have the `DEVELOPMENT_KB_MANAGE` permission.
+ * - This API operation is used to upload plain text information to an enterprise knowledge base. The invoker must have the corresponding management permissions.
+ * - The textContent field is required and represents the plain text content to be uploaded.
+ * - Optional parameters include the digital employee name (operatingObjectName) and resource description (description), which allow users to customize more details.
+ * - If directoryId is provided, the uploaded text is attached to the specified knowledge base folder. If not provided, it is attached to the root folder of the current digital employee by default.
+ * - You can use sourceTags to label resources, making it easier to manage and retrieve them later.
+ * - Before invoking this API operation, ensure that the identity verification method is correctly configured to authenticate via AK, BearerToken, or APP, and that you have the DEVELOPMENT_KB_MANAGE permission.
  *
  * @param request CreateKnowledgeBaseTextRequest
  * @return CreateKnowledgeBaseTextResponse
@@ -3106,13 +3502,13 @@ CreateKnowledgeBaseVoiceMeetingResponse Client::createKnowledgeBaseVoiceMeeting(
 }
 
 /**
- * @summary Creates personal knowledge from a DingTalk group chat.
+ * @summary Creates personal knowledge from an Alibaba DingTalk group chat.
  *
  * @description ## Request description
- * - Integrates a specified DingTalk group chat into the personal knowledge base of the current user.
+ * - Connects a specified Alibaba DingTalk group chat to the personal knowledge base of the current user.
  * - The resource type is fixed to ALI_DING, the scope is fixed to PERSONAL, and the owning user is parsed from the gateway authentication identity.
  * - historyStartTime is required and supports the YYYY-MM-DD or YYYY-MM-DD HH:MM:SS format.
- * - updateFrequency can be configured with a preset or a five-part cron expression for subsequent synchronization frequency.
+ * - updateFrequency allows you to configure the subsequent synchronization frequency by using a preset or a five-part cron expression.
  * - chatId must be unique within the target personal scope.
  *
  * @param tmpReq CreatePersonalAliDingChatRequest
@@ -3202,13 +3598,13 @@ CreatePersonalAliDingChatResponse Client::createPersonalAliDingChatWithOptions(c
 }
 
 /**
- * @summary Creates personal knowledge from a DingTalk group chat.
+ * @summary Creates personal knowledge from an Alibaba DingTalk group chat.
  *
  * @description ## Request description
- * - Integrates a specified DingTalk group chat into the personal knowledge base of the current user.
+ * - Connects a specified Alibaba DingTalk group chat to the personal knowledge base of the current user.
  * - The resource type is fixed to ALI_DING, the scope is fixed to PERSONAL, and the owning user is parsed from the gateway authentication identity.
  * - historyStartTime is required and supports the YYYY-MM-DD or YYYY-MM-DD HH:MM:SS format.
- * - updateFrequency can be configured with a preset or a five-part cron expression for subsequent synchronization frequency.
+ * - updateFrequency allows you to configure the subsequent synchronization frequency by using a preset or a five-part cron expression.
  * - chatId must be unique within the target personal scope.
  *
  * @param request CreatePersonalAliDingChatRequest
@@ -3224,11 +3620,11 @@ CreatePersonalAliDingChatResponse Client::createPersonalAliDingChat(const Create
  * @summary Uploads DingTalk meeting files to the personal resource library of the current digital employee.
  *
  * @description ## Request description
- * - This API is used to upload DingTalk meeting materials, such as audio and video files and Shanji links, to the "My Resources" section of a specified digital employee.
- * - The `source_type` is fixed to `ALI_DING_MEETING`, and the `scope` is fixed to `PERSONAL`.
- * - You must provide a public audio and video OSS URL (`ossUrl`) and the original Shanji link (`shanjiUrl`).
- * - Optionally, you can specify the target personal directory ID (`directoryId`). If not specified, the files are automatically bound to the default root directory of the current digital employee.
- * - You can add a resource description (`description`) and meeting notes (`notes`). The meeting notes can be used for auxiliary analysis.
+ * - This API is used to upload DingTalk meeting materials, such as audio and video files and Shanji links, to the My Resources section of a specified digital employee.
+ * - The source_type is fixed to ALI_DING_MEETING, and the scope is fixed to PERSONAL.
+ * - You must provide a public audio and video OSS URL (ossUrl) and the original Shanji link (shanjiUrl).
+ * - Optionally, you can specify the target personal directory ID (directoryId). If not specified, it is automatically bound to the default root directory of the current digital employee.
+ * - You can add a resource description (description) and meeting notes (notes). The meeting notes can be used for auxiliary analysis.
  * - This operation requires appropriate authentication. It supports one of the following three authentication methods: AK, BearerToken, and APP.
  *
  * @param request CreatePersonalAliDingMeetingRequest
@@ -3307,11 +3703,11 @@ CreatePersonalAliDingMeetingResponse Client::createPersonalAliDingMeetingWithOpt
  * @summary Uploads DingTalk meeting files to the personal resource library of the current digital employee.
  *
  * @description ## Request description
- * - This API is used to upload DingTalk meeting materials, such as audio and video files and Shanji links, to the "My Resources" section of a specified digital employee.
- * - The `source_type` is fixed to `ALI_DING_MEETING`, and the `scope` is fixed to `PERSONAL`.
- * - You must provide a public audio and video OSS URL (`ossUrl`) and the original Shanji link (`shanjiUrl`).
- * - Optionally, you can specify the target personal directory ID (`directoryId`). If not specified, the files are automatically bound to the default root directory of the current digital employee.
- * - You can add a resource description (`description`) and meeting notes (`notes`). The meeting notes can be used for auxiliary analysis.
+ * - This API is used to upload DingTalk meeting materials, such as audio and video files and Shanji links, to the My Resources section of a specified digital employee.
+ * - The source_type is fixed to ALI_DING_MEETING, and the scope is fixed to PERSONAL.
+ * - You must provide a public audio and video OSS URL (ossUrl) and the original Shanji link (shanjiUrl).
+ * - Optionally, you can specify the target personal directory ID (directoryId). If not specified, it is automatically bound to the default root directory of the current digital employee.
+ * - You can add a resource description (description) and meeting notes (notes). The meeting notes can be used for auxiliary analysis.
  * - This operation requires appropriate authentication. It supports one of the following three authentication methods: AK, BearerToken, and APP.
  *
  * @param request CreatePersonalAliDingMeetingRequest
@@ -3423,14 +3819,14 @@ CreatePersonalAlidingDocResponse Client::createPersonalAlidingDoc(const CreatePe
 }
 
 /**
- * @summary Adds the overall DingTalk knowledge base to the personal resources of the current digital employee.
+ * @summary Adds the entire DingTalk knowledge base to the personal resources of the current digital employee.
  *
  * @description ## Request description
  * - This API creates a DingTalk knowledge base and mounts it to the personal resource directory of a specified digital employee.
- * - The `platform` parameter is fixed to `ALI_DING`, and the `directory_type` parameter is fixed to `PERSONAL`.
- * - If `directoryId` is provided, the system verifies whether the directory exists, belongs to the current tenant, and is of the personal type.
- * - During creation, the root directory of the knowledge base is initialized with the status set to `RUNNING`. Background tasks are dispatched based on the provided synchronization configuration to pull the remote directory tree and create child nodes.
- * - For security purposes, `tenant_id` and `user_id` are obtained only from the authenticated identity. These fields in the request body are ignored.
+ * - The platform parameter is fixed to ALI_DING, and the directory_type parameter is fixed to PERSONAL.
+ * - If directoryId is provided, the system verifies whether the directory exists and belongs to the current tenant and the personal type.
+ * - During creation, the root directory of the knowledge base is initialized with the status set to RUNNING. Background tasks are dispatched based on the provided synchronization configuration to pull the remote directory tree and create child nodes.
+ * - For security purposes, tenant_id and user_id are obtained only from the authenticated identity. These fields in the request body are ignored.
  * - The synchronization configuration is optional. If enabled, a cron expression must be provided. If not provided or disabled, scheduled synchronization is not performed by default.
  * - The knowledge base name can be customized. If not provided, it is automatically populated after background synchronization.
  * - Multi-value object binding is supported. Related information is serialized and stored in the knowledge base metadata.
@@ -3518,14 +3914,14 @@ CreatePersonalAlidingKnowledgeBaseResponse Client::createPersonalAlidingKnowledg
 }
 
 /**
- * @summary Adds the overall DingTalk knowledge base to the personal resources of the current digital employee.
+ * @summary Adds the entire DingTalk knowledge base to the personal resources of the current digital employee.
  *
  * @description ## Request description
  * - This API creates a DingTalk knowledge base and mounts it to the personal resource directory of a specified digital employee.
- * - The `platform` parameter is fixed to `ALI_DING`, and the `directory_type` parameter is fixed to `PERSONAL`.
- * - If `directoryId` is provided, the system verifies whether the directory exists, belongs to the current tenant, and is of the personal type.
- * - During creation, the root directory of the knowledge base is initialized with the status set to `RUNNING`. Background tasks are dispatched based on the provided synchronization configuration to pull the remote directory tree and create child nodes.
- * - For security purposes, `tenant_id` and `user_id` are obtained only from the authenticated identity. These fields in the request body are ignored.
+ * - The platform parameter is fixed to ALI_DING, and the directory_type parameter is fixed to PERSONAL.
+ * - If directoryId is provided, the system verifies whether the directory exists and belongs to the current tenant and the personal type.
+ * - During creation, the root directory of the knowledge base is initialized with the status set to RUNNING. Background tasks are dispatched based on the provided synchronization configuration to pull the remote directory tree and create child nodes.
+ * - For security purposes, tenant_id and user_id are obtained only from the authenticated identity. These fields in the request body are ignored.
  * - The synchronization configuration is optional. If enabled, a cron expression must be provided. If not provided or disabled, scheduled synchronization is not performed by default.
  * - The knowledge base name can be customized. If not provided, it is automatically populated after background synchronization.
  * - Multi-value object binding is supported. Related information is serialized and stored in the knowledge base metadata.
@@ -3657,13 +4053,13 @@ CreatePersonalDingtalkChatResponse Client::createPersonalDingtalkChat(const Crea
 /**
  * @deprecated OpenAPI CreatePersonalDingtalkMeeting is deprecated
  *
- * @summary Uploads a DingTalk meeting to the personal resource library of the current digital worker.
+ * @summary Uploads a DingTalk meeting to the personal resource library of the current digital employee.
  *
  * @description ## Request description
- * - This operation uploads a DingTalk meeting as a resource to the My Resources section of a specified digital worker.
+ * - This operation uploads a DingTalk meeting as a resource to the My Resources section of a specified digital employee.
  * - The source_type parameter is fixed to DINGTALK_MEETING, and the scope parameter is fixed to PERSONAL.
  * - If credentialId is not provided, the system default configurations are used.
- * - If directoryId is not specified, the resource is automatically attached to the default root folder of the current digital worker. If specified, it must be an existing personal folder of the invoker under the digital worker.
+ * - If directoryId is not specified, the resource is automatically attached to the default root folder of the current digital employee. If specified, it must be an existing personal folder of the invoker under the digital employee.
  * - The optional parameters description and notes are used to describe the resource and record meeting notes, respectively. The notes parameter is used for auxiliary analysis.
  *
  * @param request CreatePersonalDingtalkMeetingRequest
@@ -3741,13 +4137,13 @@ CreatePersonalDingtalkMeetingResponse Client::createPersonalDingtalkMeetingWithO
 /**
  * @deprecated OpenAPI CreatePersonalDingtalkMeeting is deprecated
  *
- * @summary Uploads a DingTalk meeting to the personal resource library of the current digital worker.
+ * @summary Uploads a DingTalk meeting to the personal resource library of the current digital employee.
  *
  * @description ## Request description
- * - This operation uploads a DingTalk meeting as a resource to the My Resources section of a specified digital worker.
+ * - This operation uploads a DingTalk meeting as a resource to the My Resources section of a specified digital employee.
  * - The source_type parameter is fixed to DINGTALK_MEETING, and the scope parameter is fixed to PERSONAL.
  * - If credentialId is not provided, the system default configurations are used.
- * - If directoryId is not specified, the resource is automatically attached to the default root folder of the current digital worker. If specified, it must be an existing personal folder of the invoker under the digital worker.
+ * - If directoryId is not specified, the resource is automatically attached to the default root folder of the current digital employee. If specified, it must be an existing personal folder of the invoker under the digital employee.
  * - The optional parameters description and notes are used to describe the resource and record meeting notes, respectively. The notes parameter is used for auxiliary analysis.
  *
  * @param request CreatePersonalDingtalkMeetingRequest
@@ -3866,10 +4262,10 @@ CreatePersonalDingtalkMinutesResponse Client::createPersonalDingtalkMinutes(cons
  * @summary Creates a personal directory (category) under My Resources.
  *
  * @description ## Request description
- * - This operation creates a personal directory (category) under My Resources.
- * - If `parentDirectoryId` is not provided, the system automatically uses or creates the default root directory of the current digital employee as the parent directory.
- * - If `parentDirectoryId` is provided, it must be an existing personal directory of the current user under the current digital employee.
- * - The `tenant_id` and `user_id` are obtained only from the authenticated identity. If the caller passes these fields in the request body, they are ignored.
+ * - This API creates a personal directory (category) under My Resources.
+ * - If parentDirectoryId is not provided, the system automatically uses or creates the default root directory of the current digital employee as the parent directory.
+ * - If parentDirectoryId is provided, it must be an existing personal directory of the current user under the current digital employee.
+ * - tenant_id and user_id are derived only from the authenticated identity. These fields are ignored if passed in the request body by the caller.
  *
  * @param request CreatePersonalDirectoryRequest
  * @param headers map
@@ -3935,10 +4331,10 @@ CreatePersonalDirectoryResponse Client::createPersonalDirectoryWithOptions(const
  * @summary Creates a personal directory (category) under My Resources.
  *
  * @description ## Request description
- * - This operation creates a personal directory (category) under My Resources.
- * - If `parentDirectoryId` is not provided, the system automatically uses or creates the default root directory of the current digital employee as the parent directory.
- * - If `parentDirectoryId` is provided, it must be an existing personal directory of the current user under the current digital employee.
- * - The `tenant_id` and `user_id` are obtained only from the authenticated identity. If the caller passes these fields in the request body, they are ignored.
+ * - This API creates a personal directory (category) under My Resources.
+ * - If parentDirectoryId is not provided, the system automatically uses or creates the default root directory of the current digital employee as the parent directory.
+ * - If parentDirectoryId is provided, it must be an existing personal directory of the current user under the current digital employee.
+ * - tenant_id and user_id are derived only from the authenticated identity. These fields are ignored if passed in the request body by the caller.
  *
  * @param request CreatePersonalDirectoryRequest
  * @return CreatePersonalDirectoryResponse
@@ -4067,7 +4463,7 @@ CreatePersonalFeishuChatResponse Client::createPersonalFeishuChat(const CreatePe
 /**
  * @summary Creates a personal knowledge resource from a single Lark online document by using the current user\\"s Lark authorization.
  *
- * @description ## Request description\\n\\nFixed to `ONLINE_DOC + FEISHU + PERSONAL`. The Lark connector user is determined by the trusted OpenAPI identity. If `directoryId` is omitted, the default personal root directory of the current user is used.
+ * @description ## Request description\\n\\nThe value is fixed to `ONLINE_DOC + FEISHU + PERSONAL`. The user of the Lark connector is determined by the trusted OpenAPI identity. If `directoryId` is omitted, the default personal root directory of the current user is used.
  *
  * @param tmpReq CreatePersonalFeishuDocRequest
  * @param headers map
@@ -4162,7 +4558,7 @@ CreatePersonalFeishuDocResponse Client::createPersonalFeishuDocWithOptions(const
 /**
  * @summary Creates a personal knowledge resource from a single Lark online document by using the current user\\"s Lark authorization.
  *
- * @description ## Request description\\n\\nFixed to `ONLINE_DOC + FEISHU + PERSONAL`. The Lark connector user is determined by the trusted OpenAPI identity. If `directoryId` is omitted, the default personal root directory of the current user is used.
+ * @description ## Request description\\n\\nThe value is fixed to `ONLINE_DOC + FEISHU + PERSONAL`. The user of the Lark connector is determined by the trusted OpenAPI identity. If `directoryId` is omitted, the default personal root directory of the current user is used.
  *
  * @param request CreatePersonalFeishuDocRequest
  * @return CreatePersonalFeishuDocResponse
@@ -4174,19 +4570,19 @@ CreatePersonalFeishuDocResponse Client::createPersonalFeishuDoc(const CreatePers
 }
 
 /**
- * @summary Uploads Lark Minutes meeting files to the personal resource library of the current digital employee.
+ * @summary Uploads a Lark Minutes meeting file to the personal resource library of the current digital worker.
  *
  * @description ## Request description
- * This API is used to upload meeting records from Lark Minutes to the My Resources section of a specified digital employee. By providing required parameters such as the unique identifier of the Lark Minutes (minuteToken) and the credential ID (credentialId), you can migrate and save meeting content. If the target directory is not specified, the resource is bound to the root directory of the current digital employee by default.
- * - operatingObjectName: The name of the digital employee that performs the operation.
- * - name: The display name of the resource in the system after it is uploaded.
- * - minuteToken: The unique identifier of the meeting from the Lark Minutes platform.
- * - credentialId: The ID associated with specific authentication information, used to verify the validity of the request.
- * - directoryId (optional): The ID of the target personal directory where the resource is to be stored. If this field is omitted, the resource is automatically placed in the default location.
- * - description (optional): A short description or remark for the uploaded resource.
+ * This API uploads meeting records from Lark Minutes to the My Resources section of a specified digital worker. By providing required parameters such as the unique identifier of the Lark Minutes record (`minuteToken`) and the credential ID (`credentialId`), you can migrate and save the meeting content. If the target directory is not specified, the resource is bound to the root directory of the current digital worker by default.
+ * - `operatingObjectName`: the name of the digital worker that performs the operation.
+ * - `name`: the display name of the uploaded resource in the system.
+ * - `minuteToken`: the unique identifier of the meeting from the Lark Minutes platform.
+ * - `credentialId`: the ID associated with specific authentication information, used to verify the validity of the request.
+ * - `directoryId` (optional): the ID of the target personal directory where the resource is to be stored. If this field is omitted, the resource is automatically placed in the default location.
+ * - `description` (optional): a short description or remark for the uploaded resource.
  * Precautions:
- * - Ensure the validity of the provided minuteToken and credentialId.
- * - When directoryId is specified, make sure it belongs to one of the available personal directories for the caller in the current digital employee environment.
+ * - Ensure the validity of the provided `minuteToken` and `credentialId`.
+ * - When `directoryId` is specified, make sure it belongs to one of the available personal directories for the caller in the current digital worker environment.
  *
  * @param request CreatePersonalFeishuMinuteRequest
  * @param headers map
@@ -4261,19 +4657,19 @@ CreatePersonalFeishuMinuteResponse Client::createPersonalFeishuMinuteWithOptions
 }
 
 /**
- * @summary Uploads Lark Minutes meeting files to the personal resource library of the current digital employee.
+ * @summary Uploads a Lark Minutes meeting file to the personal resource library of the current digital worker.
  *
  * @description ## Request description
- * This API is used to upload meeting records from Lark Minutes to the My Resources section of a specified digital employee. By providing required parameters such as the unique identifier of the Lark Minutes (minuteToken) and the credential ID (credentialId), you can migrate and save meeting content. If the target directory is not specified, the resource is bound to the root directory of the current digital employee by default.
- * - operatingObjectName: The name of the digital employee that performs the operation.
- * - name: The display name of the resource in the system after it is uploaded.
- * - minuteToken: The unique identifier of the meeting from the Lark Minutes platform.
- * - credentialId: The ID associated with specific authentication information, used to verify the validity of the request.
- * - directoryId (optional): The ID of the target personal directory where the resource is to be stored. If this field is omitted, the resource is automatically placed in the default location.
- * - description (optional): A short description or remark for the uploaded resource.
+ * This API uploads meeting records from Lark Minutes to the My Resources section of a specified digital worker. By providing required parameters such as the unique identifier of the Lark Minutes record (`minuteToken`) and the credential ID (`credentialId`), you can migrate and save the meeting content. If the target directory is not specified, the resource is bound to the root directory of the current digital worker by default.
+ * - `operatingObjectName`: the name of the digital worker that performs the operation.
+ * - `name`: the display name of the uploaded resource in the system.
+ * - `minuteToken`: the unique identifier of the meeting from the Lark Minutes platform.
+ * - `credentialId`: the ID associated with specific authentication information, used to verify the validity of the request.
+ * - `directoryId` (optional): the ID of the target personal directory where the resource is to be stored. If this field is omitted, the resource is automatically placed in the default location.
+ * - `description` (optional): a short description or remark for the uploaded resource.
  * Precautions:
- * - Ensure the validity of the provided minuteToken and credentialId.
- * - When directoryId is specified, make sure it belongs to one of the available personal directories for the caller in the current digital employee environment.
+ * - Ensure the validity of the provided `minuteToken` and `credentialId`.
+ * - When `directoryId` is specified, make sure it belongs to one of the available personal directories for the caller in the current digital worker environment.
  *
  * @param request CreatePersonalFeishuMinuteRequest
  * @return CreatePersonalFeishuMinuteResponse
@@ -4596,11 +4992,11 @@ CreatePersonalTextResponse Client::createPersonalText(const CreatePersonalTextRe
  *
  * @description ## Request description
  * - This API operation uploads an audio file of an offline meeting to My Resources of a specified digital employee.
- * - The `source_type` parameter is fixed to `VOICE_MEETING`, the `scope` parameter is fixed to `PERSONAL`, and the `voice_meeting_type` parameter is fixed to `OFFLINE`.
- * - If `directoryId` is not provided in the request body, the resource is automatically bound to the default root directory. If `directoryId` is provided, it must be an existing personal directory of the current user under the current digital employee.
+ * - The source_type parameter is fixed to VOICE_MEETING, the scope parameter is fixed to PERSONAL, and the voice_meeting_type parameter is fixed to OFFLINE.
+ * - If directoryId is not provided in the request body, the resource is automatically bound to the default root directory. If directoryId is provided, it must be an existing personal directory of the current user under the current digital employee.
  * - Calling this API operation starts a background process to transcribe the audio file and returns the information about the newly created resource.
- * - For security purposes, `tenant_id` and `user_id` are obtained only from the authenticated identity. These fields are ignored even if they are included in the request body.
- * - Any validation or execution failure throws an `RobjectException`, which is converted into a POP error code by the global middleware.
+ * - For security purposes, tenant_id and user_id are obtained only from the authenticated identity. Even if these fields are included in the request body, they are ignored.
+ * - Any validation or execution failure throws an RobjectException, which is converted into a POP error code by the global middleware.
  *
  * @param request CreatePersonalVoiceMeetingRequest
  * @param headers CreatePersonalVoiceMeetingHeaders
@@ -4684,11 +5080,11 @@ CreatePersonalVoiceMeetingResponse Client::createPersonalVoiceMeetingWithOptions
  *
  * @description ## Request description
  * - This API operation uploads an audio file of an offline meeting to My Resources of a specified digital employee.
- * - The `source_type` parameter is fixed to `VOICE_MEETING`, the `scope` parameter is fixed to `PERSONAL`, and the `voice_meeting_type` parameter is fixed to `OFFLINE`.
- * - If `directoryId` is not provided in the request body, the resource is automatically bound to the default root directory. If `directoryId` is provided, it must be an existing personal directory of the current user under the current digital employee.
+ * - The source_type parameter is fixed to VOICE_MEETING, the scope parameter is fixed to PERSONAL, and the voice_meeting_type parameter is fixed to OFFLINE.
+ * - If directoryId is not provided in the request body, the resource is automatically bound to the default root directory. If directoryId is provided, it must be an existing personal directory of the current user under the current digital employee.
  * - Calling this API operation starts a background process to transcribe the audio file and returns the information about the newly created resource.
- * - For security purposes, `tenant_id` and `user_id` are obtained only from the authenticated identity. These fields are ignored even if they are included in the request body.
- * - Any validation or execution failure throws an `RobjectException`, which is converted into a POP error code by the global middleware.
+ * - For security purposes, tenant_id and user_id are obtained only from the authenticated identity. Even if these fields are included in the request body, they are ignored.
+ * - Any validation or execution failure throws an RobjectException, which is converted into a POP error code by the global middleware.
  *
  * @param request CreatePersonalVoiceMeetingRequest
  * @return CreatePersonalVoiceMeetingResponse
@@ -5734,9 +6130,9 @@ CreateWorkflowTemplateDraftVersionResponse Client::createWorkflowTemplateDraftVe
 }
 
 /**
- * @summary 删除数字员工
+ * @summary Physically deletes a digital employee and their exclusive associations by digital employee ID. Returns a resource not found error if the deleted ID is requested again.
  *
- * @description 按 ID 删除数字员工及其专属关联。此操作会物理删除记录，已删除的 ID 再次请求时返回资源不存在。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。
+ * @description Deletes a digital employee and their exclusive associations by ID. This operation physically deletes the record. If a deleted ID is requested again, a resource not found error is returned. The caller must be a valid member of the current tenant. Otherwise, ERR.Robject.Auth.PermissionDenied is returned.
  *
  * @param request DeleteAgentRequest
  * @param headers map
@@ -5787,9 +6183,9 @@ DeleteAgentResponse Client::deleteAgentWithOptions(const DeleteAgentRequest &req
 }
 
 /**
- * @summary 删除数字员工
+ * @summary Physically deletes a digital employee and their exclusive associations by digital employee ID. Returns a resource not found error if the deleted ID is requested again.
  *
- * @description 按 ID 删除数字员工及其专属关联。此操作会物理删除记录，已删除的 ID 再次请求时返回资源不存在。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。
+ * @description Deletes a digital employee and their exclusive associations by ID. This operation physically deletes the record. If a deleted ID is requested again, a resource not found error is returned. The caller must be a valid member of the current tenant. Otherwise, ERR.Robject.Auth.PermissionDenied is returned.
  *
  * @param request DeleteAgentRequest
  * @return DeleteAgentResponse
@@ -6033,9 +6429,9 @@ DeleteChatSessionResponse Client::deleteChatSession(const DeleteChatSessionReque
  * @summary Deletes a specified source.
  *
  * @description ## Request description
- * - `tenantId` is derived only from the authenticated identity. Any value passed by the caller is ignored.
- * - `sourceId` is passed in the request body. The registered path is the flat `/openapi/deleteSource`, which does not contain the `{sourceId}` path template. Do not append the resource ID as a path segment. The gateway routes requests based on the exact flat URI and returns `InvalidAction.NotFound` if a path segment is appended.
- * - Deletion is an irreversible operation. The parsing results and bindings associated with the resource will also become invalid.
+ * - `tenantId` is obtained only from the authenticated identity. Any value passed by the caller is ignored.
+ * - `sourceId` is passed in the request body. The registered path is the flat `/openapi/deleteSource` and does not contain the `{sourceId}` path template. Do not append the resource ID as a path segment. The gateway routes requests based on exact matches of flat URIs and returns `InvalidAction.NotFound` if the path is modified.
+ * - Deletion is an irreversible operation. The parsing results and bindings associated with the resource also become invalid.
  *
  * @param request DeleteSourceRequest
  * @param headers map
@@ -6089,9 +6485,9 @@ DeleteSourceResponse Client::deleteSourceWithOptions(const DeleteSourceRequest &
  * @summary Deletes a specified source.
  *
  * @description ## Request description
- * - `tenantId` is derived only from the authenticated identity. Any value passed by the caller is ignored.
- * - `sourceId` is passed in the request body. The registered path is the flat `/openapi/deleteSource`, which does not contain the `{sourceId}` path template. Do not append the resource ID as a path segment. The gateway routes requests based on the exact flat URI and returns `InvalidAction.NotFound` if a path segment is appended.
- * - Deletion is an irreversible operation. The parsing results and bindings associated with the resource will also become invalid.
+ * - `tenantId` is obtained only from the authenticated identity. Any value passed by the caller is ignored.
+ * - `sourceId` is passed in the request body. The registered path is the flat `/openapi/deleteSource` and does not contain the `{sourceId}` path template. Do not append the resource ID as a path segment. The gateway routes requests based on exact matches of flat URIs and returns `InvalidAction.NotFound` if the path is modified.
+ * - Deletion is an irreversible operation. The parsing results and bindings associated with the resource also become invalid.
  *
  * @param request DeleteSourceRequest
  * @return DeleteSourceResponse
@@ -6326,7 +6722,7 @@ DeleteWorkflowTemplateResponse Client::deleteWorkflowTemplate(const DeleteWorkfl
 /**
  * @summary Deletes a specified version of a workflow template.
  *
- * @description The workspace administrator deletes a specified version of a workflow template. Only inactive versions can be deleted. The system will deny requests to delete the active version or the last version of the template with a 409 error. A list of remaining versions is returned after the deletion.
+ * @description A workspace administrator deletes a specified version of a workflow template. Only inactive versions can be deleted. The system denies requests to delete the active version or the last version of the template with a 409 error. After deletion, a list of the remaining versions is returned.
  *
  * @param request DeleteWorkflowTemplateVersionRequest
  * @param headers map
@@ -6387,7 +6783,7 @@ DeleteWorkflowTemplateVersionResponse Client::deleteWorkflowTemplateVersionWithO
 /**
  * @summary Deletes a specified version of a workflow template.
  *
- * @description The workspace administrator deletes a specified version of a workflow template. Only inactive versions can be deleted. The system will deny requests to delete the active version or the last version of the template with a 409 error. A list of remaining versions is returned after the deletion.
+ * @description A workspace administrator deletes a specified version of a workflow template. Only inactive versions can be deleted. The system denies requests to delete the active version or the last version of the template with a 409 error. After deletion, a list of the remaining versions is returned.
  *
  * @param request DeleteWorkflowTemplateVersionRequest
  * @return DeleteWorkflowTemplateVersionResponse
@@ -6697,9 +7093,9 @@ EnableConversationShareResponse Client::enableConversationShare(const EnableConv
 }
 
 /**
- * @summary Enables sharing for an output item and retrieves the share link.
+ * @summary Enables sharing for output item details and retrieves the share link.
  *
- * @description Enables sharing for an output item owned by the current calling user and returns the share link. You can locate the output item by outputItemId, or precisely locate it by sessionId and outputItemName. If both methods are provided simultaneously, outputItemId takes precedence.
+ * @description Enables sharing for output item details owned by the current calling user and returns a share link. You can locate the output item by outputItemId, or precisely locate it by using sessionId and outputItemName. If both methods are provided, outputItemId takes precedence.
  *
  * @param tmpReq EnableOutputItemShareRequest
  * @param headers map
@@ -6780,9 +7176,9 @@ EnableOutputItemShareResponse Client::enableOutputItemShareWithOptions(const Ena
 }
 
 /**
- * @summary Enables sharing for an output item and retrieves the share link.
+ * @summary Enables sharing for output item details and retrieves the share link.
  *
- * @description Enables sharing for an output item owned by the current calling user and returns the share link. You can locate the output item by outputItemId, or precisely locate it by sessionId and outputItemName. If both methods are provided simultaneously, outputItemId takes precedence.
+ * @description Enables sharing for output item details owned by the current calling user and returns a share link. You can locate the output item by outputItemId, or precisely locate it by using sessionId and outputItemName. If both methods are provided, outputItemId takes precedence.
  *
  * @param request EnableOutputItemShareRequest
  * @return EnableOutputItemShareResponse
@@ -7084,6 +7480,81 @@ GenerateWorkflowTemplateDraftResponse Client::generateWorkflowTemplateDraft(cons
 }
 
 /**
+ * @summary Queries the configuration of a digital worker by ID or technical name. The caller must have both view and management permissions for the worker. When querying by technical name, you can specify a graph to distinguish historical records with the same name.
+ *
+ * @description Queries the configuration details of a digital worker by ID or technical name. When querying by technical name, you can specify a graph name to distinguish historical records with the same name.
+ *
+ * @param request GetAgentRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetAgentResponse
+ */
+GetAgentResponse Client::getAgentWithOptions(const GetAgentRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  json body = {};
+  if (!!request.hasAgentId()) {
+    body["agentId"] = request.getAgentId();
+  }
+
+  if (!!request.hasGraphName()) {
+    body["graphName"] = request.getGraphName();
+  }
+
+  if (!!request.hasOperatingObjectName()) {
+    body["operatingObjectName"] = request.getOperatingObjectName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "GetAgent"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/getAgent")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetAgentResponse>();
+}
+
+/**
+ * @summary Queries the configuration of a digital worker by ID or technical name. The caller must have both view and management permissions for the worker. When querying by technical name, you can specify a graph to distinguish historical records with the same name.
+ *
+ * @description Queries the configuration details of a digital worker by ID or technical name. When querying by technical name, you can specify a graph name to distinguish historical records with the same name.
+ *
+ * @param request GetAgentRequest
+ * @return GetAgentResponse
+ */
+GetAgentResponse Client::getAgent(const GetAgentRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getAgentWithOptions(request, headers, runtime);
+}
+
+/**
  * @summary Queries the workflow agent operation logs.
  *
  * @description Queries the operation logs of a workflow agent.
@@ -7317,9 +7788,165 @@ GetChatSessionResponse Client::getChatSession(const GetChatSessionRequest &reque
 }
 
 /**
- * @summary Retrieves the content, preview URL, or short-term download URL of a file generated by a digital worker conversation.
+ * @summary Queries the name, goal, digital worker list, versions, and visible business scope of a workspace accessible to the administrator. The scope is empty if it is not configured. If the scope readback is incomplete, you must reselect the complete configuration before saving.
  *
- * @description Retrieves the content, preview URL, or short-term download URL of a file generated by a digital worker conversation. Supports USER_OUTPUT_ITEM file references in workflow nodes. The caller must pass permission verification for the tenant, space member, and file source. You do not need to register the file as a work item artifact. This operation does not accept artifactId.
+ * @description Queries the basic information, digital worker list, and visible business scope of the workspace for version confirmation and rereading after conflicts.
+ *
+ * @param request GetCollaborationGroupRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetCollaborationGroupResponse
+ */
+GetCollaborationGroupResponse Client::getCollaborationGroupWithOptions(const GetCollaborationGroupRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  json body = {};
+  if (!!request.hasCollaborationGroupId()) {
+    body["collaborationGroupId"] = request.getCollaborationGroupId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "GetCollaborationGroup"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/getCollaborationGroup")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetCollaborationGroupResponse>();
+}
+
+/**
+ * @summary Queries the name, goal, digital worker list, versions, and visible business scope of a workspace accessible to the administrator. The scope is empty if it is not configured. If the scope readback is incomplete, you must reselect the complete configuration before saving.
+ *
+ * @description Queries the basic information, digital worker list, and visible business scope of the workspace for version confirmation and rereading after conflicts.
+ *
+ * @param request GetCollaborationGroupRequest
+ * @return GetCollaborationGroupResponse
+ */
+GetCollaborationGroupResponse Client::getCollaborationGroup(const GetCollaborationGroupRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getCollaborationGroupWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Queries the configuration candidates for the business scope of a collaboration space.
+ *
+ * @description Returns the graphs, core object types, direct associates, two-hop associates, analysis views, and property candidates required to configure the business scope. This operation is read-only and can only be queried by storage management administrators. The invoker must be a valid member of the current tenant. Otherwise, ERR.Robject.Auth.PermissionDenied is returned.
+ *
+ * @param tmpReq GetCollaborationGroupBusinessScopeOptionsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetCollaborationGroupBusinessScopeOptionsResponse
+ */
+GetCollaborationGroupBusinessScopeOptionsResponse Client::getCollaborationGroupBusinessScopeOptionsWithOptions(const GetCollaborationGroupBusinessScopeOptionsRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  GetCollaborationGroupBusinessScopeOptionsShrinkRequest request = GetCollaborationGroupBusinessScopeOptionsShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasDirectRelations()) {
+    request.setDirectRelationsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getDirectRelations(), "directRelations", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  json body = {};
+  if (!!request.hasCollaborationGroupId()) {
+    body["collaborationGroupId"] = request.getCollaborationGroupId();
+  }
+
+  if (!!request.hasCoreObjectType()) {
+    body["coreObjectType"] = request.getCoreObjectType();
+  }
+
+  if (!!request.hasDirectRelationsShrink()) {
+    body["directRelations"] = request.getDirectRelationsShrink();
+  }
+
+  if (!!request.hasGraphName()) {
+    body["graphName"] = request.getGraphName();
+  }
+
+  if (!!request.hasIncludeAttributeOptions()) {
+    body["includeAttributeOptions"] = request.getIncludeAttributeOptions();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "GetCollaborationGroupBusinessScopeOptions"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/getCollaborationGroupBusinessScopeOptions")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetCollaborationGroupBusinessScopeOptionsResponse>();
+}
+
+/**
+ * @summary Queries the configuration candidates for the business scope of a collaboration space.
+ *
+ * @description Returns the graphs, core object types, direct associates, two-hop associates, analysis views, and property candidates required to configure the business scope. This operation is read-only and can only be queried by storage management administrators. The invoker must be a valid member of the current tenant. Otherwise, ERR.Robject.Auth.PermissionDenied is returned.
+ *
+ * @param request GetCollaborationGroupBusinessScopeOptionsRequest
+ * @return GetCollaborationGroupBusinessScopeOptionsResponse
+ */
+GetCollaborationGroupBusinessScopeOptionsResponse Client::getCollaborationGroupBusinessScopeOptions(const GetCollaborationGroupBusinessScopeOptionsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getCollaborationGroupBusinessScopeOptionsWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Retrieves the body, preview URL, or short-term download URL of a file generated by a digital employee conversation.
+ *
+ * @description Retrieves the body, preview URL, or short-term download URL of a file generated by a digital employee conversation. This operation supports USER_OUTPUT_ITEM file references in workflow nodes. The caller must pass permission verification for the tenant, space member, and file source. You do not need to register the file as a work item artifact. This operation does not accept artifactId.
  *
  * @param request GetCollaborationGroupOutputItemPreviewRequest
  * @param headers map
@@ -7374,9 +8001,9 @@ GetCollaborationGroupOutputItemPreviewResponse Client::getCollaborationGroupOutp
 }
 
 /**
- * @summary Retrieves the content, preview URL, or short-term download URL of a file generated by a digital worker conversation.
+ * @summary Retrieves the body, preview URL, or short-term download URL of a file generated by a digital employee conversation.
  *
- * @description Retrieves the content, preview URL, or short-term download URL of a file generated by a digital worker conversation. Supports USER_OUTPUT_ITEM file references in workflow nodes. The caller must pass permission verification for the tenant, space member, and file source. You do not need to register the file as a work item artifact. This operation does not accept artifactId.
+ * @description Retrieves the body, preview URL, or short-term download URL of a file generated by a digital employee conversation. This operation supports USER_OUTPUT_ITEM file references in workflow nodes. The caller must pass permission verification for the tenant, space member, and file source. You do not need to register the file as a work item artifact. This operation does not accept artifactId.
  *
  * @param request GetCollaborationGroupOutputItemPreviewRequest
  * @return GetCollaborationGroupOutputItemPreviewResponse
@@ -7388,12 +8015,12 @@ GetCollaborationGroupOutputItemPreviewResponse Client::getCollaborationGroupOutp
 }
 
 /**
- * @summary Retrieves the full schema that overlays the active schema with the personal draft.
+ * @summary Retrieves the full schema by merging the active schema with the personal draft.
  *
- * @description Retrieves the full schema YAML that overlays the active schema with the personal draft (personal token only).
- *     Business orchestration:
- *     1. Draft domain identity verification (personal token only. Deployment or system-level tokens are rejected) and semantic view permission verification.
- *     2. If no personal draft exists, the full active YAML is returned (underlying short path). If a draft exists, the overlaid full YAML is returned for editor display and pre-release preview.
+ * @description This OpenAPI operation retrieves the full Schema YAML by merging the active schema with the user\\"s personal draft (personal token only).
+ *     Workflow:
+ *     1. Identity verification in the draft domain (personal token only; deployment or system-level tokens are rejected) and semantic view permission check.
+ *     2. Returns the full active YAML if no personal draft exists (underlying short path); returns the merged full YAML if a draft exists for editor display and pre-publish preview.
  *     Error codes:
  *     - ERR.User.TokenUserOnly: Personal drafts support only user tokens.
  *     - ERR.GraphSchema.*: The graph does not exist.
@@ -7447,12 +8074,12 @@ GetGraphDraftAssembledResponse Client::getGraphDraftAssembledWithOptions(const G
 }
 
 /**
- * @summary Retrieves the full schema that overlays the active schema with the personal draft.
+ * @summary Retrieves the full schema by merging the active schema with the personal draft.
  *
- * @description Retrieves the full schema YAML that overlays the active schema with the personal draft (personal token only).
- *     Business orchestration:
- *     1. Draft domain identity verification (personal token only. Deployment or system-level tokens are rejected) and semantic view permission verification.
- *     2. If no personal draft exists, the full active YAML is returned (underlying short path). If a draft exists, the overlaid full YAML is returned for editor display and pre-release preview.
+ * @description This OpenAPI operation retrieves the full Schema YAML by merging the active schema with the user\\"s personal draft (personal token only).
+ *     Workflow:
+ *     1. Identity verification in the draft domain (personal token only; deployment or system-level tokens are rejected) and semantic view permission check.
+ *     2. Returns the full active YAML if no personal draft exists (underlying short path); returns the merged full YAML if a draft exists for editor display and pre-publish preview.
  *     Error codes:
  *     - ERR.User.TokenUserOnly: Personal drafts support only user tokens.
  *     - ERR.GraphSchema.*: The graph does not exist.
@@ -7469,7 +8096,7 @@ GetGraphDraftAssembledResponse Client::getGraphDraftAssembled(const GetGraphDraf
 /**
  * @summary Retrieves the active graph schema readable by the current user.
  *
- * @description Reads the active schema content and applies security trimming based on the READ permissions of the token user for semantic resources.
+ * @description Reads the active schema_content and securely trims it based on the READ permissions for semantic resources of the token user.
  *
  * @param request GetGraphSchemaRequest
  * @param headers map
@@ -7522,7 +8149,7 @@ GetGraphSchemaResponse Client::getGraphSchemaWithOptions(const GetGraphSchemaReq
 /**
  * @summary Retrieves the active graph schema readable by the current user.
  *
- * @description Reads the active schema content and applies security trimming based on the READ permissions of the token user for semantic resources.
+ * @description Reads the active schema_content and securely trims it based on the READ permissions for semantic resources of the token user.
  *
  * @param request GetGraphSchemaRequest
  * @return GetGraphSchemaResponse
@@ -7534,10 +8161,10 @@ GetGraphSchemaResponse Client::getGraphSchema(const GetGraphSchemaRequest &reque
 }
 
 /**
- * @summary Retrieves the complete schema of a graph from the management perspective.
+ * @summary Retrieves the complete schema of a semantic graph from the management perspective.
  *
  * @description Retrieves the complete active schema of a graph from the management perspective through OpenAPI. This operation does not perform resource-level permission trimming and requires semantic view permissions at the entry point.
- *     The graphStatus and hasDraft fields reflect the personal draft and publishing status from the perspective of the current caller.
+ *     The graphStatus and hasDraft fields reflect the personal draft and publish status from the perspective of the current caller.
  *     Deployment or system-level tokens do not have personal identities, so hasDraft is always false.
  *     Error codes:
  *     - ERR.GraphSchema.GraphSchemaNotFound: The graph does not exist.
@@ -7591,10 +8218,10 @@ GetGraphSchemaDetailResponse Client::getGraphSchemaDetailWithOptions(const GetGr
 }
 
 /**
- * @summary Retrieves the complete schema of a graph from the management perspective.
+ * @summary Retrieves the complete schema of a semantic graph from the management perspective.
  *
  * @description Retrieves the complete active schema of a graph from the management perspective through OpenAPI. This operation does not perform resource-level permission trimming and requires semantic view permissions at the entry point.
- *     The graphStatus and hasDraft fields reflect the personal draft and publishing status from the perspective of the current caller.
+ *     The graphStatus and hasDraft fields reflect the personal draft and publish status from the perspective of the current caller.
  *     Deployment or system-level tokens do not have personal identities, so hasDraft is always false.
  *     Error codes:
  *     - ERR.GraphSchema.GraphSchemaNotFound: The graph does not exist.
@@ -7968,7 +8595,7 @@ GetKnowledgeBaseSourceResponse Client::getKnowledgeBaseSource(const GetKnowledge
 /**
  * @summary Queries the automatic memory collection switch.
  *
- * @description Manages memory for personal or specified writing collaboration workspaces based on the authenticated user. In workspace mode, the permissions of active members are inherited.
+ * @description Manages memory for personal or specified writing collaboration workspaces based on the authenticated user. The workspace mode inherits the permissions of active members.
  *
  * @param request GetMemoryAutoExtractionSwitchRequest
  * @param headers map
@@ -8025,7 +8652,7 @@ GetMemoryAutoExtractionSwitchResponse Client::getMemoryAutoExtractionSwitchWithO
 /**
  * @summary Queries the automatic memory collection switch.
  *
- * @description Manages memory for personal or specified writing collaboration workspaces based on the authenticated user. In workspace mode, the permissions of active members are inherited.
+ * @description Manages memory for personal or specified writing collaboration workspaces based on the authenticated user. The workspace mode inherits the permissions of active members.
  *
  * @param request GetMemoryAutoExtractionSwitchRequest
  * @return GetMemoryAutoExtractionSwitchResponse
@@ -8037,9 +8664,9 @@ GetMemoryAutoExtractionSwitchResponse Client::getMemoryAutoExtractionSwitch(cons
 }
 
 /**
- * @summary Queries the details of a memory.
+ * @summary Queries memory details.
  *
- * @description Manages personal memories or memories in a specified writing collaboration workspace based on the authenticated user. The workspace mode inherits the permissions of active members.
+ * @description Manages personal memories or memories in a specified writing collaboration workspace based on the authenticated user. In workspace mode, the permissions of active members are applied.
  *
  * @param request GetMemoryDetailRequest
  * @param headers map
@@ -8094,9 +8721,9 @@ GetMemoryDetailResponse Client::getMemoryDetailWithOptions(const GetMemoryDetail
 }
 
 /**
- * @summary Queries the details of a memory.
+ * @summary Queries memory details.
  *
- * @description Manages personal memories or memories in a specified writing collaboration workspace based on the authenticated user. The workspace mode inherits the permissions of active members.
+ * @description Manages personal memories or memories in a specified writing collaboration workspace based on the authenticated user. In workspace mode, the permissions of active members are applied.
  *
  * @param request GetMemoryDetailRequest
  * @return GetMemoryDetailResponse
@@ -8282,12 +8909,12 @@ GetScheduledTaskConversationRecordsResponse Client::getScheduledTaskConversation
  *
  * @description ## Request description
  * - This API operation is used to upload files to the enterprise knowledge base.
- * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
- * - When uploading a file, you must provide the OSS persistence address of the file (`filePath`).
- * - Optional parameters include the public access URL and original file name of the file to enhance the integrity of the file information.
- * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, it is bound to the default root directory of the current digital employee by default.
- * - You can add tags to resources by using `sourceTags` for subsequent management and retrieval.
- * - This operation triggers a billing bill (UNSTRUCTURED_PARSE). Make sure your account balance is sufficient.
+ * - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API operation.
+ * - When uploading a file, you must provide the OSS persistence address of the file (filePath).
+ * - Optional parameters include the public access URL of the file and the original file name to enhance the completeness of the file information.
+ * - If directoryId is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.
+ * - You can add tags to resources by using sourceTags for subsequent management and retrieval.
+ * - This operation starts a billing bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
  *
  * @param request GetScheduledTaskExecutionDetailRequest
  * @param headers map
@@ -8340,12 +8967,12 @@ GetScheduledTaskExecutionDetailResponse Client::getScheduledTaskExecutionDetailW
  *
  * @description ## Request description
  * - This API operation is used to upload files to the enterprise knowledge base.
- * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
- * - When uploading a file, you must provide the OSS persistence address of the file (`filePath`).
- * - Optional parameters include the public access URL and original file name of the file to enhance the integrity of the file information.
- * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, it is bound to the default root directory of the current digital employee by default.
- * - You can add tags to resources by using `sourceTags` for subsequent management and retrieval.
- * - This operation triggers a billing bill (UNSTRUCTURED_PARSE). Make sure your account balance is sufficient.
+ * - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API operation.
+ * - When uploading a file, you must provide the OSS persistence address of the file (filePath).
+ * - Optional parameters include the public access URL of the file and the original file name to enhance the completeness of the file information.
+ * - If directoryId is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.
+ * - You can add tags to resources by using sourceTags for subsequent management and retrieval.
+ * - This operation starts a billing bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
  *
  * @param request GetScheduledTaskExecutionDetailRequest
  * @return GetScheduledTaskExecutionDetailResponse
@@ -8360,13 +8987,13 @@ GetScheduledTaskExecutionDetailResponse Client::getScheduledTaskExecutionDetail(
  * @summary Retrieves the execution records of scheduled tasks.
  *
  * @description ## Request description
- * - This operation uploads files to the enterprise knowledge base.
- * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
- * - When uploading a file, you must provide the OSS persistence address of the file (`filePath`).
- * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
- * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
+ * - This API operation uploads files to the enterprise knowledge base.
+ * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
+ * - You must provide the OSS persistence address (`filePath`) of the file when uploading a file.
+ * - Optional parameters include the public access URL and original file name to improve the completeness of file information.
+ * - If you specify `directoryId`, the file is placed in the specified enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
  * - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
- * - This operation triggers a bill for UNSTRUCTURED_PARSE. Make sure that your account balance is sufficient.
+ * - This operation generates a bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
  *
  * @param request GetScheduledTaskExecutionRecordsRequest
  * @param headers map
@@ -8438,13 +9065,13 @@ GetScheduledTaskExecutionRecordsResponse Client::getScheduledTaskExecutionRecord
  * @summary Retrieves the execution records of scheduled tasks.
  *
  * @description ## Request description
- * - This operation uploads files to the enterprise knowledge base.
- * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
- * - When uploading a file, you must provide the OSS persistence address of the file (`filePath`).
- * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
- * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
+ * - This API operation uploads files to the enterprise knowledge base.
+ * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
+ * - You must provide the OSS persistence address (`filePath`) of the file when uploading a file.
+ * - Optional parameters include the public access URL and original file name to improve the completeness of file information.
+ * - If you specify `directoryId`, the file is placed in the specified enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
  * - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
- * - This operation triggers a bill for UNSTRUCTURED_PARSE. Make sure that your account balance is sufficient.
+ * - This operation generates a bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
  *
  * @param request GetScheduledTaskExecutionRecordsRequest
  * @return GetScheduledTaskExecutionRecordsResponse
@@ -8533,12 +9160,12 @@ GetScheduledTaskPushOptionsResponse Client::getScheduledTaskPushOptions(const Ge
  *
  * @description ## Request description
  * - This operation uploads files to the enterprise knowledge base.
- * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
- * - You must provide the OSS persistence address (`filePath`) of the file when uploading it.
- * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of file information.
- * - If you specify `directoryId`, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
- * - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
- * - This operation generates a bill for UNSTRUCTURED_PARSE. Make sure that your account balance is sufficient.
+ * - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API.
+ * - When uploading a file, you must provide the OSS persistence address of the file (filePath).
+ * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
+ * - If directoryId is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
+ * - You can use sourceTags to add tags to resources for subsequent management and retrieval.
+ * - This operation triggers a bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
  *
  * @param tmpReq GetScheduledTaskUnderstandDetailRequest
  * @param headers map
@@ -8615,12 +9242,12 @@ GetScheduledTaskUnderstandDetailResponse Client::getScheduledTaskUnderstandDetai
  *
  * @description ## Request description
  * - This operation uploads files to the enterprise knowledge base.
- * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
- * - You must provide the OSS persistence address (`filePath`) of the file when uploading it.
- * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of file information.
- * - If you specify `directoryId`, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
- * - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
- * - This operation generates a bill for UNSTRUCTURED_PARSE. Make sure that your account balance is sufficient.
+ * - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API.
+ * - When uploading a file, you must provide the OSS persistence address of the file (filePath).
+ * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
+ * - If directoryId is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
+ * - You can use sourceTags to add tags to resources for subsequent management and retrieval.
+ * - This operation triggers a bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
  *
  * @param request GetScheduledTaskUnderstandDetailRequest
  * @return GetScheduledTaskUnderstandDetailResponse
@@ -8727,10 +9354,10 @@ GetSkillResponse Client::getSkill(const GetSkillRequest &request) {
  *
  * @description ## Request description
  * Queries the current status and result of an asynchronous task by using RunId.
- * - **State machine**: Running (PENDING/RUNNING) → Succeeded, Failed, or Cancelled.
- * - **TenantId**: An optional common parameter passed through by the gateway. The backend verifies that the RunId belongs to the current tenant. Otherwise, ERR.SkillHub.RunNotFound is returned to prevent existence leakage.
+ * - **State machine**: Running (PENDING/RUNNING) → Succeeded / Failed / Cancelled
+ * - **TenantId**: Optional common parameter passed through by the gateway. The backend verifies that RunId belongs to the current tenant. Otherwise, ERR.SkillHub.RunNotFound is returned to prevent existence leakage.
  * - **IncludeLogs**: Optional. Specifies whether to return execution logs. Default value: false.
- * If the execution succeeds, Result.Content[] is an array of MCP-style content blocks (Text, File, or Image).
+ * If the execution succeeds, Result.Content[] is an array of MCP-style content blocks (Text / File / Image).
  *
  * @param request GetSkillRunRequest
  * @param headers map
@@ -8789,10 +9416,10 @@ GetSkillRunResponse Client::getSkillRunWithOptions(const GetSkillRunRequest &req
  *
  * @description ## Request description
  * Queries the current status and result of an asynchronous task by using RunId.
- * - **State machine**: Running (PENDING/RUNNING) → Succeeded, Failed, or Cancelled.
- * - **TenantId**: An optional common parameter passed through by the gateway. The backend verifies that the RunId belongs to the current tenant. Otherwise, ERR.SkillHub.RunNotFound is returned to prevent existence leakage.
+ * - **State machine**: Running (PENDING/RUNNING) → Succeeded / Failed / Cancelled
+ * - **TenantId**: Optional common parameter passed through by the gateway. The backend verifies that RunId belongs to the current tenant. Otherwise, ERR.SkillHub.RunNotFound is returned to prevent existence leakage.
  * - **IncludeLogs**: Optional. Specifies whether to return execution logs. Default value: false.
- * If the execution succeeds, Result.Content[] is an array of MCP-style content blocks (Text, File, or Image).
+ * If the execution succeeds, Result.Content[] is an array of MCP-style content blocks (Text / File / Image).
  *
  * @param request GetSkillRunRequest
  * @return GetSkillRunResponse
@@ -8807,9 +9434,9 @@ GetSkillRunResponse Client::getSkillRun(const GetSkillRunRequest &request) {
  * @summary Queries the details of a specified knowledge resource and supports returning large detail fields on demand.
  *
  * @description ## Request description
- * - The `tenant_id` parameter is derived only from the authenticated identity. If passed in the request body, it is ignored.
- * - The response does not expose audit fields such as `creator` or `modifier`. The `unstructured_docs[].content` field is not returned by default to avoid large response payloads.
- * - You can obtain more detailed information, including `settings`, `notes`, `structuredTables`, and `unstructuredDocs`, by setting the `includeDetails` parameter to `True`.
+ * - The tenant_id parameter is derived only from the authenticated identity. If passed in the request body, it is ignored.
+ * - The response does not expose audit fields such as creator or modifier. The unstructured_docs[].content field is not returned by default to avoid large response payloads.
+ * - Set the includeDetails parameter to true to retrieve additional details, including settings, notes, structuredTables, and unstructuredDocs.
  *
  * @param request GetSourceRequest
  * @param headers map
@@ -8867,9 +9494,9 @@ GetSourceResponse Client::getSourceWithOptions(const GetSourceRequest &request, 
  * @summary Queries the details of a specified knowledge resource and supports returning large detail fields on demand.
  *
  * @description ## Request description
- * - The `tenant_id` parameter is derived only from the authenticated identity. If passed in the request body, it is ignored.
- * - The response does not expose audit fields such as `creator` or `modifier`. The `unstructured_docs[].content` field is not returned by default to avoid large response payloads.
- * - You can obtain more detailed information, including `settings`, `notes`, `structuredTables`, and `unstructuredDocs`, by setting the `includeDetails` parameter to `True`.
+ * - The tenant_id parameter is derived only from the authenticated identity. If passed in the request body, it is ignored.
+ * - The response does not expose audit fields such as creator or modifier. The unstructured_docs[].content field is not returned by default to avoid large response payloads.
+ * - Set the includeDetails parameter to true to retrieve additional details, including settings, notes, structuredTables, and unstructuredDocs.
  *
  * @param request GetSourceRequest
  * @return GetSourceResponse
@@ -8884,11 +9511,11 @@ GetSourceResponse Client::getSource(const GetSourceRequest &request) {
  * @summary Generates a signed URL for uploading files directly to OSS.
  *
  * @description ## Request description
- * This API allows the caller to obtain a signed URL for uploading files directly to Alibaba Cloud Object Storage Service (OSS) based on information such as the file name. By using this URL, users can upload files directly to the specified OSS location without routing through an intermediate server, thereby improving efficiency and security.
- * - **Security constraints**: The `tenant_id` and `user_id` are derived solely from the authenticated identity. Even if provided in the request body, they are ignored.
- * - **Default value**: If the `expires` parameter is not specified, the default expiration time is 3,600 seconds (1 hour).
- * - **Content-Type**: If `contentType` is not provided, the system attempts to automatically infer the file type.
- * - **Scope**: The `scope` parameter defines whether the data source belongs to a personal or enterprise knowledge base. By default, this parameter may not need to be set.
+ * This API generates a signed URL for uploading files directly to Alibaba Cloud Object Storage Service (OSS) based on provided information such as the file name. Users can upload files directly to the specified OSS location without routing through an intermediate server, which improves efficiency and security.
+ * - **Security constraints**: The tenant_id and user_id are derived solely from the authenticated identity. Even if provided in the request body, they are ignored.
+ * - **Default value**: If the expires parameter is not specified, the default expiration time is 3600 seconds (1 hour).
+ * - **Content-Type**: If contentType is not provided, the system attempts to automatically infer the file type.
+ * - **Scope**: The scope parameter defines whether the data source belongs to a personal or enterprise knowledge base. By default, this parameter may not need to be set.
  *
  * @param request GetSourceUploadSignatureRequest
  * @param headers map
@@ -8962,11 +9589,11 @@ GetSourceUploadSignatureResponse Client::getSourceUploadSignatureWithOptions(con
  * @summary Generates a signed URL for uploading files directly to OSS.
  *
  * @description ## Request description
- * This API allows the caller to obtain a signed URL for uploading files directly to Alibaba Cloud Object Storage Service (OSS) based on information such as the file name. By using this URL, users can upload files directly to the specified OSS location without routing through an intermediate server, thereby improving efficiency and security.
- * - **Security constraints**: The `tenant_id` and `user_id` are derived solely from the authenticated identity. Even if provided in the request body, they are ignored.
- * - **Default value**: If the `expires` parameter is not specified, the default expiration time is 3,600 seconds (1 hour).
- * - **Content-Type**: If `contentType` is not provided, the system attempts to automatically infer the file type.
- * - **Scope**: The `scope` parameter defines whether the data source belongs to a personal or enterprise knowledge base. By default, this parameter may not need to be set.
+ * This API generates a signed URL for uploading files directly to Alibaba Cloud Object Storage Service (OSS) based on provided information such as the file name. Users can upload files directly to the specified OSS location without routing through an intermediate server, which improves efficiency and security.
+ * - **Security constraints**: The tenant_id and user_id are derived solely from the authenticated identity. Even if provided in the request body, they are ignored.
+ * - **Default value**: If the expires parameter is not specified, the default expiration time is 3600 seconds (1 hour).
+ * - **Content-Type**: If contentType is not provided, the system attempts to automatically infer the file type.
+ * - **Scope**: The scope parameter defines whether the data source belongs to a personal or enterprise knowledge base. By default, this parameter may not need to be set.
  *
  * @param request GetSourceUploadSignatureRequest
  * @return GetSourceUploadSignatureResponse
@@ -9261,15 +9888,15 @@ GetTokenInfoResponse Client::getTokenInfo(const GetTokenInfoRequest &request) {
  * @summary Queries the details of a user.
  *
  * @description Queries user details by using OpenAPI.
- * Service orchestration:
- * 1. Locate the user by wnUserId or accountId.
- * 2. Query the mapping information of the user in the current tenant, including the status, join time, and last logon time.
- * 3. Query the list of roles of the user in the current tenant.
- * 4. Query the list of user groups to which the user belongs in the current tenant.
- * 5. Assemble the response.
- * Error codes:
- * - ERR.User.NotFound: The user does not exist.
- * - ERR.User.NotInTenant: The user is not in the current tenant.
+ *     Business orchestration:
+ *     1. Locate the user by wnUserId or accountId.
+ *     2. Query the mapping information of the user in the current tenant, including the status, join time, and last logon time.
+ *     3. Query the list of roles assigned to the user in the current tenant.
+ *     4. Query the list of user groups to which the user belongs in the current tenant.
+ *     5. Assemble the response.
+ *     Error codes:
+ *     - ERR.User.NotFound: The user does not exist.
+ *     - ERR.User.NotInTenant: The user does not belong to the current tenant.
  *
  * @param request GetUserRequest
  * @param headers map
@@ -9325,15 +9952,15 @@ GetUserResponse Client::getUserWithOptions(const GetUserRequest &request, const 
  * @summary Queries the details of a user.
  *
  * @description Queries user details by using OpenAPI.
- * Service orchestration:
- * 1. Locate the user by wnUserId or accountId.
- * 2. Query the mapping information of the user in the current tenant, including the status, join time, and last logon time.
- * 3. Query the list of roles of the user in the current tenant.
- * 4. Query the list of user groups to which the user belongs in the current tenant.
- * 5. Assemble the response.
- * Error codes:
- * - ERR.User.NotFound: The user does not exist.
- * - ERR.User.NotInTenant: The user is not in the current tenant.
+ *     Business orchestration:
+ *     1. Locate the user by wnUserId or accountId.
+ *     2. Query the mapping information of the user in the current tenant, including the status, join time, and last logon time.
+ *     3. Query the list of roles assigned to the user in the current tenant.
+ *     4. Query the list of user groups to which the user belongs in the current tenant.
+ *     5. Assemble the response.
+ *     Error codes:
+ *     - ERR.User.NotFound: The user does not exist.
+ *     - ERR.User.NotInTenant: The user does not belong to the current tenant.
  *
  * @param request GetUserRequest
  * @return GetUserResponse
@@ -9414,14 +10041,14 @@ GetUserCreditUsageResponse Client::getUserCreditUsage(const GetUserCreditUsageRe
 }
 
 /**
- * @summary Queries the details of a specified user group, including its parent group, child groups, and members.
+ * @summary Queries the details of a specified user group, including its parent user group, child user groups, and members.
  *
  * @description ## Request description
  * - This operation retrieves the details of a specified user group, including the basic information of the user group, parent user group information, list of direct child user groups, and list of direct members.
  * - `userGroupId` is a required parameter and must be provided in the request body.
  * - `tenantId` is an optional parameter and can be passed as a query string.
  * - The operation supports multiple authentication methods, including AK, BearerToken, and APP authentication.
- * - The content type for both the request and response is `application/json`.
+ * - The content type for both requests and responses is `application/json`.
  * - Make sure you have the required permissions, such as `winnexo:GetUserGroup`, to successfully call this operation.
  *
  * @param request GetUserGroupRequest
@@ -9473,14 +10100,14 @@ GetUserGroupResponse Client::getUserGroupWithOptions(const GetUserGroupRequest &
 }
 
 /**
- * @summary Queries the details of a specified user group, including its parent group, child groups, and members.
+ * @summary Queries the details of a specified user group, including its parent user group, child user groups, and members.
  *
  * @description ## Request description
  * - This operation retrieves the details of a specified user group, including the basic information of the user group, parent user group information, list of direct child user groups, and list of direct members.
  * - `userGroupId` is a required parameter and must be provided in the request body.
  * - `tenantId` is an optional parameter and can be passed as a query string.
  * - The operation supports multiple authentication methods, including AK, BearerToken, and APP authentication.
- * - The content type for both the request and response is `application/json`.
+ * - The content type for both requests and responses is `application/json`.
  * - Make sure you have the required permissions, such as `winnexo:GetUserGroup`, to successfully call this operation.
  *
  * @param request GetUserGroupRequest
@@ -9706,9 +10333,9 @@ GetWorkItemArtifactAccessResponse Client::getWorkItemArtifactAccess(const GetWor
 }
 
 /**
- * @summary Validates the caller\\"s permissions for the work item and redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code.
+ * @summary Redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code after validating the caller\\"s work item permissions.
  *
- * @description Validates the caller\\"s permissions for the work item and redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code.
+ * @description Redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code after validating the caller\\"s work item permissions.
  *
  * @param request GetWorkItemAttachmentAccessRequest
  * @param headers map
@@ -9765,9 +10392,9 @@ GetWorkItemAttachmentAccessResponse Client::getWorkItemAttachmentAccessWithOptio
 }
 
 /**
- * @summary Validates the caller\\"s permissions for the work item and redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code.
+ * @summary Redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code after validating the caller\\"s work item permissions.
  *
- * @description Validates the caller\\"s permissions for the work item and redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code.
+ * @description Redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code after validating the caller\\"s work item permissions.
  *
  * @param request GetWorkItemAttachmentAccessRequest
  * @return GetWorkItemAttachmentAccessResponse
@@ -10059,9 +10686,9 @@ GetWorkflowNodeConfigurationResponse Client::getWorkflowNodeConfiguration(const 
 }
 
 /**
- * @summary Retrieves the current configuration of a workflow template in a collaboration space.
+ * @summary Retrieves the current configuration of a workflow template in a collaboration space as a valid member.
  *
- * @description Retrieves the current configuration of a workflow template in a collaboration space.
+ * @description Retrieves the current configuration of a workflow template in a collaboration space as a valid member.
  *
  * @param request GetWorkflowTemplateRequest
  * @param headers map
@@ -10120,9 +10747,9 @@ GetWorkflowTemplateResponse Client::getWorkflowTemplateWithOptions(const GetWork
 }
 
 /**
- * @summary Retrieves the current configuration of a workflow template in a collaboration space.
+ * @summary Retrieves the current configuration of a workflow template in a collaboration space as a valid member.
  *
- * @description Retrieves the current configuration of a workflow template in a collaboration space.
+ * @description Retrieves the current configuration of a workflow template in a collaboration space as a valid member.
  *
  * @param request GetWorkflowTemplateRequest
  * @return GetWorkflowTemplateResponse
@@ -10320,10 +10947,10 @@ ImportWorkflowTemplateResponse Client::importWorkflowTemplate(const ImportWorkfl
 }
 
 /**
- * @summary Queries currently active service notices.
+ * @summary Queries the currently effective service notices.
  *
  * @description ## Request description
- * Performs a paging query to retrieve published platform announcements that are active within the current database time window. The identity used to invoke the operation must be an actual user with the announcement viewing permission in the system O&M tenant.
+ * Uses paging to query published platform announcements that are effective within the current database time window. The identity used to invoke the operation must be a real user with the announcement viewing permission in the system O&M tenant.
  *
  * @param request ListActiveAnnouncementsRequest
  * @param headers map
@@ -10378,10 +11005,10 @@ ListActiveAnnouncementsResponse Client::listActiveAnnouncementsWithOptions(const
 }
 
 /**
- * @summary Queries currently active service notices.
+ * @summary Queries the currently effective service notices.
  *
  * @description ## Request description
- * Performs a paging query to retrieve published platform announcements that are active within the current database time window. The identity used to invoke the operation must be an actual user with the announcement viewing permission in the system O&M tenant.
+ * Uses paging to query published platform announcements that are effective within the current database time window. The identity used to invoke the operation must be a real user with the announcement viewing permission in the system O&M tenant.
  *
  * @param request ListActiveAnnouncementsRequest
  * @return ListActiveAnnouncementsResponse
@@ -10502,15 +11129,15 @@ ListAdminKnowledgeBasesResponse Client::listAdminKnowledgeBases(const ListAdminK
 }
 
 /**
- * @summary Queries the full list of digital employees for a tenant.
+ * @summary Queries all digital employees of a tenant.
  *
- * @description Queries the full list of digital employees under a tenant, including deactivated ones.
- * Business logic:
- * 1. Constructs an AuthContext from the identity.
- * 2. Delegates to AgentAuthorizationAuthorizedService.list_agents to perform permission verification (APPLICATION_AGENT_VIEW).
- * 3. Returns the rich fields of all digital employees in the tenant (operatingObjectName, displayName, authMode, and isActive).
- * 4. System-level tokens are automatically allowed through ctx.skip_permission.
- * Differences from listAuthorizedAgents: This operation returns all digital employees in the tenant (including deactivated ones and without authorization filtering), and carries rich fields such as displayName and isActive for display on the management end.
+ * @description Queries all digital employees of a tenant, including deactivated ones.
+ *     Business logic:
+ *     1. Constructs an AuthContext from the identity.
+ *     2. Delegates to AgentAuthorizationAuthorizedService.list_agents to perform permission verification (APPLICATION_AGENT_VIEW).
+ *     3. Returns the rich fields of all digital employees of the tenant (operatingObjectName, displayName, authMode, and isActive).
+ *     4. System-level tokens are automatically allowed through ctx.skip_permission.
+ *     Difference from listAuthorizedAgents: This operation returns all digital employees of the tenant (including deactivated ones and without authorization filtering), and carries rich fields such as displayName and isActive for display on the management end.
  *
  * @param request ListAgentsRequest
  * @param headers map
@@ -10555,15 +11182,15 @@ ListAgentsResponse Client::listAgentsWithOptions(const ListAgentsRequest &reques
 }
 
 /**
- * @summary Queries the full list of digital employees for a tenant.
+ * @summary Queries all digital employees of a tenant.
  *
- * @description Queries the full list of digital employees under a tenant, including deactivated ones.
- * Business logic:
- * 1. Constructs an AuthContext from the identity.
- * 2. Delegates to AgentAuthorizationAuthorizedService.list_agents to perform permission verification (APPLICATION_AGENT_VIEW).
- * 3. Returns the rich fields of all digital employees in the tenant (operatingObjectName, displayName, authMode, and isActive).
- * 4. System-level tokens are automatically allowed through ctx.skip_permission.
- * Differences from listAuthorizedAgents: This operation returns all digital employees in the tenant (including deactivated ones and without authorization filtering), and carries rich fields such as displayName and isActive for display on the management end.
+ * @description Queries all digital employees of a tenant, including deactivated ones.
+ *     Business logic:
+ *     1. Constructs an AuthContext from the identity.
+ *     2. Delegates to AgentAuthorizationAuthorizedService.list_agents to perform permission verification (APPLICATION_AGENT_VIEW).
+ *     3. Returns the rich fields of all digital employees of the tenant (operatingObjectName, displayName, authMode, and isActive).
+ *     4. System-level tokens are automatically allowed through ctx.skip_permission.
+ *     Difference from listAuthorizedAgents: This operation returns all digital employees of the tenant (including deactivated ones and without authorization filtering), and carries rich fields such as displayName and isActive for display on the management end.
  *
  * @param request ListAgentsRequest
  * @return ListAgentsResponse
@@ -10575,10 +11202,10 @@ ListAgentsResponse Client::listAgents(const ListAgentsRequest &request) {
 }
 
 /**
- * @summary Retrieves DingTalk group chat records in the Winnexo lightweight workspace.
+ * @summary Retrieves DingTalk group chat records for the Winnexo lightweight workspace.
  *
  * @description ## Request description
- * - Only for use in the Winnexo lightweight workspace.
+ * - For use only with the Winnexo lightweight workspace.
  * - Uses the existing time, direction, and pageSize time watermark protocol to read messages in a specified group chat.
  * - Does not add start and end time ranges. The response does not include DWS raw objects, attachment locators, or temporary download URLs.
  *
@@ -10643,10 +11270,10 @@ ListAliDingGroupMessagesResponse Client::listAliDingGroupMessagesWithOptions(con
 }
 
 /**
- * @summary Retrieves DingTalk group chat records in the Winnexo lightweight workspace.
+ * @summary Retrieves DingTalk group chat records for the Winnexo lightweight workspace.
  *
  * @description ## Request description
- * - Only for use in the Winnexo lightweight workspace.
+ * - For use only with the Winnexo lightweight workspace.
  * - Uses the existing time, direction, and pageSize time watermark protocol to read messages in a specified group chat.
  * - Does not add start and end time ranges. The response does not include DWS raw objects, attachment locators, or temporary download URLs.
  *
@@ -11036,14 +11663,14 @@ ListAuthorizedAgentsResponse Client::listAuthorizedAgents(const ListAuthorizedAg
 }
 
 /**
- * @summary Queries the list of authorized users and user groups for a digital worker.
+ * @summary Queries the list of users and user groups authorized for a digital employee.
  *
- * @description Queries the list of authorized users and user groups for a specific digital worker.
- *     Business logic:
- *     1. Constructs an AuthContext from the identity.
- *     2. Delegates the query to AgentAuthorizationAuthorizedService.list_authorized_users.
- *     3. Permission verification is handled by the AuthorizedService layer with @require_permission(APPLICATION_AGENT_VIEW).
- *     4. When auth_mode is ALL_USERS, only records with MANAGE permissions are displayed.
+ * @description Queries the list of users and user groups authorized for a specific digital employee.
+ * Business logic:
+ * 1. Constructs an AuthContext from the identity.
+ * 2. Delegates the query execution to AgentAuthorizationAuthorizedService.list_authorized_users.
+ * 3. Performs permission verification at the AuthorizedService layer by using @require_permission(APPLICATION_AGENT_VIEW).
+ * 4. Displays only records with MANAGE permissions when auth_mode is set to ALL_USERS.
  *
  * @param request ListAuthorizedUsersRequest
  * @param headers map
@@ -11106,14 +11733,14 @@ ListAuthorizedUsersResponse Client::listAuthorizedUsersWithOptions(const ListAut
 }
 
 /**
- * @summary Queries the list of authorized users and user groups for a digital worker.
+ * @summary Queries the list of users and user groups authorized for a digital employee.
  *
- * @description Queries the list of authorized users and user groups for a specific digital worker.
- *     Business logic:
- *     1. Constructs an AuthContext from the identity.
- *     2. Delegates the query to AgentAuthorizationAuthorizedService.list_authorized_users.
- *     3. Permission verification is handled by the AuthorizedService layer with @require_permission(APPLICATION_AGENT_VIEW).
- *     4. When auth_mode is ALL_USERS, only records with MANAGE permissions are displayed.
+ * @description Queries the list of users and user groups authorized for a specific digital employee.
+ * Business logic:
+ * 1. Constructs an AuthContext from the identity.
+ * 2. Delegates the query execution to AgentAuthorizationAuthorizedService.list_authorized_users.
+ * 3. Performs permission verification at the AuthorizedService layer by using @require_permission(APPLICATION_AGENT_VIEW).
+ * 4. Displays only records with MANAGE permissions when auth_mode is set to ALL_USERS.
  *
  * @param request ListAuthorizedUsersRequest
  * @return ListAuthorizedUsersResponse
@@ -11796,7 +12423,7 @@ ListGraphSchemasResponse Client::listGraphSchemas(const ListGraphSchemasRequest 
  * @description Lists the published graphs under an identity tenant.
  *     The CLI mapping is ``winnexo graph list``. ``tenantId`` is a required common parameter and is not included in the request body.
  *     The returned ``graphName`` can be directly used in ``querySemanticKnowledge``. This query is consistent with the existing frontend graph list and does not filter by digital employee permissions. Specific semantic queries still verify the agent USE permission.
- *     Database exceptions are directly routed to unified 5xx error handling and are not disguised as a successful empty list.
+ *     Database exceptions are directly handled by the unified 5xx error handling and are not masked as a successful empty list.
  *
  * @param request ListGraphsRequest
  * @param headers map
@@ -11846,7 +12473,7 @@ ListGraphsResponse Client::listGraphsWithOptions(const ListGraphsRequest &reques
  * @description Lists the published graphs under an identity tenant.
  *     The CLI mapping is ``winnexo graph list``. ``tenantId`` is a required common parameter and is not included in the request body.
  *     The returned ``graphName`` can be directly used in ``querySemanticKnowledge``. This query is consistent with the existing frontend graph list and does not filter by digital employee permissions. Specific semantic queries still verify the agent USE permission.
- *     Database exceptions are directly routed to unified 5xx error handling and are not disguised as a successful empty list.
+ *     Database exceptions are directly handled by the unified 5xx error handling and are not masked as a successful empty list.
  *
  * @param request ListGraphsRequest
  * @return ListGraphsResponse
@@ -11860,7 +12487,7 @@ ListGraphsResponse Client::listGraphs(const ListGraphsRequest &request) {
 /**
  * @summary Lists the directories in a collaboration workspace.
  *
- * @description Valid members can list the root directory and all its descendant directories, including visible referenced directories marked as read-only. The results are not paginated and do not include resources. For the first query, the existing service is used to initialize the internal root directory.
+ * @description Allows valid members to list the root directory and all its descendant directories, including visible referenced directories marked as read-only. Results are not paginated and do not include resources. For the initial query, the internal root is initialized by using the existing service.
  *
  * @param request ListGroupDirectoriesRequest
  * @param headers map
@@ -11925,7 +12552,7 @@ ListGroupDirectoriesResponse Client::listGroupDirectoriesWithOptions(const ListG
 /**
  * @summary Lists the directories in a collaboration workspace.
  *
- * @description Valid members can list the root directory and all its descendant directories, including visible referenced directories marked as read-only. The results are not paginated and do not include resources. For the first query, the existing service is used to initialize the internal root directory.
+ * @description Allows valid members to list the root directory and all its descendant directories, including visible referenced directories marked as read-only. Results are not paginated and do not include resources. For the initial query, the internal root is initialized by using the existing service.
  *
  * @param request ListGroupDirectoriesRequest
  * @return ListGroupDirectoriesResponse
@@ -11937,9 +12564,9 @@ ListGroupDirectoriesResponse Client::listGroupDirectories(const ListGroupDirecto
 }
 
 /**
- * @summary Performs a paged query for the folder and resource contents in a collaboration workspace with paging.
+ * @summary Executes a paged query on the folder and resource contents of a collaboration workspace by using paging.
  *
- * @description Corresponds to the list-resources operation of a workspace. Valid members query direct child directories and resources based on the visibility scope of the directory. The results are paginated in a unified manner, with directories listed first, and include read-only references. If the directory is omitted or set to /root, the existing root initialization is used. If sourceTypes has a value, only resources are returned. The sourceStatus parameter follows the existing behavior where physical directories are retained and direct reference directories are not returned.
+ * @description Corresponds to the list-resources operation of the workspace. Valid members query direct child directories and resources based on the directory visibility scope. The results are paginated uniformly, with directories listed first, and include read-only references. If the directory is omitted or set to /root, the existing root initialization is used. If sourceTypes has a value, only resources are returned. The sourceStatus parameter follows the existing behavior where physical directories are retained and direct reference directories are not returned.
  *
  * @param tmpReq ListGroupDirectoryRequest
  * @param headers map
@@ -12024,9 +12651,9 @@ ListGroupDirectoryResponse Client::listGroupDirectoryWithOptions(const ListGroup
 }
 
 /**
- * @summary Performs a paged query for the folder and resource contents in a collaboration workspace with paging.
+ * @summary Executes a paged query on the folder and resource contents of a collaboration workspace by using paging.
  *
- * @description Corresponds to the list-resources operation of a workspace. Valid members query direct child directories and resources based on the visibility scope of the directory. The results are paginated in a unified manner, with directories listed first, and include read-only references. If the directory is omitted or set to /root, the existing root initialization is used. If sourceTypes has a value, only resources are returned. The sourceStatus parameter follows the existing behavior where physical directories are retained and direct reference directories are not returned.
+ * @description Corresponds to the list-resources operation of the workspace. Valid members query direct child directories and resources based on the directory visibility scope. The results are paginated uniformly, with directories listed first, and include read-only references. If the directory is omitted or set to /root, the existing root initialization is used. If sourceTypes has a value, only resources are returned. The sourceStatus parameter follows the existing behavior where physical directories are retained and direct reference directories are not returned.
  *
  * @param request ListGroupDirectoryRequest
  * @return ListGroupDirectoryResponse
@@ -12038,9 +12665,9 @@ ListGroupDirectoryResponse Client::listGroupDirectory(const ListGroupDirectoryRe
 }
 
 /**
- * @summary 查询 IM 群关联的 Winnexo 会话历史
+ * @summary Queries the Winnexo conversation history associated with an IM group.
  *
- * @description 按 Winnexo 会话 ID 查询已绑定 IM 群的站内可见消息。调用方须具备对应协作空间的成员权限，可读取完整历史或从最新消息向更早的消息翻页。
+ * @description Queries the in-site visible messages of an IM group bound to a Winnexo conversation by conversation ID. The caller must have member permissions for the corresponding workspace to read the complete history or paginate from the latest messages to older ones.
  *
  * @param request ListImGroupConversationMessagesRequest
  * @param headers map
@@ -12097,9 +12724,9 @@ ListImGroupConversationMessagesResponse Client::listImGroupConversationMessagesW
 }
 
 /**
- * @summary 查询 IM 群关联的 Winnexo 会话历史
+ * @summary Queries the Winnexo conversation history associated with an IM group.
  *
- * @description 按 Winnexo 会话 ID 查询已绑定 IM 群的站内可见消息。调用方须具备对应协作空间的成员权限，可读取完整历史或从最新消息向更早的消息翻页。
+ * @description Queries the in-site visible messages of an IM group bound to a Winnexo conversation by conversation ID. The caller must have member permissions for the corresponding workspace to read the complete history or paginate from the latest messages to older ones.
  *
  * @param request ListImGroupConversationMessagesRequest
  * @return ListImGroupConversationMessagesResponse
@@ -12111,9 +12738,9 @@ ListImGroupConversationMessagesResponse Client::listImGroupConversationMessages(
 }
 
 /**
- * @summary Queries the nodes of an instance.
+ * @summary Queries the node list of an instance.
  *
- * @description Queries the nodes of an instance.
+ * @description Queries the node list of an instance.
  *
  * @param request ListInstanceNodesRequest
  * @param headers map
@@ -12168,9 +12795,9 @@ ListInstanceNodesResponse Client::listInstanceNodesWithOptions(const ListInstanc
 }
 
 /**
- * @summary Queries the nodes of an instance.
+ * @summary Queries the node list of an instance.
  *
- * @description Queries the nodes of an instance.
+ * @description Queries the node list of an instance.
  *
  * @param request ListInstanceNodesRequest
  * @return ListInstanceNodesResponse
@@ -12641,15 +13268,15 @@ ListOutputFilesResponse Client::listOutputFiles(const ListOutputFilesRequest &re
 }
 
 /**
- * @summary Queries the subdirectories and resources under the resource directory of a specified digital employee.
+ * @summary Queries the subdirectories and resources in the resource directory of a specified digital employee.
  *
  * @description ## Request description
- * - This API is used to drill down and query the subdirectories and resources under the "My Resources" directory.
- * - When directoryId is set to \\"root\\", the service automatically parses and returns the content under the default root directory of the current digital employee. If a specific directory ID is provided, the subdirectories and resources under that directory are returned.
- * - Security constraint: tenant_id and user_id can only be derived from the authenticated identity information. These fields provided by the caller in the request body will be ignored.
- * - You can use the sourceTypes parameter to filter resources of specific types. When this parameter is specified, only resources that match the type conditions are returned, and subdirectories are excluded.
- * - Sorting is supported by name (name), creation time (gmt_create), or modification time (gmt_modified) in ascending or descending order.
- * - Pagination allows you to customize the number of items displayed per page (up to 100) and the current page number.
+ * - This API drills down to query the subdirectories and resources in the My Resources directory.
+ * - When directoryId is set to \\"root\\", the service automatically parses and returns the content in the default root directory of the current digital employee. If a specific directory ID is provided, the service returns the subdirectories and resources in that directory.
+ * - Security constraint: tenant_id and user_id must be derived from the authenticated identity information. These fields provided in the request body are ignored.
+ * - You can use the sourceTypes parameter to filter resources of specific types. When this parameter is specified, only resources that match the specified types are returned, and subdirectories are excluded.
+ * - Results can be sorted in ascending or descending order by the name, gmt_create, or gmt_modified field.
+ * - Pagination allows you to specify the number of items per page (up to 100) and the current page number.
  *
  * @param tmpReq ListPersonalDirectoryContentsRequest
  * @param headers map
@@ -12730,15 +13357,15 @@ ListPersonalDirectoryContentsResponse Client::listPersonalDirectoryContentsWithO
 }
 
 /**
- * @summary Queries the subdirectories and resources under the resource directory of a specified digital employee.
+ * @summary Queries the subdirectories and resources in the resource directory of a specified digital employee.
  *
  * @description ## Request description
- * - This API is used to drill down and query the subdirectories and resources under the "My Resources" directory.
- * - When directoryId is set to \\"root\\", the service automatically parses and returns the content under the default root directory of the current digital employee. If a specific directory ID is provided, the subdirectories and resources under that directory are returned.
- * - Security constraint: tenant_id and user_id can only be derived from the authenticated identity information. These fields provided by the caller in the request body will be ignored.
- * - You can use the sourceTypes parameter to filter resources of specific types. When this parameter is specified, only resources that match the type conditions are returned, and subdirectories are excluded.
- * - Sorting is supported by name (name), creation time (gmt_create), or modification time (gmt_modified) in ascending or descending order.
- * - Pagination allows you to customize the number of items displayed per page (up to 100) and the current page number.
+ * - This API drills down to query the subdirectories and resources in the My Resources directory.
+ * - When directoryId is set to \\"root\\", the service automatically parses and returns the content in the default root directory of the current digital employee. If a specific directory ID is provided, the service returns the subdirectories and resources in that directory.
+ * - Security constraint: tenant_id and user_id must be derived from the authenticated identity information. These fields provided in the request body are ignored.
+ * - You can use the sourceTypes parameter to filter resources of specific types. When this parameter is specified, only resources that match the specified types are returned, and subdirectories are excluded.
+ * - Results can be sorted in ascending or descending order by the name, gmt_create, or gmt_modified field.
+ * - Pagination allows you to specify the number of items per page (up to 100) and the current page number.
  *
  * @param request ListPersonalDirectoryContentsRequest
  * @return ListPersonalDirectoryContentsResponse
@@ -12912,16 +13539,16 @@ ListRolesResponse Client::listRoles(const ListRolesRequest &request) {
 }
 
 /**
- * @summary Queries a list of scheduled tasks.
+ * @summary Retrieves a list of scheduled tasks.
  *
  * @description ## Request description
  * - This API operation is used to upload files to the enterprise knowledge base.
- * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
+ * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
  * - When uploading a file, you must provide the OSS persistence address of the file (`filePath`).
- * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
- * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.
+ * - Optional parameters include the public access URL and original file name to enhance the completeness of file information.
+ * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, it is bound to the default root directory of the current digital employee by default.
  * - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
- * - This operation triggers a billing statement (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
+ * - This operation triggers a billing statement (UNSTRUCTURED_PARSE). Make sure your account balance is sufficient.
  *
  * @param tmpReq ListScheduledTasksRequest
  * @param headers map
@@ -13004,16 +13631,16 @@ ListScheduledTasksResponse Client::listScheduledTasksWithOptions(const ListSched
 }
 
 /**
- * @summary Queries a list of scheduled tasks.
+ * @summary Retrieves a list of scheduled tasks.
  *
  * @description ## Request description
  * - This API operation is used to upload files to the enterprise knowledge base.
- * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
+ * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
  * - When uploading a file, you must provide the OSS persistence address of the file (`filePath`).
- * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
- * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.
+ * - Optional parameters include the public access URL and original file name to enhance the completeness of file information.
+ * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, it is bound to the default root directory of the current digital employee by default.
  * - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
- * - This operation triggers a billing statement (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
+ * - This operation triggers a billing statement (UNSTRUCTURED_PARSE). Make sure your account balance is sufficient.
  *
  * @param request ListScheduledTasksRequest
  * @return ListScheduledTasksResponse
@@ -13028,18 +13655,18 @@ ListScheduledTasksResponse Client::listScheduledTasks(const ListScheduledTasksRe
  * @summary Lists the skills visible to the current tenant.
  *
  * @description ## Request description
- * Retrieves a list of all skills visible to the current tenant. Supports filtering by digital employee bindings, skill sources, tags, and keywords, and supports pagination.
+ * This API retrieves a list of all skills visible to the current tenant. It supports filtering by digital worker binding relationship, skill source, tags, and keywords, and supports pagination.
  * ### Request parameters
  * - **TenantId**: Optional. Common parameter. Passed through to the backend header by the gateway. If not specified, the default tenant of the current caller is used.
- * - **FilterType**: Optional. The skill filtering dimension. Valid values: `ALL` (all published skills), `BUILTIN` (published built-in skills), `CUSTOM` (published custom skills), and `DRAFT` (drafts, including published skills with unpublished modifications). Default value: `ALL`.
+ * - **FilterType**: Optional. The skill filtering dimension. Valid values: `ALL` (all published skills), `BUILTIN` (published built-in skills), `CUSTOM` (published custom skills), and `DRAFT` (drafts, including published skills with unpublished changes). Default value: `ALL`.
  * - **Tags**: Optional. Filters by tags. A match occurs if any tag in the array is hit.
- * - **Keyword**: Optional. Performs a fuzzy match by skill name or description.
+ * - **Keyword**: Optional. Performs fuzzy matching by skill name or description.
  * - **Page**: Optional. The page number. Minimum value: 1. Default value: 1.
  * - **PageSize**: Optional. The number of entries per page. Valid values: 1 to 100. Default value: 20.
- * - **OperatingObjectName**: Optional. The name of the digital employee. If specified, filters by binding relationship. Must be used together with `BindStatus`.
+ * - **OperatingObjectName**: Optional. The name of the digital worker. If specified, filters by binding relationship. Must be used together with BindStatus.
  * - **BindStatus**: Optional. The binding status. Valid values: `BOUND` (bound) and `UNBOUND` (unbound global skills).
  * ### Response parameters
- * The response includes the skill list `items`, the total count `total`, the current page number `page`, and the number of entries per page `pageSize`.
+ * The response includes the skill list `items`, the total count `total`, the current page `page`, and the number of entries per page `pageSize`.
  *
  * @param tmpReq ListSkillsRequest
  * @param headers map
@@ -13123,18 +13750,18 @@ ListSkillsResponse Client::listSkillsWithOptions(const ListSkillsRequest &tmpReq
  * @summary Lists the skills visible to the current tenant.
  *
  * @description ## Request description
- * Retrieves a list of all skills visible to the current tenant. Supports filtering by digital employee bindings, skill sources, tags, and keywords, and supports pagination.
+ * This API retrieves a list of all skills visible to the current tenant. It supports filtering by digital worker binding relationship, skill source, tags, and keywords, and supports pagination.
  * ### Request parameters
  * - **TenantId**: Optional. Common parameter. Passed through to the backend header by the gateway. If not specified, the default tenant of the current caller is used.
- * - **FilterType**: Optional. The skill filtering dimension. Valid values: `ALL` (all published skills), `BUILTIN` (published built-in skills), `CUSTOM` (published custom skills), and `DRAFT` (drafts, including published skills with unpublished modifications). Default value: `ALL`.
+ * - **FilterType**: Optional. The skill filtering dimension. Valid values: `ALL` (all published skills), `BUILTIN` (published built-in skills), `CUSTOM` (published custom skills), and `DRAFT` (drafts, including published skills with unpublished changes). Default value: `ALL`.
  * - **Tags**: Optional. Filters by tags. A match occurs if any tag in the array is hit.
- * - **Keyword**: Optional. Performs a fuzzy match by skill name or description.
+ * - **Keyword**: Optional. Performs fuzzy matching by skill name or description.
  * - **Page**: Optional. The page number. Minimum value: 1. Default value: 1.
  * - **PageSize**: Optional. The number of entries per page. Valid values: 1 to 100. Default value: 20.
- * - **OperatingObjectName**: Optional. The name of the digital employee. If specified, filters by binding relationship. Must be used together with `BindStatus`.
+ * - **OperatingObjectName**: Optional. The name of the digital worker. If specified, filters by binding relationship. Must be used together with BindStatus.
  * - **BindStatus**: Optional. The binding status. Valid values: `BOUND` (bound) and `UNBOUND` (unbound global skills).
  * ### Response parameters
- * The response includes the skill list `items`, the total count `total`, the current page number `page`, and the number of entries per page `pageSize`.
+ * The response includes the skill list `items`, the total count `total`, the current page `page`, and the number of entries per page `pageSize`.
  *
  * @param request ListSkillsRequest
  * @return ListSkillsResponse
@@ -13267,13 +13894,13 @@ ListSourceUsageStatisticsResponse Client::listSourceUsageStatistics(const ListSo
 }
 
 /**
- * @summary Retrieves the list of knowledge bases.
+ * @summary Retrieves a list of knowledge bases.
  *
  * @description ## Request description
- * - This API uses paging to query the folder contents and resources in an enterprise knowledge base.
- * - You can filter and perform sorting on results by using parameters such as directoryId, page, pageSize, sortField, and sortOrder.
+ * - This API performs a paged query of folder contents and resources in an enterprise knowledge base with paging support.
+ * - It supports filtering and sorting by multiple parameters, such as directoryId, page, pageSize, sortField, and sortOrder.
  * - The sourceTypes parameter allows you to filter by resource type. Separate multiple types with commas.
- * - If you do not specify directoryId or set it to root, the system queries the root folder list of the knowledge base by default.
+ * - If directoryId is not provided or is set to root, the root folder list of the knowledge base is queried by default.
  * - The default sorting field is name, and the default sorting order is ascending (asc).
  *
  * @param request ListTenantDirectoryRequest
@@ -13345,13 +13972,13 @@ ListTenantDirectoryResponse Client::listTenantDirectoryWithOptions(const ListTen
 }
 
 /**
- * @summary Retrieves the list of knowledge bases.
+ * @summary Retrieves a list of knowledge bases.
  *
  * @description ## Request description
- * - This API uses paging to query the folder contents and resources in an enterprise knowledge base.
- * - You can filter and perform sorting on results by using parameters such as directoryId, page, pageSize, sortField, and sortOrder.
+ * - This API performs a paged query of folder contents and resources in an enterprise knowledge base with paging support.
+ * - It supports filtering and sorting by multiple parameters, such as directoryId, page, pageSize, sortField, and sortOrder.
  * - The sourceTypes parameter allows you to filter by resource type. Separate multiple types with commas.
- * - If you do not specify directoryId or set it to root, the system queries the root folder list of the knowledge base by default.
+ * - If directoryId is not provided or is set to root, the root folder list of the knowledge base is queried by default.
  * - The default sorting field is name, and the default sorting order is ascending (asc).
  *
  * @param request ListTenantDirectoryRequest
@@ -13489,13 +14116,13 @@ ListTodosResponse Client::listTodos(const ListTodosRequest &request) {
 }
 
 /**
- * @summary Returns the multi-level user group tree of the current tenant.
+ * @summary Retrieves the multi-level user group tree of the current tenant.
  *
  * @description ## Request description
- * This API operation queries the complete user group hierarchy under a specified tenant, including the basic information of each user group and its list of direct child user groups. You can use the `tenantId` parameter to specify the ID of the tenant to query. If this parameter is not provided, the tenant ID of the caller is used by default.
- * ### Important notes
+ * This operation queries the complete user group hierarchy for a specified tenant, including the basic information of each user group and the list of its direct child user groups. You can use the `tenantId` parameter to specify the ID of the tenant that you want to query. If you do not specify this parameter, the tenant ID of the caller is used by default.
+ * ### Considerations
  * - This operation returns only the number of direct members and the number of direct child user groups. It does not include information about indirect members or child groups.
- * - The external synchronization status field is empty when data is normal. It is populated with relevant information only when data is out of sync between an external system (such as WeCom) and the internal system.
+ * - The external synchronization status field is empty when data is normal. It is populated only when data is out of sync between an external system, such as WeCom, and the internal system.
  *
  * @param request ListUserGroupsRequest
  * @param headers map
@@ -13540,13 +14167,13 @@ ListUserGroupsResponse Client::listUserGroupsWithOptions(const ListUserGroupsReq
 }
 
 /**
- * @summary Returns the multi-level user group tree of the current tenant.
+ * @summary Retrieves the multi-level user group tree of the current tenant.
  *
  * @description ## Request description
- * This API operation queries the complete user group hierarchy under a specified tenant, including the basic information of each user group and its list of direct child user groups. You can use the `tenantId` parameter to specify the ID of the tenant to query. If this parameter is not provided, the tenant ID of the caller is used by default.
- * ### Important notes
+ * This operation queries the complete user group hierarchy for a specified tenant, including the basic information of each user group and the list of its direct child user groups. You can use the `tenantId` parameter to specify the ID of the tenant that you want to query. If you do not specify this parameter, the tenant ID of the caller is used by default.
+ * ### Considerations
  * - This operation returns only the number of direct members and the number of direct child user groups. It does not include information about indirect members or child groups.
- * - The external synchronization status field is empty when data is normal. It is populated with relevant information only when data is out of sync between an external system (such as WeCom) and the internal system.
+ * - The external synchronization status field is empty when data is normal. It is populated only when data is out of sync between an external system, such as WeCom, and the internal system.
  *
  * @param request ListUserGroupsRequest
  * @return ListUserGroupsResponse
@@ -13558,12 +14185,12 @@ ListUserGroupsResponse Client::listUserGroups(const ListUserGroupsRequest &reque
 }
 
 /**
- * @summary Queries the content of the knowledge base directory visible to the current OpenAPI user.
+ * @summary Queries the knowledge base directory content visible to the current OpenAPI user.
  *
  * @description ## Request description
  * - This operation returns the subdirectories and READY resources of a specified directory based on the frontend criteria of the enterprise knowledge base.
  * - The user identity and directory visibility scope are derived from the OpenAPI authentication context.
- * - If sourceTypes is specified, only resources are returned. keyword searches only the current directory level.
+ * - If sourceTypes is specified, only resources are returned. The keyword parameter only searches the current directory level.
  *
  * @param request ListUserVisibleKnowledgeBaseContentsRequest
  * @param headers map
@@ -13638,12 +14265,12 @@ ListUserVisibleKnowledgeBaseContentsResponse Client::listUserVisibleKnowledgeBas
 }
 
 /**
- * @summary Queries the content of the knowledge base directory visible to the current OpenAPI user.
+ * @summary Queries the knowledge base directory content visible to the current OpenAPI user.
  *
  * @description ## Request description
  * - This operation returns the subdirectories and READY resources of a specified directory based on the frontend criteria of the enterprise knowledge base.
  * - The user identity and directory visibility scope are derived from the OpenAPI authentication context.
- * - If sourceTypes is specified, only resources are returned. keyword searches only the current directory level.
+ * - If sourceTypes is specified, only resources are returned. The keyword parameter only searches the current directory level.
  *
  * @param request ListUserVisibleKnowledgeBaseContentsRequest
  * @return ListUserVisibleKnowledgeBaseContentsResponse
@@ -13728,15 +14355,15 @@ ListUserVisibleKnowledgeBasesResponse Client::listUserVisibleKnowledgeBases(cons
 }
 
 /**
- * @summary Performs a paged query for the tenant member list.
+ * @summary Performs a paging query for the list of tenant members.
  *
- * @description Performs a paged query for the tenant member list by using OpenAPI.
+ * @description Performs a paging query for the list of tenant members by using OpenAPI.
  *     Business orchestration:
- *     1. Parse the filter conditions (roleCodes to role_ids).
- *     2. Invoke UserTenantMappingRepository.query_paged_tenant_members to perform a paged query.
+ *     1. Parse filter conditions (roleCodes → role_ids).
+ *     2. Invoke UserTenantMappingRepository.query_paged_tenant_members to perform a paging query.
  *     3. Convert role_id in the result to roleCode and assemble the response.
  *     Error codes:
- *     - A fault is thrown when an invalid roleCode parameter is provided.
+ *     - Throws a fault when the roleCode parameter is invalid.
  *
  * @param tmpReq ListUsersRequest
  * @param headers map
@@ -13817,15 +14444,15 @@ ListUsersResponse Client::listUsersWithOptions(const ListUsersRequest &tmpReq, c
 }
 
 /**
- * @summary Performs a paged query for the tenant member list.
+ * @summary Performs a paging query for the list of tenant members.
  *
- * @description Performs a paged query for the tenant member list by using OpenAPI.
+ * @description Performs a paging query for the list of tenant members by using OpenAPI.
  *     Business orchestration:
- *     1. Parse the filter conditions (roleCodes to role_ids).
- *     2. Invoke UserTenantMappingRepository.query_paged_tenant_members to perform a paged query.
+ *     1. Parse filter conditions (roleCodes → role_ids).
+ *     2. Invoke UserTenantMappingRepository.query_paged_tenant_members to perform a paging query.
  *     3. Convert role_id in the result to roleCode and assemble the response.
  *     Error codes:
- *     - A fault is thrown when an invalid roleCode parameter is provided.
+ *     - Throws a fault when the roleCode parameter is invalid.
  *
  * @param request ListUsersRequest
  * @return ListUsersResponse
@@ -14095,9 +14722,9 @@ ListWorkItemArtifactsResponse Client::listWorkItemArtifacts(const ListWorkItemAr
 }
 
 /**
- * @summary Queries work items visible to valid members in the current workspace with pagination. Both page/pageSize and nextToken/maxResults are supported, but tokens take precedence.
+ * @summary Lists work items visible to valid members in the current workspace with pagination. Supports both page/pageSize and nextToken/maxResults parameters, with token-based pagination taking precedence.
  *
- * @description Queries work items visible to valid members in the current workspace with pagination. Both page/pageSize and nextToken/maxResults are supported, but tokens take precedence.
+ * @description Lists work items visible to valid members in the current workspace with pagination. Supports both page/pageSize and nextToken/maxResults parameters, with token-based pagination taking precedence.
  *
  * @param tmpReq ListWorkItemsRequest
  * @param headers map
@@ -14198,9 +14825,9 @@ ListWorkItemsResponse Client::listWorkItemsWithOptions(const ListWorkItemsReques
 }
 
 /**
- * @summary Queries work items visible to valid members in the current workspace with pagination. Both page/pageSize and nextToken/maxResults are supported, but tokens take precedence.
+ * @summary Lists work items visible to valid members in the current workspace with pagination. Supports both page/pageSize and nextToken/maxResults parameters, with token-based pagination taking precedence.
  *
- * @description Queries work items visible to valid members in the current workspace with pagination. Both page/pageSize and nextToken/maxResults are supported, but tokens take precedence.
+ * @description Lists work items visible to valid members in the current workspace with pagination. Supports both page/pageSize and nextToken/maxResults parameters, with token-based pagination taking precedence.
  *
  * @param request ListWorkItemsRequest
  * @return ListWorkItemsResponse
@@ -14212,7 +14839,7 @@ ListWorkItemsResponse Client::listWorkItems(const ListWorkItemsRequest &request)
 }
 
 /**
- * @summary Performs a paged query for workflow instances visible to the current invoker in a specified collaboration space. Supports paging and filtering by status, external requirement ID, initiator, and keyword, as well as sorting conditions.
+ * @summary Performs a paged query of workflow instances visible to the current invoker in a specified collaboration space, and supports paging, filtering by status, external requirement ID, initiator, keyword, and sorting conditions.
  *
  * @description Reuses the detail projection to avoid mixing the work item list with the instance status.
  *
@@ -14297,7 +14924,7 @@ ListWorkflowInstancesResponse Client::listWorkflowInstancesWithOptions(const Lis
 }
 
 /**
- * @summary Performs a paged query for workflow instances visible to the current invoker in a specified collaboration space. Supports paging and filtering by status, external requirement ID, initiator, and keyword, as well as sorting conditions.
+ * @summary Performs a paged query of workflow instances visible to the current invoker in a specified collaboration space, and supports paging, filtering by status, external requirement ID, initiator, keyword, and sorting conditions.
  *
  * @description Reuses the detail projection to avoid mixing the work item list with the instance status.
  *
@@ -14311,9 +14938,9 @@ ListWorkflowInstancesResponse Client::listWorkflowInstances(const ListWorkflowIn
 }
 
 /**
- * @summary Queries the versions of a workflow template.
+ * @summary Queries the list of workflow template versions.
  *
- * @description Retrieves all versions of a workflow template for authorized members. Returns draft and submitted versions in descending order by version number and marks the single effective version.
+ * @description Queries all versions of a workflow template for valid members. Returns draft and submitted versions in descending order of version number, and marks the unique effective version.
  *
  * @param request ListWorkflowTemplateVersionsRequest
  * @param headers map
@@ -14368,9 +14995,9 @@ ListWorkflowTemplateVersionsResponse Client::listWorkflowTemplateVersionsWithOpt
 }
 
 /**
- * @summary Queries the versions of a workflow template.
+ * @summary Queries the list of workflow template versions.
  *
- * @description Retrieves all versions of a workflow template for authorized members. Returns draft and submitted versions in descending order by version number and marks the single effective version.
+ * @description Queries all versions of a workflow template for valid members. Returns draft and submitted versions in descending order of version number, and marks the unique effective version.
  *
  * @param request ListWorkflowTemplateVersionsRequest
  * @return ListWorkflowTemplateVersionsResponse
@@ -14629,18 +15256,18 @@ MoveGroupResourceResponse Client::moveGroupResource(const MoveGroupResourceReque
  *
  * @description ## Request description
  * - **Authentication process**:
- *   1. Basic authentication is uniformly handled by the root router (`request.state.openapi_identity`).
+ *   1. Basic authentication is handled uniformly by the root router (`request.state.openapi_identity`).
  *   2. This handler verifies the `DEVELOPMENT_KB_MANAGE` feature permission.
- * - **Procedure**:
- *   1. Check that the source directory and the target directory are not the same.
+ * - **Operation steps**:
+ *   1. Check that the source directory and target directory are not the same.
  *   2. Confirm that the target directory exists.
- *   3. Verify that the resource to be moved is located in the source directory.
+ *   3. Verify that the resource to be moved is actually located in the source directory.
  *   4. Update the directory binding relationship of the resource.
  *   5. Make a best-effort attempt to update `source.settings["knowledge_id"]` to the target knowledge base ID.
  *   6. Make a best-effort attempt to notify DocumentAgent to synchronize `knowledge_id` and `update_time`.
  * - **Security constraints**:
- *   - `tenant_id` and `user_id` must be derived from the authenticated identity.
- *   - The caller must have knowledge base management permissions.
+ *   - `tenant_id` and `user_id` must come from the authenticated identity.
+ *   - The caller must have KB management permissions.
  *
  * @param request MoveKnowledgeBaseResourceRequest
  * @param headers map
@@ -14707,18 +15334,18 @@ MoveKnowledgeBaseResourceResponse Client::moveKnowledgeBaseResourceWithOptions(c
  *
  * @description ## Request description
  * - **Authentication process**:
- *   1. Basic authentication is uniformly handled by the root router (`request.state.openapi_identity`).
+ *   1. Basic authentication is handled uniformly by the root router (`request.state.openapi_identity`).
  *   2. This handler verifies the `DEVELOPMENT_KB_MANAGE` feature permission.
- * - **Procedure**:
- *   1. Check that the source directory and the target directory are not the same.
+ * - **Operation steps**:
+ *   1. Check that the source directory and target directory are not the same.
  *   2. Confirm that the target directory exists.
- *   3. Verify that the resource to be moved is located in the source directory.
+ *   3. Verify that the resource to be moved is actually located in the source directory.
  *   4. Update the directory binding relationship of the resource.
  *   5. Make a best-effort attempt to update `source.settings["knowledge_id"]` to the target knowledge base ID.
  *   6. Make a best-effort attempt to notify DocumentAgent to synchronize `knowledge_id` and `update_time`.
  * - **Security constraints**:
- *   - `tenant_id` and `user_id` must be derived from the authenticated identity.
- *   - The caller must have knowledge base management permissions.
+ *   - `tenant_id` and `user_id` must come from the authenticated identity.
+ *   - The caller must have KB management permissions.
  *
  * @param request MoveKnowledgeBaseResourceRequest
  * @return MoveKnowledgeBaseResourceResponse
@@ -14818,8 +15445,8 @@ MoveResourceResponse Client::moveResource(const MoveResourceRequest &request) {
  * @summary Takes service notices offline.
  *
  * @description ## Request description
- * Idempotently takes a platform announcement offline based on the announcement ID. Returns changed=true when a PUBLISHED announcement is taken offline for the first time. Returns changed=false if the announcement is already offline or expired.
- * The caller identity must belong to the system O&M tenant and have announcement management permissions.
+ * Takes a platform announcement offline idempotently based on the announcement ID. Returns `changed=true` when a PUBLISHED announcement is taken offline for the first time. Returns `changed=false` if the announcement is already offline or expired.
+ * The calling identity must belong to the system O&M tenant and have announcement management permissions.
  *
  * @param request OfflineAnnouncementRequest
  * @param headers map
@@ -14873,8 +15500,8 @@ OfflineAnnouncementResponse Client::offlineAnnouncementWithOptions(const Offline
  * @summary Takes service notices offline.
  *
  * @description ## Request description
- * Idempotently takes a platform announcement offline based on the announcement ID. Returns changed=true when a PUBLISHED announcement is taken offline for the first time. Returns changed=false if the announcement is already offline or expired.
- * The caller identity must belong to the system O&M tenant and have announcement management permissions.
+ * Takes a platform announcement offline idempotently based on the announcement ID. Returns `changed=true` when a PUBLISHED announcement is taken offline for the first time. Returns `changed=false` if the announcement is already offline or expired.
+ * The calling identity must belong to the system O&M tenant and have announcement management permissions.
  *
  * @param request OfflineAnnouncementRequest
  * @return OfflineAnnouncementResponse
@@ -14957,9 +15584,9 @@ PauseWorkItemResponse Client::pauseWorkItem(const PauseWorkItemRequest &request)
 }
 
 /**
- * @summary Previews the resources in a collaboration workspace.
+ * @summary Previews materials in a collaboration workspace.
  *
- * @description Valid members can preview physical or referenced resources in a specified workspace. Read access is denied for cross-workspace, unreferenced, or invisible resources.
+ * @description Valid members can preview physical or referenced materials in a specified workspace. Read access is denied for cross-workspace, unreferenced, or invisible materials.
  *
  * @param request PreviewGroupSourceRequest
  * @param headers map
@@ -15014,9 +15641,9 @@ PreviewGroupSourceResponse Client::previewGroupSourceWithOptions(const PreviewGr
 }
 
 /**
- * @summary Previews the resources in a collaboration workspace.
+ * @summary Previews materials in a collaboration workspace.
  *
- * @description Valid members can preview physical or referenced resources in a specified workspace. Read access is denied for cross-workspace, unreferenced, or invisible resources.
+ * @description Valid members can preview physical or referenced materials in a specified workspace. Read access is denied for cross-workspace, unreferenced, or invisible materials.
  *
  * @param request PreviewGroupSourceRequest
  * @return PreviewGroupSourceResponse
@@ -15105,9 +15732,9 @@ PreviewKnowledgeBaseSourceResponse Client::previewKnowledgeBaseSource(const Prev
 }
 
 /**
- * @summary Previews an output file or a non-file output.
+ * @summary Previews output files or non-file outputs.
  *
- * @description Previews the output that the current calling user has permission to access based on the output item ID. Supports managed versions, archived history, unversioned history, and non-file outputs such as emails and slide decks. If a short-term preview or download URL is returned, you must call the API again after it expires.
+ * @description Previews the outputs that the current calling user has permission to access based on the output item ID. This operation supports managed versions, archived history, unversioned history, and non-file outputs such as emails and slide decks. If a short-term preview or download URL is returned, you must call this operation again after the URL expires.
  *
  * @param request PreviewOutputFileRequest
  * @param headers map
@@ -15162,9 +15789,9 @@ PreviewOutputFileResponse Client::previewOutputFileWithOptions(const PreviewOutp
 }
 
 /**
- * @summary Previews an output file or a non-file output.
+ * @summary Previews output files or non-file outputs.
  *
- * @description Previews the output that the current calling user has permission to access based on the output item ID. Supports managed versions, archived history, unversioned history, and non-file outputs such as emails and slide decks. If a short-term preview or download URL is returned, you must call the API again after it expires.
+ * @description Previews the outputs that the current calling user has permission to access based on the output item ID. This operation supports managed versions, archived history, unversioned history, and non-file outputs such as emails and slide decks. If a short-term preview or download URL is returned, you must call this operation again after the URL expires.
  *
  * @param request PreviewOutputFileRequest
  * @return PreviewOutputFileResponse
@@ -15176,12 +15803,12 @@ PreviewOutputFileResponse Client::previewOutputFile(const PreviewOutputFileReque
 }
 
 /**
- * @summary Allows a user to preview specified knowledge content in their personal directory.
+ * @summary Previews specified knowledge content in a user\\"s personal directory.
  *
  * @description ## Request description
- * - This operation allows users to preview only resources in their own personal directories.
- * - The authentication process includes basic authentication and data source ownership verification to ensure that requesters can access only knowledge in their personal directories.
- * - When making a request, you must provide the unique identifier of the knowledge, `sourceId`. The system queries and returns the corresponding preview information based on this ID and the tenant information of the user.
+ * - This operation allows users to preview only resources in their own personal directory.
+ * - The authentication process includes basic authentication and data source ownership verification to ensure that requesters can access only the knowledge in their personal directory.
+ * - You must provide the unique identifier of the knowledge, sourceId, in the request. The system queries and returns the corresponding preview information based on this ID and the tenant information of the user.
  * - Multiple preview types are supported, such as images, audio, and video. The system returns the corresponding preview URL or direct content display based on the type.
  *
  * @param request PreviewPersonalSourceRequest
@@ -15242,12 +15869,12 @@ PreviewPersonalSourceResponse Client::previewPersonalSourceWithOptions(const Pre
 }
 
 /**
- * @summary Allows a user to preview specified knowledge content in their personal directory.
+ * @summary Previews specified knowledge content in a user\\"s personal directory.
  *
  * @description ## Request description
- * - This operation allows users to preview only resources in their own personal directories.
- * - The authentication process includes basic authentication and data source ownership verification to ensure that requesters can access only knowledge in their personal directories.
- * - When making a request, you must provide the unique identifier of the knowledge, `sourceId`. The system queries and returns the corresponding preview information based on this ID and the tenant information of the user.
+ * - This operation allows users to preview only resources in their own personal directory.
+ * - The authentication process includes basic authentication and data source ownership verification to ensure that requesters can access only the knowledge in their personal directory.
+ * - You must provide the unique identifier of the knowledge, sourceId, in the request. The system queries and returns the corresponding preview information based on this ID and the tenant information of the user.
  * - Multiple preview types are supported, such as images, audio, and video. The system returns the corresponding preview URL or direct content display based on the type.
  *
  * @param request PreviewPersonalSourceRequest
@@ -15260,12 +15887,12 @@ PreviewPersonalSourceResponse Client::previewPersonalSource(const PreviewPersona
 }
 
 /**
- * @summary Performs a paged query on primary object data by operating object name, and supports filtering, paging, and search.
+ * @summary Performs a paged query on primary object data by operating object name, supporting paging, filtering, and search.
  *
  * @description ## Request description
- * - This API performs a paged query for related primary object data based on a specified operating object name, such as `customer_1`, and supports paging.
- * - Supports keyword search and provides Settings to specify whether to return only objects marked as favorites.
- * - Complex filter conditions can be used to further refine results, including logical operators such as equal to, not equal to, greater than, and less than.
+ * - This API is used to perform a paged query for related primary object data with paging based on a given operating object name (such as customer_1).
+ * - Supports searching by keyword and allows you to configure the Settings for whether to return only objects marked as favorites.
+ * - You can use complex filter conditions to further filter the results, including but not limited to logical operators such as equal to, not equal to, greater than, and less than.
  * - If the primary object type is not configured, an empty result set is returned.
  * - The data included in the request undergoes authentication and filtering to ensure security and accuracy.
  *
@@ -15334,12 +15961,12 @@ QueryPrimaryObjectDataResponse Client::queryPrimaryObjectDataWithOptions(const Q
 }
 
 /**
- * @summary Performs a paged query on primary object data by operating object name, and supports filtering, paging, and search.
+ * @summary Performs a paged query on primary object data by operating object name, supporting paging, filtering, and search.
  *
  * @description ## Request description
- * - This API performs a paged query for related primary object data based on a specified operating object name, such as `customer_1`, and supports paging.
- * - Supports keyword search and provides Settings to specify whether to return only objects marked as favorites.
- * - Complex filter conditions can be used to further refine results, including logical operators such as equal to, not equal to, greater than, and less than.
+ * - This API is used to perform a paged query for related primary object data with paging based on a given operating object name (such as customer_1).
+ * - Supports searching by keyword and allows you to configure the Settings for whether to return only objects marked as favorites.
+ * - You can use complex filter conditions to further filter the results, including but not limited to logical operators such as equal to, not equal to, greater than, and less than.
  * - If the primary object type is not configured, an empty result set is returned.
  * - The data included in the request undergoes authentication and filtering to ensure security and accuracy.
  *
@@ -15353,13 +15980,9 @@ QueryPrimaryObjectDataResponse Client::queryPrimaryObjectData(const QueryPrimary
 }
 
 /**
- * @summary Queries semantic knowledge related to user questions.
+ * @summary Queries the semantic knowledge related to user queries.
  *
- * @description Exposes only the schema_knowledge semantic recall capability of smart-query.
- *     The CLI maps to ``winnexo semantic query``. The ``tenantId`` is passed as a common parameter, and the ``userId``
- *     is read only from the token identity. Overriding it in the request body is prohibited. The service verifies the ownership of ``graphName + agentName``,
- *     the active graph, the enabled status of the agent, and the USE permissions of the current user. If an agent with the same name exists across graphs, the operation fails,
- *     and ``outputs=[schema_knowledge]`` is fixed.
+ * @description Exposes only the schema_knowledge semantic recall capability of smart-query. The CLI maps to ``winnexo semantic query``. The ``tenantId`` is passed as a common parameter, and the ``userId`` is read only from the token identity. Overriding it in the request body is prohibited. The service validates the ownership of ``graphName + agentName``, the active graph, the agent enablement status, and the USE permissions of the current user. If an agent with the same name exists across graphs, the operation fails and closes, and then ``outputs=[schema_knowledge]`` is fixed.
  *
  * @param request QuerySemanticKnowledgeRequest
  * @param headers map
@@ -15418,13 +16041,9 @@ QuerySemanticKnowledgeResponse Client::querySemanticKnowledgeWithOptions(const Q
 }
 
 /**
- * @summary Queries semantic knowledge related to user questions.
+ * @summary Queries the semantic knowledge related to user queries.
  *
- * @description Exposes only the schema_knowledge semantic recall capability of smart-query.
- *     The CLI maps to ``winnexo semantic query``. The ``tenantId`` is passed as a common parameter, and the ``userId``
- *     is read only from the token identity. Overriding it in the request body is prohibited. The service verifies the ownership of ``graphName + agentName``,
- *     the active graph, the enabled status of the agent, and the USE permissions of the current user. If an agent with the same name exists across graphs, the operation fails,
- *     and ``outputs=[schema_knowledge]`` is fixed.
+ * @description Exposes only the schema_knowledge semantic recall capability of smart-query. The CLI maps to ``winnexo semantic query``. The ``tenantId`` is passed as a common parameter, and the ``userId`` is read only from the token identity. Overriding it in the request body is prohibited. The service validates the ownership of ``graphName + agentName``, the active graph, the agent enablement status, and the USE permissions of the current user. If an agent with the same name exists across graphs, the operation fails and closes, and then ``outputs=[schema_knowledge]`` is fixed.
  *
  * @param request QuerySemanticKnowledgeRequest
  * @return QuerySemanticKnowledgeResponse
@@ -15438,7 +16057,7 @@ QuerySemanticKnowledgeResponse Client::querySemanticKnowledge(const QuerySemanti
 /**
  * @summary Queries the overview of source retrieval and usage.
  *
- * @description Queries the overview of source retrieve and usage. Returns only the data for the current query purpose without other report sections. For enterprises, only knowledge base super administrators are allowed. For a single workspace, workspace administrators responsible for storage management or the SUPER_ADMIN of the current tenant platform are allowed. For all workspaces, only the platform SUPER_ADMIN is allowed. This feature is not available for individual users, and group credentials cannot be used across workspaces. The time range is based on the ingestion time, inclusive of the start time and exclusive of the end time, with a maximum span of 366 days. Knowledge bases are filtered based on the current attach. The three API operations do not guarantee the same snapshot across requests.
+ * @description Queries the overview of source retrieve and usage. Returns only the data for the current query purpose without other report sections. For enterprises, only knowledge base super administrators are allowed. For a single workspace, storage management administrators or the SUPER_ADMIN of the current tenant platform are allowed. For all workspaces, only the platform SUPER_ADMIN is allowed. This feature is not available for individual users, and group credentials cannot be used across workspaces. The time range is based on the reporting and ingestion time, which is left-closed and right-open, with a maximum span of 366 days. Knowledge bases are filtered based on the current attach. The three APIs do not guarantee the same snapshot across requests.
  *
  * @param tmpReq QuerySourceUsageSummaryRequest
  * @param headers map
@@ -15529,7 +16148,7 @@ QuerySourceUsageSummaryResponse Client::querySourceUsageSummaryWithOptions(const
 /**
  * @summary Queries the overview of source retrieval and usage.
  *
- * @description Queries the overview of source retrieve and usage. Returns only the data for the current query purpose without other report sections. For enterprises, only knowledge base super administrators are allowed. For a single workspace, workspace administrators responsible for storage management or the SUPER_ADMIN of the current tenant platform are allowed. For all workspaces, only the platform SUPER_ADMIN is allowed. This feature is not available for individual users, and group credentials cannot be used across workspaces. The time range is based on the ingestion time, inclusive of the start time and exclusive of the end time, with a maximum span of 366 days. Knowledge bases are filtered based on the current attach. The three API operations do not guarantee the same snapshot across requests.
+ * @description Queries the overview of source retrieve and usage. Returns only the data for the current query purpose without other report sections. For enterprises, only knowledge base super administrators are allowed. For a single workspace, storage management administrators or the SUPER_ADMIN of the current tenant platform are allowed. For all workspaces, only the platform SUPER_ADMIN is allowed. This feature is not available for individual users, and group credentials cannot be used across workspaces. The time range is based on the reporting and ingestion time, which is left-closed and right-open, with a maximum span of 366 days. Knowledge bases are filtered based on the current attach. The three APIs do not guarantee the same snapshot across requests.
  *
  * @param request QuerySourceUsageSummaryRequest
  * @return QuerySourceUsageSummaryResponse
@@ -15656,7 +16275,7 @@ QuerySourceUsageTrendResponse Client::querySourceUsageTrend(const QuerySourceUsa
 /**
  * @summary Queries the organization synchronization results.
  *
- * @description Queries the execution status and results of an organization synchronization task by task ID.
+ * @description Queries the execution status and results of an organization synchronization task based on the task ID.
  *     Task status transitions: PENDING → RUNNING → COMPLETED / FAILED / TIMEOUT / CANCELED.
  *     Recommended client polling interval: 3 to 5 seconds.
  *
@@ -15711,7 +16330,7 @@ QuerySyncResultResponse Client::querySyncResultWithOptions(const QuerySyncResult
 /**
  * @summary Queries the organization synchronization results.
  *
- * @description Queries the execution status and results of an organization synchronization task by task ID.
+ * @description Queries the execution status and results of an organization synchronization task based on the task ID.
  *     Task status transitions: PENDING → RUNNING → COMPLETED / FAILED / TIMEOUT / CANCELED.
  *     Recommended client polling interval: 3 to 5 seconds.
  *
@@ -16007,6 +16626,160 @@ RegisterAppResourcePermissionsResponse Client::registerAppResourcePermissions(co
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return registerAppResourcePermissionsWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Incrementally dissociates digital employees from the current workspace. The workspace must retain at least one employee. If a business scope is configured, the workspace must also retain employees that match the scope graph.
+ *
+ * @description Removes the bindings of digital employees in the workspace and retains the graph employees required by the configured business scope.
+ *
+ * @param tmpReq RemoveCollaborationGroupAgentsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return RemoveCollaborationGroupAgentsResponse
+ */
+RemoveCollaborationGroupAgentsResponse Client::removeCollaborationGroupAgentsWithOptions(const RemoveCollaborationGroupAgentsRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  RemoveCollaborationGroupAgentsShrinkRequest request = RemoveCollaborationGroupAgentsShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasAgentNames()) {
+    request.setAgentNamesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAgentNames(), "agentNames", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  json body = {};
+  if (!!request.hasAgentNamesShrink()) {
+    body["agentNames"] = request.getAgentNamesShrink();
+  }
+
+  if (!!request.hasCollaborationGroupId()) {
+    body["collaborationGroupId"] = request.getCollaborationGroupId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "RemoveCollaborationGroupAgents"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/removeCollaborationGroupAgents")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<RemoveCollaborationGroupAgentsResponse>();
+}
+
+/**
+ * @summary Incrementally dissociates digital employees from the current workspace. The workspace must retain at least one employee. If a business scope is configured, the workspace must also retain employees that match the scope graph.
+ *
+ * @description Removes the bindings of digital employees in the workspace and retains the graph employees required by the configured business scope.
+ *
+ * @param request RemoveCollaborationGroupAgentsRequest
+ * @return RemoveCollaborationGroupAgentsResponse
+ */
+RemoveCollaborationGroupAgentsResponse Client::removeCollaborationGroupAgents(const RemoveCollaborationGroupAgentsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return removeCollaborationGroupAgentsWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Removes specified human members from a workspace and clears their associations within the workspace. Primary administrators and the caller are protected. If the list includes a protected member, the entire batch is rejected.
+ *
+ * @description Removes human members in batches. Primary administrators and the caller are protected.
+ *
+ * @param tmpReq RemoveCollaborationGroupMembersRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return RemoveCollaborationGroupMembersResponse
+ */
+RemoveCollaborationGroupMembersResponse Client::removeCollaborationGroupMembersWithOptions(const RemoveCollaborationGroupMembersRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  RemoveCollaborationGroupMembersShrinkRequest request = RemoveCollaborationGroupMembersShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasMemberUserIds()) {
+    request.setMemberUserIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getMemberUserIds(), "memberUserIds", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  json body = {};
+  if (!!request.hasCollaborationGroupId()) {
+    body["collaborationGroupId"] = request.getCollaborationGroupId();
+  }
+
+  if (!!request.hasMemberUserIdsShrink()) {
+    body["memberUserIds"] = request.getMemberUserIdsShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "RemoveCollaborationGroupMembers"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/removeCollaborationGroupMembers")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<RemoveCollaborationGroupMembersResponse>();
+}
+
+/**
+ * @summary Removes specified human members from a workspace and clears their associations within the workspace. Primary administrators and the caller are protected. If the list includes a protected member, the entire batch is rejected.
+ *
+ * @description Removes human members in batches. Primary administrators and the caller are protected.
+ *
+ * @param request RemoveCollaborationGroupMembersRequest
+ * @return RemoveCollaborationGroupMembersResponse
+ */
+RemoveCollaborationGroupMembersResponse Client::removeCollaborationGroupMembers(const RemoveCollaborationGroupMembersRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return removeCollaborationGroupMembersWithOptions(request, headers, runtime);
 }
 
 /**
@@ -16346,9 +17119,9 @@ RenameSourceResponse Client::renameSource(const RenameSourceRequest &request) {
 }
 
 /**
- * @summary Reparses materials in a collaboration workspace.
+ * @summary Reparses the materials in a collaboration workspace.
  *
- * @description Valid members who are the creator or a storage management administrator can reparse physical materials. References are read-only. This operation is asynchronous by default. The forceSync parameter only makes the request wait for completion and does not force a re-fetch. If the online document is unchanged, the operation may return immediately.
+ * @description Valid members who are the creator or a storage management administrator can reparse physical materials. Referenced materials are read-only. This operation is asynchronous by default. The forceSync parameter only makes the request wait for completion and does not force a re-fetch. If the online document remains unchanged, the system may return the result directly.
  *
  * @param request ReparseGroupSourceRequest
  * @param headers map
@@ -16407,9 +17180,9 @@ ReparseGroupSourceResponse Client::reparseGroupSourceWithOptions(const ReparseGr
 }
 
 /**
- * @summary Reparses materials in a collaboration workspace.
+ * @summary Reparses the materials in a collaboration workspace.
  *
- * @description Valid members who are the creator or a storage management administrator can reparse physical materials. References are read-only. This operation is asynchronous by default. The forceSync parameter only makes the request wait for completion and does not force a re-fetch. If the online document is unchanged, the operation may return immediately.
+ * @description Valid members who are the creator or a storage management administrator can reparse physical materials. Referenced materials are read-only. This operation is asynchronous by default. The forceSync parameter only makes the request wait for completion and does not force a re-fetch. If the online document remains unchanged, the system may return the result directly.
  *
  * @param request ReparseGroupSourceRequest
  * @return ReparseGroupSourceResponse
@@ -16424,8 +17197,8 @@ ReparseGroupSourceResponse Client::reparseGroupSource(const ReparseGroupSourceRe
  * @summary Reparses a resource.
  *
  * @description ## Request description
- * This API reparses a specified data source and supports synchronous or asynchronous execution. You must provide the data source ID in the request and can optionally specify whether to synchronously wait for the parsing to complete. By default, the request is processed asynchronously in a queue. You can also specify the tenant ID by using the `tenantId` parameter, but this parameter is optional.
- * - **forceSync**: If set to `true`, the system synchronously waits for the reparsing operation to complete. Default value: `false`, which indicates that the request is processed asynchronously.
+ * This operation reparses a specified data source and supports synchronous or asynchronous execution. You must provide the data source ID in the request and can optionally specify whether to synchronously wait for the reparsing to complete. By default, the request is processed asynchronously in a queue. You can also specify the tenant ID by using the `tenantId` parameter, which is optional.
+ * - **forceSync**: If you set this parameter to `true`, the operation synchronously waits for the reparsing to complete. Default value: `false`, which indicates that the request is processed asynchronously.
  * - If the service returns `None`, it is converted into a `SourceNotFound` exception. Other exceptions are handled by the global exception chain of OpenAPI.
  *
  * @param request ReparseSourceRequest
@@ -16484,8 +17257,8 @@ ReparseSourceResponse Client::reparseSourceWithOptions(const ReparseSourceReques
  * @summary Reparses a resource.
  *
  * @description ## Request description
- * This API reparses a specified data source and supports synchronous or asynchronous execution. You must provide the data source ID in the request and can optionally specify whether to synchronously wait for the parsing to complete. By default, the request is processed asynchronously in a queue. You can also specify the tenant ID by using the `tenantId` parameter, but this parameter is optional.
- * - **forceSync**: If set to `true`, the system synchronously waits for the reparsing operation to complete. Default value: `false`, which indicates that the request is processed asynchronously.
+ * This operation reparses a specified data source and supports synchronous or asynchronous execution. You must provide the data source ID in the request and can optionally specify whether to synchronously wait for the reparsing to complete. By default, the request is processed asynchronously in a queue. You can also specify the tenant ID by using the `tenantId` parameter, which is optional.
+ * - **forceSync**: If you set this parameter to `true`, the operation synchronously waits for the reparsing to complete. Default value: `false`, which indicates that the request is processed asynchronously.
  * - If the service returns `None`, it is converted into a `SourceNotFound` exception. Other exceptions are handled by the global exception chain of OpenAPI.
  *
  * @param request ReparseSourceRequest
@@ -16854,7 +17627,7 @@ ReplaceKnowledgeBaseSourceObjectBindingsResponse Client::replaceKnowledgeBaseSou
 /**
  * @summary Overwrites or clears manual memory.
  *
- * @description Manages personal or specified collaborative writing workspace memory based on the authenticated user. In workspace mode, the permissions of active members are inherited.
+ * @description Manages personal or specified writing workspace memory based on the authenticated user. The workspace mode inherits the permissions of active members.
  *
  * @param request ReplaceManualMemoryRequest
  * @param headers map
@@ -16915,7 +17688,7 @@ ReplaceManualMemoryResponse Client::replaceManualMemoryWithOptions(const Replace
 /**
  * @summary Overwrites or clears manual memory.
  *
- * @description Manages personal or specified collaborative writing workspace memory based on the authenticated user. In workspace mode, the permissions of active members are inherited.
+ * @description Manages personal or specified writing workspace memory based on the authenticated user. The workspace mode inherits the permissions of active members.
  *
  * @param request ReplaceManualMemoryRequest
  * @return ReplaceManualMemoryResponse
@@ -17097,9 +17870,9 @@ ReplacePersonalSourceObjectBindingsResponse Client::replacePersonalSourceObjectB
  *
  * @description ## Request description
  * - This API operation replaces a personal FILE resource created by the current platform user and triggers the system to reparse the file.
- * - The `tenant_id`, operator, and creator constraints read only the authenticated identity. Requests are rejected if a platform user is missing to prevent bypassing ownership verification.
+ * - The `tenant_id`, operator, and creator constraints only read the authenticated identity. Requests are rejected when the platform user is missing to prevent bypassing ownership verification.
  * - If the server returns `None`, it is converted to a `NotFound` exception. Other exceptions are handled by the OpenAPI global exception chain.
- * - This operation supports synchronous or asynchronous waiting for the reparsing to complete. By default, it uses asynchronous queuing, which is controlled by the `forceSync` parameter.
+ * - This API operation supports synchronous or asynchronous waiting for reparsing to complete. By default, it uses asynchronous queuing, which is controlled by setting the `forceSync` parameter.
  *
  * @param request ReplaceSourceFileRequest
  * @param headers map
@@ -17174,9 +17947,9 @@ ReplaceSourceFileResponse Client::replaceSourceFileWithOptions(const ReplaceSour
  *
  * @description ## Request description
  * - This API operation replaces a personal FILE resource created by the current platform user and triggers the system to reparse the file.
- * - The `tenant_id`, operator, and creator constraints read only the authenticated identity. Requests are rejected if a platform user is missing to prevent bypassing ownership verification.
+ * - The `tenant_id`, operator, and creator constraints only read the authenticated identity. Requests are rejected when the platform user is missing to prevent bypassing ownership verification.
  * - If the server returns `None`, it is converted to a `NotFound` exception. Other exceptions are handled by the OpenAPI global exception chain.
- * - This operation supports synchronous or asynchronous waiting for the reparsing to complete. By default, it uses asynchronous queuing, which is controlled by the `forceSync` parameter.
+ * - This API operation supports synchronous or asynchronous waiting for reparsing to complete. By default, it uses asynchronous queuing, which is controlled by setting the `forceSync` parameter.
  *
  * @param request ReplaceSourceFileRequest
  * @return ReplaceSourceFileResponse
@@ -17265,7 +18038,7 @@ RerunNodeAIResponse Client::rerunNodeAI(const RerunNodeAIRequest &request) {
 /**
  * @summary Reruns a workflow from a specified node of a work item.
  *
- * @description Reruns a workflow from a specified node of a work item. This operation retains the existing business permissions and status validations. Acceptance of the command does not indicate that the asynchronous execution is complete.
+ * @description Reruns a workflow from a specified node of a work item. This operation retains the existing business permissions and status checks. Acceptance of the command does not indicate that the asynchronous execution is complete.
  *
  * @param request RerunWorkflowNodeRequest
  * @param headers map
@@ -17326,7 +18099,7 @@ RerunWorkflowNodeResponse Client::rerunWorkflowNodeWithOptions(const RerunWorkfl
 /**
  * @summary Reruns a workflow from a specified node of a work item.
  *
- * @description Reruns a workflow from a specified node of a work item. This operation retains the existing business permissions and status validations. Acceptance of the command does not indicate that the asynchronous execution is complete.
+ * @description Reruns a workflow from a specified node of a work item. This operation retains the existing business permissions and status checks. Acceptance of the command does not indicate that the asynchronous execution is complete.
  *
  * @param request RerunWorkflowNodeRequest
  * @return RerunWorkflowNodeResponse
@@ -18045,15 +18818,15 @@ RevertGraphDraftResourceResponse Client::revertGraphDraftResource(const RevertGr
 }
 
 /**
- * @summary Revokes the permissions of users or user groups to use a digital employee.
+ * @summary Revokes the permissions of users or user groups to use an agent.
  *
- * @description Revokes the permissions of users or user groups to use a specified digital employee.
+ * @description Revokes the permissions of users or user groups to use a specified agent.
  *     Business logic:
  *     1. Construct an AuthContext from the identity.
- *     2. Perform mutually exclusive validation on the request body: specify either userIds or userGroupIds.
+ *     2. Validate mutual exclusivity in the request body: either userIds or userGroupIds must be specified.
  *     3. Delegate the execution to AgentAuthorizationAuthorizedService.revoke_authorization.
- *     4. Perform pre-validation: check the MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which authenticates the request before exposing the existence of the agent.
- *     5. After the direct authorization of a user is revoked, the user may still retain authorization through a user group.
+ *     4. Perform pre-validation for the MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which authenticates the request before exposing the existence of the agent.
+ *     5. After direct authorization is revoked for a user, the user may still be authorized through a user group.
  *
  * @param tmpReq RevokeAgentUsersRequest
  * @param headers map
@@ -18122,15 +18895,15 @@ RevokeAgentUsersResponse Client::revokeAgentUsersWithOptions(const RevokeAgentUs
 }
 
 /**
- * @summary Revokes the permissions of users or user groups to use a digital employee.
+ * @summary Revokes the permissions of users or user groups to use an agent.
  *
- * @description Revokes the permissions of users or user groups to use a specified digital employee.
+ * @description Revokes the permissions of users or user groups to use a specified agent.
  *     Business logic:
  *     1. Construct an AuthContext from the identity.
- *     2. Perform mutually exclusive validation on the request body: specify either userIds or userGroupIds.
+ *     2. Validate mutual exclusivity in the request body: either userIds or userGroupIds must be specified.
  *     3. Delegate the execution to AgentAuthorizationAuthorizedService.revoke_authorization.
- *     4. Perform pre-validation: check the MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which authenticates the request before exposing the existence of the agent.
- *     5. After the direct authorization of a user is revoked, the user may still retain authorization through a user group.
+ *     4. Perform pre-validation for the MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which authenticates the request before exposing the existence of the agent.
+ *     5. After direct authorization is revoked for a user, the user may still be authorized through a user group.
  *
  * @param request RevokeAgentUsersRequest
  * @return RevokeAgentUsersResponse
@@ -18249,11 +19022,11 @@ RunSkillResponse Client::runSkill(const RunSkillRequest &request) {
 /**
  * @summary Saves personal semantic drafts in batches.
  *
- * @description Saves personal semantic drafts in batches through OpenAPI (personal tokens only).
+ * @description Saves personal semantic drafts in batches. Only personal tokens are supported.
  *     Business orchestration:
- *     1. Identity verification in the draft domain (only personal tokens are allowed, and deployment or system-level tokens are rejected) and permission verification for semantic management.
- *     2. saveMode dispatch: FULL_YAML (default) performs differential saving of the full YAML for the entire graph, including discarding invalid drafts and verifying write permissions for the order collection. PARTIAL_YAML performs partial YAML saving within the scope specified by draftChangeIds.
- *     3. The diff baseline is always read from the online active version by the backend (the input base parameter is not trusted).
+ *     1. Identity verification in the draft domain (only personal tokens are supported; deployment or system-level tokens are rejected) and semantic management permission verification.
+ *     2. saveMode dispatch: FULL_YAML (default) performs differential saving of the full YAML for the entire graph. This includes discarding invalid drafts and verifying write permissions for the order collection. PARTIAL_YAML performs partial YAML saving within the scope specified by draftChangeIds.
+ *     3. The diff baseline is always read from the online active version by the backend. The base parameter in the request is not trusted.
  *     Error codes:
  *     - ERR.User.TokenUserOnly: Personal drafts support only user tokens.
  *     - ERR.Robject.Global.InvalidParameter: The saveMode parameter is invalid, or draftChangeIds is not provided for PARTIAL_YAML.
@@ -18330,11 +19103,11 @@ SaveGraphDraftBatchDefineResponse Client::saveGraphDraftBatchDefineWithOptions(c
 /**
  * @summary Saves personal semantic drafts in batches.
  *
- * @description Saves personal semantic drafts in batches through OpenAPI (personal tokens only).
+ * @description Saves personal semantic drafts in batches. Only personal tokens are supported.
  *     Business orchestration:
- *     1. Identity verification in the draft domain (only personal tokens are allowed, and deployment or system-level tokens are rejected) and permission verification for semantic management.
- *     2. saveMode dispatch: FULL_YAML (default) performs differential saving of the full YAML for the entire graph, including discarding invalid drafts and verifying write permissions for the order collection. PARTIAL_YAML performs partial YAML saving within the scope specified by draftChangeIds.
- *     3. The diff baseline is always read from the online active version by the backend (the input base parameter is not trusted).
+ *     1. Identity verification in the draft domain (only personal tokens are supported; deployment or system-level tokens are rejected) and semantic management permission verification.
+ *     2. saveMode dispatch: FULL_YAML (default) performs differential saving of the full YAML for the entire graph. This includes discarding invalid drafts and verifying write permissions for the order collection. PARTIAL_YAML performs partial YAML saving within the scope specified by draftChangeIds.
+ *     3. The diff baseline is always read from the online active version by the backend. The base parameter in the request is not trusted.
  *     Error codes:
  *     - ERR.User.TokenUserOnly: Personal drafts support only user tokens.
  *     - ERR.Robject.Global.InvalidParameter: The saveMode parameter is invalid, or draftChangeIds is not provided for PARTIAL_YAML.
@@ -19504,6 +20277,131 @@ SendWorkItemMessageResponse Client::sendWorkItemMessage(const SendWorkItemMessag
 }
 
 /**
+ * @summary Saves the specified objects or the dynamic full scope in bulk based on the scope version, and verifies the permissions of the creator and the configurator. Upon success, synchronizes row and column permission mappings, and overwrites omitted relation or analysis view lists with empty lists.
+ *
+ * @description Saves the business scope in bulk based on the scope version, verifies the permissions of the creator and the configurator, and synchronizes row and column permission mappings.
+ *
+ * @param tmpReq SetCollaborationGroupBusinessScopeRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SetCollaborationGroupBusinessScopeResponse
+ */
+SetCollaborationGroupBusinessScopeResponse Client::setCollaborationGroupBusinessScopeWithOptions(const SetCollaborationGroupBusinessScopeRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  SetCollaborationGroupBusinessScopeShrinkRequest request = SetCollaborationGroupBusinessScopeShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCoreAttributeNames()) {
+    request.setCoreAttributeNamesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCoreAttributeNames(), "coreAttributeNames", "json"));
+  }
+
+  if (!!tmpReq.hasCoreObjectIds()) {
+    request.setCoreObjectIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCoreObjectIds(), "coreObjectIds", "json"));
+  }
+
+  if (!!tmpReq.hasDirectAnalysisViews()) {
+    request.setDirectAnalysisViewsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getDirectAnalysisViews(), "directAnalysisViews", "json"));
+  }
+
+  if (!!tmpReq.hasDirectRelations()) {
+    request.setDirectRelationsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getDirectRelations(), "directRelations", "json"));
+  }
+
+  if (!!tmpReq.hasIndirectRelations()) {
+    request.setIndirectRelationsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getIndirectRelations(), "indirectRelations", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  json body = {};
+  if (!!request.hasCollaborationGroupId()) {
+    body["collaborationGroupId"] = request.getCollaborationGroupId();
+  }
+
+  if (!!request.hasCoreAttributeNamesShrink()) {
+    body["coreAttributeNames"] = request.getCoreAttributeNamesShrink();
+  }
+
+  if (!!request.hasCoreObjectIdsShrink()) {
+    body["coreObjectIds"] = request.getCoreObjectIdsShrink();
+  }
+
+  if (!!request.hasCoreObjectType()) {
+    body["coreObjectType"] = request.getCoreObjectType();
+  }
+
+  if (!!request.hasDirectAnalysisViewsShrink()) {
+    body["directAnalysisViews"] = request.getDirectAnalysisViewsShrink();
+  }
+
+  if (!!request.hasDirectRelationsShrink()) {
+    body["directRelations"] = request.getDirectRelationsShrink();
+  }
+
+  if (!!request.hasExpectedScopeVersion()) {
+    body["expectedScopeVersion"] = request.getExpectedScopeVersion();
+  }
+
+  if (!!request.hasGraphName()) {
+    body["graphName"] = request.getGraphName();
+  }
+
+  if (!!request.hasIndirectRelationsShrink()) {
+    body["indirectRelations"] = request.getIndirectRelationsShrink();
+  }
+
+  if (!!request.hasScopeMode()) {
+    body["scopeMode"] = request.getScopeMode();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "SetCollaborationGroupBusinessScope"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/setCollaborationGroupBusinessScope")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SetCollaborationGroupBusinessScopeResponse>();
+}
+
+/**
+ * @summary Saves the specified objects or the dynamic full scope in bulk based on the scope version, and verifies the permissions of the creator and the configurator. Upon success, synchronizes row and column permission mappings, and overwrites omitted relation or analysis view lists with empty lists.
+ *
+ * @description Saves the business scope in bulk based on the scope version, verifies the permissions of the creator and the configurator, and synchronizes row and column permission mappings.
+ *
+ * @param request SetCollaborationGroupBusinessScopeRequest
+ * @return SetCollaborationGroupBusinessScopeResponse
+ */
+SetCollaborationGroupBusinessScopeResponse Client::setCollaborationGroupBusinessScope(const SetCollaborationGroupBusinessScopeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return setCollaborationGroupBusinessScopeWithOptions(request, headers, runtime);
+}
+
+/**
  * @summary Sets the visibility scope of an enterprise knowledge base.
  *
  * @description Configures the Settings for the read access scope of a knowledge base, folder, or resource. To invoke this operation, you must have knowledge base management permissions on the target knowledge base, because knowledge base management permissions do not automatically grant read access to the content.
@@ -19601,9 +20499,9 @@ SetKnowledgeBaseVisibilityResponse Client::setKnowledgeBaseVisibility(const SetK
 }
 
 /**
- * @summary Sets the personal pin status of a work item for a member.
+ * @summary Pins a work item for a valid member.
  *
- * @description Sets the personal pin status of a work item for a member.
+ * @description Pins a work item for a valid member.
  *
  * @param request SetWorkItemPinnedRequest
  * @param headers map
@@ -19662,9 +20560,9 @@ SetWorkItemPinnedResponse Client::setWorkItemPinnedWithOptions(const SetWorkItem
 }
 
 /**
- * @summary Sets the personal pin status of a work item for a member.
+ * @summary Pins a work item for a valid member.
  *
- * @description Sets the personal pin status of a work item for a member.
+ * @description Pins a work item for a valid member.
  *
  * @param request SetWorkItemPinnedRequest
  * @return SetWorkItemPinnedResponse
@@ -20019,9 +20917,9 @@ SubmitTodoResponse Client::submitTodo(const SubmitTodoRequest &request) {
 }
 
 /**
- * @summary 异步提交工作流节点消息
+ * @summary Performs an asynchronous commit of a message to a workflow streaming node.
  *
- * @description 向指定工作流节点已有可写会话提交一条文本消息，入队后返回回执。调用者须具有节点查看权限及话题发送权限。可继续查询节点详情查看后台执行过程。
+ * @description Submits a text message to an existing writable session of a specified workflow node and returns a receipt after the message is queued. The caller must have permissions to view the node and send messages. You can query the node details to track the background execution process.
  *
  * @param request SubmitWorkflowNodeMessageRequest
  * @param headers map
@@ -20084,9 +20982,9 @@ SubmitWorkflowNodeMessageResponse Client::submitWorkflowNodeMessageWithOptions(c
 }
 
 /**
- * @summary 异步提交工作流节点消息
+ * @summary Performs an asynchronous commit of a message to a workflow streaming node.
  *
- * @description 向指定工作流节点已有可写会话提交一条文本消息，入队后返回回执。调用者须具有节点查看权限及话题发送权限。可继续查询节点详情查看后台执行过程。
+ * @description Submits a text message to an existing writable session of a specified workflow node and returns a receipt after the message is queued. The caller must have permissions to view the node and send messages. You can query the node details to track the background execution process.
  *
  * @param request SubmitWorkflowNodeMessageRequest
  * @return SubmitWorkflowNodeMessageResponse
@@ -20100,14 +20998,14 @@ SubmitWorkflowNodeMessageResponse Client::submitWorkflowNodeMessage(const Submit
 /**
  * @summary Pushes organization structure synchronization.
  *
- * @description Receives the department tree and member relationships pushed by the client and creates an asynchronous synchronization task.
+ * @description Receives the department tree and member relationships pushed by the client, and creates an asynchronous synchronization task.
  *     Processing flow:
  *     1. Validates platformType (only saml, oauth2, and custom are allowed).
  *     2. Validates the data volume limit (departments + members <= 50000).
  *     3. Validates the compatibility between syncMembers and platformType.
  *     4. SAML/OAuth2 scenarios: parses or automatically derives ssoSettingsId.
- *     5. Custom scenario: validates that corpId is registered through createCustomOrg.
- *     6. Delegates task creation to OrgSyncAuthorizedService (includes permission validation).
+ *     5. Custom scenario: validates that corpId has been registered through createCustomOrg.
+ *     6. Delegates to OrgSyncAuthorizedService to create the task (includes permission validation).
  *     7. Returns taskId for polling.
  *
  * @param tmpReq SyncOrgStructureRequest
@@ -20191,14 +21089,14 @@ SyncOrgStructureResponse Client::syncOrgStructureWithOptions(const SyncOrgStruct
 /**
  * @summary Pushes organization structure synchronization.
  *
- * @description Receives the department tree and member relationships pushed by the client and creates an asynchronous synchronization task.
+ * @description Receives the department tree and member relationships pushed by the client, and creates an asynchronous synchronization task.
  *     Processing flow:
  *     1. Validates platformType (only saml, oauth2, and custom are allowed).
  *     2. Validates the data volume limit (departments + members <= 50000).
  *     3. Validates the compatibility between syncMembers and platformType.
  *     4. SAML/OAuth2 scenarios: parses or automatically derives ssoSettingsId.
- *     5. Custom scenario: validates that corpId is registered through createCustomOrg.
- *     6. Delegates task creation to OrgSyncAuthorizedService (includes permission validation).
+ *     5. Custom scenario: validates that corpId has been registered through createCustomOrg.
+ *     6. Delegates to OrgSyncAuthorizedService to create the task (includes permission validation).
  *     7. Returns taskId for polling.
  *
  * @param request SyncOrgStructureRequest
@@ -20286,18 +21184,18 @@ TerminateInstanceResponse Client::terminateInstance(const TerminateInstanceReque
 }
 
 /**
- * @summary Follows or unfollows a specified primary object.
+ * @summary Favorites or unfavorites a specified primary object.
  *
  * @description ## Request description
  * - **Precheck**:
- *   1. When adding a follow: The system checks whether the primary object is already followed to prevent duplicates, and authenticates whether the primary object exists.
- *   2. When unfollowing: This is an idempotent operation. It returns `success=true` regardless of whether the user previously followed the object.
- * - **Security**: Supports three authentication methods: AK, BearerToken, and APP.
- * - **Request frequency limit**: You can send a maximum of 100 requests per second.
- * - **Response logging**: Enables the response log record feature.
- * - **Tenant relevance**: This API is associated with a specific tenant and uses the tenant ID of the user who invokes the API by default.
+ *   1. When adding a favorite: The system checks whether the primary object is already favorited to prevent duplicates, and authenticates whether the primary object exists.
+ *   2. When removing a favorite: This is an idempotent operation. The system returns `success=true` regardless of whether the user has previously favorited the object.
+ * - **Security**: Supports AK, Bearer token, and APP authentication methods.
+ * - **Request frequency limit**: You can send up to 100 requests per second.
+ * - **Response logging**: The response log record feature is enabled.
+ * - **Tenant relevance**: This API is associated with a specific tenant. By default, the tenant ID used to invoke the API is that of the caller.
  * - **Operation type**: Write operation.
- * - **Backend service**: Requests are forwarded to an internal service for processing with a timeout of 3 seconds.
+ * - **Backend service**: Requests are forwarded to an internal service for processing. The timeout period is 3 seconds.
  *
  * @param tmpReq TogglePrimaryObjectFavoriteRequest
  * @param headers map
@@ -20366,18 +21264,18 @@ TogglePrimaryObjectFavoriteResponse Client::togglePrimaryObjectFavoriteWithOptio
 }
 
 /**
- * @summary Follows or unfollows a specified primary object.
+ * @summary Favorites or unfavorites a specified primary object.
  *
  * @description ## Request description
  * - **Precheck**:
- *   1. When adding a follow: The system checks whether the primary object is already followed to prevent duplicates, and authenticates whether the primary object exists.
- *   2. When unfollowing: This is an idempotent operation. It returns `success=true` regardless of whether the user previously followed the object.
- * - **Security**: Supports three authentication methods: AK, BearerToken, and APP.
- * - **Request frequency limit**: You can send a maximum of 100 requests per second.
- * - **Response logging**: Enables the response log record feature.
- * - **Tenant relevance**: This API is associated with a specific tenant and uses the tenant ID of the user who invokes the API by default.
+ *   1. When adding a favorite: The system checks whether the primary object is already favorited to prevent duplicates, and authenticates whether the primary object exists.
+ *   2. When removing a favorite: This is an idempotent operation. The system returns `success=true` regardless of whether the user has previously favorited the object.
+ * - **Security**: Supports AK, Bearer token, and APP authentication methods.
+ * - **Request frequency limit**: You can send up to 100 requests per second.
+ * - **Response logging**: The response log record feature is enabled.
+ * - **Tenant relevance**: This API is associated with a specific tenant. By default, the tenant ID used to invoke the API is that of the caller.
  * - **Operation type**: Write operation.
- * - **Backend service**: Requests are forwarded to an internal service for processing with a timeout of 3 seconds.
+ * - **Backend service**: Requests are forwarded to an internal service for processing. The timeout period is 3 seconds.
  *
  * @param request TogglePrimaryObjectFavoriteRequest
  * @return TogglePrimaryObjectFavoriteResponse
@@ -20661,15 +21559,172 @@ TransferTodoResponse Client::transferTodo(const TransferTodoRequest &request) {
 }
 
 /**
- * @summary Updates the authorization mode of usage permissions for a digital employee.
+ * @summary Updates the configuration of a digital employee that you have permission to manage by digital employee ID. You must provide at least one configuration field or explicitly clear the department affiliation. When adjusting the graph object configuration, you must submit the primary object type and three complete lists simultaneously.
  *
- * @description Switches the authorization mode of usage permissions for a digital employee.
- * Business logic:
- * 1. Constructs an AuthContext from the identity.
- * 2. Delegates the execution to AgentAuthorizationAuthorizedService.update_auth_mode.
- * 3. Pre-checks: MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which performs authentication before exposing the existence of the agent.
- * 4. SPECIFIED_USERS: Explicit authorization is required for usage.
- * 5. ALL_USERS: All users can use the digital employee without authorization. Management permissions remain unaffected.
+ * @description Modifies the configuration by digital employee ID. Unprovided fields retain their original values. You can pass an empty array to remove bindings of a specified category.
+ *
+ * @param tmpReq UpdateAgentRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateAgentResponse
+ */
+UpdateAgentResponse Client::updateAgentWithOptions(const UpdateAgentRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateAgentShrinkRequest request = UpdateAgentShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasBusinessAnalysis()) {
+    request.setBusinessAnalysisShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBusinessAnalysis(), "businessAnalysis", "json"));
+  }
+
+  if (!!tmpReq.hasBusinessLogics()) {
+    request.setBusinessLogicsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBusinessLogics(), "businessLogics", "json"));
+  }
+
+  if (!!tmpReq.hasConnectionCodes()) {
+    request.setConnectionCodesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getConnectionCodes(), "connectionCodes", "json"));
+  }
+
+  if (!!tmpReq.hasLinkedDirectories()) {
+    request.setLinkedDirectoriesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getLinkedDirectories(), "linkedDirectories", "json"));
+  }
+
+  if (!!tmpReq.hasRecommendedSkills()) {
+    request.setRecommendedSkillsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getRecommendedSkills(), "recommendedSkills", "json"));
+  }
+
+  if (!!tmpReq.hasRelationObjectTypes()) {
+    request.setRelationObjectTypesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getRelationObjectTypes(), "relationObjectTypes", "json"));
+  }
+
+  if (!!tmpReq.hasSkills()) {
+    request.setSkillsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSkills(), "skills", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  json body = {};
+  if (!!request.hasAgentId()) {
+    body["agentId"] = request.getAgentId();
+  }
+
+  if (!!request.hasAvatarUrl()) {
+    body["avatarUrl"] = request.getAvatarUrl();
+  }
+
+  if (!!request.hasBusinessAnalysisShrink()) {
+    body["businessAnalysis"] = request.getBusinessAnalysisShrink();
+  }
+
+  if (!!request.hasBusinessLogicsShrink()) {
+    body["businessLogics"] = request.getBusinessLogicsShrink();
+  }
+
+  if (!!request.hasClearDepartment()) {
+    body["clearDepartment"] = request.getClearDepartment();
+  }
+
+  if (!!request.hasConnectionCodesShrink()) {
+    body["connectionCodes"] = request.getConnectionCodesShrink();
+  }
+
+  if (!!request.hasDepartmentId()) {
+    body["departmentId"] = request.getDepartmentId();
+  }
+
+  if (!!request.hasDescription()) {
+    body["description"] = request.getDescription();
+  }
+
+  if (!!request.hasDisplayName()) {
+    body["displayName"] = request.getDisplayName();
+  }
+
+  if (!!request.hasGraphName()) {
+    body["graphName"] = request.getGraphName();
+  }
+
+  if (!!request.hasJobDescription()) {
+    body["jobDescription"] = request.getJobDescription();
+  }
+
+  if (!!request.hasLinkedDirectoriesShrink()) {
+    body["linkedDirectories"] = request.getLinkedDirectoriesShrink();
+  }
+
+  if (!!request.hasPrimaryObjectType()) {
+    body["primaryObjectType"] = request.getPrimaryObjectType();
+  }
+
+  if (!!request.hasRecommendedSkillsShrink()) {
+    body["recommendedSkills"] = request.getRecommendedSkillsShrink();
+  }
+
+  if (!!request.hasRelationObjectTypesShrink()) {
+    body["relationObjectTypes"] = request.getRelationObjectTypesShrink();
+  }
+
+  if (!!request.hasSkillsShrink()) {
+    body["skills"] = request.getSkillsShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateAgent"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/updateAgent")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateAgentResponse>();
+}
+
+/**
+ * @summary Updates the configuration of a digital employee that you have permission to manage by digital employee ID. You must provide at least one configuration field or explicitly clear the department affiliation. When adjusting the graph object configuration, you must submit the primary object type and three complete lists simultaneously.
+ *
+ * @description Modifies the configuration by digital employee ID. Unprovided fields retain their original values. You can pass an empty array to remove bindings of a specified category.
+ *
+ * @param request UpdateAgentRequest
+ * @return UpdateAgentResponse
+ */
+UpdateAgentResponse Client::updateAgent(const UpdateAgentRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return updateAgentWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Updates the authorization mode for digital employee usage permissions.
+ *
+ * @description Switches the authorization mode for digital employee usage permissions.
+ *     Business logic:
+ *     1. Constructs an AuthContext from the identity.
+ *     2. Delegates the execution to AgentAuthorizationAuthorizedService.update_auth_mode.
+ *     3. Pre-checks: MANAGE permission and agent existence (executed by the AuthorizedService layer, authenticating before exposing existence).
+ *     4. SPECIFIED_USERS: Requires explicit authorization for usage.
+ *     5. ALL_USERS: All users can use it without authorization (management permissions are not affected).
  *
  * @param request UpdateAgentAuthModeRequest
  * @param headers map
@@ -20724,15 +21779,15 @@ UpdateAgentAuthModeResponse Client::updateAgentAuthModeWithOptions(const UpdateA
 }
 
 /**
- * @summary Updates the authorization mode of usage permissions for a digital employee.
+ * @summary Updates the authorization mode for digital employee usage permissions.
  *
- * @description Switches the authorization mode of usage permissions for a digital employee.
- * Business logic:
- * 1. Constructs an AuthContext from the identity.
- * 2. Delegates the execution to AgentAuthorizationAuthorizedService.update_auth_mode.
- * 3. Pre-checks: MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which performs authentication before exposing the existence of the agent.
- * 4. SPECIFIED_USERS: Explicit authorization is required for usage.
- * 5. ALL_USERS: All users can use the digital employee without authorization. Management permissions remain unaffected.
+ * @description Switches the authorization mode for digital employee usage permissions.
+ *     Business logic:
+ *     1. Constructs an AuthContext from the identity.
+ *     2. Delegates the execution to AgentAuthorizationAuthorizedService.update_auth_mode.
+ *     3. Pre-checks: MANAGE permission and agent existence (executed by the AuthorizedService layer, authenticating before exposing existence).
+ *     4. SPECIFIED_USERS: Requires explicit authorization for usage.
+ *     5. ALL_USERS: All users can use it without authorization (management permissions are not affected).
  *
  * @param request UpdateAgentAuthModeRequest
  * @return UpdateAgentAuthModeResponse
@@ -20816,6 +21871,166 @@ UpdateChatSessionResponse Client::updateChatSession(const UpdateChatSessionReque
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return updateChatSessionWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Updates the name, goal, or both of a collaboration workspace based on the workspace version. Omitted fields retain their original values. Pass an empty character string for the goal to clear it. If a version conflict occurs, query the storage management summary first.
+ *
+ * @description Edits the name and goal based on the workspace version. Omitted fields retain their existing values. Pass an empty string for the goal to clear it.
+ *
+ * @param request UpdateCollaborationGroupRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateCollaborationGroupResponse
+ */
+UpdateCollaborationGroupResponse Client::updateCollaborationGroupWithOptions(const UpdateCollaborationGroupRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  json body = {};
+  if (!!request.hasCollaborationGroupId()) {
+    body["collaborationGroupId"] = request.getCollaborationGroupId();
+  }
+
+  if (!!request.hasExpectedVersion()) {
+    body["expectedVersion"] = request.getExpectedVersion();
+  }
+
+  if (!!request.hasGoal()) {
+    body["goal"] = request.getGoal();
+  }
+
+  if (!!request.hasName()) {
+    body["name"] = request.getName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateCollaborationGroup"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/updateCollaborationGroup")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateCollaborationGroupResponse>();
+}
+
+/**
+ * @summary Updates the name, goal, or both of a collaboration workspace based on the workspace version. Omitted fields retain their original values. Pass an empty character string for the goal to clear it. If a version conflict occurs, query the storage management summary first.
+ *
+ * @description Edits the name and goal based on the workspace version. Omitted fields retain their existing values. Pass an empty string for the goal to clear it.
+ *
+ * @param request UpdateCollaborationGroupRequest
+ * @return UpdateCollaborationGroupResponse
+ */
+UpdateCollaborationGroupResponse Client::updateCollaborationGroup(const UpdateCollaborationGroupRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return updateCollaborationGroupWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Replaces the entire list of attached digital employees based on the current workspace version. Omitting an attached digital employee detaches it from the workspace. You can query the storage management summary before committing.
+ *
+ * @description Replaces the entire list of bound digital employees based on the workspace version. Bound digital employees omitted from the list are unbound.
+ *
+ * @param tmpReq UpdateCollaborationGroupAgentsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateCollaborationGroupAgentsResponse
+ */
+UpdateCollaborationGroupAgentsResponse Client::updateCollaborationGroupAgentsWithOptions(const UpdateCollaborationGroupAgentsRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateCollaborationGroupAgentsShrinkRequest request = UpdateCollaborationGroupAgentsShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasAgentNames()) {
+    request.setAgentNamesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAgentNames(), "agentNames", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  json body = {};
+  if (!!request.hasAgentNamesShrink()) {
+    body["agentNames"] = request.getAgentNamesShrink();
+  }
+
+  if (!!request.hasCollaborationGroupId()) {
+    body["collaborationGroupId"] = request.getCollaborationGroupId();
+  }
+
+  if (!!request.hasExpectedVersion()) {
+    body["expectedVersion"] = request.getExpectedVersion();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateCollaborationGroupAgents"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/updateCollaborationGroupAgents")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateCollaborationGroupAgentsResponse>();
+}
+
+/**
+ * @summary Replaces the entire list of attached digital employees based on the current workspace version. Omitting an attached digital employee detaches it from the workspace. You can query the storage management summary before committing.
+ *
+ * @description Replaces the entire list of bound digital employees based on the workspace version. Bound digital employees omitted from the list are unbound.
+ *
+ * @param request UpdateCollaborationGroupAgentsRequest
+ * @return UpdateCollaborationGroupAgentsResponse
+ */
+UpdateCollaborationGroupAgentsResponse Client::updateCollaborationGroupAgents(const UpdateCollaborationGroupAgentsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return updateCollaborationGroupAgentsWithOptions(request, headers, runtime);
 }
 
 /**
@@ -20922,7 +22137,7 @@ UpdateDirectoryResponse Client::updateDirectory(const UpdateDirectoryRequest &re
 /**
  * @summary Updates the basic information of a semantic graph.
  *
- * @description Quickly updates the metadata (displayName or businessProfile) of a graph and synchronously updates the active record.
+ * @description Quickly updates the metadata (displayName or businessProfile) of a graph through OpenAPI and synchronously updates the active record.
  *     You must specify at least one of displayName and businessProfile. Otherwise, the ERR.GraphSchema.QuickUpdateNoFieldsToUpdate error is returned.
  *     Error codes:
  *     - ERR.GraphSchema.QuickUpdateNoFieldsToUpdate: No updatable fields are specified.
@@ -20989,7 +22204,7 @@ UpdateGraphInfoResponse Client::updateGraphInfoWithOptions(const UpdateGraphInfo
 /**
  * @summary Updates the basic information of a semantic graph.
  *
- * @description Quickly updates the metadata (displayName or businessProfile) of a graph and synchronously updates the active record.
+ * @description Quickly updates the metadata (displayName or businessProfile) of a graph through OpenAPI and synchronously updates the active record.
  *     You must specify at least one of displayName and businessProfile. Otherwise, the ERR.GraphSchema.QuickUpdateNoFieldsToUpdate error is returned.
  *     Error codes:
  *     - ERR.GraphSchema.QuickUpdateNoFieldsToUpdate: No updatable fields are specified.
@@ -21167,13 +22382,13 @@ UpdateGroupSourceContentResponse Client::updateGroupSourceContent(const UpdateGr
 /**
  * @summary Updates the information of a specified enterprise knowledge base directory, including the name, description, and parent directory.
  *
- * @description ## Operation description
- * - This operation modifies a directory in the enterprise knowledge base.
- * - You must have the `DEVELOPMENT_KB_MANAGE` permission to call this operation.
- * - The tenantId parameter is optional. If you do not specify this parameter, the tenant ID of the caller is used by default.
- * - You must specify the directoryId of the directory to be modified. The name, description, and parentDirectoryId parameters are optional. If you do not specify these parameters, the corresponding fields remain unchanged.
- * - If you specify a new parentDirectoryId, the system checks whether the new parent directory belongs to the current tenant and whether the change causes circular references.
- * - For security, this operation supports multiple authentication methods, such as AK, BearerToken, and APP. It also supports Resource Access Management (RAM) permission control and operation auditing.
+ * @description ## Request description
+ * - This operation is used to modify a directory in the enterprise knowledge base.
+ * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
+ * - The `tenantId` parameter is optional. If it is not provided, the tenant ID of the caller is used by default.
+ * - The `directoryId` of the directory to be modified is required. The `name`, `description`, and `parentDirectoryId` parameters are optional. If they are not provided, these fields remain unchanged.
+ * - When a new `parentDirectoryId` is specified, the system checks whether the new parent directory belongs to the current tenant and does not cause circular reference issues.
+ * - For security, this API operation supports multiple authentication methods (AK, BearerToken, and APP) and enables RAM permission control and operation auditing.
  *
  * @param request UpdateKnowledgeBaseDirectoryRequest
  * @param headers map
@@ -21238,13 +22453,13 @@ UpdateKnowledgeBaseDirectoryResponse Client::updateKnowledgeBaseDirectoryWithOpt
 /**
  * @summary Updates the information of a specified enterprise knowledge base directory, including the name, description, and parent directory.
  *
- * @description ## Operation description
- * - This operation modifies a directory in the enterprise knowledge base.
- * - You must have the `DEVELOPMENT_KB_MANAGE` permission to call this operation.
- * - The tenantId parameter is optional. If you do not specify this parameter, the tenant ID of the caller is used by default.
- * - You must specify the directoryId of the directory to be modified. The name, description, and parentDirectoryId parameters are optional. If you do not specify these parameters, the corresponding fields remain unchanged.
- * - If you specify a new parentDirectoryId, the system checks whether the new parent directory belongs to the current tenant and whether the change causes circular references.
- * - For security, this operation supports multiple authentication methods, such as AK, BearerToken, and APP. It also supports Resource Access Management (RAM) permission control and operation auditing.
+ * @description ## Request description
+ * - This operation is used to modify a directory in the enterprise knowledge base.
+ * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
+ * - The `tenantId` parameter is optional. If it is not provided, the tenant ID of the caller is used by default.
+ * - The `directoryId` of the directory to be modified is required. The `name`, `description`, and `parentDirectoryId` parameters are optional. If they are not provided, these fields remain unchanged.
+ * - When a new `parentDirectoryId` is specified, the system checks whether the new parent directory belongs to the current tenant and does not cause circular reference issues.
+ * - For security, this API operation supports multiple authentication methods (AK, BearerToken, and APP) and enables RAM permission control and operation auditing.
  *
  * @param request UpdateKnowledgeBaseDirectoryRequest
  * @return UpdateKnowledgeBaseDirectoryResponse
@@ -21344,7 +22559,7 @@ UpdateKnowledgeBaseSmartIndexConfigurationResponse Client::updateKnowledgeBaseSm
  * @description ## Request description
  * This operation allows you to update the content of a specified data source in an enterprise knowledge base and choose whether to wait synchronously for the parsing to complete. By setting the `forceSync` parameter, you can control whether the parsing process is executed synchronously or asynchronously. The default value is asynchronous processing.
  * - **Note**: When the `content` field is an empty string, the original content is cleared.
- * - **Permission requirements**: To call this operation, you must have the corresponding RAM operation permissions (`winnexo:UpdateKnowledgeBaseSourceContent`).
+ * - **Permission requirements**: To call this operation, you must have the corresponding RAM operation permission (`winnexo:UpdateKnowledgeBaseSourceContent`).
  *
  * @param request UpdateKnowledgeBaseSourceContentRequest
  * @param headers map
@@ -21408,7 +22623,7 @@ UpdateKnowledgeBaseSourceContentResponse Client::updateKnowledgeBaseSourceConten
  * @description ## Request description
  * This operation allows you to update the content of a specified data source in an enterprise knowledge base and choose whether to wait synchronously for the parsing to complete. By setting the `forceSync` parameter, you can control whether the parsing process is executed synchronously or asynchronously. The default value is asynchronous processing.
  * - **Note**: When the `content` field is an empty string, the original content is cleared.
- * - **Permission requirements**: To call this operation, you must have the corresponding RAM operation permissions (`winnexo:UpdateKnowledgeBaseSourceContent`).
+ * - **Permission requirements**: To call this operation, you must have the corresponding RAM operation permission (`winnexo:UpdateKnowledgeBaseSourceContent`).
  *
  * @param request UpdateKnowledgeBaseSourceContentRequest
  * @return UpdateKnowledgeBaseSourceContentResponse
@@ -21423,13 +22638,13 @@ UpdateKnowledgeBaseSourceContentResponse Client::updateKnowledgeBaseSourceConten
  * @summary Updates the resource tags of a specified data source in an enterprise knowledge base.
  *
  * @description ## Request description
- * - This operation updates the tags of a specific data source in an enterprise knowledge base.
- * - You must have knowledge base management permissions to call this operation.
- * - The `sourceTags` parameter accepts a list of JSON strings, such as `["tagA", "tagB"]`. If you pass `null`, all existing tags are cleared.
- * - The update operation only affects the `sourceTags` and `gmt_modified` fields and does not trigger the `process_source` process.
- * - If the specified data source does not exist, the `ERR.Robject.Source.NotFound` error is thrown.
- * - This operation supports authentication through AK, BearerToken, or APP.
- * - When calling this operation, ensure that `tenant_id` and `user_id` are derived from valid authentication identity information.
+ * - This API operation is used to update the labels of a specific data source in an enterprise knowledge base.
+ * - Knowledge base management permissions are required to invoke this API operation.
+ * - The sourceTags parameter accepts a list of JSON character strings, such as `["tagA", "tagB"]`. If `null` is passed, all existing labels are cleared.
+ * - The update operation only affects the sourceTags and gmt_modified fields and does not trigger the process_source flow.
+ * - If the specified data source does not exist, an ERR.Robject.Source.NotFound fault is thrown.
+ * - This API operation uses AK, BearerToken, or APP to authenticate identities.
+ * - When invoking this API operation, ensure that tenant_id and user_id are derived from valid authentication identity information.
  *
  * @param request UpdateKnowledgeBaseSourceTagsRequest
  * @param headers map
@@ -21487,13 +22702,13 @@ UpdateKnowledgeBaseSourceTagsResponse Client::updateKnowledgeBaseSourceTagsWithO
  * @summary Updates the resource tags of a specified data source in an enterprise knowledge base.
  *
  * @description ## Request description
- * - This operation updates the tags of a specific data source in an enterprise knowledge base.
- * - You must have knowledge base management permissions to call this operation.
- * - The `sourceTags` parameter accepts a list of JSON strings, such as `["tagA", "tagB"]`. If you pass `null`, all existing tags are cleared.
- * - The update operation only affects the `sourceTags` and `gmt_modified` fields and does not trigger the `process_source` process.
- * - If the specified data source does not exist, the `ERR.Robject.Source.NotFound` error is thrown.
- * - This operation supports authentication through AK, BearerToken, or APP.
- * - When calling this operation, ensure that `tenant_id` and `user_id` are derived from valid authentication identity information.
+ * - This API operation is used to update the labels of a specific data source in an enterprise knowledge base.
+ * - Knowledge base management permissions are required to invoke this API operation.
+ * - The sourceTags parameter accepts a list of JSON character strings, such as `["tagA", "tagB"]`. If `null` is passed, all existing labels are cleared.
+ * - The update operation only affects the sourceTags and gmt_modified fields and does not trigger the process_source flow.
+ * - If the specified data source does not exist, an ERR.Robject.Source.NotFound fault is thrown.
+ * - This API operation uses AK, BearerToken, or APP to authenticate identities.
+ * - When invoking this API operation, ensure that tenant_id and user_id are derived from valid authentication identity information.
  *
  * @param request UpdateKnowledgeBaseSourceTagsRequest
  * @return UpdateKnowledgeBaseSourceTagsResponse
@@ -21507,7 +22722,7 @@ UpdateKnowledgeBaseSourceTagsResponse Client::updateKnowledgeBaseSourceTags(cons
 /**
  * @summary Updates the automatic memory collection toggle.
  *
- * @description Manages personal or specified writing collaboration workspace memory based on the authenticated user. In workspace mode, the permissions of active members are inherited.
+ * @description Manages personal or specified writing collaborative workspace memory based on the authenticated user. The workspace mode inherits the permissions of active members.
  *
  * @param request UpdateMemoryAutoExtractionSwitchRequest
  * @param headers map
@@ -21572,7 +22787,7 @@ UpdateMemoryAutoExtractionSwitchResponse Client::updateMemoryAutoExtractionSwitc
 /**
  * @summary Updates the automatic memory collection toggle.
  *
- * @description Manages personal or specified writing collaboration workspace memory based on the authenticated user. In workspace mode, the permissions of active members are inherited.
+ * @description Manages personal or specified writing collaborative workspace memory based on the authenticated user. The workspace mode inherits the permissions of active members.
  *
  * @param request UpdateMemoryAutoExtractionSwitchRequest
  * @return UpdateMemoryAutoExtractionSwitchResponse
@@ -22134,7 +23349,7 @@ UpdateUserResponse Client::updateUser(const UpdateUserRequest &request) {
  * @summary Updates the name, description, and parent relationship of a specified user group.
  *
  * @description ## Request description
- * This operation atomically updates the information of a user group, including but not limited to the user group name, description, and its position in the organizational structure (by setting a new parent user group ID or moving it to the root node). Note that when attempting to move a user group to the root node, you must not provide a non-null `parentId` value at the same time. Additionally, if you do not want to modify certain fields such as `userGroupName` or `description`, you can omit these parameters.
+ * This operation supports atomic updates to user group information, including but not limited to the user group name, description, and its position in the organizational structure (by setting a new parent user group ID or moving it to the root node). Note that when attempting to move a user group to the root node, you must not provide a non-null `parentId` value at the same time. Additionally, if you do not want to modify certain fields (such as `userGroupName` or `description`), you can omit these parameters.
  *
  * @param request UpdateUserGroupRequest
  * @param headers map
@@ -22204,7 +23419,7 @@ UpdateUserGroupResponse Client::updateUserGroupWithOptions(const UpdateUserGroup
  * @summary Updates the name, description, and parent relationship of a specified user group.
  *
  * @description ## Request description
- * This operation atomically updates the information of a user group, including but not limited to the user group name, description, and its position in the organizational structure (by setting a new parent user group ID or moving it to the root node). Note that when attempting to move a user group to the root node, you must not provide a non-null `parentId` value at the same time. Additionally, if you do not want to modify certain fields such as `userGroupName` or `description`, you can omit these parameters.
+ * This operation supports atomic updates to user group information, including but not limited to the user group name, description, and its position in the organizational structure (by setting a new parent user group ID or moving it to the root node). Note that when attempting to move a user group to the root node, you must not provide a non-null `parentId` value at the same time. Additionally, if you do not want to modify certain fields (such as `userGroupName` or `description`), you can omit these parameters.
  *
  * @param request UpdateUserGroupRequest
  * @return UpdateUserGroupResponse
@@ -22639,17 +23854,17 @@ UpdateWorkflowTemplateResponse Client::updateWorkflowTemplate(const UpdateWorkfl
  * @summary Uploads a local file for a session.
  *
  * @description ## Request description
- * This API is used to upload temporary files for a session. It uses the **file transfer upload** mode (`fileTransfer`): the file binary is not transmitted through the request body of this API. Instead, the file is first uploaded to OSS, and then the OSS address is passed to the backend through the FileUrl parameter. The backend retrieves the bytes from this address, writes them to its own OSS, and creates a temporary file record for the session.
+ * This API uploads temporary files for a session and uses the **file transfer upload** mode (fileTransfer). The file binary is not transmitted through the request body of this API. Instead, the file is first uploaded to Object Storage Service (OSS), and then the OSS URL is passed to the backend through the FileUrl request parameter. The backend retrieves the bytes from this URL, writes them to its own OSS, and creates a temporary file record for the session.
  * ### Call methods
- * - **Recommended**: Use the UploadChatFileAdvance method generated by the SDK and pass in the local file stream. The SDK automatically completes the transfer upload and backfills the FileUrl.
- * - **Direct upload**: Upload the file to an OSS address accessible by the server, and then directly call this API and pass in the FileUrl.
+ * - **Recommended**: Use the UploadChatFileAdvance method generated by the SDK and pass in the local file stream. The SDK automatically completes the transfer upload and backfills the FileUrl parameter.
+ * - **Direct upload**: Upload the file to an OSS URL accessible by the server, and then directly call this API and pass in the FileUrl parameter.
  * ### Request parameters
- * - **FileUrl**: Required. The OSS address of the file. When using the Advance method, it is automatically backfilled by the SDK and does not need to be manually assigned.
- * - **FileName**: Required. The original file name, including the extension, such as `report.pdf`. The OSS address generated by the transfer does not carry the original file name. The backend determines the file extension and display name based on this parameter, so it must be explicitly passed.
- * - **ContentType**: Optional. The MIME type of the file. If not passed, it is processed as `application/octet-stream`.
- * - **OperatingObjectName**: Optional. The agent namespace identifier, which determines the file storage path.
+ * - **FileUrl**: Required. The OSS URL of the file. If you use the Advance method, the SDK automatically backfills this parameter. You do not need to manually assign a value.
+ * - **FileName**: Required. The original file name, including the extension, such as report.pdf. The OSS URL generated by the transfer does not contain the original file name. The backend determines the file extension and display name based on this parameter. Therefore, you must explicitly pass this parameter.
+ * - **ContentType**: Optional. The MIME type of the file. If this parameter is not passed, the file is processed as application/octet-stream.
+ * - **OperatingObjectName**: Optional. The namespace identifier of the agent, which determines the storage path of the file.
  * ### Response parameters
- * Returns the OSS object path objectName, the storage address fileUrl, the public access address filePublicUrl (valid for 1 hour), the file record ID fileRecordId, and other information. The uploadSignatureUrl is always empty in this mode.
+ * Returns the OSS object path objectName, the storage URL fileUrl, the public access URL filePublicUrl (valid for 1 hour), the file record ID fileRecordId, and other information. The uploadSignatureUrl parameter is always empty in this mode.
  *
  * @param request UploadChatFileRequest
  * @param headers map
@@ -22717,17 +23932,17 @@ UploadChatFileResponse Client::uploadChatFileWithOptions(const UploadChatFileReq
  * @summary Uploads a local file for a session.
  *
  * @description ## Request description
- * This API is used to upload temporary files for a session. It uses the **file transfer upload** mode (`fileTransfer`): the file binary is not transmitted through the request body of this API. Instead, the file is first uploaded to OSS, and then the OSS address is passed to the backend through the FileUrl parameter. The backend retrieves the bytes from this address, writes them to its own OSS, and creates a temporary file record for the session.
+ * This API uploads temporary files for a session and uses the **file transfer upload** mode (fileTransfer). The file binary is not transmitted through the request body of this API. Instead, the file is first uploaded to Object Storage Service (OSS), and then the OSS URL is passed to the backend through the FileUrl request parameter. The backend retrieves the bytes from this URL, writes them to its own OSS, and creates a temporary file record for the session.
  * ### Call methods
- * - **Recommended**: Use the UploadChatFileAdvance method generated by the SDK and pass in the local file stream. The SDK automatically completes the transfer upload and backfills the FileUrl.
- * - **Direct upload**: Upload the file to an OSS address accessible by the server, and then directly call this API and pass in the FileUrl.
+ * - **Recommended**: Use the UploadChatFileAdvance method generated by the SDK and pass in the local file stream. The SDK automatically completes the transfer upload and backfills the FileUrl parameter.
+ * - **Direct upload**: Upload the file to an OSS URL accessible by the server, and then directly call this API and pass in the FileUrl parameter.
  * ### Request parameters
- * - **FileUrl**: Required. The OSS address of the file. When using the Advance method, it is automatically backfilled by the SDK and does not need to be manually assigned.
- * - **FileName**: Required. The original file name, including the extension, such as `report.pdf`. The OSS address generated by the transfer does not carry the original file name. The backend determines the file extension and display name based on this parameter, so it must be explicitly passed.
- * - **ContentType**: Optional. The MIME type of the file. If not passed, it is processed as `application/octet-stream`.
- * - **OperatingObjectName**: Optional. The agent namespace identifier, which determines the file storage path.
+ * - **FileUrl**: Required. The OSS URL of the file. If you use the Advance method, the SDK automatically backfills this parameter. You do not need to manually assign a value.
+ * - **FileName**: Required. The original file name, including the extension, such as report.pdf. The OSS URL generated by the transfer does not contain the original file name. The backend determines the file extension and display name based on this parameter. Therefore, you must explicitly pass this parameter.
+ * - **ContentType**: Optional. The MIME type of the file. If this parameter is not passed, the file is processed as application/octet-stream.
+ * - **OperatingObjectName**: Optional. The namespace identifier of the agent, which determines the storage path of the file.
  * ### Response parameters
- * Returns the OSS object path objectName, the storage address fileUrl, the public access address filePublicUrl (valid for 1 hour), the file record ID fileRecordId, and other information. The uploadSignatureUrl is always empty in this mode.
+ * Returns the OSS object path objectName, the storage URL fileUrl, the public access URL filePublicUrl (valid for 1 hour), the file record ID fileRecordId, and other information. The uploadSignatureUrl parameter is always empty in this mode.
  *
  * @param request UploadChatFileRequest
  * @return UploadChatFileResponse

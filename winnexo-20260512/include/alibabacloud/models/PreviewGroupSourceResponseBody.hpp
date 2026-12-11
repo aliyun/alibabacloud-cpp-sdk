@@ -125,7 +125,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The text content. This parameter is used for the CONTENT type.
     shared_ptr<string> content_ {};
-    // Indicates whether the preview is degraded to a download. A value of true indicates that the resource cannot be opened in the online previewer.
+    // Indicates whether the preview is downgraded to a download. If the value is true, the file cannot be opened in the online previewer and is downloaded instead.
     shared_ptr<bool> degraded_ {};
     // The file name extension. This parameter is used for the OSS_IMM type.
     shared_ptr<string> fileExt_ {};
@@ -137,7 +137,7 @@ namespace Models
     shared_ptr<string> previewType_ {};
     // The preview URL. This parameter is used for the OSS_IMM, DING_TALK, and VOICE_MEETING types.
     shared_ptr<string> previewUrl_ {};
-    // The public download URL, which is the URL of the downloadable file.
+    // The public download URL, which is the URL of the file available for download.
     shared_ptr<string> publicUrl_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

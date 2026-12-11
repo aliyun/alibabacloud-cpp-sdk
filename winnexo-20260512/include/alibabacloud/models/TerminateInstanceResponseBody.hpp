@@ -100,13 +100,13 @@ namespace Models
     shared_ptr<string> instanceId_ {};
     // The status after termination.
     shared_ptr<string> instanceStatus_ {};
-    // The error description.
+    // The error message.
     shared_ptr<string> message_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
     // The state version.
     shared_ptr<int64_t> stateVersion_ {};
-    // Indicates whether the termination was successful. A value of true indicates success. If the termination fails, the error details are returned in the code and message fields.
+    // Indicates whether the termination was successful. A value of true indicates success. If the termination fails, the error details are returned in the Code and Message fields.
     shared_ptr<bool> terminated_ {};
   };
 

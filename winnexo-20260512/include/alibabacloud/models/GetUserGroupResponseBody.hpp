@@ -111,7 +111,7 @@ namespace Models
     shared_ptr<vector<Darabonba::Json>> members_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};
-    // **The parent user group information. This field is empty for the root node.**
+    // **The parent user group information. This is empty for the root node.**
     Darabonba::Json parentGroup_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

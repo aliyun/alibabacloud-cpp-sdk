@@ -153,13 +153,13 @@ namespace Models
 
 
     protected:
-      // The hash of the draft content itself, which is a 64-character SHA-256 hexadecimal string.
+      // The hash of the draft content itself. The value is a 64-character SHA-256 hexadecimal string.
       shared_ptr<string> baseContentHash_ {};
       // The version number of the active schema on which the draft is based.
       shared_ptr<string> baseSchemaVersion_ {};
       // The unique ID of the draft change, which is referenced when revoking or publishing the draft.
       shared_ptr<int64_t> draftChangeId_ {};
-      // The online content hash on which the draft is based when saved (the draft starting point), which is a 64-character SHA-256 hexadecimal string.
+      // The hash of the online content on which the draft is based when saved, which serves as the draft starting point. The value is a 64-character SHA-256 hexadecimal string.
       shared_ptr<string> draftContentHash_ {};
       // The element type. Only text is supported.
       // 
@@ -169,7 +169,7 @@ namespace Models
       shared_ptr<string> gmtModified_ {};
       // The operation type.
       shared_ptr<string> operationType_ {};
-      // The resource name during agent runtime.
+      // The resource name in the agent runtime.
       // 
       // This parameter is required.
       shared_ptr<string> resourceName_ {};

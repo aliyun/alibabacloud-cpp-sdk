@@ -269,9 +269,9 @@ namespace Models
 
 
     protected:
-      // The name of the directory creator or the resource submitter.
+      // The name of the user who created the directory or submitted the resource.
       shared_ptr<string> creatorName_ {};
-      // The directory ownership category. The output of the service is used, such as normal.
+      // The category to which the directory belongs. The output of the service is used, such as normal.
       shared_ptr<string> directoryKind_ {};
       // The directory type. The value is GROUP for physical directories in the workspace. Reference directories retain their original types.
       shared_ptr<string> directoryType_ {};
@@ -283,7 +283,7 @@ namespace Models
       shared_ptr<string> itemId_ {};
       // The content type. Valid values: directory and resource.
       shared_ptr<string> itemType_ {};
-      // The name of the user who last modified the item.
+      // The name of the user who last modified the content.
       shared_ptr<string> modifierName_ {};
       // The name of the content.
       shared_ptr<string> name_ {};
@@ -291,11 +291,11 @@ namespace Models
       shared_ptr<vector<Items::ObjectBindings>> objectBindings_ {};
       // Specifies whether the content is a read-only reference. A value of false does not indicate that you have write permissions. Write operations still require the permissions of the creator or storage management administrator.
       shared_ptr<bool> readOnly_ {};
-      // The resource ownership category. The output of the service is used.
+      // The category to which the resource belongs. The output of the service is used.
       shared_ptr<string> sourceKind_ {};
-      // The resource parsing status. This parameter has a value for resource items.
+      // The parsing status of the resource. This parameter has a value only for resource items.
       shared_ptr<string> sourceStatus_ {};
-      // The resource type. This parameter has a value for resource items. The type display rules of the service are used.
+      // The resource type. This parameter has a value only for resource items. The type display rules of the service are used.
       shared_ptr<string> sourceType_ {};
     };
 
@@ -366,7 +366,7 @@ namespace Models
     shared_ptr<int64_t> pageSize_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};
-    // The total number of items before pagination after filtering, including matched physical content and referenced content.
+    // The total number of entries before pagination after filtering, including matched physical content and referenced content.
     shared_ptr<int64_t> totalCount_ {};
   };
 

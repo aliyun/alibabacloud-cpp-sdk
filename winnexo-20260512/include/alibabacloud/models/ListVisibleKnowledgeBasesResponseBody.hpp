@@ -153,7 +153,7 @@ namespace Models
       shared_ptr<string> creatorName_ {};
       // The description.
       shared_ptr<string> description_ {};
-      // The directory ID. You can obtain this ID by calling the API operation to query textbook directories.
+      // The directory ID. You can obtain it by calling the API operation for retrieving textbook directories.
       shared_ptr<string> directoryId_ {};
       // The creation time. The value is a timestamp in milliseconds.
       shared_ptr<int64_t> gmtCreate_ {};

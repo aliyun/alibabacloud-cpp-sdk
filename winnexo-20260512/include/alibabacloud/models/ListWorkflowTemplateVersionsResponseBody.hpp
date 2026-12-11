@@ -188,31 +188,29 @@ namespace Models
 
 
     protected:
-      // The user ID of the creator of this version.
+      // The user ID of the version creator.
       shared_ptr<int64_t> createdByUserId_ {};
-      // The template description for this version. This can be used for display when v1 has no version description.
+      // The template description of this version. This can be displayed when v1 has no version description.
       shared_ptr<string> description_ {};
-      // The time when the version was created, in ISO 8601 format.
+      // The version creation time in ISO 8601 format.
       shared_ptr<string> gmtCreate_ {};
-      // The time when the version was last modified, in ISO 8601 format.
+      // The version modification time in ISO 8601 format.
       shared_ptr<string> gmtModified_ {};
-      // The time when the version was submitted, in ISO 8601 format. This is empty for drafts.
+      // The version submission time in ISO 8601 format. This is empty for drafts.
       shared_ptr<string> gmtSubmitted_ {};
       // Indicates whether this is the current unique effective version.
       shared_ptr<bool> isEffective_ {};
-      // The template name for this version.
+      // The template name of this version.
       shared_ptr<string> name_ {};
-      // The submitted version number on which this version is based. This is empty when v1 is created. Saving or submitting a draft retains the original source version.
+      // The submitted version number on which this version is based. This is empty for a newly created v1. Saving or submitting a draft retains the original source version.
       shared_ptr<string> sourceVersion_ {};
-      // The version status. Valid values:
-      // - DRAFT: draft
-      // - SUBMITTED: submitted
+      // The version status. Valid values: DRAFT (draft) and SUBMITTED (submitted).
       shared_ptr<string> status_ {};
       // The number of steps in this version.
       shared_ptr<int64_t> stepCount_ {};
-      // The user ID of the user who submitted this version. This is empty for drafts.
+      // The user ID of the version submitter. This is empty for drafts.
       shared_ptr<int64_t> submittedByUserId_ {};
-      // The user ID of the user who last modified this version.
+      // The user ID of the user who last modified the version.
       shared_ptr<int64_t> updatedByUserId_ {};
       // The version number.
       shared_ptr<string> version_ {};
@@ -273,11 +271,11 @@ namespace Models
     shared_ptr<string> effectiveVersion_ {};
     // All versions, sorted in descending order by version number.
     shared_ptr<vector<ListWorkflowTemplateVersionsResponseBody::Items>> items_ {};
-    // The error message.
+    // The error description.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
-    // The ID of the template.
+    // The template ID.
     shared_ptr<string> templateId_ {};
   };
 

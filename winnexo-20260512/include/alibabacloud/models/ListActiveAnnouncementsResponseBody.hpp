@@ -174,7 +174,7 @@ namespace Models
       shared_ptr<string> displayType_ {};
       // The custom effective end time.
       shared_ptr<string> effectiveEnd_ {};
-      // The effective start time in ISO 8601 format with a time zone. If not specified, the announcement takes effect immediately.
+      // The effective start time in ISO 8601 format with a time zone. If this parameter is not specified, the announcement takes effect immediately.
       shared_ptr<string> effectiveStart_ {};
       // The priority of the free task.
       // 
@@ -190,7 +190,7 @@ namespace Models
       // 
       // ![](https://img.alicdn.com/imgextra/i1/O1CN01hNuSPz25juCzgxhmW_!!6000000007563-2-tps-2682-1304.png)
       // 
-      // - Custom priority defined by the user, as shown in the following figure, with "Generally urgent" added.
+      // - User-defined priorities, as shown in the following figure, where Generally urgent is added.
       // 
       // The actual value of this parameter is subject to the API call result. A larger value indicates a higher priority.
       // 
@@ -259,7 +259,7 @@ namespace Models
 
 
   protected:
-    // The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.* or InvalidParameter.*.
+    // The business status code. A value of 200 indicates success. A value of a backend error code (ERR.* or InvalidParameter.*) indicates failure.
     shared_ptr<string> code_ {};
     // The list of MCP cards.
     shared_ptr<vector<ListActiveAnnouncementsResponseBody::Items>> items_ {};
@@ -267,7 +267,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The page number, starting from 1.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of entries per page.
+    // The page size.
     shared_ptr<int64_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

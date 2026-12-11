@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // 数字员工 ID，使用十进制字符串
+    // The digital employee ID. Use a decimal string.
     shared_ptr<string> agentId_ {};
-    // 业务执行状态码，成功时为 200
+    // The business execution status code. The value is 200 if the operation is successful.
     shared_ptr<string> code_ {};
-    // 是否已删除数字员工和专属关联
+    // Indicates whether the digital employee and the exclusive associations are deleted.
     shared_ptr<bool> deleted_ {};
-    // 业务结果描述，失败时包含错误说明
+    // The business result description. It contains error details if the operation fails.
     shared_ptr<string> message_ {};
-    // 本次请求的追踪标识
+    // The tracking ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

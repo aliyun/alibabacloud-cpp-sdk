@@ -134,7 +134,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The message type. Valid values: Text and Markdown.
     shared_ptr<string> contentType_ {};
-    // The validity period of the task, in seconds.
+    // The validity period of the task in seconds.
     shared_ptr<int64_t> expiresIn_ {};
     // The publicly accessible URL of the DingTalk online document.
     shared_ptr<string> filePublicUrl_ {};

@@ -77,13 +77,13 @@ namespace Models
   protected:
     // The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.* or InvalidParameter.*.
     shared_ptr<string> code_ {};
-    // The error description. This field is empty when the request is successful.
+    // The error description. This parameter is empty when the request is successful.
     shared_ptr<string> message_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};
     // The initial status of the task.
     shared_ptr<string> status_ {};
-    // The ID of the asynchronous synchronization task. You can use this ID to poll the status by calling querySyncResult.
+    // The ID of the asynchronous synchronization task. You can use this ID to call querySyncResult to poll the task status.
     shared_ptr<int64_t> taskId_ {};
   };
 

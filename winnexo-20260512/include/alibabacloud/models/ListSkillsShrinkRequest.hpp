@@ -130,7 +130,7 @@ namespace Models
 
 
   protected:
-    // The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.
+    // The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
     // The binding status. Valid values: BOUND (bound) and UNBOUND (unbound global skills). Must be specified together with operatingObjectName.
     shared_ptr<string> bindStatus_ {};
@@ -140,11 +140,11 @@ namespace Models
     shared_ptr<string> filterType_ {};
     // The search keyword. Supports fuzzy search by API name or exact search by API ID.
     shared_ptr<string> keyword_ {};
-    // The name of the digital employee. Used to calculate the CodeAgent allowedSkills whitelist based on binding relationships.
+    // The name of the digital worker. Used to calculate the CodeAgent allowedSkills whitelist based on the binding relationship.
     shared_ptr<string> operatingObjectName_ {};
-    // The proxy user code, which is unique within the tenant. Used only when the application credential is configured as source_uid.
+    // The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserCode_ {};
-    // The proxy user ID, which is the WINNEXO platform user ID. Used only when the application credential is configured as winnexo_uid.
+    // The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
     shared_ptr<string> opsUserId_ {};
     // The current page number.
     shared_ptr<int32_t> page_ {};

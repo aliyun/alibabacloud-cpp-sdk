@@ -140,7 +140,7 @@ namespace Models
 
 
   protected:
-    // The result code. A value of SUCCESS indicates success. If the request fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+    // The result code. SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
     shared_ptr<string> code_ {};
     // The schedule description.
     shared_ptr<string> description_ {};
@@ -156,7 +156,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The name of the worksheet.
     shared_ptr<string> name_ {};
-    // The name of the digital employee (the name of the operating object, optional).
+    // The name of the digital employee (operating object name, optional).
     shared_ptr<string> operatingObjectName_ {};
     // The directory ID.
     shared_ptr<string> parentDirectoryId_ {};
