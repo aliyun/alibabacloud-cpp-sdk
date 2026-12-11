@@ -140,7 +140,7 @@ namespace Models
 
 
   protected:
-    // Specifies whether the instance is managed. Valid values:
+    // The hosting status. Valid values:
     // - 1: Managed.
     // - 0: Unmanaged.
     shared_ptr<int32_t> autoReissueFlag_ {};
@@ -149,20 +149,18 @@ namespace Models
     // The certificate status. Valid values:
     // - **issued**: Issued.
     // - **revoked**: Revoked.
-    // - **willExpire**: Expiring soon.
+    // - **willExpire**: About to expire.
     // - **expired**: Expired.
     shared_ptr<string> certificateStatus_ {};
     // The certificate type. Valid values: DV, OV, and EV.
     shared_ptr<string> certificateType_ {};
-    // The paging Settings for the current page number in a paged query. Default value: **1**.
+    // The paging Settings for the page number of the current page in a paged query. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The instance type. Valid values:
-    // - BUY: Official certificate.
-    // - TEST: Test certificate.
+    // The instance type. Valid values: BUY (formal certificate) and TEST (test certificate).
     shared_ptr<string> instanceType_ {};
-    // The keyword for fuzzy search. It matches domain names, instance names, or corresponding resource IDs.
+    // The keyword for fuzzy match. It matches domain names, instance names, or resource IDs.
     shared_ptr<string> keyword_ {};
-    // The ID of the resource group.
+    // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
     // Specifies whether to return only instances that meet the server deployment conditions. Valid values:
     // - 1: Yes.
@@ -173,13 +171,13 @@ namespace Models
     // The instance status. Valid values:
     // - **inactive**: Pending.
     // - **pending**: Under review. The latest certificate is submitted for review.
-    // - **willExpire**: Expiring soon.
-    // - **expired**: Expired.
+    // - **willExpire**: The instance is about to expire.
+    // - **expired**: The instance has expired.
     // - **refund**: Refunded.
     // - **normal**: Normal.
-    // - **closed**: Closed. The instance cannot be used.
+    // - **closed**: Closed and unavailable.
     shared_ptr<string> status_ {};
-    // The edition. Valid values: basic, standard, professional, and ultimate.
+    // The edition type. Valid values: basic (Basic Edition), standard (Standard Edition), professional (Professional Edition), and ultimate (Ultimate Edition).
     shared_ptr<string> versionType_ {};
   };
 

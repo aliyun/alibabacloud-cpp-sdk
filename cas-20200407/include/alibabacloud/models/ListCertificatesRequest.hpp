@@ -95,21 +95,21 @@ namespace Models
 
   protected:
     // The source of the certificate. Valid values:
-    // - BUY: a formal certificate.
-    // - TEST: a test certificate.
-    // - UPLOAD: an uploaded certificate.
+    // - BUY: Purchased certificate.
+    // - TEST: Test certificate.
+    // - UPLOAD: Uploaded certificate.
     shared_ptr<string> certificateSource_ {};
     // The status of the certificate. Valid values:
     // - **issued**: Issued.
     // - **revoked**: Revoked.
-    // - **willExpire**: About to expire.
+    // - **willExpire**: Expiring soon.
     // - **expired**: Expired.
     shared_ptr<string> certificateStatus_ {};
-    // The page number of the current page.
+    // The current page number.
     shared_ptr<int32_t> currentPage_ {};
     // The ID of the instance.
     shared_ptr<string> instanceId_ {};
-    // The keyword for fuzzy match. The keyword is matched against domain names, names, and corresponding resource IDs.
+    // The keyword for fuzzy match. It matches domain names, certificate names, and corresponding resource IDs.
     shared_ptr<string> keyword_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};

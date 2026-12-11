@@ -49,6 +49,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(OrderEndTime, orderEndTime_);
       DARABONBA_PTR_TO_JSON(OrderProgress, orderProgress_);
       DARABONBA_PTR_TO_JSON(OrderStartTime, orderStartTime_);
+      DARABONBA_PTR_TO_JSON(OwnerUserId, ownerUserId_);
       DARABONBA_PTR_TO_JSON(PendingResult, pendingResult_);
       DARABONBA_PTR_TO_JSON(Province, province_);
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
@@ -99,6 +100,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(OrderEndTime, orderEndTime_);
       DARABONBA_PTR_FROM_JSON(OrderProgress, orderProgress_);
       DARABONBA_PTR_FROM_JSON(OrderStartTime, orderStartTime_);
+      DARABONBA_PTR_FROM_JSON(OwnerUserId, ownerUserId_);
       DARABONBA_PTR_FROM_JSON(PendingResult, pendingResult_);
       DARABONBA_PTR_FROM_JSON(Province, province_);
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
@@ -162,9 +164,9 @@ namespace Models
 
 
     protected:
-      // The key of the tag.
+      // The tag key.
       shared_ptr<string> tagKey_ {};
-      // The value of the tag.
+      // The tag value.
       shared_ptr<string> tagValue_ {};
     };
 
@@ -252,7 +254,7 @@ namespace Models
 
 
     protected:
-      // The CNAME record value for validation-free authorization. This value may be empty.
+      // The CNAME record value for validation-free authorization. This parameter may be empty.
       shared_ptr<string> cname_ {};
       // The prefix for CNAME validation.
       shared_ptr<string> cnameKey_ {};
@@ -260,11 +262,11 @@ namespace Models
       shared_ptr<string> domain_ {};
       // The root domain name.
       shared_ptr<string> rootDomain_ {};
-      // The host record.
+      // The DNS record name.
       shared_ptr<string> validationKey_ {};
       // The validation type. Valid values: TXT, HTTP, and CNAME.
       shared_ptr<string> validationType_ {};
-      // The value of the host record for validation.
+      // The value of the DNS record for validation.
       shared_ptr<string> validationValue_ {};
     };
 
@@ -330,7 +332,7 @@ namespace Models
       shared_ptr<string> dingGroupName_ {};
       // The type of the DingTalk group for expert services. Valid values:
       // - expedite: Application assistance.
-      // - remote: Offline deployment.
+      // - remote: On-premises deployment.
       shared_ptr<string> dingGroupType_ {};
       // The link to join the DingTalk group for expert services.
       shared_ptr<string> dingGroupUrl_ {};
@@ -343,10 +345,10 @@ namespace Models
         && this->countryCode_ == nullptr && this->csr_ == nullptr && this->deploymentResourceCount_ == nullptr && this->deploymentUseCount_ == nullptr && this->dingGroupList_ == nullptr
         && this->domain_ == nullptr && this->domainValidationList_ == nullptr && this->fullDomainCount_ == nullptr && this->generateCsrMethod_ == nullptr && this->instanceEndTime_ == nullptr
         && this->instanceId_ == nullptr && this->instanceStartTime_ == nullptr && this->instanceType_ == nullptr && this->keyAlgorithm_ == nullptr && this->monitorExpandFlag_ == nullptr
-        && this->monitorUseCount_ == nullptr && this->orderEndTime_ == nullptr && this->orderProgress_ == nullptr && this->orderStartTime_ == nullptr && this->pendingResult_ == nullptr
-        && this->province_ == nullptr && this->requestId_ == nullptr && this->resourceGroupId_ == nullptr && this->spec_ == nullptr && this->status_ == nullptr
-        && this->tags_ == nullptr && this->totalDeploymentCount_ == nullptr && this->totalMonitorCount_ == nullptr && this->upgradeStatus_ == nullptr && this->validationMethod_ == nullptr
-        && this->versionType_ == nullptr && this->wildcardDomainCount_ == nullptr; };
+        && this->monitorUseCount_ == nullptr && this->orderEndTime_ == nullptr && this->orderProgress_ == nullptr && this->orderStartTime_ == nullptr && this->ownerUserId_ == nullptr
+        && this->pendingResult_ == nullptr && this->province_ == nullptr && this->requestId_ == nullptr && this->resourceGroupId_ == nullptr && this->spec_ == nullptr
+        && this->status_ == nullptr && this->tags_ == nullptr && this->totalDeploymentCount_ == nullptr && this->totalMonitorCount_ == nullptr && this->upgradeStatus_ == nullptr
+        && this->validationMethod_ == nullptr && this->versionType_ == nullptr && this->wildcardDomainCount_ == nullptr; };
     // autoReissue Field Functions 
     bool hasAutoReissue() const { return this->autoReissue_ != nullptr;};
     void deleteAutoReissue() { this->autoReissue_ = nullptr;};
@@ -598,6 +600,13 @@ namespace Models
     inline GetInstanceDetailResponseBody& setOrderStartTime(int64_t orderStartTime) { DARABONBA_PTR_SET_VALUE(orderStartTime_, orderStartTime) };
 
 
+    // ownerUserId Field Functions 
+    bool hasOwnerUserId() const { return this->ownerUserId_ != nullptr;};
+    void deleteOwnerUserId() { this->ownerUserId_ = nullptr;};
+    inline int64_t getOwnerUserId() const { DARABONBA_PTR_GET_DEFAULT(ownerUserId_, 0L) };
+    inline GetInstanceDetailResponseBody& setOwnerUserId(int64_t ownerUserId) { DARABONBA_PTR_SET_VALUE(ownerUserId_, ownerUserId) };
+
+
     // pendingResult Field Functions 
     bool hasPendingResult() const { return this->pendingResult_ != nullptr;};
     void deletePendingResult() { this->pendingResult_ = nullptr;};
@@ -696,42 +705,44 @@ namespace Models
     // - enable: Enabled.
     // - disable: Disabled.
     shared_ptr<string> autoReissue_ {};
-    // Indicates whether the current version includes automatic hosting. Valid values:
+    // Specifies whether the current version includes automatic hosting. Valid values:
     // - 1: Included.
     // - 0: Not included.
     shared_ptr<int32_t> autoReissueFlag_ {};
     // The auto-renewal status. Valid values:
-    // 
     // - **enable**: Auto-renewal.
     // - **disable**: Manual renewal. An internal message is sent to remind you before the instance expires.
     shared_ptr<string> autoRenewalStatus_ {};
-    // The average waiting time for issuing a certificate of this specification, in seconds.
+    // The average waiting time for issuing a certificate of this specification. Unit: seconds.
     shared_ptr<string> averageWaitingTime_ {};
     // The CA brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
     shared_ptr<string> brand_ {};
-    // The global certificate ID. The format is Certificate ID + "-" + Site region ID. This ID is commonly used across various Alibaba Cloud services. For the China site, the format is Certificate ID + "-cn-hangzhou". For the international site, the format is Certificate ID + "-ap-southeast-1". For example, if the certificate ID is 123, the CertIdentifier for the China site is "123-cn-hangzhou", and for the international site, it is "123-ap-southeast-1".
+    // The global certificate ID. The format is Certificate ID + "-" + Site region ID. This ID is commonly used across various Alibaba Cloud services.
+    // - For the Chinese site, the format is Certificate ID + "-cn-hangzhou".
+    // - For the international site, the format is Certificate ID + "-ap-southeast-1".
+    // For example, if the certificate ID is 123, the CertIdentifier for the Chinese site is "123-cn-hangzhou", and for the international site, it is "123-ap-southeast-1".
     shared_ptr<string> certIdentifier_ {};
-    // The ID of the certificate.
+    // The certificate ID.
     shared_ptr<int32_t> certificateId_ {};
     // The name of the instance. When a certificate is issued, this name is used as the default name of the certificate.
     shared_ptr<string> certificateName_ {};
-    // The expiration time of the latest certificate. The value is a timestamp accurate to seconds. If no certificate is issued, this parameter is empty.
+    // The end time of the latest certificate. The value is a timestamp accurate to seconds. If no certificate is issued, this parameter is empty.
     shared_ptr<int64_t> certificateNotAfter_ {};
     // The start time of the latest certificate. The value is a timestamp accurate to seconds. If no certificate is issued, this parameter is empty.
     shared_ptr<int64_t> certificateNotBefore_ {};
     // The revocation time of the latest certificate. The value is a timestamp accurate to seconds.
     shared_ptr<int64_t> certificateRevokeTime_ {};
-    // The status of the certificate. Valid values:
+    // The certificate status. Valid values:
     // - **issued**: Issued.
     // - **revoked**: Revoked.
-    // - **willExpire**: Expiring soon.
+    // - **willExpire**: About to expire.
     // - **expired**: Expired.
     shared_ptr<string> certificateStatus_ {};
-    // The type of the certificate. Valid values: DV, OV, and EV.
+    // The certificate type. Valid values: DV, OV, and EV.
     shared_ptr<string> certificateType_ {};
     // The city where the company or organization of the user who purchased the certificate is located. This field is required when generating a CSR. Default value: Beijing.
     shared_ptr<string> city_ {};
-    // The ID of the company information.
+    // The company information ID.
     shared_ptr<int64_t> companyId_ {};
     // The list of contact IDs.
     shared_ptr<vector<int64_t>> contactIdList_ {};
@@ -751,7 +762,7 @@ namespace Models
     shared_ptr<vector<GetInstanceDetailResponseBody::DomainValidationList>> domainValidationList_ {};
     // The number of exact domain names.
     shared_ptr<int32_t> fullDomainCount_ {};
-    // The method used to generate the CSR. Valid values:
+    // The CSR generation method. Valid values:
     // - online: Generated by the system. The Csr field is ignored.
     // - upload: Uploaded by the user. The Csr field is required.
     shared_ptr<string> generateCsrMethod_ {};
@@ -761,18 +772,18 @@ namespace Models
     shared_ptr<string> instanceId_ {};
     // The start time of the instance. The value is a timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.
     shared_ptr<int64_t> instanceStartTime_ {};
-    // The type of the instance. Valid values:
-    // - BUY: Official certificate.
+    // The instance type. Valid values:
+    // - BUY: Formal certificate.
     // - TEST: Test certificate.
     shared_ptr<string> instanceType_ {};
-    // The algorithm of the certificate. Valid values:
+    // The certificate algorithm. Valid values:
     // - **RSA_2048**
     // - **RSA_3072**
     // - **RSA_4096**
     // - **ECC_256**
     // - **SM2**
     shared_ptr<string> keyAlgorithm_ {};
-    // Indicates whether the domain name monitoring quota can be expanded. Valid values:
+    // Specifies whether the domain name monitoring quota can be expanded. Valid values:
     // - 1: Yes.
     // - 0: No.
     shared_ptr<int32_t> monitorExpandFlag_ {};
@@ -780,28 +791,30 @@ namespace Models
     shared_ptr<int32_t> monitorUseCount_ {};
     // The end time of the instance purchase. The value is a timestamp used to determine the purchase duration of the instance.
     shared_ptr<int64_t> orderEndTime_ {};
-    // The progress of the order.
+    // The order progress.
     shared_ptr<string> orderProgress_ {};
-    // The start time of the instance purchase. The value is a timestamp accurate to seconds, used to determine the time limit for refunds.
+    // The start time of the instance purchase. The value is a timestamp accurate to seconds and is used to determine the refund time limit.
     shared_ptr<int64_t> orderStartTime_ {};
+    // The account ID of the sharer. This parameter is returned only for shared resources, not for self-owned resources.
+    shared_ptr<int64_t> ownerUserId_ {};
     // The result returned by the CA during the last certificate operation.
     shared_ptr<string> pendingResult_ {};
     // The province or region where the company is located. This field is required when generating a CSR. Default value: Beijing.
     shared_ptr<string> province_ {};
-    // The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
+    // The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
     shared_ptr<string> requestId_ {};
-    // The ID of the resource group.
+    // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
-    // The specifications of the purchased instance.
+    // The purchased instance specifications.
     shared_ptr<string> spec_ {};
     // The instance status. Valid values:
-    // - **inactive**: Pending use.
-    // - **pending**: Under review. The latest certificate is committed for review.
-    // - **willExpire**: The instance is expiring soon.
+    // - **inactive**: Unused.
+    // - **pending**: Under review. The latest certificate is submitted for review.
+    // - **willExpire**: The instance is about to expire.
     // - **expired**: The instance has expired.
     // - **refund**: Refunded.
     // - **normal**: Normal.
-    // - **closed**: Shutdown and unavailable.
+    // - **closed**: Closed and unavailable.
     shared_ptr<string> status_ {};
     // The list of tags.
     shared_ptr<vector<GetInstanceDetailResponseBody::Tags>> tags_ {};
@@ -809,13 +822,10 @@ namespace Models
     shared_ptr<int32_t> totalDeploymentCount_ {};
     // The total quota for domain name monitoring.
     shared_ptr<int32_t> totalMonitorCount_ {};
-    // The upgrade status of the instance. Valid values:
-    // 
+    // The instance upgrade status. Valid values:
     // - none: The instance is not upgraded.
-    // 
-    // - payed: The instance upgrade has been paid.
-    // 
-    // - issued: The latest certificate has been issued for the instance upgrade.
+    // - payed: The instance upgrade is paid.
+    // - issued: The latest certificate for the instance upgrade is issued.
     shared_ptr<string> upgradeStatus_ {};
     // The validation method for the certificate application. Valid values:
     // - DNS: DNS validation, using TXT or CNAME records.

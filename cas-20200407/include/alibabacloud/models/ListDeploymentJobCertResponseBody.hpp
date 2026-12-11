@@ -47,6 +47,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(NotAfterTime, notAfterTime_);
         DARABONBA_PTR_TO_JSON(NotBeforeTime, notBeforeTime_);
         DARABONBA_PTR_TO_JSON(OrderId, orderId_);
+        DARABONBA_PTR_TO_JSON(OwnerUserId, ownerUserId_);
         DARABONBA_PTR_TO_JSON(Sans, sans_);
         DARABONBA_PTR_TO_JSON(StatusCode, statusCode_);
       };
@@ -63,6 +64,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(NotAfterTime, notAfterTime_);
         DARABONBA_PTR_FROM_JSON(NotBeforeTime, notBeforeTime_);
         DARABONBA_PTR_FROM_JSON(OrderId, orderId_);
+        DARABONBA_PTR_FROM_JSON(OwnerUserId, ownerUserId_);
         DARABONBA_PTR_FROM_JSON(Sans, sans_);
         DARABONBA_PTR_FROM_JSON(StatusCode, statusCode_);
       };
@@ -80,7 +82,7 @@ namespace Models
       virtual bool empty() const override { return this->algorithm_ == nullptr
         && this->certId_ == nullptr && this->certInstanceId_ == nullptr && this->certName_ == nullptr && this->certOrderType_ == nullptr && this->certType_ == nullptr
         && this->commonName_ == nullptr && this->isTrustee_ == nullptr && this->month_ == nullptr && this->notAfterTime_ == nullptr && this->notBeforeTime_ == nullptr
-        && this->orderId_ == nullptr && this->sans_ == nullptr && this->statusCode_ == nullptr; };
+        && this->orderId_ == nullptr && this->ownerUserId_ == nullptr && this->sans_ == nullptr && this->statusCode_ == nullptr; };
       // algorithm Field Functions 
       bool hasAlgorithm() const { return this->algorithm_ != nullptr;};
       void deleteAlgorithm() { this->algorithm_ = nullptr;};
@@ -165,6 +167,13 @@ namespace Models
       inline Data& setOrderId(int64_t orderId) { DARABONBA_PTR_SET_VALUE(orderId_, orderId) };
 
 
+      // ownerUserId Field Functions 
+      bool hasOwnerUserId() const { return this->ownerUserId_ != nullptr;};
+      void deleteOwnerUserId() { this->ownerUserId_ = nullptr;};
+      inline int64_t getOwnerUserId() const { DARABONBA_PTR_GET_DEFAULT(ownerUserId_, 0L) };
+      inline Data& setOwnerUserId(int64_t ownerUserId) { DARABONBA_PTR_SET_VALUE(ownerUserId_, ownerUserId) };
+
+
       // sans Field Functions 
       bool hasSans() const { return this->sans_ != nullptr;};
       void deleteSans() { this->sans_ = nullptr;};
@@ -182,71 +191,57 @@ namespace Models
 
 
     protected:
-      // The algorithm of the certificate public key.
+      // The public key algorithm of the certificate.
       shared_ptr<string> algorithm_ {};
       // The ID of the certificate.
       shared_ptr<int64_t> certId_ {};
-      // The instance ID of the certificate.
+      // The certificate instance ID.
       shared_ptr<string> certInstanceId_ {};
       // The name of the certificate.
       shared_ptr<string> certName_ {};
       // The type of the certificate order. Valid values:
       // 
-      // - **upload**: uploaded certificate.
-      // 
-      // - **buy**: purchased certificate.
-      // 
-      // - **free**: free certificate. This value is available only on the China site (aliyun.com).
+      // - **upload**: Uploaded certificate.
+      // - **buy**: Purchased certificate.
+      // - **free**: Free certificate for individual testing (available only on the China site).
       shared_ptr<string> certOrderType_ {};
       // The type of the certificate.
       shared_ptr<string> certType_ {};
       // The common name of the certificate.
       shared_ptr<string> commonName_ {};
-      // Indicates whether the certificate is hosted. Valid values:
+      // Specifies whether the certificate is hosted. Valid values:
       // 
-      // - **true**
-      // 
-      // - **false**
+      // - **true**: Hosted.
+      // - **false**: Not hosted.
       shared_ptr<bool> isTrustee_ {};
-      // The month in which the certificate is applied for.
+      // The month when the certificate is applied for.
       shared_ptr<int32_t> month_ {};
-      // The end time of the validity period of the certificate. The value is a timestamp in seconds.
+      // The end time of the certificate validity period. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> notAfterTime_ {};
-      // The start time of the validity period of the certificate. The value is a timestamp in seconds.
+      // The start time of the certificate validity period. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> notBeforeTime_ {};
       // The ID of the certificate order.
-      // 
-      // > If CertId is returned, this parameter is not returned.
+      // >If CertId is returned, this parameter is not returned.
       shared_ptr<int64_t> orderId_ {};
-      // The subject alternative name (SAN) extensions of the certificate.
+      // The ID of the source account for sharing. This parameter is returned only for shared resources, not for self-owned resources.
+      shared_ptr<int64_t> ownerUserId_ {};
+      // The Subject Alternative Names (SANs) of the certificate.
       shared_ptr<vector<string>> sans_ {};
       // The status code of the certificate. Valid values:
       // 
-      // - **payed**: paid and pending application
-      // 
-      // - **checking**: being validated
-      // 
-      // - **checkedFail**: validation failed
-      // 
-      // - **revoked**: revoked
-      // 
-      // - **revokeChecking**: revocation request being validated
-      // 
-      // - **issued**: issued (excluding hosted certificates that are issued, certificates that are about to expire, expired certificates, and uploaded certificates)
-      // 
-      // - **trustee**: hosted and issued
-      // 
-      // - **upload**: uploaded (excluding certificates that are about to expire and expired certificates)
-      // 
-      // - **willExpired**: about to expire (including certificates issued by using the Certificate Management Service (CAS) console and uploaded certificates)
-      // 
-      // - **expired**: expired (including certificates issued by using the CAS console and uploaded certificates)
-      // 
-      // - **validity**: valid (including certificates that are not expired or revoked)
-      // 
-      // - **refund**: refunded
-      // 
-      // - **closed**: closed
+      // - **payed**: Paid and pending application.
+      // - **checking**: Under review.
+      // - **checkedFail**: Review failed.
+      // - **revoked**: Revoked.
+      // - **revokeChecking**: Revocation under review.
+      // - **issued**: Issued, excluding hosted issued certificates, certificates that are about to expire, expired certificates, and uploaded certificates.
+      // - **trustee**: Issued and hosted certificates.
+      // - **upload**: Uploaded certificates, excluding certificates that are about to expire and expired certificates.
+      // - **willExpired**: About to expire, including certificates issued in the console and uploaded certificates.
+      // - **expired**: Expired, including issued and uploaded certificates.
+      // - **validity**: Valid, including all unexpired and unrevoked certificates.
+      // - **refund**: Refunded.
+      // - **closed**: Closed.
       shared_ptr<string> statusCode_ {};
     };
 
@@ -269,9 +264,9 @@ namespace Models
 
 
   protected:
-    // The response parameters.
+    // The data returned by the API operation.
     shared_ptr<vector<ListDeploymentJobCertResponseBody::Data>> data_ {};
-    // The request ID.
+    // The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

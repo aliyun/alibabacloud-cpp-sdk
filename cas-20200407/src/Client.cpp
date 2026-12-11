@@ -96,7 +96,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 /**
  * @summary Adds an authorized access key.
  *
- * @description The rate limit for this API operation is 100 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
+ * @description The rate limit for this API operation is 100 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
  *
  * @param request AddCloudAccessRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -137,7 +137,7 @@ AddCloudAccessResponse Client::addCloudAccessWithOptions(const AddCloudAccessReq
 /**
  * @summary Adds an authorized access key.
  *
- * @description The rate limit for this API operation is 100 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
+ * @description The rate limit for this API operation is 100 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
  *
  * @param request AddCloudAccessRequest
  * @return AddCloudAccessResponse
@@ -1472,10 +1472,10 @@ DeleteDeploymentJobResponse Client::deleteDeploymentJob(const DeleteDeploymentJo
 /**
  * @summary Deletes an instance.
  *
- * @description This operation queries the status information of a private certificate authority (CA) instance that you purchased from the SSL Certificate Service console by using the instance ID. The status information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
- * Before you invoke this operation, you must purchase a private CA from the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
- * ## QPS limit
- * The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke this operation at a reasonable rate.
+ * @description This operation queries the status information of a private CA instance that you purchased through the SSL Certificates Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+ * Before you call this operation, you must purchase a private CA through the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+ * ## QPS limits
+ * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API at a reasonable rate.
  *
  * @param request DeleteInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1512,10 +1512,10 @@ DeleteInstanceResponse Client::deleteInstanceWithOptions(const DeleteInstanceReq
 /**
  * @summary Deletes an instance.
  *
- * @description This operation queries the status information of a private certificate authority (CA) instance that you purchased from the SSL Certificate Service console by using the instance ID. The status information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
- * Before you invoke this operation, you must purchase a private CA from the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
- * ## QPS limit
- * The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke this operation at a reasonable rate.
+ * @description This operation queries the status information of a private CA instance that you purchased through the SSL Certificates Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+ * Before you call this operation, you must purchase a private CA through the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+ * ## QPS limits
+ * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API at a reasonable rate.
  *
  * @param request DeleteInstanceRequest
  * @return DeleteInstanceResponse
@@ -2124,9 +2124,9 @@ GetCertWarehouseQuotaResponse Client::getCertWarehouseQuota() {
 }
 
 /**
- * @summary Queries the details of a certificate. The certificate content and private key content are not returned.
+ * @summary Queries the details of a certificate. The certificate content and private key are not returned.
  *
- * @description The per-user queries per second (QPS) limit for this operation is 100. If this limit is exceeded, the API calls are throttled, which may affect your business. Use this operation as appropriate.
+ * @description The queries per second (QPS) limit for a single user is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.
  *
  * @param request GetCertificateDetailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2157,9 +2157,9 @@ GetCertificateDetailResponse Client::getCertificateDetailWithOptions(const GetCe
 }
 
 /**
- * @summary Queries the details of a certificate. The certificate content and private key content are not returned.
+ * @summary Queries the details of a certificate. The certificate content and private key are not returned.
  *
- * @description The per-user queries per second (QPS) limit for this operation is 100. If this limit is exceeded, the API calls are throttled, which may affect your business. Use this operation as appropriate.
+ * @description The queries per second (QPS) limit for a single user is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.
  *
  * @param request GetCertificateDetailRequest
  * @return GetCertificateDetailResponse
@@ -2349,10 +2349,10 @@ GetCsrDetailResponse Client::getCsrDetail(const GetCsrDetailRequest &request) {
 /**
  * @summary Queries the details of an instance.
  *
- * @description Queries the status information of a private CA instance that you purchased through the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
- * Before you invoke this operation, you must purchase a private CA through the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
- * ## QPS limit
- * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
+ * @description Queries the status information of a private certificate authority (CA) instance purchased through the SSL Certificate Service console based on the instance ID. The information includes the instance status, the total number of certificates, and the number of issued certificates.
+ * Before you invoke this operation, you must purchase a private CA in the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+ * ## QPS limits
+ * The QPS limit per user for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation at a reasonable frequency.
  *
  * @param request GetInstanceDetailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2363,6 +2363,10 @@ GetInstanceDetailResponse Client::getInstanceDetailWithOptions(const GetInstance
   json query = {};
   if (!!request.hasInstanceId()) {
     query["InstanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasOwnerUserId()) {
+    query["OwnerUserId"] = request.getOwnerUserId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -2385,10 +2389,10 @@ GetInstanceDetailResponse Client::getInstanceDetailWithOptions(const GetInstance
 /**
  * @summary Queries the details of an instance.
  *
- * @description Queries the status information of a private CA instance that you purchased through the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
- * Before you invoke this operation, you must purchase a private CA through the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
- * ## QPS limit
- * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
+ * @description Queries the status information of a private certificate authority (CA) instance purchased through the SSL Certificate Service console based on the instance ID. The information includes the instance status, the total number of certificates, and the number of issued certificates.
+ * Before you invoke this operation, you must purchase a private CA in the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+ * ## QPS limits
+ * The QPS limit per user for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation at a reasonable frequency.
  *
  * @param request GetInstanceDetailRequest
  * @return GetInstanceDetailResponse
@@ -2399,7 +2403,7 @@ GetInstanceDetailResponse Client::getInstanceDetail(const GetInstanceDetailReque
 }
 
 /**
- * @summary Queries the summary statistics of Certificate Management Service instances, such as certificate counts by status.
+ * @summary Queries instance statistics.
  *
  * @param request GetInstanceSummaryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2430,7 +2434,7 @@ GetInstanceSummaryResponse Client::getInstanceSummaryWithOptions(const GetInstan
 }
 
 /**
- * @summary Queries the summary statistics of Certificate Management Service instances, such as certificate counts by status.
+ * @summary Queries instance statistics.
  *
  * @param request GetInstanceSummaryRequest
  * @return GetInstanceSummaryResponse
@@ -2599,9 +2603,9 @@ GetTaskAttributeResponse Client::getTaskAttribute(const GetTaskAttributeRequest 
 }
 
 /**
- * @summary Retrieves the details of a certificate, including basic information and public/private key content. You can use this operation to download the certificate content and private key.
+ * @summary Retrieves the details of a certificate, including basic information and public and private key content. You can use this operation to download the certificate content and the private key.
  *
- * @description The China single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.
+ * @description The queries per second (QPS) limit per user for this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
  *
  * @param request GetUserCertificateDetailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2636,9 +2640,9 @@ GetUserCertificateDetailResponse Client::getUserCertificateDetailWithOptions(con
 }
 
 /**
- * @summary Retrieves the details of a certificate, including basic information and public/private key content. You can use this operation to download the certificate content and private key.
+ * @summary Retrieves the details of a certificate, including basic information and public and private key content. You can use this operation to download the certificate content and the private key.
  *
- * @description The China single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.
+ * @description The queries per second (QPS) limit per user for this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
  *
  * @param request GetUserCertificateDetailRequest
  * @return GetUserCertificateDetailResponse
@@ -2853,8 +2857,8 @@ ListCertWarehouseResponse Client::listCertWarehouse(const ListCertWarehouseReque
 /**
  * @summary Retrieves a list of certificates.
  *
- * @description Queries the operation logs of CA certificates, including root CA certificates and subordinate CA certificates. For example, you can query the creation logs and status change logs of CA certificates.
- * The per-user queries per second (QPS) limit for this operation is 10. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation at an appropriate frequency.
+ * @description This operation queries the operation logs of CA certificates, including root CA certificates and subordinate CA certificates. Examples include creation logs and status modification logs.
+ * The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.
  *
  * @param request ListCertificatesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2911,8 +2915,8 @@ ListCertificatesResponse Client::listCertificatesWithOptions(const ListCertifica
 /**
  * @summary Retrieves a list of certificates.
  *
- * @description Queries the operation logs of CA certificates, including root CA certificates and subordinate CA certificates. For example, you can query the creation logs and status change logs of CA certificates.
- * The per-user queries per second (QPS) limit for this operation is 10. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation at an appropriate frequency.
+ * @description This operation queries the operation logs of CA certificates, including root CA certificates and subordinate CA certificates. Examples include creation logs and status modification logs.
+ * The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.
  *
  * @param request ListCertificatesRequest
  * @return ListCertificatesResponse
@@ -3273,7 +3277,7 @@ ListDeploymentJobResponse Client::listDeploymentJob(const ListDeploymentJobReque
 }
 
 /**
- * @summary Queries the certificates associated with a deployment task, such as the certificate instance ID, type, and name.
+ * @summary Retrieves the basic information of certificates deployed to cloud services after a deployment task is created, such as the certificate instance ID, certificate type, and certificate name.
  *
  * @param request ListDeploymentJobCertRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3304,7 +3308,7 @@ ListDeploymentJobCertResponse Client::listDeploymentJobCertWithOptions(const Lis
 }
 
 /**
- * @summary Queries the certificates associated with a deployment task, such as the certificate instance ID, type, and name.
+ * @summary Retrieves the basic information of certificates deployed to cloud services after a deployment task is created, such as the certificate instance ID, certificate type, and certificate name.
  *
  * @param request ListDeploymentJobCertRequest
  * @return ListDeploymentJobCertResponse
@@ -3357,12 +3361,12 @@ ListDeploymentJobResourceResponse Client::listDeploymentJobResource(const ListDe
 }
 
 /**
- * @summary Queries the list of instances.
+ * @summary Retrieves a list of instances.
  *
- * @description Queries the status information of private CA instances that you purchased from the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
- * Before you invoke this operation, you must purchase a private CA from the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
- * ## QPS limit
- * The QPS limit per user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke this operation at a reasonable frequency.
+ * @description Queries the status information of a private certificate authority (CA) instance that you purchased from the Certificate Management Service console by using the instance ID. The status information includes the instance status, the total number of certificates, and the number of issued certificates.
+ * Before you call this operation, you must purchase a private CA from the [Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+ * ## QPS limits
+ * You can call this operation up to 10 times per second per user. If the number of calls per second exceeds the limit, throttling is triggered, which may affect your business. Make API calls at a reasonable rate.
  *
  * @param request ListInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3437,12 +3441,12 @@ ListInstancesResponse Client::listInstancesWithOptions(const ListInstancesReques
 }
 
 /**
- * @summary Queries the list of instances.
+ * @summary Retrieves a list of instances.
  *
- * @description Queries the status information of private CA instances that you purchased from the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
- * Before you invoke this operation, you must purchase a private CA from the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
- * ## QPS limit
- * The QPS limit per user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke this operation at a reasonable frequency.
+ * @description Queries the status information of a private certificate authority (CA) instance that you purchased from the Certificate Management Service console by using the instance ID. The status information includes the instance status, the total number of certificates, and the number of issued certificates.
+ * Before you call this operation, you must purchase a private CA from the [Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+ * ## QPS limits
+ * You can call this operation up to 10 times per second per user. If the number of calls per second exceeds the limit, throttling is triggered, which may affect your business. Make API calls at a reasonable rate.
  *
  * @param request ListInstancesRequest
  * @return ListInstancesResponse
@@ -3663,11 +3667,151 @@ ListTrusteeOrderResponse Client::listTrusteeOrder(const ListTrusteeOrderRequest 
 }
 
 /**
+ * @summary Queries the list of certificates for an upload instance.
+ *
+ * @description This operation queries the status information of a private CA instance purchased through the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+ * Before you invoke this operation, you must purchase a private CA through the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+ * ## QPS limits
+ * The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke the API at a reasonable rate.
+ *
+ * @param request ListUploadInstanceCertificatesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListUploadInstanceCertificatesResponse
+ */
+ListUploadInstanceCertificatesResponse Client::listUploadInstanceCertificatesWithOptions(const ListUploadInstanceCertificatesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCertificateStatus()) {
+    query["CertificateStatus"] = request.getCertificateStatus();
+  }
+
+  if (!!request.hasInstanceId()) {
+    query["InstanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasResourceGroupId()) {
+    query["ResourceGroupId"] = request.getResourceGroupId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListUploadInstanceCertificates"},
+    {"version" , "2020-04-07"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListUploadInstanceCertificatesResponse>();
+}
+
+/**
+ * @summary Queries the list of certificates for an upload instance.
+ *
+ * @description This operation queries the status information of a private CA instance purchased through the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+ * Before you invoke this operation, you must purchase a private CA through the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+ * ## QPS limits
+ * The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke the API at a reasonable rate.
+ *
+ * @param request ListUploadInstanceCertificatesRequest
+ * @return ListUploadInstanceCertificatesResponse
+ */
+ListUploadInstanceCertificatesResponse Client::listUploadInstanceCertificates(const ListUploadInstanceCertificatesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listUploadInstanceCertificatesWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the list of uploaded certificate instances.
+ *
+ * @description This operation queries the status information of a private CA instance that you purchased in the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
+ * Before invoking this operation, you must purchase a private CA in the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+ * ## QPS limit
+ * The QPS limit for a single user is 10 queries per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke API operations at a reasonable frequency.
+ *
+ * @param request ListUploadInstancesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListUploadInstancesResponse
+ */
+ListUploadInstancesResponse Client::listUploadInstancesWithOptions(const ListUploadInstancesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCertificateStatus()) {
+    query["CertificateStatus"] = request.getCertificateStatus();
+  }
+
+  if (!!request.hasKeyword()) {
+    query["Keyword"] = request.getKeyword();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasResourceGroupId()) {
+    query["ResourceGroupId"] = request.getResourceGroupId();
+  }
+
+  if (!!request.hasTrusteeFlag()) {
+    query["TrusteeFlag"] = request.getTrusteeFlag();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListUploadInstances"},
+    {"version" , "2020-04-07"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListUploadInstancesResponse>();
+}
+
+/**
+ * @summary Queries the list of uploaded certificate instances.
+ *
+ * @description This operation queries the status information of a private CA instance that you purchased in the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
+ * Before invoking this operation, you must purchase a private CA in the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+ * ## QPS limit
+ * The QPS limit for a single user is 10 queries per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke API operations at a reasonable frequency.
+ *
+ * @param request ListUploadInstancesRequest
+ * @return ListUploadInstancesResponse
+ */
+ListUploadInstancesResponse Client::listUploadInstances(const ListUploadInstancesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listUploadInstancesWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the list of user certificates or orders.
  *
- * @description This operation is typically used to query the list of user certificates or orders. If OrderType is set to CERT or UPLOAD, the certificate list is queried. If OrderType is set to CPACK or BUY, the order list is queried.
+ * @description This operation is generally used to query the list of user certificates or orders. If OrderType is set to CERT or UPLOAD, the certificate list is queried. If OrderType is set to CPACK or BUY, the order list is queried.
  * ## QPS limits
- * The QPS limit for a single user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
+ * The QPS limit per user is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
  *
  * @param request ListUserCertificateOrderRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3720,9 +3864,9 @@ ListUserCertificateOrderResponse Client::listUserCertificateOrderWithOptions(con
 /**
  * @summary Queries the list of user certificates or orders.
  *
- * @description This operation is typically used to query the list of user certificates or orders. If OrderType is set to CERT or UPLOAD, the certificate list is queried. If OrderType is set to CPACK or BUY, the order list is queried.
+ * @description This operation is generally used to query the list of user certificates or orders. If OrderType is set to CERT or UPLOAD, the certificate list is queried. If OrderType is set to CPACK or BUY, the order list is queried.
  * ## QPS limits
- * The QPS limit for a single user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
+ * The QPS limit per user is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
  *
  * @param request ListUserCertificateOrderRequest
  * @return ListUserCertificateOrderResponse
@@ -4776,6 +4920,70 @@ UpdateInstanceResponse Client::updateInstanceWithOptions(const UpdateInstanceReq
 UpdateInstanceResponse Client::updateInstance(const UpdateInstanceRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return updateInstanceWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates the configuration of an uploaded certificate instance.
+ *
+ * @description Queries the status information of a private CA instance purchased through the SSL Certificate Service console by using the instance ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+ * Before you call this operation, you must purchase a private CA in the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+ * ## QPS limit
+ * The QPS limit for a single user is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable rate.
+ *
+ * @param request UpdateUploadInstanceTrusteeRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateUploadInstanceTrusteeResponse
+ */
+UpdateUploadInstanceTrusteeResponse Client::updateUploadInstanceTrusteeWithOptions(const UpdateUploadInstanceTrusteeRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCertificateId()) {
+    query["CertificateId"] = request.getCertificateId();
+  }
+
+  if (!!request.hasInstanceId()) {
+    query["InstanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  if (!!request.hasTrusteeFlag()) {
+    query["TrusteeFlag"] = request.getTrusteeFlag();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateUploadInstanceTrustee"},
+    {"version" , "2020-04-07"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateUploadInstanceTrusteeResponse>();
+}
+
+/**
+ * @summary Updates the configuration of an uploaded certificate instance.
+ *
+ * @description Queries the status information of a private CA instance purchased through the SSL Certificate Service console by using the instance ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+ * Before you call this operation, you must purchase a private CA in the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+ * ## QPS limit
+ * The QPS limit for a single user is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable rate.
+ *
+ * @param request UpdateUploadInstanceTrusteeRequest
+ * @return UpdateUploadInstanceTrusteeResponse
+ */
+UpdateUploadInstanceTrusteeResponse Client::updateUploadInstanceTrustee(const UpdateUploadInstanceTrusteeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateUploadInstanceTrusteeWithOptions(request, runtime);
 }
 
 /**

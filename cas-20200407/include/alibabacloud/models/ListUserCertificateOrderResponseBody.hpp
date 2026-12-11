@@ -62,6 +62,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Name, name_);
         DARABONBA_PTR_TO_JSON(OrderId, orderId_);
         DARABONBA_PTR_TO_JSON(OrgName, orgName_);
+        DARABONBA_PTR_TO_JSON(OwnerUserId, ownerUserId_);
         DARABONBA_PTR_TO_JSON(PartnerOrderId, partnerOrderId_);
         DARABONBA_PTR_TO_JSON(ProductCode, productCode_);
         DARABONBA_PTR_TO_JSON(ProductName, productName_);
@@ -100,6 +101,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Name, name_);
         DARABONBA_PTR_FROM_JSON(OrderId, orderId_);
         DARABONBA_PTR_FROM_JSON(OrgName, orgName_);
+        DARABONBA_PTR_FROM_JSON(OwnerUserId, ownerUserId_);
         DARABONBA_PTR_FROM_JSON(PartnerOrderId, partnerOrderId_);
         DARABONBA_PTR_FROM_JSON(ProductCode, productCode_);
         DARABONBA_PTR_FROM_JSON(ProductName, productName_);
@@ -132,9 +134,10 @@ namespace Models
         && this->certificateId_ == nullptr && this->city_ == nullptr && this->commonName_ == nullptr && this->country_ == nullptr && this->domain_ == nullptr
         && this->domainCount_ == nullptr && this->domainType_ == nullptr && this->endDate_ == nullptr && this->expired_ == nullptr && this->fingerprint_ == nullptr
         && this->instanceId_ == nullptr && this->issuer_ == nullptr && this->name_ == nullptr && this->orderId_ == nullptr && this->orgName_ == nullptr
-        && this->partnerOrderId_ == nullptr && this->productCode_ == nullptr && this->productName_ == nullptr && this->province_ == nullptr && this->resourceGroupId_ == nullptr
-        && this->rootBrand_ == nullptr && this->sans_ == nullptr && this->serialNo_ == nullptr && this->sha2_ == nullptr && this->sourceType_ == nullptr
-        && this->startDate_ == nullptr && this->status_ == nullptr && this->trusteeStatus_ == nullptr && this->upload_ == nullptr && this->wildDomainCount_ == nullptr; };
+        && this->ownerUserId_ == nullptr && this->partnerOrderId_ == nullptr && this->productCode_ == nullptr && this->productName_ == nullptr && this->province_ == nullptr
+        && this->resourceGroupId_ == nullptr && this->rootBrand_ == nullptr && this->sans_ == nullptr && this->serialNo_ == nullptr && this->sha2_ == nullptr
+        && this->sourceType_ == nullptr && this->startDate_ == nullptr && this->status_ == nullptr && this->trusteeStatus_ == nullptr && this->upload_ == nullptr
+        && this->wildDomainCount_ == nullptr; };
       // algorithm Field Functions 
       bool hasAlgorithm() const { return this->algorithm_ != nullptr;};
       void deleteAlgorithm() { this->algorithm_ = nullptr;};
@@ -282,6 +285,13 @@ namespace Models
       inline CertificateOrderList& setOrgName(string orgName) { DARABONBA_PTR_SET_VALUE(orgName_, orgName) };
 
 
+      // ownerUserId Field Functions 
+      bool hasOwnerUserId() const { return this->ownerUserId_ != nullptr;};
+      void deleteOwnerUserId() { this->ownerUserId_ = nullptr;};
+      inline int64_t getOwnerUserId() const { DARABONBA_PTR_GET_DEFAULT(ownerUserId_, 0L) };
+      inline CertificateOrderList& setOwnerUserId(int64_t ownerUserId) { DARABONBA_PTR_SET_VALUE(ownerUserId_, ownerUserId) };
+
+
       // partnerOrderId Field Functions 
       bool hasPartnerOrderId() const { return this->partnerOrderId_ != nullptr;};
       void deletePartnerOrderId() { this->partnerOrderId_ = nullptr;};
@@ -388,35 +398,35 @@ namespace Models
 
 
     protected:
-      // The algorithm. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+      // The algorithm. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
       shared_ptr<string> algorithm_ {};
-      // The Alibaba Cloud order ID. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+      // The Alibaba Cloud order ID. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
       shared_ptr<int64_t> aliyunOrderId_ {};
-      // The purchase time. Unit: milliseconds. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+      // The purchase time. Unit: milliseconds. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
       shared_ptr<int64_t> buyDate_ {};
-      // The certificate expiration time. Unit: milliseconds. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+      // The expiration time of the certificate. Unit: milliseconds. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
       shared_ptr<int64_t> certEndTime_ {};
-      // The certificate start time. Unit: milliseconds. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+      // The start time of the certificate. Unit: milliseconds. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
       shared_ptr<int64_t> certStartTime_ {};
-      // The certificate type. This parameter is returned when the input parameter OrderType is set to CPACK or BUY. Valid values:
+      // The certificate type. This parameter is returned when the OrderType request parameter is set to CPACK or BUY. Valid values:
       // - **DV**: DV certificate.
       // - **EV**: EV certificate.
       // - **OV**: OV certificate.
-      // - **FREE**: Personal test certificate (supported only on the China site).
+      // - **FREE**: Free certificate for personal testing (supported only on the Alibaba Cloud China site).
       shared_ptr<string> certType_ {};
-      // The certificate ID. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+      // The certificate ID. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
       shared_ptr<int64_t> certificateId_ {};
-      // The city. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+      // The city. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
       shared_ptr<string> city_ {};
-      // The primary domain name of the certificate. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+      // The primary domain name of the certificate. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
       shared_ptr<string> commonName_ {};
-      // The country code. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+      // The country code. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
       shared_ptr<string> country_ {};
-      // The domain name. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+      // The domain name. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
       shared_ptr<string> domain_ {};
-      // The total number of purchased domain names. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+      // The total number of purchased domain names. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
       shared_ptr<int64_t> domainCount_ {};
-      // The domain name type. This parameter is returned when the input parameter OrderType is set to CPACK or BUY. Valid values:
+      // The domain name type. This parameter is returned when the OrderType request parameter is set to CPACK or BUY. Valid values:
       // 
       // - **ONE**: Single domain name.
       // - **MULTIPLE**: Multiple domain names.
@@ -424,48 +434,50 @@ namespace Models
       // - **M_WILDCARD**: Multiple wildcard domain names.
       // - **MIX**: Mixed domain names.
       shared_ptr<string> domainType_ {};
-      // The certificate end time. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD. The date format is YYYY-MM-DD.
+      // The end time of the certificate. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD. The date format is YYYY-MM-DD.
       shared_ptr<string> endDate_ {};
-      // Indicates whether the certificate has expired. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+      // Indicates whether the certificate has expired. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
       shared_ptr<bool> expired_ {};
-      // The certificate fingerprint. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+      // The certificate fingerprint. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
       shared_ptr<string> fingerprint_ {};
       // The resource ID.
       shared_ptr<string> instanceId_ {};
-      // The certificate issuer. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+      // The certificate issuer. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
       shared_ptr<string> issuer_ {};
-      // The certificate name. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+      // The certificate name. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
       shared_ptr<string> name_ {};
-      // The order ID. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+      // The order ID. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
       shared_ptr<int64_t> orderId_ {};
-      // The organization name in the certificate. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+      // The organization name in the certificate. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
       shared_ptr<string> orgName_ {};
-      // The third-party CA order ID. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+      // The user ID of the owner.
+      shared_ptr<int64_t> ownerUserId_ {};
+      // The third-party CA order ID. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
       shared_ptr<string> partnerOrderId_ {};
-      // The order specification ID. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+      // The order specification ID. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
       shared_ptr<string> productCode_ {};
-      // The order specification name. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+      // The order specification name. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
       shared_ptr<string> productName_ {};
-      // The province or autonomous region. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+      // The province or autonomous region. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
       shared_ptr<string> province_ {};
-      // The resource group ID. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+      // The resource group ID. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
       shared_ptr<string> resourceGroupId_ {};
-      // The brand, such as WoSign, CFCA, DigiCert, and vTrus. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+      // The brand, such as WoSign, CFCA, DigiCert, and vTrus. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
       shared_ptr<string> rootBrand_ {};
-      // All domain names bound to the certificate. Multiple domain names are separated by commas (,). This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+      // All domain names bound to the certificate. Multiple domain names are separated by commas (,). This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
       shared_ptr<string> sans_ {};
-      // The certificate serial number. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+      // The certificate serial number. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
       shared_ptr<string> serialNo_ {};
-      // The SHA-2 value of the certificate. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+      // The SHA-2 value of the certificate. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
       shared_ptr<string> sha2_ {};
-      // The order type. This parameter is returned when the input parameter OrderType is set to CPACK or BUY. Valid values:
+      // The order type. This parameter is returned when the OrderType request parameter is set to CPACK or BUY. Valid values:
       // 
       // - **cpack**: Virtual resource order.
       // - **buy**: Sales order.
       shared_ptr<string> sourceType_ {};
-      // The certificate start time. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD. The date format is YYYY-MM-DD.
+      // The start time of the certificate. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD. The date format is YYYY-MM-DD.
       shared_ptr<string> startDate_ {};
-      // The order or certificate status. This parameter is returned when the input parameter OrderType is set to CPACK or BUY. Valid values:
+      // The order or certificate status. This parameter is returned when the OrderType request parameter is set to CPACK or BUY. Valid values:
       // 
       // - **PAYED**: Pending application.
       // - **CHECKING**: Under review.
@@ -476,14 +488,14 @@ namespace Models
       // - **NOTACTIVATED**: Not activated.
       // - **REVOKED**: Revoked.
       shared_ptr<string> status_ {};
-      // The hosting status. This parameter is returned when the input parameter OrderType is set to CPACK or BUY. Valid values:
+      // The hosting status. This parameter is returned when the OrderType request parameter is set to CPACK or BUY. Valid values:
       // 
       // - **unTrustee**: Not hosted.
       // - **trustee**: Hosted.
       shared_ptr<string> trusteeStatus_ {};
-      // Indicates whether the certificate is an uploaded certificate. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+      // Indicates whether the certificate is an uploaded certificate. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
       shared_ptr<bool> upload_ {};
-      // The number of purchased wildcard domain names. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+      // The number of purchased wildcard domain names. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
       shared_ptr<int64_t> wildDomainCount_ {};
     };
 
@@ -529,13 +541,13 @@ namespace Models
   protected:
     // The list of certificates and orders.
     shared_ptr<vector<ListUserCertificateOrderResponseBody::CertificateOrderList>> certificateOrderList_ {};
-    // The number of entries returned per page.
+    // The number of entries per page.
     shared_ptr<int64_t> currentPage_ {};
-    // The request ID. This ID is generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The number of entries returned per page.
+    // The number of entries per page.
     shared_ptr<int64_t> showSize_ {};
-    // The total number of queried entries.
+    // The total number of entries.
     shared_ptr<int64_t> totalCount_ {};
   };
 

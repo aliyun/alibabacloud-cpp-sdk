@@ -192,6 +192,12 @@
 #include <alibabacloud/models/ListTrusteeOrderRequest.hpp>
 #include <alibabacloud/models/ListTrusteeOrderResponseBody.hpp>
 #include <alibabacloud/models/ListTrusteeOrderResponse.hpp>
+#include <alibabacloud/models/ListUploadInstanceCertificatesRequest.hpp>
+#include <alibabacloud/models/ListUploadInstanceCertificatesResponseBody.hpp>
+#include <alibabacloud/models/ListUploadInstanceCertificatesResponse.hpp>
+#include <alibabacloud/models/ListUploadInstancesRequest.hpp>
+#include <alibabacloud/models/ListUploadInstancesResponseBody.hpp>
+#include <alibabacloud/models/ListUploadInstancesResponse.hpp>
 #include <alibabacloud/models/ListUserCertificateOrderRequest.hpp>
 #include <alibabacloud/models/ListUserCertificateOrderResponseBody.hpp>
 #include <alibabacloud/models/ListUserCertificateOrderResponse.hpp>
@@ -247,6 +253,9 @@
 #include <alibabacloud/models/UpdateInstanceRequest.hpp>
 #include <alibabacloud/models/UpdateInstanceResponseBody.hpp>
 #include <alibabacloud/models/UpdateInstanceResponse.hpp>
+#include <alibabacloud/models/UpdateUploadInstanceTrusteeRequest.hpp>
+#include <alibabacloud/models/UpdateUploadInstanceTrusteeResponseBody.hpp>
+#include <alibabacloud/models/UpdateUploadInstanceTrusteeResponse.hpp>
 #include <alibabacloud/models/UpdateWorkerResourceStatusRequest.hpp>
 #include <alibabacloud/models/UpdateWorkerResourceStatusResponseBody.hpp>
 #include <alibabacloud/models/UpdateWorkerResourceStatusResponse.hpp>

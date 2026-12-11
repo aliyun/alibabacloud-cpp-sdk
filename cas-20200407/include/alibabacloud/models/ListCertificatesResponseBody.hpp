@@ -57,6 +57,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(KeySize, keySize_);
         DARABONBA_PTR_TO_JSON(NotAfter, notAfter_);
         DARABONBA_PTR_TO_JSON(NotBefore, notBefore_);
+        DARABONBA_PTR_TO_JSON(OwnerUserId, ownerUserId_);
         DARABONBA_PTR_TO_JSON(Serial, serial_);
         DARABONBA_PTR_TO_JSON(SubjectAlternativeNames, subjectAlternativeNames_);
         DARABONBA_PTR_TO_JSON(UsingProductList, usingProductList_);
@@ -78,6 +79,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(KeySize, keySize_);
         DARABONBA_PTR_FROM_JSON(NotAfter, notAfter_);
         DARABONBA_PTR_FROM_JSON(NotBefore, notBefore_);
+        DARABONBA_PTR_FROM_JSON(OwnerUserId, ownerUserId_);
         DARABONBA_PTR_FROM_JSON(Serial, serial_);
         DARABONBA_PTR_FROM_JSON(SubjectAlternativeNames, subjectAlternativeNames_);
         DARABONBA_PTR_FROM_JSON(UsingProductList, usingProductList_);
@@ -97,7 +99,7 @@ namespace Models
         && this->certIdentifier_ == nullptr && this->certificateId_ == nullptr && this->certificateName_ == nullptr && this->certificateSource_ == nullptr && this->certificateStatus_ == nullptr
         && this->commonName_ == nullptr && this->deploymentDesc_ == nullptr && this->domain_ == nullptr && this->existPrivateKey_ == nullptr && this->fingerPrint_ == nullptr
         && this->instanceId_ == nullptr && this->issuer_ == nullptr && this->keySize_ == nullptr && this->notAfter_ == nullptr && this->notBefore_ == nullptr
-        && this->serial_ == nullptr && this->subjectAlternativeNames_ == nullptr && this->usingProductList_ == nullptr; };
+        && this->ownerUserId_ == nullptr && this->serial_ == nullptr && this->subjectAlternativeNames_ == nullptr && this->usingProductList_ == nullptr; };
       // algorithm Field Functions 
       bool hasAlgorithm() const { return this->algorithm_ != nullptr;};
       void deleteAlgorithm() { this->algorithm_ = nullptr;};
@@ -210,6 +212,13 @@ namespace Models
       inline CertificateList& setNotBefore(int64_t notBefore) { DARABONBA_PTR_SET_VALUE(notBefore_, notBefore) };
 
 
+      // ownerUserId Field Functions 
+      bool hasOwnerUserId() const { return this->ownerUserId_ != nullptr;};
+      void deleteOwnerUserId() { this->ownerUserId_ = nullptr;};
+      inline int64_t getOwnerUserId() const { DARABONBA_PTR_GET_DEFAULT(ownerUserId_, 0L) };
+      inline CertificateList& setOwnerUserId(int64_t ownerUserId) { DARABONBA_PTR_SET_VALUE(ownerUserId_, ownerUserId) };
+
+
       // serial Field Functions 
       bool hasSerial() const { return this->serial_ != nullptr;};
       void deleteSerial() { this->serial_ = nullptr;};
@@ -238,67 +247,69 @@ namespace Models
     protected:
       // The encryption algorithm type of the certificate. Valid values:
       // 
-      // - **RSA**: RSA algorithm.
-      // - **ECC**: ECC algorithm.
-      // - **SM2**: SM2 (Chinese national cryptographic) algorithm.
+      // - **RSA**: The RSA algorithm.
+      // - **ECC**: The ECC algorithm.
+      // - **SM2**: The SM2 algorithm.
       shared_ptr<string> algorithm_ {};
-      // The global certificate ID, in the format of certificate ID + "-" + site region ID. This ID is commonly used across Alibaba Cloud services.
-      // - For the China site, the value is certificate ID + "-cn-hangzhou".
-      // - For the China site, the value is certificate ID + "-ap-southeast-1".
+      // The global certificate ID. The format is Certificate ID + "-" + site region ID. It is commonly used in various Alibaba Cloud services.
+      // - For the China site, the format is Certificate ID + "-cn-hangzhou".
+      // - For the International site, the format is Certificate ID + "-ap-southeast-1".
       // 
-      // For example, if the certificate ID is 123, the CertIdentifier on the China site is "123-cn-hangzhou", and the CertIdentifier on the China site is "123-ap-southeast-1".
+      // For example, if the certificate ID is 123, the CertIdentifier for the China site is "123-cn-hangzhou", and the CertIdentifier for the International site is "123-ap-southeast-1".
       shared_ptr<string> certIdentifier_ {};
-      // The certificate ID.
+      // The ID of the certificate.
       shared_ptr<string> certificateId_ {};
-      // The certificate name.
+      // The name of the certificate.
       shared_ptr<string> certificateName_ {};
       // The source of the certificate. Valid values:
-      // - BUY: a formal certificate.
-      // - TEST: a test certificate.
-      // - UPLOAD: an uploaded certificate.
+      // - BUY: Purchased certificate.
+      // - TEST: Test certificate.
+      // - UPLOAD: Uploaded certificate.
       shared_ptr<string> certificateSource_ {};
       // The status of the certificate. Valid values:
       // - **issued**: Issued.
       // - **revoked**: Revoked.
-      // - **willExpire**: About to expire.
+      // - **willExpire**: Expiring soon.
       // - **expired**: Expired.
       shared_ptr<string> certificateStatus_ {};
       // The common name of the certificate.
       shared_ptr<string> commonName_ {};
       // The deployment information in JSON format:
       // 
-      // --Scope: valid values are all/server. If the certificate has a private key, the value is all. If the certificate does not have a private key, the value is server.
+      // --Scope: Valid values: all and server. If the certificate has a private key, the value is all. If the certificate does not have a private key, the value is server.
       // 
-      // --ServerName: the name of the server associated with the certificate instance.
+      // --ServerName: The name of the server associated with the certificate instance.
       // 
-      // --ResourceInstanceId: the resource identifier of the server associated with the certificate instance.
+      // --ResourceInstanceId: The resource ID of the server associated with the certificate instance.
       shared_ptr<string> deploymentDesc_ {};
-      // The domain names bound to the certificate. Multiple domain names are separated by commas (,).
+      // The domain names bound to the certificate. Multiple domain names are separated by commas.
       shared_ptr<string> domain_ {};
-      // Indicates whether the certificate has a private key. Valid values:
+      // Specifies whether the certificate has a private key. Valid values:
       // 
-      // - **true**
-      // - **false**
+      // - **true**: Yes.
+      // - **false**: No.
       shared_ptr<bool> existPrivateKey_ {};
-      // The fingerprint of the public key.
+      // The public key fingerprint.
       shared_ptr<string> fingerPrint_ {};
-      // The certificate instance ID.
+      // The instance ID of the certificate.
       shared_ptr<string> instanceId_ {};
       // The certificate issuer.
       shared_ptr<string> issuer_ {};
-      // The key algorithm length.
-      // - The RSA algorithm length is typically 2048, 3072, or 4096.
-      // - The ECC and SM2 algorithm length is typically 256.
+      // The key size of the algorithm.
+      // - For the RSA algorithm, the key size is typically 2048, 3072, or 4096.
+      // - For the ECC and SM2 algorithms, the key size is typically 256.
       shared_ptr<int32_t> keySize_ {};
       // The end time of the certificate validity period.
       shared_ptr<int64_t> notAfter_ {};
       // The start time of the certificate validity period.
       shared_ptr<int64_t> notBefore_ {};
-      // The certificate serial number.
+      // The ID of the account that shared the resource. This parameter is returned only for shared resources, not for owned resources.
+      shared_ptr<int64_t> ownerUserId_ {};
+      // The certificate sequence number.
       shared_ptr<string> serial_ {};
-      // The list of subject alternative names (SANs) of the certificate, returned as an array. This corresponds to the `Subject Alternative Name` field of the certificate.
+      // The list of subject alternative names of the certificate, returned in array format. This corresponds to the Subject Alternative Name field of the certificate.
       shared_ptr<vector<string>> subjectAlternativeNames_ {};
-      // The list of Alibaba Cloud services to which the certificate is currently deployed.
+      // The list of cloud services to which the certificate is currently deployed.
       shared_ptr<vector<string>> usingProductList_ {};
     };
 
@@ -346,11 +357,11 @@ namespace Models
     shared_ptr<vector<ListCertificatesResponseBody::CertificateList>> certificateList_ {};
     // The current page number. Default value: 1.
     shared_ptr<int32_t> currentPage_ {};
-    // The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
+    // The request ID. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
     // The number of entries per page.
     shared_ptr<int32_t> showSize_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int64_t> totalCount_ {};
   };
 

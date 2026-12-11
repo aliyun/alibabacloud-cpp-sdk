@@ -37,6 +37,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(NotBefore, notBefore_);
       DARABONBA_PTR_TO_JSON(OrderId, orderId_);
       DARABONBA_PTR_TO_JSON(OrgName, orgName_);
+      DARABONBA_PTR_TO_JSON(OwnerUserId, ownerUserId_);
       DARABONBA_PTR_TO_JSON(Province, province_);
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
       DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
@@ -72,6 +73,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(NotBefore, notBefore_);
       DARABONBA_PTR_FROM_JSON(OrderId, orderId_);
       DARABONBA_PTR_FROM_JSON(OrgName, orgName_);
+      DARABONBA_PTR_FROM_JSON(OwnerUserId, ownerUserId_);
       DARABONBA_PTR_FROM_JSON(Province, province_);
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
       DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
@@ -203,15 +205,15 @@ namespace Models
 
 
     protected:
-      // The common name in the certificate chain.
+      // The common name of the certificate chain.
       shared_ptr<string> commonName_ {};
       // The common name of the issuer.
       shared_ptr<string> issuerCommonName_ {};
-      // The end time of the certificate chain validity period.
+      // The end time of the validity period for the corresponding certificate chain.
       shared_ptr<int64_t> notAfter_ {};
-      // The start time of the certificate chain validity period.
+      // The start time of the validity period for the corresponding certificate chain.
       shared_ptr<int64_t> notBefore_ {};
-      // The remaining days of the certificate chain validity period.
+      // The remaining validity period of the certificate chain.
       shared_ptr<int32_t> remainDay_ {};
     };
 
@@ -220,9 +222,9 @@ namespace Models
         && this->city_ == nullptr && this->common_ == nullptr && this->country_ == nullptr && this->encryptCert_ == nullptr && this->encryptPrivateKey_ == nullptr
         && this->endDate_ == nullptr && this->expired_ == nullptr && this->fingerprint_ == nullptr && this->id_ == nullptr && this->instanceId_ == nullptr
         && this->issuer_ == nullptr && this->key_ == nullptr && this->name_ == nullptr && this->notAfter_ == nullptr && this->notBefore_ == nullptr
-        && this->orderId_ == nullptr && this->orgName_ == nullptr && this->province_ == nullptr && this->requestId_ == nullptr && this->resourceGroupId_ == nullptr
-        && this->sans_ == nullptr && this->serialNo_ == nullptr && this->sha2_ == nullptr && this->signCert_ == nullptr && this->signPrivateKey_ == nullptr
-        && this->startDate_ == nullptr && this->tags_ == nullptr; };
+        && this->orderId_ == nullptr && this->orgName_ == nullptr && this->ownerUserId_ == nullptr && this->province_ == nullptr && this->requestId_ == nullptr
+        && this->resourceGroupId_ == nullptr && this->sans_ == nullptr && this->serialNo_ == nullptr && this->sha2_ == nullptr && this->signCert_ == nullptr
+        && this->signPrivateKey_ == nullptr && this->startDate_ == nullptr && this->tags_ == nullptr; };
     // algorithm Field Functions 
     bool hasAlgorithm() const { return this->algorithm_ != nullptr;};
     void deleteAlgorithm() { this->algorithm_ = nullptr;};
@@ -386,6 +388,13 @@ namespace Models
     inline GetUserCertificateDetailResponseBody& setOrgName(string orgName) { DARABONBA_PTR_SET_VALUE(orgName_, orgName) };
 
 
+    // ownerUserId Field Functions 
+    bool hasOwnerUserId() const { return this->ownerUserId_ != nullptr;};
+    void deleteOwnerUserId() { this->ownerUserId_ = nullptr;};
+    inline int64_t getOwnerUserId() const { DARABONBA_PTR_GET_DEFAULT(ownerUserId_, 0L) };
+    inline GetUserCertificateDetailResponseBody& setOwnerUserId(int64_t ownerUserId) { DARABONBA_PTR_SET_VALUE(ownerUserId_, ownerUserId) };
+
+
     // province Field Functions 
     bool hasProvince() const { return this->province_ != nullptr;};
     void deleteProvince() { this->province_ = nullptr;};
@@ -461,31 +470,31 @@ namespace Models
   protected:
     // The algorithm.
     shared_ptr<string> algorithm_ {};
-    // Indicates whether the certificate was purchased from Alibaba Cloud. Valid values:
+    // Indicates whether the certificate was purchased on Alibaba Cloud. Valid values:
     // 
     // - **true**: Yes.
     // 
     // - **false**: No.
     shared_ptr<bool> buyInAliyun_ {};
-    // The certificate content that uses a non-Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+    // The certificate content for non-SM algorithms. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
     shared_ptr<string> cert_ {};
     // The certificate chain information.
     shared_ptr<vector<GetUserCertificateDetailResponseBody::CertChain>> certChain_ {};
-    // The certificate ID appended with "-cn-hangzhou". For example, if the certificate ID is 123, the CertIdentifier is "123-cn-hangzhou".
+    // The certificate identifier, which is in the format of certificate ID + "-cn-hangzhou". For example, if the certificate ID is 123, the certificate identifier is 123-cn-hangzhou.
     shared_ptr<string> certIdentifier_ {};
     // The SHA-2 algorithm value of the certificate.
     shared_ptr<string> certSha2_ {};
-    // The city where the company or organization of the certificate purchaser is located.
+    // The city where the company or organization to which the user who purchased the certificate belongs is located.
     shared_ptr<string> city_ {};
     // The primary domain name bound to the certificate.
     shared_ptr<string> common_ {};
-    // The country where the company or organization of the certificate purchaser is located.
+    // The country where the company or organization to which the user who purchased the certificate belongs is located.
     shared_ptr<string> country_ {};
-    // The encryption certificate content in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+    // The content of the encryption certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
     shared_ptr<string> encryptCert_ {};
-    // The private key of the encryption certificate in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+    // The private key content of the encryption certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
     shared_ptr<string> encryptPrivateKey_ {};
-    // The certificate expiration date in the format of YYYY-MM-DD.
+    // The expiration date of the certificate. Format: YYYY-MM-DD.
     shared_ptr<string> endDate_ {};
     // Indicates whether the certificate has expired. Valid values:
     // - **true**: The certificate has expired.
@@ -499,7 +508,7 @@ namespace Models
     shared_ptr<string> instanceId_ {};
     // The certification authority.
     shared_ptr<string> issuer_ {};
-    // The private key that uses a non-Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+    // The private key for non-SM algorithms. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
     shared_ptr<string> key_ {};
     // The certificate name.
     shared_ptr<string> name_ {};
@@ -509,11 +518,13 @@ namespace Models
     shared_ptr<int64_t> notBefore_ {};
     // The ID of the certificate application order.
     shared_ptr<int64_t> orderId_ {};
-    // The name of the company or organization to which the certificate purchaser belongs.
+    // The name of the company or organization to which the user who purchased the certificate belongs.
     shared_ptr<string> orgName_ {};
-    // The province where the company or organization of the certificate purchaser is located.
+    // The ID of the account that shared the resource. This field is returned only for shared resources, not for owned resources.
+    shared_ptr<int64_t> ownerUserId_ {};
+    // The province where the company or organization to which the user who purchased the certificate belongs is located.
     shared_ptr<string> province_ {};
-    // The request ID. Alibaba Cloud generates a unique identifier for each request, which can be used to troubleshoot issues.
+    // The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
     shared_ptr<string> requestId_ {};
     // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
@@ -523,11 +534,11 @@ namespace Models
     shared_ptr<string> serialNo_ {};
     // The SHA-2 value of the certificate.
     shared_ptr<string> sha2_ {};
-    // The signing certificate content in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+    // The content of the signing certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
     shared_ptr<string> signCert_ {};
-    // The private key of the signing certificate in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+    // The private key content of the signing certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
     shared_ptr<string> signPrivateKey_ {};
-    // The certificate issuance date in the format of YYYY-MM-DD.
+    // The issuance date of the certificate. Format: YYYY-MM-DD.
     shared_ptr<string> startDate_ {};
     // The tag list.
     shared_ptr<vector<GetUserCertificateDetailResponseBody::Tags>> tags_ {};
