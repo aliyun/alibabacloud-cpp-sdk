@@ -111,12 +111,12 @@ namespace Models
       shared_ptr<string> fileName_ {};
       // The file URL.
       shared_ptr<string> fileUrl_ {};
-      // The OSS file push status. Valid values:
+      // The push status of the OSS file. Valid values:
       // - 1: Pending.
       // - 2: Processing.
       // - 3: Completed.
       shared_ptr<string> status_ {};
-      // The type. Valid values: Customer Acquisition, Channel Expansion.
+      // The type, such as customer acquisition or channel expansion.
       shared_ptr<string> type_ {};
     };
 
@@ -173,11 +173,11 @@ namespace Models
     shared_ptr<vector<GetBillDetailFileListResponseBody::Data>> data_ {};
     // The message.
     shared_ptr<string> message_ {};
-    // Same as Message.
+    // The message. This parameter is the same as the Message parameter.
     shared_ptr<string> msg_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

@@ -311,7 +311,13 @@ CustomerNoteListDetailResponse Client::customerNoteListDetail(const CustomerNote
 }
 
 /**
- * @summary Queries the bill export file of a China partner for a specific billing cycle. The system pushes the file to the OSS bucket specified by the partner.
+ * @summary Queries the bill export file for a specific billing cycle of a domestic partner and pushes the file to the OSS bucket specified by the partner.
+ *
+ * @description 1. You must call this operation by using an Alibaba Cloud account (Alibaba Cloud UID).
+ * 2. The caller must be a valid ecosystem distribution partner.
+ * 3. If you call this operation multiple times for the same billing cycle within the minimum interval (8 hours by default), the system returns the previously generated file and does not export it again.
+ * 4. If a generated file is matched for a historical billing cycle (3 months by default), the system reuses the file and does not export it again.
+ * 5. Billing cycle range: Only billing cycles within a specific number of recent months (12 months by default) are supported.
  *
  * @param request GetBillDetailFileListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -366,7 +372,13 @@ GetBillDetailFileListResponse Client::getBillDetailFileListWithOptions(const Get
 }
 
 /**
- * @summary Queries the bill export file of a China partner for a specific billing cycle. The system pushes the file to the OSS bucket specified by the partner.
+ * @summary Queries the bill export file for a specific billing cycle of a domestic partner and pushes the file to the OSS bucket specified by the partner.
+ *
+ * @description 1. You must call this operation by using an Alibaba Cloud account (Alibaba Cloud UID).
+ * 2. The caller must be a valid ecosystem distribution partner.
+ * 3. If you call this operation multiple times for the same billing cycle within the minimum interval (8 hours by default), the system returns the previously generated file and does not export it again.
+ * 4. If a generated file is matched for a historical billing cycle (3 months by default), the system reuses the file and does not export it again.
+ * 5. Billing cycle range: Only billing cycles within a specific number of recent months (12 months by default) are supported.
  *
  * @param request GetBillDetailFileListRequest
  * @return GetBillDetailFileListResponse
@@ -840,6 +852,124 @@ GetSubPartnerOrderListResponse Client::getSubPartnerOrderListWithOptions(const G
 GetSubPartnerOrderListResponse Client::getSubPartnerOrderList(const GetSubPartnerOrderListRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getSubPartnerOrderListWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the details of a visit.
+ *
+ * @param request VisitDetailRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return VisitDetailResponse
+ */
+VisitDetailResponse Client::visitDetailWithOptions(const VisitDetailRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasVisitId()) {
+    body["VisitId"] = request.getVisitId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "VisitDetail"},
+    {"version" , "2025-02-27"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<VisitDetailResponse>();
+}
+
+/**
+ * @summary Queries the details of a visit.
+ *
+ * @param request VisitDetailRequest
+ * @return VisitDetailResponse
+ */
+VisitDetailResponse Client::visitDetail(const VisitDetailRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return visitDetailWithOptions(request, runtime);
+}
+
+/**
+ * @summary Performs a paged query on the visit list with paging support.
+ *
+ * @param request VisitListRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return VisitListResponse
+ */
+VisitListResponse Client::visitListWithOptions(const VisitListRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCreatorName()) {
+    query["CreatorName"] = request.getCreatorName();
+  }
+
+  json body = {};
+  if (!!request.hasCustomerName()) {
+    body["CustomerName"] = request.getCustomerName();
+  }
+
+  if (!!request.hasCustomerUid()) {
+    body["CustomerUid"] = request.getCustomerUid();
+  }
+
+  if (!!request.hasPageNum()) {
+    body["PageNum"] = request.getPageNum();
+  }
+
+  if (!!request.hasPageSize()) {
+    body["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasStatus()) {
+    body["Status"] = request.getStatus();
+  }
+
+  if (!!request.hasVisitBeginDate()) {
+    body["VisitBeginDate"] = request.getVisitBeginDate();
+  }
+
+  if (!!request.hasVisitEndDate()) {
+    body["VisitEndDate"] = request.getVisitEndDate();
+  }
+
+  if (!!request.hasVisitId()) {
+    body["VisitId"] = request.getVisitId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "VisitList"},
+    {"version" , "2025-02-27"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<VisitListResponse>();
+}
+
+/**
+ * @summary Performs a paged query on the visit list with paging support.
+ *
+ * @param request VisitListRequest
+ * @return VisitListResponse
+ */
+VisitListResponse Client::visitList(const VisitListRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return visitListWithOptions(request, runtime);
 }
 } // namespace AlibabaCloud
 } // namespace Agency20250227

@@ -89,7 +89,13 @@ namespace Agency20250227
       Models::CustomerNoteListDetailResponse customerNoteListDetail(const Models::CustomerNoteListDetailRequest &request);
 
       /**
-       * @summary Queries the bill export file of a China partner for a specific billing cycle. The system pushes the file to the OSS bucket specified by the partner.
+       * @summary Queries the bill export file for a specific billing cycle of a domestic partner and pushes the file to the OSS bucket specified by the partner.
+       *
+       * @description 1. You must call this operation by using an Alibaba Cloud account (Alibaba Cloud UID).
+       * 2. The caller must be a valid ecosystem distribution partner.
+       * 3. If you call this operation multiple times for the same billing cycle within the minimum interval (8 hours by default), the system returns the previously generated file and does not export it again.
+       * 4. If a generated file is matched for a historical billing cycle (3 months by default), the system reuses the file and does not export it again.
+       * 5. Billing cycle range: Only billing cycles within a specific number of recent months (12 months by default) are supported.
        *
        * @param request GetBillDetailFileListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -98,7 +104,13 @@ namespace Agency20250227
       Models::GetBillDetailFileListResponse getBillDetailFileListWithOptions(const Models::GetBillDetailFileListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the bill export file of a China partner for a specific billing cycle. The system pushes the file to the OSS bucket specified by the partner.
+       * @summary Queries the bill export file for a specific billing cycle of a domestic partner and pushes the file to the OSS bucket specified by the partner.
+       *
+       * @description 1. You must call this operation by using an Alibaba Cloud account (Alibaba Cloud UID).
+       * 2. The caller must be a valid ecosystem distribution partner.
+       * 3. If you call this operation multiple times for the same billing cycle within the minimum interval (8 hours by default), the system returns the previously generated file and does not export it again.
+       * 4. If a generated file is matched for a historical billing cycle (3 months by default), the system reuses the file and does not export it again.
+       * 5. Billing cycle range: Only billing cycles within a specific number of recent months (12 months by default) are supported.
        *
        * @param request GetBillDetailFileListRequest
        * @return GetBillDetailFileListResponse
@@ -212,6 +224,40 @@ namespace Agency20250227
        * @return GetSubPartnerOrderListResponse
        */
       Models::GetSubPartnerOrderListResponse getSubPartnerOrderList(const Models::GetSubPartnerOrderListRequest &request);
+
+      /**
+       * @summary Queries the details of a visit.
+       *
+       * @param request VisitDetailRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return VisitDetailResponse
+       */
+      Models::VisitDetailResponse visitDetailWithOptions(const Models::VisitDetailRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the details of a visit.
+       *
+       * @param request VisitDetailRequest
+       * @return VisitDetailResponse
+       */
+      Models::VisitDetailResponse visitDetail(const Models::VisitDetailRequest &request);
+
+      /**
+       * @summary Performs a paged query on the visit list with paging support.
+       *
+       * @param request VisitListRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return VisitListResponse
+       */
+      Models::VisitListResponse visitListWithOptions(const Models::VisitListRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs a paged query on the visit list with paging support.
+       *
+       * @param request VisitListRequest
+       * @return VisitListResponse
+       */
+      Models::VisitListResponse visitList(const Models::VisitListRequest &request);
   };
 } // namespace AlibabaCloud
 } // namespace Agency20250227

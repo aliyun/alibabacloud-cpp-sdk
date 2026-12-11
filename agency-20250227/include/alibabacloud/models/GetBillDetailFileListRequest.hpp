@@ -102,11 +102,11 @@ namespace Models
     shared_ptr<string> ossAccessKeyId_ {};
     // The AccessKey secret used to upload files to OSS.
     shared_ptr<string> ossAccessKeySecret_ {};
-    // The OSS bucket.
+    // The name of the OSS bucket.
     shared_ptr<string> ossBucketName_ {};
     // The endpoint of the region where the OSS bucket for file sharing is located.
     shared_ptr<string> ossEndpoint_ {};
-    // The region where the OSS bucket is located.
+    // The region to which the current OSS bucket belongs.
     shared_ptr<string> ossRegion_ {};
     // The STS token used to upload files to OSS.
     shared_ptr<string> ossSecurityToken_ {};

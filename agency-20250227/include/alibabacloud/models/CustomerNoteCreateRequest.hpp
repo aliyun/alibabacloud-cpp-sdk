@@ -86,15 +86,15 @@ namespace Models
   protected:
     // The contact information.
     shared_ptr<string> contactInformation_ {};
-    // The contact name.
+    // The name of the contact.
     shared_ptr<string> contactName_ {};
     // The customer name.
     shared_ptr<string> customerName_ {};
     // The customer UID.
     shared_ptr<string> customerUid_ {};
-    // The note content.
+    // The content of the note.
     shared_ptr<string> noteContent_ {};
-    // The contact time (timestamp, in milliseconds).
+    // The contact time. The value is a timestamp in milliseconds.
     shared_ptr<int64_t> touchDate_ {};
   };
 

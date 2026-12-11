@@ -37,5 +37,11 @@
 #include <alibabacloud/models/GetSubPartnerOrderListShrinkRequest.hpp>
 #include <alibabacloud/models/GetSubPartnerOrderListResponseBody.hpp>
 #include <alibabacloud/models/GetSubPartnerOrderListResponse.hpp>
+#include <alibabacloud/models/VisitDetailRequest.hpp>
+#include <alibabacloud/models/VisitDetailResponseBody.hpp>
+#include <alibabacloud/models/VisitDetailResponse.hpp>
+#include <alibabacloud/models/VisitListRequest.hpp>
+#include <alibabacloud/models/VisitListResponseBody.hpp>
+#include <alibabacloud/models/VisitListResponse.hpp>
 
 #endif

@@ -94,17 +94,17 @@ namespace Models
 
 
   protected:
-    // The access denied details returned by the POP API when RAM permissions are missing.
+    // The details about the access denial returned by the POP API when the RAM user does not have the required permissions.
     shared_ptr<string> accessDeniedDetail_ {};
     // The status code.
     shared_ptr<string> code_ {};
-    // The returned data.
+    // The ID of the created note.
     shared_ptr<int64_t> data_ {};
     // The HTTP status code returned by the POP API.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The message returned for the request.
     shared_ptr<string> message_ {};
-    // Same as Message.
+    // The message. Same as Message.
     shared_ptr<string> msg_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
