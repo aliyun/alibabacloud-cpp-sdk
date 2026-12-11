@@ -44,6 +44,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ImageSize, imageSize_);
         DARABONBA_PTR_TO_JSON(ImageUpdate, imageUpdate_);
         DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
+        DARABONBA_PTR_TO_JSON(InstanceName, instanceName_);
         DARABONBA_PTR_TO_JSON(RegionId, regionId_);
         DARABONBA_PTR_TO_JSON(RegistryType, registryType_);
         DARABONBA_PTR_TO_JSON(RepoId, repoId_);
@@ -69,6 +70,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(ImageSize, imageSize_);
         DARABONBA_PTR_FROM_JSON(ImageUpdate, imageUpdate_);
         DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
+        DARABONBA_PTR_FROM_JSON(InstanceName, instanceName_);
         DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
         DARABONBA_PTR_FROM_JSON(RegistryType, registryType_);
         DARABONBA_PTR_FROM_JSON(RepoId, repoId_);
@@ -97,10 +99,10 @@ namespace Models
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->alarmCount_ == nullptr
         && this->alarmStatus_ == nullptr && this->digest_ == nullptr && this->endpoints_ == nullptr && this->imageCreate_ == nullptr && this->imageId_ == nullptr
-        && this->imageSize_ == nullptr && this->imageUpdate_ == nullptr && this->instanceId_ == nullptr && this->regionId_ == nullptr && this->registryType_ == nullptr
-        && this->repoId_ == nullptr && this->repoName_ == nullptr && this->repoNamespace_ == nullptr && this->repoType_ == nullptr && this->riskStatus_ == nullptr
-        && this->sourceBizTag_ == nullptr && this->status_ == nullptr && this->tag_ == nullptr && this->tagImmutable_ == nullptr && this->uuid_ == nullptr
-        && this->vulCount_ == nullptr && this->vulStatus_ == nullptr; };
+        && this->imageSize_ == nullptr && this->imageUpdate_ == nullptr && this->instanceId_ == nullptr && this->instanceName_ == nullptr && this->regionId_ == nullptr
+        && this->registryType_ == nullptr && this->repoId_ == nullptr && this->repoName_ == nullptr && this->repoNamespace_ == nullptr && this->repoType_ == nullptr
+        && this->riskStatus_ == nullptr && this->sourceBizTag_ == nullptr && this->status_ == nullptr && this->tag_ == nullptr && this->tagImmutable_ == nullptr
+        && this->uuid_ == nullptr && this->vulCount_ == nullptr && this->vulStatus_ == nullptr; };
       // alarmCount Field Functions 
       bool hasAlarmCount() const { return this->alarmCount_ != nullptr;};
       void deleteAlarmCount() { this->alarmCount_ = nullptr;};
@@ -162,6 +164,13 @@ namespace Models
       void deleteInstanceId() { this->instanceId_ = nullptr;};
       inline string getInstanceId() const { DARABONBA_PTR_GET_DEFAULT(instanceId_, "") };
       inline ImageInfos& setInstanceId(string instanceId) { DARABONBA_PTR_SET_VALUE(instanceId_, instanceId) };
+
+
+      // instanceName Field Functions 
+      bool hasInstanceName() const { return this->instanceName_ != nullptr;};
+      void deleteInstanceName() { this->instanceName_ = nullptr;};
+      inline string getInstanceName() const { DARABONBA_PTR_GET_DEFAULT(instanceName_, "") };
+      inline ImageInfos& setInstanceName(string instanceName) { DARABONBA_PTR_SET_VALUE(instanceName_, instanceName) };
 
 
       // regionId Field Functions 
@@ -263,7 +272,7 @@ namespace Models
 
 
     protected:
-      // The number of alerts detected in the current container group, application, namespace, or cluster.
+      // The number of alerts detected in the current pod, application, namespace, or cluster.
       shared_ptr<int32_t> alarmCount_ {};
       // Indicates whether the asset has security alerts. Valid values:
       // - **YES**: The asset has security alerts.
@@ -279,10 +288,12 @@ namespace Models
       shared_ptr<string> imageId_ {};
       // The size of the image.
       shared_ptr<int64_t> imageSize_ {};
-      // The time when the image was last updated. The value is a UNIX timestamp. Unit: milliseconds.
+      // The time when the image was updated. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> imageUpdate_ {};
       // The ID of the image instance.
       shared_ptr<string> instanceId_ {};
+      // The name of the Alibaba Cloud Container Registry (ACR) instance to which the image belongs. If the image is not associated with an ACR instance or the name cannot be obtained, this field may be empty or not returned.
+      shared_ptr<string> instanceName_ {};
       // The region ID of the image instance.
       shared_ptr<string> regionId_ {};
       // The registry type.
@@ -293,7 +304,7 @@ namespace Models
       shared_ptr<string> repoName_ {};
       // The namespace of the image repository.
       shared_ptr<string> repoNamespace_ {};
-      // The repository type. Valid values:
+      // The type of the repository. Valid values:
       // 
       // - `PUBLIC`: public
       // 
@@ -304,17 +315,17 @@ namespace Models
       // - **YES**: The image has security risks.
       // - **NO**: The image does not have security risks.
       shared_ptr<string> riskStatus_ {};
-      // The business purpose tag of the image.
+      // The image business purpose tag.
       shared_ptr<string> sourceBizTag_ {};
-      // The image status.
+      // The status of the image.
       shared_ptr<string> status_ {};
-      // The image tag.
+      // The tag of the image.
       shared_ptr<string> tag_ {};
       // The tag immutability.
       shared_ptr<int32_t> tagImmutable_ {};
       // The UUID of the server.
       shared_ptr<string> uuid_ {};
-      // The total number of vulnerabilities on your assets.
+      // The total number of vulnerabilities in your assets.
       shared_ptr<int32_t> vulCount_ {};
       // Indicates whether the instance has vulnerabilities. Valid values:
       // - **YES**: The instance has vulnerabilities.
@@ -343,7 +354,7 @@ namespace Models
   protected:
     // The collection of image information.
     shared_ptr<vector<DescribeImageInfoListResponseBody::ImageInfos>> imageInfos_ {};
-    // The ID of the request. The ID is a unique identifier that Alibaba Cloud generates for the request and can be used to troubleshoot issues.
+    // The ID of the request. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 
