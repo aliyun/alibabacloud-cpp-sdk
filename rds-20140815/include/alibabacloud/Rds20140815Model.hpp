@@ -332,6 +332,9 @@
 #include <alibabacloud/models/DescribeAuditLogSchemaRequest.hpp>
 #include <alibabacloud/models/DescribeAuditLogSchemaResponseBody.hpp>
 #include <alibabacloud/models/DescribeAuditLogSchemaResponse.hpp>
+#include <alibabacloud/models/DescribeAuditStoragePriceRequest.hpp>
+#include <alibabacloud/models/DescribeAuditStoragePriceResponseBody.hpp>
+#include <alibabacloud/models/DescribeAuditStoragePriceResponse.hpp>
 #include <alibabacloud/models/DescribeAuditStorageUsageRequest.hpp>
 #include <alibabacloud/models/DescribeAuditStorageUsageResponseBody.hpp>
 #include <alibabacloud/models/DescribeAuditStorageUsageResponse.hpp>

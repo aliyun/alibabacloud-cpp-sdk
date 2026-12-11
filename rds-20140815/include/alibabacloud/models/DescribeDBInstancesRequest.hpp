@@ -354,11 +354,11 @@ namespace Models
     // * **Standard**: standard access mode
     // * **Safe**: database proxy mode
     // 
-    // By default, instances of all access modes are returned.
+    // By default, instances with all access modes are returned.
     shared_ptr<string> connectionMode_ {};
     // The endpoint of the instance. You can use this endpoint to query the corresponding instance.
     shared_ptr<string> connectionString_ {};
-    // The instance specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/26312.html).
+    // The instance class. For more information, see [Instance classes](https://help.aliyun.com/document_detail/26312.html).
     shared_ptr<string> DBInstanceClass_ {};
     // The instance ID.
     shared_ptr<string> DBInstanceId_ {};
@@ -407,7 +407,7 @@ namespace Models
     // Default value: **30**.
     // > If you specify this parameter, the **PageSize** and **PageNumber** parameters become invalid.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. The value is the **NextToken** parameter value returned from the previous call to the **DescribeDBInstances** operation. If the results are paginated, you can pass this value in the next call to retrieve the next page of results.
+    // The pagination token. The value is the **NextToken** parameter value returned from the previous call to the **DescribeDBInstances** operation. If the results are displayed on multiple pages, you can pass this value in the next call to display the next page.
     shared_ptr<string> nextToken_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
@@ -433,9 +433,9 @@ namespace Models
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The search key. You can perform a fuzzy search based on the instance ID or description.
+    // The search keyword. You can perform a fuzzy search based on the instance ID or description.
     shared_ptr<string> searchKey_ {};
-    // The tags that are bound to the instances you want to query, including TagKey and TagValue. You can specify up to 5 tag key-value pairs at a time in the following format: {"key1":"value1","key2":"value2"...}. If an instance matches any of the specified tags, the instance information is returned.
+    // The tags that are bound to the instances you want to query, including tag keys and tag values. You can specify up to 5 tag key-value pairs at a time in the following format: {"key1":"value1","key2":"value2"...}. If an instance matches any of the specified tags, the instance information is returned.
     shared_ptr<string> tags_ {};
     // The vSwitch ID.
     shared_ptr<string> vSwitchId_ {};

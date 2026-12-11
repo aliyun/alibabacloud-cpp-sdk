@@ -4456,7 +4456,7 @@ CreateGadInstanceMemberResponse Client::createGadInstanceMember(const CreateGadI
 /**
  * @summary Creates a data import task.
  *
- * @description Creates a data import task to import data into an ApsaraDB RDS for MySQL instance that uses native replication.
+ * @description Creates a data import task to import data to an ApsaraDB RDS for MySQL instance that uses native replication.
  *
  * @param request CreateImportTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4533,7 +4533,7 @@ CreateImportTaskResponse Client::createImportTaskWithOptions(const CreateImportT
 /**
  * @summary Creates a data import task.
  *
- * @description Creates a data import task to import data into an ApsaraDB RDS for MySQL instance that uses native replication.
+ * @description Creates a data import task to import data to an ApsaraDB RDS for MySQL instance that uses native replication.
  *
  * @param request CreateImportTaskRequest
  * @return CreateImportTaskResponse
@@ -9300,6 +9300,56 @@ DescribeAuditLogSchemaResponse Client::describeAuditLogSchema(const DescribeAudi
 }
 
 /**
+ * @summary Queries the actual SQL asset storage catalog unit price, the latest storage usage sample, and the estimated cost for an ApsaraDB RDS for MySQL instance at a constant capacity.
+ *
+ * @param request DescribeAuditStoragePriceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeAuditStoragePriceResponse
+ */
+DescribeAuditStoragePriceResponse Client::describeAuditStoragePriceWithOptions(const DescribeAuditStoragePriceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAssumedStorageGB()) {
+    query["AssumedStorageGB"] = request.getAssumedStorageGB();
+  }
+
+  if (!!request.hasDBInstanceId()) {
+    query["DBInstanceId"] = request.getDBInstanceId();
+  }
+
+  if (!!request.hasEstimateHours()) {
+    query["EstimateHours"] = request.getEstimateHours();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeAuditStoragePrice"},
+    {"version" , "2014-08-15"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeAuditStoragePriceResponse>();
+}
+
+/**
+ * @summary Queries the actual SQL asset storage catalog unit price, the latest storage usage sample, and the estimated cost for an ApsaraDB RDS for MySQL instance at a constant capacity.
+ *
+ * @param request DescribeAuditStoragePriceRequest
+ * @return DescribeAuditStoragePriceResponse
+ */
+DescribeAuditStoragePriceResponse Client::describeAuditStoragePrice(const DescribeAuditStoragePriceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeAuditStoragePriceWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the storage usage of SQL assets.
  *
  * @description The effective region is determined by the host of the region-specific RDS endpoint. A RegionId parameter with the same name in the query cannot override the host. The SDK must select the endpoint that corresponds to the region of the instance. This operation reads the most recent fully sealed sample and does not trigger a new scan. When the status is PENDING, the capacity and time are unknown and must not be displayed as 0. When the status is STALE, the old value is retained and marked as delayed. StorageBytes and BillableStorageBytes are measured in bytes. Time fields are measured in UNIX seconds. When Billable is false, the billable usage can be an actual 0. The usage is not the billing amount.
@@ -12729,10 +12779,10 @@ DescribeDBInstanceTDEResponse Client::describeDBInstanceTDE(const DescribeDBInst
  * @summary Queries ApsaraDB RDS instances.
  *
  * @description ### Supported engines
- * - RDS MySQL
- * - RDS PostgreSQL
- * - RDS SQL Server
- * - RDS MariaDB
+ * - ApsaraDB RDS for MySQL
+ * - ApsaraDB RDS for PostgreSQL
+ * - ApsaraDB RDS for SQL Server
+ * - ApsaraDB RDS for MariaDB
  *
  * @param request DescribeDBInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12898,10 +12948,10 @@ DescribeDBInstancesResponse Client::describeDBInstancesWithOptions(const Describ
  * @summary Queries ApsaraDB RDS instances.
  *
  * @description ### Supported engines
- * - RDS MySQL
- * - RDS PostgreSQL
- * - RDS SQL Server
- * - RDS MariaDB
+ * - ApsaraDB RDS for MySQL
+ * - ApsaraDB RDS for PostgreSQL
+ * - ApsaraDB RDS for SQL Server
+ * - ApsaraDB RDS for MariaDB
  *
  * @param request DescribeDBInstancesRequest
  * @return DescribeDBInstancesResponse
@@ -22048,14 +22098,14 @@ GrantOperatorPermissionResponse Client::grantOperatorPermission(const GrantOpera
 }
 
 /**
- * @summary Imports the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS by using data import.
+ * @summary Performs a data import of the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS.
  *
- * @description ### Supported database engines
+ * @description ### Supported engines
  * - ApsaraDB RDS for MySQL
  * ### Feature description
- * A user backup is a full backup of a self-managed MySQL database. You can restore a user backup to the cloud.
+ * A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud.
  * ### Precautions
- * **To call this operation, you must meet the following requirements:**
+ * **To call this operation, you must meet the following conditions:**
  * * You have used XtraBackup to back up the self-managed MySQL 5.7 or 8.0 database, and the backup file name ends with `_qp.xb`. For more information, see [Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
  * * You have uploaded the backup file of the self-managed MySQL 5.7 or 8.0 database to an OSS bucket in the corresponding region. For more information, see [Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
  *
@@ -22152,14 +22202,14 @@ ImportUserBackupFileResponse Client::importUserBackupFileWithOptions(const Impor
 }
 
 /**
- * @summary Imports the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS by using data import.
+ * @summary Performs a data import of the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS.
  *
- * @description ### Supported database engines
+ * @description ### Supported engines
  * - ApsaraDB RDS for MySQL
  * ### Feature description
- * A user backup is a full backup of a self-managed MySQL database. You can restore a user backup to the cloud.
+ * A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud.
  * ### Precautions
- * **To call this operation, you must meet the following requirements:**
+ * **To call this operation, you must meet the following conditions:**
  * * You have used XtraBackup to back up the self-managed MySQL 5.7 or 8.0 database, and the backup file name ends with `_qp.xb`. For more information, see [Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
  * * You have uploaded the backup file of the self-managed MySQL 5.7 or 8.0 database to an OSS bucket in the corresponding region. For more information, see [Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
  *
@@ -27845,11 +27895,12 @@ ModifyInstanceAutoRenewalAttributeResponse Client::modifyInstanceAutoRenewalAttr
  * @summary Modifies the cross-region backup settings of an ApsaraDB RDS instance.
  *
  * @description ### Supported database engines
- * - ApsaraDB RDS for MySQL
+ * - ApsaraDB RDS for MySQL instances with local SSDs
  * - ApsaraDB RDS for PostgreSQL
  * - ApsaraDB RDS for SQL Server
+ * >For ApsaraDB RDS for MySQL cloud disk instances, you can modify cross-region backup policies only in the console. This API operation is not supported.
  * ### Related documentation
- * >Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.</notice>
+ * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
  * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
  * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
  * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
@@ -27926,11 +27977,12 @@ ModifyInstanceCrossBackupPolicyResponse Client::modifyInstanceCrossBackupPolicyW
  * @summary Modifies the cross-region backup settings of an ApsaraDB RDS instance.
  *
  * @description ### Supported database engines
- * - ApsaraDB RDS for MySQL
+ * - ApsaraDB RDS for MySQL instances with local SSDs
  * - ApsaraDB RDS for PostgreSQL
  * - ApsaraDB RDS for SQL Server
+ * >For ApsaraDB RDS for MySQL cloud disk instances, you can modify cross-region backup policies only in the console. This API operation is not supported.
  * ### Related documentation
- * >Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.</notice>
+ * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
  * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
  * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
  * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)

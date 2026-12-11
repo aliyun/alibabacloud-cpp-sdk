@@ -820,7 +820,7 @@ namespace Models
 
   protected:
     shared_ptr<DescribeDBInstancesResponseBody::Items> items_ {};
-    // The pagination token. If the response is paginated, you can pass this value to the **NextToken** parameter in the next call to retrieve the next page of results.
+    // The pagination token. If the response is paginated, you can pass this value to the **NextToken** parameter in the next call to retrieve the next page.
     shared_ptr<string> nextToken_ {};
     // The page number.
     // > If you specify the **MaxResults** or **NextToken** parameter, this parameter returns only **1** and can be ignored.

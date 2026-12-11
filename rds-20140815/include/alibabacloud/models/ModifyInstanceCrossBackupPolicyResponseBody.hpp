@@ -112,7 +112,7 @@ namespace Models
 
 
   protected:
-    // The status of the overall cross-region backup switch. Valid values:
+    // The status of the global cross-region backup switch. Valid values:
     // * **Disable**: disabled.
     // * **Enable**: enabled.
     shared_ptr<string> backupEnabled_ {};
@@ -128,11 +128,11 @@ namespace Models
     shared_ptr<string> logBackupEnabled_ {};
     // The region ID of the source instance. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/26243.html) operation to query region IDs.
     shared_ptr<string> regionId_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The retention method for cross-region backups. Default value: **1**, which indicates that backups are retained based on a specified retention period.
     shared_ptr<int32_t> retentType_ {};
-    // The number of days to retain cross-region backups. Valid values: **7 to 1825**.
+    // The retention period of cross-region backups. Valid values: **7** to **1825**. Unit: days.
     shared_ptr<int32_t> retention_ {};
   };
 

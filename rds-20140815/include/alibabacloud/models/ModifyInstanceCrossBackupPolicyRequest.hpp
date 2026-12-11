@@ -130,9 +130,9 @@ namespace Models
 
 
   protected:
-    // Specifies whether to enable the overall cross-region backup switch, which includes data backup and log backup. Valid values:
-    // * **0**: disabled.
-    // * **1**: enabled.
+    // Specifies whether to enable the global cross-region backup switch for both data and log backups. Valid values:
+    // * **0**: disables the global cross-region backup switch.
+    // * **1**: enables the global cross-region backup switch.
     // 
     // >When you enable cross-region backup, you must specify the destination region ID.
     shared_ptr<string> backupEnabled_ {};
@@ -144,11 +144,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
-    // Specifies whether to enable the cross-region log backup switch. Valid values:
-    // * **0**: disabled.
-    // * **1**: enabled.
+    // Specifies whether to enable cross-region log backup. Valid values:
+    // * **0**: disables cross-region log backup.
+    // * **1**: enables cross-region log backup.
     // 
-    // >You can configure this parameter only when the overall cross-region backup switch is enabled.
+    // >You can configure this parameter only when the global cross-region backup switch is enabled.
     shared_ptr<string> logBackupEnabled_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The region ID of the source instance. You can call the DescribeRegions operation to query region IDs.
@@ -159,7 +159,7 @@ namespace Models
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The retention method for cross-region backups. Valid value: **1**, which indicates that backups are retained based on a specified retention period.
     shared_ptr<int32_t> retentType_ {};
-    // The number of days to retain cross-region backups. Valid values: **7 to 1825**.
+    // The retention period of cross-region backups. Valid values: **7** to **1825**. Unit: days.
     shared_ptr<int32_t> retention_ {};
   };
 

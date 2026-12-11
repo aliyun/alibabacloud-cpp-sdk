@@ -144,7 +144,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> dbInstanceId_ {};
-    // The estimated data size. Unit: GB.
+    // The estimated data space. Unit: GB.
     shared_ptr<int32_t> estimatedSize_ {};
     // The IP address of the source MySQL host. ApsaraDB RDS accesses this IP address to retrieve backups.
     // 
@@ -159,7 +159,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> port_ {};
-    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/610399.html) operation to query the region ID.
+    // The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/610399.html) to query the region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
@@ -167,11 +167,11 @@ namespace Models
     shared_ptr<string> sourceInstanceId_ {};
     // The type of the source cloud instance.
     shared_ptr<string> sourcePlatform_ {};
-    // The streaming port used to transfer backups.
+    // The streaming port used to transmit backups.
     // 
     // This parameter is required.
     shared_ptr<int32_t> streamPort_ {};
-    // The source MySQL account. The account must have the permissions to create backups and configure replication. Refer to the following SQL statements for granting permissions:
+    // The source MySQL account. The account must have the permissions to create backups and set up replication. Refer to the following SQL statements for authorization:
     // ```
     // -- MySQL 5.7
     // mysql> CREATE USER \"myadmin\"@\"%\" IDENTIFIED BY \"s3cret\";
