@@ -841,12 +841,12 @@ CreateAgentSkillResponse Client::createAgentSkill(const CreateAgentSkillRequest 
 }
 
 /**
- * @summary Creates a pay-as-you-go or subscription cloud phone instance group. An instance group can manage multiple instances. Instances with the same functional roles can be grouped into the same instance group for unified management.
+ * @summary Creates a pay-as-you-go or subscription cloud phone instance group. An instance group can manage multiple instances. You can group instances that serve the same purpose into a single instance group for unified management.
  *
- * @description <props="china">Before creating a cloud phone instance group, you must complete real-name verification. For more information, see [Individual real-name verification](https://help.aliyun.com/document_detail/48263.html).
- * When creating a cloud phone instance group, note that resource billing is involved. We recommend that you understand the [Billable methods](https://help.aliyun.com/document_detail/2807121.html) of cloud phone instance groups in advance.
- *   - If the billing method of the instance group is subscription (PrePaid), the default value of AutoPay (automatic payment) is false. After you invoke the API operation, you must go to <props="china">[Expenses and Costs](https://usercenter2.aliyun.com/order/list)<props="intl">[Expenses and Costs](https://usercenter2-intl.aliyun.com/order/list) to manually pay the order.
- *  - If you want to enable automatic payment, change the Settings of AutoPay to true.
+ * @description <props="china">Before you create a cloud phone instance group, you must complete real-name verification. For more information, see [Real-name verification for individual accounts](https://help.aliyun.com/document_detail/48263.html).
+ * When you create a cloud phone instance group, note that resource billing is involved. Understand the [Billable methods](https://help.aliyun.com/document_detail/2807121.html) of cloud phone instance groups in advance.
+ * - If the billing method of the instance group is subscription (PrePaid), the default value of AutoPay (automatic payment) is false. After you invoke this operation, you must go to the <props="china">[Expenses and Costs](https://usercenter2.aliyun.com/order/list)<props="intl">[Expenses and Costs](https://usercenter2-intl.aliyun.com/order/list) console to manually pay the order.
+ * - If you want to enable automatic payment, change the Settings of AutoPay to true.
  *
  * @param tmpReq CreateAndroidInstanceGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -999,12 +999,12 @@ CreateAndroidInstanceGroupResponse Client::createAndroidInstanceGroupWithOptions
 }
 
 /**
- * @summary Creates a pay-as-you-go or subscription cloud phone instance group. An instance group can manage multiple instances. Instances with the same functional roles can be grouped into the same instance group for unified management.
+ * @summary Creates a pay-as-you-go or subscription cloud phone instance group. An instance group can manage multiple instances. You can group instances that serve the same purpose into a single instance group for unified management.
  *
- * @description <props="china">Before creating a cloud phone instance group, you must complete real-name verification. For more information, see [Individual real-name verification](https://help.aliyun.com/document_detail/48263.html).
- * When creating a cloud phone instance group, note that resource billing is involved. We recommend that you understand the [Billable methods](https://help.aliyun.com/document_detail/2807121.html) of cloud phone instance groups in advance.
- *   - If the billing method of the instance group is subscription (PrePaid), the default value of AutoPay (automatic payment) is false. After you invoke the API operation, you must go to <props="china">[Expenses and Costs](https://usercenter2.aliyun.com/order/list)<props="intl">[Expenses and Costs](https://usercenter2-intl.aliyun.com/order/list) to manually pay the order.
- *  - If you want to enable automatic payment, change the Settings of AutoPay to true.
+ * @description <props="china">Before you create a cloud phone instance group, you must complete real-name verification. For more information, see [Real-name verification for individual accounts](https://help.aliyun.com/document_detail/48263.html).
+ * When you create a cloud phone instance group, note that resource billing is involved. Understand the [Billable methods](https://help.aliyun.com/document_detail/2807121.html) of cloud phone instance groups in advance.
+ * - If the billing method of the instance group is subscription (PrePaid), the default value of AutoPay (automatic payment) is false. After you invoke this operation, you must go to the <props="china">[Expenses and Costs](https://usercenter2.aliyun.com/order/list)<props="intl">[Expenses and Costs](https://usercenter2-intl.aliyun.com/order/list) console to manually pay the order.
+ * - If you want to enable automatic payment, change the Settings of AutoPay to true.
  *
  * @param request CreateAndroidInstanceGroupRequest
  * @return CreateAndroidInstanceGroupResponse
@@ -1124,7 +1124,7 @@ CreateAppResponse Client::createApp(const CreateAppRequest &request) {
 
 /**
  * @summary Creates a cloud phone matrix.
- * In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management snap-in that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances that share the underlying computing, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server on which you can create cloud phone instances. The number of cloud phone instances that you can create varies based on the configuration.
+ * In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management snap-in that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances that share the underlying compute, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server on which you can create the corresponding cloud phone instances. The number of cloud phone instances varies based on the configuration.
  *
  * @param tmpReq CreateCloudPhoneNodeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1296,7 +1296,7 @@ CreateCloudPhoneNodeResponse Client::createCloudPhoneNodeWithOptions(const Creat
 
 /**
  * @summary Creates a cloud phone matrix.
- * In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management snap-in that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances that share the underlying computing, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server on which you can create cloud phone instances. The number of cloud phone instances that you can create varies based on the configuration.
+ * In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management snap-in that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances that share the underlying compute, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server on which you can create the corresponding cloud phone instances. The number of cloud phone instances varies based on the configuration.
  *
  * @param request CreateCloudPhoneNodeRequest
  * @return CreateCloudPhoneNodeResponse
@@ -1555,7 +1555,7 @@ CreateKeyPairResponse Client::createKeyPair(const CreateKeyPairRequest &request)
 }
 
 /**
- * @summary Places an order to purchase a package.
+ * @summary Places an order to purchase a resource plan.
  *
  * @description This API operation involves billing. Before you call this operation, make sure that you fully understand the [billing methods and pricing](https://www.alibabacloud.com/help/en/ecp/jvs-mobile-billing-instructions) of WUYING Cloud Phone.
  *
@@ -1670,7 +1670,7 @@ CreateMobileAgentPackageResponse Client::createMobileAgentPackageWithOptions(con
 }
 
 /**
- * @summary Places an order to purchase a package.
+ * @summary Places an order to purchase a resource plan.
  *
  * @description This API operation involves billing. Before you call this operation, make sure that you fully understand the [billing methods and pricing](https://www.alibabacloud.com/help/en/ecp/jvs-mobile-billing-instructions) of WUYING Cloud Phone.
  *

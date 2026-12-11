@@ -260,52 +260,54 @@ namespace Models
 
 
   protected:
-    // The number of packages.
+    // The number of resource plans.
     shared_ptr<string> amount_ {};
     // Specifies whether to enable automatic payment. Valid values:
     // 
     // - **true**: Automatic payment is enabled. Make sure that your account balance is sufficient.
-    // - **false** (default): Only an order is generated and no payment is deducted.
+    // - **false** (default): An order is generated but no payment is deducted.
     // 
-    // > If your payment method has an insufficient balance, you can set this parameter to false. In this case, an unpaid order is generated, and you can log on to the WUYING Cloud Phone console to complete the payment.
+    // > If the balance of your payment method is insufficient, you can set this parameter to false. In this case, an unpaid order is generated. You can log on to the WUYING Cloud Phone console to complete the payment.
     // >
     shared_ptr<bool> autoPay_ {};
     // Specifies whether to enable auto-renewal for the instance. Valid values:
     // 
-    // - **true**: Yes.
-    // - **false** (default): No.
+    // * **true**: Yes.
+    // * **false** (default): No.
     shared_ptr<bool> autoRenew_ {};
     // The bandwidth plan ID.
     shared_ptr<string> bandwidthPackageId_ {};
     // The region where the instance resides. Only cn-hangzhou is supported.
     shared_ptr<string> bizRegionId_ {};
+    // The channel cookie, which is passed through to the sales system when an order is placed.
     shared_ptr<string> channelCookie_ {};
     // The order channel type.
     shared_ptr<string> cloudPhoneType_ {};
-    // The credit quota.
+    // The credit amount.
     shared_ptr<string> creditAmount_ {};
     // The credit limit configuration.
     shared_ptr<string> creditConfig_ {};
-    // The custom display configuration. This parameter is optional. If this parameter is not specified, the existing default display configuration is used. ResolutionWidth and ResolutionHeight must be specified in pairs. If only one of them is specified, InvalidDisplayConfig is returned. Dpi is supported only for the matrix (CPS) form. The instance group (VM) form does not support display density. If Dpi is specified for the VM form, InvalidDpi is returned. For the VM form, the display density is derived from the resolution.
+    // The custom display configuration. This parameter is optional. If this parameter is not specified, the existing default display configuration is used. ResolutionWidth and ResolutionHeight must be specified in pairs. If only one of them is specified, InvalidDisplayConfig is returned. Dpi is supported only for the matrix (CPS) form. The instance group (VM) form does not support display density. If Dpi is specified for the VM form, InvalidDpi is returned because the display density for this form is derived from the resolution.
     shared_ptr<string> displayConfigShrink_ {};
     // The image ID.
     shared_ptr<string> imageId_ {};
     // The name of the node instance.
     shared_ptr<string> instanceName_ {};
-    // The specification of the package.
+    // The specification of the resource plan.
     shared_ptr<string> mobileAgentPackageSpec_ {};
+    // **[Deprecated]** This parameter is deprecated. You do not need to specify this parameter.
     shared_ptr<int64_t> packageSpecId_ {};
     // The redirect URL for the payment success page.
     shared_ptr<string> paidCallbackUrl_ {};
-    // The subscription duration of the resource. The unit is specified by PeriodUnit.
+    // The subscription period of the resource. The unit is specified by PeriodUnit.
     shared_ptr<int32_t> period_ {};
-    // The unit of the subscription duration of the resource. Valid values:
+    // The unit of the subscription period of the resource. Valid values:
     // - **Month**: Month.
     // - **Year**: Year.
     shared_ptr<string> periodUnit_ {};
     // The promotion ID.
     shared_ptr<string> promotionId_ {};
-    // The tag.
+    // The tags.
     shared_ptr<vector<CreateMobileAgentPackageShrinkRequest::Tag>> tag_ {};
     // The zone ID.
     shared_ptr<string> zoneId_ {};
