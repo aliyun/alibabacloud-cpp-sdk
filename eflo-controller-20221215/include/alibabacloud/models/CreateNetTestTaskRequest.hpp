@@ -142,7 +142,7 @@ namespace Models
       protected:
         // The bonded NIC port.
         shared_ptr<string> bond_ {};
-        // The IP address of the node.
+        // The node IP address.
         shared_ptr<string> IP_ {};
         // The node ID.
         shared_ptr<string> nodeId_ {};
@@ -217,9 +217,9 @@ namespace Models
 
 
       protected:
-        // The bonded port of the network interface card (NIC).
+        // The bonded NIC port.
         shared_ptr<string> bond_ {};
-        // The IP address of the node.
+        // The node IP address.
         shared_ptr<string> IP_ {};
         // The node ID.
         shared_ptr<string> nodeId_ {};
@@ -288,15 +288,15 @@ namespace Models
     protected:
       // The client resources.
       shared_ptr<vector<TrafficTest::Clients>> clients_ {};
-      // The runtime duration of the flow task, in seconds.
+      // The running duration of the workflow task, in seconds.
       shared_ptr<int64_t> duration_ {};
-      // If Protocol is set to RDMA, specify True or False. This field is empty if Protocol is set to TCP.
+      // If the protocol is RDMA, specify True or False. If the protocol is TCP, leave this field empty.
       shared_ptr<bool> GDR_ {};
       // The network protocol. Valid values: RDMA and TCP.
       shared_ptr<string> protocol_ {};
-      // If Protocol is set to TCP, specify the number of concurrent connections for the test. If Protocol is set to RDMA, specify the QP value.
+      // The number of Concurrent Connections for the test when the protocol is TCP, or the configured queue pair (QP) value when the protocol is RDMA.
       shared_ptr<int64_t> QP_ {};
-      // The list of servers.
+      // The server list.
       shared_ptr<vector<TrafficTest::Servers>> servers_ {};
       // The traffic model. Valid values: MTON and Fullmesh.
       shared_ptr<string> trafficModel_ {};
@@ -388,7 +388,7 @@ namespace Models
       protected:
         // The bonded NIC port.
         shared_ptr<string> bond_ {};
-        // The IP address of the node.
+        // The node IP address.
         shared_ptr<string> IP_ {};
         // The node ID.
         shared_ptr<string> nodeId_ {};
@@ -539,11 +539,11 @@ namespace Models
     protected:
       // The number of GPUs.
       shared_ptr<int64_t> GPUNum_ {};
-      // The hosts.
+      // The resource ID.
       shared_ptr<vector<CommTest::Hosts>> hosts_ {};
       // The communication library model.
       shared_ptr<string> model_ {};
-      // The type of communication library test. Valid values: ACCL and NCCL.
+      // The communication library test type. Valid values: ACCL and NCCL.
       shared_ptr<string> type_ {};
     };
 
@@ -617,17 +617,17 @@ namespace Models
     shared_ptr<string> clusterId_ {};
     // The cluster name.
     shared_ptr<string> clusterName_ {};
-    // Specify this parameter if NetTestType is set to CommTest.
+    // The communication test configurations. This field is required when the network test type is communication library testing.
     shared_ptr<CreateNetTestTaskRequest::CommTest> commTest_ {};
-    // Specify this parameter if NetTestType is set to DelayTest.
+    // The delay test configurations. This field is required when the network test type is latency testing.
     shared_ptr<CreateNetTestTaskRequest::DelayTest> delayTest_ {};
-    // The type of network test. Valid values: DelayTest, TrafficTest, and CommTest.
+    // The network test type. Examples: DelayTest for latency testing, TrafficTest for traffic testing, and CommTest for communication library testing.
     shared_ptr<string> netTestType_ {};
-    // The network mode.
+    // The network mode. This parameter is required. If you do not specify this parameter, the API returns a 400 error and prompts that the field is missing (NetworkMode field required).
     shared_ptr<string> networkMode_ {};
-    // The test port number.
+    // The test port number. This parameter is required. If you do not specify this parameter, the API returns a 400 error and prompts that the field is missing (Port field required).
     shared_ptr<string> port_ {};
-    // This field is empty if TrafficModel is set to Fullmesh.
+    // The traffic test configurations. If the traffic model TrafficModel is Fullmesh, leave this field empty.
     shared_ptr<CreateNetTestTaskRequest::TrafficTest> trafficTest_ {};
   };
 

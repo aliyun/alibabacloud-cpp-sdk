@@ -62,9 +62,9 @@ namespace Models
   protected:
     // The cluster ID.
     shared_ptr<string> clusterId_ {};
-    // Specifies whether to allow skipping failed nodes. Default value: False.
+    // Specifies whether to skip failed nodes. Default value: false.
     shared_ptr<bool> ignoreFailedNodeTasks_ {};
-    // The nodes.
+    // The list of nodes.
     shared_ptr<vector<string>> nodes_ {};
   };
 

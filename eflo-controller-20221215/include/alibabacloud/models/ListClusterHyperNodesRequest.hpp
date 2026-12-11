@@ -135,15 +135,15 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The number of entries per page in a paged query. Maximum value: 100.
+    // The maximum number of entries per page for a paged query. Maximum value: 100.
     // 
     // Default value:
     // 
-    // - If this parameter is not set or is set to a value less than 20, the default value is 20.
+    // - If you do not specify this parameter or the specified value is less than 20, the default value is 20.
     // 
-    // - If this parameter is set to a value greater than 100, the default value is 100.
+    // - If the specified value is greater than 100, the default value is 100.
     shared_ptr<int64_t> maxResults_ {};
-    // The pagination token. Set this parameter to the NextToken value returned in the previous API call.
+    // The query token. Set the value to the NextToken value returned by the previous API call.
     shared_ptr<string> nextToken_ {};
     // The node group ID.
     shared_ptr<string> nodeGroupId_ {};

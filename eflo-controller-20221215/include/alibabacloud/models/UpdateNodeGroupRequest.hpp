@@ -48,10 +48,18 @@ namespace Models
     class SystemDisk : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const SystemDisk& obj) { 
+        DARABONBA_PTR_TO_JSON(Category, category_);
+        DARABONBA_PTR_TO_JSON(Encrypted, encrypted_);
+        DARABONBA_PTR_TO_JSON(KMSKeyId, KMSKeyId_);
         DARABONBA_PTR_TO_JSON(PerformanceLevel, performanceLevel_);
+        DARABONBA_PTR_TO_JSON(Size, size_);
       };
       friend void from_json(const Darabonba::Json& j, SystemDisk& obj) { 
+        DARABONBA_PTR_FROM_JSON(Category, category_);
+        DARABONBA_PTR_FROM_JSON(Encrypted, encrypted_);
+        DARABONBA_PTR_FROM_JSON(KMSKeyId, KMSKeyId_);
         DARABONBA_PTR_FROM_JSON(PerformanceLevel, performanceLevel_);
+        DARABONBA_PTR_FROM_JSON(Size, size_);
       };
       SystemDisk() = default ;
       SystemDisk(const SystemDisk &) = default ;
@@ -64,7 +72,29 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->performanceLevel_ == nullptr; };
+      virtual bool empty() const override { return this->category_ == nullptr
+        && this->encrypted_ == nullptr && this->KMSKeyId_ == nullptr && this->performanceLevel_ == nullptr && this->size_ == nullptr; };
+      // category Field Functions 
+      bool hasCategory() const { return this->category_ != nullptr;};
+      void deleteCategory() { this->category_ = nullptr;};
+      inline string getCategory() const { DARABONBA_PTR_GET_DEFAULT(category_, "") };
+      inline SystemDisk& setCategory(string category) { DARABONBA_PTR_SET_VALUE(category_, category) };
+
+
+      // encrypted Field Functions 
+      bool hasEncrypted() const { return this->encrypted_ != nullptr;};
+      void deleteEncrypted() { this->encrypted_ = nullptr;};
+      inline bool getEncrypted() const { DARABONBA_PTR_GET_DEFAULT(encrypted_, false) };
+      inline SystemDisk& setEncrypted(bool encrypted) { DARABONBA_PTR_SET_VALUE(encrypted_, encrypted) };
+
+
+      // KMSKeyId Field Functions 
+      bool hasKMSKeyId() const { return this->KMSKeyId_ != nullptr;};
+      void deleteKMSKeyId() { this->KMSKeyId_ = nullptr;};
+      inline string getKMSKeyId() const { DARABONBA_PTR_GET_DEFAULT(KMSKeyId_, "") };
+      inline SystemDisk& setKMSKeyId(string KMSKeyId) { DARABONBA_PTR_SET_VALUE(KMSKeyId_, KMSKeyId) };
+
+
       // performanceLevel Field Functions 
       bool hasPerformanceLevel() const { return this->performanceLevel_ != nullptr;};
       void deletePerformanceLevel() { this->performanceLevel_ = nullptr;};
@@ -72,9 +102,39 @@ namespace Models
       inline SystemDisk& setPerformanceLevel(string performanceLevel) { DARABONBA_PTR_SET_VALUE(performanceLevel_, performanceLevel) };
 
 
+      // size Field Functions 
+      bool hasSize() const { return this->size_ != nullptr;};
+      void deleteSize() { this->size_ = nullptr;};
+      inline int64_t getSize() const { DARABONBA_PTR_GET_DEFAULT(size_, 0L) };
+      inline SystemDisk& setSize(int64_t size) { DARABONBA_PTR_SET_VALUE(size_, size) };
+
+
     protected:
-      // The performance level.
+      // The type of the system cloud disk.
+      shared_ptr<string> category_ {};
+      // Specifies whether the system cloud disk is encrypted. Valid values:
+      // - true: Encrypted.
+      // - false: Not encrypted.
+      // 
+      // Default value: false.
+      // 
+      // 
+      // >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk to ensure that the created cloud disk uses the recipient\"s own key.
+      // 
+      // > Encrypting the system cloud disk during instance creation is not supported in Hong Kong (China) Zone D or Singapore Zone A.
+      shared_ptr<bool> encrypted_ {};
+      // The KMS key ID for the system cloud disk.
+      // 
+      // If the Encrypted Settings is true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+      // - If the cloud disk is created from an unshared encrypted snapshot, the encryption key used for the snapshot is used by default.
+      // - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
+      // - If the cloud disk is created in a region where account-level default encryption for Elastic Block Storage (EBS) is enabled, the specified account-level key is used by default.
+      // - In other cases, the service key is used by default.
+      shared_ptr<string> KMSKeyId_ {};
+      // The performance level of the cloud disk.
       shared_ptr<string> performanceLevel_ {};
+      // The size of the cloud disk.
+      shared_ptr<int64_t> size_ {};
     };
 
     virtual bool empty() const override { return this->fileSystemMountEnabled_ == nullptr
@@ -148,7 +208,7 @@ namespace Models
   protected:
     // Specifies whether file storage mounting is supported.
     shared_ptr<bool> fileSystemMountEnabled_ {};
-    // The default image ID of the node group. If you do not specify this parameter, the image ID remains unchanged.
+    // The ID of the default image for the node group. If you do not specify this parameter, the image remains unchanged.
     shared_ptr<string> imageId_ {};
     // The name of the key pair.
     shared_ptr<string> keyPairName_ {};
@@ -158,11 +218,12 @@ namespace Models
     shared_ptr<string> newNodeGroupName_ {};
     // The ID of the node group.
     shared_ptr<string> nodeGroupId_ {};
-    // The name of the RAM role for the node. You can call the ListRoles API operation of RAM to query the RAM roles that you have created. The trusted entity of the role must be Lingjun AI Computing Service. <warning>Submitting an empty string "" clears the RAM role of the node group.</warning>
+    // The name of the RAM role for the node. You can call the ListRoles operation of Resource Access Management (RAM) to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun AI Computing Service.
+    // <warning>Submitting an empty string "" clears the RAM role of the node group.</warning>
     shared_ptr<string> ramRoleName_ {};
-    // The system cloud disk configuration.
+    // The configuration of the system cloud disk.
     shared_ptr<UpdateNodeGroupRequest::SystemDisk> systemDisk_ {};
-    // The custom executable shell script. It must be Base64-encoded, and the maximum size of the raw data is 16 KB.
+    // The custom executable shell script. The script must be Base64-encoded. The maximum size of the raw data is 16 KB.
     shared_ptr<string> userData_ {};
   };
 

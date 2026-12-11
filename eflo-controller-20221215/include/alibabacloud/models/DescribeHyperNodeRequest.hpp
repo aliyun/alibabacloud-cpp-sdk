@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The hypernode ID.
+    // The ID of the supernode.
     // 
     // This parameter is required.
     shared_ptr<string> hyperNodeId_ {};

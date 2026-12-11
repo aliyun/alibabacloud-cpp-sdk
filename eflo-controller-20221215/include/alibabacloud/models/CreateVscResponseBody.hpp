@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the request.
+    // Id of the request
     shared_ptr<string> requestId_ {};
-    // The ID of the VSC that is created.
+    // The ID of the created VSC.
     shared_ptr<string> vscId_ {};
   };
 

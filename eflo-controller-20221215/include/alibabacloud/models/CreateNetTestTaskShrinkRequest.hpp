@@ -107,17 +107,17 @@ namespace Models
     shared_ptr<string> clusterId_ {};
     // The cluster name.
     shared_ptr<string> clusterName_ {};
-    // Specify this parameter if NetTestType is set to CommTest.
+    // The communication test configurations. This field is required when the network test type is communication library testing.
     shared_ptr<string> commTestShrink_ {};
-    // Specify this parameter if NetTestType is set to DelayTest.
+    // The delay test configurations. This field is required when the network test type is latency testing.
     shared_ptr<string> delayTestShrink_ {};
-    // The type of network test. Valid values: DelayTest, TrafficTest, and CommTest.
+    // The network test type. Examples: DelayTest for latency testing, TrafficTest for traffic testing, and CommTest for communication library testing.
     shared_ptr<string> netTestType_ {};
-    // The network mode.
+    // The network mode. This parameter is required. If you do not specify this parameter, the API returns a 400 error and prompts that the field is missing (NetworkMode field required).
     shared_ptr<string> networkMode_ {};
-    // The test port number.
+    // The test port number. This parameter is required. If you do not specify this parameter, the API returns a 400 error and prompts that the field is missing (Port field required).
     shared_ptr<string> port_ {};
-    // This field is empty if TrafficModel is set to Fullmesh.
+    // The traffic test configurations. If the traffic model TrafficModel is Fullmesh, leave this field empty.
     shared_ptr<string> trafficTestShrink_ {};
   };
 

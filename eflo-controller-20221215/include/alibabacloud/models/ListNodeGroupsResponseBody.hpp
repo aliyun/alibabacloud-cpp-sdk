@@ -182,31 +182,31 @@ namespace Models
 
 
     protected:
-      // The cluster ID.
+      // The ID of the cluster.
       shared_ptr<string> clusterId_ {};
-      // The cluster name.
+      // The name of the cluster.
       shared_ptr<string> clusterName_ {};
-      // The creation time. The time is in ISO 8601 format.
+      // The creation time in ISO 8601 format.
       shared_ptr<string> createTime_ {};
       // The description.
       shared_ptr<string> description_ {};
       // Indicates whether file storage mounting is supported.
       shared_ptr<bool> fileSystemMountEnabled_ {};
-      // The group ID.
+      // The ID of the group.
       shared_ptr<string> groupId_ {};
-      // The group name.
+      // The name of the group.
       shared_ptr<string> groupName_ {};
-      // The image ID.
+      // The ID of the image.
       shared_ptr<string> imageId_ {};
-      // The image name.
+      // The name of the image.
       shared_ptr<string> imageName_ {};
-      // The machine type.
+      // The instance type.
       shared_ptr<string> machineType_ {};
       // The number of nodes.
       shared_ptr<int64_t> nodeCount_ {};
-      // The update time. The time is in ISO 8601 format.
+      // The update time in ISO 8601 format.
       shared_ptr<string> updateTime_ {};
-      // Indicates whether GPU virtualization splitting is supported.
+      // Indicates whether vGPU splitting is supported.
       shared_ptr<bool> virtualGpuEnabled_ {};
       // The zone ID.
       shared_ptr<string> zoneId_ {};
@@ -238,9 +238,9 @@ namespace Models
 
 
   protected:
-    // The cluster group information.
+    // The node group information of the cluster.
     shared_ptr<vector<ListNodeGroupsResponseBody::Groups>> groups_ {};
-    // The NextToken for the next page. Include this return value when requesting the next page.
+    // The pagination token for the next page. Include this value in the request to retrieve the next page.
     shared_ptr<string> nextToken_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

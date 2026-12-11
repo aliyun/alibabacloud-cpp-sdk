@@ -147,11 +147,11 @@ namespace Models
 
 
     protected:
-      // The cluster ID.
+      // The ID of the cluster.
       shared_ptr<string> clusterId_ {};
-      // The cluster name.
+      // The name of the cluster.
       shared_ptr<string> clusterName_ {};
-      // The time when the diagnostic task was created. The time is in ISO 8601 format. Z in the example indicates UTC.
+      // The time when the diagnostic task was created. The time follows the ISO 8601 standard. Z in the example indicates UTC.
       shared_ptr<string> creationTime_ {};
       // The diagnostic content. For example, in the network diagnostic type, the diagnostic content includes static configuration checks and dynamic runtime checks.
       shared_ptr<string> diagContent_ {};
@@ -159,9 +159,9 @@ namespace Models
       shared_ptr<string> diagId_ {};
       // The diagnostic result, which indicates success or failure.
       shared_ptr<string> diagResult_ {};
-      // The time when the diagnostic task was completed. The time is in ISO 8601 format. Z in the example indicates UTC.
+      // The time when the diagnostic task was completed. The time follows the ISO 8601 standard. Z in the example indicates UTC.
       shared_ptr<string> finishedTime_ {};
-      // The resource ID.
+      // The ID of the resource.
       shared_ptr<string> resourceId_ {};
       // The service name.
       shared_ptr<string> serverName_ {};
@@ -204,17 +204,11 @@ namespace Models
   protected:
     // The diagnostic information.
     shared_ptr<vector<ListDiagnosticResultsResponseBody::DiagnosticResults>> diagnosticResults_ {};
-    // The number of entries per page in a paged query. Maximum value: 100.
-    // 
-    // Default value:
-    // 
-    // - If this parameter is not specified or is set to a value less than 20, the default value is 20.
-    // 
-    // - If this parameter is set to a value greater than 100, the default value is 100.
+    // The maximum number of entries to return on each page during paging in a paged query. Valid values: 1 to 100. If you do not specify this parameter in the Settings, the default value is 10. If the specified value is greater than 100, the value 100 is used.
     shared_ptr<int64_t> maxResults_ {};
-    // The NextToken for the next page. Include this value when you request the next page.
+    // The NextToken value for the next page. Include this value in the request to query the next page.
     shared_ptr<string> nextToken_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

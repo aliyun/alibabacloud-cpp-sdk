@@ -200,33 +200,32 @@ namespace Models
 
 
   protected:
-    // The cluster name.
+    // The name of the cluster.
     shared_ptr<string> clusterName_ {};
     // The commodity code.
     shared_ptr<string> commodityCode_ {};
     // The cluster number.
     shared_ptr<string> hpnZone_ {};
-    // The node ID.
+    // The ID of the hypernode.
     shared_ptr<string> hyperNodeId_ {};
-    // The list of node IDs.
+    // The list of hypernode IDs.
     shared_ptr<vector<string>> hyperNodeIds_ {};
     // The machine type.
     shared_ptr<string> machineType_ {};
-    // The number of entries per page in a paged query. Maximum value: 100.
+    // The maximum number of entries to return per page for paging in a paged query. Maximum value: 100.
     // 
     // Default value:
     // 
-    // - If this parameter is not specified or is set to a value less than 20, the default value is 20.
-    // 
-    // - If this parameter is set to a value greater than 100, the default value is 100.
+    // - If no Settings are specified or the Settings value is less than 20, the default value is 20.
+    // - If the Settings value is greater than 100, the default value is 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Set this parameter to the NextToken value returned in the previous API call.
+    // The query token. Set the value to the NextToken value returned from the last API call.
     shared_ptr<string> nextToken_ {};
     // The name of the node group.
     shared_ptr<string> nodeGroupName_ {};
-    // The node status. If this parameter is not specified, all statuses are returned. Valid values: Extending, UnusedNodeStopped, UnusedNodeStopping, Unused, Using, ReleaseLocking, Operating, Cutting, ClusterNodeStopped, UnusedNodeRecovering, ClusterNodeStopping, ClusterNodeRecovering, and Replacing.
+    // The operating states of the nodes. If you do not specify this parameter, all states are queried. Valid values: Extending, UnusedNodeStopped, UnusedNodeStopping, Unused, Using, ReleaseLocking, Operating, Cutting, ClusterNodeStopped, UnusedNodeRecovering, ClusterNodeStopping, ClusterNodeRecovering, and Replacing.
     shared_ptr<vector<string>> operatingStates_ {};
-    // The resource group ID.
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
     // The tag information.
     shared_ptr<vector<ListHyperNodesRequest::Tags>> tags_ {};

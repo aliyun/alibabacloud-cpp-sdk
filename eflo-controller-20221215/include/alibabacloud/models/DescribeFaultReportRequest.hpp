@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The report ID.
+    // The ID of the fault report.
     // 
     // This parameter is required.
     shared_ptr<string> reportId_ {};

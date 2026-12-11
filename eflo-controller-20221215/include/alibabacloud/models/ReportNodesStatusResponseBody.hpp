@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The error message.
+    // Error Message
     shared_ptr<string> errorMessage_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

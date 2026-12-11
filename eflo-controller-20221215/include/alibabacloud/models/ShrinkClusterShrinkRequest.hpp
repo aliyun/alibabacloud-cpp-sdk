@@ -59,9 +59,9 @@ namespace Models
   protected:
     // The cluster ID.
     shared_ptr<string> clusterId_ {};
-    // Specifies whether to skip failed nodes. The default value is False.
+    // Specifies whether to skip failed nodes. Default value: false.
     shared_ptr<bool> ignoreFailedNodeTasks_ {};
-    // The information about the node groups.
+    // The node group information. Note: This parameter is actually required. If it is not provided, the API returns a 400 InvalidParameter error (NodeGroups field required).
     shared_ptr<string> nodeGroupsShrink_ {};
   };
 

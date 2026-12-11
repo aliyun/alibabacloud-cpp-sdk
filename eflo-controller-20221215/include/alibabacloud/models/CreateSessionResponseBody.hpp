@@ -81,9 +81,9 @@ namespace Models
     shared_ptr<string> serverSn_ {};
     // The session ID.
     shared_ptr<string> sessionId_ {};
-    // The session credential.
+    // The session token.
     shared_ptr<string> sessionToken_ {};
-    // The WebSocket address.
+    // The WebSocket endpoint.
     shared_ptr<string> wssEndpoint_ {};
   };
 

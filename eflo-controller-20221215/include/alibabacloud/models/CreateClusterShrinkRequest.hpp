@@ -187,23 +187,23 @@ namespace Models
 
 
   protected:
-    // The cluster description.
+    // The description of the cluster.
     shared_ptr<string> clusterDescription_ {};
-    // The cluster name.
+    // The name of the cluster.
     shared_ptr<string> clusterName_ {};
-    // The cluster type.
+    // The type of the cluster.
     shared_ptr<string> clusterType_ {};
     // The components (software instances).
     shared_ptr<string> componentsShrink_ {};
     // The cluster number.
     shared_ptr<string> hpnZone_ {};
-    // Specifies whether to skip failed nodes. Default value: False.
+    // Specifies whether to skip failed nodes. Default value: false.
     shared_ptr<bool> ignoreFailedNodeTasks_ {};
     // The network information.
     shared_ptr<string> networksShrink_ {};
     // The node vSwitches.
     shared_ptr<string> nimizVSwitchesShrink_ {};
-    // The list of node groups.
+    // The list of node groups. This parameter is actually required. If it is not provided, the API returns InvalidParameter (NodeGroups field required).
     shared_ptr<string> nodeGroupsShrink_ {};
     // Specifies whether the network interface supports jumbo frames.
     shared_ptr<bool> openEniJumboFrame_ {};

@@ -21,7 +21,7 @@ namespace EfloController20221215
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Approves an O\\\\\\&M operation.
+       * @summary Approves an O&M operation.
        *
        * @param request ApproveOperationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -30,7 +30,7 @@ namespace EfloController20221215
       Models::ApproveOperationResponse approveOperationWithOptions(const Models::ApproveOperationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Approves an O\\\\\\&M operation.
+       * @summary Approves an O&M operation.
        *
        * @param request ApproveOperationRequest
        * @return ApproveOperationResponse
@@ -40,7 +40,7 @@ namespace EfloController20221215
       /**
        * @summary Modifies the node group of nodes.
        *
-       * @description Creates a session, returns the frontend endpoint, and starts an epoch task to track the session status.
+       * @description Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
        *
        * @param tmpReq ChangeNodeGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -51,7 +51,7 @@ namespace EfloController20221215
       /**
        * @summary Modifies the node group of nodes.
        *
-       * @description Creates a session, returns the frontend endpoint, and starts an epoch task to track the session status.
+       * @description Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
        *
        * @param request ChangeNodeGroupRequest
        * @return ChangeNodeGroupResponse
@@ -114,7 +114,7 @@ namespace EfloController20221215
       Models::CloseSessionResponse closeSession(const Models::CloseSessionRequest &request);
 
       /**
-       * @summary Creates a Lingjun AI Computing Service cluster.
+       * @summary Creates a Lingjun cluster.
        *
        * @description Closes a remote session.
        *
@@ -125,7 +125,7 @@ namespace EfloController20221215
       Models::CreateClusterResponse createClusterWithOptions(const Models::CreateClusterRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a Lingjun AI Computing Service cluster.
+       * @summary Creates a Lingjun cluster.
        *
        * @description Closes a remote session.
        *
@@ -192,7 +192,7 @@ namespace EfloController20221215
       /**
        * @summary Creates a Web Terminal session.
        *
-       * @description The API creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
+       * @description Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
        *
        * @param request CreateSessionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -203,7 +203,7 @@ namespace EfloController20221215
       /**
        * @summary Creates a Web Terminal session.
        *
-       * @description The API creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
+       * @description Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
        *
        * @param request CreateSessionRequest
        * @return CreateSessionResponse
@@ -334,7 +334,7 @@ namespace EfloController20221215
       Models::DescribeClusterResponse describeCluster(const Models::DescribeClusterRequest &request);
 
       /**
-       * @summary Queries the results of a diagnostic task.
+       * @summary Queries diagnostic task results.
        *
        * @param request DescribeDiagnosticResultRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -343,7 +343,7 @@ namespace EfloController20221215
       Models::DescribeDiagnosticResultResponse describeDiagnosticResultWithOptions(const Models::DescribeDiagnosticResultRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the results of a diagnostic task.
+       * @summary Queries diagnostic task results.
        *
        * @param request DescribeDiagnosticResultRequest
        * @return DescribeDiagnosticResultResponse
@@ -351,9 +351,9 @@ namespace EfloController20221215
       Models::DescribeDiagnosticResultResponse describeDiagnosticResult(const Models::DescribeDiagnosticResultRequest &request);
 
       /**
-       * @summary Queries the details of a fault report after a user submits one.
+       * @summary Queries the details of a fault report.
        *
-       * @description Queries the details of a fault report. After you call ReportNodeStatus to submit a fault report, you can obtain the report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.
+       * @description Queries the details of a fault report. After you call ReportNodeStatus to report a fault, you can obtain the fault report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.
        *
        * @param request DescribeFaultReportRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -362,9 +362,9 @@ namespace EfloController20221215
       Models::DescribeFaultReportResponse describeFaultReportWithOptions(const Models::DescribeFaultReportRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of a fault report after a user submits one.
+       * @summary Queries the details of a fault report.
        *
-       * @description Queries the details of a fault report. After you call ReportNodeStatus to submit a fault report, you can obtain the report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.
+       * @description Queries the details of a fault report. After you call ReportNodeStatus to report a fault, you can obtain the fault report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.
        *
        * @param request DescribeFaultReportRequest
        * @return DescribeFaultReportResponse
@@ -372,9 +372,9 @@ namespace EfloController20221215
       Models::DescribeFaultReportResponse describeFaultReport(const Models::DescribeFaultReportRequest &request);
 
       /**
-       * @summary Queries the details of a hypernode.
+       * @summary Queries the details of a supernode.
        *
-       * @description Queries the details of a hypernode.
+       * @description Queries the details of a supernode.
        *
        * @param request DescribeHyperNodeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -383,9 +383,9 @@ namespace EfloController20221215
       Models::DescribeHyperNodeResponse describeHyperNodeWithOptions(const Models::DescribeHyperNodeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of a hypernode.
+       * @summary Queries the details of a supernode.
        *
-       * @description Queries the details of a hypernode.
+       * @description Queries the details of a supernode.
        *
        * @param request DescribeHyperNodeRequest
        * @return DescribeHyperNodeResponse
@@ -427,9 +427,9 @@ namespace EfloController20221215
       Models::DescribeNetTestResultResponse describeNetTestResult(const Models::DescribeNetTestResultRequest &request);
 
       /**
-       * @summary Queries a list of nodes.
+       * @summary Queries the list of nodes.
        *
-       * @description Queries the details of a supernode.
+       * @description Queries the details of a super node.
        *
        * @param request DescribeNodeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -438,9 +438,9 @@ namespace EfloController20221215
       Models::DescribeNodeResponse describeNodeWithOptions(const Models::DescribeNodeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of nodes.
+       * @summary Queries the list of nodes.
        *
-       * @description Queries the details of a supernode.
+       * @description Queries the details of a super node.
        *
        * @param request DescribeNodeRequest
        * @return DescribeNodeResponse
@@ -513,7 +513,7 @@ namespace EfloController20221215
       Models::DescribeNodeTypeResponse describeNodeType(const Models::DescribeNodeTypeRequest &request);
 
       /**
-       * @summary Queries a list of regions.
+       * @summary Queries the list of region information.
        *
        * @param request DescribeRegionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -522,7 +522,7 @@ namespace EfloController20221215
       Models::DescribeRegionsResponse describeRegionsWithOptions(const Models::DescribeRegionsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of regions.
+       * @summary Queries the list of region information.
        *
        * @param request DescribeRegionsRequest
        * @return DescribeRegionsResponse
@@ -581,7 +581,7 @@ namespace EfloController20221215
       Models::DescribeVscResponse describeVsc(const Models::DescribeVscRequest &request);
 
       /**
-       * @summary Queries a list of zones.
+       * @summary Queries the list of zones.
        *
        * @param request DescribeZonesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -590,7 +590,7 @@ namespace EfloController20221215
       Models::DescribeZonesResponse describeZonesWithOptions(const Models::DescribeZonesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of zones.
+       * @summary Queries the list of zones.
        *
        * @param request DescribeZonesRequest
        * @return DescribeZonesResponse
@@ -619,7 +619,7 @@ namespace EfloController20221215
       Models::ExtendClusterResponse extendCluster(const Models::ExtendClusterRequest &request);
 
       /**
-       * @summary Queries the host group list under a cluster and the host list under each group.
+       * @summary Queries the node groups in a cluster and the hypernodes in each group.
        *
        * @param request ListClusterHyperNodesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -628,7 +628,7 @@ namespace EfloController20221215
       Models::ListClusterHyperNodesResponse listClusterHyperNodesWithOptions(const Models::ListClusterHyperNodesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the host group list under a cluster and the host list under each group.
+       * @summary Queries the node groups in a cluster and the hypernodes in each group.
        *
        * @param request ListClusterHyperNodesRequest
        * @return ListClusterHyperNodesResponse
@@ -670,7 +670,7 @@ namespace EfloController20221215
       Models::ListClustersResponse listClusters(const Models::ListClustersRequest &request);
 
       /**
-       * @summary Queries a list of diagnostic tasks.
+       * @summary Lists diagnostic tasks.
        *
        * @param request ListDiagnosticResultsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -679,7 +679,7 @@ namespace EfloController20221215
       Models::ListDiagnosticResultsResponse listDiagnosticResultsWithOptions(const Models::ListDiagnosticResultsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of diagnostic tasks.
+       * @summary Lists diagnostic tasks.
        *
        * @param request ListDiagnosticResultsRequest
        * @return ListDiagnosticResultsResponse
@@ -687,7 +687,7 @@ namespace EfloController20221215
       Models::ListDiagnosticResultsResponse listDiagnosticResults(const Models::ListDiagnosticResultsRequest &request);
 
       /**
-       * @summary Queries the list of historical fault reports.
+       * @summary Queries historical fault reports.
        *
        * @description Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
        *
@@ -698,7 +698,7 @@ namespace EfloController20221215
       Models::ListFaultReportsResponse listFaultReportsWithOptions(const Models::ListFaultReportsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of historical fault reports.
+       * @summary Queries historical fault reports.
        *
        * @description Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
        *
@@ -742,9 +742,9 @@ namespace EfloController20221215
       Models::ListFreeNodesResponse listFreeNodes(const Models::ListFreeNodesRequest &request);
 
       /**
-       * @summary Queries a list of machines.
+       * @summary Queries a list of hypernodes.
        *
-       * @description Queries the details of hyper nodes.
+       * @description Queries the details of hypernodes.
        *
        * @param tmpReq ListHyperNodesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -753,9 +753,9 @@ namespace EfloController20221215
       Models::ListHyperNodesResponse listHyperNodesWithOptions(const Models::ListHyperNodesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of machines.
+       * @summary Queries a list of hypernodes.
        *
-       * @description Queries the details of hyper nodes.
+       * @description Queries the details of hypernodes.
        *
        * @param request ListHyperNodesRequest
        * @return ListHyperNodesResponse
@@ -814,7 +814,7 @@ namespace EfloController20221215
       Models::ListMachineTypesResponse listMachineTypes(const Models::ListMachineTypesRequest &request);
 
       /**
-       * @summary Queries the list of network tests.
+       * @summary Lists network tests.
        *
        * @param request ListNetTestResultsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -823,7 +823,7 @@ namespace EfloController20221215
       Models::ListNetTestResultsResponse listNetTestResultsWithOptions(const Models::ListNetTestResultsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of network tests.
+       * @summary Lists network tests.
        *
        * @param request ListNetTestResultsRequest
        * @return ListNetTestResultsResponse
@@ -873,7 +873,7 @@ namespace EfloController20221215
       Models::ListNodeGroupRefreshTasksResponse listNodeGroupRefreshTasks(const Models::ListNodeGroupRefreshTasksRequest &request);
 
       /**
-       * @summary Queries node group information in a cluster.
+       * @summary Queries the node group information in a cluster.
        *
        * @param request ListNodeGroupsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -882,7 +882,7 @@ namespace EfloController20221215
       Models::ListNodeGroupsResponse listNodeGroupsWithOptions(const Models::ListNodeGroupsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries node group information in a cluster.
+       * @summary Queries the node group information in a cluster.
        *
        * @param request ListNodeGroupsRequest
        * @return ListNodeGroupsResponse
@@ -960,7 +960,7 @@ namespace EfloController20221215
       Models::ListVscsResponse listVscs(const Models::ListVscsRequest &request);
 
       /**
-       * @summary Restarts nodes.
+       * @summary Restarts or starts a machine.
        *
        * @param tmpReq RebootNodesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -969,7 +969,7 @@ namespace EfloController20221215
       Models::RebootNodesResponse rebootNodesWithOptions(const Models::RebootNodesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Restarts nodes.
+       * @summary Restarts or starts a machine.
        *
        * @param request RebootNodesRequest
        * @return RebootNodesResponse
@@ -1023,9 +1023,10 @@ namespace EfloController20221215
       Models::ReimageNodesResponse reimageNodes(const Models::ReimageNodesRequest &request);
 
       /**
-       * @summary Reports a fault for an abnormal node.
+       * @summary Reports faults for abnormal nodes.
        *
-       * @description Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
+       * @description 1. Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
+       * 2. When multiple nodes are reported at a time, the entire batch is processed within the same transaction. If any node fails the validation, the entire batch fails. Partial acceptance or partial failure does not occur.
        *
        * @param request ReportNodeStatusRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1034,9 +1035,10 @@ namespace EfloController20221215
       Models::ReportNodeStatusResponse reportNodeStatusWithOptions(const Models::ReportNodeStatusRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Reports a fault for an abnormal node.
+       * @summary Reports faults for abnormal nodes.
        *
-       * @description Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
+       * @description 1. Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
+       * 2. When multiple nodes are reported at a time, the entire batch is processed within the same transaction. If any node fails the validation, the entire batch fails. Partial acceptance or partial failure does not occur.
        *
        * @param request ReportNodeStatusRequest
        * @return ReportNodeStatusResponse
@@ -1044,9 +1046,9 @@ namespace EfloController20221215
       Models::ReportNodeStatusResponse reportNodeStatus(const Models::ReportNodeStatusRequest &request);
 
       /**
-       * @summary Reports issues with abnormal nodes.
+       * @summary Reports node exceptions.
        *
-       * @description Creates a session, returns a frontend endpoint, and starts a periodic task to track the session status.
+       * @description Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
        *
        * @param tmpReq ReportNodesStatusRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1055,9 +1057,9 @@ namespace EfloController20221215
       Models::ReportNodesStatusResponse reportNodesStatusWithOptions(const Models::ReportNodesStatusRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Reports issues with abnormal nodes.
+       * @summary Reports node exceptions.
        *
-       * @description Creates a session, returns a frontend endpoint, and starts a periodic task to track the session status.
+       * @description Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
        *
        * @param request ReportNodesStatusRequest
        * @return ReportNodesStatusResponse
@@ -1065,7 +1067,7 @@ namespace EfloController20221215
       Models::ReportNodesStatusResponse reportNodesStatus(const Models::ReportNodesStatusRequest &request);
 
       /**
-       * @summary Runs a Shell script on one or more Lingjun nodes.
+       * @summary Executes a shell script on one or more Lingjun nodes.
        *
        * @param tmpReq RunCommandRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1074,7 +1076,7 @@ namespace EfloController20221215
       Models::RunCommandResponse runCommandWithOptions(const Models::RunCommandRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Runs a Shell script on one or more Lingjun nodes.
+       * @summary Executes a shell script on one or more Lingjun nodes.
        *
        * @param request RunCommandRequest
        * @return RunCommandResponse
@@ -1082,7 +1084,7 @@ namespace EfloController20221215
       Models::RunCommandResponse runCommand(const Models::RunCommandRequest &request);
 
       /**
-       * @summary Sends a file to one or more Lingjun nodes.
+       * @summary Delivers a remote file to one or more Lingjun nodes.
        *
        * @param tmpReq SendFileRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1091,7 +1093,7 @@ namespace EfloController20221215
       Models::SendFileResponse sendFileWithOptions(const Models::SendFileRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Sends a file to one or more Lingjun nodes.
+       * @summary Delivers a remote file to one or more Lingjun nodes.
        *
        * @param request SendFileRequest
        * @return SendFileResponse
@@ -1099,7 +1101,7 @@ namespace EfloController20221215
       Models::SendFileResponse sendFile(const Models::SendFileRequest &request);
 
       /**
-       * @summary Scales in a CC cluster.
+       * @summary Scales in a Lingjun cluster.
        *
        * @param tmpReq ShrinkClusterRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1108,7 +1110,7 @@ namespace EfloController20221215
       Models::ShrinkClusterResponse shrinkClusterWithOptions(const Models::ShrinkClusterRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Scales in a CC cluster.
+       * @summary Scales in a Lingjun cluster.
        *
        * @param request ShrinkClusterRequest
        * @return ShrinkClusterResponse

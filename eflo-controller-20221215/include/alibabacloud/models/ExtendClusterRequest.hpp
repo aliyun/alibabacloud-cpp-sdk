@@ -124,6 +124,9 @@ namespace Models
             DARABONBA_PTR_TO_JSON(BurstingEnabled, burstingEnabled_);
             DARABONBA_PTR_TO_JSON(Category, category_);
             DARABONBA_PTR_TO_JSON(DeleteWithNode, deleteWithNode_);
+            DARABONBA_PTR_TO_JSON(Device, device_);
+            DARABONBA_PTR_TO_JSON(Encrypted, encrypted_);
+            DARABONBA_PTR_TO_JSON(KMSKeyId, KMSKeyId_);
             DARABONBA_PTR_TO_JSON(PerformanceLevel, performanceLevel_);
             DARABONBA_PTR_TO_JSON(ProvisionedIops, provisionedIops_);
             DARABONBA_PTR_TO_JSON(Size, size_);
@@ -132,6 +135,9 @@ namespace Models
             DARABONBA_PTR_FROM_JSON(BurstingEnabled, burstingEnabled_);
             DARABONBA_PTR_FROM_JSON(Category, category_);
             DARABONBA_PTR_FROM_JSON(DeleteWithNode, deleteWithNode_);
+            DARABONBA_PTR_FROM_JSON(Device, device_);
+            DARABONBA_PTR_FROM_JSON(Encrypted, encrypted_);
+            DARABONBA_PTR_FROM_JSON(KMSKeyId, KMSKeyId_);
             DARABONBA_PTR_FROM_JSON(PerformanceLevel, performanceLevel_);
             DARABONBA_PTR_FROM_JSON(ProvisionedIops, provisionedIops_);
             DARABONBA_PTR_FROM_JSON(Size, size_);
@@ -148,7 +154,8 @@ namespace Models
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
           virtual bool empty() const override { return this->burstingEnabled_ == nullptr
-        && this->category_ == nullptr && this->deleteWithNode_ == nullptr && this->performanceLevel_ == nullptr && this->provisionedIops_ == nullptr && this->size_ == nullptr; };
+        && this->category_ == nullptr && this->deleteWithNode_ == nullptr && this->device_ == nullptr && this->encrypted_ == nullptr && this->KMSKeyId_ == nullptr
+        && this->performanceLevel_ == nullptr && this->provisionedIops_ == nullptr && this->size_ == nullptr; };
           // burstingEnabled Field Functions 
           bool hasBurstingEnabled() const { return this->burstingEnabled_ != nullptr;};
           void deleteBurstingEnabled() { this->burstingEnabled_ = nullptr;};
@@ -168,6 +175,27 @@ namespace Models
           void deleteDeleteWithNode() { this->deleteWithNode_ = nullptr;};
           inline bool getDeleteWithNode() const { DARABONBA_PTR_GET_DEFAULT(deleteWithNode_, false) };
           inline DataDisk& setDeleteWithNode(bool deleteWithNode) { DARABONBA_PTR_SET_VALUE(deleteWithNode_, deleteWithNode) };
+
+
+          // device Field Functions 
+          bool hasDevice() const { return this->device_ != nullptr;};
+          void deleteDevice() { this->device_ = nullptr;};
+          inline string getDevice() const { DARABONBA_PTR_GET_DEFAULT(device_, "") };
+          inline DataDisk& setDevice(string device) { DARABONBA_PTR_SET_VALUE(device_, device) };
+
+
+          // encrypted Field Functions 
+          bool hasEncrypted() const { return this->encrypted_ != nullptr;};
+          void deleteEncrypted() { this->encrypted_ = nullptr;};
+          inline bool getEncrypted() const { DARABONBA_PTR_GET_DEFAULT(encrypted_, false) };
+          inline DataDisk& setEncrypted(bool encrypted) { DARABONBA_PTR_SET_VALUE(encrypted_, encrypted) };
+
+
+          // KMSKeyId Field Functions 
+          bool hasKMSKeyId() const { return this->KMSKeyId_ != nullptr;};
+          void deleteKMSKeyId() { this->KMSKeyId_ = nullptr;};
+          inline string getKMSKeyId() const { DARABONBA_PTR_GET_DEFAULT(KMSKeyId_, "") };
+          inline DataDisk& setKMSKeyId(string KMSKeyId) { DARABONBA_PTR_SET_VALUE(KMSKeyId_, KMSKeyId) };
 
 
           // performanceLevel Field Functions 
@@ -192,12 +220,37 @@ namespace Models
 
 
         protected:
-          // Specifies whether to enable burst (performance burst).
+          // Specifies whether to enable burstable performance.
           shared_ptr<bool> burstingEnabled_ {};
-          // The type.
+          // The disk category.
           shared_ptr<string> category_ {};
           // Specifies whether the data cloud disk is deleted when the node is unsubscribed.
           shared_ptr<bool> deleteWithNode_ {};
+          // The device name of the data cloud disk. This parameter applies only to full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For non-full image scaling, the Device parameter is set by the system by default. When you use full image scaling:
+          // 
+          // - Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image. The content is consistent with the source image data cloud disks.
+          // - If the data cloud disk is explicitly specified but the Device parameter is not set, additional empty data cloud disks are created. The quantity and properties are specified by the data cloud disk parameters provided by the user.
+          // - If the data cloud disk Device is explicitly specified but does not match the Device of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the data cloud disk parameters provided by the user.
+          // - If multiple data cloud disks and their Devices are explicitly specified, but all Devices point to the device of a single data cloud disk in the source image, only one of the specified data cloud disks matches and overwrites the source image data cloud disk. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.
+          // - If the data cloud disk Device is explicitly specified and matches the Device of the source image data cloud disk, no additional empty data cloud disks are created. The data cloud disks specified by the user correspond one-to-one with the source image data cloud disks. If the Size of the data cloud disk set by the user is less than the Size of the source image data cloud disk, HTTP status code 417 and the error message "Data disk Size can not be less than the image data disk snapshot size for Device \"/dev/xvdb\"" are returned.
+          // - Total number of data cloud disks = Number of data cloud disks mounted on the node + Number of data cloud disks restored from the image. For standard cloud disk groups, the maximum is 16. If CPFS is enabled, the maximum is 4.
+          shared_ptr<string> device_ {};
+          // Specifies whether to encrypt the data cloud disk. Valid values:
+          // - true: Encrypted.
+          // - false: Not encrypted.
+          // 
+          // Default value: false.
+          // 
+          // <notice>When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk to ensure that the created cloud disk uses the recipient\"s own key.</notice>
+          shared_ptr<bool> encrypted_ {};
+          // The KMS key ID for the data cloud disk.
+          // 
+          // If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+          // - If the cloud disk is created from an unshared encrypted snapshot: The encryption key used by the snapshot is used by default.
+          // - If the cloud disk is created from a shared encrypted snapshot: The service key is used by default.
+          // - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled: The specified account-level key is used by default.
+          // - In other cases: The service key is used by default.
+          shared_ptr<string> KMSKeyId_ {};
           // The performance parameter of the data cloud disk.
           shared_ptr<string> performanceLevel_ {};
           // The provisioned performance (IOPS). Valid values: 0 to 50000.
@@ -358,6 +411,9 @@ namespace Models
             DARABONBA_PTR_TO_JSON(BurstingEnabled, burstingEnabled_);
             DARABONBA_PTR_TO_JSON(Category, category_);
             DARABONBA_PTR_TO_JSON(DeleteWithNode, deleteWithNode_);
+            DARABONBA_PTR_TO_JSON(Device, device_);
+            DARABONBA_PTR_TO_JSON(Encrypted, encrypted_);
+            DARABONBA_PTR_TO_JSON(KMSKeyId, KMSKeyId_);
             DARABONBA_PTR_TO_JSON(PerformanceLevel, performanceLevel_);
             DARABONBA_PTR_TO_JSON(ProvisionedIops, provisionedIops_);
             DARABONBA_PTR_TO_JSON(Size, size_);
@@ -366,6 +422,9 @@ namespace Models
             DARABONBA_PTR_FROM_JSON(BurstingEnabled, burstingEnabled_);
             DARABONBA_PTR_FROM_JSON(Category, category_);
             DARABONBA_PTR_FROM_JSON(DeleteWithNode, deleteWithNode_);
+            DARABONBA_PTR_FROM_JSON(Device, device_);
+            DARABONBA_PTR_FROM_JSON(Encrypted, encrypted_);
+            DARABONBA_PTR_FROM_JSON(KMSKeyId, KMSKeyId_);
             DARABONBA_PTR_FROM_JSON(PerformanceLevel, performanceLevel_);
             DARABONBA_PTR_FROM_JSON(ProvisionedIops, provisionedIops_);
             DARABONBA_PTR_FROM_JSON(Size, size_);
@@ -382,7 +441,8 @@ namespace Models
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
           virtual bool empty() const override { return this->burstingEnabled_ == nullptr
-        && this->category_ == nullptr && this->deleteWithNode_ == nullptr && this->performanceLevel_ == nullptr && this->provisionedIops_ == nullptr && this->size_ == nullptr; };
+        && this->category_ == nullptr && this->deleteWithNode_ == nullptr && this->device_ == nullptr && this->encrypted_ == nullptr && this->KMSKeyId_ == nullptr
+        && this->performanceLevel_ == nullptr && this->provisionedIops_ == nullptr && this->size_ == nullptr; };
           // burstingEnabled Field Functions 
           bool hasBurstingEnabled() const { return this->burstingEnabled_ != nullptr;};
           void deleteBurstingEnabled() { this->burstingEnabled_ = nullptr;};
@@ -402,6 +462,27 @@ namespace Models
           void deleteDeleteWithNode() { this->deleteWithNode_ = nullptr;};
           inline bool getDeleteWithNode() const { DARABONBA_PTR_GET_DEFAULT(deleteWithNode_, false) };
           inline DataDisk& setDeleteWithNode(bool deleteWithNode) { DARABONBA_PTR_SET_VALUE(deleteWithNode_, deleteWithNode) };
+
+
+          // device Field Functions 
+          bool hasDevice() const { return this->device_ != nullptr;};
+          void deleteDevice() { this->device_ = nullptr;};
+          inline string getDevice() const { DARABONBA_PTR_GET_DEFAULT(device_, "") };
+          inline DataDisk& setDevice(string device) { DARABONBA_PTR_SET_VALUE(device_, device) };
+
+
+          // encrypted Field Functions 
+          bool hasEncrypted() const { return this->encrypted_ != nullptr;};
+          void deleteEncrypted() { this->encrypted_ = nullptr;};
+          inline bool getEncrypted() const { DARABONBA_PTR_GET_DEFAULT(encrypted_, false) };
+          inline DataDisk& setEncrypted(bool encrypted) { DARABONBA_PTR_SET_VALUE(encrypted_, encrypted) };
+
+
+          // KMSKeyId Field Functions 
+          bool hasKMSKeyId() const { return this->KMSKeyId_ != nullptr;};
+          void deleteKMSKeyId() { this->KMSKeyId_ = nullptr;};
+          inline string getKMSKeyId() const { DARABONBA_PTR_GET_DEFAULT(KMSKeyId_, "") };
+          inline DataDisk& setKMSKeyId(string KMSKeyId) { DARABONBA_PTR_SET_VALUE(KMSKeyId_, KMSKeyId) };
 
 
           // performanceLevel Field Functions 
@@ -426,19 +507,44 @@ namespace Models
 
 
         protected:
-          // Specifies whether to enable burst (performance burst).
+          // Specifies whether to enable burstable performance.
           shared_ptr<bool> burstingEnabled_ {};
-          // The cloud disk type. Valid values:
+          // The disk category. Valid values:
           // 
-          //  - cloud_essd: Enterprise SSD (ESSD) cloud disk.
+          //  - cloud_essd: ESSD.
           shared_ptr<string> category_ {};
           // Specifies whether the data cloud disk is deleted when the node is unsubscribed.
           shared_ptr<bool> deleteWithNode_ {};
-          // The performance level (PL) of the ESSD cloud disk used as a system cloud disk. Valid values:
-          // - PL0: A maximum of 10,000 random read/write IOPS per disk.
-          // - PL1: A maximum of 50,000 random read/write IOPS per disk.
+          // The device name of the data cloud disk. This parameter applies only to full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For non-full image scaling, the Device parameter is set by the system by default. When you use full image scaling:
+          // 
+          // - Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image. The content is consistent with the source image data cloud disks.
+          // - If the data cloud disk is explicitly specified but the Device parameter is not set, additional empty data cloud disks are created. The quantity and properties are specified by the data cloud disk parameters provided by the user.
+          // - If the data cloud disk Device is explicitly specified but does not match the Device of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the data cloud disk parameters provided by the user.
+          // - If multiple data cloud disks and their Devices are explicitly specified, but all Devices point to the device of a single data cloud disk in the source image, only one of the specified data cloud disks matches and overwrites the source image data cloud disk. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.
+          // - If the data cloud disk Device is explicitly specified and matches the Device of the source image data cloud disk, no additional empty data cloud disks are created. The data cloud disks specified by the user correspond one-to-one with the source image data cloud disks. If the Size of the data cloud disk set by the user is less than the Size of the source image data cloud disk, HTTP status code 417 and the error message "Data disk Size can not be less than the image data disk snapshot size for Device \"/dev/xvdb\"" are returned.
+          // - Total number of data cloud disks = Number of data cloud disks mounted on the node + Number of data cloud disks restored from the image. For standard cloud disk groups, the maximum is 16. If CPFS is enabled, the maximum is 4.
+          shared_ptr<string> device_ {};
+          // Specifies whether to encrypt the data cloud disk. Valid values:
+          // - true: Encrypted.
+          // - false: Not encrypted.
+          // 
+          // Default value: false.
+          // 
+          // <notice>When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk to ensure that the created cloud disk uses the recipient\"s own key.</notice>
+          shared_ptr<bool> encrypted_ {};
+          // The KMS key ID for the data cloud disk.
+          // 
+          // If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+          // - If the cloud disk is created from an unshared encrypted snapshot: The encryption key used by the snapshot is used by default.
+          // - If the cloud disk is created from a shared encrypted snapshot: The service key is used by default.
+          // - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled: The specified account-level key is used by default.
+          // - In other cases: The service key is used by default.
+          shared_ptr<string> KMSKeyId_ {};
+          // The performance level of the ESSD when it is used as the system cloud disk. Valid values:
+          // - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
+          // - PL1: A single disk can deliver up to 50,000 random read/write IOPS.
           shared_ptr<string> performanceLevel_ {};
-          // The provisioned performance of read/write IOPS for the ESSD AutoPL cloud disk (per disk).
+          // The read and write IOPS of the provisioned performance for a single ESSD AutoPL cloud disk.
           shared_ptr<int64_t> provisionedIops_ {};
           // The disk size. Unit: GiB.
           shared_ptr<int32_t> size_ {};
@@ -503,7 +609,7 @@ namespace Models
         shared_ptr<vector<HyperNodes::DataDisk>> dataDisk_ {};
         // The hostname.
         shared_ptr<string> hostname_ {};
-        // The hyper node ID.
+        // The hypernode ID.
         shared_ptr<string> hyperNodeId_ {};
         // The logon password.
         shared_ptr<string> loginPassword_ {};
@@ -633,17 +739,17 @@ namespace Models
 
 
     protected:
-      // The number of nodes to purchase. Valid values: 0 to 500. If Amount is set to 0, no nodes are purchased and existing nodes are used for scale-out. If Amount is set to a value from 1 to 500, the specified number of nodes are purchased and used for scale-out. Default value: 0.
+      // The number of nodes to purchase. Valid values: 0 to 500. If the Amount parameter is set to 0, no nodes are purchased, and existing nodes are used for scaling. If the Amount parameter is set to a value from 1 to 500, a specified number of nodes are purchased and used for scaling. Default value: 0.
       shared_ptr<int64_t> amount_ {};
-      // Specifies whether to enable auto-renewal for the purchased nodes. This parameter takes effect when Amount is not 0 and ChargeType is set to PREPAY or POSTPAY. Valid values: True: Enable auto-renewal. False: Disable auto-renewal. Default value: False.
+      // Specifies whether to enable auto-renewal for the purchased node. This parameter takes effect only when the Amount parameter is not set to 0 and the ChargeType parameter is set to PREPAY or POSTPAY. Valid values: True: Auto-renewal is enabled. False: Auto-renewal is disabled. Default value: False.
       shared_ptr<bool> autoRenew_ {};
-      // The billing method of the nodes. This parameter does not take effect when Amount is set to 0. Valid values: PREPAY: subscription. POSTPAY: pay-as-you-go. Default value: PREPAY.
+      // The billing method of the node. This parameter does not take effect when the Amount parameter is set to 0. Valid values: PREPAY: subscription; POSTPAY: pay-as-you-go. Default value: PREPAY.
       shared_ptr<string> chargeType_ {};
-      // The hostnames of the purchased nodes. This parameter does not take effect when Amount is set to 0.
+      // The hostnames of the purchased nodes. This parameter does not take effect when the Amount parameter is set to 0.
       shared_ptr<vector<string>> hostnames_ {};
-      // The list of hyper nodes.
+      // The list of hypernodes.
       shared_ptr<vector<NodeGroups::HyperNodes>> hyperNodes_ {};
-      // The logon password of the purchased nodes. This parameter does not take effect when Amount is set to 0.
+      // The logon password of the purchased node. This parameter does not take effect when the Amount parameter is set to 0.
       shared_ptr<string> loginPassword_ {};
       // The node group ID.
       shared_ptr<string> nodeGroupId_ {};
@@ -651,11 +757,11 @@ namespace Models
       shared_ptr<vector<NodeGroups::NodeTag>> nodeTag_ {};
       // The list of nodes.
       shared_ptr<vector<NodeGroups::Nodes>> nodes_ {};
-      // The subscription duration of the purchased nodes. Unit: months. Valid values: 1, 6, 12, 24, 36, and 48. This parameter takes effect when Amount is not 0 and ChargeType is set to PREPAY.
+      // The subscription period of the node. Unit: months. Valid values: 1, 6, 12, 24, 36, and 48. This parameter takes effect only when the Amount parameter is not set to 0 and the ChargeType parameter is set to PREPAY.
       shared_ptr<int64_t> period_ {};
       // The savings plan ID.
       shared_ptr<string> savingsPlanId_ {};
-      // The custom executable shell script. The script must be in Base64 encoding. The maximum size of the raw data is 16 KB.
+      // The custom executable shell script. The script must be Base64-encoded. The maximum size of the raw data is 16 KB.
       shared_ptr<string> userData_ {};
       // The vSwitch ID.
       shared_ptr<string> vSwitchId_ {};
@@ -751,7 +857,7 @@ namespace Models
         protected:
           // The bond name.
           shared_ptr<string> name_ {};
-          // The cluster subnet from which the IP address is allocated.
+          // The source cluster subnet for IP addresses.
           shared_ptr<string> subnet_ {};
         };
 
@@ -850,7 +956,7 @@ namespace Models
         protected:
           // The bond name.
           shared_ptr<string> name_ {};
-          // The cluster subnet from which the IP address is allocated.
+          // The source cluster subnet for IP addresses.
           shared_ptr<string> subnet_ {};
         };
 
@@ -940,7 +1046,7 @@ namespace Models
         protected:
           // The bond name.
           shared_ptr<string> name_ {};
-          // The cluster subnet from which the IP address is allocated.
+          // The source cluster subnet for IP addresses.
           shared_ptr<string> subnet_ {};
         };
 
@@ -1060,11 +1166,11 @@ namespace Models
   protected:
     // The cluster ID.
     shared_ptr<string> clusterId_ {};
-    // Specifies whether to skip failed nodes. Default value: False.
+    // Specifies whether to skip failed nodes. Default value: false.
     shared_ptr<bool> ignoreFailedNodeTasks_ {};
-    // The combined policy for IP allocation. Each policy can use only one policy type, and multiple policies can be combined.
+    // The combined IP allocation policies. Each policy supports only one policy type, and multiple policies can be combined.
     shared_ptr<vector<ExtendClusterRequest::IpAllocationPolicy>> ipAllocationPolicy_ {};
-    // The node group.
+    // The node groups.
     shared_ptr<vector<ExtendClusterRequest::NodeGroups>> nodeGroups_ {};
     // The zone ID of the vSwitch.
     shared_ptr<string> vSwitchZoneId_ {};

@@ -70,7 +70,7 @@ namespace Models
     shared_ptr<string> accessDeniedDetail_ {};
     // The error message.
     shared_ptr<string> errorMessage_ {};
-    // The fault report ID.
+    // The fault report ID. When multiple nodes are reported at a time, multiple fault report IDs are returned and separated by commas. The order of the IDs is consistent with the order of the nodes in the request.
     shared_ptr<string> reportId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

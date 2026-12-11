@@ -180,7 +180,7 @@ namespace Models
       shared_ptr<string> vscId_ {};
       // The custom name of the VSC.
       shared_ptr<string> vscName_ {};
-      // The type of the VSC. Valid values: \\`primary\\` and \\`standard\\`.
+      // The type of the VSC. Valid values: \`primary\` and \`standard\`.
       shared_ptr<string> vscType_ {};
     };
 
@@ -224,7 +224,7 @@ namespace Models
 
 
   protected:
-    // This parameter is not returned. Use the \\`TotalCount\\` parameter instead.
+    // This parameter is not returned. Use the \`TotalCount\` parameter instead.
     shared_ptr<int32_t> maxResults_ {};
     // The token to retrieve the next page of results. If this parameter is empty, all results have been returned.
     // 

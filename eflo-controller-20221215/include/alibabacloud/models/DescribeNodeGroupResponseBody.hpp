@@ -71,11 +71,15 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const SystemDisk& obj) { 
         DARABONBA_PTR_TO_JSON(Category, category_);
+        DARABONBA_PTR_TO_JSON(Encrypted, encrypted_);
+        DARABONBA_PTR_TO_JSON(KMSKeyId, KMSKeyId_);
         DARABONBA_PTR_TO_JSON(PerformanceLevel, performanceLevel_);
         DARABONBA_PTR_TO_JSON(Size, size_);
       };
       friend void from_json(const Darabonba::Json& j, SystemDisk& obj) { 
         DARABONBA_PTR_FROM_JSON(Category, category_);
+        DARABONBA_PTR_FROM_JSON(Encrypted, encrypted_);
+        DARABONBA_PTR_FROM_JSON(KMSKeyId, KMSKeyId_);
         DARABONBA_PTR_FROM_JSON(PerformanceLevel, performanceLevel_);
         DARABONBA_PTR_FROM_JSON(Size, size_);
       };
@@ -91,12 +95,26 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->category_ == nullptr
-        && this->performanceLevel_ == nullptr && this->size_ == nullptr; };
+        && this->encrypted_ == nullptr && this->KMSKeyId_ == nullptr && this->performanceLevel_ == nullptr && this->size_ == nullptr; };
       // category Field Functions 
       bool hasCategory() const { return this->category_ != nullptr;};
       void deleteCategory() { this->category_ = nullptr;};
       inline string getCategory() const { DARABONBA_PTR_GET_DEFAULT(category_, "") };
       inline SystemDisk& setCategory(string category) { DARABONBA_PTR_SET_VALUE(category_, category) };
+
+
+      // encrypted Field Functions 
+      bool hasEncrypted() const { return this->encrypted_ != nullptr;};
+      void deleteEncrypted() { this->encrypted_ = nullptr;};
+      inline bool getEncrypted() const { DARABONBA_PTR_GET_DEFAULT(encrypted_, false) };
+      inline SystemDisk& setEncrypted(bool encrypted) { DARABONBA_PTR_SET_VALUE(encrypted_, encrypted) };
+
+
+      // KMSKeyId Field Functions 
+      bool hasKMSKeyId() const { return this->KMSKeyId_ != nullptr;};
+      void deleteKMSKeyId() { this->KMSKeyId_ = nullptr;};
+      inline string getKMSKeyId() const { DARABONBA_PTR_GET_DEFAULT(KMSKeyId_, "") };
+      inline SystemDisk& setKMSKeyId(string KMSKeyId) { DARABONBA_PTR_SET_VALUE(KMSKeyId_, KMSKeyId) };
 
 
       // performanceLevel Field Functions 
@@ -116,22 +134,41 @@ namespace Models
     protected:
       // The category of the cloud disk.
       shared_ptr<string> category_ {};
-      // The performance level (PL) of the ESSD used as the system cloud disk. Valid values:
-      // - PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.
-      // - PL1: A single ESSD can deliver up to 50,000 random read/write IOPS.
+      // Specifies whether the system cloud disk is encrypted. Valid values:
+      // - true: The system cloud disk is encrypted.
+      // - false: The system cloud disk is not encrypted.
+      // 
+      // Default value: false.
+      // 
+      // 
+      // >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk. This ensures that the created cloud disk uses the key of the account that the image is shared with.</notice>
+      // 
+      // > You cannot encrypt the system cloud disk when you create an instance in Hong Kong (China) Zone D or Singapore Zone A.
+      shared_ptr<bool> encrypted_ {};
+      // The KMS key ID for the system cloud disk.
+      // 
+      // If the Encrypted parameter is set to true but KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+      // - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.
+      // - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
+      // - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
+      // - In other cases, the service key is used by default.
+      shared_ptr<string> KMSKeyId_ {};
+      // The performance level of the ESSD used as the system cloud disk. Valid values:
+      // - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
+      // - PL1: A single disk can deliver up to 50,000 random read/write IOPS.
       shared_ptr<string> performanceLevel_ {};
       // The size of the system cloud disk. Unit: GiB. Valid values:
       // 
-      // - Premium performance disk: 20 to 500.
+      // - Basic cloud disk: 20 to 500.
       // - ESSD:
       //   - PL0: 1 to 2048.
       //   - PL1: 20 to 2048.
       //   - PL2: 461 to 2048.
       //   - PL3: 1261 to 2048.
-      // - ESSD AutoPL: 1 to 2048.
+      // - ESSD AutoPL cloud disk: 1 to 2048.
       // - Other cloud disk types: 20 to 2048.
       // 
-      // Default value: max{20, size of the image specified by the parameter ImageId}.
+      // Default value: max{20, the size of the image specified by the ImageId parameter}.
       shared_ptr<int32_t> size_ {};
     };
 
@@ -285,48 +322,48 @@ namespace Models
   protected:
     // The zone.
     shared_ptr<string> az_ {};
-    // The cluster ID.
+    // The ID of the cluster.
     shared_ptr<string> clusterId_ {};
-    // The cluster name.
+    // The name of the cluster.
     shared_ptr<string> clusterName_ {};
-    // The creation time. The time is in ISO 8601 format.
+    // The creation time in ISO 8601 format.
     shared_ptr<string> createTime_ {};
-    // Indicates whether file storage mounting is supported.
+    // Specifies whether file storage mounting is supported.
     shared_ptr<bool> fileSystemMountEnabled_ {};
-    // The image ID.
+    // The ID of the image.
     shared_ptr<string> imageId_ {};
     // The image name.
     shared_ptr<string> imageName_ {};
     // The name of the key pair.
     shared_ptr<string> keyPairName_ {};
     // Valid values:
-    // • password: The group supports only password-based logon. 
-    // • keypair: The group supports only key pair-based logon. 
-    // • both: The group supports both password-based and key pair-based logon.
+    // - password: The current group supports only password logon. 
+    // - keypair: The current group supports only key pair logon. 
+    // - both: The current group supports both password and key pair logon.
     // 
-    // If the value is empty, no logon method is configured for the group.
+    // If this parameter is empty, no logon method is configured for the group.
     shared_ptr<string> loginType_ {};
     // The machine type.
     shared_ptr<string> machineType_ {};
     // The number of nodes.
     shared_ptr<string> nodeCount_ {};
-    // The node group description.
+    // The description of the node group.
     shared_ptr<string> nodeGroupDescription_ {};
-    // The node group ID.
+    // The ID of the node group.
     shared_ptr<string> nodeGroupId_ {};
-    // The node group name.
+    // The name of the node group.
     shared_ptr<string> nodeGroupName_ {};
-    // The name of the RAM role for the node. You can call the RAM API ListRoles to query the RAM roles that you have created.
+    // The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created.
     shared_ptr<string> ramRoleName_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
     // The system cloud disk information.
     shared_ptr<DescribeNodeGroupResponseBody::SystemDisk> systemDisk_ {};
-    // The update time. The time is in ISO 8601 format.
+    // The update time in ISO 8601 format.
     shared_ptr<string> updateTime_ {};
     // The user-defined script.
     shared_ptr<string> userData_ {};
-    // Indicates whether GPU virtualization slicing is supported.
+    // Specifies whether GPU virtualization and partitioning are supported.
     shared_ptr<bool> virtualGpuEnabled_ {};
   };
 

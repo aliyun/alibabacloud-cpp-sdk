@@ -260,15 +260,15 @@ namespace Models
       shared_ptr<string> commodityCode_ {};
       // The creation time. The time is in ISO 8601 format.
       shared_ptr<string> createTime_ {};
-      // The machine expiration time. The time is in ISO 8601 format. The Z in the example indicates UTC.
+      // The expiration time of the machine. The time is in ISO 8601 format. The Z in the example indicates UTC.
       shared_ptr<string> expireTime_ {};
-      // Indicates whether file storage mounting is supported.
+      // Specifies whether file system mounting is supported.
       shared_ptr<bool> fileSystemMountEnabled_ {};
       // The hostname.
       shared_ptr<string> hostname_ {};
       // The cluster number.
       shared_ptr<string> hpnZone_ {};
-      // The node ID.
+      // The hypernode ID.
       shared_ptr<string> hyperNodeId_ {};
       // The machine type.
       shared_ptr<string> machineType_ {};
@@ -276,7 +276,7 @@ namespace Models
       shared_ptr<string> nodeGroupId_ {};
       // The node group name.
       shared_ptr<string> nodeGroupName_ {};
-      // The hypernode status.
+      // The hypernode operating state.
       shared_ptr<string> operatingState_ {};
       // The node status.
       shared_ptr<string> status_ {};
@@ -318,9 +318,9 @@ namespace Models
 
 
   protected:
-    // The node list.
+    // The hypernode list.
     shared_ptr<vector<ListClusterHyperNodesResponseBody::HyperNodes>> hyperNodes_ {};
-    // The pagination token returned in this call.
+    // The query token returned by the current call.
     shared_ptr<string> nextToken_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

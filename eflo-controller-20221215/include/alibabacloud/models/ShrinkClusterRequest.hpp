@@ -117,7 +117,7 @@ namespace Models
 
 
       protected:
-        // The hyper node ID.
+        // The hypernode ID.
         shared_ptr<string> hyperNodeId_ {};
       };
 
@@ -149,11 +149,11 @@ namespace Models
 
 
     protected:
-      // The list of hyper nodes.
+      // The hypernode list.
       shared_ptr<vector<NodeGroups::HyperNodes>> hyperNodes_ {};
       // The node group ID.
       shared_ptr<string> nodeGroupId_ {};
-      // The list of nodes.
+      // The node list.
       shared_ptr<vector<NodeGroups::Nodes>> nodes_ {};
     };
 
@@ -185,9 +185,9 @@ namespace Models
   protected:
     // The cluster ID.
     shared_ptr<string> clusterId_ {};
-    // Specifies whether to skip failed nodes. The default value is False.
+    // Specifies whether to skip failed nodes. Default value: false.
     shared_ptr<bool> ignoreFailedNodeTasks_ {};
-    // The information about the node groups.
+    // The node group information. Note: This parameter is actually required. If it is not provided, the API returns a 400 InvalidParameter error (NodeGroups field required).
     shared_ptr<vector<ShrinkClusterRequest::NodeGroups>> nodeGroups_ {};
   };
 

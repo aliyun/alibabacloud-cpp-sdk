@@ -16,6 +16,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AccessDeniedDetail, accessDeniedDetail_);
       DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
       DARABONBA_PTR_TO_JSON(Description, description_);
+      DARABONBA_PTR_TO_JSON(DiagnosisResult, diagnosisResult_);
       DARABONBA_PTR_TO_JSON(DiagnosisType, diagnosisType_);
       DARABONBA_PTR_TO_JSON(ErrorMessage, errorMessage_);
       DARABONBA_PTR_TO_JSON(FinishTime, finishTime_);
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(AccessDeniedDetail, accessDeniedDetail_);
       DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
+      DARABONBA_PTR_FROM_JSON(DiagnosisResult, diagnosisResult_);
       DARABONBA_PTR_FROM_JSON(DiagnosisType, diagnosisType_);
       DARABONBA_PTR_FROM_JSON(ErrorMessage, errorMessage_);
       DARABONBA_PTR_FROM_JSON(FinishTime, finishTime_);
@@ -46,8 +48,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->accessDeniedDetail_ == nullptr
-        && this->createTime_ == nullptr && this->description_ == nullptr && this->diagnosisType_ == nullptr && this->errorMessage_ == nullptr && this->finishTime_ == nullptr
-        && this->reportId_ == nullptr && this->requestId_ == nullptr && this->status_ == nullptr; };
+        && this->createTime_ == nullptr && this->description_ == nullptr && this->diagnosisResult_ == nullptr && this->diagnosisType_ == nullptr && this->errorMessage_ == nullptr
+        && this->finishTime_ == nullptr && this->reportId_ == nullptr && this->requestId_ == nullptr && this->status_ == nullptr; };
     // accessDeniedDetail Field Functions 
     bool hasAccessDeniedDetail() const { return this->accessDeniedDetail_ != nullptr;};
     void deleteAccessDeniedDetail() { this->accessDeniedDetail_ = nullptr;};
@@ -67,6 +69,13 @@ namespace Models
     void deleteDescription() { this->description_ = nullptr;};
     inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
     inline DescribeFaultReportResponseBody& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
+    // diagnosisResult Field Functions 
+    bool hasDiagnosisResult() const { return this->diagnosisResult_ != nullptr;};
+    void deleteDiagnosisResult() { this->diagnosisResult_ = nullptr;};
+    inline string getDiagnosisResult() const { DARABONBA_PTR_GET_DEFAULT(diagnosisResult_, "") };
+    inline DescribeFaultReportResponseBody& setDiagnosisResult(string diagnosisResult) { DARABONBA_PTR_SET_VALUE(diagnosisResult_, diagnosisResult) };
 
 
     // diagnosisType Field Functions 
@@ -112,21 +121,23 @@ namespace Models
 
 
   protected:
-    // The details about the access denial.
+    // The access denial details.
     shared_ptr<string> accessDeniedDetail_ {};
     // The time when the fault report was created. The time is in the YYYY-MM-DD HH:mm:ss format.
     shared_ptr<string> createTime_ {};
     // The description of the fault report.
     shared_ptr<string> description_ {};
+    // The fault type in the diagnosis result. The value is displayed in Chinese on the China site and in English on the international site.
+    shared_ptr<string> diagnosisResult_ {};
     // The diagnosis type.
     shared_ptr<string> diagnosisType_ {};
     // The error message.
     shared_ptr<string> errorMessage_ {};
-    // The time when the fault report was processed. The time is in the YYYY-MM-DD HH:mm:ss format.
+    // The time when the fault report was completed. The time is in the YYYY-MM-DD HH:mm:ss format.
     shared_ptr<string> finishTime_ {};
-    // The report ID.
+    // The ID of the fault report.
     shared_ptr<string> reportId_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The status of the fault report.
     shared_ptr<string> status_ {};

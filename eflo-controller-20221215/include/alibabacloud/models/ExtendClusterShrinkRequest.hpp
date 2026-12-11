@@ -86,11 +86,11 @@ namespace Models
   protected:
     // The cluster ID.
     shared_ptr<string> clusterId_ {};
-    // Specifies whether to skip failed nodes. Default value: False.
+    // Specifies whether to skip failed nodes. Default value: false.
     shared_ptr<bool> ignoreFailedNodeTasks_ {};
-    // The combined policy for IP allocation. Each policy can use only one policy type, and multiple policies can be combined.
+    // The combined IP allocation policies. Each policy supports only one policy type, and multiple policies can be combined.
     shared_ptr<string> ipAllocationPolicyShrink_ {};
-    // The node group.
+    // The node groups.
     shared_ptr<string> nodeGroupsShrink_ {};
     // The zone ID of the vSwitch.
     shared_ptr<string> vSwitchZoneId_ {};

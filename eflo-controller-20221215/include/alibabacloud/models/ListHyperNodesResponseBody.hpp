@@ -258,37 +258,37 @@ namespace Models
 
 
     protected:
-      // The cluster ID.
+      // The ID of the cluster.
       shared_ptr<string> clusterId_ {};
-      // The cluster name.
+      // The name of the cluster.
       shared_ptr<string> clusterName_ {};
       // The commodity code.
       shared_ptr<string> commodityCode_ {};
-      // The creation time. The time is in ISO 8601 format.
+      // The time when the hypernode was created. The time follows the ISO 8601 standard.
       shared_ptr<string> createTime_ {};
-      // The expiration time. The time is in ISO 8601 format. The Z in the example indicates UTC.
+      // The time when the hypernode expires. The time follows the ISO 8601 standard. The Z in the example indicates UTC.
       shared_ptr<string> expireTime_ {};
       // The hostname.
       shared_ptr<string> hostname_ {};
       // The cluster number.
       shared_ptr<string> hpnZone_ {};
-      // The node ID.
+      // The ID of the hypernode.
       shared_ptr<string> hyperNodeId_ {};
       // The machine type.
       shared_ptr<string> machineType_ {};
-      // The node group ID.
+      // The ID of the node group.
       shared_ptr<string> nodeGroupId_ {};
-      // The node group.
+      // The name of the node group.
       shared_ptr<string> nodeGroupName_ {};
-      // The hyper node status.
+      // The operating state of the hypernode.
       shared_ptr<string> operatingState_ {};
-      // The resource group ID.
+      // The ID of the resource group.
       shared_ptr<string> resourceGroupId_ {};
-      // The node status.
+      // The status of the node.
       shared_ptr<string> status_ {};
       // The list of tags.
       shared_ptr<vector<HyperNodes::Tags>> tags_ {};
-      // The task ID.
+      // The ID of the task.
       shared_ptr<string> taskId_ {};
       // The zone ID.
       shared_ptr<string> zoneId_ {};
@@ -327,17 +327,16 @@ namespace Models
 
 
   protected:
-    // The list of nodes.
+    // The list of hypernodes.
     shared_ptr<vector<ListHyperNodesResponseBody::HyperNodes>> hyperNodes_ {};
-    // The number of entries per page in a paged query. Maximum value: 100.
+    // The maximum number of entries to return per page for paging in a paged query. Maximum value: 100.
     // 
     // Default value:
     // 
-    // - If this parameter is not specified or is set to a value less than 20, the default value is 20.
-    // 
-    // - If this parameter is set to a value greater than 100, the default value is 100.
+    // - If no Settings are specified or the Settings value is less than 20, the default value is 20.
+    // - If the Settings value is greater than 100, the default value is 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The NextToken for the next page. Include this value when requesting the next page.
+    // The token used to query the next page. Include this value in the request to query the next page.
     shared_ptr<string> nextToken_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

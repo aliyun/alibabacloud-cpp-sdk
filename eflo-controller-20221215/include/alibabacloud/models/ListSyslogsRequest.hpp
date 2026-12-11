@@ -88,15 +88,15 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> fromTime_ {};
-    // The token for the next page. Include this token when you retrieve the next page of results.
+    // The token for the next page. Include this token to retrieve the next page of data.
     shared_ptr<string> nextToken_ {};
     // The node ID.
     // 
     // This parameter is required.
     shared_ptr<string> nodeId_ {};
-    // The query condition.
+    // The query conditions.
     shared_ptr<string> query_ {};
-    // Specifies whether to query logs in reverse chronological order.
+    // Specifies whether to search in reverse chronological order.
     shared_ptr<bool> reverse_ {};
     // The end time. Specify a UNIX timestamp in seconds.
     // 

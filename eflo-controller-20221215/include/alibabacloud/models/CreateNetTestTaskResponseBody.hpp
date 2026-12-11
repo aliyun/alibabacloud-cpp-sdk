@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the request.
+    // Id of the request
     shared_ptr<string> requestId_ {};
-    // The ID of the network test task. This ID is the unique identifier for the task.
+    // The ID of the started test task, which is the unique identifier of the network test task.
     shared_ptr<string> testId_ {};
   };
 

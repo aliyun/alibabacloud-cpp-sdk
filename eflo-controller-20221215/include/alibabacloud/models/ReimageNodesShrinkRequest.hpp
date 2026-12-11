@@ -68,9 +68,9 @@ namespace Models
   protected:
     // The cluster ID.
     shared_ptr<string> clusterId_ {};
-    // Specifies whether to skip failed nodes. Default value: False.
+    // Specifies whether to skip failed nodes. Default value: false.
     shared_ptr<bool> ignoreFailedNodeTasks_ {};
-    // The list of nodes.
+    // The list of nodes. The node IDs must belong to created Lingjun nodes. You can obtain the node IDs by calling the ListClusterNodes or ListFreeNodes operation.
     shared_ptr<string> nodesShrink_ {};
     // The custom executable shell script. The script must be Base64-encoded. The maximum size of the raw data is 16 KB.
     shared_ptr<string> userData_ {};

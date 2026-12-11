@@ -147,19 +147,19 @@ namespace Models
     shared_ptr<string> hpnZone_ {};
     // The machine type.
     shared_ptr<string> machineType_ {};
-    // The number of entries per page in a paged query. Maximum value: 100.
+    // The maximum number of results per paging for a paged query. Maximum value: 100.
     // 
     // Default value:
     // 
-    // •If this parameter is not specified or is set to a value less than 20, the default value is 20.
+    // - If this parameter is not specified or the Settings value is less than 20, the default value is 20.
     // 
-    // •If this parameter is set to a value greater than 100, the default value is 100.
+    // - If the Settings value is greater than 100, the default value is 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Set this parameter to the value of NextToken that was returned from the last API call.
+    // The pagination token. The value is the NextToken parameter returned by the previous API call.
     shared_ptr<string> nextToken_ {};
     // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
-    // The list of unused node statuses to return.
+    // The list of statuses of unused nodes to return.
     shared_ptr<vector<string>> status_ {};
     // The list of tags.
     shared_ptr<vector<ListFreeHyperNodesRequest::Tags>> tags_ {};

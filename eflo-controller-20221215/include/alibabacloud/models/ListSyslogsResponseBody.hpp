@@ -223,7 +223,7 @@ namespace Models
       shared_ptr<string> clusterId_ {};
       // The security domain of the client.
       shared_ptr<string> domain_ {};
-      // The Linux syslog standard field.
+      // The standard Linux syslog facility field.
       shared_ptr<string> facility_ {};
       // The hostname of the client.
       shared_ptr<string> hostname_ {};
@@ -233,27 +233,27 @@ namespace Models
       shared_ptr<string> msg_ {};
       // The node ID.
       shared_ptr<string> nodeId_ {};
-      // The Linux syslog standard field.
+      // The standard Linux syslog facility field.
       shared_ptr<string> severity_ {};
       // The unique identifier of the machine.
       shared_ptr<string> sn_ {};
       // The hostname of the syslog server.
       shared_ptr<string> source_ {};
-      // The Linux syslog standard field.
+      // The standard Linux syslog facility field.
       shared_ptr<string> syslogtag_ {};
-      // The tag for the hostname.
+      // The hostname tag.
       shared_ptr<string> tagHostname_ {};
-      // The tag for the pack ID.
+      // The pack ID tag.
       shared_ptr<string> tagPackId_ {};
-      // The tag for the path.
+      // The path tag.
       shared_ptr<string> tagPath_ {};
-      // The tag for the receive time. Specify a UNIX timestamp in seconds.
+      // The receive time tag. The value is a UNIX timestamp in seconds.
       shared_ptr<string> tagReceiveTime_ {};
-      // The tag for the user-defined ID.
+      // The user-defined ID tag.
       shared_ptr<string> tagUserDefinedId_ {};
-      // The time in UNIX timestamp format.
+      // The UNIX timestamp.
       shared_ptr<string> time_ {};
-      // The topic, which is logserver or log2sls. Both are syslog servers. logserver collects logs over TCP, and log2sls collects logs over UDP.
+      // The topic. Valid values: logserver and log2sls. Both are syslog servers. logserver collects logs over TCP, and log2sls collects logs over UDP.
       shared_ptr<string> topic_ {};
     };
 
@@ -283,9 +283,9 @@ namespace Models
 
 
   protected:
-    // The paginated list of log objects.
+    // The paginated list of logs.
     shared_ptr<vector<ListSyslogsResponseBody::Logs>> logs_ {};
-    // The NextToken for the next page. Include this value in the request to retrieve the next page of results.
+    // The token for the next page. Include this value to request the next page of data.
     shared_ptr<string> nextToken_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

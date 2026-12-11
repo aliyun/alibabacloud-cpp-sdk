@@ -41,6 +41,7 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const Reports& obj) { 
         DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
         DARABONBA_PTR_TO_JSON(Description, description_);
+        DARABONBA_PTR_TO_JSON(DiagnosisResult, diagnosisResult_);
         DARABONBA_PTR_TO_JSON(DiagnosisType, diagnosisType_);
         DARABONBA_PTR_TO_JSON(FinishTime, finishTime_);
         DARABONBA_PTR_TO_JSON(NodeId, nodeId_);
@@ -50,6 +51,7 @@ namespace Models
       friend void from_json(const Darabonba::Json& j, Reports& obj) { 
         DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
         DARABONBA_PTR_FROM_JSON(Description, description_);
+        DARABONBA_PTR_FROM_JSON(DiagnosisResult, diagnosisResult_);
         DARABONBA_PTR_FROM_JSON(DiagnosisType, diagnosisType_);
         DARABONBA_PTR_FROM_JSON(FinishTime, finishTime_);
         DARABONBA_PTR_FROM_JSON(NodeId, nodeId_);
@@ -68,8 +70,8 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->createTime_ == nullptr
-        && this->description_ == nullptr && this->diagnosisType_ == nullptr && this->finishTime_ == nullptr && this->nodeId_ == nullptr && this->reportId_ == nullptr
-        && this->status_ == nullptr; };
+        && this->description_ == nullptr && this->diagnosisResult_ == nullptr && this->diagnosisType_ == nullptr && this->finishTime_ == nullptr && this->nodeId_ == nullptr
+        && this->reportId_ == nullptr && this->status_ == nullptr; };
       // createTime Field Functions 
       bool hasCreateTime() const { return this->createTime_ != nullptr;};
       void deleteCreateTime() { this->createTime_ = nullptr;};
@@ -82,6 +84,13 @@ namespace Models
       void deleteDescription() { this->description_ = nullptr;};
       inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
       inline Reports& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
+      // diagnosisResult Field Functions 
+      bool hasDiagnosisResult() const { return this->diagnosisResult_ != nullptr;};
+      void deleteDiagnosisResult() { this->diagnosisResult_ = nullptr;};
+      inline string getDiagnosisResult() const { DARABONBA_PTR_GET_DEFAULT(diagnosisResult_, "") };
+      inline Reports& setDiagnosisResult(string diagnosisResult) { DARABONBA_PTR_SET_VALUE(diagnosisResult_, diagnosisResult) };
 
 
       // diagnosisType Field Functions 
@@ -120,17 +129,19 @@ namespace Models
 
 
     protected:
-      // The time when the fault report was created. The time is in the YYYY-MM-DD HH:mm:ss format.
+      // The time when the fault report was created. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> createTime_ {};
       // The description of the fault report.
       shared_ptr<string> description_ {};
-      // The diagnosis type.
+      // The fault type in the diagnosis result. The value is in Chinese for the China site and in English for the international site.
+      shared_ptr<string> diagnosisResult_ {};
+      // The type of diagnosis.
       shared_ptr<string> diagnosisType_ {};
-      // The time when the fault report was resolved. The time is in the YYYY-MM-DD HH:mm:ss format.
+      // The time when the processing of the fault report was completed. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> finishTime_ {};
-      // The node ID.
+      // The ID of the node.
       shared_ptr<string> nodeId_ {};
-      // The fault report ID.
+      // The ID of the fault report.
       shared_ptr<string> reportId_ {};
       // The status of the fault report.
       shared_ptr<string> status_ {};
@@ -171,11 +182,11 @@ namespace Models
   protected:
     // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The pagination token.
+    // The NextToken pagination parameter.
     shared_ptr<string> nextToken_ {};
-    // The fault report details.
+    // The report details.
     shared_ptr<vector<ListFaultReportsResponseBody::Reports>> reports_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

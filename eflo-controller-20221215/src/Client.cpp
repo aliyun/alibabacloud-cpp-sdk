@@ -2,11 +2,13 @@
 #include <alibabacloud/EfloController20221215.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
 using namespace AlibabaCloud::OpenApi::Utils::Models;
@@ -17,6 +19,9 @@ namespace EfloController20221215
 {
 
 AlibabaCloud::EfloController20221215::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "eflo-controller";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("eflo-controller", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -36,7 +41,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Approves an O\\\\\\&M operation.
+ * @summary Approves an O&M operation.
  *
  * @param request ApproveOperationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -71,7 +76,7 @@ ApproveOperationResponse Client::approveOperationWithOptions(const ApproveOperat
 }
 
 /**
- * @summary Approves an O\\\\\\&M operation.
+ * @summary Approves an O&M operation.
  *
  * @param request ApproveOperationRequest
  * @return ApproveOperationResponse
@@ -84,7 +89,7 @@ ApproveOperationResponse Client::approveOperation(const ApproveOperationRequest 
 /**
  * @summary Modifies the node group of nodes.
  *
- * @description Creates a session, returns the frontend endpoint, and starts an epoch task to track the session status.
+ * @description Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
  *
  * @param tmpReq ChangeNodeGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -133,7 +138,7 @@ ChangeNodeGroupResponse Client::changeNodeGroupWithOptions(const ChangeNodeGroup
 /**
  * @summary Modifies the node group of nodes.
  *
- * @description Creates a session, returns the frontend endpoint, and starts an epoch task to track the session status.
+ * @description Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
  *
  * @param request ChangeNodeGroupRequest
  * @return ChangeNodeGroupResponse
@@ -300,7 +305,7 @@ CloseSessionResponse Client::closeSession(const CloseSessionRequest &request) {
 }
 
 /**
- * @summary Creates a Lingjun AI Computing Service cluster.
+ * @summary Creates a Lingjun cluster.
  *
  * @description Closes a remote session.
  *
@@ -397,7 +402,7 @@ CreateClusterResponse Client::createClusterWithOptions(const CreateClusterReques
 }
 
 /**
- * @summary Creates a Lingjun AI Computing Service cluster.
+ * @summary Creates a Lingjun cluster.
  *
  * @description Closes a remote session.
  *
@@ -624,7 +629,7 @@ CreateNodeGroupResponse Client::createNodeGroup(const CreateNodeGroupRequest &re
 /**
  * @summary Creates a Web Terminal session.
  *
- * @description The API creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
+ * @description Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
  *
  * @param request CreateSessionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -665,7 +670,7 @@ CreateSessionResponse Client::createSessionWithOptions(const CreateSessionReques
 /**
  * @summary Creates a Web Terminal session.
  *
- * @description The API creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
+ * @description Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
  *
  * @param request CreateSessionRequest
  * @return CreateSessionResponse
@@ -1006,7 +1011,7 @@ DescribeClusterResponse Client::describeCluster(const DescribeClusterRequest &re
 }
 
 /**
- * @summary Queries the results of a diagnostic task.
+ * @summary Queries diagnostic task results.
  *
  * @param request DescribeDiagnosticResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1037,7 +1042,7 @@ DescribeDiagnosticResultResponse Client::describeDiagnosticResultWithOptions(con
 }
 
 /**
- * @summary Queries the results of a diagnostic task.
+ * @summary Queries diagnostic task results.
  *
  * @param request DescribeDiagnosticResultRequest
  * @return DescribeDiagnosticResultResponse
@@ -1048,9 +1053,9 @@ DescribeDiagnosticResultResponse Client::describeDiagnosticResult(const Describe
 }
 
 /**
- * @summary Queries the details of a fault report after a user submits one.
+ * @summary Queries the details of a fault report.
  *
- * @description Queries the details of a fault report. After you call ReportNodeStatus to submit a fault report, you can obtain the report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.
+ * @description Queries the details of a fault report. After you call ReportNodeStatus to report a fault, you can obtain the fault report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.
  *
  * @param request DescribeFaultReportRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1081,9 +1086,9 @@ DescribeFaultReportResponse Client::describeFaultReportWithOptions(const Describ
 }
 
 /**
- * @summary Queries the details of a fault report after a user submits one.
+ * @summary Queries the details of a fault report.
  *
- * @description Queries the details of a fault report. After you call ReportNodeStatus to submit a fault report, you can obtain the report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.
+ * @description Queries the details of a fault report. After you call ReportNodeStatus to report a fault, you can obtain the fault report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.
  *
  * @param request DescribeFaultReportRequest
  * @return DescribeFaultReportResponse
@@ -1094,9 +1099,9 @@ DescribeFaultReportResponse Client::describeFaultReport(const DescribeFaultRepor
 }
 
 /**
- * @summary Queries the details of a hypernode.
+ * @summary Queries the details of a supernode.
  *
- * @description Queries the details of a hypernode.
+ * @description Queries the details of a supernode.
  *
  * @param request DescribeHyperNodeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1127,9 +1132,9 @@ DescribeHyperNodeResponse Client::describeHyperNodeWithOptions(const DescribeHyp
 }
 
 /**
- * @summary Queries the details of a hypernode.
+ * @summary Queries the details of a supernode.
  *
- * @description Queries the details of a hypernode.
+ * @description Queries the details of a supernode.
  *
  * @param request DescribeHyperNodeRequest
  * @return DescribeHyperNodeResponse
@@ -1236,9 +1241,9 @@ DescribeNetTestResultResponse Client::describeNetTestResult(const DescribeNetTes
 }
 
 /**
- * @summary Queries a list of nodes.
+ * @summary Queries the list of nodes.
  *
- * @description Queries the details of a supernode.
+ * @description Queries the details of a super node.
  *
  * @param request DescribeNodeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1269,9 +1274,9 @@ DescribeNodeResponse Client::describeNodeWithOptions(const DescribeNodeRequest &
 }
 
 /**
- * @summary Queries a list of nodes.
+ * @summary Queries the list of nodes.
  *
- * @description Queries the details of a supernode.
+ * @description Queries the details of a super node.
  *
  * @param request DescribeNodeRequest
  * @return DescribeNodeResponse
@@ -1440,7 +1445,7 @@ DescribeNodeTypeResponse Client::describeNodeType(const DescribeNodeTypeRequest 
 }
 
 /**
- * @summary Queries a list of regions.
+ * @summary Queries the list of region information.
  *
  * @param request DescribeRegionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1471,7 +1476,7 @@ DescribeRegionsResponse Client::describeRegionsWithOptions(const DescribeRegions
 }
 
 /**
- * @summary Queries a list of regions.
+ * @summary Queries the list of region information.
  *
  * @param request DescribeRegionsRequest
  * @return DescribeRegionsResponse
@@ -1612,7 +1617,7 @@ DescribeVscResponse Client::describeVsc(const DescribeVscRequest &request) {
 }
 
 /**
- * @summary Queries a list of zones.
+ * @summary Queries the list of zones.
  *
  * @param request DescribeZonesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1643,7 +1648,7 @@ DescribeZonesResponse Client::describeZonesWithOptions(const DescribeZonesReques
 }
 
 /**
- * @summary Queries a list of zones.
+ * @summary Queries the list of zones.
  *
  * @param request DescribeZonesRequest
  * @return DescribeZonesResponse
@@ -1734,7 +1739,7 @@ ExtendClusterResponse Client::extendCluster(const ExtendClusterRequest &request)
 }
 
 /**
- * @summary Queries the host group list under a cluster and the host list under each group.
+ * @summary Queries the node groups in a cluster and the hypernodes in each group.
  *
  * @param request ListClusterHyperNodesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1787,7 +1792,7 @@ ListClusterHyperNodesResponse Client::listClusterHyperNodesWithOptions(const Lis
 }
 
 /**
- * @summary Queries the host group list under a cluster and the host list under each group.
+ * @summary Queries the node groups in a cluster and the hypernodes in each group.
  *
  * @param request ListClusterHyperNodesRequest
  * @return ListClusterHyperNodesResponse
@@ -1922,7 +1927,7 @@ ListClustersResponse Client::listClusters(const ListClustersRequest &request) {
 }
 
 /**
- * @summary Queries a list of diagnostic tasks.
+ * @summary Lists diagnostic tasks.
  *
  * @param request ListDiagnosticResultsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1965,7 +1970,7 @@ ListDiagnosticResultsResponse Client::listDiagnosticResultsWithOptions(const Lis
 }
 
 /**
- * @summary Queries a list of diagnostic tasks.
+ * @summary Lists diagnostic tasks.
  *
  * @param request ListDiagnosticResultsRequest
  * @return ListDiagnosticResultsResponse
@@ -1976,7 +1981,7 @@ ListDiagnosticResultsResponse Client::listDiagnosticResults(const ListDiagnostic
 }
 
 /**
- * @summary Queries the list of historical fault reports.
+ * @summary Queries historical fault reports.
  *
  * @description Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
  *
@@ -2027,7 +2032,7 @@ ListFaultReportsResponse Client::listFaultReportsWithOptions(const ListFaultRepo
 }
 
 /**
- * @summary Queries the list of historical fault reports.
+ * @summary Queries historical fault reports.
  *
  * @description Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
  *
@@ -2174,9 +2179,9 @@ ListFreeNodesResponse Client::listFreeNodes(const ListFreeNodesRequest &request)
 }
 
 /**
- * @summary Queries a list of machines.
+ * @summary Queries a list of hypernodes.
  *
- * @description Queries the details of hyper nodes.
+ * @description Queries the details of hypernodes.
  *
  * @param tmpReq ListHyperNodesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2267,9 +2272,9 @@ ListHyperNodesResponse Client::listHyperNodesWithOptions(const ListHyperNodesReq
 }
 
 /**
- * @summary Queries a list of machines.
+ * @summary Queries a list of hypernodes.
  *
- * @description Queries the details of hyper nodes.
+ * @description Queries the details of hypernodes.
  *
  * @param request ListHyperNodesRequest
  * @return ListHyperNodesResponse
@@ -2420,7 +2425,7 @@ ListMachineTypesResponse Client::listMachineTypes(const ListMachineTypesRequest 
 }
 
 /**
- * @summary Queries the list of network tests.
+ * @summary Lists network tests.
  *
  * @param request ListNetTestResultsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2463,7 +2468,7 @@ ListNetTestResultsResponse Client::listNetTestResultsWithOptions(const ListNetTe
 }
 
 /**
- * @summary Queries the list of network tests.
+ * @summary Lists network tests.
  *
  * @param request ListNetTestResultsRequest
  * @return ListNetTestResultsResponse
@@ -2606,7 +2611,7 @@ ListNodeGroupRefreshTasksResponse Client::listNodeGroupRefreshTasks(const ListNo
 }
 
 /**
- * @summary Queries node group information in a cluster.
+ * @summary Queries the node group information in a cluster.
  *
  * @param request ListNodeGroupsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2649,7 +2654,7 @@ ListNodeGroupsResponse Client::listNodeGroupsWithOptions(const ListNodeGroupsReq
 }
 
 /**
- * @summary Queries node group information in a cluster.
+ * @summary Queries the node group information in a cluster.
  *
  * @param request ListNodeGroupsRequest
  * @return ListNodeGroupsResponse
@@ -2886,7 +2891,7 @@ ListVscsResponse Client::listVscs(const ListVscsRequest &request) {
 }
 
 /**
- * @summary Restarts nodes.
+ * @summary Restarts or starts a machine.
  *
  * @param tmpReq RebootNodesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2931,7 +2936,7 @@ RebootNodesResponse Client::rebootNodesWithOptions(const RebootNodesRequest &tmp
 }
 
 /**
- * @summary Restarts nodes.
+ * @summary Restarts or starts a machine.
  *
  * @param request RebootNodesRequest
  * @return RebootNodesResponse
@@ -3070,9 +3075,10 @@ ReimageNodesResponse Client::reimageNodes(const ReimageNodesRequest &request) {
 }
 
 /**
- * @summary Reports a fault for an abnormal node.
+ * @summary Reports faults for abnormal nodes.
  *
- * @description Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
+ * @description 1. Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
+ * 2. When multiple nodes are reported at a time, the entire batch is processed within the same transaction. If any node fails the validation, the entire batch fails. Partial acceptance or partial failure does not occur.
  *
  * @param request ReportNodeStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3111,9 +3117,10 @@ ReportNodeStatusResponse Client::reportNodeStatusWithOptions(const ReportNodeSta
 }
 
 /**
- * @summary Reports a fault for an abnormal node.
+ * @summary Reports faults for abnormal nodes.
  *
- * @description Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
+ * @description 1. Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
+ * 2. When multiple nodes are reported at a time, the entire batch is processed within the same transaction. If any node fails the validation, the entire batch fails. Partial acceptance or partial failure does not occur.
  *
  * @param request ReportNodeStatusRequest
  * @return ReportNodeStatusResponse
@@ -3124,9 +3131,9 @@ ReportNodeStatusResponse Client::reportNodeStatus(const ReportNodeStatusRequest 
 }
 
 /**
- * @summary Reports issues with abnormal nodes.
+ * @summary Reports node exceptions.
  *
- * @description Creates a session, returns a frontend endpoint, and starts a periodic task to track the session status.
+ * @description Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
  *
  * @param tmpReq ReportNodesStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3183,9 +3190,9 @@ ReportNodesStatusResponse Client::reportNodesStatusWithOptions(const ReportNodes
 }
 
 /**
- * @summary Reports issues with abnormal nodes.
+ * @summary Reports node exceptions.
  *
- * @description Creates a session, returns a frontend endpoint, and starts a periodic task to track the session status.
+ * @description Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
  *
  * @param request ReportNodesStatusRequest
  * @return ReportNodesStatusResponse
@@ -3196,7 +3203,7 @@ ReportNodesStatusResponse Client::reportNodesStatus(const ReportNodesStatusReque
 }
 
 /**
- * @summary Runs a Shell script on one or more Lingjun nodes.
+ * @summary Executes a shell script on one or more Lingjun nodes.
  *
  * @param tmpReq RunCommandRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3297,7 +3304,7 @@ RunCommandResponse Client::runCommandWithOptions(const RunCommandRequest &tmpReq
 }
 
 /**
- * @summary Runs a Shell script on one or more Lingjun nodes.
+ * @summary Executes a shell script on one or more Lingjun nodes.
  *
  * @param request RunCommandRequest
  * @return RunCommandResponse
@@ -3308,7 +3315,7 @@ RunCommandResponse Client::runCommand(const RunCommandRequest &request) {
 }
 
 /**
- * @summary Sends a file to one or more Lingjun nodes.
+ * @summary Delivers a remote file to one or more Lingjun nodes.
  *
  * @param tmpReq SendFileRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3385,7 +3392,7 @@ SendFileResponse Client::sendFileWithOptions(const SendFileRequest &tmpReq, cons
 }
 
 /**
- * @summary Sends a file to one or more Lingjun nodes.
+ * @summary Delivers a remote file to one or more Lingjun nodes.
  *
  * @param request SendFileRequest
  * @return SendFileResponse
@@ -3396,7 +3403,7 @@ SendFileResponse Client::sendFile(const SendFileRequest &request) {
 }
 
 /**
- * @summary Scales in a CC cluster.
+ * @summary Scales in a Lingjun cluster.
  *
  * @param tmpReq ShrinkClusterRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3441,7 +3448,7 @@ ShrinkClusterResponse Client::shrinkClusterWithOptions(const ShrinkClusterReques
 }
 
 /**
- * @summary Scales in a CC cluster.
+ * @summary Scales in a Lingjun cluster.
  *
  * @param request ShrinkClusterRequest
  * @return ShrinkClusterResponse

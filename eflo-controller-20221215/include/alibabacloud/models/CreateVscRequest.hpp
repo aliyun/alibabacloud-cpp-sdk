@@ -131,19 +131,19 @@ namespace Models
 
 
   protected:
-    // A client token to ensure the idempotency of the request.
+    // The client token used to ensure idempotence.
     shared_ptr<string> clientToken_ {};
-    // The ID of the node.
+    // The node ID.
     // 
     // This parameter is required.
     shared_ptr<string> nodeId_ {};
-    // The ID of the resource group.
+    // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
-    // The tags of the resource.
+    // The resource tags.
     shared_ptr<vector<CreateVscRequest::Tag>> tag_ {};
     // The custom name of the VSC. The name must be unique on a single compute node.
     shared_ptr<string> vscName_ {};
-    // The type of the VSC. Valid values: primary and standard. The default value is primary.
+    // The VSC type. Valid values: primary and standard. Default value: primary.
     shared_ptr<string> vscType_ {};
   };
 

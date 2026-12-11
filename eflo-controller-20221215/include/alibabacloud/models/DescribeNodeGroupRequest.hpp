@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The node group ID.
+    // The ID of the node group.
     // 
     // This parameter is required.
     shared_ptr<string> nodeGroupId_ {};

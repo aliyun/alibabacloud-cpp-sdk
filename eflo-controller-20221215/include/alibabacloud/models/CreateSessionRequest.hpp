@@ -59,9 +59,9 @@ namespace Models
   protected:
     // The instance ID.
     shared_ptr<string> nodeId_ {};
-    // The type of the session corresponding to the session package.
+    // The session type of the session package.
     shared_ptr<string> sessionType_ {};
-    // The start time. The value is a 13-digit timestamp.
+    // The start time, which is a 13-digit timestamp.
     shared_ptr<string> startTime_ {};
   };
 

@@ -50,11 +50,7 @@ namespace Models
   protected:
     // The node ID.
     shared_ptr<string> nodeId_ {};
-    // The O\\&M operation type
-    // 
-    // Valid value:
-    // 
-    // *   RepairMachine
+    // The O&M operation type. This parameter is required. If it is not provided, the API returns a 400 InvalidParameter (field required) error.
     shared_ptr<string> operationType_ {};
   };
 

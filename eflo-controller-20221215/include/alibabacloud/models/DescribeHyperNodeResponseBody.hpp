@@ -135,7 +135,7 @@ namespace Models
 
 
       protected:
-        // The bond interface name of the machine.
+        // The name of the network interface.
         shared_ptr<string> bondName_ {};
         // The IP address of the machine in the VPC.
         shared_ptr<string> ip_ {};
@@ -146,6 +146,8 @@ namespace Models
         friend void to_json(Darabonba::Json& j, const Disks& obj) { 
           DARABONBA_PTR_TO_JSON(Category, category_);
           DARABONBA_PTR_TO_JSON(DiskId, diskId_);
+          DARABONBA_PTR_TO_JSON(Encrypted, encrypted_);
+          DARABONBA_PTR_TO_JSON(KMSKeyId, KMSKeyId_);
           DARABONBA_PTR_TO_JSON(PerformanceLevel, performanceLevel_);
           DARABONBA_PTR_TO_JSON(Size, size_);
           DARABONBA_PTR_TO_JSON(Type, type_);
@@ -153,6 +155,8 @@ namespace Models
         friend void from_json(const Darabonba::Json& j, Disks& obj) { 
           DARABONBA_PTR_FROM_JSON(Category, category_);
           DARABONBA_PTR_FROM_JSON(DiskId, diskId_);
+          DARABONBA_PTR_FROM_JSON(Encrypted, encrypted_);
+          DARABONBA_PTR_FROM_JSON(KMSKeyId, KMSKeyId_);
           DARABONBA_PTR_FROM_JSON(PerformanceLevel, performanceLevel_);
           DARABONBA_PTR_FROM_JSON(Size, size_);
           DARABONBA_PTR_FROM_JSON(Type, type_);
@@ -169,7 +173,8 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->category_ == nullptr
-        && this->diskId_ == nullptr && this->performanceLevel_ == nullptr && this->size_ == nullptr && this->type_ == nullptr; };
+        && this->diskId_ == nullptr && this->encrypted_ == nullptr && this->KMSKeyId_ == nullptr && this->performanceLevel_ == nullptr && this->size_ == nullptr
+        && this->type_ == nullptr; };
         // category Field Functions 
         bool hasCategory() const { return this->category_ != nullptr;};
         void deleteCategory() { this->category_ = nullptr;};
@@ -182,6 +187,20 @@ namespace Models
         void deleteDiskId() { this->diskId_ = nullptr;};
         inline string getDiskId() const { DARABONBA_PTR_GET_DEFAULT(diskId_, "") };
         inline Disks& setDiskId(string diskId) { DARABONBA_PTR_SET_VALUE(diskId_, diskId) };
+
+
+        // encrypted Field Functions 
+        bool hasEncrypted() const { return this->encrypted_ != nullptr;};
+        void deleteEncrypted() { this->encrypted_ = nullptr;};
+        inline bool getEncrypted() const { DARABONBA_PTR_GET_DEFAULT(encrypted_, false) };
+        inline Disks& setEncrypted(bool encrypted) { DARABONBA_PTR_SET_VALUE(encrypted_, encrypted) };
+
+
+        // KMSKeyId Field Functions 
+        bool hasKMSKeyId() const { return this->KMSKeyId_ != nullptr;};
+        void deleteKMSKeyId() { this->KMSKeyId_ = nullptr;};
+        inline string getKMSKeyId() const { DARABONBA_PTR_GET_DEFAULT(KMSKeyId_, "") };
+        inline Disks& setKMSKeyId(string KMSKeyId) { DARABONBA_PTR_SET_VALUE(KMSKeyId_, KMSKeyId) };
 
 
         // performanceLevel Field Functions 
@@ -206,23 +225,42 @@ namespace Models
 
 
       protected:
-        // The packet category. Valid values:
+        // The data packet classification. Valid values:
         // 
-        // - **DOWNLINK_PACKET**: downlink packet.
-        // - **UPLINK_PACKET**: uplink packet.
+        // - **DOWNLINK_PACKET**: downlink packets
+        // - **UPLINK_PACKET**: uplink packets
         shared_ptr<string> category_ {};
-        // The disk ID.
+        // The ID of the cloud disk.
         shared_ptr<string> diskId_ {};
-        // The performance level (PL) of the cloud disk when an ESSD is created as the system cloud disk. Settings:
-        // - PL0: A maximum of 10,000 random read/write IOPS per standard SSD.
-        // - PL1: A maximum of 50,000 random read/write IOPS per standard SSD.
-        shared_ptr<string> performanceLevel_ {};
-        // The disk size. Unit: GiB.
-        shared_ptr<int32_t> size_ {};
-        // The disk type. Valid values:
+        // Indicates whether the system cloud disk is encrypted. Valid values:
+        // - true: The disk is encrypted.
+        // - false: The disk is not encrypted.
         // 
-        // - system: system cloud disk.
-        // - data: data cloud disk.
+        // Default value: false.
+        // 
+        // 
+        // >Notice: When you create a cloud disk from an encrypted snapshot by using a shared encrypted image, you must specify the request parameter Encrypted=true for the cloud disk to ensure that the created cloud disk is encrypted by using the recipient\"s key.
+        // 
+        // > System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D and Singapore Zone A.
+        shared_ptr<bool> encrypted_ {};
+        // The KMS key ID corresponding to the system cloud disk.
+        // 
+        // If the Encrypted parameter is set to true and the KMSKeyId parameter is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+        // - If the cloud disk is created from an unshared encrypted snapshot, the encryption key used for the snapshot is used by default.
+        // - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
+        // - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
+        // - In other cases, the service key is used by default.
+        shared_ptr<string> KMSKeyId_ {};
+        // The performance level of the ESSD when it is used as the system cloud disk. Valid values:
+        // - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
+        // - PL1: A single disk can deliver up to 50,000 random read/write IOPS.
+        shared_ptr<string> performanceLevel_ {};
+        // The size of the cloud disk. Unit: GiB.
+        shared_ptr<int32_t> size_ {};
+        // The type of the cloud disk. Valid values:
+        // 
+        // - system: system cloud disk
+        // - data: data cloud disk
         shared_ptr<string> type_ {};
       };
 
@@ -297,19 +335,19 @@ namespace Models
 
 
     protected:
-      // The disk information.
+      // The cloud disk information.
       shared_ptr<vector<Nodes::Disks>> disks_ {};
       // The hostname.
       shared_ptr<string> hostname_ {};
-      // The image ID.
+      // The ID of the image.
       shared_ptr<string> imageId_ {};
-      // The image name.
+      // The name of the image.
       shared_ptr<string> imageName_ {};
       // The network information.
       shared_ptr<Nodes::Networks> networks_ {};
-      // The node ID.
+      // The ID of the node.
       shared_ptr<string> nodeId_ {};
-      // The node status.
+      // The status of the node.
       shared_ptr<string> operatingState_ {};
       // The status.
       shared_ptr<string> status_ {};
@@ -444,37 +482,37 @@ namespace Models
 
 
   protected:
-    // The cluster ID.
+    // The ID of the cluster.
     shared_ptr<string> clusterId_ {};
-    // The cluster name.
+    // The name of the cluster.
     shared_ptr<string> clusterName_ {};
-    // The creation time. The time is in ISO 8601 format. The Z in the example indicates UTC.
+    // The creation time in ISO 8601 format. The Z in the example indicates UTC.
     shared_ptr<string> createTime_ {};
-    // The expiration time. The time is in ISO 8601 format.
+    // The expiration time in ISO 8601 format.
     shared_ptr<string> expireTime_ {};
-    // Indicates whether file storage mounting is supported.
+    // Indicates whether file system mounting is supported.
     shared_ptr<bool> fileSystemMountEnabled_ {};
     // The hostname.
     shared_ptr<string> hostname_ {};
     // The cluster number.
     shared_ptr<string> hpnZone_ {};
-    // The hypernode ID.
+    // The ID of the supernode.
     shared_ptr<string> hyperNodeId_ {};
     // The machine type.
     shared_ptr<string> machineType_ {};
-    // The node group ID.
+    // The ID of the node group.
     shared_ptr<string> nodeGroupId_ {};
-    // The node group name.
+    // The name of the node group.
     shared_ptr<string> nodeGroupName_ {};
     // The list of nodes.
     shared_ptr<vector<DescribeHyperNodeResponseBody::Nodes>> nodes_ {};
-    // The hypernode status.
+    // The status of the supernode.
     shared_ptr<string> operatingState_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The resource group ID.
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // The node status.
+    // The status of the node.
     shared_ptr<string> status_ {};
     // The zone ID.
     shared_ptr<string> zoneId_ {};

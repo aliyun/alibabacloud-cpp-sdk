@@ -152,7 +152,7 @@ namespace Models
     protected:
       // The NIC port information.
       shared_ptr<string> bondName_ {};
-      // The IP address of the machine.
+      // The machine IP address.
       shared_ptr<string> ip_ {};
       // The security group ID.
       shared_ptr<string> securityGroupId_ {};
@@ -169,6 +169,8 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const Disks& obj) { 
         DARABONBA_PTR_TO_JSON(Category, category_);
         DARABONBA_PTR_TO_JSON(DiskId, diskId_);
+        DARABONBA_PTR_TO_JSON(Encrypted, encrypted_);
+        DARABONBA_PTR_TO_JSON(KMSKeyId, KMSKeyId_);
         DARABONBA_PTR_TO_JSON(PerformanceLevel, performanceLevel_);
         DARABONBA_PTR_TO_JSON(Size, size_);
         DARABONBA_PTR_TO_JSON(Type, type_);
@@ -176,6 +178,8 @@ namespace Models
       friend void from_json(const Darabonba::Json& j, Disks& obj) { 
         DARABONBA_PTR_FROM_JSON(Category, category_);
         DARABONBA_PTR_FROM_JSON(DiskId, diskId_);
+        DARABONBA_PTR_FROM_JSON(Encrypted, encrypted_);
+        DARABONBA_PTR_FROM_JSON(KMSKeyId, KMSKeyId_);
         DARABONBA_PTR_FROM_JSON(PerformanceLevel, performanceLevel_);
         DARABONBA_PTR_FROM_JSON(Size, size_);
         DARABONBA_PTR_FROM_JSON(Type, type_);
@@ -192,7 +196,8 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->category_ == nullptr
-        && this->diskId_ == nullptr && this->performanceLevel_ == nullptr && this->size_ == nullptr && this->type_ == nullptr; };
+        && this->diskId_ == nullptr && this->encrypted_ == nullptr && this->KMSKeyId_ == nullptr && this->performanceLevel_ == nullptr && this->size_ == nullptr
+        && this->type_ == nullptr; };
       // category Field Functions 
       bool hasCategory() const { return this->category_ != nullptr;};
       void deleteCategory() { this->category_ = nullptr;};
@@ -205,6 +210,20 @@ namespace Models
       void deleteDiskId() { this->diskId_ = nullptr;};
       inline string getDiskId() const { DARABONBA_PTR_GET_DEFAULT(diskId_, "") };
       inline Disks& setDiskId(string diskId) { DARABONBA_PTR_SET_VALUE(diskId_, diskId) };
+
+
+      // encrypted Field Functions 
+      bool hasEncrypted() const { return this->encrypted_ != nullptr;};
+      void deleteEncrypted() { this->encrypted_ = nullptr;};
+      inline bool getEncrypted() const { DARABONBA_PTR_GET_DEFAULT(encrypted_, false) };
+      inline Disks& setEncrypted(bool encrypted) { DARABONBA_PTR_SET_VALUE(encrypted_, encrypted) };
+
+
+      // KMSKeyId Field Functions 
+      bool hasKMSKeyId() const { return this->KMSKeyId_ != nullptr;};
+      void deleteKMSKeyId() { this->KMSKeyId_ = nullptr;};
+      inline string getKMSKeyId() const { DARABONBA_PTR_GET_DEFAULT(KMSKeyId_, "") };
+      inline Disks& setKMSKeyId(string KMSKeyId) { DARABONBA_PTR_SET_VALUE(KMSKeyId_, KMSKeyId) };
 
 
       // performanceLevel Field Functions 
@@ -231,13 +250,32 @@ namespace Models
     protected:
       // The disk category. Valid values:
       // 
-      //  - cloud_essd: ESSD cloud disk.
+      // - cloud_essd: ESSD.
       shared_ptr<string> category_ {};
       // The disk ID.
       shared_ptr<string> diskId_ {};
-      // The performance level (PL) of the ESSD cloud disk when it is used as the system cloud disk. Valid values:
-      // - PL0: a maximum of 10,000 random read/write IOPS per disk.
-      // - PL1: a maximum of 50,000 random read/write IOPS per disk.
+      // Specifies whether the system cloud disk is encrypted. Valid values:
+      // - true: The disk is encrypted.
+      // - false: The disk is not encrypted.
+      // 
+      // Default value: false.
+      // 
+      // 
+      // >Notice: When you use a shared encrypted image to create a cloud disk from an encrypted snapshot, you must set the request parameter Encrypted to true for the cloud disk to ensure that the created cloud disk uses the key of the sharer.</notice>
+      // 
+      // > System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D or Singapore Zone A.
+      shared_ptr<bool> encrypted_ {};
+      // The KMS key ID of the system cloud disk.
+      // 
+      // If Encrypted is specified as true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+      // - If the cloud disk is created from an unshared encrypted snapshot, the encryption key used for the snapshot is used by default.
+      // - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
+      // - If the cloud disk is created in a region where account-level default encryption for Elastic Block Storage (EBS) is enabled, the specified account-level key is used by default.
+      // - In other cases, the service key is used by default.
+      shared_ptr<string> KMSKeyId_ {};
+      // The performance level of the ESSD when it is used as the system cloud disk. Valid values:
+      // - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
+      // - PL1: A single disk can deliver up to 50,000 random read/write IOPS.
       shared_ptr<string> performanceLevel_ {};
       // The disk size. Unit: GiB.
       shared_ptr<int32_t> size_ {};
@@ -431,19 +469,19 @@ namespace Models
     shared_ptr<string> clusterId_ {};
     // The cluster name.
     shared_ptr<string> clusterName_ {};
-    // The creation time. The time is in ISO 8601 format. Z in the example indicates UTC.
+    // The creation time. The time is displayed in ISO 8601 format. Z in the example indicates UTC.
     shared_ptr<string> createTime_ {};
-    // The list of disk information.
+    // The disk information.
     shared_ptr<vector<DescribeNodeResponseBody::Disks>> disks_ {};
-    // The expiration time. The time is in ISO 8601 format. Z in the example indicates UTC.
+    // The expiration time. The time is displayed in ISO 8601 format. Z in the example indicates UTC.
     shared_ptr<string> expiredTime_ {};
-    // Indicates whether file storage mounting is supported.
+    // Specifies whether file storage mounting is supported.
     shared_ptr<bool> fileSystemMountEnabled_ {};
     // The hostname.
     shared_ptr<string> hostname_ {};
     // The cluster number.
     shared_ptr<string> hpnZone_ {};
-    // The HyperNode ID.
+    // The hypernode ID.
     shared_ptr<string> hyperNodeId_ {};
     // The image ID.
     shared_ptr<string> imageId_ {};
@@ -460,14 +498,27 @@ namespace Models
     // The node ID.
     shared_ptr<string> nodeId_ {};
     // The type of the current node. Valid values:
-    // ● cpfs-enhanced
-    // ● ebs-enhanced
-    // ● standard
-    // ● standby
-    // ● standard-v2
-    // ● standby-v2
+    // - cpfs-enhanced
+    // - ebs-enhanced
+    // - standard
+    // - standby
+    // - standard-v2
+    // - standby-v2
     shared_ptr<string> nodeType_ {};
-    // The node status.
+    // The operating state of the node. Valid values:
+    // - Extending: scaling out
+    // - UnusedNodeStopped: unused node stopped
+    // - UnusedNodeStopping: stopping unused node
+    // - Unused: unused
+    // - Using: in use
+    // - ReleaseLocking: pending release
+    // - Operating: operating
+    // - ClusterNodeStopped: cluster node stopped
+    // - Cutting: scaling in
+    // - UnusedNodeRecovering: recovering unused node
+    // - ClusterNodeStopping: stopping cluster node
+    // - ClusterNodeRecovering: recovering cluster node
+    // - Replacing: replacing
     shared_ptr<string> operatingState_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -119,17 +119,17 @@ namespace Models
   protected:
     // The cluster ID.
     shared_ptr<string> clusterId_ {};
-    // The time when the device was created. The time is in ISO 8601 format.
+    // The time when the device was created. The time follows the ISO 8601 format.
     shared_ptr<string> createdTime_ {};
     // The diagnostic ID.
     shared_ptr<string> diagnosticId_ {};
     // The diagnostic information.
     shared_ptr<vector<Darabonba::Json>> diagnosticResults_ {};
-    // The diagnostic status.
+    // The diagnostic state.
     shared_ptr<string> diagnosticState_ {};
     // The diagnostic type.
     shared_ptr<string> diagnosticType_ {};
-    // The time when the node exception ended. The time is in ISO 8601 format with a time zone, in the yyyy-MM-ddTHH:mm:ss+0800 format.
+    // The time when the node exception ended. The time follows the ISO 8601 standard and includes the time zone. The format is yyyy-MM-ddTHH:mm:ss+0800.
     shared_ptr<string> endTime_ {};
     // The list of node IDs.
     shared_ptr<vector<string>> nodeIds_ {};

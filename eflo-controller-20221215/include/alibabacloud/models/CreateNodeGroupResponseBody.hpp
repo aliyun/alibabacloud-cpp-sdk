@@ -59,7 +59,7 @@ namespace Models
   protected:
     // The node group ID.
     shared_ptr<string> nodeGroupId_ {};
-    // The node group name.
+    // The name of the node group.
     shared_ptr<string> nodeGroupName_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
