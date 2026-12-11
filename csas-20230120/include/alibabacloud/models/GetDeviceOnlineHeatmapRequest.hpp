@@ -57,17 +57,17 @@ namespace Models
 
 
   protected:
-    // The date to query, in the format yyyyMMdd with a fixed length of 8 characters. Online data is retained for only 8 days. Dates beyond the retention period return an empty list.
+    // The date to query. The format is yyyyMMdd, and the length is fixed at 8 characters. Online data is retained for only 8 days. An empty list is returned for dates beyond the retention period.
     // 
     // This parameter is required.
     shared_ptr<string> date_ {};
-    // The terminal device ID.
+    // The ID of the endpoint device.
     // 
     // This parameter is required.
     shared_ptr<string> devTag_ {};
-    // The user ID. You can obtain this value from the following operations:
-    // - [ListUserDevices](~~ListUserDevices~~): Lists user terminal devices.
-    // - [GetUserDevice](~~GetUserDevice~~): Queries the details of a user terminal device.
+    // The ID of the user. You can obtain the value from the following API operations:
+    // - [ListUserDevices](~~ListUserDevices~~): Queries user endpoint devices in batches.
+    // - [GetUserDevice](~~GetUserDevice~~): Queries the details of a user endpoint device.
     // 
     // This parameter is required.
     shared_ptr<string> saseUserId_ {};

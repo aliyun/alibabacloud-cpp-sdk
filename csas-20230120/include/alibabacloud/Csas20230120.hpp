@@ -1575,7 +1575,7 @@ namespace Csas20230120
       Models::GetDeviceGroupResponse getDeviceGroup(const Models::GetDeviceGroupRequest &request);
 
       /**
-       * @summary Queries the online time distribution of a specified terminal device on a specified date, aggregated by minute.
+       * @summary Queries the minute-level online time distribution for a specified endpoint device on a specified date.
        *
        * @param request GetDeviceOnlineHeatmapRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1584,7 +1584,7 @@ namespace Csas20230120
       Models::GetDeviceOnlineHeatmapResponse getDeviceOnlineHeatmapWithOptions(const Models::GetDeviceOnlineHeatmapRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the online time distribution of a specified terminal device on a specified date, aggregated by minute.
+       * @summary Queries the minute-level online time distribution for a specified endpoint device on a specified date.
        *
        * @param request GetDeviceOnlineHeatmapRequest
        * @return GetDeviceOnlineHeatmapResponse
