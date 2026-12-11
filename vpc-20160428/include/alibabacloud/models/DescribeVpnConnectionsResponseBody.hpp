@@ -60,8 +60,10 @@ namespace Models
       class VpnConnection : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const VpnConnection& obj) { 
+          DARABONBA_PTR_TO_JSON(AdminStatus, adminStatus_);
           DARABONBA_PTR_TO_JSON(AttachInstanceId, attachInstanceId_);
           DARABONBA_PTR_TO_JSON(AttachType, attachType_);
+          DARABONBA_PTR_TO_JSON(AutoRecoverAfter, autoRecoverAfter_);
           DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
           DARABONBA_PTR_TO_JSON(CrossAccountAuthorized, crossAccountAuthorized_);
           DARABONBA_PTR_TO_JSON(CustomerGatewayId, customerGatewayId_);
@@ -69,13 +71,16 @@ namespace Models
           DARABONBA_PTR_TO_JSON(EnableDpd, enableDpd_);
           DARABONBA_PTR_TO_JSON(EnableNatTraversal, enableNatTraversal_);
           DARABONBA_PTR_TO_JSON(EnableTunnelsBgp, enableTunnelsBgp_);
+          DARABONBA_PTR_TO_JSON(FeatureTag, featureTag_);
           DARABONBA_PTR_TO_JSON(IkeConfig, ikeConfig_);
           DARABONBA_PTR_TO_JSON(InternetIp, internetIp_);
           DARABONBA_PTR_TO_JSON(IpsecConfig, ipsecConfig_);
+          DARABONBA_PTR_TO_JSON(LocalIpv6Subnet, localIpv6Subnet_);
           DARABONBA_PTR_TO_JSON(LocalSubnet, localSubnet_);
           DARABONBA_PTR_TO_JSON(Name, name_);
           DARABONBA_PTR_TO_JSON(NetworkType, networkType_);
           DARABONBA_PTR_TO_JSON(RemoteCaCertificate, remoteCaCertificate_);
+          DARABONBA_PTR_TO_JSON(RemoteIpv6Subnet, remoteIpv6Subnet_);
           DARABONBA_PTR_TO_JSON(RemoteSubnet, remoteSubnet_);
           DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
           DARABONBA_PTR_TO_JSON(Spec, spec_);
@@ -85,6 +90,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(TransitRouterId, transitRouterId_);
           DARABONBA_PTR_TO_JSON(TransitRouterName, transitRouterName_);
           DARABONBA_PTR_TO_JSON(TunnelBandwidth, tunnelBandwidth_);
+          DARABONBA_PTR_TO_JSON(TunnelInsideIpVersion, tunnelInsideIpVersion_);
           DARABONBA_PTR_TO_JSON(TunnelOptionsSpecification, tunnelOptionsSpecification_);
           DARABONBA_PTR_TO_JSON(VcoHealthCheck, vcoHealthCheck_);
           DARABONBA_PTR_TO_JSON(VpnBgpConfig, vpnBgpConfig_);
@@ -92,8 +98,10 @@ namespace Models
           DARABONBA_PTR_TO_JSON(VpnGatewayId, vpnGatewayId_);
         };
         friend void from_json(const Darabonba::Json& j, VpnConnection& obj) { 
+          DARABONBA_PTR_FROM_JSON(AdminStatus, adminStatus_);
           DARABONBA_PTR_FROM_JSON(AttachInstanceId, attachInstanceId_);
           DARABONBA_PTR_FROM_JSON(AttachType, attachType_);
+          DARABONBA_PTR_FROM_JSON(AutoRecoverAfter, autoRecoverAfter_);
           DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
           DARABONBA_PTR_FROM_JSON(CrossAccountAuthorized, crossAccountAuthorized_);
           DARABONBA_PTR_FROM_JSON(CustomerGatewayId, customerGatewayId_);
@@ -101,13 +109,16 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(EnableDpd, enableDpd_);
           DARABONBA_PTR_FROM_JSON(EnableNatTraversal, enableNatTraversal_);
           DARABONBA_PTR_FROM_JSON(EnableTunnelsBgp, enableTunnelsBgp_);
+          DARABONBA_PTR_FROM_JSON(FeatureTag, featureTag_);
           DARABONBA_PTR_FROM_JSON(IkeConfig, ikeConfig_);
           DARABONBA_PTR_FROM_JSON(InternetIp, internetIp_);
           DARABONBA_PTR_FROM_JSON(IpsecConfig, ipsecConfig_);
+          DARABONBA_PTR_FROM_JSON(LocalIpv6Subnet, localIpv6Subnet_);
           DARABONBA_PTR_FROM_JSON(LocalSubnet, localSubnet_);
           DARABONBA_PTR_FROM_JSON(Name, name_);
           DARABONBA_PTR_FROM_JSON(NetworkType, networkType_);
           DARABONBA_PTR_FROM_JSON(RemoteCaCertificate, remoteCaCertificate_);
+          DARABONBA_PTR_FROM_JSON(RemoteIpv6Subnet, remoteIpv6Subnet_);
           DARABONBA_PTR_FROM_JSON(RemoteSubnet, remoteSubnet_);
           DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
           DARABONBA_PTR_FROM_JSON(Spec, spec_);
@@ -117,6 +128,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(TransitRouterId, transitRouterId_);
           DARABONBA_PTR_FROM_JSON(TransitRouterName, transitRouterName_);
           DARABONBA_PTR_FROM_JSON(TunnelBandwidth, tunnelBandwidth_);
+          DARABONBA_PTR_FROM_JSON(TunnelInsideIpVersion, tunnelInsideIpVersion_);
           DARABONBA_PTR_FROM_JSON(TunnelOptionsSpecification, tunnelOptionsSpecification_);
           DARABONBA_PTR_FROM_JSON(VcoHealthCheck, vcoHealthCheck_);
           DARABONBA_PTR_FROM_JSON(VpnBgpConfig, vpnBgpConfig_);
@@ -342,6 +354,8 @@ namespace Models
           class TunnelOptions : public Darabonba::Model {
           public:
             friend void to_json(Darabonba::Json& j, const TunnelOptions& obj) { 
+              DARABONBA_PTR_TO_JSON(AdminStatus, adminStatus_);
+              DARABONBA_PTR_TO_JSON(AutoRecoverAfter, autoRecoverAfter_);
               DARABONBA_PTR_TO_JSON(CustomerGatewayId, customerGatewayId_);
               DARABONBA_PTR_TO_JSON(EnableDpd, enableDpd_);
               DARABONBA_PTR_TO_JSON(EnableNatTraversal, enableNatTraversal_);
@@ -358,6 +372,8 @@ namespace Models
               DARABONBA_PTR_TO_JSON(ZoneNo, zoneNo_);
             };
             friend void from_json(const Darabonba::Json& j, TunnelOptions& obj) { 
+              DARABONBA_PTR_FROM_JSON(AdminStatus, adminStatus_);
+              DARABONBA_PTR_FROM_JSON(AutoRecoverAfter, autoRecoverAfter_);
               DARABONBA_PTR_FROM_JSON(CustomerGatewayId, customerGatewayId_);
               DARABONBA_PTR_FROM_JSON(EnableDpd, enableDpd_);
               DARABONBA_PTR_FROM_JSON(EnableNatTraversal, enableNatTraversal_);
@@ -565,17 +581,23 @@ namespace Models
                 DARABONBA_PTR_TO_JSON(BgpStatus, bgpStatus_);
                 DARABONBA_PTR_TO_JSON(LocalAsn, localAsn_);
                 DARABONBA_PTR_TO_JSON(LocalBgpIp, localBgpIp_);
+                DARABONBA_PTR_TO_JSON(LocalBgpIpv6, localBgpIpv6_);
                 DARABONBA_PTR_TO_JSON(PeerAsn, peerAsn_);
                 DARABONBA_PTR_TO_JSON(PeerBgpIp, peerBgpIp_);
+                DARABONBA_PTR_TO_JSON(PeerBgpIpv6, peerBgpIpv6_);
                 DARABONBA_PTR_TO_JSON(TunnelCidr, tunnelCidr_);
+                DARABONBA_PTR_TO_JSON(TunnelIpv6Cidr, tunnelIpv6Cidr_);
               };
               friend void from_json(const Darabonba::Json& j, TunnelBgpConfig& obj) { 
                 DARABONBA_PTR_FROM_JSON(BgpStatus, bgpStatus_);
                 DARABONBA_PTR_FROM_JSON(LocalAsn, localAsn_);
                 DARABONBA_PTR_FROM_JSON(LocalBgpIp, localBgpIp_);
+                DARABONBA_PTR_FROM_JSON(LocalBgpIpv6, localBgpIpv6_);
                 DARABONBA_PTR_FROM_JSON(PeerAsn, peerAsn_);
                 DARABONBA_PTR_FROM_JSON(PeerBgpIp, peerBgpIp_);
+                DARABONBA_PTR_FROM_JSON(PeerBgpIpv6, peerBgpIpv6_);
                 DARABONBA_PTR_FROM_JSON(TunnelCidr, tunnelCidr_);
+                DARABONBA_PTR_FROM_JSON(TunnelIpv6Cidr, tunnelIpv6Cidr_);
               };
               TunnelBgpConfig() = default ;
               TunnelBgpConfig(const TunnelBgpConfig &) = default ;
@@ -589,7 +611,8 @@ namespace Models
               virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
               virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
               virtual bool empty() const override { return this->bgpStatus_ == nullptr
-        && this->localAsn_ == nullptr && this->localBgpIp_ == nullptr && this->peerAsn_ == nullptr && this->peerBgpIp_ == nullptr && this->tunnelCidr_ == nullptr; };
+        && this->localAsn_ == nullptr && this->localBgpIp_ == nullptr && this->localBgpIpv6_ == nullptr && this->peerAsn_ == nullptr && this->peerBgpIp_ == nullptr
+        && this->peerBgpIpv6_ == nullptr && this->tunnelCidr_ == nullptr && this->tunnelIpv6Cidr_ == nullptr; };
               // bgpStatus Field Functions 
               bool hasBgpStatus() const { return this->bgpStatus_ != nullptr;};
               void deleteBgpStatus() { this->bgpStatus_ = nullptr;};
@@ -611,6 +634,13 @@ namespace Models
               inline TunnelBgpConfig& setLocalBgpIp(string localBgpIp) { DARABONBA_PTR_SET_VALUE(localBgpIp_, localBgpIp) };
 
 
+              // localBgpIpv6 Field Functions 
+              bool hasLocalBgpIpv6() const { return this->localBgpIpv6_ != nullptr;};
+              void deleteLocalBgpIpv6() { this->localBgpIpv6_ = nullptr;};
+              inline string getLocalBgpIpv6() const { DARABONBA_PTR_GET_DEFAULT(localBgpIpv6_, "") };
+              inline TunnelBgpConfig& setLocalBgpIpv6(string localBgpIpv6) { DARABONBA_PTR_SET_VALUE(localBgpIpv6_, localBgpIpv6) };
+
+
               // peerAsn Field Functions 
               bool hasPeerAsn() const { return this->peerAsn_ != nullptr;};
               void deletePeerAsn() { this->peerAsn_ = nullptr;};
@@ -625,6 +655,13 @@ namespace Models
               inline TunnelBgpConfig& setPeerBgpIp(string peerBgpIp) { DARABONBA_PTR_SET_VALUE(peerBgpIp_, peerBgpIp) };
 
 
+              // peerBgpIpv6 Field Functions 
+              bool hasPeerBgpIpv6() const { return this->peerBgpIpv6_ != nullptr;};
+              void deletePeerBgpIpv6() { this->peerBgpIpv6_ = nullptr;};
+              inline string getPeerBgpIpv6() const { DARABONBA_PTR_GET_DEFAULT(peerBgpIpv6_, "") };
+              inline TunnelBgpConfig& setPeerBgpIpv6(string peerBgpIpv6) { DARABONBA_PTR_SET_VALUE(peerBgpIpv6_, peerBgpIpv6) };
+
+
               // tunnelCidr Field Functions 
               bool hasTunnelCidr() const { return this->tunnelCidr_ != nullptr;};
               void deleteTunnelCidr() { this->tunnelCidr_ = nullptr;};
@@ -632,19 +669,43 @@ namespace Models
               inline TunnelBgpConfig& setTunnelCidr(string tunnelCidr) { DARABONBA_PTR_SET_VALUE(tunnelCidr_, tunnelCidr) };
 
 
+              // tunnelIpv6Cidr Field Functions 
+              bool hasTunnelIpv6Cidr() const { return this->tunnelIpv6Cidr_ != nullptr;};
+              void deleteTunnelIpv6Cidr() { this->tunnelIpv6Cidr_ = nullptr;};
+              inline string getTunnelIpv6Cidr() const { DARABONBA_PTR_GET_DEFAULT(tunnelIpv6Cidr_, "") };
+              inline TunnelBgpConfig& setTunnelIpv6Cidr(string tunnelIpv6Cidr) { DARABONBA_PTR_SET_VALUE(tunnelIpv6Cidr_, tunnelIpv6Cidr) };
+
+
             protected:
               shared_ptr<string> bgpStatus_ {};
               shared_ptr<string> localAsn_ {};
               shared_ptr<string> localBgpIp_ {};
+              shared_ptr<string> localBgpIpv6_ {};
               shared_ptr<string> peerAsn_ {};
               shared_ptr<string> peerBgpIp_ {};
+              shared_ptr<string> peerBgpIpv6_ {};
               shared_ptr<string> tunnelCidr_ {};
+              shared_ptr<string> tunnelIpv6Cidr_ {};
             };
 
-            virtual bool empty() const override { return this->customerGatewayId_ == nullptr
-        && this->enableDpd_ == nullptr && this->enableNatTraversal_ == nullptr && this->internetIp_ == nullptr && this->remoteCaCertificate_ == nullptr && this->role_ == nullptr
-        && this->state_ == nullptr && this->status_ == nullptr && this->tunnelBgpConfig_ == nullptr && this->tunnelId_ == nullptr && this->tunnelIkeConfig_ == nullptr
-        && this->tunnelIndex_ == nullptr && this->tunnelIpsecConfig_ == nullptr && this->zoneNo_ == nullptr; };
+            virtual bool empty() const override { return this->adminStatus_ == nullptr
+        && this->autoRecoverAfter_ == nullptr && this->customerGatewayId_ == nullptr && this->enableDpd_ == nullptr && this->enableNatTraversal_ == nullptr && this->internetIp_ == nullptr
+        && this->remoteCaCertificate_ == nullptr && this->role_ == nullptr && this->state_ == nullptr && this->status_ == nullptr && this->tunnelBgpConfig_ == nullptr
+        && this->tunnelId_ == nullptr && this->tunnelIkeConfig_ == nullptr && this->tunnelIndex_ == nullptr && this->tunnelIpsecConfig_ == nullptr && this->zoneNo_ == nullptr; };
+            // adminStatus Field Functions 
+            bool hasAdminStatus() const { return this->adminStatus_ != nullptr;};
+            void deleteAdminStatus() { this->adminStatus_ = nullptr;};
+            inline string getAdminStatus() const { DARABONBA_PTR_GET_DEFAULT(adminStatus_, "") };
+            inline TunnelOptions& setAdminStatus(string adminStatus) { DARABONBA_PTR_SET_VALUE(adminStatus_, adminStatus) };
+
+
+            // autoRecoverAfter Field Functions 
+            bool hasAutoRecoverAfter() const { return this->autoRecoverAfter_ != nullptr;};
+            void deleteAutoRecoverAfter() { this->autoRecoverAfter_ = nullptr;};
+            inline int64_t getAutoRecoverAfter() const { DARABONBA_PTR_GET_DEFAULT(autoRecoverAfter_, 0L) };
+            inline TunnelOptions& setAutoRecoverAfter(int64_t autoRecoverAfter) { DARABONBA_PTR_SET_VALUE(autoRecoverAfter_, autoRecoverAfter) };
+
+
             // customerGatewayId Field Functions 
             bool hasCustomerGatewayId() const { return this->customerGatewayId_ != nullptr;};
             void deleteCustomerGatewayId() { this->customerGatewayId_ = nullptr;};
@@ -750,6 +811,8 @@ namespace Models
 
 
           protected:
+            shared_ptr<string> adminStatus_ {};
+            shared_ptr<int64_t> autoRecoverAfter_ {};
             shared_ptr<string> customerGatewayId_ {};
             shared_ptr<string> enableDpd_ {};
             shared_ptr<string> enableNatTraversal_ {};
@@ -1030,13 +1093,21 @@ namespace Models
           shared_ptr<string> remoteId_ {};
         };
 
-        virtual bool empty() const override { return this->attachInstanceId_ == nullptr
-        && this->attachType_ == nullptr && this->createTime_ == nullptr && this->crossAccountAuthorized_ == nullptr && this->customerGatewayId_ == nullptr && this->effectImmediately_ == nullptr
-        && this->enableDpd_ == nullptr && this->enableNatTraversal_ == nullptr && this->enableTunnelsBgp_ == nullptr && this->ikeConfig_ == nullptr && this->internetIp_ == nullptr
-        && this->ipsecConfig_ == nullptr && this->localSubnet_ == nullptr && this->name_ == nullptr && this->networkType_ == nullptr && this->remoteCaCertificate_ == nullptr
+        virtual bool empty() const override { return this->adminStatus_ == nullptr
+        && this->attachInstanceId_ == nullptr && this->attachType_ == nullptr && this->autoRecoverAfter_ == nullptr && this->createTime_ == nullptr && this->crossAccountAuthorized_ == nullptr
+        && this->customerGatewayId_ == nullptr && this->effectImmediately_ == nullptr && this->enableDpd_ == nullptr && this->enableNatTraversal_ == nullptr && this->enableTunnelsBgp_ == nullptr
+        && this->featureTag_ == nullptr && this->ikeConfig_ == nullptr && this->internetIp_ == nullptr && this->ipsecConfig_ == nullptr && this->localIpv6Subnet_ == nullptr
+        && this->localSubnet_ == nullptr && this->name_ == nullptr && this->networkType_ == nullptr && this->remoteCaCertificate_ == nullptr && this->remoteIpv6Subnet_ == nullptr
         && this->remoteSubnet_ == nullptr && this->resourceGroupId_ == nullptr && this->spec_ == nullptr && this->state_ == nullptr && this->status_ == nullptr
-        && this->tag_ == nullptr && this->transitRouterId_ == nullptr && this->transitRouterName_ == nullptr && this->tunnelBandwidth_ == nullptr && this->tunnelOptionsSpecification_ == nullptr
-        && this->vcoHealthCheck_ == nullptr && this->vpnBgpConfig_ == nullptr && this->vpnConnectionId_ == nullptr && this->vpnGatewayId_ == nullptr; };
+        && this->tag_ == nullptr && this->transitRouterId_ == nullptr && this->transitRouterName_ == nullptr && this->tunnelBandwidth_ == nullptr && this->tunnelInsideIpVersion_ == nullptr
+        && this->tunnelOptionsSpecification_ == nullptr && this->vcoHealthCheck_ == nullptr && this->vpnBgpConfig_ == nullptr && this->vpnConnectionId_ == nullptr && this->vpnGatewayId_ == nullptr; };
+        // adminStatus Field Functions 
+        bool hasAdminStatus() const { return this->adminStatus_ != nullptr;};
+        void deleteAdminStatus() { this->adminStatus_ = nullptr;};
+        inline string getAdminStatus() const { DARABONBA_PTR_GET_DEFAULT(adminStatus_, "") };
+        inline VpnConnection& setAdminStatus(string adminStatus) { DARABONBA_PTR_SET_VALUE(adminStatus_, adminStatus) };
+
+
         // attachInstanceId Field Functions 
         bool hasAttachInstanceId() const { return this->attachInstanceId_ != nullptr;};
         void deleteAttachInstanceId() { this->attachInstanceId_ = nullptr;};
@@ -1049,6 +1120,13 @@ namespace Models
         void deleteAttachType() { this->attachType_ = nullptr;};
         inline string getAttachType() const { DARABONBA_PTR_GET_DEFAULT(attachType_, "") };
         inline VpnConnection& setAttachType(string attachType) { DARABONBA_PTR_SET_VALUE(attachType_, attachType) };
+
+
+        // autoRecoverAfter Field Functions 
+        bool hasAutoRecoverAfter() const { return this->autoRecoverAfter_ != nullptr;};
+        void deleteAutoRecoverAfter() { this->autoRecoverAfter_ = nullptr;};
+        inline int64_t getAutoRecoverAfter() const { DARABONBA_PTR_GET_DEFAULT(autoRecoverAfter_, 0L) };
+        inline VpnConnection& setAutoRecoverAfter(int64_t autoRecoverAfter) { DARABONBA_PTR_SET_VALUE(autoRecoverAfter_, autoRecoverAfter) };
 
 
         // createTime Field Functions 
@@ -1100,6 +1178,13 @@ namespace Models
         inline VpnConnection& setEnableTunnelsBgp(bool enableTunnelsBgp) { DARABONBA_PTR_SET_VALUE(enableTunnelsBgp_, enableTunnelsBgp) };
 
 
+        // featureTag Field Functions 
+        bool hasFeatureTag() const { return this->featureTag_ != nullptr;};
+        void deleteFeatureTag() { this->featureTag_ = nullptr;};
+        inline string getFeatureTag() const { DARABONBA_PTR_GET_DEFAULT(featureTag_, "") };
+        inline VpnConnection& setFeatureTag(string featureTag) { DARABONBA_PTR_SET_VALUE(featureTag_, featureTag) };
+
+
         // ikeConfig Field Functions 
         bool hasIkeConfig() const { return this->ikeConfig_ != nullptr;};
         void deleteIkeConfig() { this->ikeConfig_ = nullptr;};
@@ -1123,6 +1208,13 @@ namespace Models
         inline VpnConnection::IpsecConfig getIpsecConfig() { DARABONBA_PTR_GET(ipsecConfig_, VpnConnection::IpsecConfig) };
         inline VpnConnection& setIpsecConfig(const VpnConnection::IpsecConfig & ipsecConfig) { DARABONBA_PTR_SET_VALUE(ipsecConfig_, ipsecConfig) };
         inline VpnConnection& setIpsecConfig(VpnConnection::IpsecConfig && ipsecConfig) { DARABONBA_PTR_SET_RVALUE(ipsecConfig_, ipsecConfig) };
+
+
+        // localIpv6Subnet Field Functions 
+        bool hasLocalIpv6Subnet() const { return this->localIpv6Subnet_ != nullptr;};
+        void deleteLocalIpv6Subnet() { this->localIpv6Subnet_ = nullptr;};
+        inline string getLocalIpv6Subnet() const { DARABONBA_PTR_GET_DEFAULT(localIpv6Subnet_, "") };
+        inline VpnConnection& setLocalIpv6Subnet(string localIpv6Subnet) { DARABONBA_PTR_SET_VALUE(localIpv6Subnet_, localIpv6Subnet) };
 
 
         // localSubnet Field Functions 
@@ -1151,6 +1243,13 @@ namespace Models
         void deleteRemoteCaCertificate() { this->remoteCaCertificate_ = nullptr;};
         inline string getRemoteCaCertificate() const { DARABONBA_PTR_GET_DEFAULT(remoteCaCertificate_, "") };
         inline VpnConnection& setRemoteCaCertificate(string remoteCaCertificate) { DARABONBA_PTR_SET_VALUE(remoteCaCertificate_, remoteCaCertificate) };
+
+
+        // remoteIpv6Subnet Field Functions 
+        bool hasRemoteIpv6Subnet() const { return this->remoteIpv6Subnet_ != nullptr;};
+        void deleteRemoteIpv6Subnet() { this->remoteIpv6Subnet_ = nullptr;};
+        inline string getRemoteIpv6Subnet() const { DARABONBA_PTR_GET_DEFAULT(remoteIpv6Subnet_, "") };
+        inline VpnConnection& setRemoteIpv6Subnet(string remoteIpv6Subnet) { DARABONBA_PTR_SET_VALUE(remoteIpv6Subnet_, remoteIpv6Subnet) };
 
 
         // remoteSubnet Field Functions 
@@ -1218,6 +1317,13 @@ namespace Models
         inline VpnConnection& setTunnelBandwidth(string tunnelBandwidth) { DARABONBA_PTR_SET_VALUE(tunnelBandwidth_, tunnelBandwidth) };
 
 
+        // tunnelInsideIpVersion Field Functions 
+        bool hasTunnelInsideIpVersion() const { return this->tunnelInsideIpVersion_ != nullptr;};
+        void deleteTunnelInsideIpVersion() { this->tunnelInsideIpVersion_ = nullptr;};
+        inline string getTunnelInsideIpVersion() const { DARABONBA_PTR_GET_DEFAULT(tunnelInsideIpVersion_, "") };
+        inline VpnConnection& setTunnelInsideIpVersion(string tunnelInsideIpVersion) { DARABONBA_PTR_SET_VALUE(tunnelInsideIpVersion_, tunnelInsideIpVersion) };
+
+
         // tunnelOptionsSpecification Field Functions 
         bool hasTunnelOptionsSpecification() const { return this->tunnelOptionsSpecification_ != nullptr;};
         void deleteTunnelOptionsSpecification() { this->tunnelOptionsSpecification_ = nullptr;};
@@ -1260,8 +1366,12 @@ namespace Models
 
 
       protected:
+        // 管理性启停状态。单隧道形态在连接级回吐；双隧道形态在 TunnelOptions[] 内逐隧道回吐。
+        shared_ptr<string> adminStatus_ {};
         shared_ptr<string> attachInstanceId_ {};
         shared_ptr<string> attachType_ {};
+        // 执行 Disable 且指定 AutoRecoverAfter 后的预计自动恢复时刻（Unix 毫秒时间戳）；未设置自动恢复时不返回。
+        shared_ptr<int64_t> autoRecoverAfter_ {};
         shared_ptr<int64_t> createTime_ {};
         shared_ptr<bool> crossAccountAuthorized_ {};
         shared_ptr<string> customerGatewayId_ {};
@@ -1269,13 +1379,18 @@ namespace Models
         shared_ptr<bool> enableDpd_ {};
         shared_ptr<bool> enableNatTraversal_ {};
         shared_ptr<bool> enableTunnelsBgp_ {};
+        shared_ptr<string> featureTag_ {};
         shared_ptr<VpnConnection::IkeConfig> ikeConfig_ {};
         shared_ptr<string> internetIp_ {};
         shared_ptr<VpnConnection::IpsecConfig> ipsecConfig_ {};
+        // 内层IPv6场景下，本端VPC侧需要与对端互通的IPv6网段，多个网段用半角逗号分隔，与LocalSubnet互斥。
+        shared_ptr<string> localIpv6Subnet_ {};
         shared_ptr<string> localSubnet_ {};
         shared_ptr<string> name_ {};
         shared_ptr<string> networkType_ {};
         shared_ptr<string> remoteCaCertificate_ {};
+        // 内层IPv6场景下，对端IDC侧需要与本端互通的IPv6网段，多个网段用半角逗号分隔，与RemoteSubnet互斥。
+        shared_ptr<string> remoteIpv6Subnet_ {};
         shared_ptr<string> remoteSubnet_ {};
         shared_ptr<string> resourceGroupId_ {};
         shared_ptr<string> spec_ {};
@@ -1285,6 +1400,8 @@ namespace Models
         shared_ptr<string> transitRouterId_ {};
         shared_ptr<string> transitRouterName_ {};
         shared_ptr<string> tunnelBandwidth_ {};
+        // 隧道内层IP协议栈版本，取值 ipv4（默认）或 ipv6。创建后不可变更。
+        shared_ptr<string> tunnelInsideIpVersion_ {};
         shared_ptr<VpnConnection::TunnelOptionsSpecification> tunnelOptionsSpecification_ {};
         shared_ptr<VpnConnection::VcoHealthCheck> vcoHealthCheck_ {};
         shared_ptr<VpnConnection::VpnBgpConfig> vpnBgpConfig_ {};
@@ -1348,11 +1465,11 @@ namespace Models
   protected:
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page in a paging query.
+    // The number of entries returned per page during paging in a paged query.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
     shared_ptr<DescribeVpnConnectionsResponseBody::VpnConnections> vpnConnections_ {};
   };

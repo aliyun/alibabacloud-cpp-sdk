@@ -51,6 +51,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(TransitRouterId, transitRouterId_);
         DARABONBA_PTR_TO_JSON(TransitRouterName, transitRouterName_);
         DARABONBA_PTR_TO_JSON(TunnelBandwidth, tunnelBandwidth_);
+        DARABONBA_PTR_TO_JSON(TunnelInsideIpVersion, tunnelInsideIpVersion_);
       };
       friend void from_json(const Darabonba::Json& j, VpnAttachments& obj) { 
         DARABONBA_PTR_FROM_JSON(AttachType, attachType_);
@@ -63,6 +64,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(TransitRouterId, transitRouterId_);
         DARABONBA_PTR_FROM_JSON(TransitRouterName, transitRouterName_);
         DARABONBA_PTR_FROM_JSON(TunnelBandwidth, tunnelBandwidth_);
+        DARABONBA_PTR_FROM_JSON(TunnelInsideIpVersion, tunnelInsideIpVersion_);
       };
       VpnAttachments() = default ;
       VpnAttachments(const VpnAttachments &) = default ;
@@ -121,7 +123,7 @@ namespace Models
 
       virtual bool empty() const override { return this->attachType_ == nullptr
         && this->crossAccountAuthorized_ == nullptr && this->description_ == nullptr && this->instanceId_ == nullptr && this->name_ == nullptr && this->tag_ == nullptr
-        && this->tags_ == nullptr && this->transitRouterId_ == nullptr && this->transitRouterName_ == nullptr && this->tunnelBandwidth_ == nullptr; };
+        && this->tags_ == nullptr && this->transitRouterId_ == nullptr && this->transitRouterName_ == nullptr && this->tunnelBandwidth_ == nullptr && this->tunnelInsideIpVersion_ == nullptr; };
       // attachType Field Functions 
       bool hasAttachType() const { return this->attachType_ != nullptr;};
       void deleteAttachType() { this->attachType_ = nullptr;};
@@ -194,13 +196,20 @@ namespace Models
       inline VpnAttachments& setTunnelBandwidth(string tunnelBandwidth) { DARABONBA_PTR_SET_VALUE(tunnelBandwidth_, tunnelBandwidth) };
 
 
+      // tunnelInsideIpVersion Field Functions 
+      bool hasTunnelInsideIpVersion() const { return this->tunnelInsideIpVersion_ != nullptr;};
+      void deleteTunnelInsideIpVersion() { this->tunnelInsideIpVersion_ = nullptr;};
+      inline string getTunnelInsideIpVersion() const { DARABONBA_PTR_GET_DEFAULT(tunnelInsideIpVersion_, "") };
+      inline VpnAttachments& setTunnelInsideIpVersion(string tunnelInsideIpVersion) { DARABONBA_PTR_SET_VALUE(tunnelInsideIpVersion_, tunnelInsideIpVersion) };
+
+
     protected:
-      // The type of resource to which the IPsec-VPN connection is attached. The value is **CEN**, which indicates that the IPsec-VPN connection is associated with a transit router instance.
+      // The type of resource to which the IPsec-VPN connection is attached. Valid value: **CEN**, which indicates that the IPsec-VPN connection is attached to a transit router instance.
       shared_ptr<string> attachType_ {};
-      // Indicates whether the IPsec-VPN connection is associated with a transit router instance that belongs to a different Alibaba Cloud account.
+      // Specifies whether the IPsec-VPN connection is attached to a cross-account transit router instance.
       // 
-      // - **true**: The IPsec-VPN connection is associated with a cross-account transit router instance.
-      // - **false**: The IPsec-VPN connection is not associated with a cross-account transit router instance.
+      // - **true**: yes.
+      // - **false**: no.
       shared_ptr<bool> crossAccountAuthorized_ {};
       // The description of the IPsec-VPN connection.
       shared_ptr<string> description_ {};
@@ -210,22 +219,24 @@ namespace Models
       shared_ptr<string> name_ {};
       // The system tags of the IPsec-VPN connection.
       // 
-      // You can use the system tags to check whether the IPsec-VPN connection supports BGP. You can ignore the other properties.
+      // You can use system tags to check whether the IPsec-VPN connection supports Border Gateway Protocol (BGP). You can ignore other attributes.
       // 
-      // **BGPSupport**: indicates whether the IPsec-VPN connection supports BGP.
-      //    - **true**: Supported.
-      //    - **false**: Not supported.
+      // **BGPSupport**: specifies whether the IPsec-VPN connection supports BGP.
+      //    - **true**: supported.
+      //    - **false**: not supported.
       shared_ptr<string> tag_ {};
       // The list of tags associated with the IPsec-VPN connection.
       shared_ptr<vector<VpnAttachments::Tags>> tags_ {};
-      // The instance ID of the forward routing vRouter to which the IPsec-VPN connection is attached.
+      // The instance ID of the transit router (a vRouter used to forward traffic and manage routing) to which the IPsec-VPN connection is attached.
       shared_ptr<string> transitRouterId_ {};
       // The name of the transit router instance.
       shared_ptr<string> transitRouterName_ {};
       // The bandwidth specification of a single VPN tunnel. Valid values:
-      // Standard (default): Standard. The default bandwidth is 1 Gbit/s.
-      // Large: Large. The default bandwidth is 3 Gbit/s.
+      // - **Standard** (default): standard. The default bandwidth is 1 Gbps.
+      // - **Large**: large. The default bandwidth is 3 Gbps.
       shared_ptr<string> tunnelBandwidth_ {};
+      // The inner IP protocol stack version of the tunnel. Valid values: **ipv4** (default) and **ipv6**. This parameter cannot be modified after the connection is created.
+      shared_ptr<string> tunnelInsideIpVersion_ {};
     };
 
     virtual bool empty() const override { return this->pageNumber_ == nullptr
@@ -270,13 +281,13 @@ namespace Models
   protected:
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page when using paging.
+    // The number of entries per page for paging in a paged query.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
-    // The list of IPsec-VPN connections that are associated with transit router instances.
+    // The list of IPsec-VPN connections attached to transit router instances.
     shared_ptr<vector<DescribeVpnAttachmentsResponseBody::VpnAttachments>> vpnAttachments_ {};
   };
 

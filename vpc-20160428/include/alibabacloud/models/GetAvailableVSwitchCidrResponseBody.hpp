@@ -76,7 +76,7 @@ namespace Models
       shared_ptr<string> cidrBlock_ {};
       // The instance ID of the IPAM applicable scope.
       // 
-      // This information is returned if the specified VPC is in an IPAM applicable scope where vSwitch conflict detection is enabled.
+      // If the specified VPC is in an IPAM applicable scope where vSwitch conflict detection is enabled, this information is included in the response.
       shared_ptr<string> ipamScopeId_ {};
     };
 

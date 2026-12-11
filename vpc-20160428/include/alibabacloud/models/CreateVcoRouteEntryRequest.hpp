@@ -142,21 +142,21 @@ namespace Models
   protected:
     // The client token that is used to ensure the idempotence of the request.
     // 
-    // You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.
+    // You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
     // 
-    // > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** may be different for each API request.
+    // > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
     shared_ptr<string> clientToken_ {};
-    // The description of the destination route entry.
+    // The description of the route.
     shared_ptr<string> description_ {};
     // Specifies whether to perform a dry run. Valid values:
-    // - **true**: performs a dry run. The system checks the required parameters, request syntax, and business restrictions. If the check fails, the corresponding error is returned. If the check succeeds, the `DryRunOperation` error code is returned.
-    // - **false** (default): performs a dry run and sends the request. If the check succeeds, an HTTP 2xx status code is returned and the operation is performed.
+    // - **true**: Performs a dry run and does not create the route. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+    // - **false** (default): Sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
     shared_ptr<bool> dryRun_ {};
-    // The next hop of the destination route entry.
+    // The next hop of the route.
     // 
     // This parameter is required.
     shared_ptr<string> nextHop_ {};
-    // The tunneling protocol. Set the value to **Ipsec** (default), which specifies the IPsec tunneling protocol.
+    // The tunnel protocol. Valid value: **Ipsec** (default), which specifies the IPsec tunnel protocol.
     shared_ptr<string> overlayMode_ {};
     shared_ptr<string> ownerAccount_ {};
     // The region ID of the IPsec-VPN connection.
@@ -167,7 +167,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The destination CIDR block of the destination route entry.
+    // The destination CIDR block of the route.
     // 
     // This parameter is required.
     shared_ptr<string> routeDest_ {};
@@ -175,7 +175,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> vpnConnectionId_ {};
-    // The weight of the destination route entry. Valid values:
+    // The weight of the route. Valid values:
     // 
     // - **0**: low priority.
     // - **100**: high priority.

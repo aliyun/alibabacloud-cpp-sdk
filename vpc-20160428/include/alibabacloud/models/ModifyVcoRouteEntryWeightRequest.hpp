@@ -132,9 +132,9 @@ namespace Models
   protected:
     // The client token that is used to ensure the idempotence of the request.
     // 
-    // You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.
+    // You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
     // 
-    // > If you do not specify this parameter, the system automatically uses the **RequestId** value as the **ClientToken** value. The **RequestId** value is different for each API request.
+    // > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
     shared_ptr<string> clientToken_ {};
     // The new weight of the destination route entry. Valid values:
     // 
@@ -147,12 +147,12 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> nextHop_ {};
-    // The tunneling protocol. Set the value to **Ipsec** (default), which specifies the IPsec tunneling protocol.
+    // The tunnel protocol. Valid value: **Ipsec** (default), which indicates the IPsec tunnel protocol.
     shared_ptr<string> overlayMode_ {};
     shared_ptr<string> ownerAccount_ {};
     // The region ID of the IPsec-VPN connection.
     // 
-    // You can call [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) to query the region ID.
+    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
@@ -166,7 +166,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> vpnConnectionId_ {};
-    // The current weight of the destination route entry to be modified. Valid values:
+    // The weight of the destination route entry to be modified. Valid values:
     // 
     // - **0**: low priority.
     // - **100**: high priority.

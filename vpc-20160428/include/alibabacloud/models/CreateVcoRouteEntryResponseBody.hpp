@@ -112,29 +112,29 @@ namespace Models
 
 
   protected:
-    // The timestamp when the destination route entry was created. Unit: milliseconds.
+    // The timestamp when the route was created. Unit: milliseconds.
     // 
-    // The timestamp follows the UNIX timestamp format, which represents the total number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC to the time when the destination route entry was created.
+    // The timestamp is in the UNIX format and indicates the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
     shared_ptr<int64_t> createTime_ {};
-    // The description of the destination route entry.
+    // The description of the route.
     shared_ptr<string> description_ {};
-    // The next hop of the destination route entry.
+    // The next hop of the route.
     shared_ptr<string> nextHop_ {};
-    // The tunneling protocol.
+    // The tunnel protocol.
     // 
-    // The value is **Ipsec**, which specifies the IPsec tunneling protocol.
+    // Valid value: **Ipsec**, which specifies the IPsec tunnel protocol.
     shared_ptr<string> overlayMode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The destination CIDR block of the destination route entry.
+    // The destination CIDR block of the route.
     shared_ptr<string> routeDest_ {};
-    // The publish status of the destination route entry.
+    // The publication status of the route.
     // 
-    // The value is **published**, which indicates that the route entry is published to the transit router instance.
+    // Valid value: **published**, which indicates that the route is published to the transit router instance.
     shared_ptr<string> state_ {};
     // The ID of the IPsec-VPN connection.
     shared_ptr<string> vpnConnectionId_ {};
-    // The weight of the destination route entry.
+    // The weight of the route.
     // 
     // - **0**: low priority.
     // - **100**: high priority.

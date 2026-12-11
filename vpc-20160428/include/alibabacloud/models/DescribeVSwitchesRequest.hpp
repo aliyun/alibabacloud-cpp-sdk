@@ -104,11 +104,11 @@ namespace Models
 
 
     protected:
-      // The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
+      // The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.
       // 
       // A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
-      // The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.
+      // The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.
       // 
       // A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
@@ -255,29 +255,29 @@ namespace Models
 
 
   protected:
-    // Specifies whether to only precheck the request. Valid values:
-    // - **true**: The system prechecks the request without creating resources. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
-    // - **false** (default): The system sends a normal request. If the request passes the precheck, the system returns an HTTP 2xx status code and performs the operation.
+    // Specifies whether to perform only a dry run on the request. Valid values:
+    // - **true**: performs only a dry run. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+    // - **false** (default): performs a dry run and sends the request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
     shared_ptr<bool> dryRun_ {};
     // Specifies whether to query the vSwitches that have IPv6 CIDR blocks enabled in the specified region. Valid values:
     // 
-    // - **true**: Queries the vSwitches that have IPv6 CIDR blocks enabled in the specified region.
+    // - **true**: queries the vSwitches that have IPv6 CIDR blocks enabled in the specified region.
     // 
-    // - **false**: Does not query the vSwitches that have IPv6 CIDR blocks enabled in the specified region.
+    // - **false**: does not query the vSwitches that have IPv6 CIDR blocks enabled in the specified region.
     // 
     // If you do not specify this parameter, the system queries all vSwitches in the specified region by default.
     shared_ptr<bool> enableIpv6_ {};
-    // Specifies whether to query the IPv6 single-stack vSwitches in the specified region. Valid values:
-    // - **true**: Queries the IPv6 single-stack vSwitches in the specified region.
-    // - **false**: Does not query the IPv6 single-stack vSwitches in the specified region.
+    // Specifies whether to query the IPv6-only vSwitches in the specified region. Valid values:
+    // - **true**: queries the IPv6-only vSwitches in the specified region.
+    // - **false**: queries the non-IPv6-only vSwitches in the specified region.
     // 
     // If you do not specify this parameter, the system queries all vSwitches in the specified region by default.
     shared_ptr<bool> ipv6Only_ {};
     // Specifies whether to query the default vSwitch in the specified region. Valid values: 
     // 
-    // - **true**: Queries the default vSwitch in the specified region.  
+    // - **true**: queries the default vSwitch in the specified region.  
     // 
-    // - **false**: Does not query the default vSwitch in the specified region.  
+    // - **false**: does not query the default vSwitch in the specified region.  
     // 
     // If you do not specify this parameter, the system queries all vSwitches in the specified region by default.
     shared_ptr<bool> isDefault_ {};
@@ -285,7 +285,7 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     // The page number of the list. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page in a paged query. Maximum value: **50**. Default value: **10**.
+    // The number of entries per page for paging in a paged query. Maximum value: **50**. Default value: **10**.
     shared_ptr<int32_t> pageSize_ {};
     // The ID of the region to which the vSwitch belongs. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
     // 
@@ -299,15 +299,15 @@ namespace Models
     shared_ptr<string> routeTableId_ {};
     // The tags of the resource.
     shared_ptr<vector<DescribeVSwitchesRequest::Tag>> tag_ {};
-    // The ID of the vSwitch to be queried.
+    // The ID of the vSwitch that you want to query.
     shared_ptr<string> vSwitchId_ {};
     // The name of the vSwitch.
     // 
-    // The name must be 1 to 128 characters in length, and cannot start with `http://` or `https://`.
+    // The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
     shared_ptr<string> vSwitchName_ {};
     // The Alibaba Cloud account ID for resource ownership.
     shared_ptr<int64_t> vSwitchOwnerId_ {};
-    // The ID of the VPC to which the vSwitch to be queried belongs. 
+    // The ID of the VPC to which the vSwitch you want to query belongs. 
     // 
     // > You must specify at least one of the **RegionId** and **VpcId** parameters.
     shared_ptr<string> vpcId_ {};

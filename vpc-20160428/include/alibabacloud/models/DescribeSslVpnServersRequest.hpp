@@ -130,29 +130,29 @@ namespace Models
 
 
   protected:
-    // The name of the SSL server.
+    // The name of the SSL-VPN server.
     // 
-    // The name must be 1 to 100 characters in length and cannot start with `http://` or `https://`.
+    // The name must be 1 to 100 characters in length, and cannot start with `http://` or `https://`.
     shared_ptr<string> name_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The page number. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page for paging. Maximum value: **50**. Default value: **10**.
+    // The number of entries per page in a paging query. Maximum value: **50**. Default value: **10**.
     shared_ptr<int32_t> pageSize_ {};
-    // The region ID of the SSL server. 
+    // The region ID of the SSL-VPN server. 
     // 
-    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the resource group to which the SSL server belongs.
+    // The ID of the resource group to which the SSL-VPN server belongs.
     // 
-    // The SSL server belongs to the same resource group as the associated VPN gateway instance. You can call the [DescribeVpnGateway](https://help.aliyun.com/document_detail/2794055.html) operation to query the resource group ID of the VPN gateway instance.
+    // The SSL-VPN server belongs to the same resource group as the associated VPN gateway. You can call the [DescribeVpnGateway](https://help.aliyun.com/document_detail/2794055.html) operation to query the ID of the resource group to which the VPN gateway belongs.
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The ID of the SSL server.
+    // The ID of the SSL-VPN server.
     shared_ptr<string> sslVpnServerId_ {};
     // The ID of the VPN gateway.
     shared_ptr<string> vpnGatewayId_ {};

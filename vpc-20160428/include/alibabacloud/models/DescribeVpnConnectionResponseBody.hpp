@@ -14,8 +14,10 @@ namespace Models
   class DescribeVpnConnectionResponseBody : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const DescribeVpnConnectionResponseBody& obj) { 
+      DARABONBA_PTR_TO_JSON(AdminStatus, adminStatus_);
       DARABONBA_PTR_TO_JSON(AttachInstanceId, attachInstanceId_);
       DARABONBA_PTR_TO_JSON(AttachType, attachType_);
+      DARABONBA_PTR_TO_JSON(AutoRecoverAfter, autoRecoverAfter_);
       DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
       DARABONBA_PTR_TO_JSON(CrossAccountAuthorized, crossAccountAuthorized_);
       DARABONBA_PTR_TO_JSON(CustomerGatewayId, customerGatewayId_);
@@ -23,13 +25,16 @@ namespace Models
       DARABONBA_PTR_TO_JSON(EnableDpd, enableDpd_);
       DARABONBA_PTR_TO_JSON(EnableNatTraversal, enableNatTraversal_);
       DARABONBA_PTR_TO_JSON(EnableTunnelsBgp, enableTunnelsBgp_);
+      DARABONBA_PTR_TO_JSON(FeatureTag, featureTag_);
       DARABONBA_PTR_TO_JSON(IkeConfig, ikeConfig_);
       DARABONBA_PTR_TO_JSON(InternetIp, internetIp_);
       DARABONBA_PTR_TO_JSON(IpsecConfig, ipsecConfig_);
+      DARABONBA_PTR_TO_JSON(LocalIpv6Subnet, localIpv6Subnet_);
       DARABONBA_PTR_TO_JSON(LocalSubnet, localSubnet_);
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(NetworkType, networkType_);
       DARABONBA_PTR_TO_JSON(RemoteCaCertificate, remoteCaCertificate_);
+      DARABONBA_PTR_TO_JSON(RemoteIpv6Subnet, remoteIpv6Subnet_);
       DARABONBA_PTR_TO_JSON(RemoteSubnet, remoteSubnet_);
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
       DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
@@ -40,6 +45,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(TransitRouterId, transitRouterId_);
       DARABONBA_PTR_TO_JSON(TransitRouterName, transitRouterName_);
       DARABONBA_PTR_TO_JSON(TunnelBandwidth, tunnelBandwidth_);
+      DARABONBA_PTR_TO_JSON(TunnelInsideIpVersion, tunnelInsideIpVersion_);
       DARABONBA_PTR_TO_JSON(TunnelOptionsSpecification, tunnelOptionsSpecification_);
       DARABONBA_PTR_TO_JSON(VcoHealthCheck, vcoHealthCheck_);
       DARABONBA_PTR_TO_JSON(VpnBgpConfig, vpnBgpConfig_);
@@ -48,8 +54,10 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ZoneNo, zoneNo_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeVpnConnectionResponseBody& obj) { 
+      DARABONBA_PTR_FROM_JSON(AdminStatus, adminStatus_);
       DARABONBA_PTR_FROM_JSON(AttachInstanceId, attachInstanceId_);
       DARABONBA_PTR_FROM_JSON(AttachType, attachType_);
+      DARABONBA_PTR_FROM_JSON(AutoRecoverAfter, autoRecoverAfter_);
       DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
       DARABONBA_PTR_FROM_JSON(CrossAccountAuthorized, crossAccountAuthorized_);
       DARABONBA_PTR_FROM_JSON(CustomerGatewayId, customerGatewayId_);
@@ -57,13 +65,16 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(EnableDpd, enableDpd_);
       DARABONBA_PTR_FROM_JSON(EnableNatTraversal, enableNatTraversal_);
       DARABONBA_PTR_FROM_JSON(EnableTunnelsBgp, enableTunnelsBgp_);
+      DARABONBA_PTR_FROM_JSON(FeatureTag, featureTag_);
       DARABONBA_PTR_FROM_JSON(IkeConfig, ikeConfig_);
       DARABONBA_PTR_FROM_JSON(InternetIp, internetIp_);
       DARABONBA_PTR_FROM_JSON(IpsecConfig, ipsecConfig_);
+      DARABONBA_PTR_FROM_JSON(LocalIpv6Subnet, localIpv6Subnet_);
       DARABONBA_PTR_FROM_JSON(LocalSubnet, localSubnet_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(NetworkType, networkType_);
       DARABONBA_PTR_FROM_JSON(RemoteCaCertificate, remoteCaCertificate_);
+      DARABONBA_PTR_FROM_JSON(RemoteIpv6Subnet, remoteIpv6Subnet_);
       DARABONBA_PTR_FROM_JSON(RemoteSubnet, remoteSubnet_);
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
       DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
@@ -74,6 +85,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(TransitRouterId, transitRouterId_);
       DARABONBA_PTR_FROM_JSON(TransitRouterName, transitRouterName_);
       DARABONBA_PTR_FROM_JSON(TunnelBandwidth, tunnelBandwidth_);
+      DARABONBA_PTR_FROM_JSON(TunnelInsideIpVersion, tunnelInsideIpVersion_);
       DARABONBA_PTR_FROM_JSON(TunnelOptionsSpecification, tunnelOptionsSpecification_);
       DARABONBA_PTR_FROM_JSON(VcoHealthCheck, vcoHealthCheck_);
       DARABONBA_PTR_FROM_JSON(VpnBgpConfig, vpnBgpConfig_);
@@ -187,23 +199,27 @@ namespace Models
     protected:
       // The authentication key of the BGP routing protocol.
       shared_ptr<string> authKey_ {};
-      // The enabling status of the BGP routing protocol. Valid values:
+      // The enabling status of the BGP routing protocol.
+      // 
       // - **true**: Enabled.
+      // 
       // - **false**: Disabled.
       shared_ptr<string> enableBgp_ {};
-      // The autonomous system number on the Alibaba Cloud side.
+      // The autonomous system number (ASN) on the Alibaba Cloud side.
       shared_ptr<int64_t> localAsn_ {};
       // The BGP IP address on the Alibaba Cloud side.
       shared_ptr<string> localBgpIp_ {};
-      // The autonomous system number (ASN) of the peer.
+      // The autonomous system number of the peer.
       shared_ptr<int64_t> peerAsn_ {};
       // The BGP IP address of the peer.
       shared_ptr<string> peerBgpIp_ {};
-      // The negotiation status of the BGP routing protocol. Valid values:
+      // The negotiation status of the BGP routing protocol.
+      // 
       // - **success**: Normal.
+      // 
       // - **failed**: Abnormal.
       shared_ptr<string> status_ {};
-      // The BGP CIDR block of the IPsec-VPN connection. The CIDR block must be a subnet of 169.254.0.0/16 with a subnet mask length of 30 bits.
+      // The BGP CIDR block of the IPsec-VPN connection. The CIDR block is a subnet with a subnet mask length of 30 within the 169.254.0.0/16 range.
       shared_ptr<string> tunnelCidr_ {};
     };
 
@@ -293,22 +309,26 @@ namespace Models
     protected:
       // The destination IP address.
       shared_ptr<string> dip_ {};
-      // Indicates whether health checks are enabled for the IPsec-VPN connection. Valid values:
-      // - **false**: Health checks are disabled.
-      // - **true**: Health checks are enabled.
+      // Specifies whether health checks are enabled for the IPsec-VPN connection.
+      // - **false**: Disabled.
+      // 
+      // - **true**: Enabled.
       shared_ptr<string> enable_ {};
       // The retry interval for health checks. Unit: seconds.
       shared_ptr<int32_t> interval_ {};
-      // Indicates whether to revoke published routes when a health check fails. Valid values:
-      // - **revoke_route**: Revoke routes.
-      // - **reserve_route**: Do not revoke routes.
+      // Specifies whether to revoke published routes when a health check fails.
+      // 
+      // - **revoke_route**: Revokes the routes.
+      // - **reserve_route**: Retains the routes.
       shared_ptr<string> policy_ {};
-      // The maximum number of health check retries.
+      // The number of health check retries.
       shared_ptr<int32_t> retry_ {};
       // The source IP address.
       shared_ptr<string> sip_ {};
-      // The health check status. Valid values:
+      // The health check status.
+      // 
       // - **failed**: Abnormal.
+      // 
       // - **success**: Normal.
       shared_ptr<string> status_ {};
     };
@@ -335,6 +355,8 @@ namespace Models
       class TunnelOptions : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const TunnelOptions& obj) { 
+          DARABONBA_PTR_TO_JSON(AdminStatus, adminStatus_);
+          DARABONBA_PTR_TO_JSON(AutoRecoverAfter, autoRecoverAfter_);
           DARABONBA_PTR_TO_JSON(CustomerGatewayId, customerGatewayId_);
           DARABONBA_PTR_TO_JSON(EnableDpd, enableDpd_);
           DARABONBA_PTR_TO_JSON(EnableNatTraversal, enableNatTraversal_);
@@ -351,6 +373,8 @@ namespace Models
           DARABONBA_PTR_TO_JSON(ZoneNo, zoneNo_);
         };
         friend void from_json(const Darabonba::Json& j, TunnelOptions& obj) { 
+          DARABONBA_PTR_FROM_JSON(AdminStatus, adminStatus_);
+          DARABONBA_PTR_FROM_JSON(AutoRecoverAfter, autoRecoverAfter_);
           DARABONBA_PTR_FROM_JSON(CustomerGatewayId, customerGatewayId_);
           DARABONBA_PTR_FROM_JSON(EnableDpd, enableDpd_);
           DARABONBA_PTR_FROM_JSON(EnableNatTraversal, enableNatTraversal_);
@@ -558,17 +582,23 @@ namespace Models
             DARABONBA_PTR_TO_JSON(BgpStatus, bgpStatus_);
             DARABONBA_PTR_TO_JSON(LocalAsn, localAsn_);
             DARABONBA_PTR_TO_JSON(LocalBgpIp, localBgpIp_);
+            DARABONBA_PTR_TO_JSON(LocalBgpIpv6, localBgpIpv6_);
             DARABONBA_PTR_TO_JSON(PeerAsn, peerAsn_);
             DARABONBA_PTR_TO_JSON(PeerBgpIp, peerBgpIp_);
+            DARABONBA_PTR_TO_JSON(PeerBgpIpv6, peerBgpIpv6_);
             DARABONBA_PTR_TO_JSON(TunnelCidr, tunnelCidr_);
+            DARABONBA_PTR_TO_JSON(TunnelIpv6Cidr, tunnelIpv6Cidr_);
           };
           friend void from_json(const Darabonba::Json& j, TunnelBgpConfig& obj) { 
             DARABONBA_PTR_FROM_JSON(BgpStatus, bgpStatus_);
             DARABONBA_PTR_FROM_JSON(LocalAsn, localAsn_);
             DARABONBA_PTR_FROM_JSON(LocalBgpIp, localBgpIp_);
+            DARABONBA_PTR_FROM_JSON(LocalBgpIpv6, localBgpIpv6_);
             DARABONBA_PTR_FROM_JSON(PeerAsn, peerAsn_);
             DARABONBA_PTR_FROM_JSON(PeerBgpIp, peerBgpIp_);
+            DARABONBA_PTR_FROM_JSON(PeerBgpIpv6, peerBgpIpv6_);
             DARABONBA_PTR_FROM_JSON(TunnelCidr, tunnelCidr_);
+            DARABONBA_PTR_FROM_JSON(TunnelIpv6Cidr, tunnelIpv6Cidr_);
           };
           TunnelBgpConfig() = default ;
           TunnelBgpConfig(const TunnelBgpConfig &) = default ;
@@ -582,7 +612,8 @@ namespace Models
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
           virtual bool empty() const override { return this->bgpStatus_ == nullptr
-        && this->localAsn_ == nullptr && this->localBgpIp_ == nullptr && this->peerAsn_ == nullptr && this->peerBgpIp_ == nullptr && this->tunnelCidr_ == nullptr; };
+        && this->localAsn_ == nullptr && this->localBgpIp_ == nullptr && this->localBgpIpv6_ == nullptr && this->peerAsn_ == nullptr && this->peerBgpIp_ == nullptr
+        && this->peerBgpIpv6_ == nullptr && this->tunnelCidr_ == nullptr && this->tunnelIpv6Cidr_ == nullptr; };
           // bgpStatus Field Functions 
           bool hasBgpStatus() const { return this->bgpStatus_ != nullptr;};
           void deleteBgpStatus() { this->bgpStatus_ = nullptr;};
@@ -604,6 +635,13 @@ namespace Models
           inline TunnelBgpConfig& setLocalBgpIp(string localBgpIp) { DARABONBA_PTR_SET_VALUE(localBgpIp_, localBgpIp) };
 
 
+          // localBgpIpv6 Field Functions 
+          bool hasLocalBgpIpv6() const { return this->localBgpIpv6_ != nullptr;};
+          void deleteLocalBgpIpv6() { this->localBgpIpv6_ = nullptr;};
+          inline string getLocalBgpIpv6() const { DARABONBA_PTR_GET_DEFAULT(localBgpIpv6_, "") };
+          inline TunnelBgpConfig& setLocalBgpIpv6(string localBgpIpv6) { DARABONBA_PTR_SET_VALUE(localBgpIpv6_, localBgpIpv6) };
+
+
           // peerAsn Field Functions 
           bool hasPeerAsn() const { return this->peerAsn_ != nullptr;};
           void deletePeerAsn() { this->peerAsn_ = nullptr;};
@@ -618,6 +656,13 @@ namespace Models
           inline TunnelBgpConfig& setPeerBgpIp(string peerBgpIp) { DARABONBA_PTR_SET_VALUE(peerBgpIp_, peerBgpIp) };
 
 
+          // peerBgpIpv6 Field Functions 
+          bool hasPeerBgpIpv6() const { return this->peerBgpIpv6_ != nullptr;};
+          void deletePeerBgpIpv6() { this->peerBgpIpv6_ = nullptr;};
+          inline string getPeerBgpIpv6() const { DARABONBA_PTR_GET_DEFAULT(peerBgpIpv6_, "") };
+          inline TunnelBgpConfig& setPeerBgpIpv6(string peerBgpIpv6) { DARABONBA_PTR_SET_VALUE(peerBgpIpv6_, peerBgpIpv6) };
+
+
           // tunnelCidr Field Functions 
           bool hasTunnelCidr() const { return this->tunnelCidr_ != nullptr;};
           void deleteTunnelCidr() { this->tunnelCidr_ = nullptr;};
@@ -625,19 +670,43 @@ namespace Models
           inline TunnelBgpConfig& setTunnelCidr(string tunnelCidr) { DARABONBA_PTR_SET_VALUE(tunnelCidr_, tunnelCidr) };
 
 
+          // tunnelIpv6Cidr Field Functions 
+          bool hasTunnelIpv6Cidr() const { return this->tunnelIpv6Cidr_ != nullptr;};
+          void deleteTunnelIpv6Cidr() { this->tunnelIpv6Cidr_ = nullptr;};
+          inline string getTunnelIpv6Cidr() const { DARABONBA_PTR_GET_DEFAULT(tunnelIpv6Cidr_, "") };
+          inline TunnelBgpConfig& setTunnelIpv6Cidr(string tunnelIpv6Cidr) { DARABONBA_PTR_SET_VALUE(tunnelIpv6Cidr_, tunnelIpv6Cidr) };
+
+
         protected:
           shared_ptr<string> bgpStatus_ {};
           shared_ptr<string> localAsn_ {};
           shared_ptr<string> localBgpIp_ {};
+          shared_ptr<string> localBgpIpv6_ {};
           shared_ptr<string> peerAsn_ {};
           shared_ptr<string> peerBgpIp_ {};
+          shared_ptr<string> peerBgpIpv6_ {};
           shared_ptr<string> tunnelCidr_ {};
+          shared_ptr<string> tunnelIpv6Cidr_ {};
         };
 
-        virtual bool empty() const override { return this->customerGatewayId_ == nullptr
-        && this->enableDpd_ == nullptr && this->enableNatTraversal_ == nullptr && this->internetIp_ == nullptr && this->remoteCaCertificate_ == nullptr && this->role_ == nullptr
-        && this->state_ == nullptr && this->status_ == nullptr && this->tunnelBgpConfig_ == nullptr && this->tunnelId_ == nullptr && this->tunnelIkeConfig_ == nullptr
-        && this->tunnelIndex_ == nullptr && this->tunnelIpsecConfig_ == nullptr && this->zoneNo_ == nullptr; };
+        virtual bool empty() const override { return this->adminStatus_ == nullptr
+        && this->autoRecoverAfter_ == nullptr && this->customerGatewayId_ == nullptr && this->enableDpd_ == nullptr && this->enableNatTraversal_ == nullptr && this->internetIp_ == nullptr
+        && this->remoteCaCertificate_ == nullptr && this->role_ == nullptr && this->state_ == nullptr && this->status_ == nullptr && this->tunnelBgpConfig_ == nullptr
+        && this->tunnelId_ == nullptr && this->tunnelIkeConfig_ == nullptr && this->tunnelIndex_ == nullptr && this->tunnelIpsecConfig_ == nullptr && this->zoneNo_ == nullptr; };
+        // adminStatus Field Functions 
+        bool hasAdminStatus() const { return this->adminStatus_ != nullptr;};
+        void deleteAdminStatus() { this->adminStatus_ = nullptr;};
+        inline string getAdminStatus() const { DARABONBA_PTR_GET_DEFAULT(adminStatus_, "") };
+        inline TunnelOptions& setAdminStatus(string adminStatus) { DARABONBA_PTR_SET_VALUE(adminStatus_, adminStatus) };
+
+
+        // autoRecoverAfter Field Functions 
+        bool hasAutoRecoverAfter() const { return this->autoRecoverAfter_ != nullptr;};
+        void deleteAutoRecoverAfter() { this->autoRecoverAfter_ = nullptr;};
+        inline int64_t getAutoRecoverAfter() const { DARABONBA_PTR_GET_DEFAULT(autoRecoverAfter_, 0L) };
+        inline TunnelOptions& setAutoRecoverAfter(int64_t autoRecoverAfter) { DARABONBA_PTR_SET_VALUE(autoRecoverAfter_, autoRecoverAfter) };
+
+
         // customerGatewayId Field Functions 
         bool hasCustomerGatewayId() const { return this->customerGatewayId_ != nullptr;};
         void deleteCustomerGatewayId() { this->customerGatewayId_ = nullptr;};
@@ -743,6 +812,8 @@ namespace Models
 
 
       protected:
+        shared_ptr<string> adminStatus_ {};
+        shared_ptr<int64_t> autoRecoverAfter_ {};
         shared_ptr<string> customerGatewayId_ {};
         shared_ptr<string> enableDpd_ {};
         shared_ptr<string> enableNatTraversal_ {};
@@ -904,13 +975,13 @@ namespace Models
 
 
     protected:
-      // The authentication algorithm at the IPsec stage.
+      // The IPsec authentication algorithm.
       shared_ptr<string> ipsecAuthAlg_ {};
-      // The encryption algorithm at the IPsec stage.
+      // The IPsec encryption algorithm.
       shared_ptr<string> ipsecEncAlg_ {};
-      // The lifetime of the IPsec SA. Unit: seconds.
+      // The IPsec SA lifetime. Unit: seconds.
       shared_ptr<int64_t> ipsecLifetime_ {};
-      // The DH group at the IPsec stage.
+      // The IPsec DH group.
       shared_ptr<string> ipsecPfs_ {};
     };
 
@@ -1016,39 +1087,47 @@ namespace Models
 
 
     protected:
-      // The authentication algorithm at the IKE stage.
+      // The IKE authentication algorithm.
       shared_ptr<string> ikeAuthAlg_ {};
-      // The encryption algorithm at the IKE stage.
+      // The IKE encryption algorithm.
       shared_ptr<string> ikeEncAlg_ {};
-      // The lifetime of the IKE SA. Unit: seconds.
+      // The IKE SA lifetime. Unit: seconds.
       shared_ptr<int64_t> ikeLifetime_ {};
       // The IKE negotiation mode. Valid values:
-      // - **main**: Main mode. The negotiation process is highly secure.
-      // - **aggressive**: Aggressive mode. The negotiation process is fast and has a high success rate.
+      // - **main**: Main mode. This mode provides high security during the negotiation process.
+      // - **aggressive**: Aggressive mode. This mode features fast negotiation and a high success rate.
       shared_ptr<string> ikeMode_ {};
-      // The Diffie-Hellman (DH) group at the IKE stage.
+      // The IKE Diffie-Hellman (DH) group.
       shared_ptr<string> ikePfs_ {};
       // The IKE version. Valid values:
       // - **ikev1**
       // - **ikev2**
-      // Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for scenarios where multiple CIDR blocks are used.
+      // Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multi-CIDR block scenarios.
       shared_ptr<string> ikeVersion_ {};
-      // The identifier on the Alibaba Cloud side of the IPsec-VPN connection.
+      // The identifier of the Alibaba Cloud side of the IPsec-VPN connection.
       shared_ptr<string> localId_ {};
       // The pre-shared key.
       shared_ptr<string> psk_ {};
-      // The identifier of the peer on the data center side of the IPsec-VPN connection.
+      // The identifier of the data center side of the IPsec-VPN connection.
       shared_ptr<string> remoteId_ {};
     };
 
-    virtual bool empty() const override { return this->attachInstanceId_ == nullptr
-        && this->attachType_ == nullptr && this->createTime_ == nullptr && this->crossAccountAuthorized_ == nullptr && this->customerGatewayId_ == nullptr && this->effectImmediately_ == nullptr
-        && this->enableDpd_ == nullptr && this->enableNatTraversal_ == nullptr && this->enableTunnelsBgp_ == nullptr && this->ikeConfig_ == nullptr && this->internetIp_ == nullptr
-        && this->ipsecConfig_ == nullptr && this->localSubnet_ == nullptr && this->name_ == nullptr && this->networkType_ == nullptr && this->remoteCaCertificate_ == nullptr
+    virtual bool empty() const override { return this->adminStatus_ == nullptr
+        && this->attachInstanceId_ == nullptr && this->attachType_ == nullptr && this->autoRecoverAfter_ == nullptr && this->createTime_ == nullptr && this->crossAccountAuthorized_ == nullptr
+        && this->customerGatewayId_ == nullptr && this->effectImmediately_ == nullptr && this->enableDpd_ == nullptr && this->enableNatTraversal_ == nullptr && this->enableTunnelsBgp_ == nullptr
+        && this->featureTag_ == nullptr && this->ikeConfig_ == nullptr && this->internetIp_ == nullptr && this->ipsecConfig_ == nullptr && this->localIpv6Subnet_ == nullptr
+        && this->localSubnet_ == nullptr && this->name_ == nullptr && this->networkType_ == nullptr && this->remoteCaCertificate_ == nullptr && this->remoteIpv6Subnet_ == nullptr
         && this->remoteSubnet_ == nullptr && this->requestId_ == nullptr && this->resourceGroupId_ == nullptr && this->spec_ == nullptr && this->state_ == nullptr
         && this->status_ == nullptr && this->tags_ == nullptr && this->transitRouterId_ == nullptr && this->transitRouterName_ == nullptr && this->tunnelBandwidth_ == nullptr
-        && this->tunnelOptionsSpecification_ == nullptr && this->vcoHealthCheck_ == nullptr && this->vpnBgpConfig_ == nullptr && this->vpnConnectionId_ == nullptr && this->vpnGatewayId_ == nullptr
-        && this->zoneNo_ == nullptr; };
+        && this->tunnelInsideIpVersion_ == nullptr && this->tunnelOptionsSpecification_ == nullptr && this->vcoHealthCheck_ == nullptr && this->vpnBgpConfig_ == nullptr && this->vpnConnectionId_ == nullptr
+        && this->vpnGatewayId_ == nullptr && this->zoneNo_ == nullptr; };
+    // adminStatus Field Functions 
+    bool hasAdminStatus() const { return this->adminStatus_ != nullptr;};
+    void deleteAdminStatus() { this->adminStatus_ = nullptr;};
+    inline string getAdminStatus() const { DARABONBA_PTR_GET_DEFAULT(adminStatus_, "") };
+    inline DescribeVpnConnectionResponseBody& setAdminStatus(string adminStatus) { DARABONBA_PTR_SET_VALUE(adminStatus_, adminStatus) };
+
+
     // attachInstanceId Field Functions 
     bool hasAttachInstanceId() const { return this->attachInstanceId_ != nullptr;};
     void deleteAttachInstanceId() { this->attachInstanceId_ = nullptr;};
@@ -1061,6 +1140,13 @@ namespace Models
     void deleteAttachType() { this->attachType_ = nullptr;};
     inline string getAttachType() const { DARABONBA_PTR_GET_DEFAULT(attachType_, "") };
     inline DescribeVpnConnectionResponseBody& setAttachType(string attachType) { DARABONBA_PTR_SET_VALUE(attachType_, attachType) };
+
+
+    // autoRecoverAfter Field Functions 
+    bool hasAutoRecoverAfter() const { return this->autoRecoverAfter_ != nullptr;};
+    void deleteAutoRecoverAfter() { this->autoRecoverAfter_ = nullptr;};
+    inline int64_t getAutoRecoverAfter() const { DARABONBA_PTR_GET_DEFAULT(autoRecoverAfter_, 0L) };
+    inline DescribeVpnConnectionResponseBody& setAutoRecoverAfter(int64_t autoRecoverAfter) { DARABONBA_PTR_SET_VALUE(autoRecoverAfter_, autoRecoverAfter) };
 
 
     // createTime Field Functions 
@@ -1112,6 +1198,13 @@ namespace Models
     inline DescribeVpnConnectionResponseBody& setEnableTunnelsBgp(bool enableTunnelsBgp) { DARABONBA_PTR_SET_VALUE(enableTunnelsBgp_, enableTunnelsBgp) };
 
 
+    // featureTag Field Functions 
+    bool hasFeatureTag() const { return this->featureTag_ != nullptr;};
+    void deleteFeatureTag() { this->featureTag_ = nullptr;};
+    inline string getFeatureTag() const { DARABONBA_PTR_GET_DEFAULT(featureTag_, "") };
+    inline DescribeVpnConnectionResponseBody& setFeatureTag(string featureTag) { DARABONBA_PTR_SET_VALUE(featureTag_, featureTag) };
+
+
     // ikeConfig Field Functions 
     bool hasIkeConfig() const { return this->ikeConfig_ != nullptr;};
     void deleteIkeConfig() { this->ikeConfig_ = nullptr;};
@@ -1135,6 +1228,13 @@ namespace Models
     inline DescribeVpnConnectionResponseBody::IpsecConfig getIpsecConfig() { DARABONBA_PTR_GET(ipsecConfig_, DescribeVpnConnectionResponseBody::IpsecConfig) };
     inline DescribeVpnConnectionResponseBody& setIpsecConfig(const DescribeVpnConnectionResponseBody::IpsecConfig & ipsecConfig) { DARABONBA_PTR_SET_VALUE(ipsecConfig_, ipsecConfig) };
     inline DescribeVpnConnectionResponseBody& setIpsecConfig(DescribeVpnConnectionResponseBody::IpsecConfig && ipsecConfig) { DARABONBA_PTR_SET_RVALUE(ipsecConfig_, ipsecConfig) };
+
+
+    // localIpv6Subnet Field Functions 
+    bool hasLocalIpv6Subnet() const { return this->localIpv6Subnet_ != nullptr;};
+    void deleteLocalIpv6Subnet() { this->localIpv6Subnet_ = nullptr;};
+    inline string getLocalIpv6Subnet() const { DARABONBA_PTR_GET_DEFAULT(localIpv6Subnet_, "") };
+    inline DescribeVpnConnectionResponseBody& setLocalIpv6Subnet(string localIpv6Subnet) { DARABONBA_PTR_SET_VALUE(localIpv6Subnet_, localIpv6Subnet) };
 
 
     // localSubnet Field Functions 
@@ -1163,6 +1263,13 @@ namespace Models
     void deleteRemoteCaCertificate() { this->remoteCaCertificate_ = nullptr;};
     inline string getRemoteCaCertificate() const { DARABONBA_PTR_GET_DEFAULT(remoteCaCertificate_, "") };
     inline DescribeVpnConnectionResponseBody& setRemoteCaCertificate(string remoteCaCertificate) { DARABONBA_PTR_SET_VALUE(remoteCaCertificate_, remoteCaCertificate) };
+
+
+    // remoteIpv6Subnet Field Functions 
+    bool hasRemoteIpv6Subnet() const { return this->remoteIpv6Subnet_ != nullptr;};
+    void deleteRemoteIpv6Subnet() { this->remoteIpv6Subnet_ = nullptr;};
+    inline string getRemoteIpv6Subnet() const { DARABONBA_PTR_GET_DEFAULT(remoteIpv6Subnet_, "") };
+    inline DescribeVpnConnectionResponseBody& setRemoteIpv6Subnet(string remoteIpv6Subnet) { DARABONBA_PTR_SET_VALUE(remoteIpv6Subnet_, remoteIpv6Subnet) };
 
 
     // remoteSubnet Field Functions 
@@ -1237,6 +1344,13 @@ namespace Models
     inline DescribeVpnConnectionResponseBody& setTunnelBandwidth(string tunnelBandwidth) { DARABONBA_PTR_SET_VALUE(tunnelBandwidth_, tunnelBandwidth) };
 
 
+    // tunnelInsideIpVersion Field Functions 
+    bool hasTunnelInsideIpVersion() const { return this->tunnelInsideIpVersion_ != nullptr;};
+    void deleteTunnelInsideIpVersion() { this->tunnelInsideIpVersion_ = nullptr;};
+    inline string getTunnelInsideIpVersion() const { DARABONBA_PTR_GET_DEFAULT(tunnelInsideIpVersion_, "") };
+    inline DescribeVpnConnectionResponseBody& setTunnelInsideIpVersion(string tunnelInsideIpVersion) { DARABONBA_PTR_SET_VALUE(tunnelInsideIpVersion_, tunnelInsideIpVersion) };
+
+
     // tunnelOptionsSpecification Field Functions 
     bool hasTunnelOptionsSpecification() const { return this->tunnelOptionsSpecification_ != nullptr;};
     void deleteTunnelOptionsSpecification() { this->tunnelOptionsSpecification_ = nullptr;};
@@ -1286,96 +1400,102 @@ namespace Models
 
 
   protected:
+    // The administrative enable and disable status. For the single-tunnel mode, the status is returned at the connection level. For the dual-tunnel mode, the status is returned for each tunnel in TunnelOptions[].
+    shared_ptr<string> adminStatus_ {};
     // The ID of the Cloud Enterprise Network (CEN) instance to which the transit router instance belongs.
     shared_ptr<string> attachInstanceId_ {};
-    // The type of resource associated with the IPsec-VPN connection. Valid values:
-    // - **CEN**: The IPsec-VPN connection is associated with a transit router of a Cloud Enterprise Network (CEN) instance.
+    // The type of the resource associated with the IPsec-VPN connection. Valid values:
+    // - **CEN**: The IPsec-VPN connection is associated with a transit router instance under a CEN instance.
     // - **NO_ASSOCIATED**: The IPsec-VPN connection is not associated with any resource.
-    // - **VPNGW**: The IPsec-VPN connection is associated with a VPN gateway.
+    // - **VPNGW**: The IPsec-VPN connection is associated with a VPN gateway instance.
     shared_ptr<string> attachType_ {};
-    // The timestamp when the IPsec-VPN connection was created. Unit: milliseconds.
-    // The timestamp is in UNIX timestamp format, which indicates the total number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
+    // The expected automatic recovery time after the Disable operation is performed and AutoRecoverAfter is specified. The value is a UNIX timestamp in milliseconds. This parameter is not returned if automatic recovery is not configured.
+    shared_ptr<int64_t> autoRecoverAfter_ {};
+    // The timestamp when the IPsec-VPN connection was created. Unit: milliseconds. The timestamp is in the UNIX format, which indicates the total number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
     shared_ptr<int64_t> createTime_ {};
-    // Indicates whether the IPsec-VPN connection is associated with a cross-account transit router. Valid values:
+    // Indicates whether the IPsec-VPN connection is associated with a cross-account transit router instance. Valid values:
     // - **true**: Yes.
     // - **false**: No.
     shared_ptr<bool> crossAccountAuthorized_ {};
     // The ID of the customer gateway associated with the IPsec-VPN connection.
     shared_ptr<string> customerGatewayId_ {};
     // Indicates whether the configuration of the IPsec-VPN connection takes effect immediately. Valid values:
-    // - **true**: Yes. A reconnection is triggered after the configuration is changed.
+    // - **true**: Yes. A reconnection is triggered after the configuration change is completed.
     // - **false**: No. A reconnection is triggered when traffic is detected.
     shared_ptr<bool> effectImmediately_ {};
-    // Indicates whether dead peer detection (DPD) is enabled for the IPsec-VPN connection. Valid values:
-    // - **false**: DPD is disabled.
-    // - **true**: DPD is enabled.
-    // After DPD is enabled, the initiator of the IPsec-VPN connection sends DPD packets to check whether the peer device is alive. If no valid response is received within the specified time, the peer device is considered disconnected. The IPsec-VPN connection deletes the ISAKMP SA and the corresponding IPsec SA, and the secure tunnel is also deleted.
+    // Indicates whether the dead peer detection (DPD) feature is enabled for the IPsec-VPN connection. Valid values:
+    // - **false**: Disabled.
+    // - **true**: Enabled.
+    // After the DPD feature is enabled, the initiator of the IPsec-VPN connection sends DPD packets to check whether the peer device is alive. If no valid response is received within the specified time, the peer is considered disconnected. The IPsec-VPN connection then deletes the Internet Security Association and Key Management Protocol (ISAKMP) security association (SA) and the corresponding IPsec SA. The secure tunnel is also deleted.
     shared_ptr<bool> enableDpd_ {};
-    // Indicates whether NAT traversal is enabled for the IPsec-VPN connection. Valid values:
-    // - **true**: NAT traversal is enabled.
-    // - **false**: NAT traversal is disabled.
-    // After NAT traversal is enabled, the verification of the UDP port number is skipped during the IKE negotiation process, and NAT gateway devices in the VPN tunnel can be discovered.
+    // Indicates whether the NAT traversal feature is enabled for the IPsec-VPN connection. Valid values:
+    // - **true**: Enabled.
+    // - **false**: Disabled.
+    // After the NAT traversal feature is enabled, the Internet Key Exchange (IKE) negotiation process skips the verification of the UDP port number and discovers the NAT gateway device in the VPN tunnel.
     shared_ptr<bool> enableNatTraversal_ {};
-    // The enabling status of BGP for the tunnel.
-    // 
+    // Indicates whether BGP is enabled for the tunnel. Valid values:
     // - **true**: Enabled.
     // - **false**: Disabled.
     shared_ptr<bool> enableTunnelsBgp_ {};
+    // The feature tag.
+    shared_ptr<string> featureTag_ {};
     // The configuration of Phase 1 negotiations.
     shared_ptr<DescribeVpnConnectionResponseBody::IkeConfig> ikeConfig_ {};
     // The gateway IP address of the IPsec-VPN connection.
     shared_ptr<string> internetIp_ {};
     // The configuration of Phase 2 negotiations.
     shared_ptr<DescribeVpnConnectionResponseBody::IpsecConfig> ipsecConfig_ {};
-    // The CIDR block on the Alibaba Cloud side of the IPsec-VPN connection.
-    // If multiple CIDR blocks are specified, they are separated by commas (,).
+    // The IPv6 CIDR block on the local VPC side that needs to communicate with the peer in inner IPv6 scenarios. Separate multiple CIDR blocks with commas (,). This parameter is mutually exclusive with LocalSubnet.
+    shared_ptr<string> localIpv6Subnet_ {};
+    // The CIDR block on the Alibaba Cloud side of the IPsec-VPN connection. Separate multiple CIDR blocks with commas (,).
     shared_ptr<string> localSubnet_ {};
     // The name of the IPsec-VPN connection.
     shared_ptr<string> name_ {};
     // The network type of the IPsec-VPN connection. Valid values:
-    // - **public**: Internet. The IPsec-VPN connection establishes an encrypted communication channel over the Internet.
+    // - **public**: Public network. The IPsec-VPN connection establishes an encrypted communication channel over the public network.
     // - **private**: Private network. The IPsec-VPN connection establishes an encrypted communication channel over a private network.
     shared_ptr<string> networkType_ {};
     // The CA certificate of the peer.
     shared_ptr<string> remoteCaCertificate_ {};
-    // The CIDR block on the data center side of the IPsec-VPN connection.
-    // If multiple CIDR blocks are specified, they are separated by commas (,).
+    // The IPv6 CIDR block on the peer data center side that needs to communicate with the local side in inner IPv6 scenarios. Separate multiple CIDR blocks with commas (,). This parameter is mutually exclusive with RemoteSubnet.
+    shared_ptr<string> remoteIpv6Subnet_ {};
+    // The CIDR block on the data center side. Separate multiple CIDR blocks with commas (,).
     shared_ptr<string> remoteSubnet_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The ID of the resource group to which the IPsec-VPN connection belongs.
-    // 
-    // You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
+    // The ID of the resource group to which the IPsec-VPN connection belongs. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
     shared_ptr<string> resourceGroupId_ {};
     // The bandwidth specification of the IPsec-VPN connection. Unit: **Mbit/s**.
     shared_ptr<string> spec_ {};
     // The association status between the IPsec-VPN connection and the transit router instance. Valid values:
     // - **active**: The IPsec-VPN connection is associated with a VPN gateway instance and is in a normal state.
-    // - **init**: The IPsec-VPN connection is not associated with any resource, and the IPsec-VPN connection is being initialized.
-    // - **attaching**: The IPsec-VPN connection is being associated with the transit router instance.
-    // - **attached**: The IPsec-VPN connection is associated with the transit router instance.
-    // - **detaching**: The IPsec-VPN connection is being disassociated from the transit router instance.
-    // - **financialLocked**: The instance is locked due to overdue payments.
+    // - **init**: The IPsec-VPN connection is not associated with any resource and is being initialized.
+    // - **attaching**: The IPsec-VPN connection is being associated with a transit router instance.
+    // - **attached**: The IPsec-VPN connection is associated with a transit router instance.
+    // - **detaching**: The IPsec-VPN connection is being disassociated from a transit router instance.
+    // - **financialLocked**: Locked due to overdue payment.
     // - **provisioning**: The resource is being prepared.
     // - **updating**: The IPsec-VPN connection is being updated.
     // - **upgrading**: The IPsec-VPN connection is being upgraded.
     // - **deleted**: The IPsec-VPN connection is deleted.
     shared_ptr<string> state_ {};
     // The status of the IPsec-VPN connection. Valid values:
-    // - **ike_sa_not_established**: Phase 1 negotiation failed.
-    // - **ike_sa_established**: Phase 1 negotiation succeeded.
-    // - **ipsec_sa_not_established**: Phase 2 negotiation failed.
-    // - **ipsec_sa_established**: Phase 2 negotiation succeeded.
+    // - **ike_sa_not_established**: Phase 1 negotiations failed.
+    // - **ike_sa_established**: Phase 1 negotiations succeeded.
+    // - **ipsec_sa_not_established**: Phase 2 negotiations failed.
+    // - **ipsec_sa_established**: Phase 2 negotiations succeeded.
     shared_ptr<string> status_ {};
     shared_ptr<DescribeVpnConnectionResponseBody::Tags> tags_ {};
-    // The ID of the transit router instance associated with the IPsec-VPN connection.
+    // The instance ID of the transit router associated with the IPsec-VPN connection.
     shared_ptr<string> transitRouterId_ {};
-    // The name of the transit router.
+    // The name of the transit router instance.
     shared_ptr<string> transitRouterName_ {};
     // The bandwidth specification of a single VPN tunnel. Valid values:
-    // - Standard (default): The standard type. The default bandwidth is 1 Gbps.
-    // - Large: The large type. The default bandwidth is 3 Gbps.
+    // - **Standard**: Standard type. The default bandwidth is 1 Gbit/s. This is the default value.
+    // - **Large**: Large type. The default bandwidth is 3 Gbit/s.
     shared_ptr<string> tunnelBandwidth_ {};
+    // The inner IP protocol stack version of the tunnel. Valid values: **ipv4** and **ipv6**. Default value: **ipv4**. The value cannot be changed after the tunnel is created.
+    shared_ptr<string> tunnelInsideIpVersion_ {};
     shared_ptr<DescribeVpnConnectionResponseBody::TunnelOptionsSpecification> tunnelOptionsSpecification_ {};
     // The health check information of the IPsec-VPN connection.
     shared_ptr<DescribeVpnConnectionResponseBody::VcoHealthCheck> vcoHealthCheck_ {};
@@ -1383,9 +1503,10 @@ namespace Models
     shared_ptr<DescribeVpnConnectionResponseBody::VpnBgpConfig> vpnBgpConfig_ {};
     // The ID of the IPsec-VPN connection.
     shared_ptr<string> vpnConnectionId_ {};
-    // The ID of the VPN gateway instance.
+    // The instance ID of the VPN gateway.
     shared_ptr<string> vpnGatewayId_ {};
     // The ID of the zone where the IPsec-VPN connection is deployed.
+    // 
     // You can call the [DescribeZones](https://help.aliyun.com/document_detail/36064.html) operation to query the mapping between zone IDs and zones.
     shared_ptr<string> zoneNo_ {};
   };

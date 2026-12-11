@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerId, resourceOwnerId_);
+      DARABONBA_PTR_TO_JSON(TunnelInsideIpVersion, tunnelInsideIpVersion_);
       DARABONBA_PTR_TO_JSON(VpnConnectionId, vpnConnectionId_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeVpnAttachmentsRequest& obj) { 
@@ -32,6 +33,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerId, resourceOwnerId_);
+      DARABONBA_PTR_FROM_JSON(TunnelInsideIpVersion, tunnelInsideIpVersion_);
       DARABONBA_PTR_FROM_JSON(VpnConnectionId, vpnConnectionId_);
     };
     DescribeVpnAttachmentsRequest() = default ;
@@ -47,7 +49,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->attachType_ == nullptr
         && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->regionId_ == nullptr
-        && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->vpnConnectionId_ == nullptr; };
+        && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->tunnelInsideIpVersion_ == nullptr && this->vpnConnectionId_ == nullptr; };
     // attachType Field Functions 
     bool hasAttachType() const { return this->attachType_ != nullptr;};
     void deleteAttachType() { this->attachType_ = nullptr;};
@@ -104,6 +106,13 @@ namespace Models
     inline DescribeVpnAttachmentsRequest& setResourceOwnerId(int64_t resourceOwnerId) { DARABONBA_PTR_SET_VALUE(resourceOwnerId_, resourceOwnerId) };
 
 
+    // tunnelInsideIpVersion Field Functions 
+    bool hasTunnelInsideIpVersion() const { return this->tunnelInsideIpVersion_ != nullptr;};
+    void deleteTunnelInsideIpVersion() { this->tunnelInsideIpVersion_ = nullptr;};
+    inline string getTunnelInsideIpVersion() const { DARABONBA_PTR_GET_DEFAULT(tunnelInsideIpVersion_, "") };
+    inline DescribeVpnAttachmentsRequest& setTunnelInsideIpVersion(string tunnelInsideIpVersion) { DARABONBA_PTR_SET_VALUE(tunnelInsideIpVersion_, tunnelInsideIpVersion) };
+
+
     // vpnConnectionId Field Functions 
     bool hasVpnConnectionId() const { return this->vpnConnectionId_ != nullptr;};
     void deleteVpnConnectionId() { this->vpnConnectionId_ = nullptr;};
@@ -114,25 +123,27 @@ namespace Models
   protected:
     // The type of resource to which the IPsec-VPN connection is attached. Default value: **CEN**.
     // 
-    // The value can only be **CEN**, which indicates that the system queries IPsec-VPN connections that are associated with transit router instances.
+    // Valid value: **CEN**, which indicates that the information about IPsec-VPN connections attached to transit router instances is queried.
     shared_ptr<string> attachType_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The page number. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page when using paging. Default value: **10**. Valid values: **1** to **50**.
+    // The number of entries per page for paging in a paged query. Default value: **10**. Valid values: **1** to **50**.
     shared_ptr<int32_t> pageSize_ {};
     // The region ID of the IPsec-VPN connection.
     // 
-    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
+    // The inner IP protocol stack version of the tunnel. Valid values: **ipv4** (default) and **ipv6**. This parameter cannot be modified after the connection is created.
+    shared_ptr<string> tunnelInsideIpVersion_ {};
     // The ID of the IPsec-VPN connection.
     // 
-    // > If you do not specify the IPsec-VPN connection ID, the system queries all IPsec-VPN connections that are associated with transit router instances in the current region.
+    // > If you do not specify an IPsec-VPN connection ID, the system queries all IPsec-VPN connections attached to transit router instances in the current region by default.
     shared_ptr<string> vpnConnectionId_ {};
   };
 
