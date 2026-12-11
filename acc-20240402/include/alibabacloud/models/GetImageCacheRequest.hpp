@@ -48,8 +48,12 @@ namespace Models
 
 
   protected:
+    // The image cache ID.
+    // 
     // This parameter is required.
     shared_ptr<string> imageCacheId_ {};
+    // The region ID.
+    // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
   };

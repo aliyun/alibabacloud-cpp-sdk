@@ -16,6 +16,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const CreateImageCacheRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AcrRegistryInfos, acrRegistryInfos_);
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
+      DARABONBA_PTR_TO_JSON(EnableBaseImageCacheMatch, enableBaseImageCacheMatch_);
       DARABONBA_PTR_TO_JSON(ImageCacheName, imageCacheName_);
       DARABONBA_PTR_TO_JSON(ImageRegistryCredentials, imageRegistryCredentials_);
       DARABONBA_PTR_TO_JSON(Images, images_);
@@ -24,10 +25,12 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_TO_JSON(Tags, tags_);
+      DARABONBA_PTR_TO_JSON(Type, type_);
     };
     friend void from_json(const Darabonba::Json& j, CreateImageCacheRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AcrRegistryInfos, acrRegistryInfos_);
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
+      DARABONBA_PTR_FROM_JSON(EnableBaseImageCacheMatch, enableBaseImageCacheMatch_);
       DARABONBA_PTR_FROM_JSON(ImageCacheName, imageCacheName_);
       DARABONBA_PTR_FROM_JSON(ImageRegistryCredentials, imageRegistryCredentials_);
       DARABONBA_PTR_FROM_JSON(Images, images_);
@@ -36,6 +39,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_FROM_JSON(Tags, tags_);
+      DARABONBA_PTR_FROM_JSON(Type, type_);
     };
     CreateImageCacheRequest() = default ;
     CreateImageCacheRequest(const CreateImageCacheRequest &) = default ;
@@ -86,7 +90,9 @@ namespace Models
 
 
     protected:
+      // The tag key of the image cache.
       shared_ptr<string> key_ {};
+      // The tag value of the image cache.
       shared_ptr<string> value_ {};
     };
 
@@ -160,8 +166,11 @@ namespace Models
 
 
       protected:
+        // Specifies whether automatic creation of an EIP is enabled.
         shared_ptr<bool> autoCreate_ {};
+        // The bandwidth of the EIP for automatic creation. Unit: Mbit/s.
         shared_ptr<int32_t> bandwidth_ {};
+        // The elastic IP address. This parameter takes precedence. If you specify this parameter, other parameters are ignored.
         shared_ptr<string> instanceId_ {};
       };
 
@@ -193,9 +202,14 @@ namespace Models
 
 
     protected:
+      // The configurations of the elastic IP address (EIP) instance.
       shared_ptr<NetworkConfig::EipInstance> eipInstance_ {};
+      // The ID of the security group.
+      // 
       // This parameter is required.
       shared_ptr<string> securityGroupId_ {};
+      // The IDs of the vSwitches. You can specify up to 10 vSwitch IDs. One of the vSwitches is selected to pull the image.
+      // 
       // This parameter is required.
       shared_ptr<vector<string>> vSwitchIds_ {};
     };
@@ -265,10 +279,17 @@ namespace Models
 
 
     protected:
+      // The password of the image registry.
       shared_ptr<string> password_ {};
+      // The address of the image registry without the http:// or https:// prefix.
       shared_ptr<string> server_ {};
+      // Specifies whether to skip certificate verification when you create an image cache by using images from a self-managed image registry that uses a self-signed certificate to prevent image pull failures caused by certificate verification failures.
+      // Default value: `false`.
       shared_ptr<bool> skipCertVerification_ {};
+      // Specifies whether the service uses the HTTP protocol to pull images to prevent image pull failures caused by protocol mismatches.
+      // Default value: `false`.
       shared_ptr<bool> usePlainHttp_ {};
+      // The username of the image registry.
       shared_ptr<string> username_ {};
     };
 
@@ -310,13 +331,16 @@ namespace Models
 
 
     protected:
+      // The ID of the ACR Enterprise instance.
       shared_ptr<string> instanceId_ {};
+      // The region to which the ACR Enterprise instance belongs.
       shared_ptr<string> regionId_ {};
     };
 
     virtual bool empty() const override { return this->acrRegistryInfos_ == nullptr
-        && this->clientToken_ == nullptr && this->imageCacheName_ == nullptr && this->imageRegistryCredentials_ == nullptr && this->images_ == nullptr && this->networkConfig_ == nullptr
-        && this->platform_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->tags_ == nullptr; };
+        && this->clientToken_ == nullptr && this->enableBaseImageCacheMatch_ == nullptr && this->imageCacheName_ == nullptr && this->imageRegistryCredentials_ == nullptr && this->images_ == nullptr
+        && this->networkConfig_ == nullptr && this->platform_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->tags_ == nullptr
+        && this->type_ == nullptr; };
     // acrRegistryInfos Field Functions 
     bool hasAcrRegistryInfos() const { return this->acrRegistryInfos_ != nullptr;};
     void deleteAcrRegistryInfos() { this->acrRegistryInfos_ = nullptr;};
@@ -331,6 +355,13 @@ namespace Models
     void deleteClientToken() { this->clientToken_ = nullptr;};
     inline string getClientToken() const { DARABONBA_PTR_GET_DEFAULT(clientToken_, "") };
     inline CreateImageCacheRequest& setClientToken(string clientToken) { DARABONBA_PTR_SET_VALUE(clientToken_, clientToken) };
+
+
+    // enableBaseImageCacheMatch Field Functions 
+    bool hasEnableBaseImageCacheMatch() const { return this->enableBaseImageCacheMatch_ != nullptr;};
+    void deleteEnableBaseImageCacheMatch() { this->enableBaseImageCacheMatch_ = nullptr;};
+    inline bool getEnableBaseImageCacheMatch() const { DARABONBA_PTR_GET_DEFAULT(enableBaseImageCacheMatch_, false) };
+    inline CreateImageCacheRequest& setEnableBaseImageCacheMatch(bool enableBaseImageCacheMatch) { DARABONBA_PTR_SET_VALUE(enableBaseImageCacheMatch_, enableBaseImageCacheMatch) };
 
 
     // imageCacheName Field Functions 
@@ -397,21 +428,46 @@ namespace Models
     inline CreateImageCacheRequest& setTags(vector<CreateImageCacheRequest::Tags> && tags) { DARABONBA_PTR_SET_RVALUE(tags_, tags) };
 
 
+    // type Field Functions 
+    bool hasType() const { return this->type_ != nullptr;};
+    void deleteType() { this->type_ = nullptr;};
+    inline string getType() const { DARABONBA_PTR_GET_DEFAULT(type_, "") };
+    inline CreateImageCacheRequest& setType(string type) { DARABONBA_PTR_SET_VALUE(type_, type) };
+
+
   protected:
+    // The ACR Enterprise instance information.
     shared_ptr<vector<CreateImageCacheRequest::AcrRegistryInfos>> acrRegistryInfos_ {};
+    // The idempotency token.
     shared_ptr<string> clientToken_ {};
+    // Specifies whether to enable base image cache matching. Default value: `false`.
+    shared_ptr<bool> enableBaseImageCacheMatch_ {};
+    // The name of the image cache.
+    // 
     // This parameter is required.
     shared_ptr<string> imageCacheName_ {};
+    // The credentials of the image registry.
     shared_ptr<vector<CreateImageCacheRequest::ImageRegistryCredentials>> imageRegistryCredentials_ {};
+    // The container images used to create the image cache. Currently, only one image is supported.
+    // 
     // This parameter is required.
     shared_ptr<vector<string>> images_ {};
+    // The network configurations for pulling images when creating the image cache.
+    // 
     // This parameter is required.
     shared_ptr<CreateImageCacheRequest::NetworkConfig> networkConfig_ {};
+    // The platform type of the image cache. Valid values: linux/amd64 and windows/amd64. Default value: linux/amd64.
     shared_ptr<string> platform_ {};
+    // The region ID.
+    // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
+    // The tags of the image cache. You can specify up to 20 tags.
     shared_ptr<vector<CreateImageCacheRequest::Tags>> tags_ {};
+    // The type of the image cache. Valid values: `General` and `Base`. Default value: `General`.
+    shared_ptr<string> type_ {};
   };
 
   } // namespace Models

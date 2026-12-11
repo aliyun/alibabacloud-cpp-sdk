@@ -2,11 +2,13 @@
 #include <alibabacloud/Acc20240402.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using namespace AlibabaCloud::Acc20240402::Models;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
@@ -17,6 +19,9 @@ namespace Acc20240402
 {
 
 AlibabaCloud::Acc20240402::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "acc";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   this->_endpointMap = json({
     {"ap-northeast-2-pop" , "acc.aliyuncs.com"},
@@ -74,7 +79,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary 创建镜像缓存
+ * @summary Creates an image cache to accelerate the pulling of container images when creating ACS pods.
  *
  * @param tmpReq CreateImageCacheRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -95,6 +100,10 @@ CreateImageCacheResponse Client::createImageCacheWithOptions(const CreateImageCa
 
   if (!!request.hasClientToken()) {
     query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasEnableBaseImageCacheMatch()) {
+    query["EnableBaseImageCacheMatch"] = request.getEnableBaseImageCacheMatch();
   }
 
   if (!!request.hasImageCacheName()) {
@@ -129,6 +138,10 @@ CreateImageCacheResponse Client::createImageCacheWithOptions(const CreateImageCa
     query["Tags"] = request.getTags();
   }
 
+  if (!!request.hasType()) {
+    query["Type"] = request.getType();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -147,7 +160,7 @@ CreateImageCacheResponse Client::createImageCacheWithOptions(const CreateImageCa
 }
 
 /**
- * @summary 创建镜像缓存
+ * @summary Creates an image cache to accelerate the pulling of container images when creating ACS pods.
  *
  * @param request CreateImageCacheRequest
  * @return CreateImageCacheResponse
@@ -158,7 +171,7 @@ CreateImageCacheResponse Client::createImageCache(const CreateImageCacheRequest 
 }
 
 /**
- * @summary 删除镜像缓存
+ * @summary Deletes an image cache.
  *
  * @param request DeleteImageCacheRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -197,7 +210,7 @@ DeleteImageCacheResponse Client::deleteImageCacheWithOptions(const DeleteImageCa
 }
 
 /**
- * @summary 删除镜像缓存
+ * @summary Deletes an image cache.
  *
  * @param request DeleteImageCacheRequest
  * @return DeleteImageCacheResponse
@@ -208,7 +221,7 @@ DeleteImageCacheResponse Client::deleteImageCache(const DeleteImageCacheRequest 
 }
 
 /**
- * @summary 查询镜像缓存
+ * @summary Queries the details of an image cache.
  *
  * @param request GetImageCacheRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -243,7 +256,7 @@ GetImageCacheResponse Client::getImageCacheWithOptions(const GetImageCacheReques
 }
 
 /**
- * @summary 查询镜像缓存
+ * @summary Queries the details of an image cache.
  *
  * @param request GetImageCacheRequest
  * @return GetImageCacheResponse
@@ -254,7 +267,7 @@ GetImageCacheResponse Client::getImageCache(const GetImageCacheRequest &request)
 }
 
 /**
- * @summary 查询镜像缓存
+ * @summary Queries the details of image caches.
  *
  * @param request ListImageCachesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -313,7 +326,7 @@ ListImageCachesResponse Client::listImageCachesWithOptions(const ListImageCaches
 }
 
 /**
- * @summary 查询镜像缓存
+ * @summary Queries the details of image caches.
  *
  * @param request ListImageCachesRequest
  * @return ListImageCachesResponse

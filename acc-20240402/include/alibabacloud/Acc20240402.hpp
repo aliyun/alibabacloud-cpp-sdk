@@ -21,7 +21,7 @@ namespace Acc20240402
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary 创建镜像缓存
+       * @summary Creates an image cache to accelerate the pulling of container images when creating ACS pods.
        *
        * @param tmpReq CreateImageCacheRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -30,7 +30,7 @@ namespace Acc20240402
       Models::CreateImageCacheResponse createImageCacheWithOptions(const Models::CreateImageCacheRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 创建镜像缓存
+       * @summary Creates an image cache to accelerate the pulling of container images when creating ACS pods.
        *
        * @param request CreateImageCacheRequest
        * @return CreateImageCacheResponse
@@ -38,7 +38,7 @@ namespace Acc20240402
       Models::CreateImageCacheResponse createImageCache(const Models::CreateImageCacheRequest &request);
 
       /**
-       * @summary 删除镜像缓存
+       * @summary Deletes an image cache.
        *
        * @param request DeleteImageCacheRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -47,7 +47,7 @@ namespace Acc20240402
       Models::DeleteImageCacheResponse deleteImageCacheWithOptions(const Models::DeleteImageCacheRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 删除镜像缓存
+       * @summary Deletes an image cache.
        *
        * @param request DeleteImageCacheRequest
        * @return DeleteImageCacheResponse
@@ -55,7 +55,7 @@ namespace Acc20240402
       Models::DeleteImageCacheResponse deleteImageCache(const Models::DeleteImageCacheRequest &request);
 
       /**
-       * @summary 查询镜像缓存
+       * @summary Queries the details of an image cache.
        *
        * @param request GetImageCacheRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -64,7 +64,7 @@ namespace Acc20240402
       Models::GetImageCacheResponse getImageCacheWithOptions(const Models::GetImageCacheRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 查询镜像缓存
+       * @summary Queries the details of an image cache.
        *
        * @param request GetImageCacheRequest
        * @return GetImageCacheResponse
@@ -72,7 +72,7 @@ namespace Acc20240402
       Models::GetImageCacheResponse getImageCache(const Models::GetImageCacheRequest &request);
 
       /**
-       * @summary 查询镜像缓存
+       * @summary Queries the details of image caches.
        *
        * @param request ListImageCachesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -81,7 +81,7 @@ namespace Acc20240402
       Models::ListImageCachesResponse listImageCachesWithOptions(const Models::ListImageCachesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 查询镜像缓存
+       * @summary Queries the details of image caches.
        *
        * @param request ListImageCachesRequest
        * @return ListImageCachesResponse

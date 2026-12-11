@@ -57,9 +57,14 @@ namespace Models
 
 
   protected:
+    // Specifies whether to force delete the image cache. Default value: `false`.
     shared_ptr<bool> force_ {};
+    // The image cache ID.
+    // 
     // This parameter is required.
     shared_ptr<string> imageCacheId_ {};
+    // The region ID.
+    // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
   };

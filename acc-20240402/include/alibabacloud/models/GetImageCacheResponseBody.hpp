@@ -29,6 +29,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Size, size_);
       DARABONBA_PTR_TO_JSON(Status, status_);
       DARABONBA_PTR_TO_JSON(Tags, tags_);
+      DARABONBA_PTR_TO_JSON(Type, type_);
     };
     friend void from_json(const Darabonba::Json& j, GetImageCacheResponseBody& obj) { 
       DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
@@ -46,6 +47,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Size, size_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
       DARABONBA_PTR_FROM_JSON(Tags, tags_);
+      DARABONBA_PTR_FROM_JSON(Type, type_);
     };
     GetImageCacheResponseBody() = default ;
     GetImageCacheResponseBody(const GetImageCacheResponseBody &) = default ;
@@ -96,7 +98,9 @@ namespace Models
 
 
     protected:
+      // The tag key of the image cache.
       shared_ptr<string> key_ {};
+      // The tag value of the image cache.
       shared_ptr<string> value_ {};
     };
 
@@ -170,8 +174,11 @@ namespace Models
 
 
       protected:
+        // Specifies whether to automatically create an EIP.
         shared_ptr<bool> autoCreate_ {};
+        // The bandwidth of the automatically created EIP. Unit: Mbit/s.
         shared_ptr<int32_t> bandwidth_ {};
+        // The elastic IP address.
         shared_ptr<string> instanceId_ {};
       };
 
@@ -203,8 +210,11 @@ namespace Models
 
 
     protected:
+      // The configurations of the elastic IP address (EIP) instance.
       shared_ptr<NetworkConfig::EipInstance> eipInstance_ {};
+      // The security group ID.
       shared_ptr<string> securityGroupId_ {};
+      // The vSwitch IDs.
       shared_ptr<vector<string>> vSwitchIds_ {};
     };
 
@@ -292,19 +302,26 @@ namespace Models
 
 
     protected:
+      // The number of times the event was triggered.
       shared_ptr<int32_t> count_ {};
+      // The time when the event first occurred.
       shared_ptr<string> firstTimestamp_ {};
+      // The time when the event last occurred.
       shared_ptr<string> lastTimestamp_ {};
+      // The event message.
       shared_ptr<string> message_ {};
+      // The event name.
       shared_ptr<string> name_ {};
+      // The cause of the event.
       shared_ptr<string> reason_ {};
+      // The event type.
       shared_ptr<string> type_ {};
     };
 
     virtual bool empty() const override { return this->createTime_ == nullptr
         && this->events_ == nullptr && this->imageCacheId_ == nullptr && this->imageCacheName_ == nullptr && this->images_ == nullptr && this->networkConfig_ == nullptr
         && this->paymentType_ == nullptr && this->platform_ == nullptr && this->readyTime_ == nullptr && this->regionId_ == nullptr && this->requestId_ == nullptr
-        && this->resourceGroupId_ == nullptr && this->size_ == nullptr && this->status_ == nullptr && this->tags_ == nullptr; };
+        && this->resourceGroupId_ == nullptr && this->size_ == nullptr && this->status_ == nullptr && this->tags_ == nullptr && this->type_ == nullptr; };
     // createTime Field Functions 
     bool hasCreateTime() const { return this->createTime_ != nullptr;};
     void deleteCreateTime() { this->createTime_ = nullptr;};
@@ -418,22 +435,46 @@ namespace Models
     inline GetImageCacheResponseBody& setTags(vector<GetImageCacheResponseBody::Tags> && tags) { DARABONBA_PTR_SET_RVALUE(tags_, tags) };
 
 
+    // type Field Functions 
+    bool hasType() const { return this->type_ != nullptr;};
+    void deleteType() { this->type_ = nullptr;};
+    inline string getType() const { DARABONBA_PTR_GET_DEFAULT(type_, "") };
+    inline GetImageCacheResponseBody& setType(string type) { DARABONBA_PTR_SET_VALUE(type_, type) };
+
+
   protected:
+    // The time when the image cache was created, in ISO 8601 format and UTC.
     shared_ptr<string> createTime_ {};
+    // The events of the image cache.
     shared_ptr<vector<GetImageCacheResponseBody::Events>> events_ {};
+    // The image cache ID.
     shared_ptr<string> imageCacheId_ {};
+    // The name of the image cache.
     shared_ptr<string> imageCacheName_ {};
+    // The names of the container images in the image cache.
     shared_ptr<vector<string>> images_ {};
+    // The network configurations for pulling images when the image cache is created.
     shared_ptr<GetImageCacheResponseBody::NetworkConfig> networkConfig_ {};
+    // The billing method.
     shared_ptr<string> paymentType_ {};
+    // The platform type of the image cache. Valid values: linux/amd64 and windows/amd64.
     shared_ptr<string> platform_ {};
+    // The time when the image cache becomes active, in ISO 8601 format and UTC.
     shared_ptr<string> readyTime_ {};
+    // The region ID.
     shared_ptr<string> regionId_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
+    // The size of the image cache. Unit: GiB. Minimum value: 1 GiB.
     shared_ptr<int32_t> size_ {};
+    // The status of the image cache.
     shared_ptr<string> status_ {};
+    // The tags of the image cache. Up to 20 tags are supported.
     shared_ptr<vector<GetImageCacheResponseBody::Tags>> tags_ {};
+    // The image cache type. Valid values: `General`, `Base`, and `Derived`.
+    shared_ptr<string> type_ {};
   };
 
   } // namespace Models

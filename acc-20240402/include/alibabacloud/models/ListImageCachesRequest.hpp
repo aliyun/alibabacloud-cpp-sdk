@@ -82,7 +82,9 @@ namespace Models
 
 
     protected:
+      // The tag key of the image cache.
       shared_ptr<string> key_ {};
+      // The tag value of the image cache.
       shared_ptr<string> value_ {};
     };
 
@@ -148,14 +150,23 @@ namespace Models
 
 
   protected:
+    // The container image.
     shared_ptr<string> image_ {};
+    // The name of the image cache.
     shared_ptr<string> imageCacheName_ {};
+    // The maximum number of results to return for a single request.
     shared_ptr<int32_t> maxResults_ {};
+    // The pagination token. Set the value to the NextToken value returned from the previous API call.
     shared_ptr<string> nextToken_ {};
+    // The region ID.
+    // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
+    // The cache status of the image cache.
     shared_ptr<string> status_ {};
+    // The tags of the image cache. You can specify up to 20 tags.
     shared_ptr<vector<ListImageCachesRequest::Tags>> tags_ {};
   };
 

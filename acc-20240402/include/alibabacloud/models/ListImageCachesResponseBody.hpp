@@ -133,13 +133,21 @@ namespace Models
 
 
     protected:
+      // The time when the image cache was created. The time follows the ISO 8601 standard and is displayed in UTC.
       shared_ptr<string> createTime_ {};
+      // The ID of the image cache.
       shared_ptr<string> imageCacheId_ {};
+      // The name of the image cache.
       shared_ptr<string> imageCacheName_ {};
+      // The container images in the image cache.
       shared_ptr<vector<string>> images_ {};
+      // Available time when the image cache became available. Available time follows the ISO 8601 standard and is displayed in UTC.
       shared_ptr<string> readyTime_ {};
+      // The ID of the resource group.
       shared_ptr<string> resourceGroupId_ {};
+      // The size of the image cache. Unit: GiB. Minimum value: 1.
       shared_ptr<int32_t> size_ {};
+      // The cache status of the image cache.
       shared_ptr<string> status_ {};
     };
 
@@ -183,10 +191,15 @@ namespace Models
 
 
   protected:
+    // The image cache information.
     shared_ptr<vector<ListImageCachesResponseBody::ImageCaches>> imageCaches_ {};
+    // The maximum number of results to return for a single request.
     shared_ptr<int32_t> maxResults_ {};
+    // The pagination token returned for this call.
     shared_ptr<string> nextToken_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // The total number of results returned.
     shared_ptr<int32_t> totalCount_ {};
   };
 
