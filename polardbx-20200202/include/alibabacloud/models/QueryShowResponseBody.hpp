@@ -109,15 +109,15 @@ namespace Models
 
 
     protected:
-      // The operation checked in the current authentication.
+      // The operation checked in this authentication.
       shared_ptr<string> authAction_ {};
-      // The type of the identity that initiated the call.
+      // The identity type that initiated the call.
       shared_ptr<string> authPrincipalType_ {};
       // The encoded information used for RAM permission diagnostics.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // The type of the permission denial.
+      // The permission denial type.
       shared_ptr<string> noPermissionType_ {};
-      // The type of the policy that caused the denial.
+      // The policy type that caused the denial.
       shared_ptr<string> policyType_ {};
     };
 
@@ -187,19 +187,19 @@ namespace Models
   protected:
     // The diagnostic details returned when the request is denied by permission verification.
     shared_ptr<QueryShowResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
-    // The results of the current page. Each object in the array represents a row, and the field names use the column names returned by the kernel. The columns vary with the query type and Milvus version. SQL NULL is represented as the character string `"null"`. An empty array is returned if the result is empty.
+    // The results of the current page. Each object in the array represents a row, and the field names use the column names returned by the kernel. The columns vary with the query type and kernel version. SQL NULL is represented as the string `"null"`. An empty array is returned when the result is empty.
     shared_ptr<vector<Darabonba::Json>> data_ {};
-    // The description of the call result. This can be an empty string if the call is successful.
+    // The description of the call result. It can be an empty string when the call is successful.
     shared_ptr<string> message_ {};
-    // The page number returned in the current response.
+    // The page number returned in this call.
     shared_ptr<int32_t> pageNumber_ {};
-    // The maximum number of rows per page for the current request.
+    // The maximum number of rows per page for this request.
     shared_ptr<int32_t> pageSize_ {};
-    // The request ID, which is used to troubleshoot the call.
+    // The request ID, used to troubleshoot this call.
     shared_ptr<string> requestId_ {};
     // Indicates whether the call was successful.
     shared_ptr<bool> success_ {};
-    // The total number of rows for the current query.
+    // The total number of rows for this query.
     shared_ptr<int32_t> totalNumber_ {};
   };
 

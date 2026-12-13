@@ -137,7 +137,7 @@ namespace Models
     protected:
       // Specifies whether the task can be canceled.
       shared_ptr<bool> canCancel_ {};
-      // Indicates whether the current task is completed.
+      // Specifies whether the current task is completed.
       shared_ptr<bool> canFinish_ {};
       // Specifies whether a migration switchover can be performed. Valid values:
       // - **true**: Yes.
@@ -147,13 +147,13 @@ namespace Models
       shared_ptr<bool> canSwitch_ {};
       // Specifies whether the switchover operation can be undone.
       shared_ptr<bool> canUndoSwitch_ {};
-      // The name of the enterprise instance.
+      // The name of the Enterprise instance.
       shared_ptr<string> enterpriseInsName_ {};
       // The current migration or upgrade phase.
       shared_ptr<string> phase_ {};
       // The report summary information.
       Darabonba::Json reportSummary_ {};
-      // The generation date of the data report.
+      // The report time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> reportTime_ {};
       // The name of the standard instance.
       shared_ptr<string> standardInsName_ {};
@@ -180,7 +180,7 @@ namespace Models
   protected:
     // The monitoring data.
     shared_ptr<DescribeTransformStatusResponseBody::Data> data_ {};
-    // Id of the request
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

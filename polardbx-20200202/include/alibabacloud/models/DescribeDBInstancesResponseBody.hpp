@@ -76,6 +76,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
         DARABONBA_PTR_TO_JSON(SecondaryZone, secondaryZone_);
         DARABONBA_PTR_TO_JSON(Series, series_);
+        DARABONBA_PTR_TO_JSON(ServerlessSummary, serverlessSummary_);
         DARABONBA_PTR_TO_JSON(Status, status_);
         DARABONBA_PTR_TO_JSON(StorageType, storageType_);
         DARABONBA_PTR_TO_JSON(StorageUsed, storageUsed_);
@@ -125,6 +126,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
         DARABONBA_PTR_FROM_JSON(SecondaryZone, secondaryZone_);
         DARABONBA_PTR_FROM_JSON(Series, series_);
+        DARABONBA_PTR_FROM_JSON(ServerlessSummary, serverlessSummary_);
         DARABONBA_PTR_FROM_JSON(Status, status_);
         DARABONBA_PTR_FROM_JSON(StorageType, storageType_);
         DARABONBA_PTR_FROM_JSON(StorageUsed, storageUsed_);
@@ -191,6 +193,117 @@ namespace Models
         shared_ptr<string> key_ {};
         // The tag value.
         shared_ptr<string> value_ {};
+      };
+
+      class ServerlessSummary : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const ServerlessSummary& obj) { 
+          DARABONBA_PTR_TO_JSON(ConfigVersion, configVersion_);
+          DARABONBA_PTR_TO_JSON(CurrentObservedAt, currentObservedAt_);
+          DARABONBA_PTR_TO_JSON(CurrentPcu, currentPcu_);
+          DARABONBA_PTR_TO_JSON(DnBaselinePcu, dnBaselinePcu_);
+          DARABONBA_PTR_TO_JSON(DnMaxPcu, dnMaxPcu_);
+          DARABONBA_PTR_TO_JSON(ServerlessMode, serverlessMode_);
+          DARABONBA_PTR_TO_JSON(ServerlessType, serverlessType_);
+          DARABONBA_PTR_TO_JSON(Status, status_);
+        };
+        friend void from_json(const Darabonba::Json& j, ServerlessSummary& obj) { 
+          DARABONBA_PTR_FROM_JSON(ConfigVersion, configVersion_);
+          DARABONBA_PTR_FROM_JSON(CurrentObservedAt, currentObservedAt_);
+          DARABONBA_PTR_FROM_JSON(CurrentPcu, currentPcu_);
+          DARABONBA_PTR_FROM_JSON(DnBaselinePcu, dnBaselinePcu_);
+          DARABONBA_PTR_FROM_JSON(DnMaxPcu, dnMaxPcu_);
+          DARABONBA_PTR_FROM_JSON(ServerlessMode, serverlessMode_);
+          DARABONBA_PTR_FROM_JSON(ServerlessType, serverlessType_);
+          DARABONBA_PTR_FROM_JSON(Status, status_);
+        };
+        ServerlessSummary() = default ;
+        ServerlessSummary(const ServerlessSummary &) = default ;
+        ServerlessSummary(ServerlessSummary &&) = default ;
+        ServerlessSummary(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~ServerlessSummary() = default ;
+        ServerlessSummary& operator=(const ServerlessSummary &) = default ;
+        ServerlessSummary& operator=(ServerlessSummary &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->configVersion_ == nullptr
+        && this->currentObservedAt_ == nullptr && this->currentPcu_ == nullptr && this->dnBaselinePcu_ == nullptr && this->dnMaxPcu_ == nullptr && this->serverlessMode_ == nullptr
+        && this->serverlessType_ == nullptr && this->status_ == nullptr; };
+        // configVersion Field Functions 
+        bool hasConfigVersion() const { return this->configVersion_ != nullptr;};
+        void deleteConfigVersion() { this->configVersion_ = nullptr;};
+        inline int64_t getConfigVersion() const { DARABONBA_PTR_GET_DEFAULT(configVersion_, 0L) };
+        inline ServerlessSummary& setConfigVersion(int64_t configVersion) { DARABONBA_PTR_SET_VALUE(configVersion_, configVersion) };
+
+
+        // currentObservedAt Field Functions 
+        bool hasCurrentObservedAt() const { return this->currentObservedAt_ != nullptr;};
+        void deleteCurrentObservedAt() { this->currentObservedAt_ = nullptr;};
+        inline string getCurrentObservedAt() const { DARABONBA_PTR_GET_DEFAULT(currentObservedAt_, "") };
+        inline ServerlessSummary& setCurrentObservedAt(string currentObservedAt) { DARABONBA_PTR_SET_VALUE(currentObservedAt_, currentObservedAt) };
+
+
+        // currentPcu Field Functions 
+        bool hasCurrentPcu() const { return this->currentPcu_ != nullptr;};
+        void deleteCurrentPcu() { this->currentPcu_ = nullptr;};
+        inline double getCurrentPcu() const { DARABONBA_PTR_GET_DEFAULT(currentPcu_, 0.0) };
+        inline ServerlessSummary& setCurrentPcu(double currentPcu) { DARABONBA_PTR_SET_VALUE(currentPcu_, currentPcu) };
+
+
+        // dnBaselinePcu Field Functions 
+        bool hasDnBaselinePcu() const { return this->dnBaselinePcu_ != nullptr;};
+        void deleteDnBaselinePcu() { this->dnBaselinePcu_ = nullptr;};
+        inline double getDnBaselinePcu() const { DARABONBA_PTR_GET_DEFAULT(dnBaselinePcu_, 0.0) };
+        inline ServerlessSummary& setDnBaselinePcu(double dnBaselinePcu) { DARABONBA_PTR_SET_VALUE(dnBaselinePcu_, dnBaselinePcu) };
+
+
+        // dnMaxPcu Field Functions 
+        bool hasDnMaxPcu() const { return this->dnMaxPcu_ != nullptr;};
+        void deleteDnMaxPcu() { this->dnMaxPcu_ = nullptr;};
+        inline double getDnMaxPcu() const { DARABONBA_PTR_GET_DEFAULT(dnMaxPcu_, 0.0) };
+        inline ServerlessSummary& setDnMaxPcu(double dnMaxPcu) { DARABONBA_PTR_SET_VALUE(dnMaxPcu_, dnMaxPcu) };
+
+
+        // serverlessMode Field Functions 
+        bool hasServerlessMode() const { return this->serverlessMode_ != nullptr;};
+        void deleteServerlessMode() { this->serverlessMode_ = nullptr;};
+        inline string getServerlessMode() const { DARABONBA_PTR_GET_DEFAULT(serverlessMode_, "") };
+        inline ServerlessSummary& setServerlessMode(string serverlessMode) { DARABONBA_PTR_SET_VALUE(serverlessMode_, serverlessMode) };
+
+
+        // serverlessType Field Functions 
+        bool hasServerlessType() const { return this->serverlessType_ != nullptr;};
+        void deleteServerlessType() { this->serverlessType_ = nullptr;};
+        inline string getServerlessType() const { DARABONBA_PTR_GET_DEFAULT(serverlessType_, "") };
+        inline ServerlessSummary& setServerlessType(string serverlessType) { DARABONBA_PTR_SET_VALUE(serverlessType_, serverlessType) };
+
+
+        // status Field Functions 
+        bool hasStatus() const { return this->status_ != nullptr;};
+        void deleteStatus() { this->status_ = nullptr;};
+        inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+        inline ServerlessSummary& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
+      protected:
+        // The Serverless configuration version number. It increments after a configuration change.
+        shared_ptr<int64_t> configVersion_ {};
+        // The time when the current PCU was observed, in UTC format.
+        shared_ptr<string> currentObservedAt_ {};
+        // The most recently observed effective PCU for the DN.
+        shared_ptr<double> currentPcu_ {};
+        // The baseline PCU for the DN. Valid values: 0 to 32, in increments of 0.5.
+        shared_ptr<double> dnBaselinePcu_ {};
+        // The maximum PCU for the DN. Valid values: 0.5 to 32. The value must be greater than the baseline PCU.
+        shared_ptr<double> dnMaxPcu_ {};
+        // The Serverless mode. Currently, only the sensitive mode for the Standard Edition is supported.
+        shared_ptr<string> serverlessMode_ {};
+        // The Serverless commercial type. The value for the sensitive mode is sensitive.
+        shared_ptr<string> serverlessType_ {};
+        // The current status of the Serverless operation or configuration.
+        shared_ptr<string> status_ {};
       };
 
       class Nodes : public Darabonba::Model {
@@ -277,10 +390,10 @@ namespace Models
         && this->engineVersion_ == nullptr && this->expireTime_ == nullptr && this->expired_ == nullptr && this->id_ == nullptr && this->lockMode_ == nullptr
         && this->lockReason_ == nullptr && this->minorVersion_ == nullptr && this->network_ == nullptr && this->nodeClass_ == nullptr && this->nodeCount_ == nullptr
         && this->nodes_ == nullptr && this->payType_ == nullptr && this->primaryInstanceId_ == nullptr && this->primaryZone_ == nullptr && this->readDBInstances_ == nullptr
-        && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->secondaryZone_ == nullptr && this->series_ == nullptr && this->status_ == nullptr
-        && this->storageType_ == nullptr && this->storageUsed_ == nullptr && this->supportBinlogX_ == nullptr && this->tagSet_ == nullptr && this->tertiaryZone_ == nullptr
-        && this->topologyType_ == nullptr && this->type_ == nullptr && this->VPCId_ == nullptr && this->zoneId_ == nullptr && this->gdnRole_ == nullptr
-        && this->isInGdn_ == nullptr; };
+        && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->secondaryZone_ == nullptr && this->series_ == nullptr && this->serverlessSummary_ == nullptr
+        && this->status_ == nullptr && this->storageType_ == nullptr && this->storageUsed_ == nullptr && this->supportBinlogX_ == nullptr && this->tagSet_ == nullptr
+        && this->tertiaryZone_ == nullptr && this->topologyType_ == nullptr && this->type_ == nullptr && this->VPCId_ == nullptr && this->zoneId_ == nullptr
+        && this->gdnRole_ == nullptr && this->isInGdn_ == nullptr; };
       // cdcInstanceName Field Functions 
       bool hasCdcInstanceName() const { return this->cdcInstanceName_ != nullptr;};
       void deleteCdcInstanceName() { this->cdcInstanceName_ = nullptr;};
@@ -532,6 +645,15 @@ namespace Models
       inline DBInstances& setSeries(string series) { DARABONBA_PTR_SET_VALUE(series_, series) };
 
 
+      // serverlessSummary Field Functions 
+      bool hasServerlessSummary() const { return this->serverlessSummary_ != nullptr;};
+      void deleteServerlessSummary() { this->serverlessSummary_ = nullptr;};
+      inline const DBInstances::ServerlessSummary & getServerlessSummary() const { DARABONBA_PTR_GET_CONST(serverlessSummary_, DBInstances::ServerlessSummary) };
+      inline DBInstances::ServerlessSummary getServerlessSummary() { DARABONBA_PTR_GET(serverlessSummary_, DBInstances::ServerlessSummary) };
+      inline DBInstances& setServerlessSummary(const DBInstances::ServerlessSummary & serverlessSummary) { DARABONBA_PTR_SET_VALUE(serverlessSummary_, serverlessSummary) };
+      inline DBInstances& setServerlessSummary(DBInstances::ServerlessSummary && serverlessSummary) { DARABONBA_PTR_SET_RVALUE(serverlessSummary_, serverlessSummary) };
+
+
       // status Field Functions 
       bool hasStatus() const { return this->status_ != nullptr;};
       void deleteStatus() { this->status_ = nullptr;};
@@ -619,21 +741,21 @@ namespace Models
 
 
     protected:
-      // The name of the log node.
+      // The name of the CDC node.
       shared_ptr<string> cdcInstanceName_ {};
-      // The node specifications of the CN node. Valid values:
+      // The CN node specifications. Valid values:
       // 
-      // - **polarx.x4.medium.2e**: 2 cores and 8 GB memory
-      // - **polarx.x4.large.2e**: 4 cores and 16 GB memory
-      // - **polarx.x8.large.2e**: 4 cores and 32 GB memory
-      // - **polarx.x4.xlarge.2e**: 8 cores and 32 GB memory
-      // - **polarx.x8.xlarge.2e**: 8 cores and 64 GB memory
-      // - **polarx.x4.2xlarge.2e**: 16 cores and 64 GB memory
-      // - **polarx.x8.2xlarge.2e**: 16 cores and 128 GB memory
-      // - **polarx.x4.4xlarge.2e**: 32 cores and 128 GB memory
-      // - **polarx.x8.4xlarge.2e**: 32 cores and 256 GB memory
-      // - **polarx.st.8xlarge.2e**: 60 cores and 470 GB memory
-      // - **polarx.st.12xlarge.2e**: 90 cores and 720 GB memory
+      // - **polarx.x4.medium.2e**: 2 cores, 8 GB.
+      // - **polarx.x4.large.2e**: 4 cores, 16 GB.
+      // - **polarx.x8.large.2e**: 4 cores, 32 GB.
+      // - **polarx.x4.xlarge.2e**: 8 cores, 32 GB.
+      // - **polarx.x8.xlarge.2e**: 8 cores, 64 GB.
+      // - **polarx.x4.2xlarge.2e**: 16 cores, 64 GB.
+      // - **polarx.x8.2xlarge.2e**: 16 cores, 128 GB.
+      // - **polarx.x4.4xlarge.2e**: 32 cores, 128 GB.
+      // - **polarx.x8.4xlarge.2e**: 32 cores, 256 GB.
+      // - **polarx.st.8xlarge.2e**: 60 cores, 470 GB.
+      // - **polarx.st.12xlarge.2e**: 90 cores, 720 GB.
       shared_ptr<string> cnNodeClassCode_ {};
       // The number of CN nodes.
       shared_ptr<int32_t> cnNodeCount_ {};
@@ -641,47 +763,48 @@ namespace Models
       shared_ptr<string> columnarInstanceName_ {};
       // The information about the column store read-only instance.
       shared_ptr<vector<string>> columnarReadDBInstances_ {};
-      // The commodity type.
+      // The commodity code.
       shared_ptr<string> commodityCode_ {};
-      // Indicates whether the multi-stream log service is included. Valid values:
+      // Indicates whether the multi-flow log service is included. Valid values:
       // 
-      // - **true**: yes
-      // - **false**: no
+      // - **true**: Yes.
+      // - **false**: No.
       shared_ptr<bool> containBinlogX_ {};
       // The CPU architecture.
       shared_ptr<string> cpuType_ {};
       // The creation time.
       shared_ptr<string> createTime_ {};
-      // The database instance name.
+      // The name of the database instance.
       shared_ptr<string> DBInstanceName_ {};
       // The database type.
       shared_ptr<string> DBType_ {};
       // The database version.
       shared_ptr<string> DBVersion_ {};
-      // The database description.
+      // The description of the instance.
       shared_ptr<string> description_ {};
-      // The node specifications of the DN node. Valid values:
-      // - **mysql.n2.medium.25**: 2 cores and 4 GB memory
-      // - **mysql.n4.medium.25**: 2 cores and 8 GB memory
-      // - **mysql.x8.medium.25**: 2 cores and 16 GB memory
-      // - **mysql.n2.large.25**: 4 cores and 8 GB memory
-      // - **mysql.n4.large.25**: 4 cores and 16 GB memory
-      // - **mysql.x8.large.25**: 4 cores and 32 GB memory
-      // - **mysql.n2.xlarge.25**: 8 cores and 16 GB memory
-      // - **mysql.n4.xlarge.25**: 8 cores and 32 GB memory
-      // - **mysql.x8.xlarge.25**: 8 cores and 64 GB memory
-      // - **mysql.n4.2xlarge.25**: 16 cores and 64 GB memory
-      // - **mysql.x8.2xlarge.25**: 16 cores and 128 GB memory
-      // - **mysql.x4.4xlarge.25**: 32 cores and 128 GB memory
-      // - **mysql.x8.4xlarge.25**: 32 cores and 256 GB memory
-      // - **mysql.st.8xlarge.25**: 60 cores and 470 GB memory
-      // - **mysql.st.12xlarge.25**: 90 cores and 720 GB memory
+      // The DN node specifications. Valid values:
+      // 
+      // - **mysql.n2.medium.25**: 2 cores, 4 GB.
+      // - **mysql.n4.medium.25**: 2 cores, 8 GB.
+      // - **mysql.x8.medium.25**: 2 cores, 16 GB.
+      // - **mysql.n2.large.25**: 4 cores, 8 GB.
+      // - **mysql.n4.large.25**: 4 cores, 16 GB.
+      // - **mysql.x8.large.25**: 4 cores, 32 GB.
+      // - **mysql.n2.xlarge.25**: 8 cores, 16 GB.
+      // - **mysql.n4.xlarge.25**: 8 cores, 32 GB.
+      // - **mysql.x8.xlarge.25**: 8 cores, 64 GB.
+      // - **mysql.n4.2xlarge.25**: 16 cores, 64 GB.
+      // - **mysql.x8.2xlarge.25**: 16 cores, 128 GB.
+      // - **mysql.x4.4xlarge.25**: 32 cores, 128 GB.
+      // - **mysql.x8.4xlarge.25**: 32 cores, 256 GB.
+      // - **mysql.st.8xlarge.25**: 60 cores, 470 GB.
+      // - **mysql.st.12xlarge.25**: 90 cores, 720 GB.
       shared_ptr<string> dnNodeClassCode_ {};
       // The number of DN nodes.
       shared_ptr<int32_t> dnNodeCount_ {};
-      // The engine type.
+      // The database engine.
       shared_ptr<string> engine_ {};
-      // The database engine version.
+      // The DPI engine version.
       shared_ptr<string> engineVersion_ {};
       // The expiration time.
       shared_ptr<string> expireTime_ {};
@@ -691,9 +814,9 @@ namespace Models
       shared_ptr<string> id_ {};
       // Indicates whether the instance is locked.
       shared_ptr<string> lockMode_ {};
-      // The lock reason.
+      // The reason why the instance is locked.
       shared_ptr<string> lockReason_ {};
-      // The current kernel version.
+      // The current Milvus version.
       shared_ptr<string> minorVersion_ {};
       // The network type.
       shared_ptr<string> network_ {};
@@ -704,8 +827,9 @@ namespace Models
       // The list of nodes.
       shared_ptr<vector<DBInstances::Nodes>> nodes_ {};
       // The billing method of the instance. Valid values:
-      // - **Postpaid**: pay-as-you-go
-      // - **Prepaid**: subscription
+      // 
+      // - **Postpaid**: Pay-as-you-go.
+      // - **Prepaid**: Subscription.
       shared_ptr<string> payType_ {};
       // The primary instance ID.
       shared_ptr<string> primaryInstanceId_ {};
@@ -722,41 +846,46 @@ namespace Models
       // The secondary zone.
       shared_ptr<string> secondaryZone_ {};
       // The instance edition. Valid values:
+      // 
       // - **enterprise**: Enterprise Edition
       // - **standard**: Standard Edition
       shared_ptr<string> series_ {};
-      // The instance status. For more information, see the following table.
+      // The Serverless configuration and current resource summary. This field is not returned for instances with defined specifications.
+      shared_ptr<DBInstances::ServerlessSummary> serverlessSummary_ {};
+      // The instance status. For more information, see the following description.
       shared_ptr<string> status_ {};
       // The storage type.
       shared_ptr<string> storageType_ {};
-      // The used storage.
+      // The used storage capacity.
       shared_ptr<int64_t> storageUsed_ {};
       // Indicates whether the current instance supports multi-stream. Valid values:
-      // - **true**: yes
-      // - **false**: no
+      // 
+      // - **true**: Yes.
+      // - **false**: No.
       shared_ptr<bool> supportBinlogX_ {};
       // The tag set.
       shared_ptr<vector<DBInstances::TagSet>> tagSet_ {};
-      // The third zone in a Three-zone deployment.
+      // The tertiary zone in a Three-zone deployment when the instance is active.
       shared_ptr<string> tertiaryZone_ {};
       // The topology type. Valid values:
       // 
-      // - **3azones**: Three-zone deployment
-      // - **1azone**: Single zone
+      // - **3azones**: Three-zone deployment.
+      // - **1azone**: Single-zone deployment.
       // 
       // This parameter is required.
       shared_ptr<string> topologyType_ {};
       // The instance type. Valid values:
-      // - **ReadWrite**: primary instance
-      // - **ReadOnly**: read-only instance
+      // 
+      // - **ReadWrite**: Primary instance.
+      // - **ReadOnly**: Read-only instance.
       shared_ptr<string> type_ {};
-      // The VPC ID.
+      // The ID of the virtual private cloud (VPC).
       shared_ptr<string> VPCId_ {};
       // The zone ID.
       shared_ptr<string> zoneId_ {};
       // The GDN role.
       shared_ptr<string> gdnRole_ {};
-      // Indicates whether the instance belongs to a GDN.
+      // Indicates whether the instance belongs to a global database network (GDN).
       shared_ptr<bool> isInGdn_ {};
     };
 

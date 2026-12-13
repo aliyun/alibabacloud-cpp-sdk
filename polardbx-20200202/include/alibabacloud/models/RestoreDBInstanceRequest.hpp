@@ -36,8 +36,10 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RestoreTime, restoreTime_);
       DARABONBA_PTR_TO_JSON(SecondaryZone, secondaryZone_);
       DARABONBA_PTR_TO_JSON(Series, series_);
+      DARABONBA_PTR_TO_JSON(ServerlessConfiguration, serverlessConfiguration_);
       DARABONBA_PTR_TO_JSON(SourceInstanceRegion, sourceInstanceRegion_);
       DARABONBA_PTR_TO_JSON(StorageType, storageType_);
+      DARABONBA_PTR_TO_JSON(TargetMode, targetMode_);
       DARABONBA_PTR_TO_JSON(TertiaryZone, tertiaryZone_);
       DARABONBA_PTR_TO_JSON(TopologyType, topologyType_);
       DARABONBA_PTR_TO_JSON(UsedTime, usedTime_);
@@ -69,8 +71,10 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RestoreTime, restoreTime_);
       DARABONBA_PTR_FROM_JSON(SecondaryZone, secondaryZone_);
       DARABONBA_PTR_FROM_JSON(Series, series_);
+      DARABONBA_PTR_FROM_JSON(ServerlessConfiguration, serverlessConfiguration_);
       DARABONBA_PTR_FROM_JSON(SourceInstanceRegion, sourceInstanceRegion_);
       DARABONBA_PTR_FROM_JSON(StorageType, storageType_);
+      DARABONBA_PTR_FROM_JSON(TargetMode, targetMode_);
       DARABONBA_PTR_FROM_JSON(TertiaryZone, tertiaryZone_);
       DARABONBA_PTR_FROM_JSON(TopologyType, topologyType_);
       DARABONBA_PTR_FROM_JSON(UsedTime, usedTime_);
@@ -94,8 +98,9 @@ namespace Models
         && this->cnClass_ == nullptr && this->DBNodeClass_ == nullptr && this->DBNodeCount_ == nullptr && this->DNNodeCount_ == nullptr && this->dnClass_ == nullptr
         && this->engineVersion_ == nullptr && this->gdnRole_ == nullptr && this->networkType_ == nullptr && this->payType_ == nullptr && this->period_ == nullptr
         && this->primaryZone_ == nullptr && this->recoveryTypeCode_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->restoreTime_ == nullptr
-        && this->secondaryZone_ == nullptr && this->series_ == nullptr && this->sourceInstanceRegion_ == nullptr && this->storageType_ == nullptr && this->tertiaryZone_ == nullptr
-        && this->topologyType_ == nullptr && this->usedTime_ == nullptr && this->VPCId_ == nullptr && this->vSwitchId_ == nullptr && this->zoneId_ == nullptr; };
+        && this->secondaryZone_ == nullptr && this->series_ == nullptr && this->serverlessConfiguration_ == nullptr && this->sourceInstanceRegion_ == nullptr && this->storageType_ == nullptr
+        && this->targetMode_ == nullptr && this->tertiaryZone_ == nullptr && this->topologyType_ == nullptr && this->usedTime_ == nullptr && this->VPCId_ == nullptr
+        && this->vSwitchId_ == nullptr && this->zoneId_ == nullptr; };
     // autoRenew Field Functions 
     bool hasAutoRenew() const { return this->autoRenew_ != nullptr;};
     void deleteAutoRenew() { this->autoRenew_ = nullptr;};
@@ -257,6 +262,13 @@ namespace Models
     inline RestoreDBInstanceRequest& setSeries(string series) { DARABONBA_PTR_SET_VALUE(series_, series) };
 
 
+    // serverlessConfiguration Field Functions 
+    bool hasServerlessConfiguration() const { return this->serverlessConfiguration_ != nullptr;};
+    void deleteServerlessConfiguration() { this->serverlessConfiguration_ = nullptr;};
+    inline string getServerlessConfiguration() const { DARABONBA_PTR_GET_DEFAULT(serverlessConfiguration_, "") };
+    inline RestoreDBInstanceRequest& setServerlessConfiguration(string serverlessConfiguration) { DARABONBA_PTR_SET_VALUE(serverlessConfiguration_, serverlessConfiguration) };
+
+
     // sourceInstanceRegion Field Functions 
     bool hasSourceInstanceRegion() const { return this->sourceInstanceRegion_ != nullptr;};
     void deleteSourceInstanceRegion() { this->sourceInstanceRegion_ = nullptr;};
@@ -269,6 +281,13 @@ namespace Models
     void deleteStorageType() { this->storageType_ = nullptr;};
     inline string getStorageType() const { DARABONBA_PTR_GET_DEFAULT(storageType_, "") };
     inline RestoreDBInstanceRequest& setStorageType(string storageType) { DARABONBA_PTR_SET_VALUE(storageType_, storageType) };
+
+
+    // targetMode Field Functions 
+    bool hasTargetMode() const { return this->targetMode_ != nullptr;};
+    void deleteTargetMode() { this->targetMode_ = nullptr;};
+    inline string getTargetMode() const { DARABONBA_PTR_GET_DEFAULT(targetMode_, "") };
+    inline RestoreDBInstanceRequest& setTargetMode(string targetMode) { DARABONBA_PTR_SET_VALUE(targetMode_, targetMode) };
 
 
     // tertiaryZone Field Functions 
@@ -314,12 +333,11 @@ namespace Models
 
 
   protected:
-    // Specifies whether to enable auto-renewal. Default value: true.
-    // 
-    // - true: Enabled.
-    // - false: Disabled.
+    // Specifies whether to enable auto-renewal. Default value: true. Valid values:
+    // - true: Enables auto-renewal.
+    // - false: Disables auto-renewal.
     shared_ptr<bool> autoRenew_ {};
-    // The backup set ID.
+    // The ID of the backup set.
     shared_ptr<string> backupSetId_ {};
     // The region where the backup set resides.
     // 
@@ -327,57 +345,54 @@ namespace Models
     shared_ptr<string> backupSetRegion_ {};
     // The number of compute nodes.
     shared_ptr<string> CNNodeCount_ {};
-    // The client token used to ensure the idempotence of the request. Use a different value for each request.
+    // The client token that is used to ensure the idempotence of the request. Make sure that the value is unique for each creation request.
     shared_ptr<string> clientToken_ {};
     // The name of the source instance.
     // 
     // This parameter is required.
     shared_ptr<string> cloneInstanceName_ {};
     // The compute node specifications. Valid values:
-    // 
-    // - polarx.x4.medium.2e: 2 cores, 8 GB
-    // - polarx.x4.large.2e: 4 cores, 16 GB
-    // - polarx.x8.large.2e: 4 cores, 32 GB
-    // - polarx.x4.xlarge.2e: 8 cores, 32 GB
-    // - polarx.x8.xlarge.2e: 8 cores, 64 GB
-    // - polarx.x4.2xlarge.2e: 16 cores, 64 GB
-    // - polarx.x8.2xlarge.2e: 16 cores, 128 GB
-    // - polarx.x4.4xlarge.2e: 32 cores, 128 GB
-    // - polarx.x8.4xlarge.2e: 32 cores, 256 GB
-    // - polarx.st.8xlarge.2e: 60 cores, 470 GB
-    // - polarx.st.12xlarge.2e: 90 cores, 720 GB
+    // - polarx.x4.medium.2e: 2 cores and 8 GB memory.
+    // - polarx.x4.large.2e: 4 cores and 16 GB memory.
+    // - polarx.x8.large.2e: 4 cores and 32 GB memory.
+    // - polarx.x4.xlarge.2e: 8 cores and 32 GB memory.
+    // - polarx.x8.xlarge.2e: 8 cores and 64 GB memory.
+    // - polarx.x4.2xlarge.2e: 16 cores and 64 GB memory.
+    // - polarx.x8.2xlarge.2e: 16 cores and 128 GB memory.
+    // - polarx.x4.4xlarge.2e: 32 cores and 128 GB memory.
+    // - polarx.x8.4xlarge.2e: 32 cores and 256 GB memory.
+    // - polarx.st.8xlarge.2e: 60 cores and 470 GB memory.
+    // - polarx.st.12xlarge.2e: 90 cores and 720 GB memory.
     shared_ptr<string> cnClass_ {};
     // The node specifications. Valid values:
-    // 
-    // - polarx.x4.medium.2e: 2 cores, 8 GB
-    // - polarx.x4.large.2e: 4 cores, 16 GB
-    // - polarx.x8.large.2e: 4 cores, 32 GB
-    // - polarx.x4.xlarge.2e: 8 cores, 32 GB
-    // - polarx.x8.xlarge.2e: 8 cores, 64 GB
-    // - polarx.x4.2xlarge.2e: 16 cores, 64 GB
-    // - polarx.x8.2xlarge.2e: 16 cores, 128 GB
-    // - polarx.x4.4xlarge.2e: 32 cores, 128 GB
-    // - polarx.x8.4xlarge.2e: 32 cores, 256 GB
-    // - polarx.st.8xlarge.2e: 60 cores, 470 GB
-    // - polarx.st.12xlarge.2e: 90 cores, 720 GB
+    // - polarx.x4.medium.2e: 2 cores and 8 GB memory.
+    // - polarx.x4.large.2e: 4 cores and 16 GB memory.
+    // - polarx.x8.large.2e: 4 cores and 32 GB memory.
+    // - polarx.x4.xlarge.2e: 8 cores and 32 GB memory.
+    // - polarx.x8.xlarge.2e: 8 cores and 64 GB memory.
+    // - polarx.x4.2xlarge.2e: 16 cores and 64 GB memory.
+    // - polarx.x8.2xlarge.2e: 16 cores and 128 GB memory.
+    // - polarx.x4.4xlarge.2e: 32 cores and 128 GB memory.
+    // - polarx.x8.4xlarge.2e: 32 cores and 256 GB memory.
+    // - polarx.st.8xlarge.2e: 60 cores and 470 GB memory.
+    // - polarx.st.12xlarge.2e: 90 cores and 720 GB memory.
     shared_ptr<string> DBNodeClass_ {};
-    // The number of instance nodes. The minimum value is 2.
+    // The number of nodes in the instance. The minimum value is 2.
     shared_ptr<int32_t> DBNodeCount_ {};
     // The number of storage nodes.
     shared_ptr<string> DNNodeCount_ {};
     // The storage node specifications. Valid values:
-    // 
-    // - mysql.n4.medium.25: 2 cores, 8 GB
-    // - mysql.n4.large.25: 4 cores, 16 GB
-    // - mysql.x8.large.25: 4 cores, 32 GB
-    // - mysql.n4.xlarge.25: 8 cores, 32 GB
-    // - mysql.x8.xlarge.25: 8 cores, 64 GB
-    // - mysql.n4.2xlarge.25: 16 cores, 64 GB
-    // - mysql.x8.2xlarge.25: 16 cores, 128 GB
-    // - mysql.x4.4xlarge.25: 32 cores, 128 GB
-    // - mysql.x8.4xlarge.25: 32 cores, 256 GB
-    // - mysql.st.8xlarge.25: 60 cores, 470 GB
-    // - mysql.st.12xlarge.25: 90 cores, 720 GB
+    // - mysql.n4.medium.25: 2 cores and 8 GB memory.
+    // - mysql.n4.large.25: 4 cores and 16 GB memory.
+    // - mysql.x8.large.25: 4 cores and 32 GB memory.
+    // - mysql.n4.xlarge.25: 8 cores and 32 GB memory.
+    // - mysql.x8.xlarge.25: 8 cores and 64 GB memory.
+    // - mysql.n4.2xlarge.25: 16 cores and 64 GB memory.
+    // - mysql.x8.2xlarge.25: 16 cores and 128 GB memory.
+    // - mysql.x4.4xlarge.25: 32 cores and 128 GB memory.
+    // - mysql.x8.4xlarge.25: 32 cores and 256 GB memory.
+    // - mysql.st.8xlarge.25: 60 cores and 470 GB memory.
+    // - mysql.st.12xlarge.25: 90 cores and 720 GB memory.
     shared_ptr<string> dnClass_ {};
     // The MySQL DPI engine version. Valid values: 5.7 and 8.0.
     // 
@@ -387,14 +402,13 @@ namespace Models
     shared_ptr<string> gdnRole_ {};
     // The network type. Only VPC is supported.
     shared_ptr<string> networkType_ {};
-    // The billing method of the instance.
-    // 
-    // - PREPAY: subscription
-    // - POSTPAY: pay-as-you-go
+    // The billing method of the instance. Valid values:
+    // - PREPAY: subscription.
+    // - POSTPAY: pay-as-you-go.
     // 
     // This parameter is required.
     shared_ptr<string> payType_ {};
-    // The billing cycle. Valid values for subscription: Year and Month. Default value for pay-as-you-go: Hour.
+    // The billing cycle. For subscription instances, valid values are Year and Month. For pay-as-you-go instances, the default value is Hour.
     shared_ptr<string> period_ {};
     // The primary zone.
     shared_ptr<string> primaryZone_ {};
@@ -406,37 +420,41 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The resource group ID. This parameter can be left empty. This parameter is not supported.
+    // The resource group ID. This parameter can be left empty. Resource groups are not supported.
     shared_ptr<string> resourceGroupId_ {};
-    // The point in time to which you want to restore the instance. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+    // The point in time to which you want to restore the instance. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
     shared_ptr<string> restoreTime_ {};
     // The secondary zone.
     shared_ptr<string> secondaryZone_ {};
-    // The instance series. Valid values:
-    // 
+    // The edition of the instance. Valid values:
     // - enterprise: Enterprise Edition.
     // - standard: Standard Edition.
     shared_ptr<string> series_ {};
+    // The serverless configuration used when TargetMode or PayType is set to Serverless. The backend verifies the completeness of the configuration.
+    shared_ptr<string> serverlessConfiguration_ {};
     // The region where the source instance resides.
     // 
     // This parameter is required.
     shared_ptr<string> sourceInstanceRegion_ {};
     // The storage type.
     shared_ptr<string> storageType_ {};
-    // The zone for Three-zone deployment.
+    // The mode to recover the target instance. Valid values:
+    // - SERVERLESS: serverless mode.
+    // - FIXED: defined specifications.
+    shared_ptr<string> targetMode_ {};
+    // The active tertiary zone in a Three-zone deployment.
     shared_ptr<string> tertiaryZone_ {};
     // The topology type. Valid values:
-    // 
-    // - 3azones: three-zone deployment.
-    // - 1azone: single-zone deployment.
+    // - 3azones: Three-zone deployment.
+    // - 1azone: Single-zone deployment.
     // 
     // This parameter is required.
     shared_ptr<string> topologyType_ {};
-    // The subscription duration. Specify the number of months or years.
+    // The subscription duration. You can specify the duration in months or years.
     // 
-    // > If Period is set to Year, valid values of this parameter are 1, 2, and 3.
+    // > If Period is set to Year, valid values are 1, 2, and 3.
     shared_ptr<int32_t> usedTime_ {};
-    // VPC ID。
+    // The VPC ID.
     shared_ptr<string> VPCId_ {};
     // The vSwitch ID.
     shared_ptr<string> vSwitchId_ {};

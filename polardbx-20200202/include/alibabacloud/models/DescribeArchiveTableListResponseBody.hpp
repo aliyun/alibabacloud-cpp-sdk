@@ -151,17 +151,17 @@ namespace Models
       protected:
         // The archiving status. Valid values: SUCCESS, PAUSE, and RUNNING.
         shared_ptr<string> archiveStatus_ {};
-        // The time when the table was created.
+        // The time when the table was created. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> createdDate_ {};
         // The number of files.
         shared_ptr<int32_t> fileCount_ {};
-        // The time of the last successful archiving.
+        // The time of the last successful archiving. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> lastSuccessArchiveTime_ {};
-        // The name of the database.
+        // The database name.
         shared_ptr<string> schemaName_ {};
-        // The amount of storage space used.
+        // The amount of space used.
         shared_ptr<double> spaceSize_ {};
-        // The name of the table.
+        // The table name.
         shared_ptr<string> tableName_ {};
       };
 
@@ -227,13 +227,13 @@ namespace Models
 
 
     protected:
-      // The page number.
+      // The page index.
       shared_ptr<int64_t> pageIndex_ {};
-      // The number of entries per page.
+      // The page size.
       shared_ptr<int64_t> pageSize_ {};
-      // The number of tables whose archiving is paused.
+      // The number of tables in the paused state.
       shared_ptr<int32_t> pausedCount_ {};
-      // The number of tables currently being archived.
+      // The number of tables that are being archived.
       shared_ptr<int32_t> runningCount_ {};
       // The number of successfully archived tables.
       shared_ptr<int32_t> successCount_ {};
@@ -241,7 +241,7 @@ namespace Models
       shared_ptr<vector<Data::Tables>> tables_ {};
       // The number of tables to be archived.
       shared_ptr<int32_t> tobeArchivedConut_ {};
-      // The total number of entries.
+      // The total count.
       shared_ptr<int64_t> total_ {};
     };
 
@@ -266,7 +266,7 @@ namespace Models
   protected:
     // The data.
     shared_ptr<DescribeArchiveTableListResponseBody::Data> data_ {};
-    // requestId
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

@@ -226,7 +226,7 @@ namespace Models
           protected:
             // The connection information.
             shared_ptr<string> connectionString_ {};
-            // The internal connection type. The value is fixed to 1, which indicates the classic network.
+            // The internal connection type. A fixed value of 1 indicates the classic network.
             shared_ptr<int32_t> DBInstanceNetType_ {};
             // The port.
             shared_ptr<string> port_ {};
@@ -502,13 +502,13 @@ namespace Models
 
 
         protected:
-          // Indicates whether the node is enabled. In the compute layer, only nodes in the primary zone are enabled. After a primary/secondary switchover is performed on the instance, the secondary node in the compute layer is switched to the primary node. All nodes in the storage layer are enabled.
+          // Specifies whether the node is enabled. In the compute layer, only nodes in the primary zone are enabled. After a primary/secondary switchover is performed on the instance, the secondary node in the compute layer becomes the primary node. All nodes in the storage layer are enabled.
           shared_ptr<bool> activated_ {};
-          // The zone to which the node belongs. If the node is an ApsaraDB RDS node, the zones of multiple child nodes are separated by semicolons.
+          // The zone to which the node belongs. If the node is an ApsaraDB RDS node, the zones of multiple child nodes are separated by semicolons (;).
           shared_ptr<string> azone_ {};
           // The list of information about the three ApsaraDB RDS nodes.
           shared_ptr<vector<Items::AzoneRoleList>> azoneRoleList_ {};
-          // The node type. Valid values:
+          // The node attribute. Valid values:
           // 
           // - **polarx_cn**: Compute node.
           // - **polarx_store**: Data node.
@@ -532,17 +532,17 @@ namespace Models
           shared_ptr<string> DBInstanceStatusDescription_ {};
           // The disk size.
           shared_ptr<int64_t> diskSize_ {};
-          // The database engine version. Valid values:
+          // The DPI engine version. Valid values:
           // 
           // - **mysql**
           // - **polarx_cdc**
           // - **polarx_dn**
           shared_ptr<string> engine_ {};
-          // The database engine version. Default value: 2.0.
+          // The DPI engine version. Default value: 2.0.
           shared_ptr<string> engineVersion_ {};
           // The name of the CN cluster for the instance, such as default.
           shared_ptr<string> instanceClusterName_ {};
-          // Indicates whether the node is locked. Valid values:
+          // Specifies whether the node is locked. Valid values:
           // 
           // - **0**: Unlocked.
           // - **1**: Locked.
@@ -575,7 +575,7 @@ namespace Models
           shared_ptr<string> phyInstanceName_ {};
           // The read/write type, such as ReadWrite.
           shared_ptr<string> readType_ {};
-          // The region to which the node belongs. If the node is an ApsaraDB RDS node, the regions of multiple child nodes are separated by semicolons.
+          // The region to which the node belongs. If the node is an ApsaraDB RDS node, the regions of multiple child nodes are separated by semicolons (;).
           shared_ptr<string> region_ {};
           // The node role. Valid values:
           // 
@@ -691,11 +691,11 @@ namespace Models
 
 
         protected:
-          // Indicates whether the node is enabled. In the compute layer, only nodes in the primary zone are enabled. After a primary/secondary switchover is performed on the instance, the secondary node in the compute layer is switched to the primary node. All nodes in the storage layer are enabled.
+          // Specifies whether the node is enabled. In the compute layer, only nodes in the primary zone are enabled. After a primary/secondary switchover is performed on the instance, the secondary node in the compute layer becomes the primary node. All nodes in the storage layer are enabled.
           shared_ptr<bool> activated_ {};
-          // The zone to which the node belongs. If the node is an ApsaraDB RDS node, the zones of multiple child nodes are separated by semicolons.
+          // The zone to which the node belongs. If the node is an ApsaraDB RDS node, the zones of multiple child nodes are separated by semicolons (;).
           shared_ptr<string> azone_ {};
-          // The node type. Valid values:
+          // The node attribute. Valid values:
           // 
           // - **polarx_cn**: Compute node.
           // - **polarx_store**: Data node.
@@ -707,7 +707,7 @@ namespace Models
           shared_ptr<string> DBInstanceName_ {};
           // The name of the physical instance.
           shared_ptr<string> phyInstanceName_ {};
-          // The region to which the node belongs. If the node is an ApsaraDB RDS node, the regions of multiple child nodes are separated by semicolons.
+          // The region to which the node belongs. If the node is an ApsaraDB RDS node, the regions of multiple child nodes are separated by semicolons (;).
           shared_ptr<string> region_ {};
           // The node role. Valid values:
           // 
@@ -855,7 +855,7 @@ namespace Models
         shared_ptr<int32_t> DBInstanceStorage_ {};
         // The engine. Default value: polarx.
         shared_ptr<string> engine_ {};
-        // The database engine version. Default value: 2.0.
+        // The DPI engine version. Default value: 2.0.
         shared_ptr<string> engineVersion_ {};
         // The list of historical nodes.
         shared_ptr<vector<LogicInstanceTopology::HistoryItems>> historyItems_ {};

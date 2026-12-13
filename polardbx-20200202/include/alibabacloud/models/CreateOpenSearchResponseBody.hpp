@@ -163,11 +163,11 @@ namespace Models
     protected:
       // The authentication action.
       shared_ptr<string> authAction_ {};
-      // The name of the authenticated principal.
+      // The display name of the authenticated principal.
       shared_ptr<string> authPrincipalDisplayName_ {};
-      // The ID of the Alibaba Cloud account to which the authenticated principal belongs.
+      // The ID of the Alibaba Cloud account that owns the authenticated principal.
       shared_ptr<string> authPrincipalOwnerId_ {};
-      // The type of the authenticated principal.
+      // The description is as above.
       shared_ptr<string> authPrincipalType_ {};
       // The encoded diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
@@ -205,7 +205,7 @@ namespace Models
 
 
   protected:
-    // The details of the access denial.
+    // The details of the access denied error.
     shared_ptr<CreateOpenSearchResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
     // The operation result.
     shared_ptr<CreateOpenSearchResponseBody::Data> data_ {};

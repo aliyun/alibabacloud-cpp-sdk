@@ -52,6 +52,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(TaskErrorCode, taskErrorCode_);
         DARABONBA_PTR_TO_JSON(TaskErrorMessage, taskErrorMessage_);
         DARABONBA_PTR_TO_JSON(TaskId, taskId_);
+        DARABONBA_PTR_TO_JSON(WorkflowId, workflowId_);
       };
       friend void from_json(const Darabonba::Json& j, Items& obj) { 
         DARABONBA_PTR_FROM_JSON(BeginTime, beginTime_);
@@ -65,6 +66,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(TaskErrorCode, taskErrorCode_);
         DARABONBA_PTR_FROM_JSON(TaskErrorMessage, taskErrorMessage_);
         DARABONBA_PTR_FROM_JSON(TaskId, taskId_);
+        DARABONBA_PTR_FROM_JSON(WorkflowId, workflowId_);
       };
       Items() = default ;
       Items(const Items &) = default ;
@@ -79,7 +81,8 @@ namespace Models
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->beginTime_ == nullptr
         && this->DBName_ == nullptr && this->finishTime_ == nullptr && this->progress_ == nullptr && this->progressInfo_ == nullptr && this->scaleOutToken_ == nullptr
-        && this->status_ == nullptr && this->taskAction_ == nullptr && this->taskErrorCode_ == nullptr && this->taskErrorMessage_ == nullptr && this->taskId_ == nullptr; };
+        && this->status_ == nullptr && this->taskAction_ == nullptr && this->taskErrorCode_ == nullptr && this->taskErrorMessage_ == nullptr && this->taskId_ == nullptr
+        && this->workflowId_ == nullptr; };
       // beginTime Field Functions 
       bool hasBeginTime() const { return this->beginTime_ != nullptr;};
       void deleteBeginTime() { this->beginTime_ = nullptr;};
@@ -157,18 +160,25 @@ namespace Models
       inline Items& setTaskId(string taskId) { DARABONBA_PTR_SET_VALUE(taskId_, taskId) };
 
 
+      // workflowId Field Functions 
+      bool hasWorkflowId() const { return this->workflowId_ != nullptr;};
+      void deleteWorkflowId() { this->workflowId_ = nullptr;};
+      inline string getWorkflowId() const { DARABONBA_PTR_GET_DEFAULT(workflowId_, "") };
+      inline Items& setWorkflowId(string workflowId) { DARABONBA_PTR_SET_VALUE(workflowId_, workflowId) };
+
+
     protected:
-      // The start time of the task. The format is yyyy-MM-dd\"T\"HH:mm:ss\"Z\".
+      // The start time of the task. Format: yyyy-MM-dd\"T\"HH:mm:ss\"Z\".
       shared_ptr<string> beginTime_ {};
-      // The name of the database associated with the task. This parameter is usually empty.
+      // The name of the database associated with the task. This field is usually empty.
       shared_ptr<string> DBName_ {};
-      // The end time of the task. The format is yyyy-MM-dd\"T\"HH:mm:ss\"Z\".
+      // The end time of the task. Format: yyyy-MM-dd\"T\"HH:mm:ss\"Z\".
       shared_ptr<string> finishTime_ {};
-      // The task progress, in percentage.
+      // The progress of the task, in percentage.
       shared_ptr<string> progress_ {};
-      // The detailed task progress. This parameter is usually empty.
+      // The detailed progress of the task. This field is usually empty.
       shared_ptr<string> progressInfo_ {};
-      // The scale-out ID, which is a unique backend key. This parameter is returned only for scale-out tasks.
+      // The scale-out ID, which is a unique backend key. This field is returned only for scale-out tasks.
       shared_ptr<string> scaleOutToken_ {};
       // The task status. Valid values:
       // 
@@ -183,6 +193,8 @@ namespace Models
       shared_ptr<string> taskErrorMessage_ {};
       // The task ID.
       shared_ptr<string> taskId_ {};
+      // The identifier of the workflow associated with the task.
+      shared_ptr<string> workflowId_ {};
     };
 
     virtual bool empty() const override { return this->items_ == nullptr
@@ -225,7 +237,7 @@ namespace Models
 
 
   protected:
-    // The list of items.
+    // The list of result items.
     shared_ptr<vector<DescribeTasksResponseBody::Items>> items_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};

@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_CREATEDBINSTANCEREQUEST_HPP_
 #define ALIBABACLOUD_MODELS_CREATEDBINSTANCEREQUEST_HPP_
 #include <darabonba/Core.hpp>
+#include <vector>
 #include <map>
 using namespace std;
 using json = nlohmann::json;
@@ -18,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CNNodeCount, CNNodeCount_);
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(CnClass, cnClass_);
+      DARABONBA_PTR_TO_JSON(CpuType, cpuType_);
       DARABONBA_PTR_TO_JSON(DBNodeClass, DBNodeClass_);
       DARABONBA_PTR_TO_JSON(DBNodeCount, DBNodeCount_);
       DARABONBA_PTR_TO_JSON(DNNodeCount, DNNodeCount_);
@@ -38,6 +40,9 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_TO_JSON(SecondaryZone, secondaryZone_);
       DARABONBA_PTR_TO_JSON(Series, series_);
+      DARABONBA_PTR_TO_JSON(ServerlessConfiguration, serverlessConfiguration_);
+      DARABONBA_PTR_TO_JSON(SpecCategory, specCategory_);
+      DARABONBA_PTR_TO_JSON(SpecificationComplete, specificationComplete_);
       DARABONBA_PTR_TO_JSON(StorageType, storageType_);
       DARABONBA_PTR_TO_JSON(TertiaryZone, tertiaryZone_);
       DARABONBA_PTR_TO_JSON(TopologyType, topologyType_);
@@ -51,6 +56,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CNNodeCount, CNNodeCount_);
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(CnClass, cnClass_);
+      DARABONBA_PTR_FROM_JSON(CpuType, cpuType_);
       DARABONBA_PTR_FROM_JSON(DBNodeClass, DBNodeClass_);
       DARABONBA_PTR_FROM_JSON(DBNodeCount, DBNodeCount_);
       DARABONBA_PTR_FROM_JSON(DNNodeCount, DNNodeCount_);
@@ -71,6 +77,9 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_FROM_JSON(SecondaryZone, secondaryZone_);
       DARABONBA_PTR_FROM_JSON(Series, series_);
+      DARABONBA_PTR_FROM_JSON(ServerlessConfiguration, serverlessConfiguration_);
+      DARABONBA_PTR_FROM_JSON(SpecCategory, specCategory_);
+      DARABONBA_PTR_FROM_JSON(SpecificationComplete, specificationComplete_);
       DARABONBA_PTR_FROM_JSON(StorageType, storageType_);
       DARABONBA_PTR_FROM_JSON(TertiaryZone, tertiaryZone_);
       DARABONBA_PTR_FROM_JSON(TopologyType, topologyType_);
@@ -90,13 +99,229 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    class ServerlessConfiguration : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const ServerlessConfiguration& obj) { 
+        DARABONBA_PTR_TO_JSON(DnBaselinePcu, dnBaselinePcu_);
+        DARABONBA_PTR_TO_JSON(DnMaxPcu, dnMaxPcu_);
+        DARABONBA_PTR_TO_JSON(RuleTemplateVersion, ruleTemplateVersion_);
+        DARABONBA_PTR_TO_JSON(Rules, rules_);
+        DARABONBA_PTR_TO_JSON(ServerlessMode, serverlessMode_);
+      };
+      friend void from_json(const Darabonba::Json& j, ServerlessConfiguration& obj) { 
+        DARABONBA_PTR_FROM_JSON(DnBaselinePcu, dnBaselinePcu_);
+        DARABONBA_PTR_FROM_JSON(DnMaxPcu, dnMaxPcu_);
+        DARABONBA_PTR_FROM_JSON(RuleTemplateVersion, ruleTemplateVersion_);
+        DARABONBA_PTR_FROM_JSON(Rules, rules_);
+        DARABONBA_PTR_FROM_JSON(ServerlessMode, serverlessMode_);
+      };
+      ServerlessConfiguration() = default ;
+      ServerlessConfiguration(const ServerlessConfiguration &) = default ;
+      ServerlessConfiguration(ServerlessConfiguration &&) = default ;
+      ServerlessConfiguration(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~ServerlessConfiguration() = default ;
+      ServerlessConfiguration& operator=(const ServerlessConfiguration &) = default ;
+      ServerlessConfiguration& operator=(ServerlessConfiguration &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class Rules : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const Rules& obj) { 
+          DARABONBA_PTR_TO_JSON(Category, category_);
+          DARABONBA_PTR_TO_JSON(MetricExpressions, metricExpressions_);
+          DARABONBA_PTR_TO_JSON(RuleNum, ruleNum_);
+          DARABONBA_PTR_TO_JSON(SilencePeriod, silencePeriod_);
+          DARABONBA_PTR_TO_JSON(Window, window_);
+        };
+        friend void from_json(const Darabonba::Json& j, Rules& obj) { 
+          DARABONBA_PTR_FROM_JSON(Category, category_);
+          DARABONBA_PTR_FROM_JSON(MetricExpressions, metricExpressions_);
+          DARABONBA_PTR_FROM_JSON(RuleNum, ruleNum_);
+          DARABONBA_PTR_FROM_JSON(SilencePeriod, silencePeriod_);
+          DARABONBA_PTR_FROM_JSON(Window, window_);
+        };
+        Rules() = default ;
+        Rules(const Rules &) = default ;
+        Rules(Rules &&) = default ;
+        Rules(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~Rules() = default ;
+        Rules& operator=(const Rules &) = default ;
+        Rules& operator=(Rules &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class MetricExpressions : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const MetricExpressions& obj) { 
+            DARABONBA_PTR_TO_JSON(Metric, metric_);
+            DARABONBA_PTR_TO_JSON(Operator, operator_);
+            DARABONBA_PTR_TO_JSON(Threshold, threshold_);
+          };
+          friend void from_json(const Darabonba::Json& j, MetricExpressions& obj) { 
+            DARABONBA_PTR_FROM_JSON(Metric, metric_);
+            DARABONBA_PTR_FROM_JSON(Operator, operator_);
+            DARABONBA_PTR_FROM_JSON(Threshold, threshold_);
+          };
+          MetricExpressions() = default ;
+          MetricExpressions(const MetricExpressions &) = default ;
+          MetricExpressions(MetricExpressions &&) = default ;
+          MetricExpressions(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~MetricExpressions() = default ;
+          MetricExpressions& operator=(const MetricExpressions &) = default ;
+          MetricExpressions& operator=(MetricExpressions &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->metric_ == nullptr
+        && this->operator_ == nullptr && this->threshold_ == nullptr; };
+          // metric Field Functions 
+          bool hasMetric() const { return this->metric_ != nullptr;};
+          void deleteMetric() { this->metric_ = nullptr;};
+          inline string getMetric() const { DARABONBA_PTR_GET_DEFAULT(metric_, "") };
+          inline MetricExpressions& setMetric(string metric) { DARABONBA_PTR_SET_VALUE(metric_, metric) };
+
+
+          // operator Field Functions 
+          bool hasOperator() const { return this->operator_ != nullptr;};
+          void deleteOperator() { this->operator_ = nullptr;};
+          inline string getOperator() const { DARABONBA_PTR_GET_DEFAULT(operator_, "") };
+          inline MetricExpressions& setOperator(string _operator) { DARABONBA_PTR_SET_VALUE(operator_, _operator) };
+
+
+          // threshold Field Functions 
+          bool hasThreshold() const { return this->threshold_ != nullptr;};
+          void deleteThreshold() { this->threshold_ = nullptr;};
+          inline double getThreshold() const { DARABONBA_PTR_GET_DEFAULT(threshold_, 0.0) };
+          inline MetricExpressions& setThreshold(double threshold) { DARABONBA_PTR_SET_VALUE(threshold_, threshold) };
+
+
+        protected:
+          // The name of the metric, such as cpu_usage.
+          shared_ptr<string> metric_ {};
+          // The comparison operator for the metric.
+          shared_ptr<string> operator_ {};
+          // The threshold that triggers the metric. The CPU utilization is expressed as a percentage.
+          shared_ptr<double> threshold_ {};
+        };
+
+        virtual bool empty() const override { return this->category_ == nullptr
+        && this->metricExpressions_ == nullptr && this->ruleNum_ == nullptr && this->silencePeriod_ == nullptr && this->window_ == nullptr; };
+        // category Field Functions 
+        bool hasCategory() const { return this->category_ != nullptr;};
+        void deleteCategory() { this->category_ = nullptr;};
+        inline string getCategory() const { DARABONBA_PTR_GET_DEFAULT(category_, "") };
+        inline Rules& setCategory(string category) { DARABONBA_PTR_SET_VALUE(category_, category) };
+
+
+        // metricExpressions Field Functions 
+        bool hasMetricExpressions() const { return this->metricExpressions_ != nullptr;};
+        void deleteMetricExpressions() { this->metricExpressions_ = nullptr;};
+        inline const vector<Rules::MetricExpressions> & getMetricExpressions() const { DARABONBA_PTR_GET_CONST(metricExpressions_, vector<Rules::MetricExpressions>) };
+        inline vector<Rules::MetricExpressions> getMetricExpressions() { DARABONBA_PTR_GET(metricExpressions_, vector<Rules::MetricExpressions>) };
+        inline Rules& setMetricExpressions(const vector<Rules::MetricExpressions> & metricExpressions) { DARABONBA_PTR_SET_VALUE(metricExpressions_, metricExpressions) };
+        inline Rules& setMetricExpressions(vector<Rules::MetricExpressions> && metricExpressions) { DARABONBA_PTR_SET_RVALUE(metricExpressions_, metricExpressions) };
+
+
+        // ruleNum Field Functions 
+        bool hasRuleNum() const { return this->ruleNum_ != nullptr;};
+        void deleteRuleNum() { this->ruleNum_ = nullptr;};
+        inline int32_t getRuleNum() const { DARABONBA_PTR_GET_DEFAULT(ruleNum_, 0) };
+        inline Rules& setRuleNum(int32_t ruleNum) { DARABONBA_PTR_SET_VALUE(ruleNum_, ruleNum) };
+
+
+        // silencePeriod Field Functions 
+        bool hasSilencePeriod() const { return this->silencePeriod_ != nullptr;};
+        void deleteSilencePeriod() { this->silencePeriod_ = nullptr;};
+        inline int32_t getSilencePeriod() const { DARABONBA_PTR_GET_DEFAULT(silencePeriod_, 0) };
+        inline Rules& setSilencePeriod(int32_t silencePeriod) { DARABONBA_PTR_SET_VALUE(silencePeriod_, silencePeriod) };
+
+
+        // window Field Functions 
+        bool hasWindow() const { return this->window_ != nullptr;};
+        void deleteWindow() { this->window_ = nullptr;};
+        inline int32_t getWindow() const { DARABONBA_PTR_GET_DEFAULT(window_, 0) };
+        inline Rules& setWindow(int32_t window) { DARABONBA_PTR_SET_VALUE(window_, window) };
+
+
+      protected:
+        // The category of the elastic scaling rule. Valid values:
+        // - enlarge: scale-out.
+        // - shrink: scale-in.
+        shared_ptr<string> category_ {};
+        // The list of metric expressions that trigger the rule.
+        shared_ptr<vector<Rules::MetricExpressions>> metricExpressions_ {};
+        // The rule number, which must be a positive integer.
+        shared_ptr<int32_t> ruleNum_ {};
+        // The silence period after the rule is triggered, in seconds.
+        shared_ptr<int32_t> silencePeriod_ {};
+        // The size of the calculation window for the rule.
+        shared_ptr<int32_t> window_ {};
+      };
+
+      virtual bool empty() const override { return this->dnBaselinePcu_ == nullptr
+        && this->dnMaxPcu_ == nullptr && this->ruleTemplateVersion_ == nullptr && this->rules_ == nullptr && this->serverlessMode_ == nullptr; };
+      // dnBaselinePcu Field Functions 
+      bool hasDnBaselinePcu() const { return this->dnBaselinePcu_ != nullptr;};
+      void deleteDnBaselinePcu() { this->dnBaselinePcu_ = nullptr;};
+      inline double getDnBaselinePcu() const { DARABONBA_PTR_GET_DEFAULT(dnBaselinePcu_, 0.0) };
+      inline ServerlessConfiguration& setDnBaselinePcu(double dnBaselinePcu) { DARABONBA_PTR_SET_VALUE(dnBaselinePcu_, dnBaselinePcu) };
+
+
+      // dnMaxPcu Field Functions 
+      bool hasDnMaxPcu() const { return this->dnMaxPcu_ != nullptr;};
+      void deleteDnMaxPcu() { this->dnMaxPcu_ = nullptr;};
+      inline double getDnMaxPcu() const { DARABONBA_PTR_GET_DEFAULT(dnMaxPcu_, 0.0) };
+      inline ServerlessConfiguration& setDnMaxPcu(double dnMaxPcu) { DARABONBA_PTR_SET_VALUE(dnMaxPcu_, dnMaxPcu) };
+
+
+      // ruleTemplateVersion Field Functions 
+      bool hasRuleTemplateVersion() const { return this->ruleTemplateVersion_ != nullptr;};
+      void deleteRuleTemplateVersion() { this->ruleTemplateVersion_ = nullptr;};
+      inline string getRuleTemplateVersion() const { DARABONBA_PTR_GET_DEFAULT(ruleTemplateVersion_, "") };
+      inline ServerlessConfiguration& setRuleTemplateVersion(string ruleTemplateVersion) { DARABONBA_PTR_SET_VALUE(ruleTemplateVersion_, ruleTemplateVersion) };
+
+
+      // rules Field Functions 
+      bool hasRules() const { return this->rules_ != nullptr;};
+      void deleteRules() { this->rules_ = nullptr;};
+      inline const vector<ServerlessConfiguration::Rules> & getRules() const { DARABONBA_PTR_GET_CONST(rules_, vector<ServerlessConfiguration::Rules>) };
+      inline vector<ServerlessConfiguration::Rules> getRules() { DARABONBA_PTR_GET(rules_, vector<ServerlessConfiguration::Rules>) };
+      inline ServerlessConfiguration& setRules(const vector<ServerlessConfiguration::Rules> & rules) { DARABONBA_PTR_SET_VALUE(rules_, rules) };
+      inline ServerlessConfiguration& setRules(vector<ServerlessConfiguration::Rules> && rules) { DARABONBA_PTR_SET_RVALUE(rules_, rules) };
+
+
+      // serverlessMode Field Functions 
+      bool hasServerlessMode() const { return this->serverlessMode_ != nullptr;};
+      void deleteServerlessMode() { this->serverlessMode_ = nullptr;};
+      inline string getServerlessMode() const { DARABONBA_PTR_GET_DEFAULT(serverlessMode_, "") };
+      inline ServerlessConfiguration& setServerlessMode(string serverlessMode) { DARABONBA_PTR_SET_VALUE(serverlessMode_, serverlessMode) };
+
+
+    protected:
+      // The baseline PCU for the data node (DN). Valid values: 0.5 to 32, in increments of 0.5. The value is strictly verified by the backend. The agile mode only supports DN elastic scaling, and scale-to-zero is not available.
+      shared_ptr<double> dnBaselinePcu_ {};
+      // The maximum PCU for the DN. Valid values: 0.5 to 32, in increments of 0.5. The value must be greater than DnBaselinePcu and is strictly verified by the backend.
+      shared_ptr<double> dnMaxPcu_ {};
+      // The version of the elastic scaling rule template. This parameter must be provided together with a non-empty Rules list.
+      shared_ptr<string> ruleTemplateVersion_ {};
+      // The list of elastic scaling rules. You must specify at least one valid rule.
+      shared_ptr<vector<ServerlessConfiguration::Rules>> rules_ {};
+      // The Serverless mode. Currently, only SENSITIVE for the Standard Edition agile mode is supported.
+      shared_ptr<string> serverlessMode_ {};
+    };
+
     virtual bool empty() const override { return this->autoRenew_ == nullptr
-        && this->CNNodeCount_ == nullptr && this->clientToken_ == nullptr && this->cnClass_ == nullptr && this->DBNodeClass_ == nullptr && this->DBNodeCount_ == nullptr
-        && this->DNNodeCount_ == nullptr && this->description_ == nullptr && this->dnClass_ == nullptr && this->dnStorageSpace_ == nullptr && this->engineVersion_ == nullptr
-        && this->extraParams_ == nullptr && this->isColumnarReadDBInstance_ == nullptr && this->isReadDBInstance_ == nullptr && this->networkType_ == nullptr && this->originMinorVersion_ == nullptr
-        && this->payType_ == nullptr && this->period_ == nullptr && this->primaryDBInstanceName_ == nullptr && this->primaryZone_ == nullptr && this->regionId_ == nullptr
-        && this->resourceGroupId_ == nullptr && this->secondaryZone_ == nullptr && this->series_ == nullptr && this->storageType_ == nullptr && this->tertiaryZone_ == nullptr
-        && this->topologyType_ == nullptr && this->usedTime_ == nullptr && this->VPCId_ == nullptr && this->vSwitchId_ == nullptr && this->zoneId_ == nullptr; };
+        && this->CNNodeCount_ == nullptr && this->clientToken_ == nullptr && this->cnClass_ == nullptr && this->cpuType_ == nullptr && this->DBNodeClass_ == nullptr
+        && this->DBNodeCount_ == nullptr && this->DNNodeCount_ == nullptr && this->description_ == nullptr && this->dnClass_ == nullptr && this->dnStorageSpace_ == nullptr
+        && this->engineVersion_ == nullptr && this->extraParams_ == nullptr && this->isColumnarReadDBInstance_ == nullptr && this->isReadDBInstance_ == nullptr && this->networkType_ == nullptr
+        && this->originMinorVersion_ == nullptr && this->payType_ == nullptr && this->period_ == nullptr && this->primaryDBInstanceName_ == nullptr && this->primaryZone_ == nullptr
+        && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->secondaryZone_ == nullptr && this->series_ == nullptr && this->serverlessConfiguration_ == nullptr
+        && this->specCategory_ == nullptr && this->specificationComplete_ == nullptr && this->storageType_ == nullptr && this->tertiaryZone_ == nullptr && this->topologyType_ == nullptr
+        && this->usedTime_ == nullptr && this->VPCId_ == nullptr && this->vSwitchId_ == nullptr && this->zoneId_ == nullptr; };
     // autoRenew Field Functions 
     bool hasAutoRenew() const { return this->autoRenew_ != nullptr;};
     void deleteAutoRenew() { this->autoRenew_ = nullptr;};
@@ -123,6 +348,13 @@ namespace Models
     void deleteCnClass() { this->cnClass_ = nullptr;};
     inline string getCnClass() const { DARABONBA_PTR_GET_DEFAULT(cnClass_, "") };
     inline CreateDBInstanceRequest& setCnClass(string cnClass) { DARABONBA_PTR_SET_VALUE(cnClass_, cnClass) };
+
+
+    // cpuType Field Functions 
+    bool hasCpuType() const { return this->cpuType_ != nullptr;};
+    void deleteCpuType() { this->cpuType_ = nullptr;};
+    inline string getCpuType() const { DARABONBA_PTR_GET_DEFAULT(cpuType_, "") };
+    inline CreateDBInstanceRequest& setCpuType(string cpuType) { DARABONBA_PTR_SET_VALUE(cpuType_, cpuType) };
 
 
     // DBNodeClass Field Functions 
@@ -267,6 +499,29 @@ namespace Models
     inline CreateDBInstanceRequest& setSeries(string series) { DARABONBA_PTR_SET_VALUE(series_, series) };
 
 
+    // serverlessConfiguration Field Functions 
+    bool hasServerlessConfiguration() const { return this->serverlessConfiguration_ != nullptr;};
+    void deleteServerlessConfiguration() { this->serverlessConfiguration_ = nullptr;};
+    inline const CreateDBInstanceRequest::ServerlessConfiguration & getServerlessConfiguration() const { DARABONBA_PTR_GET_CONST(serverlessConfiguration_, CreateDBInstanceRequest::ServerlessConfiguration) };
+    inline CreateDBInstanceRequest::ServerlessConfiguration getServerlessConfiguration() { DARABONBA_PTR_GET(serverlessConfiguration_, CreateDBInstanceRequest::ServerlessConfiguration) };
+    inline CreateDBInstanceRequest& setServerlessConfiguration(const CreateDBInstanceRequest::ServerlessConfiguration & serverlessConfiguration) { DARABONBA_PTR_SET_VALUE(serverlessConfiguration_, serverlessConfiguration) };
+    inline CreateDBInstanceRequest& setServerlessConfiguration(CreateDBInstanceRequest::ServerlessConfiguration && serverlessConfiguration) { DARABONBA_PTR_SET_RVALUE(serverlessConfiguration_, serverlessConfiguration) };
+
+
+    // specCategory Field Functions 
+    bool hasSpecCategory() const { return this->specCategory_ != nullptr;};
+    void deleteSpecCategory() { this->specCategory_ = nullptr;};
+    inline string getSpecCategory() const { DARABONBA_PTR_GET_DEFAULT(specCategory_, "") };
+    inline CreateDBInstanceRequest& setSpecCategory(string specCategory) { DARABONBA_PTR_SET_VALUE(specCategory_, specCategory) };
+
+
+    // specificationComplete Field Functions 
+    bool hasSpecificationComplete() const { return this->specificationComplete_ != nullptr;};
+    void deleteSpecificationComplete() { this->specificationComplete_ = nullptr;};
+    inline bool getSpecificationComplete() const { DARABONBA_PTR_GET_DEFAULT(specificationComplete_, false) };
+    inline CreateDBInstanceRequest& setSpecificationComplete(bool specificationComplete) { DARABONBA_PTR_SET_VALUE(specificationComplete_, specificationComplete) };
+
+
     // storageType Field Functions 
     bool hasStorageType() const { return this->storageType_ != nullptr;};
     void deleteStorageType() { this->storageType_ = nullptr;};
@@ -318,181 +573,188 @@ namespace Models
 
   protected:
     // Specifies whether to enable auto-renewal. Default value: true. Valid values:
-    // - **true**: yes
-    // - **false**: no
+    // - **true**: Enables auto-renewal.
+    // - **false**: Disables auto-renewal.
     shared_ptr<bool> autoRenew_ {};
     // The number of compute nodes.
     shared_ptr<int32_t> CNNodeCount_ {};
-    // The client token that is used to ensure the idempotence of the request. You can generate a unique value for each request.
+    // The client token that is used to ensure the idempotence of the request. You can specify a unique value for each request.
     shared_ptr<string> clientToken_ {};
-    // The compute node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.
+    // The compute node class. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.
     // 
-    // Local disk specifications for Enterprise Edition:
-    // - **polarx.x4.medium.2e**: 2 cores, 8 GB (general-purpose)
-    // - **polarx.x4.large.2e**: 4 cores, 16 GB (general-purpose)
-    // - **polarx.x4.xlarge.2e**: 8 cores, 32 GB (general-purpose)
-    // - **polarx.x4.2xlarge.2e**: 16 cores, 64 GB (general-purpose)
-    // - **polarx.x8.large.2e**: 4 cores, 32 GB (dedicated)
-    // - **polarx.x2.large.2x**: 8 cores, 16 GB (dedicated)
-    // - **polarx.x4.xlarge.2x**: 8 cores, 32 GB (dedicated)
-    // - **polarx.x8.xlarge.2e**: 8 cores, 64 GB (dedicated)
-    // - **polarx.x8.2xlarge.2e**: 16 cores, 128 GB (dedicated)
-    // - **polarx.x4.4xlarge.2e**: 32 cores, 128 GB (dedicated)
-    // - **polarx.x8.4xlarge.2e**: 32 cores, 256 GB (dedicated)
-    // - **polarx.st.8xlarge.2e**: 60 cores, 470 GB (dedicated)
-    // - **polarx.st.12xlarge.2e**: 90 cores, 720 GB (dedicated)
+    // Enterprise Edition local node specifications:
     // 
-    // Cloud disk specifications for Enterprise Edition:
-    // - **polarx.x4.medium.c2e**: 2 cores, 8 GB (general-purpose)
-    // - **polarx.x4.large.c2e**: 4 cores, 16 GB (general-purpose)
-    // - **polarx.x4.xlarge.c2e**: 8 cores, 32 GB (general-purpose)
-    // - **polarx.x4.2xlarge.c2e**: 16 cores, 64 GB (general-purpose)
-    // - **polarx.x8.large.c2e**: 4 cores, 32 GB (dedicated)
-    // - **polarx.x2.large.c2x**: 8 cores, 16 GB (dedicated)
-    // - **polarx.x4.xlarge.c2x**: 8 cores, 32 GB (dedicated)
-    // - **polarx.x8.xlarge.c2e**: 8 cores, 64 GB (dedicated)
-    // - **polarx.x8.2xlarge.c2e**: 16 cores, 128 GB (dedicated)
-    // - **polarx.x4.4xlarge.c2e**: 32 cores, 128 GB (dedicated)
-    // - **polarx.x8.4xlarge.c2e**: 32 cores, 256 GB (dedicated)
-    // - **polarx.st.8xlarge.c2e**: 60 cores, 470 GB (dedicated)
-    // - **polarx.st.12xlarge.c2e**: 90 cores, 720 GB (dedicated)
+    // - **polarx.x4.medium.2e**: 2 vCPUs, 8 GB (general-purpose)
+    // - **polarx.x4.large.2e**: 4 vCPUs, 16 GB (general-purpose)
+    // - **polarx.x4.xlarge.2e**: 8 vCPUs, 32 GB (general-purpose)
+    // - **polarx.x4.2xlarge.2e**: 16 vCPUs, 64 GB (general-purpose)
+    // - **polarx.x8.large.2e**: 4 vCPUs, 32 GB (dedicated)
+    // - **polarx.x2.large.2x**: 8 vCPUs, 16 GB (dedicated)
+    // - **polarx.x4.xlarge.2x**: 8 vCPUs, 32 GB (dedicated)
+    // - **polarx.x8.xlarge.2e**: 8 vCPUs, 64 GB (dedicated)
+    // - **polarx.x8.2xlarge.2e**: 16 vCPUs, 128 GB (dedicated)
+    // - **polarx.x4.4xlarge.2e**: 32 vCPUs, 128 GB (dedicated)
+    // - **polarx.x8.4xlarge.2e**: 32 vCPUs, 256 GB (dedicated)
+    // - **polarx.st.8xlarge.2e**: 60 vCPUs, 470 GB (dedicated)
+    // - **polarx.st.12xlarge.2e**: 90 vCPUs, 720 GB (dedicated)
+    // 
+    // 
+    // Enterprise Edition cloud node specifications:
+    // - **polarx.x4.medium.c2e**: 2 vCPUs, 8 GB (general-purpose)
+    // - **polarx.x4.large.c2e**: 4 vCPUs, 16 GB (general-purpose)
+    // - **polarx.x4.xlarge.c2e**: 8 vCPUs, 32 GB (general-purpose)
+    // - **polarx.x4.2xlarge.c2e**: 16 vCPUs, 64 GB (general-purpose)
+    // - **polarx.x8.large.c2e**: 4 vCPUs, 32 GB (dedicated)
+    // - **polarx.x2.large.c2x**: 8 vCPUs, 16 GB (dedicated)
+    // - **polarx.x4.xlarge.c2x**: 8 vCPUs, 32 GB (dedicated)
+    // - **polarx.x8.xlarge.c2e**: 8 vCPUs, 64 GB (dedicated)
+    // - **polarx.x8.2xlarge.c2e**: 16 vCPUs, 128 GB (dedicated)
+    // - **polarx.x4.4xlarge.c2e**: 32 vCPUs, 128 GB (dedicated)
+    // - **polarx.x8.4xlarge.c2e**: 32 vCPUs, 256 GB (dedicated)
+    // - **polarx.st.8xlarge.c2e**: 60 vCPUs, 470 GB (dedicated)
+    // - **polarx.st.12xlarge.c2e**: 90 vCPUs, 720 GB (dedicated)
     shared_ptr<string> cnClass_ {};
-    // The node specifications. This parameter is required when you create a Standard Edition instance and is not required for an Enterprise Edition instance.
+    // The CPU architecture type.
+    shared_ptr<string> cpuType_ {};
+    // The node class for the Standard Edition. This parameter is required when you create a Standard Edition instance and is not required for an Enterprise Edition instance.
     // 
-    // Local disk specifications for Standard Edition:
-    // - **mysql.n8.small.25**: 1 core, 8 GB (general-purpose)
-    // - **mysql.n2.medium.25**: 2 cores, 4 GB (general-purpose)
-    // - **mysql.n4.medium.25**: 2 cores, 8 GB (general-purpose)
-    // - **mysql.n8.medium.25**: 2 cores, 16 GB (general-purpose)
-    // - **mysql.n2.large.25**: 4 cores, 8 GB (general-purpose)
-    // - **mysql.n4.large.25**: 4 cores, 16 GB (general-purpose)
-    // - **mysql.n8.large.25**: 4 cores, 32 GB (general-purpose)
-    // - **mysql.n2.xlarge.25**: 8 cores, 16 GB (general-purpose)
-    // - **mysql.n4.xlarge.25**: 8 cores, 32 GB (general-purpose)
-    // - **mysql.n8.xlarge.25**: 8 cores, 64 GB (general-purpose)
-    // - **mysql.n2.2xlarge.25**: 16 cores, 32 GB (general-purpose)
-    // - **mysql.n4.2xlarge.25**: 16 cores, 64 GB (general-purpose)
-    // - **mysql.n8.2xlarge.25**: 16 cores, 128 GB (general-purpose)
-    // - **mysql.x2.medium.25**: 2 cores, 4 GB (dedicated)
-    // - **mysql.x4.medium.25**: 2 cores, 8 GB (dedicated)
-    // - **mysql.x8.medium.25**: 2 cores, 16 GB (dedicated)
-    // - **mysql.x2.large.25**: 4 cores, 8 GB (dedicated)
-    // - **mysql.x4.large.25**: 4 cores, 16 GB (dedicated)
-    // - **mysql.x8.large.25**: 4 cores, 32 GB (dedicated)
-    // - **mysql.x2.xlarge.25**: 8 cores, 16 GB (dedicated)
-    // - **mysql.x4.xlarge.25**: 8 cores, 32 GB (dedicated)
-    // - **mysql.x8.xlarge.25**: 8 cores, 64 GB (dedicated)
-    // - **mysql.x2.2xlarge.25**: 16 cores, 32 GB (dedicated)
-    // - **mysql.x4.2xlarge.25**: 16 cores, 64 GB (dedicated)
-    // - **mysql.x8.2xlarge.25**: 16 cores, 128 GB (dedicated)
-    // - **mysql.x4.4xlarge.25**: 32 cores, 128 GB (dedicated)
-    // - **mysql.x8.4xlarge.25**: 32 cores, 256 GB (dedicated)
-    // - **mysql.x4.8xlarge.25**: 64 cores, 256 GB (dedicated)
-    // - **mysql.x8.8xlarge.25**: 64 cores, 512 GB (dedicated)
-    // - **mysql.st.12xlarge.25**: 90 cores, 720 GB (dedicated)
+    // Standard Edition local disk specifications:
+    // - **mysql.n8.small.25**: 1 vCPU, 8 GB (general-purpose)
+    // - **mysql.n2.medium.25**: 2 vCPUs, 4 GB (general-purpose)
+    // - **mysql.n4.medium.25**: 2 vCPUs, 8 GB (general-purpose)
+    // - **mysql.n8.medium.25**: 2 vCPUs, 16 GB (general-purpose)
+    // - **mysql.n2.large.25**: 4 vCPUs, 8 GB (general-purpose)
+    // - **mysql.n4.large.25**: 4 vCPUs, 16 GB (general-purpose)
+    // - **mysql.n8.large.25**: 4 vCPUs, 32 GB (general-purpose)
+    // - **mysql.n2.xlarge.25**: 8 vCPUs, 16 GB (general-purpose)
+    // - **mysql.n4.xlarge.25**: 8 vCPUs, 32 GB (general-purpose)
+    // - **mysql.n8.xlarge.25**: 8 vCPUs, 64 GB (general-purpose)
+    // - **mysql.n2.2xlarge.25**: 16 vCPUs, 32 GB (general-purpose)
+    // - **mysql.n4.2xlarge.25**: 16 vCPUs, 64 GB (general-purpose)
+    // - **mysql.n8.2xlarge.25**: 16 vCPUs, 128 GB (general-purpose)
+    // - **mysql.x2.medium.25**: 2 vCPUs, 4 GB (dedicated)
+    // - **mysql.x4.medium.25**: 2 vCPUs, 8 GB (dedicated)
+    // - **mysql.x8.medium.25**: 2 vCPUs, 16 GB (dedicated)
+    // - **mysql.x2.large.25**: 4 vCPUs, 8 GB (dedicated)
+    // - **mysql.x4.large.25**: 4 vCPUs, 16 GB (dedicated)
+    // - **mysql.x8.large.25**: 4 vCPUs, 32 GB (dedicated)
+    // - **mysql.x2.xlarge.25**: 8 vCPUs, 16 GB (dedicated)
+    // - **mysql.x4.xlarge.25**: 8 vCPUs, 32 GB (dedicated)
+    // - **mysql.x8.xlarge.25**: 8 vCPUs, 64 GB (dedicated)
+    // - **mysql.x2.2xlarge.25**: 16 vCPUs, 32 GB (dedicated)
+    // - **mysql.x4.2xlarge.25**: 16 vCPUs, 64 GB (dedicated)
+    // - **mysql.x8.2xlarge.25**: 16 vCPUs, 128 GB (dedicated)
+    // - **mysql.x4.4xlarge.25**: 32 vCPUs, 128 GB (dedicated)
+    // - **mysql.x8.4xlarge.25**: 32 vCPUs, 256 GB (dedicated)
+    // - **mysql.x4.8xlarge.25**: 64 vCPUs, 256 GB (dedicated)
+    // - **mysql.x8.8xlarge.25**: 64 vCPUs, 512 GB (dedicated)
+    // - **mysql.st.12xlarge.25**: 90 vCPUs, 720 GB (dedicated)
     // 
-    // Cloud disk specifications for Standard Edition:
-    // - **polarx.mysql.n2.medium.c25**: 2 cores, 4 GB (general-purpose)
-    // - **polarx.mysql.n4.medium.c25**: 2 cores, 8 GB (general-purpose)
-    // - **polarx.mysql.n8.medium.c25**: 2 cores, 16 GB (general-purpose)
-    // - **polarx.mysql.n2.large.c25**: 4 cores, 8 GB (general-purpose)
-    // - **polarx.mysql.n4.large.c25**: 4 cores, 16 GB (general-purpose)
-    // - **polarx.mysql.n8.large.c25**: 4 cores, 32 GB (general-purpose)
-    // - **polarx.mysql.n2.xlarge.c25**: 8 cores, 16 GB (general-purpose)
-    // - **polarx.mysql.n4.xlarge.c25**: 8 cores, 32 GB (general-purpose)
-    // - **polarx.mysql.n8.xlarge.c25**: 8 cores, 64 GB (general-purpose)
-    // - **polarx.mysql.x2.medium.c25**: 2 cores, 4 GB (dedicated)
-    // - **polarx.mysql.x4.medium.c25**: 2 cores, 8 GB (dedicated)
-    // - **polarx.mysql.x8.medium.c25**: 2 cores, 16 GB (dedicated)
-    // - **polarx.mysql.x2.large.c25**: 4 cores, 8 GB (dedicated)
-    // - **polarx.mysql.x4.large.c25**: 4 cores, 16 GB (dedicated)
-    // - **polarx.mysql.x8.large.c25**: 4 cores, 32 GB (dedicated)
-    // - **polarx.mysql.x2.xlarge.c25**: 8 cores, 16 GB (dedicated)
-    // - **polarx.mysql.x4.xlarge.c25**: 8 cores, 32 GB (dedicated)
-    // - **polarx.mysql.x8.xlarge.c25**: 8 cores, 64 GB (dedicated)
-    // - **polarx.mysql.x2.2xlarge.c25**: 16 cores, 32 GB (dedicated)
-    // - **polarx.mysql.x4.2xlarge.c25**: 16 cores, 64 GB (dedicated)
-    // - **polarx.mysql.x8.2xlarge.c25**: 16 cores, 128 GB (dedicated)
-    // - **polarx.mysql.x2.4xlarge.c25**: 32 cores, 64 GB (dedicated)
-    // - **polarx.mysql.x4.4xlarge.c25**: 32 cores, 128 GB (dedicated)
-    // - **polarx.mysql.x8.4xlarge.c25**: 32 cores, 256 GB (dedicated)
-    // - **polarx.mysql.x2.8xlarge.c25**: 64 cores, 128 GB (dedicated)
-    // - **polarx.mysql.x4.8xlarge.c25**: 64 cores, 256 GB (dedicated)
-    // - **polarx.mysql.x8.8xlarge.c25**: 64 cores, 512 GB (dedicated)
+    // Standard Edition cloud disk specifications:
+    // - **polarx.mysql.n2.medium.c25**: 2 vCPUs, 4 GB (general-purpose)
+    // - **polarx.mysql.n4.medium.c25**: 2 vCPUs, 8 GB (general-purpose)
+    // - **polarx.mysql.n8.medium.c25**: 2 vCPUs, 16 GB (general-purpose)
+    // - **polarx.mysql.n2.large.c25**: 4 vCPUs, 8 GB (general-purpose)
+    // - **polarx.mysql.n4.large.c25**: 4 vCPUs, 16 GB (general-purpose)
+    // - **polarx.mysql.n8.large.c25**: 4 vCPUs, 32 GB (general-purpose)
+    // - **polarx.mysql.n2.xlarge.c25**: 8 vCPUs, 16 GB (general-purpose)
+    // - **polarx.mysql.n4.xlarge.c25**: 8 vCPUs, 32 GB (general-purpose)
+    // - **polarx.mysql.n8.xlarge.c25**: 8 vCPUs, 64 GB (general-purpose)
+    // - **polarx.mysql.x2.medium.c25**: 2 vCPUs, 4 GB (dedicated)
+    // - **polarx.mysql.x4.medium.c25**: 2 vCPUs, 8 GB (dedicated)
+    // - **polarx.mysql.x8.medium.c25**: 2 vCPUs, 16 GB (dedicated)
+    // - **polarx.mysql.x2.large.c25**: 4 vCPUs, 8 GB (dedicated)
+    // - **polarx.mysql.x4.large.c25**: 4 vCPUs, 16 GB (dedicated)
+    // - **polarx.mysql.x8.large.c25**: 4 vCPUs, 32 GB (dedicated)
+    // - **polarx.mysql.x2.xlarge.c25**: 8 vCPUs, 16 GB (dedicated)
+    // - **polarx.mysql.x4.xlarge.c25**: 8 vCPUs, 32 GB (dedicated)
+    // - **polarx.mysql.x8.xlarge.c25**: 8 vCPUs, 64 GB (dedicated)
+    // - **polarx.mysql.x2.2xlarge.c25**: 16 vCPUs, 32 GB (dedicated)
+    // - **polarx.mysql.x4.2xlarge.c25**: 16 vCPUs, 64 GB (dedicated)
+    // - **polarx.mysql.x8.2xlarge.c25**: 16 vCPUs, 128 GB (dedicated)
+    // - **polarx.mysql.x2.4xlarge.c25**: 32 vCPUs, 64 GB (dedicated)
+    // - **polarx.mysql.x4.4xlarge.c25**: 32 vCPUs, 128 GB (dedicated)
+    // - **polarx.mysql.x8.4xlarge.c25**: 32 vCPUs, 256 GB (dedicated)
+    // - **polarx.mysql.x2.8xlarge.c25**: 64 vCPUs, 128 GB (dedicated)
+    // - **polarx.mysql.x4.8xlarge.c25**: 64 vCPUs, 256 GB (dedicated)
+    // - **polarx.mysql.x8.8xlarge.c25**: 64 vCPUs, 512 GB (dedicated)
     shared_ptr<string> DBNodeClass_ {};
     // The number of nodes in the instance. Valid values:
-    // - Standard Edition: 1
-    // - Enterprise Edition: >=2
+    // - Standard Edition: 1.
+    // - Enterprise Edition: A value greater than or equal to 2.
     shared_ptr<int32_t> DBNodeCount_ {};
     // The number of storage nodes.
     shared_ptr<int32_t> DNNodeCount_ {};
     // The description of the database.
     shared_ptr<string> description_ {};
-    // The storage node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.
+    // The storage node class. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.
     // 
-    // Local disk specifications for Enterprise Edition:
-    // - **mysql.n2.medium.25**: 2 cores, 4 GB (general-purpose)
-    // - **mysql.n4.medium.25**: 2 cores, 8 GB (general-purpose)
-    // - **mysql.n2.large.25**: 4 cores, 8 GB (general-purpose)
-    // - **mysql.n4.large.25**: 4 cores, 16 GB (general-purpose)
-    // - **mysql.n4.xlarge.25**: 8 cores, 32 GB (general-purpose)
-    // - **mysql.n4.2xlarge.25**: 16 cores, 64 GB (general-purpose)
-    // - **mysql.x4.large.25**: 4 cores, 16 GB (dedicated)
-    // - **mysql.x8.large.25**: 4 cores, 32 GB (dedicated)
-    // - **mysql.x2.xlarge.25**: 8 cores, 16 GB (dedicated)
-    // - **mysql.x8.xlarge.25**: 8 cores, 64 GB (dedicated)
-    // - **mysql.x8.2xlarge.25**: 16 cores, 128 GB (dedicated)
-    // - **mysql.x4.4xlarge.25**: 32 cores, 128 GB (dedicated)
-    // - **mysql.x8.4xlarge.25**: 32 cores, 256 GB (dedicated)
-    // - **mysql.st.8xlarge.25**: 60 cores, 470 GB (dedicated)
-    // - **mysql.st.12xlarge.25**: 90 cores, 720 GB (dedicated)
-    // - **mysql.x8.45xlarge.25**: 180 cores, 1440 GB (dedicated)
-    // - **mysql.x8.60xlarge.25**: 240 cores, 1920 GB (dedicated)
+    // Enterprise Edition local node specifications:
     // 
-    // Cloud disk specifications for Enterprise Edition:
-    // - **polarx.mysql.n2.medium.c25**: 2 cores, 4 GB (general-purpose)
-    // - **polarx.mysql.n4.medium.c25**: 2 cores, 8 GB (general-purpose)
-    // - **polarx.mysql.n2.large.c25**: 4 cores, 8 GB (general-purpose)
-    // - **polarx.mysql.n4.large.c25**: 4 cores, 16 GB (general-purpose)
-    // - **polarx.mysql.n4.xlarge.c25**: 8 cores, 32 GB (general-purpose)
-    // - **polarx.mysql.n4.2xlarge.c25**: 16 cores, 64 GB (general-purpose)
-    // - **polarx.mysql.x4.large.c25**: 4 cores, 16 GB (dedicated)
-    // - **polarx.mysql.x8.large.c25**: 4 cores, 32 GB (dedicated)
-    // - **polarx.mysql.x2.xlarge.c25**: 8 cores, 16 GB (dedicated)
-    // - **polarx.mysql.x8.xlarge.c25**: 8 cores, 64 GB (dedicated)
-    // - **polarx.mysql.x8.2xlarge.c25**: 16 cores, 128 GB (dedicated)
-    // - **polarx.mysql.x4.4xlarge.c25**: 32 cores, 128 GB (dedicated)
-    // - **polarx.mysql.x8.4xlarge.c25**: 32 cores, 256 GB (dedicated)
-    // - **polarx.mysql.st.8xlarge.c25**: 60 cores, 470 GB (dedicated)
-    // - **polarx.mysql.st.12xlarge.c25**: 90 cores, 720 GB (dedicated)
-    // - **polarx.mysql.x8.45xlarge.c25**: 180 cores, 1440 GB (dedicated)
-    // - **polarx.mysql.x8.60xlarge.c25**: 240 cores, 1920 GB (dedicated)
+    // - **mysql.n2.medium.25**: 2 vCPUs, 4 GB (general-purpose)
+    // - **mysql.n4.medium.25**: 2 vCPUs, 8 GB (general-purpose)
+    // - **mysql.n2.large.25**: 4 vCPUs, 8 GB (general-purpose)
+    // - **mysql.n4.large.25**: 4 vCPUs, 16 GB (general-purpose)
+    // - **mysql.n4.xlarge.25**: 8 vCPUs, 32 GB (general-purpose)
+    // - **mysql.n4.2xlarge.25**: 16 vCPUs, 64 GB (general-purpose)
+    // - **mysql.x4.large.25**: 4 vCPUs, 16 GB (dedicated)
+    // - **mysql.x8.large.25**: 4 vCPUs, 32 GB (dedicated)
+    // - **mysql.x2.xlarge.25**: 8 vCPUs, 16 GB (dedicated)
+    // - **mysql.x8.xlarge.25**: 8 vCPUs, 64 GB (dedicated)
+    // - **mysql.x8.2xlarge.25**: 16 vCPUs, 128 GB (dedicated)
+    // - **mysql.x4.4xlarge.25**: 32 vCPUs, 128 GB (dedicated)
+    // - **mysql.x8.4xlarge.25**: 32 vCPUs, 256 GB (dedicated)
+    // - **mysql.st.8xlarge.25**: 60 vCPUs, 470 GB (dedicated)
+    // - **mysql.st.12xlarge.25**: 90 vCPUs, 720 GB (dedicated)
+    // - **mysql.x8.45xlarge.25**: 180 vCPUs, 1440 GB (dedicated)
+    // - **mysql.x8.60xlarge.25**: 240 vCPUs, 1920 GB (dedicated)
+    // 
+    // 
+    // Enterprise Edition cloud node specifications:
+    // 
+    // - **polarx.mysql.n2.medium.c25**: 2 vCPUs, 4 GB (general-purpose)
+    // - **polarx.mysql.n4.medium.c25**: 2 vCPUs, 8 GB (general-purpose)
+    // - **polarx.mysql.n2.large.c25**: 4 vCPUs, 8 GB (general-purpose)
+    // - **polarx.mysql.n4.large.c25**: 4 vCPUs, 16 GB (general-purpose)
+    // - **polarx.mysql.n4.xlarge.c25**: 8 vCPUs, 32 GB (general-purpose)
+    // - **polarx.mysql.n4.2xlarge.c25**: 16 vCPUs, 64 GB (general-purpose)
+    // - **polarx.mysql.x4.large.c25**: 4 vCPUs, 16 GB (dedicated)
+    // - **polarx.mysql.x8.large.c25**: 4 vCPUs, 32 GB (dedicated)
+    // - **polarx.mysql.x2.xlarge.c25**: 8 vCPUs, 16 GB (dedicated)
+    // - **polarx.mysql.x8.xlarge.c25**: 8 vCPUs, 64 GB (dedicated)
+    // - **polarx.mysql.x8.2xlarge.c25**: 16 vCPUs, 128 GB (dedicated)
+    // - **polarx.mysql.x4.4xlarge.c25**: 32 vCPUs, 128 GB (dedicated)
+    // - **polarx.mysql.x8.4xlarge.c25**: 32 vCPUs, 256 GB (dedicated)
+    // - **polarx.mysql.st.8xlarge.c25**: 60 vCPUs, 470 GB (dedicated)
+    // - **polarx.mysql.st.12xlarge.c25**: 90 vCPUs, 720 GB (dedicated)
+    // - **polarx.mysql.x8.45xlarge.c25**: 180 vCPUs, 1440 GB (dedicated)
+    // - **polarx.mysql.x8.60xlarge.c25**: 240 vCPUs, 1920 GB (dedicated)
     shared_ptr<string> dnClass_ {};
-    // The disk space of the storage node.
+    // The disk space size of the storage node.
     shared_ptr<string> dnStorageSpace_ {};
     // The MySQL DPI engine version. Valid values: 5.7 and 8.0.
     // 
     // This parameter is required.
     shared_ptr<string> engineVersion_ {};
-    // The additional parameters.
+    // The extra parameters.
     shared_ptr<map<string, string>> extraParams_ {};
-    // Specifies whether the instance to be created is a column store read-only instance.
+    // Specifies whether the created instance is a column store read-only instance.
     shared_ptr<bool> isColumnarReadDBInstance_ {};
     // Specifies whether the instance is a read-only instance. Valid values:
-    // - **true**: yes
-    // - **false**: no
+    // - **true**: The instance is a read-only instance.
+    // - **false**: The instance is not a read-only instance.
     shared_ptr<bool> isReadDBInstance_ {};
     // The network type. Only VPC is supported.
     shared_ptr<string> networkType_ {};
     // The minor version number. This parameter is generally not required.
     shared_ptr<string> originMinorVersion_ {};
     // The billing method of the instance. Valid values:
-    // - **PREPAY**: subscription
-    // - **POSTPAY**: pay-as-you-go
+    // - **PREPAY**: Subscription.
+    // - **POSTPAY**: Pay-as-you-go.
     // 
     // This parameter is required.
     shared_ptr<string> payType_ {};
-    // The billing cycle. Valid values for subscription: Year and Month. Default value for pay-as-you-go: Hour.
+    // The billing cycle. For subscription instances, valid values are Year and Month. For pay-as-you-go instances, the default value is Hour.
     shared_ptr<string> period_ {};
     // The name of the primary instance. This parameter is required if the instance is a read-only instance.
     shared_ptr<string> primaryDBInstanceName_ {};
@@ -502,19 +764,25 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The resource group ID. This parameter can be left empty. Resource groups are not supported.
+    // The resource group ID. This parameter can be left empty and is currently not supported.
     shared_ptr<string> resourceGroupId_ {};
     // The secondary zone.
     shared_ptr<string> secondaryZone_ {};
-    // The instance edition. Valid values:
-    // - enterprise: Enterprise Edition
-    // - standard: Standard Edition
+    // The edition of the instance. Valid values:
+    // - enterprise: Enterprise Edition.
+    // - standard: Standard Edition.
     shared_ptr<string> series_ {};
+    // The Serverless configuration. This parameter is required when PayType is set to Serverless. Only the Standard Edition with agile DN Serverless is supported. The CN PCU field is not supported. The classCode uses 1 PCU as the resource unit. DnBaselinePcu is configured independently, and the initial resources are calculated by multiplying the unit resources by DnBaselinePcu. The valid range for users is 0.5 to 32 PCUs. The scale-to-zero feature is not available.
+    shared_ptr<CreateDBInstanceRequest::ServerlessConfiguration> serverlessConfiguration_ {};
+    // The specification category. Valid values: general, exclusive, col_general, and col_exclusive. This parameter is required when SpecificationComplete is set to true.
+    shared_ptr<string> specCategory_ {};
+    // Specifies whether to enable the complete specification selection mode. If this parameter is set to true, the backend uses the SpecCategory and all specification parameters provided by the caller, and no longer performs server-side specification inference.
+    shared_ptr<bool> specificationComplete_ {};
     // The storage type. Valid values:
-    // - custom_local_ssd: local disk
-    // - cloud_auto: cloud disk
+    // - custom_local_ssd: Local disk.
+    // - cloud_auto: Cloud disk.
     shared_ptr<string> storageType_ {};
-    // The third active zone in a Three-zone deployment.
+    // The tertiary active zone in a Three-zone deployment.
     shared_ptr<string> tertiaryZone_ {};
     // The topology type. Valid values:
     // - **3azones**: Three-zone deployment (three active zones).
@@ -522,7 +790,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> topologyType_ {};
-    // The subscription duration. This parameter is valid when the billing method is subscription.
+    // The subscription duration when the billing method is subscription. You can specify a duration in months or years.
     // 
     // > If Period is set to Year, valid values are 1, 2, and 3.
     shared_ptr<int32_t> usedTime_ {};

@@ -57,9 +57,9 @@ namespace Models
 
 
   protected:
-    // The instance name.
+    // The name of the instance.
     shared_ptr<string> DBInstanceName_ {};
-    // The validation report.
+    // The check report.
     shared_ptr<bool> queryReport_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};

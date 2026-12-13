@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CNNodeCount, CNNodeCount_);
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(CnClass, cnClass_);
+      DARABONBA_PTR_TO_JSON(CpuType, cpuType_);
       DARABONBA_PTR_TO_JSON(DBNodeClass, DBNodeClass_);
       DARABONBA_PTR_TO_JSON(DBNodeCount, DBNodeCount_);
       DARABONBA_PTR_TO_JSON(DNNodeCount, DNNodeCount_);
@@ -37,6 +38,9 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_TO_JSON(SecondaryZone, secondaryZone_);
       DARABONBA_PTR_TO_JSON(Series, series_);
+      DARABONBA_PTR_TO_JSON(ServerlessConfiguration, serverlessConfigurationShrink_);
+      DARABONBA_PTR_TO_JSON(SpecCategory, specCategory_);
+      DARABONBA_PTR_TO_JSON(SpecificationComplete, specificationComplete_);
       DARABONBA_PTR_TO_JSON(StorageType, storageType_);
       DARABONBA_PTR_TO_JSON(TertiaryZone, tertiaryZone_);
       DARABONBA_PTR_TO_JSON(TopologyType, topologyType_);
@@ -50,6 +54,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CNNodeCount, CNNodeCount_);
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(CnClass, cnClass_);
+      DARABONBA_PTR_FROM_JSON(CpuType, cpuType_);
       DARABONBA_PTR_FROM_JSON(DBNodeClass, DBNodeClass_);
       DARABONBA_PTR_FROM_JSON(DBNodeCount, DBNodeCount_);
       DARABONBA_PTR_FROM_JSON(DNNodeCount, DNNodeCount_);
@@ -70,6 +75,9 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_FROM_JSON(SecondaryZone, secondaryZone_);
       DARABONBA_PTR_FROM_JSON(Series, series_);
+      DARABONBA_PTR_FROM_JSON(ServerlessConfiguration, serverlessConfigurationShrink_);
+      DARABONBA_PTR_FROM_JSON(SpecCategory, specCategory_);
+      DARABONBA_PTR_FROM_JSON(SpecificationComplete, specificationComplete_);
       DARABONBA_PTR_FROM_JSON(StorageType, storageType_);
       DARABONBA_PTR_FROM_JSON(TertiaryZone, tertiaryZone_);
       DARABONBA_PTR_FROM_JSON(TopologyType, topologyType_);
@@ -90,12 +98,13 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->autoRenew_ == nullptr
-        && this->CNNodeCount_ == nullptr && this->clientToken_ == nullptr && this->cnClass_ == nullptr && this->DBNodeClass_ == nullptr && this->DBNodeCount_ == nullptr
-        && this->DNNodeCount_ == nullptr && this->description_ == nullptr && this->dnClass_ == nullptr && this->dnStorageSpace_ == nullptr && this->engineVersion_ == nullptr
-        && this->extraParamsShrink_ == nullptr && this->isColumnarReadDBInstance_ == nullptr && this->isReadDBInstance_ == nullptr && this->networkType_ == nullptr && this->originMinorVersion_ == nullptr
-        && this->payType_ == nullptr && this->period_ == nullptr && this->primaryDBInstanceName_ == nullptr && this->primaryZone_ == nullptr && this->regionId_ == nullptr
-        && this->resourceGroupId_ == nullptr && this->secondaryZone_ == nullptr && this->series_ == nullptr && this->storageType_ == nullptr && this->tertiaryZone_ == nullptr
-        && this->topologyType_ == nullptr && this->usedTime_ == nullptr && this->VPCId_ == nullptr && this->vSwitchId_ == nullptr && this->zoneId_ == nullptr; };
+        && this->CNNodeCount_ == nullptr && this->clientToken_ == nullptr && this->cnClass_ == nullptr && this->cpuType_ == nullptr && this->DBNodeClass_ == nullptr
+        && this->DBNodeCount_ == nullptr && this->DNNodeCount_ == nullptr && this->description_ == nullptr && this->dnClass_ == nullptr && this->dnStorageSpace_ == nullptr
+        && this->engineVersion_ == nullptr && this->extraParamsShrink_ == nullptr && this->isColumnarReadDBInstance_ == nullptr && this->isReadDBInstance_ == nullptr && this->networkType_ == nullptr
+        && this->originMinorVersion_ == nullptr && this->payType_ == nullptr && this->period_ == nullptr && this->primaryDBInstanceName_ == nullptr && this->primaryZone_ == nullptr
+        && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->secondaryZone_ == nullptr && this->series_ == nullptr && this->serverlessConfigurationShrink_ == nullptr
+        && this->specCategory_ == nullptr && this->specificationComplete_ == nullptr && this->storageType_ == nullptr && this->tertiaryZone_ == nullptr && this->topologyType_ == nullptr
+        && this->usedTime_ == nullptr && this->VPCId_ == nullptr && this->vSwitchId_ == nullptr && this->zoneId_ == nullptr; };
     // autoRenew Field Functions 
     bool hasAutoRenew() const { return this->autoRenew_ != nullptr;};
     void deleteAutoRenew() { this->autoRenew_ = nullptr;};
@@ -122,6 +131,13 @@ namespace Models
     void deleteCnClass() { this->cnClass_ = nullptr;};
     inline string getCnClass() const { DARABONBA_PTR_GET_DEFAULT(cnClass_, "") };
     inline CreateDBInstanceShrinkRequest& setCnClass(string cnClass) { DARABONBA_PTR_SET_VALUE(cnClass_, cnClass) };
+
+
+    // cpuType Field Functions 
+    bool hasCpuType() const { return this->cpuType_ != nullptr;};
+    void deleteCpuType() { this->cpuType_ = nullptr;};
+    inline string getCpuType() const { DARABONBA_PTR_GET_DEFAULT(cpuType_, "") };
+    inline CreateDBInstanceShrinkRequest& setCpuType(string cpuType) { DARABONBA_PTR_SET_VALUE(cpuType_, cpuType) };
 
 
     // DBNodeClass Field Functions 
@@ -264,6 +280,27 @@ namespace Models
     inline CreateDBInstanceShrinkRequest& setSeries(string series) { DARABONBA_PTR_SET_VALUE(series_, series) };
 
 
+    // serverlessConfigurationShrink Field Functions 
+    bool hasServerlessConfigurationShrink() const { return this->serverlessConfigurationShrink_ != nullptr;};
+    void deleteServerlessConfigurationShrink() { this->serverlessConfigurationShrink_ = nullptr;};
+    inline string getServerlessConfigurationShrink() const { DARABONBA_PTR_GET_DEFAULT(serverlessConfigurationShrink_, "") };
+    inline CreateDBInstanceShrinkRequest& setServerlessConfigurationShrink(string serverlessConfigurationShrink) { DARABONBA_PTR_SET_VALUE(serverlessConfigurationShrink_, serverlessConfigurationShrink) };
+
+
+    // specCategory Field Functions 
+    bool hasSpecCategory() const { return this->specCategory_ != nullptr;};
+    void deleteSpecCategory() { this->specCategory_ = nullptr;};
+    inline string getSpecCategory() const { DARABONBA_PTR_GET_DEFAULT(specCategory_, "") };
+    inline CreateDBInstanceShrinkRequest& setSpecCategory(string specCategory) { DARABONBA_PTR_SET_VALUE(specCategory_, specCategory) };
+
+
+    // specificationComplete Field Functions 
+    bool hasSpecificationComplete() const { return this->specificationComplete_ != nullptr;};
+    void deleteSpecificationComplete() { this->specificationComplete_ = nullptr;};
+    inline bool getSpecificationComplete() const { DARABONBA_PTR_GET_DEFAULT(specificationComplete_, false) };
+    inline CreateDBInstanceShrinkRequest& setSpecificationComplete(bool specificationComplete) { DARABONBA_PTR_SET_VALUE(specificationComplete_, specificationComplete) };
+
+
     // storageType Field Functions 
     bool hasStorageType() const { return this->storageType_ != nullptr;};
     void deleteStorageType() { this->storageType_ = nullptr;};
@@ -315,181 +352,188 @@ namespace Models
 
   protected:
     // Specifies whether to enable auto-renewal. Default value: true. Valid values:
-    // - **true**: yes
-    // - **false**: no
+    // - **true**: Enables auto-renewal.
+    // - **false**: Disables auto-renewal.
     shared_ptr<bool> autoRenew_ {};
     // The number of compute nodes.
     shared_ptr<int32_t> CNNodeCount_ {};
-    // The client token that is used to ensure the idempotence of the request. You can generate a unique value for each request.
+    // The client token that is used to ensure the idempotence of the request. You can specify a unique value for each request.
     shared_ptr<string> clientToken_ {};
-    // The compute node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.
+    // The compute node class. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.
     // 
-    // Local disk specifications for Enterprise Edition:
-    // - **polarx.x4.medium.2e**: 2 cores, 8 GB (general-purpose)
-    // - **polarx.x4.large.2e**: 4 cores, 16 GB (general-purpose)
-    // - **polarx.x4.xlarge.2e**: 8 cores, 32 GB (general-purpose)
-    // - **polarx.x4.2xlarge.2e**: 16 cores, 64 GB (general-purpose)
-    // - **polarx.x8.large.2e**: 4 cores, 32 GB (dedicated)
-    // - **polarx.x2.large.2x**: 8 cores, 16 GB (dedicated)
-    // - **polarx.x4.xlarge.2x**: 8 cores, 32 GB (dedicated)
-    // - **polarx.x8.xlarge.2e**: 8 cores, 64 GB (dedicated)
-    // - **polarx.x8.2xlarge.2e**: 16 cores, 128 GB (dedicated)
-    // - **polarx.x4.4xlarge.2e**: 32 cores, 128 GB (dedicated)
-    // - **polarx.x8.4xlarge.2e**: 32 cores, 256 GB (dedicated)
-    // - **polarx.st.8xlarge.2e**: 60 cores, 470 GB (dedicated)
-    // - **polarx.st.12xlarge.2e**: 90 cores, 720 GB (dedicated)
+    // Enterprise Edition local node specifications:
     // 
-    // Cloud disk specifications for Enterprise Edition:
-    // - **polarx.x4.medium.c2e**: 2 cores, 8 GB (general-purpose)
-    // - **polarx.x4.large.c2e**: 4 cores, 16 GB (general-purpose)
-    // - **polarx.x4.xlarge.c2e**: 8 cores, 32 GB (general-purpose)
-    // - **polarx.x4.2xlarge.c2e**: 16 cores, 64 GB (general-purpose)
-    // - **polarx.x8.large.c2e**: 4 cores, 32 GB (dedicated)
-    // - **polarx.x2.large.c2x**: 8 cores, 16 GB (dedicated)
-    // - **polarx.x4.xlarge.c2x**: 8 cores, 32 GB (dedicated)
-    // - **polarx.x8.xlarge.c2e**: 8 cores, 64 GB (dedicated)
-    // - **polarx.x8.2xlarge.c2e**: 16 cores, 128 GB (dedicated)
-    // - **polarx.x4.4xlarge.c2e**: 32 cores, 128 GB (dedicated)
-    // - **polarx.x8.4xlarge.c2e**: 32 cores, 256 GB (dedicated)
-    // - **polarx.st.8xlarge.c2e**: 60 cores, 470 GB (dedicated)
-    // - **polarx.st.12xlarge.c2e**: 90 cores, 720 GB (dedicated)
+    // - **polarx.x4.medium.2e**: 2 vCPUs, 8 GB (general-purpose)
+    // - **polarx.x4.large.2e**: 4 vCPUs, 16 GB (general-purpose)
+    // - **polarx.x4.xlarge.2e**: 8 vCPUs, 32 GB (general-purpose)
+    // - **polarx.x4.2xlarge.2e**: 16 vCPUs, 64 GB (general-purpose)
+    // - **polarx.x8.large.2e**: 4 vCPUs, 32 GB (dedicated)
+    // - **polarx.x2.large.2x**: 8 vCPUs, 16 GB (dedicated)
+    // - **polarx.x4.xlarge.2x**: 8 vCPUs, 32 GB (dedicated)
+    // - **polarx.x8.xlarge.2e**: 8 vCPUs, 64 GB (dedicated)
+    // - **polarx.x8.2xlarge.2e**: 16 vCPUs, 128 GB (dedicated)
+    // - **polarx.x4.4xlarge.2e**: 32 vCPUs, 128 GB (dedicated)
+    // - **polarx.x8.4xlarge.2e**: 32 vCPUs, 256 GB (dedicated)
+    // - **polarx.st.8xlarge.2e**: 60 vCPUs, 470 GB (dedicated)
+    // - **polarx.st.12xlarge.2e**: 90 vCPUs, 720 GB (dedicated)
+    // 
+    // 
+    // Enterprise Edition cloud node specifications:
+    // - **polarx.x4.medium.c2e**: 2 vCPUs, 8 GB (general-purpose)
+    // - **polarx.x4.large.c2e**: 4 vCPUs, 16 GB (general-purpose)
+    // - **polarx.x4.xlarge.c2e**: 8 vCPUs, 32 GB (general-purpose)
+    // - **polarx.x4.2xlarge.c2e**: 16 vCPUs, 64 GB (general-purpose)
+    // - **polarx.x8.large.c2e**: 4 vCPUs, 32 GB (dedicated)
+    // - **polarx.x2.large.c2x**: 8 vCPUs, 16 GB (dedicated)
+    // - **polarx.x4.xlarge.c2x**: 8 vCPUs, 32 GB (dedicated)
+    // - **polarx.x8.xlarge.c2e**: 8 vCPUs, 64 GB (dedicated)
+    // - **polarx.x8.2xlarge.c2e**: 16 vCPUs, 128 GB (dedicated)
+    // - **polarx.x4.4xlarge.c2e**: 32 vCPUs, 128 GB (dedicated)
+    // - **polarx.x8.4xlarge.c2e**: 32 vCPUs, 256 GB (dedicated)
+    // - **polarx.st.8xlarge.c2e**: 60 vCPUs, 470 GB (dedicated)
+    // - **polarx.st.12xlarge.c2e**: 90 vCPUs, 720 GB (dedicated)
     shared_ptr<string> cnClass_ {};
-    // The node specifications. This parameter is required when you create a Standard Edition instance and is not required for an Enterprise Edition instance.
+    // The CPU architecture type.
+    shared_ptr<string> cpuType_ {};
+    // The node class for the Standard Edition. This parameter is required when you create a Standard Edition instance and is not required for an Enterprise Edition instance.
     // 
-    // Local disk specifications for Standard Edition:
-    // - **mysql.n8.small.25**: 1 core, 8 GB (general-purpose)
-    // - **mysql.n2.medium.25**: 2 cores, 4 GB (general-purpose)
-    // - **mysql.n4.medium.25**: 2 cores, 8 GB (general-purpose)
-    // - **mysql.n8.medium.25**: 2 cores, 16 GB (general-purpose)
-    // - **mysql.n2.large.25**: 4 cores, 8 GB (general-purpose)
-    // - **mysql.n4.large.25**: 4 cores, 16 GB (general-purpose)
-    // - **mysql.n8.large.25**: 4 cores, 32 GB (general-purpose)
-    // - **mysql.n2.xlarge.25**: 8 cores, 16 GB (general-purpose)
-    // - **mysql.n4.xlarge.25**: 8 cores, 32 GB (general-purpose)
-    // - **mysql.n8.xlarge.25**: 8 cores, 64 GB (general-purpose)
-    // - **mysql.n2.2xlarge.25**: 16 cores, 32 GB (general-purpose)
-    // - **mysql.n4.2xlarge.25**: 16 cores, 64 GB (general-purpose)
-    // - **mysql.n8.2xlarge.25**: 16 cores, 128 GB (general-purpose)
-    // - **mysql.x2.medium.25**: 2 cores, 4 GB (dedicated)
-    // - **mysql.x4.medium.25**: 2 cores, 8 GB (dedicated)
-    // - **mysql.x8.medium.25**: 2 cores, 16 GB (dedicated)
-    // - **mysql.x2.large.25**: 4 cores, 8 GB (dedicated)
-    // - **mysql.x4.large.25**: 4 cores, 16 GB (dedicated)
-    // - **mysql.x8.large.25**: 4 cores, 32 GB (dedicated)
-    // - **mysql.x2.xlarge.25**: 8 cores, 16 GB (dedicated)
-    // - **mysql.x4.xlarge.25**: 8 cores, 32 GB (dedicated)
-    // - **mysql.x8.xlarge.25**: 8 cores, 64 GB (dedicated)
-    // - **mysql.x2.2xlarge.25**: 16 cores, 32 GB (dedicated)
-    // - **mysql.x4.2xlarge.25**: 16 cores, 64 GB (dedicated)
-    // - **mysql.x8.2xlarge.25**: 16 cores, 128 GB (dedicated)
-    // - **mysql.x4.4xlarge.25**: 32 cores, 128 GB (dedicated)
-    // - **mysql.x8.4xlarge.25**: 32 cores, 256 GB (dedicated)
-    // - **mysql.x4.8xlarge.25**: 64 cores, 256 GB (dedicated)
-    // - **mysql.x8.8xlarge.25**: 64 cores, 512 GB (dedicated)
-    // - **mysql.st.12xlarge.25**: 90 cores, 720 GB (dedicated)
+    // Standard Edition local disk specifications:
+    // - **mysql.n8.small.25**: 1 vCPU, 8 GB (general-purpose)
+    // - **mysql.n2.medium.25**: 2 vCPUs, 4 GB (general-purpose)
+    // - **mysql.n4.medium.25**: 2 vCPUs, 8 GB (general-purpose)
+    // - **mysql.n8.medium.25**: 2 vCPUs, 16 GB (general-purpose)
+    // - **mysql.n2.large.25**: 4 vCPUs, 8 GB (general-purpose)
+    // - **mysql.n4.large.25**: 4 vCPUs, 16 GB (general-purpose)
+    // - **mysql.n8.large.25**: 4 vCPUs, 32 GB (general-purpose)
+    // - **mysql.n2.xlarge.25**: 8 vCPUs, 16 GB (general-purpose)
+    // - **mysql.n4.xlarge.25**: 8 vCPUs, 32 GB (general-purpose)
+    // - **mysql.n8.xlarge.25**: 8 vCPUs, 64 GB (general-purpose)
+    // - **mysql.n2.2xlarge.25**: 16 vCPUs, 32 GB (general-purpose)
+    // - **mysql.n4.2xlarge.25**: 16 vCPUs, 64 GB (general-purpose)
+    // - **mysql.n8.2xlarge.25**: 16 vCPUs, 128 GB (general-purpose)
+    // - **mysql.x2.medium.25**: 2 vCPUs, 4 GB (dedicated)
+    // - **mysql.x4.medium.25**: 2 vCPUs, 8 GB (dedicated)
+    // - **mysql.x8.medium.25**: 2 vCPUs, 16 GB (dedicated)
+    // - **mysql.x2.large.25**: 4 vCPUs, 8 GB (dedicated)
+    // - **mysql.x4.large.25**: 4 vCPUs, 16 GB (dedicated)
+    // - **mysql.x8.large.25**: 4 vCPUs, 32 GB (dedicated)
+    // - **mysql.x2.xlarge.25**: 8 vCPUs, 16 GB (dedicated)
+    // - **mysql.x4.xlarge.25**: 8 vCPUs, 32 GB (dedicated)
+    // - **mysql.x8.xlarge.25**: 8 vCPUs, 64 GB (dedicated)
+    // - **mysql.x2.2xlarge.25**: 16 vCPUs, 32 GB (dedicated)
+    // - **mysql.x4.2xlarge.25**: 16 vCPUs, 64 GB (dedicated)
+    // - **mysql.x8.2xlarge.25**: 16 vCPUs, 128 GB (dedicated)
+    // - **mysql.x4.4xlarge.25**: 32 vCPUs, 128 GB (dedicated)
+    // - **mysql.x8.4xlarge.25**: 32 vCPUs, 256 GB (dedicated)
+    // - **mysql.x4.8xlarge.25**: 64 vCPUs, 256 GB (dedicated)
+    // - **mysql.x8.8xlarge.25**: 64 vCPUs, 512 GB (dedicated)
+    // - **mysql.st.12xlarge.25**: 90 vCPUs, 720 GB (dedicated)
     // 
-    // Cloud disk specifications for Standard Edition:
-    // - **polarx.mysql.n2.medium.c25**: 2 cores, 4 GB (general-purpose)
-    // - **polarx.mysql.n4.medium.c25**: 2 cores, 8 GB (general-purpose)
-    // - **polarx.mysql.n8.medium.c25**: 2 cores, 16 GB (general-purpose)
-    // - **polarx.mysql.n2.large.c25**: 4 cores, 8 GB (general-purpose)
-    // - **polarx.mysql.n4.large.c25**: 4 cores, 16 GB (general-purpose)
-    // - **polarx.mysql.n8.large.c25**: 4 cores, 32 GB (general-purpose)
-    // - **polarx.mysql.n2.xlarge.c25**: 8 cores, 16 GB (general-purpose)
-    // - **polarx.mysql.n4.xlarge.c25**: 8 cores, 32 GB (general-purpose)
-    // - **polarx.mysql.n8.xlarge.c25**: 8 cores, 64 GB (general-purpose)
-    // - **polarx.mysql.x2.medium.c25**: 2 cores, 4 GB (dedicated)
-    // - **polarx.mysql.x4.medium.c25**: 2 cores, 8 GB (dedicated)
-    // - **polarx.mysql.x8.medium.c25**: 2 cores, 16 GB (dedicated)
-    // - **polarx.mysql.x2.large.c25**: 4 cores, 8 GB (dedicated)
-    // - **polarx.mysql.x4.large.c25**: 4 cores, 16 GB (dedicated)
-    // - **polarx.mysql.x8.large.c25**: 4 cores, 32 GB (dedicated)
-    // - **polarx.mysql.x2.xlarge.c25**: 8 cores, 16 GB (dedicated)
-    // - **polarx.mysql.x4.xlarge.c25**: 8 cores, 32 GB (dedicated)
-    // - **polarx.mysql.x8.xlarge.c25**: 8 cores, 64 GB (dedicated)
-    // - **polarx.mysql.x2.2xlarge.c25**: 16 cores, 32 GB (dedicated)
-    // - **polarx.mysql.x4.2xlarge.c25**: 16 cores, 64 GB (dedicated)
-    // - **polarx.mysql.x8.2xlarge.c25**: 16 cores, 128 GB (dedicated)
-    // - **polarx.mysql.x2.4xlarge.c25**: 32 cores, 64 GB (dedicated)
-    // - **polarx.mysql.x4.4xlarge.c25**: 32 cores, 128 GB (dedicated)
-    // - **polarx.mysql.x8.4xlarge.c25**: 32 cores, 256 GB (dedicated)
-    // - **polarx.mysql.x2.8xlarge.c25**: 64 cores, 128 GB (dedicated)
-    // - **polarx.mysql.x4.8xlarge.c25**: 64 cores, 256 GB (dedicated)
-    // - **polarx.mysql.x8.8xlarge.c25**: 64 cores, 512 GB (dedicated)
+    // Standard Edition cloud disk specifications:
+    // - **polarx.mysql.n2.medium.c25**: 2 vCPUs, 4 GB (general-purpose)
+    // - **polarx.mysql.n4.medium.c25**: 2 vCPUs, 8 GB (general-purpose)
+    // - **polarx.mysql.n8.medium.c25**: 2 vCPUs, 16 GB (general-purpose)
+    // - **polarx.mysql.n2.large.c25**: 4 vCPUs, 8 GB (general-purpose)
+    // - **polarx.mysql.n4.large.c25**: 4 vCPUs, 16 GB (general-purpose)
+    // - **polarx.mysql.n8.large.c25**: 4 vCPUs, 32 GB (general-purpose)
+    // - **polarx.mysql.n2.xlarge.c25**: 8 vCPUs, 16 GB (general-purpose)
+    // - **polarx.mysql.n4.xlarge.c25**: 8 vCPUs, 32 GB (general-purpose)
+    // - **polarx.mysql.n8.xlarge.c25**: 8 vCPUs, 64 GB (general-purpose)
+    // - **polarx.mysql.x2.medium.c25**: 2 vCPUs, 4 GB (dedicated)
+    // - **polarx.mysql.x4.medium.c25**: 2 vCPUs, 8 GB (dedicated)
+    // - **polarx.mysql.x8.medium.c25**: 2 vCPUs, 16 GB (dedicated)
+    // - **polarx.mysql.x2.large.c25**: 4 vCPUs, 8 GB (dedicated)
+    // - **polarx.mysql.x4.large.c25**: 4 vCPUs, 16 GB (dedicated)
+    // - **polarx.mysql.x8.large.c25**: 4 vCPUs, 32 GB (dedicated)
+    // - **polarx.mysql.x2.xlarge.c25**: 8 vCPUs, 16 GB (dedicated)
+    // - **polarx.mysql.x4.xlarge.c25**: 8 vCPUs, 32 GB (dedicated)
+    // - **polarx.mysql.x8.xlarge.c25**: 8 vCPUs, 64 GB (dedicated)
+    // - **polarx.mysql.x2.2xlarge.c25**: 16 vCPUs, 32 GB (dedicated)
+    // - **polarx.mysql.x4.2xlarge.c25**: 16 vCPUs, 64 GB (dedicated)
+    // - **polarx.mysql.x8.2xlarge.c25**: 16 vCPUs, 128 GB (dedicated)
+    // - **polarx.mysql.x2.4xlarge.c25**: 32 vCPUs, 64 GB (dedicated)
+    // - **polarx.mysql.x4.4xlarge.c25**: 32 vCPUs, 128 GB (dedicated)
+    // - **polarx.mysql.x8.4xlarge.c25**: 32 vCPUs, 256 GB (dedicated)
+    // - **polarx.mysql.x2.8xlarge.c25**: 64 vCPUs, 128 GB (dedicated)
+    // - **polarx.mysql.x4.8xlarge.c25**: 64 vCPUs, 256 GB (dedicated)
+    // - **polarx.mysql.x8.8xlarge.c25**: 64 vCPUs, 512 GB (dedicated)
     shared_ptr<string> DBNodeClass_ {};
     // The number of nodes in the instance. Valid values:
-    // - Standard Edition: 1
-    // - Enterprise Edition: >=2
+    // - Standard Edition: 1.
+    // - Enterprise Edition: A value greater than or equal to 2.
     shared_ptr<int32_t> DBNodeCount_ {};
     // The number of storage nodes.
     shared_ptr<int32_t> DNNodeCount_ {};
     // The description of the database.
     shared_ptr<string> description_ {};
-    // The storage node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.
+    // The storage node class. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.
     // 
-    // Local disk specifications for Enterprise Edition:
-    // - **mysql.n2.medium.25**: 2 cores, 4 GB (general-purpose)
-    // - **mysql.n4.medium.25**: 2 cores, 8 GB (general-purpose)
-    // - **mysql.n2.large.25**: 4 cores, 8 GB (general-purpose)
-    // - **mysql.n4.large.25**: 4 cores, 16 GB (general-purpose)
-    // - **mysql.n4.xlarge.25**: 8 cores, 32 GB (general-purpose)
-    // - **mysql.n4.2xlarge.25**: 16 cores, 64 GB (general-purpose)
-    // - **mysql.x4.large.25**: 4 cores, 16 GB (dedicated)
-    // - **mysql.x8.large.25**: 4 cores, 32 GB (dedicated)
-    // - **mysql.x2.xlarge.25**: 8 cores, 16 GB (dedicated)
-    // - **mysql.x8.xlarge.25**: 8 cores, 64 GB (dedicated)
-    // - **mysql.x8.2xlarge.25**: 16 cores, 128 GB (dedicated)
-    // - **mysql.x4.4xlarge.25**: 32 cores, 128 GB (dedicated)
-    // - **mysql.x8.4xlarge.25**: 32 cores, 256 GB (dedicated)
-    // - **mysql.st.8xlarge.25**: 60 cores, 470 GB (dedicated)
-    // - **mysql.st.12xlarge.25**: 90 cores, 720 GB (dedicated)
-    // - **mysql.x8.45xlarge.25**: 180 cores, 1440 GB (dedicated)
-    // - **mysql.x8.60xlarge.25**: 240 cores, 1920 GB (dedicated)
+    // Enterprise Edition local node specifications:
     // 
-    // Cloud disk specifications for Enterprise Edition:
-    // - **polarx.mysql.n2.medium.c25**: 2 cores, 4 GB (general-purpose)
-    // - **polarx.mysql.n4.medium.c25**: 2 cores, 8 GB (general-purpose)
-    // - **polarx.mysql.n2.large.c25**: 4 cores, 8 GB (general-purpose)
-    // - **polarx.mysql.n4.large.c25**: 4 cores, 16 GB (general-purpose)
-    // - **polarx.mysql.n4.xlarge.c25**: 8 cores, 32 GB (general-purpose)
-    // - **polarx.mysql.n4.2xlarge.c25**: 16 cores, 64 GB (general-purpose)
-    // - **polarx.mysql.x4.large.c25**: 4 cores, 16 GB (dedicated)
-    // - **polarx.mysql.x8.large.c25**: 4 cores, 32 GB (dedicated)
-    // - **polarx.mysql.x2.xlarge.c25**: 8 cores, 16 GB (dedicated)
-    // - **polarx.mysql.x8.xlarge.c25**: 8 cores, 64 GB (dedicated)
-    // - **polarx.mysql.x8.2xlarge.c25**: 16 cores, 128 GB (dedicated)
-    // - **polarx.mysql.x4.4xlarge.c25**: 32 cores, 128 GB (dedicated)
-    // - **polarx.mysql.x8.4xlarge.c25**: 32 cores, 256 GB (dedicated)
-    // - **polarx.mysql.st.8xlarge.c25**: 60 cores, 470 GB (dedicated)
-    // - **polarx.mysql.st.12xlarge.c25**: 90 cores, 720 GB (dedicated)
-    // - **polarx.mysql.x8.45xlarge.c25**: 180 cores, 1440 GB (dedicated)
-    // - **polarx.mysql.x8.60xlarge.c25**: 240 cores, 1920 GB (dedicated)
+    // - **mysql.n2.medium.25**: 2 vCPUs, 4 GB (general-purpose)
+    // - **mysql.n4.medium.25**: 2 vCPUs, 8 GB (general-purpose)
+    // - **mysql.n2.large.25**: 4 vCPUs, 8 GB (general-purpose)
+    // - **mysql.n4.large.25**: 4 vCPUs, 16 GB (general-purpose)
+    // - **mysql.n4.xlarge.25**: 8 vCPUs, 32 GB (general-purpose)
+    // - **mysql.n4.2xlarge.25**: 16 vCPUs, 64 GB (general-purpose)
+    // - **mysql.x4.large.25**: 4 vCPUs, 16 GB (dedicated)
+    // - **mysql.x8.large.25**: 4 vCPUs, 32 GB (dedicated)
+    // - **mysql.x2.xlarge.25**: 8 vCPUs, 16 GB (dedicated)
+    // - **mysql.x8.xlarge.25**: 8 vCPUs, 64 GB (dedicated)
+    // - **mysql.x8.2xlarge.25**: 16 vCPUs, 128 GB (dedicated)
+    // - **mysql.x4.4xlarge.25**: 32 vCPUs, 128 GB (dedicated)
+    // - **mysql.x8.4xlarge.25**: 32 vCPUs, 256 GB (dedicated)
+    // - **mysql.st.8xlarge.25**: 60 vCPUs, 470 GB (dedicated)
+    // - **mysql.st.12xlarge.25**: 90 vCPUs, 720 GB (dedicated)
+    // - **mysql.x8.45xlarge.25**: 180 vCPUs, 1440 GB (dedicated)
+    // - **mysql.x8.60xlarge.25**: 240 vCPUs, 1920 GB (dedicated)
+    // 
+    // 
+    // Enterprise Edition cloud node specifications:
+    // 
+    // - **polarx.mysql.n2.medium.c25**: 2 vCPUs, 4 GB (general-purpose)
+    // - **polarx.mysql.n4.medium.c25**: 2 vCPUs, 8 GB (general-purpose)
+    // - **polarx.mysql.n2.large.c25**: 4 vCPUs, 8 GB (general-purpose)
+    // - **polarx.mysql.n4.large.c25**: 4 vCPUs, 16 GB (general-purpose)
+    // - **polarx.mysql.n4.xlarge.c25**: 8 vCPUs, 32 GB (general-purpose)
+    // - **polarx.mysql.n4.2xlarge.c25**: 16 vCPUs, 64 GB (general-purpose)
+    // - **polarx.mysql.x4.large.c25**: 4 vCPUs, 16 GB (dedicated)
+    // - **polarx.mysql.x8.large.c25**: 4 vCPUs, 32 GB (dedicated)
+    // - **polarx.mysql.x2.xlarge.c25**: 8 vCPUs, 16 GB (dedicated)
+    // - **polarx.mysql.x8.xlarge.c25**: 8 vCPUs, 64 GB (dedicated)
+    // - **polarx.mysql.x8.2xlarge.c25**: 16 vCPUs, 128 GB (dedicated)
+    // - **polarx.mysql.x4.4xlarge.c25**: 32 vCPUs, 128 GB (dedicated)
+    // - **polarx.mysql.x8.4xlarge.c25**: 32 vCPUs, 256 GB (dedicated)
+    // - **polarx.mysql.st.8xlarge.c25**: 60 vCPUs, 470 GB (dedicated)
+    // - **polarx.mysql.st.12xlarge.c25**: 90 vCPUs, 720 GB (dedicated)
+    // - **polarx.mysql.x8.45xlarge.c25**: 180 vCPUs, 1440 GB (dedicated)
+    // - **polarx.mysql.x8.60xlarge.c25**: 240 vCPUs, 1920 GB (dedicated)
     shared_ptr<string> dnClass_ {};
-    // The disk space of the storage node.
+    // The disk space size of the storage node.
     shared_ptr<string> dnStorageSpace_ {};
     // The MySQL DPI engine version. Valid values: 5.7 and 8.0.
     // 
     // This parameter is required.
     shared_ptr<string> engineVersion_ {};
-    // The additional parameters.
+    // The extra parameters.
     shared_ptr<string> extraParamsShrink_ {};
-    // Specifies whether the instance to be created is a column store read-only instance.
+    // Specifies whether the created instance is a column store read-only instance.
     shared_ptr<bool> isColumnarReadDBInstance_ {};
     // Specifies whether the instance is a read-only instance. Valid values:
-    // - **true**: yes
-    // - **false**: no
+    // - **true**: The instance is a read-only instance.
+    // - **false**: The instance is not a read-only instance.
     shared_ptr<bool> isReadDBInstance_ {};
     // The network type. Only VPC is supported.
     shared_ptr<string> networkType_ {};
     // The minor version number. This parameter is generally not required.
     shared_ptr<string> originMinorVersion_ {};
     // The billing method of the instance. Valid values:
-    // - **PREPAY**: subscription
-    // - **POSTPAY**: pay-as-you-go
+    // - **PREPAY**: Subscription.
+    // - **POSTPAY**: Pay-as-you-go.
     // 
     // This parameter is required.
     shared_ptr<string> payType_ {};
-    // The billing cycle. Valid values for subscription: Year and Month. Default value for pay-as-you-go: Hour.
+    // The billing cycle. For subscription instances, valid values are Year and Month. For pay-as-you-go instances, the default value is Hour.
     shared_ptr<string> period_ {};
     // The name of the primary instance. This parameter is required if the instance is a read-only instance.
     shared_ptr<string> primaryDBInstanceName_ {};
@@ -499,19 +543,25 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The resource group ID. This parameter can be left empty. Resource groups are not supported.
+    // The resource group ID. This parameter can be left empty and is currently not supported.
     shared_ptr<string> resourceGroupId_ {};
     // The secondary zone.
     shared_ptr<string> secondaryZone_ {};
-    // The instance edition. Valid values:
-    // - enterprise: Enterprise Edition
-    // - standard: Standard Edition
+    // The edition of the instance. Valid values:
+    // - enterprise: Enterprise Edition.
+    // - standard: Standard Edition.
     shared_ptr<string> series_ {};
+    // The Serverless configuration. This parameter is required when PayType is set to Serverless. Only the Standard Edition with agile DN Serverless is supported. The CN PCU field is not supported. The classCode uses 1 PCU as the resource unit. DnBaselinePcu is configured independently, and the initial resources are calculated by multiplying the unit resources by DnBaselinePcu. The valid range for users is 0.5 to 32 PCUs. The scale-to-zero feature is not available.
+    shared_ptr<string> serverlessConfigurationShrink_ {};
+    // The specification category. Valid values: general, exclusive, col_general, and col_exclusive. This parameter is required when SpecificationComplete is set to true.
+    shared_ptr<string> specCategory_ {};
+    // Specifies whether to enable the complete specification selection mode. If this parameter is set to true, the backend uses the SpecCategory and all specification parameters provided by the caller, and no longer performs server-side specification inference.
+    shared_ptr<bool> specificationComplete_ {};
     // The storage type. Valid values:
-    // - custom_local_ssd: local disk
-    // - cloud_auto: cloud disk
+    // - custom_local_ssd: Local disk.
+    // - cloud_auto: Cloud disk.
     shared_ptr<string> storageType_ {};
-    // The third active zone in a Three-zone deployment.
+    // The tertiary active zone in a Three-zone deployment.
     shared_ptr<string> tertiaryZone_ {};
     // The topology type. Valid values:
     // - **3azones**: Three-zone deployment (three active zones).
@@ -519,7 +569,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> topologyType_ {};
-    // The subscription duration. This parameter is valid when the billing method is subscription.
+    // The subscription duration when the billing method is subscription. You can specify a duration in months or years.
     // 
     // > If Period is set to Year, valid values are 1, 2, and 3.
     shared_ptr<int32_t> usedTime_ {};
