@@ -147,27 +147,27 @@ namespace Models
   protected:
     // Indicates whether retries are allowed.
     shared_ptr<bool> allowRetry_ {};
-    // The name of the application for which the error code is returned.
+    // The name of the application that generates the error code.
     shared_ptr<string> appName_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
     // The dynamic error message.
     shared_ptr<string> dynamicMessage_ {};
-    // The array of error parameters that are returned.
+    // The array of returned error parameters.
     shared_ptr<vector<Darabonba::Json>> errorArgs_ {};
     // The error code.
     shared_ptr<string> errorCode_ {};
     // The error message.
     shared_ptr<string> errorMsg_ {};
-    // The HTTP status code that is directly returned.
+    // The HTTP status code returned.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The returned data.
+    // The returned object.
     Darabonba::Json module_ {};
-    // The request ID.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful. Valid values: true and false.
+    // Indicates whether the call is successful. Valid values: - true: The call is successful. - false: The call fails.
     shared_ptr<bool> success_ {};
-    // Indicates whether to perform synchronous processing.
+    // Indicates whether the request is processed synchronously.
     shared_ptr<bool> synchro_ {};
   };
 

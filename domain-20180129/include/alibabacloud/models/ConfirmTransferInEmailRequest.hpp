@@ -69,17 +69,20 @@ namespace Models
 
 
   protected:
-    // Domain name list
+    // The list of domain names.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> domainName_ {};
-    // Mailbox
+    // The email address.
     // 
     // This parameter is required.
     shared_ptr<string> email_ {};
-    // Language of the error message returned by the API. Valid enumeration values: zh (Chinese); en (English). Default value is en.
+    // The language of the error message returned by the API. Valid values:
+    // - zh: Chinese.
+    // - en: English.
+    // Default value: en.
     shared_ptr<string> lang_ {};
-    // User IP
+    // The IP address of the user.
     shared_ptr<string> userClientIp_ {};
   };
 

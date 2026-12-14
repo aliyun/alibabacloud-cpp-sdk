@@ -83,11 +83,11 @@ namespace Models
 
 
     protected:
-      // Returned code.
+      // The returned code.
       shared_ptr<string> code_ {};
-      // Email address for verification.
+      // The email address to be verified.
       shared_ptr<string> email_ {};
-      // Returned message.
+      // The returned message.
       shared_ptr<string> message_ {};
     };
 
@@ -140,7 +140,7 @@ namespace Models
     protected:
       // The returned code.
       shared_ptr<string> code_ {};
-      // Email address for verification.
+      // The email address to be verified.
       shared_ptr<string> email_ {};
       // The returned message.
       shared_ptr<string> message_ {};
@@ -193,11 +193,11 @@ namespace Models
 
 
     protected:
-      // Returned code.
+      // The returned code.
       shared_ptr<string> code_ {};
-      // Email address for verification.
+      // The email address to be verified.
       shared_ptr<string> email_ {};
-      // Returned message.
+      // The returned message.
       shared_ptr<string> message_ {};
     };
 
@@ -238,13 +238,13 @@ namespace Models
 
 
   protected:
-    // List of emails for which verification messages already exist.
+    // The list of email addresses for which verification emails already exist.
     shared_ptr<vector<SubmitEmailVerificationResponseBody::ExistList>> existList_ {};
-    // List of emails for which verification messages failed to send.
+    // The list of email addresses for which verification emails failed to be sent.
     shared_ptr<vector<SubmitEmailVerificationResponseBody::FailList>> failList_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // List of emails for which verification messages were sent successfully.
+    // The list of email addresses for which verification emails were successfully sent.
     shared_ptr<vector<SubmitEmailVerificationResponseBody::SuccessList>> successList_ {};
   };
 

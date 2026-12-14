@@ -146,31 +146,31 @@ namespace Models
 
 
     protected:
-      // Information pending review.
+      // The information to be reviewed.
       shared_ptr<string> auditInfo_ {};
-      // Review status. Valid values:
+      // The audit status. Valid values:
       // 
-      // - **0**: Information to be completed.
+      // - **0**: Pending information completion.
       // - **1**, **2**, **3**, **4**: Under review.
       // - **5**: Review failed.
       // - **6**: Review succeeded.
       // - **7**: Review canceled.
       shared_ptr<int32_t> auditStatus_ {};
-      // Review type. Valid value:
+      // The audit type. Valid values:
       // 
       // **1**: Offline domain name transfer.
       shared_ptr<int32_t> auditType_ {};
-      // Name of the reviewed business.
+      // The name of the audited business.
       shared_ptr<string> businessName_ {};
-      // Record creation time.
+      // The time when the record was created. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // Domain name.
+      // The domain name.
       shared_ptr<string> domainName_ {};
-      // Review record ID.
+      // The ID of the audit record.
       shared_ptr<int64_t> id_ {};
-      // Review remark.
+      // The audit remark.
       shared_ptr<string> remark_ {};
-      // Record update time.
+      // The time when the record was updated. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> updateTime_ {};
     };
 
@@ -236,21 +236,21 @@ namespace Models
 
 
   protected:
-    // Current page number.
+    // The current page number.
     shared_ptr<int32_t> currentPageNum_ {};
-    // Review data.
+    // The audit data.
     shared_ptr<vector<QueryOperationAuditInfoListResponseBody::Data>> data_ {};
-    // Indicates whether there is a next page.
+    // Indicates whether a next page exists.
     shared_ptr<bool> nextPage_ {};
-    // Number of records per page.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
     // Indicates whether a previous page exists.
     shared_ptr<bool> prePage_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Total number of records.
+    // The total number of records.
     shared_ptr<int32_t> totalItemNum_ {};
-    // Total number of pages.
+    // The total number of pages.
     shared_ptr<int32_t> totalPageNum_ {};
   };
 

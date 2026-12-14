@@ -130,31 +130,31 @@ namespace Models
 
 
   protected:
-    // Domain instance ID.
+    // The domain name instance ID.
     shared_ptr<string> domainInstanceId_ {};
     // The queried domain name.
     shared_ptr<string> domainName_ {};
-    // Expiration Time.
+    // The expiration time. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
     shared_ptr<string> expireDate_ {};
-    // Creation Time.
+    // The creation time.
     shared_ptr<string> gmtCreate_ {};
-    // Updated At.
+    // The last modification time.
     shared_ptr<string> gmtModified_ {};
-    // Registry lock instance ID.
+    // The registry lock instance ID.
     shared_ptr<string> lockInstanceId_ {};
-    // Lock product ID.
+    // The ID of the lock product.
     shared_ptr<string> lockProductId_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Registry lock status. Valid values:
+    // The status of the registry lock. Valid values:
     // 
-    // - 1: Disabled
+    // - 1: Not enabled
     // - 2: Enabled
-    // - 3: Shutdown
+    // - 3: Disabled
     shared_ptr<int32_t> serverLockStatus_ {};
-    // The time when the lock takes effect.
+    // The time when the lock takes effect. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
     shared_ptr<string> startDate_ {};
-    // User UID.
+    // The user ID.
     shared_ptr<string> userId_ {};
   };
 

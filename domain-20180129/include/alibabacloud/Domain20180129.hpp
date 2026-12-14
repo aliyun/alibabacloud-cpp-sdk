@@ -21,7 +21,7 @@ namespace Domain20180129
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Invoke AcknowledgeTaskResult to confirm the task detail result.
+       * @summary Confirms the result of a task detail.
        *
        * @description After the task detail result is confirmed, it can no longer be queried from the [PollTaskResult](https://help.aliyun.com/document_detail/69361.html) API.
        *
@@ -32,7 +32,7 @@ namespace Domain20180129
       Models::AcknowledgeTaskResultResponse acknowledgeTaskResultWithOptions(const Models::AcknowledgeTaskResultRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke AcknowledgeTaskResult to confirm the task detail result.
+       * @summary Confirms the result of a task detail.
        *
        * @description After the task detail result is confirmed, it can no longer be queried from the [PollTaskResult](https://help.aliyun.com/document_detail/69361.html) API.
        *
@@ -42,7 +42,7 @@ namespace Domain20180129
       Models::AcknowledgeTaskResultResponse acknowledgeTaskResult(const Models::AcknowledgeTaskResultRequest &request);
 
       /**
-       * @summary You can invoke BatchFuzzyMatchDomainSensitiveWord to batch check whether domain names contain sensitive words.
+       * @summary Checks whether domain names contain sensitive words in batches.
        *
        * @param request BatchFuzzyMatchDomainSensitiveWordRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -51,7 +51,7 @@ namespace Domain20180129
       Models::BatchFuzzyMatchDomainSensitiveWordResponse batchFuzzyMatchDomainSensitiveWordWithOptions(const Models::BatchFuzzyMatchDomainSensitiveWordRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary You can invoke BatchFuzzyMatchDomainSensitiveWord to batch check whether domain names contain sensitive words.
+       * @summary Checks whether domain names contain sensitive words in batches.
        *
        * @param request BatchFuzzyMatchDomainSensitiveWordRequest
        * @return BatchFuzzyMatchDomainSensitiveWordResponse
@@ -59,7 +59,7 @@ namespace Domain20180129
       Models::BatchFuzzyMatchDomainSensitiveWordResponse batchFuzzyMatchDomainSensitiveWord(const Models::BatchFuzzyMatchDomainSensitiveWordRequest &request);
 
       /**
-       * @summary Cancels real-name verification for a domain name.
+       * @summary Cancels the real-name verification audit for a domain name.
        *
        * @param request CancelDomainVerificationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -68,7 +68,7 @@ namespace Domain20180129
       Models::CancelDomainVerificationResponse cancelDomainVerificationWithOptions(const Models::CancelDomainVerificationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Cancels real-name verification for a domain name.
+       * @summary Cancels the real-name verification audit for a domain name.
        *
        * @param request CancelDomainVerificationRequest
        * @return CancelDomainVerificationResponse
@@ -76,7 +76,7 @@ namespace Domain20180129
       Models::CancelDomainVerificationResponse cancelDomainVerification(const Models::CancelDomainVerificationRequest &request);
 
       /**
-       * @summary Invoke the CancelOperationAudit API to cancel a self-service operation audit.
+       * @summary Cancels a self-service business audit.
        *
        * @param request CancelOperationAuditRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -85,7 +85,7 @@ namespace Domain20180129
       Models::CancelOperationAuditResponse cancelOperationAuditWithOptions(const Models::CancelOperationAuditRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the CancelOperationAudit API to cancel a self-service operation audit.
+       * @summary Cancels a self-service business audit.
        *
        * @param request CancelOperationAuditRequest
        * @return CancelOperationAuditResponse
@@ -110,7 +110,7 @@ namespace Domain20180129
       Models::CancelQualificationVerificationResponse cancelQualificationVerification(const Models::CancelQualificationVerificationRequest &request);
 
       /**
-       * @summary Invoke CancelTask to cancel an ongoing job.
+       * @summary Cancels an ongoing task.
        *
        * @param request CancelTaskRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -119,7 +119,7 @@ namespace Domain20180129
       Models::CancelTaskResponse cancelTaskWithOptions(const Models::CancelTaskRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke CancelTask to cancel an ongoing job.
+       * @summary Cancels an ongoing task.
        *
        * @param request CancelTaskRequest
        * @return CancelTaskResponse
@@ -127,7 +127,7 @@ namespace Domain20180129
       Models::CancelTaskResponse cancelTask(const Models::CancelTaskRequest &request);
 
       /**
-       * @summary Modify the resource group to which a domain name belongs.
+       * @summary Modifies the resource group to which a domain name belongs.
        *
        * @param request ChangeResourceGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -136,7 +136,7 @@ namespace Domain20180129
       Models::ChangeResourceGroupResponse changeResourceGroupWithOptions(const Models::ChangeResourceGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modify the resource group to which a domain name belongs.
+       * @summary Modifies the resource group to which a domain name belongs.
        *
        * @param request ChangeResourceGroupRequest
        * @return ChangeResourceGroupResponse
@@ -144,10 +144,10 @@ namespace Domain20180129
       Models::ChangeResourceGroupResponse changeResourceGroup(const Models::ChangeResourceGroupRequest &request);
 
       /**
-       * @summary Invoke the CheckDomain API to check whether a domain name can be registered.
+       * @summary Checks whether a domain name can be registered.
        *
-       * @description For the legitimacy requirements of domain names, see [Domain Name Legitimacy](https://help.aliyun.com/document_detail/67788.html).
-       * > The CheckDomain API has a frequency limit. The combined queries per second (QPS) limit for an Alibaba Cloud account and its RAM users is 10, and the total QPS limit for this API is 100.
+       * @description For domain name validity requirements, see [Domain name validity](https://help.aliyun.com/document_detail/67788.html).
+       * > When you invoke the CheckDomain operation, frequency limits apply. The frequency limit for an Alibaba Cloud account and its Resource Access Management (RAM) users is 10 QPS, and the total frequency limit for the operation is 100 QPS.
        *
        * @param request CheckDomainRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -156,10 +156,10 @@ namespace Domain20180129
       Models::CheckDomainResponse checkDomainWithOptions(const Models::CheckDomainRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the CheckDomain API to check whether a domain name can be registered.
+       * @summary Checks whether a domain name can be registered.
        *
-       * @description For the legitimacy requirements of domain names, see [Domain Name Legitimacy](https://help.aliyun.com/document_detail/67788.html).
-       * > The CheckDomain API has a frequency limit. The combined queries per second (QPS) limit for an Alibaba Cloud account and its RAM users is 10, and the total QPS limit for this API is 100.
+       * @description For domain name validity requirements, see [Domain name validity](https://help.aliyun.com/document_detail/67788.html).
+       * > When you invoke the CheckDomain operation, frequency limits apply. The frequency limit for an Alibaba Cloud account and its Resource Access Management (RAM) users is 10 QPS, and the total frequency limit for the operation is 100 QPS.
        *
        * @param request CheckDomainRequest
        * @return CheckDomainResponse
@@ -184,7 +184,7 @@ namespace Domain20180129
       Models::CheckDomainSunriseClaimResponse checkDomainSunriseClaim(const Models::CheckDomainSunriseClaimRequest &request);
 
       /**
-       * @summary Calls CheckIntlFixPriceDomainStatus to check the status and price of an international fixed-price domain name that is on sale.
+       * @summary Checks the status and price of international fixed-price domain names on sale.
        *
        * @param request CheckIntlFixPriceDomainStatusRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -193,7 +193,7 @@ namespace Domain20180129
       Models::CheckIntlFixPriceDomainStatusResponse checkIntlFixPriceDomainStatusWithOptions(const Models::CheckIntlFixPriceDomainStatusRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Calls CheckIntlFixPriceDomainStatus to check the status and price of an international fixed-price domain name that is on sale.
+       * @summary Checks the status and price of international fixed-price domain names on sale.
        *
        * @param request CheckIntlFixPriceDomainStatusRequest
        * @return CheckIntlFixPriceDomainStatusResponse
@@ -201,7 +201,7 @@ namespace Domain20180129
       Models::CheckIntlFixPriceDomainStatusResponse checkIntlFixPriceDomainStatus(const Models::CheckIntlFixPriceDomainStatusRequest &request);
 
       /**
-       * @summary Detects the maximum number of years for which a domain name can be purchased or renewed.
+       * @summary Checks the maximum number of years for which a domain name can be purchased or renewed.
        *
        * @param request CheckMaxYearOfServerLockRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -210,7 +210,7 @@ namespace Domain20180129
       Models::CheckMaxYearOfServerLockResponse checkMaxYearOfServerLockWithOptions(const Models::CheckMaxYearOfServerLockRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Detects the maximum number of years for which a domain name can be purchased or renewed.
+       * @summary Checks the maximum number of years for which a domain name can be purchased or renewed.
        *
        * @param request CheckMaxYearOfServerLockRequest
        * @return CheckMaxYearOfServerLockResponse
@@ -218,7 +218,7 @@ namespace Domain20180129
       Models::CheckMaxYearOfServerLockResponse checkMaxYearOfServerLock(const Models::CheckMaxYearOfServerLockRequest &request);
 
       /**
-       * @summary Checks whether the domain name has a registry lock service request with the **Processing** status at the domain name registry.
+       * @summary Checks whether a registry lock application for the domain name is in the processing state.
        *
        * @param request CheckProcessingServerLockApplyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -227,7 +227,7 @@ namespace Domain20180129
       Models::CheckProcessingServerLockApplyResponse checkProcessingServerLockApplyWithOptions(const Models::CheckProcessingServerLockApplyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Checks whether the domain name has a registry lock service request with the **Processing** status at the domain name registry.
+       * @summary Checks whether a registry lock application for the domain name is in the processing state.
        *
        * @param request CheckProcessingServerLockApplyRequest
        * @return CheckProcessingServerLockApplyResponse
@@ -235,7 +235,7 @@ namespace Domain20180129
       Models::CheckProcessingServerLockApplyResponse checkProcessingServerLockApply(const Models::CheckProcessingServerLockApplyRequest &request);
 
       /**
-       * @summary Invoke the CheckTransferInFeasibility API to validate whether a domain name can be transferred in.
+       * @summary Checks whether a domain name can be transferred in.
        *
        * @param request CheckTransferInFeasibilityRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -244,7 +244,7 @@ namespace Domain20180129
       Models::CheckTransferInFeasibilityResponse checkTransferInFeasibilityWithOptions(const Models::CheckTransferInFeasibilityRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the CheckTransferInFeasibility API to validate whether a domain name can be transferred in.
+       * @summary Checks whether a domain name can be transferred in.
        *
        * @param request CheckTransferInFeasibilityRequest
        * @return CheckTransferInFeasibilityResponse
@@ -252,9 +252,9 @@ namespace Domain20180129
       Models::CheckTransferInFeasibilityResponse checkTransferInFeasibility(const Models::CheckTransferInFeasibilityRequest &request);
 
       /**
-       * @summary Invoke ConfirmTransferInEmail to confirm the transfer-in mailbox.
+       * @summary Confirms the transfer-in email address.
        *
-       * @description Directly confirm the transfer-in mailbox.
+       * @description Directly confirms the transfer-in email address.
        *
        * @param request ConfirmTransferInEmailRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -263,9 +263,9 @@ namespace Domain20180129
       Models::ConfirmTransferInEmailResponse confirmTransferInEmailWithOptions(const Models::ConfirmTransferInEmailRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke ConfirmTransferInEmail to confirm the transfer-in mailbox.
+       * @summary Confirms the transfer-in email address.
        *
-       * @description Directly confirm the transfer-in mailbox.
+       * @description Directly confirms the transfer-in email address.
        *
        * @param request ConfirmTransferInEmailRequest
        * @return ConfirmTransferInEmailResponse
@@ -273,7 +273,7 @@ namespace Domain20180129
       Models::ConfirmTransferInEmailResponse confirmTransferInEmail(const Models::ConfirmTransferInEmailRequest &request);
 
       /**
-       * @summary Creates an international fixed-price domain name order by calling CreateIntlFixedPriceDomainOrder.
+       * @summary Creates an international fixed-price domain name order.
        *
        * @param request CreateIntlFixedPriceDomainOrderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -282,7 +282,7 @@ namespace Domain20180129
       Models::CreateIntlFixedPriceDomainOrderResponse createIntlFixedPriceDomainOrderWithOptions(const Models::CreateIntlFixedPriceDomainOrderRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates an international fixed-price domain name order by calling CreateIntlFixedPriceDomainOrder.
+       * @summary Creates an international fixed-price domain name order.
        *
        * @param request CreateIntlFixedPriceDomainOrderRequest
        * @return CreateIntlFixedPriceDomainOrderResponse
@@ -290,7 +290,7 @@ namespace Domain20180129
       Models::CreateIntlFixedPriceDomainOrderResponse createIntlFixedPriceDomainOrder(const Models::CreateIntlFixedPriceDomainOrderRequest &request);
 
       /**
-       * @summary Batch delete domain contact templates.
+       * @summary Deletes multiple domain name registrant profiles.
        *
        * @param request DeleteContactTemplatesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -299,7 +299,7 @@ namespace Domain20180129
       Models::DeleteContactTemplatesResponse deleteContactTemplatesWithOptions(const Models::DeleteContactTemplatesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Batch delete domain contact templates.
+       * @summary Deletes multiple domain name registrant profiles.
        *
        * @param request DeleteContactTemplatesRequest
        * @return DeleteContactTemplatesResponse
@@ -324,9 +324,9 @@ namespace Domain20180129
       Models::DeleteDomainGroupResponse deleteDomainGroup(const Models::DeleteDomainGroupRequest &request);
 
       /**
-       * @summary Invoke the DeleteEmailVerification API to delete an email address that has passed verification.
+       * @summary Deletes email addresses that have passed email verification.
        *
-       * @description > If you want to use the email address again after deletion, you must complete email verification again.
+       * @description > To continue using an email address after it is deleted, you must complete email verification again.
        *
        * @param request DeleteEmailVerificationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -335,9 +335,9 @@ namespace Domain20180129
       Models::DeleteEmailVerificationResponse deleteEmailVerificationWithOptions(const Models::DeleteEmailVerificationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the DeleteEmailVerification API to delete an email address that has passed verification.
+       * @summary Deletes email addresses that have passed email verification.
        *
-       * @description > If you want to use the email address again after deletion, you must complete email verification again.
+       * @description > To continue using an email address after it is deleted, you must complete email verification again.
        *
        * @param request DeleteEmailVerificationRequest
        * @return DeleteEmailVerificationResponse
@@ -345,7 +345,7 @@ namespace Domain20180129
       Models::DeleteEmailVerificationResponse deleteEmailVerification(const Models::DeleteEmailVerificationRequest &request);
 
       /**
-       * @summary Invoke the DeleteRegistrantProfile API to delete a specified domain name registrant profile.
+       * @summary Deletes a specified domain name registrant profile.
        *
        * @description > If the API call succeeds, the System immediately deletes the corresponding domain name registrant profile.
        *
@@ -356,7 +356,7 @@ namespace Domain20180129
       Models::DeleteRegistrantProfileResponse deleteRegistrantProfileWithOptions(const Models::DeleteRegistrantProfileRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the DeleteRegistrantProfile API to delete a specified domain name registrant profile.
+       * @summary Deletes a specified domain name registrant profile.
        *
        * @description > If the API call succeeds, the System immediately deletes the corresponding domain name registrant profile.
        *
@@ -366,7 +366,7 @@ namespace Domain20180129
       Models::DeleteRegistrantProfileResponse deleteRegistrantProfile(const Models::DeleteRegistrantProfileRequest &request);
 
       /**
-       * @summary Retrieves information from the domain name knowledge base.
+       * @summary Queries the domain name knowledge base.
        *
        * @param request DomainKnowledgeRetrieveRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -375,7 +375,7 @@ namespace Domain20180129
       Models::DomainKnowledgeRetrieveResponse domainKnowledgeRetrieveWithOptions(const Models::DomainKnowledgeRetrieveRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves information from the domain name knowledge base.
+       * @summary Queries the domain name knowledge base.
        *
        * @param request DomainKnowledgeRetrieveRequest
        * @return DomainKnowledgeRetrieveResponse
@@ -383,7 +383,7 @@ namespace Domain20180129
       Models::DomainKnowledgeRetrieveResponse domainKnowledgeRetrieve(const Models::DomainKnowledgeRetrieveRequest &request);
 
       /**
-       * @summary Cancel the special business process for a domain name
+       * @summary Cancels the special business process for a domain name.
        *
        * @param request DomainSpecialBizCancelRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -392,7 +392,7 @@ namespace Domain20180129
       Models::DomainSpecialBizCancelResponse domainSpecialBizCancelWithOptions(const Models::DomainSpecialBizCancelRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Cancel the special business process for a domain name
+       * @summary Cancels the special business process for a domain name.
        *
        * @param request DomainSpecialBizCancelRequest
        * @return DomainSpecialBizCancelResponse
@@ -417,7 +417,7 @@ namespace Domain20180129
       Models::EmailVerifiedResponse emailVerified(const Models::EmailVerifiedRequest &request);
 
       /**
-       * @summary Invoke FuzzyMatchDomainSensitiveWord to check whether a domain name contains sensitive words.
+       * @summary Checks whether a domain name contains sensitive words.
        *
        * @param request FuzzyMatchDomainSensitiveWordRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -426,7 +426,7 @@ namespace Domain20180129
       Models::FuzzyMatchDomainSensitiveWordResponse fuzzyMatchDomainSensitiveWordWithOptions(const Models::FuzzyMatchDomainSensitiveWordRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke FuzzyMatchDomainSensitiveWord to check whether a domain name contains sensitive words.
+       * @summary Checks whether a domain name contains sensitive words.
        *
        * @param request FuzzyMatchDomainSensitiveWordRequest
        * @return FuzzyMatchDomainSensitiveWordResponse
@@ -434,7 +434,7 @@ namespace Domain20180129
       Models::FuzzyMatchDomainSensitiveWordResponse fuzzyMatchDomainSensitiveWord(const Models::FuzzyMatchDomainSensitiveWordRequest &request);
 
       /**
-       * @summary Queries the list of domain names for fixed-price orders at the international site (alibabacloud.com).
+       * @summary Retrieves the URL for the list of international fixed-price domain names for sale.
        *
        * @param request GetIntlFixPriceDomainListUrlRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -443,7 +443,7 @@ namespace Domain20180129
       Models::GetIntlFixPriceDomainListUrlResponse getIntlFixPriceDomainListUrlWithOptions(const Models::GetIntlFixPriceDomainListUrlRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of domain names for fixed-price orders at the international site (alibabacloud.com).
+       * @summary Retrieves the URL for the list of international fixed-price domain names for sale.
        *
        * @param request GetIntlFixPriceDomainListUrlRequest
        * @return GetIntlFixPriceDomainListUrlResponse
@@ -451,7 +451,7 @@ namespace Domain20180129
       Models::GetIntlFixPriceDomainListUrlResponse getIntlFixPriceDomainListUrl(const Models::GetIntlFixPriceDomainListUrlRequest &request);
 
       /**
-       * @summary Invoke GetOperationOssUploadPolicy to obtain the storage information for review materials.
+       * @summary Retrieves the storage information for audit materials.
        *
        * @param request GetOperationOssUploadPolicyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -460,7 +460,7 @@ namespace Domain20180129
       Models::GetOperationOssUploadPolicyResponse getOperationOssUploadPolicyWithOptions(const Models::GetOperationOssUploadPolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke GetOperationOssUploadPolicy to obtain the storage information for review materials.
+       * @summary Retrieves the storage information for audit materials.
        *
        * @param request GetOperationOssUploadPolicyRequest
        * @return GetOperationOssUploadPolicyResponse
@@ -468,7 +468,7 @@ namespace Domain20180129
       Models::GetOperationOssUploadPolicyResponse getOperationOssUploadPolicy(const Models::GetOperationOssUploadPolicyRequest &request);
 
       /**
-       * @summary Obtain the authorization policy corresponding to the ".restaurant" and ".trademark" domain names.
+       * @summary Retrieves the authorization policies for ".restaurant" and ".trademark" domain names.
        *
        * @param request GetQualificationUploadPolicyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -477,7 +477,7 @@ namespace Domain20180129
       Models::GetQualificationUploadPolicyResponse getQualificationUploadPolicyWithOptions(const Models::GetQualificationUploadPolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtain the authorization policy corresponding to the ".restaurant" and ".trademark" domain names.
+       * @summary Retrieves the authorization policies for ".restaurant" and ".trademark" domain names.
        *
        * @param request GetQualificationUploadPolicyRequest
        * @return GetQualificationUploadPolicyResponse
@@ -485,7 +485,7 @@ namespace Domain20180129
       Models::GetQualificationUploadPolicyResponse getQualificationUploadPolicy(const Models::GetQualificationUploadPolicyRequest &request);
 
       /**
-       * @summary Invoke the ListEmailVerification API to query the email verification list.
+       * @summary Queries the email verification list.
        *
        * @param request ListEmailVerificationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -494,7 +494,7 @@ namespace Domain20180129
       Models::ListEmailVerificationResponse listEmailVerificationWithOptions(const Models::ListEmailVerificationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the ListEmailVerification API to query the email verification list.
+       * @summary Queries the email verification list.
        *
        * @param request ListEmailVerificationRequest
        * @return ListEmailVerificationResponse
@@ -502,7 +502,7 @@ namespace Domain20180129
       Models::ListEmailVerificationResponse listEmailVerification(const Models::ListEmailVerificationRequest &request);
 
       /**
-       * @summary Queries information about domain names for which registry locks are enabled.
+       * @summary Queries the registry lock list for domain names.
        *
        * @param request ListServerLockRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -511,7 +511,7 @@ namespace Domain20180129
       Models::ListServerLockResponse listServerLockWithOptions(const Models::ListServerLockRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries information about domain names for which registry locks are enabled.
+       * @summary Queries the registry lock list for domain names.
        *
        * @param request ListServerLockRequest
        * @return ListServerLockResponse
@@ -519,7 +519,7 @@ namespace Domain20180129
       Models::ListServerLockResponse listServerLock(const Models::ListServerLockRequest &request);
 
       /**
-       * @summary Call `LookupTmchNotice` to look up a trademark term from the TMCH by passing it as the `key`.
+       * @summary Queries Trademark Clearinghouse (TMCH) information based on the specified claim key.
        *
        * @param request LookupTmchNoticeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -528,7 +528,7 @@ namespace Domain20180129
       Models::LookupTmchNoticeResponse lookupTmchNoticeWithOptions(const Models::LookupTmchNoticeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Call `LookupTmchNotice` to look up a trademark term from the TMCH by passing it as the `key`.
+       * @summary Queries Trademark Clearinghouse (TMCH) information based on the specified claim key.
        *
        * @param request LookupTmchNoticeRequest
        * @return LookupTmchNoticeResponse
@@ -536,9 +536,9 @@ namespace Domain20180129
       Models::LookupTmchNoticeResponse lookupTmchNotice(const Models::LookupTmchNoticeRequest &request);
 
       /**
-       * @summary Invoke PollTaskResult to obtain a list of domain name job details that have completed execution (including jobs that succeeded or failed and exceeded the retry count).
+       * @summary Queries the details of completed domain name tasks, including successful tasks and failed tasks that have exceeded the maximum number of retries.
        *
-       * @description This API must be used together with [AcknowledgeTaskResult](~~AcknowledgeTaskResult~~) to confirm job results. Once a job result is confirmed, the corresponding job record can no longer be queried through this API.
+       * @description This operation must be used together with [AcknowledgeTaskResult](~~AcknowledgeTaskResult~~) to confirm task results. After a task result is confirmed, the corresponding task record can no longer be queried by using this operation.
        *
        * @param request PollTaskResultRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -547,9 +547,9 @@ namespace Domain20180129
       Models::PollTaskResultResponse pollTaskResultWithOptions(const Models::PollTaskResultRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke PollTaskResult to obtain a list of domain name job details that have completed execution (including jobs that succeeded or failed and exceeded the retry count).
+       * @summary Queries the details of completed domain name tasks, including successful tasks and failed tasks that have exceeded the maximum number of retries.
        *
-       * @description This API must be used together with [AcknowledgeTaskResult](~~AcknowledgeTaskResult~~) to confirm job results. Once a job result is confirmed, the corresponding job record can no longer be queried through this API.
+       * @description This operation must be used together with [AcknowledgeTaskResult](~~AcknowledgeTaskResult~~) to confirm task results. After a task result is confirmed, the corresponding task record can no longer be queried by using this operation.
        *
        * @param request PollTaskResultRequest
        * @return PollTaskResultResponse
@@ -557,7 +557,7 @@ namespace Domain20180129
       Models::PollTaskResultResponse pollTaskResult(const Models::PollTaskResultRequest &request);
 
       /**
-       * @summary Invoke QueryAdvancedDomainList to perform an advanced search of the domain name list.
+       * @summary Performs an advanced search of the domain name list.
        *
        * @description Search for domain names under your current Alibaba Cloud account that meet specific conditions. A maximum of **5000** entries are displayed. If the result reaches **5000** entries, narrow your search scope.
        *
@@ -568,7 +568,7 @@ namespace Domain20180129
       Models::QueryAdvancedDomainListResponse queryAdvancedDomainListWithOptions(const Models::QueryAdvancedDomainListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke QueryAdvancedDomainList to perform an advanced search of the domain name list.
+       * @summary Performs an advanced search of the domain name list.
        *
        * @description Search for domain names under your current Alibaba Cloud account that meet specific conditions. A maximum of **5000** entries are displayed. If the result reaches **5000** entries, narrow your search scope.
        *
@@ -578,7 +578,7 @@ namespace Domain20180129
       Models::QueryAdvancedDomainListResponse queryAdvancedDomainList(const Models::QueryAdvancedDomainListRequest &request);
 
       /**
-       * @summary Invoke the QueryArtExtension API to query Art extension information.
+       * @summary Queries the information about an Art extension.
        *
        * @param request QueryArtExtensionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -587,7 +587,7 @@ namespace Domain20180129
       Models::QueryArtExtensionResponse queryArtExtensionWithOptions(const Models::QueryArtExtensionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the QueryArtExtension API to query Art extension information.
+       * @summary Queries the information about an Art extension.
        *
        * @param request QueryArtExtensionRequest
        * @return QueryArtExtensionResponse
@@ -595,7 +595,7 @@ namespace Domain20180129
       Models::QueryArtExtensionResponse queryArtExtension(const Models::QueryArtExtensionRequest &request);
 
       /**
-       * @summary Call QueryChangeLogList to get a paginated list of the operation logs.
+       * @summary Queries the operation logs under your current Alibaba Cloud account by page.
        *
        * @param request QueryChangeLogListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -604,7 +604,7 @@ namespace Domain20180129
       Models::QueryChangeLogListResponse queryChangeLogListWithOptions(const Models::QueryChangeLogListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Call QueryChangeLogList to get a paginated list of the operation logs.
+       * @summary Queries the operation logs under your current Alibaba Cloud account by page.
        *
        * @param request QueryChangeLogListRequest
        * @return QueryChangeLogListResponse
@@ -612,7 +612,7 @@ namespace Domain20180129
       Models::QueryChangeLogListResponse queryChangeLogList(const Models::QueryChangeLogListRequest &request);
 
       /**
-       * @summary Invoke QueryContactInfo to query domain contact information.
+       * @summary Queries the contact information of a domain name.
        *
        * @param request QueryContactInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -621,7 +621,7 @@ namespace Domain20180129
       Models::QueryContactInfoResponse queryContactInfoWithOptions(const Models::QueryContactInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke QueryContactInfo to query domain contact information.
+       * @summary Queries the contact information of a domain name.
        *
        * @param request QueryContactInfoRequest
        * @return QueryContactInfoResponse
@@ -629,7 +629,7 @@ namespace Domain20180129
       Models::QueryContactInfoResponse queryContactInfo(const Models::QueryContactInfoRequest &request);
 
       /**
-       * @summary Invoke QueryDSRecord to query the DS records of a domain name.
+       * @summary Queries the DS records of a domain name.
        *
        * @param request QueryDSRecordRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -638,7 +638,7 @@ namespace Domain20180129
       Models::QueryDSRecordResponse queryDSRecordWithOptions(const Models::QueryDSRecordRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke QueryDSRecord to query the DS records of a domain name.
+       * @summary Queries the DS records of a domain name.
        *
        * @param request QueryDSRecordRequest
        * @return QueryDSRecordResponse
@@ -646,7 +646,7 @@ namespace Domain20180129
       Models::QueryDSRecordResponse queryDSRecord(const Models::QueryDSRecordRequest &request);
 
       /**
-       * @summary Queries the DNS host for a domain name.
+       * @summary Queries the DNS host of a domain name.
        *
        * @param request QueryDnsHostRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -655,7 +655,7 @@ namespace Domain20180129
       Models::QueryDnsHostResponse queryDnsHostWithOptions(const Models::QueryDnsHostRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the DNS host for a domain name.
+       * @summary Queries the DNS host of a domain name.
        *
        * @param request QueryDnsHostRequest
        * @return QueryDnsHostResponse
@@ -663,7 +663,7 @@ namespace Domain20180129
       Models::QueryDnsHostResponse queryDnsHost(const Models::QueryDnsHostRequest &request);
 
       /**
-       * @summary Invoke the QueryDomainAdminDivision API to query Chinese administrative regions.
+       * @summary Queries Chinese administrative regions.
        *
        * @param request QueryDomainAdminDivisionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -672,7 +672,7 @@ namespace Domain20180129
       Models::QueryDomainAdminDivisionResponse queryDomainAdminDivisionWithOptions(const Models::QueryDomainAdminDivisionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the QueryDomainAdminDivision API to query Chinese administrative regions.
+       * @summary Queries Chinese administrative regions.
        *
        * @param request QueryDomainAdminDivisionRequest
        * @return QueryDomainAdminDivisionResponse
@@ -680,7 +680,7 @@ namespace Domain20180129
       Models::QueryDomainAdminDivisionResponse queryDomainAdminDivision(const Models::QueryDomainAdminDivisionRequest &request);
 
       /**
-       * @summary Call `QueryDomainByDomainName` to retrieve information about a domain name.
+       * @summary Queries the information about a domain name by domain name.
        *
        * @param request QueryDomainByDomainNameRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -689,7 +689,7 @@ namespace Domain20180129
       Models::QueryDomainByDomainNameResponse queryDomainByDomainNameWithOptions(const Models::QueryDomainByDomainNameRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Call `QueryDomainByDomainName` to retrieve information about a domain name.
+       * @summary Queries the information about a domain name by domain name.
        *
        * @param request QueryDomainByDomainNameRequest
        * @return QueryDomainByDomainNameResponse
@@ -697,7 +697,7 @@ namespace Domain20180129
       Models::QueryDomainByDomainNameResponse queryDomainByDomainName(const Models::QueryDomainByDomainNameRequest &request);
 
       /**
-       * @summary Call `QueryDomainByInstanceId` to retrieve the basic information of a domain name by instance ID.
+       * @summary Queries the basic information of a domain name based on the domain name instance ID.
        *
        * @param request QueryDomainByInstanceIdRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -706,7 +706,7 @@ namespace Domain20180129
       Models::QueryDomainByInstanceIdResponse queryDomainByInstanceIdWithOptions(const Models::QueryDomainByInstanceIdRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Call `QueryDomainByInstanceId` to retrieve the basic information of a domain name by instance ID.
+       * @summary Queries the basic information of a domain name based on the domain name instance ID.
        *
        * @param request QueryDomainByInstanceIdRequest
        * @return QueryDomainByInstanceIdResponse
@@ -714,7 +714,7 @@ namespace Domain20180129
       Models::QueryDomainByInstanceIdResponse queryDomainByInstanceId(const Models::QueryDomainByInstanceIdRequest &request);
 
       /**
-       * @summary Queries a list of domain groups.
+       * @summary Queries the list of domain name groups.
        *
        * @param request QueryDomainGroupListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -723,7 +723,7 @@ namespace Domain20180129
       Models::QueryDomainGroupListResponse queryDomainGroupListWithOptions(const Models::QueryDomainGroupListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of domain groups.
+       * @summary Queries the list of domain name groups.
        *
        * @param request QueryDomainGroupListRequest
        * @return QueryDomainGroupListResponse
@@ -731,7 +731,7 @@ namespace Domain20180129
       Models::QueryDomainGroupListResponse queryDomainGroupList(const Models::QueryDomainGroupListRequest &request);
 
       /**
-       * @summary Returns a paginated list of domain names in your account.
+       * @summary Performs a paging query for the list of domain names under your account.
        *
        * @param request QueryDomainListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -740,7 +740,7 @@ namespace Domain20180129
       Models::QueryDomainListResponse queryDomainListWithOptions(const Models::QueryDomainListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Returns a paginated list of domain names in your account.
+       * @summary Performs a paging query for the list of domain names under your account.
        *
        * @param request QueryDomainListRequest
        * @return QueryDomainListResponse
@@ -748,7 +748,7 @@ namespace Domain20180129
       Models::QueryDomainListResponse queryDomainList(const Models::QueryDomainListRequest &request);
 
       /**
-       * @summary Invoke QueryDomainRealNameVerificationInfo to query real-name verification information for a domain name.
+       * @summary Queries the real-name verification information of a domain name.
        *
        * @param request QueryDomainRealNameVerificationInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -757,7 +757,7 @@ namespace Domain20180129
       Models::QueryDomainRealNameVerificationInfoResponse queryDomainRealNameVerificationInfoWithOptions(const Models::QueryDomainRealNameVerificationInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke QueryDomainRealNameVerificationInfo to query real-name verification information for a domain name.
+       * @summary Queries the real-name verification information of a domain name.
        *
        * @param request QueryDomainRealNameVerificationInfoRequest
        * @return QueryDomainRealNameVerificationInfoResponse
@@ -782,7 +782,7 @@ namespace Domain20180129
       Models::QueryDomainRealTimePriceResponse queryDomainRealTimePrice(const Models::QueryDomainRealTimePriceRequest &request);
 
       /**
-       * @summary Query domain name special business details
+       * @summary Queries the details of special domain name services.
        *
        * @param request QueryDomainSpecialBizDetailRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -791,7 +791,7 @@ namespace Domain20180129
       Models::QueryDomainSpecialBizDetailResponse queryDomainSpecialBizDetailWithOptions(const Models::QueryDomainSpecialBizDetailRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Query domain name special business details
+       * @summary Queries the details of special domain name services.
        *
        * @param request QueryDomainSpecialBizDetailRequest
        * @return QueryDomainSpecialBizDetailResponse
@@ -799,7 +799,7 @@ namespace Domain20180129
       Models::QueryDomainSpecialBizDetailResponse queryDomainSpecialBizDetail(const Models::QueryDomainSpecialBizDetailRequest &request);
 
       /**
-       * @summary Query domain special business details by domain name
+       * @summary Queries the details of special domain name services for a domain name.
        *
        * @param request QueryDomainSpecialBizInfoByDomainRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -808,7 +808,7 @@ namespace Domain20180129
       Models::QueryDomainSpecialBizInfoByDomainResponse queryDomainSpecialBizInfoByDomainWithOptions(const Models::QueryDomainSpecialBizInfoByDomainRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Query domain special business details by domain name
+       * @summary Queries the details of special domain name services for a domain name.
        *
        * @param request QueryDomainSpecialBizInfoByDomainRequest
        * @return QueryDomainSpecialBizInfoByDomainResponse
@@ -816,7 +816,7 @@ namespace Domain20180129
       Models::QueryDomainSpecialBizInfoByDomainResponse queryDomainSpecialBizInfoByDomain(const Models::QueryDomainSpecialBizInfoByDomainRequest &request);
 
       /**
-       * @summary Queries the available domain name suffixes.
+       * @summary Queries the list of domain name suffixes for advanced search.
        *
        * @param request QueryDomainSuffixRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -825,7 +825,7 @@ namespace Domain20180129
       Models::QueryDomainSuffixResponse queryDomainSuffixWithOptions(const Models::QueryDomainSuffixRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the available domain name suffixes.
+       * @summary Queries the list of domain name suffixes for advanced search.
        *
        * @param request QueryDomainSuffixRequest
        * @return QueryDomainSuffixResponse
@@ -833,7 +833,7 @@ namespace Domain20180129
       Models::QueryDomainSuffixResponse queryDomainSuffix(const Models::QueryDomainSuffixRequest &request);
 
       /**
-       * @summary Invoke the QueryEmailVerification API to query the email verification result.
+       * @summary Queries the email verification result.
        *
        * @param request QueryEmailVerificationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -842,7 +842,7 @@ namespace Domain20180129
       Models::QueryEmailVerificationResponse queryEmailVerificationWithOptions(const Models::QueryEmailVerificationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the QueryEmailVerification API to query the email verification result.
+       * @summary Queries the email verification result.
        *
        * @param request QueryEmailVerificationRequest
        * @return QueryEmailVerificationResponse
@@ -850,7 +850,7 @@ namespace Domain20180129
       Models::QueryEmailVerificationResponse queryEmailVerification(const Models::QueryEmailVerificationRequest &request);
 
       /**
-       * @summary Invoke the QueryEnsAssociation API to query the wallet address attached in the ENS system.
+       * @summary Queries the wallet address attached in the ENS system.
        *
        * @param request QueryEnsAssociationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -859,7 +859,7 @@ namespace Domain20180129
       Models::QueryEnsAssociationResponse queryEnsAssociationWithOptions(const Models::QueryEnsAssociationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the QueryEnsAssociation API to query the wallet address attached in the ENS system.
+       * @summary Queries the wallet address attached in the ENS system.
        *
        * @param request QueryEnsAssociationRequest
        * @return QueryEnsAssociationResponse
@@ -867,7 +867,7 @@ namespace Domain20180129
       Models::QueryEnsAssociationResponse queryEnsAssociation(const Models::QueryEnsAssociationRequest &request);
 
       /**
-       * @summary Query the reasons for real-name verification (including naming review) failure for a domain name.
+       * @summary Queries the reasons for domain name real-name verification failures, including naming review failures.
        *
        * @param request QueryFailReasonForDomainRealNameVerificationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -876,7 +876,7 @@ namespace Domain20180129
       Models::QueryFailReasonForDomainRealNameVerificationResponse queryFailReasonForDomainRealNameVerificationWithOptions(const Models::QueryFailReasonForDomainRealNameVerificationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Query the reasons for real-name verification (including naming review) failure for a domain name.
+       * @summary Queries the reasons for domain name real-name verification failures, including naming review failures.
        *
        * @param request QueryFailReasonForDomainRealNameVerificationRequest
        * @return QueryFailReasonForDomainRealNameVerificationResponse
@@ -884,7 +884,7 @@ namespace Domain20180129
       Models::QueryFailReasonForDomainRealNameVerificationResponse queryFailReasonForDomainRealNameVerification(const Models::QueryFailReasonForDomainRealNameVerificationRequest &request);
 
       /**
-       * @summary Invoke the QueryFailReasonForRegistrantProfileRealNameVerification API to query the reasons why identity verification for an information template failed the Review.
+       * @summary Queries the reason for the real-name verification failure of a registrant profile.
        *
        * @param request QueryFailReasonForRegistrantProfileRealNameVerificationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -893,7 +893,7 @@ namespace Domain20180129
       Models::QueryFailReasonForRegistrantProfileRealNameVerificationResponse queryFailReasonForRegistrantProfileRealNameVerificationWithOptions(const Models::QueryFailReasonForRegistrantProfileRealNameVerificationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the QueryFailReasonForRegistrantProfileRealNameVerification API to query the reasons why identity verification for an information template failed the Review.
+       * @summary Queries the reason for the real-name verification failure of a registrant profile.
        *
        * @param request QueryFailReasonForRegistrantProfileRealNameVerificationRequest
        * @return QueryFailReasonForRegistrantProfileRealNameVerificationResponse
@@ -901,7 +901,7 @@ namespace Domain20180129
       Models::QueryFailReasonForRegistrantProfileRealNameVerificationResponse queryFailReasonForRegistrantProfileRealNameVerification(const Models::QueryFailReasonForRegistrantProfileRealNameVerificationRequest &request);
 
       /**
-       * @summary Query the reasons for qualification verification failure for ".restaurant" and ".trademark" domain names.
+       * @summary Queries the reasons for qualification verification failures of ".restaurant" and ".trademark" domain names.
        *
        * @param request QueryFailingReasonListForQualificationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -910,7 +910,7 @@ namespace Domain20180129
       Models::QueryFailingReasonListForQualificationResponse queryFailingReasonListForQualificationWithOptions(const Models::QueryFailingReasonListForQualificationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Query the reasons for qualification verification failure for ".restaurant" and ".trademark" domain names.
+       * @summary Queries the reasons for qualification verification failures of ".restaurant" and ".trademark" domain names.
        *
        * @param request QueryFailingReasonListForQualificationRequest
        * @return QueryFailingReasonListForQualificationResponse
@@ -918,7 +918,7 @@ namespace Domain20180129
       Models::QueryFailingReasonListForQualificationResponse queryFailingReasonListForQualification(const Models::QueryFailingReasonListForQualificationRequest &request);
 
       /**
-       * @summary Queries the list of international fixed-price orders by calling QueryIntlFixedPriceOrderList.
+       * @summary Queries the list of international fixed-price orders.
        *
        * @param request QueryIntlFixedPriceOrderListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -927,7 +927,7 @@ namespace Domain20180129
       Models::QueryIntlFixedPriceOrderListResponse queryIntlFixedPriceOrderListWithOptions(const Models::QueryIntlFixedPriceOrderListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of international fixed-price orders by calling QueryIntlFixedPriceOrderList.
+       * @summary Queries the list of international fixed-price orders.
        *
        * @param request QueryIntlFixedPriceOrderListRequest
        * @return QueryIntlFixedPriceOrderListResponse
@@ -935,7 +935,7 @@ namespace Domain20180129
       Models::QueryIntlFixedPriceOrderListResponse queryIntlFixedPriceOrderList(const Models::QueryIntlFixedPriceOrderListRequest &request);
 
       /**
-       * @summary Invoke QueryLocalEnsAssociation to query the ENS binding address recorded in the Alibaba Cloud system.
+       * @summary Queries the ENS binding address recorded in the Alibaba Cloud system.
        *
        * @param request QueryLocalEnsAssociationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -944,7 +944,7 @@ namespace Domain20180129
       Models::QueryLocalEnsAssociationResponse queryLocalEnsAssociationWithOptions(const Models::QueryLocalEnsAssociationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke QueryLocalEnsAssociation to query the ENS binding address recorded in the Alibaba Cloud system.
+       * @summary Queries the ENS binding address recorded in the Alibaba Cloud system.
        *
        * @param request QueryLocalEnsAssociationRequest
        * @return QueryLocalEnsAssociationResponse
@@ -952,7 +952,7 @@ namespace Domain20180129
       Models::QueryLocalEnsAssociationResponse queryLocalEnsAssociation(const Models::QueryLocalEnsAssociationRequest &request);
 
       /**
-       * @summary Invoke the QueryOperationAuditInfoDetail API to query the details of a self-service operation review record.
+       * @summary Queries the details of audit records for self-service operations.
        *
        * @param request QueryOperationAuditInfoDetailRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -961,7 +961,7 @@ namespace Domain20180129
       Models::QueryOperationAuditInfoDetailResponse queryOperationAuditInfoDetailWithOptions(const Models::QueryOperationAuditInfoDetailRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the QueryOperationAuditInfoDetail API to query the details of a self-service operation review record.
+       * @summary Queries the details of audit records for self-service operations.
        *
        * @param request QueryOperationAuditInfoDetailRequest
        * @return QueryOperationAuditInfoDetailResponse
@@ -969,7 +969,7 @@ namespace Domain20180129
       Models::QueryOperationAuditInfoDetailResponse queryOperationAuditInfoDetail(const Models::QueryOperationAuditInfoDetailRequest &request);
 
       /**
-       * @summary You can invoke QueryOperationAuditInfoList to query the list of review records for self-service operations.
+       * @summary Queries the audit records for self-service operations.
        *
        * @param request QueryOperationAuditInfoListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -978,7 +978,7 @@ namespace Domain20180129
       Models::QueryOperationAuditInfoListResponse queryOperationAuditInfoListWithOptions(const Models::QueryOperationAuditInfoListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary You can invoke QueryOperationAuditInfoList to query the list of review records for self-service operations.
+       * @summary Queries the audit records for self-service operations.
        *
        * @param request QueryOperationAuditInfoListRequest
        * @return QueryOperationAuditInfoListResponse
@@ -1003,7 +1003,7 @@ namespace Domain20180129
       Models::QueryQualificationDetailResponse queryQualificationDetail(const Models::QueryQualificationDetailRequest &request);
 
       /**
-       * @summary Invoke the QueryRegistrantProfileRealNameVerificationInfo API to query the identity verification documents of an information template.
+       * @summary Queries the real-name verification materials of a registrant profile.
        *
        * @param request QueryRegistrantProfileRealNameVerificationInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1012,7 +1012,7 @@ namespace Domain20180129
       Models::QueryRegistrantProfileRealNameVerificationInfoResponse queryRegistrantProfileRealNameVerificationInfoWithOptions(const Models::QueryRegistrantProfileRealNameVerificationInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the QueryRegistrantProfileRealNameVerificationInfo API to query the identity verification documents of an information template.
+       * @summary Queries the real-name verification materials of a registrant profile.
        *
        * @param request QueryRegistrantProfileRealNameVerificationInfoRequest
        * @return QueryRegistrantProfileRealNameVerificationInfoResponse
@@ -1022,9 +1022,9 @@ namespace Domain20180129
       /**
        * @summary Queries the domain name registrant profiles under the current account.
        *
-       * @description You can pass in optional parameters to help you find registrant profiles more precisely. For example:
-       * - If you already know the ID of a registrant profile, you can pass in the registrant profile ID to query detailed profile information.
-       * - If you do not know the ID of a registrant profile, you can pass in parameters such as the domain name registrant name to query detailed profile information.
+       * @description You can specify optional parameters to search for registrant profiles more accurately. Examples:
+       * - If you know the ID of the registrant profile, you can specify the ID to query the detailed profile information.
+       * - If you do not know the ID of the registrant profile, you can specify parameters such as the domain name registrant name to query the detailed profile information.
        *
        * @param request QueryRegistrantProfilesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1035,9 +1035,9 @@ namespace Domain20180129
       /**
        * @summary Queries the domain name registrant profiles under the current account.
        *
-       * @description You can pass in optional parameters to help you find registrant profiles more precisely. For example:
-       * - If you already know the ID of a registrant profile, you can pass in the registrant profile ID to query detailed profile information.
-       * - If you do not know the ID of a registrant profile, you can pass in parameters such as the domain name registrant name to query detailed profile information.
+       * @description You can specify optional parameters to search for registrant profiles more accurately. Examples:
+       * - If you know the ID of the registrant profile, you can specify the ID to query the detailed profile information.
+       * - If you do not know the ID of the registrant profile, you can specify parameters such as the domain name registrant name to query the detailed profile information.
        *
        * @param request QueryRegistrantProfilesRequest
        * @return QueryRegistrantProfilesResponse
@@ -1045,7 +1045,7 @@ namespace Domain20180129
       Models::QueryRegistrantProfilesResponse queryRegistrantProfiles(const Models::QueryRegistrantProfilesRequest &request);
 
       /**
-       * @summary Query the registry lock details of a domain name.
+       * @summary Queries the details of the registry lock for a domain name.
        *
        * @param request QueryServerLockRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1054,7 +1054,7 @@ namespace Domain20180129
       Models::QueryServerLockResponse queryServerLockWithOptions(const Models::QueryServerLockRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Query the registry lock details of a domain name.
+       * @summary Queries the details of the registry lock for a domain name.
        *
        * @param request QueryServerLockRequest
        * @return QueryServerLockResponse
@@ -1062,7 +1062,7 @@ namespace Domain20180129
       Models::QueryServerLockResponse queryServerLock(const Models::QueryServerLockRequest &request);
 
       /**
-       * @summary You can invoke QueryTaskDetailHistory to perform a paged query on the detail history list of a specified domain name job.
+       * @summary Queries the history list of details for a specified domain name node by paging.
        *
        * @param request QueryTaskDetailHistoryRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1071,7 +1071,7 @@ namespace Domain20180129
       Models::QueryTaskDetailHistoryResponse queryTaskDetailHistoryWithOptions(const Models::QueryTaskDetailHistoryRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary You can invoke QueryTaskDetailHistory to perform a paged query on the detail history list of a specified domain name job.
+       * @summary Queries the history list of details for a specified domain name node by paging.
        *
        * @param request QueryTaskDetailHistoryRequest
        * @return QueryTaskDetailHistoryResponse
@@ -1079,7 +1079,7 @@ namespace Domain20180129
       Models::QueryTaskDetailHistoryResponse queryTaskDetailHistory(const Models::QueryTaskDetailHistoryRequest &request);
 
       /**
-       * @summary Queries the details list of a specified domain name task by paging.
+       * @summary Queries a paginated list of task details for a specified domain name.
        *
        * @param request QueryTaskDetailListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1088,7 +1088,7 @@ namespace Domain20180129
       Models::QueryTaskDetailListResponse queryTaskDetailListWithOptions(const Models::QueryTaskDetailListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details list of a specified domain name task by paging.
+       * @summary Queries a paginated list of task details for a specified domain name.
        *
        * @param request QueryTaskDetailListRequest
        * @return QueryTaskDetailListResponse
@@ -1096,7 +1096,7 @@ namespace Domain20180129
       Models::QueryTaskDetailListResponse queryTaskDetailList(const Models::QueryTaskDetailListRequest &request);
 
       /**
-       * @summary You can invoke QueryTaskInfoHistory to perform a paged query of the domain name job history list under your account.
+       * @summary Invokes QueryTaskInfoHistory to perform a paging query for the history of domain name nodes in your account.
        *
        * @param request QueryTaskInfoHistoryRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1105,7 +1105,7 @@ namespace Domain20180129
       Models::QueryTaskInfoHistoryResponse queryTaskInfoHistoryWithOptions(const Models::QueryTaskInfoHistoryRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary You can invoke QueryTaskInfoHistory to perform a paged query of the domain name job history list under your account.
+       * @summary Invokes QueryTaskInfoHistory to perform a paging query for the history of domain name nodes in your account.
        *
        * @param request QueryTaskInfoHistoryRequest
        * @return QueryTaskInfoHistoryResponse
@@ -1113,7 +1113,7 @@ namespace Domain20180129
       Models::QueryTaskInfoHistoryResponse queryTaskInfoHistory(const Models::QueryTaskInfoHistoryRequest &request);
 
       /**
-       * @summary Invoke QueryTaskList to perform a paged query of the domain name job list under your account.
+       * @summary Queries a paginated list of domain name tasks under your account.
        *
        * @param request QueryTaskListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1122,7 +1122,7 @@ namespace Domain20180129
       Models::QueryTaskListResponse queryTaskListWithOptions(const Models::QueryTaskListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke QueryTaskList to perform a paged query of the domain name job list under your account.
+       * @summary Queries a paginated list of domain name tasks under your account.
        *
        * @param request QueryTaskListRequest
        * @return QueryTaskListResponse
@@ -1130,7 +1130,7 @@ namespace Domain20180129
       Models::QueryTaskListResponse queryTaskList(const Models::QueryTaskListRequest &request);
 
       /**
-       * @summary Invoke QueryTransferInByInstanceId to query domain name transfer-in information by instance ID.
+       * @summary Queries the domain name transfer-in information based on the instance ID.
        *
        * @param request QueryTransferInByInstanceIdRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1139,7 +1139,7 @@ namespace Domain20180129
       Models::QueryTransferInByInstanceIdResponse queryTransferInByInstanceIdWithOptions(const Models::QueryTransferInByInstanceIdRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke QueryTransferInByInstanceId to query domain name transfer-in information by instance ID.
+       * @summary Queries the domain name transfer-in information based on the instance ID.
        *
        * @param request QueryTransferInByInstanceIdRequest
        * @return QueryTransferInByInstanceIdResponse
@@ -1147,7 +1147,7 @@ namespace Domain20180129
       Models::QueryTransferInByInstanceIdResponse queryTransferInByInstanceId(const Models::QueryTransferInByInstanceIdRequest &request);
 
       /**
-       * @summary Invoke QueryTransferInList to query the domain name transfer-in list.
+       * @summary Queries the domain name transfer-in list.
        *
        * @param request QueryTransferInListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1156,7 +1156,7 @@ namespace Domain20180129
       Models::QueryTransferInListResponse queryTransferInListWithOptions(const Models::QueryTransferInListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke QueryTransferInList to query the domain name transfer-in list.
+       * @summary Queries the domain name transfer-in list.
        *
        * @param request QueryTransferInListRequest
        * @return QueryTransferInListResponse
@@ -1164,7 +1164,7 @@ namespace Domain20180129
       Models::QueryTransferInListResponse queryTransferInList(const Models::QueryTransferInListRequest &request);
 
       /**
-       * @summary Invoke QueryTransferOutInfo to query domain name transfer-out information.
+       * @summary Queries domain name transfer-out information.
        *
        * @param request QueryTransferOutInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1173,7 +1173,7 @@ namespace Domain20180129
       Models::QueryTransferOutInfoResponse queryTransferOutInfoWithOptions(const Models::QueryTransferOutInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke QueryTransferOutInfo to query domain name transfer-out information.
+       * @summary Queries domain name transfer-out information.
        *
        * @param request QueryTransferOutInfoRequest
        * @return QueryTransferOutInfoResponse
@@ -1181,7 +1181,7 @@ namespace Domain20180129
       Models::QueryTransferOutInfoResponse queryTransferOutInfo(const Models::QueryTransferOutInfoRequest &request);
 
       /**
-       * @summary Invoke the RegistrantProfileRealNameVerification API to submit real-name verification for an information template.
+       * @summary Submits real-name verification for a registrant profile.
        *
        * @description - Identity verification document review takes 3 to 5 business days. After the authority completes the review, you can invoke the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) API to query the identity verification result.  
        * - If identity verification fails, refer to [Reasons for Identity Verification Failure and Solutions](https://help.aliyun.com/document_detail/35885.html) for troubleshooting and resolution.
@@ -1194,7 +1194,7 @@ namespace Domain20180129
       Models::RegistrantProfileRealNameVerificationResponse registrantProfileRealNameVerificationWithOptions(const Models::RegistrantProfileRealNameVerificationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the RegistrantProfileRealNameVerification API to submit real-name verification for an information template.
+       * @summary Submits real-name verification for a registrant profile.
        *
        * @description - Identity verification document review takes 3 to 5 business days. After the authority completes the review, you can invoke the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) API to query the identity verification result.  
        * - If identity verification fails, refer to [Reasons for Identity Verification Failure and Solutions](https://help.aliyun.com/document_detail/35885.html) for troubleshooting and resolution.
@@ -1206,7 +1206,7 @@ namespace Domain20180129
       Models::RegistrantProfileRealNameVerificationResponse registrantProfileRealNameVerification(const Models::RegistrantProfileRealNameVerificationRequest &request);
 
       /**
-       * @summary Invoke the ResendEmailVerification API to resend the verification email.
+       * @summary Resends the verification email.
        *
        * @param request ResendEmailVerificationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1215,7 +1215,7 @@ namespace Domain20180129
       Models::ResendEmailVerificationResponse resendEmailVerificationWithOptions(const Models::ResendEmailVerificationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the ResendEmailVerification API to resend the verification email.
+       * @summary Resends the verification email.
        *
        * @param request ResendEmailVerificationRequest
        * @return ResendEmailVerificationResponse
@@ -1240,7 +1240,7 @@ namespace Domain20180129
       Models::ResetQualificationVerificationResponse resetQualificationVerification(const Models::ResetQualificationVerificationRequest &request);
 
       /**
-       * @summary Invoke SaveBatchDomainRemark to batch save domain name remarks.
+       * @summary Saves the remarks of multiple domain names at a time.
        *
        * @param request SaveBatchDomainRemarkRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1249,7 +1249,7 @@ namespace Domain20180129
       Models::SaveBatchDomainRemarkResponse saveBatchDomainRemarkWithOptions(const Models::SaveBatchDomainRemarkRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke SaveBatchDomainRemark to batch save domain name remarks.
+       * @summary Saves the remarks of multiple domain names at a time.
        *
        * @param request SaveBatchDomainRemarkRequest
        * @return SaveBatchDomainRemarkResponse
@@ -1280,11 +1280,11 @@ namespace Domain20180129
       /**
        * @summary Submits a batch domain name registration task.
        *
-       * @description Starting from March 1, 2022, domain names can only be registered by using real-name verified domain name registrant profiles. Passing registrant information directly to register domain names is no longer supported.
-       * To register a domain name, you must specify associated domain name to be registered, associated domain name registrant information, and the DNS servers. You must associate associated domain name registrant information by using the ID of a real-name verified domain name registrant profile. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
+       * @description Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
+       * To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
        * > - The total number of domain names registered per week cannot exceed 100,000.
-       * > - Registration payments can only be made by using the account cash balance. Credit limits are not supported.
-       * - The request parameter format for the **SaveBatchTaskForCreatingOrderActivate** operation is OrderActivateParam.N.*, where N represents the sequence number of associated domain name.
+       * > - Registration fees can be paid only by using the account cash balance. Credit limits are not supported.
+       * - In the **SaveBatchTaskForCreatingOrderActivate** operation, the request parameters are in the format of OrderActivateParam.N.*, where N represents the sequence number of the domain name.
        * To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
        *
        * @param request SaveBatchTaskForCreatingOrderActivateRequest
@@ -1296,11 +1296,11 @@ namespace Domain20180129
       /**
        * @summary Submits a batch domain name registration task.
        *
-       * @description Starting from March 1, 2022, domain names can only be registered by using real-name verified domain name registrant profiles. Passing registrant information directly to register domain names is no longer supported.
-       * To register a domain name, you must specify associated domain name to be registered, associated domain name registrant information, and the DNS servers. You must associate associated domain name registrant information by using the ID of a real-name verified domain name registrant profile. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
+       * @description Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
+       * To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
        * > - The total number of domain names registered per week cannot exceed 100,000.
-       * > - Registration payments can only be made by using the account cash balance. Credit limits are not supported.
-       * - The request parameter format for the **SaveBatchTaskForCreatingOrderActivate** operation is OrderActivateParam.N.*, where N represents the sequence number of associated domain name.
+       * > - Registration fees can be paid only by using the account cash balance. Credit limits are not supported.
+       * - In the **SaveBatchTaskForCreatingOrderActivate** operation, the request parameters are in the format of OrderActivateParam.N.*, where N represents the sequence number of the domain name.
        * To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
        *
        * @param request SaveBatchTaskForCreatingOrderActivateRequest
@@ -1309,9 +1309,9 @@ namespace Domain20180129
       Models::SaveBatchTaskForCreatingOrderActivateResponse saveBatchTaskForCreatingOrderActivate(const Models::SaveBatchTaskForCreatingOrderActivateRequest &request);
 
       /**
-       * @summary Invoke the SaveBatchTaskForCreatingOrderRedeem API to submit a batch domain redeem job.
+       * @summary Submits a batch domain name redeem task.
        *
-       * @description You can query the job execution result by using the [Query Task Detail List](https://help.aliyun.com/document_detail/67710.html) API.
+       * @description To query the task execution results, call the [Query task detail list](https://help.aliyun.com/document_detail/67710.html) operation.
        *
        * @param request SaveBatchTaskForCreatingOrderRedeemRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1320,9 +1320,9 @@ namespace Domain20180129
       Models::SaveBatchTaskForCreatingOrderRedeemResponse saveBatchTaskForCreatingOrderRedeemWithOptions(const Models::SaveBatchTaskForCreatingOrderRedeemRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveBatchTaskForCreatingOrderRedeem API to submit a batch domain redeem job.
+       * @summary Submits a batch domain name redeem task.
        *
-       * @description You can query the job execution result by using the [Query Task Detail List](https://help.aliyun.com/document_detail/67710.html) API.
+       * @description To query the task execution results, call the [Query task detail list](https://help.aliyun.com/document_detail/67710.html) operation.
        *
        * @param request SaveBatchTaskForCreatingOrderRedeemRequest
        * @return SaveBatchTaskForCreatingOrderRedeemResponse
@@ -1332,7 +1332,7 @@ namespace Domain20180129
       /**
        * @summary Submits a batch domain name renewal task.
        *
-       * @description To query the task result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
+       * @description Call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
        *
        * @param request SaveBatchTaskForCreatingOrderRenewRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1343,7 +1343,7 @@ namespace Domain20180129
       /**
        * @summary Submits a batch domain name renewal task.
        *
-       * @description To query the task result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
+       * @description Call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
        *
        * @param request SaveBatchTaskForCreatingOrderRenewRequest
        * @return SaveBatchTaskForCreatingOrderRenewResponse
@@ -1351,7 +1351,7 @@ namespace Domain20180129
       Models::SaveBatchTaskForCreatingOrderRenewResponse saveBatchTaskForCreatingOrderRenew(const Models::SaveBatchTaskForCreatingOrderRenewRequest &request);
 
       /**
-       * @summary Invoke the SaveBatchTaskForCreatingOrderTransfer API to submit a batch domain name transfer-in job.
+       * @summary Submits a batch domain name transfer-in task.
        *
        * @description You can query the job execution result by invoking the QueryTaskDetailList API. For more information, see [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.5096389cgV6sng).
        *
@@ -1362,7 +1362,7 @@ namespace Domain20180129
       Models::SaveBatchTaskForCreatingOrderTransferResponse saveBatchTaskForCreatingOrderTransferWithOptions(const Models::SaveBatchTaskForCreatingOrderTransferRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveBatchTaskForCreatingOrderTransfer API to submit a batch domain name transfer-in job.
+       * @summary Submits a batch domain name transfer-in task.
        *
        * @description You can query the job execution result by invoking the QueryTaskDetailList API. For more information, see [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.5096389cgV6sng).
        *
@@ -1372,9 +1372,9 @@ namespace Domain20180129
       Models::SaveBatchTaskForCreatingOrderTransferResponse saveBatchTaskForCreatingOrderTransfer(const Models::SaveBatchTaskForCreatingOrderTransferRequest &request);
 
       /**
-       * @summary Invoke the SaveBatchTaskForDomainNameProxyService API to submit a batch domain name proxy service job.
+       * @summary Submits a batch task for the domain name privacy protection service.
        *
-       * @description You can query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+       * @description Query the task execution results by calling the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
        *
        * @param request SaveBatchTaskForDomainNameProxyServiceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1383,9 +1383,9 @@ namespace Domain20180129
       Models::SaveBatchTaskForDomainNameProxyServiceResponse saveBatchTaskForDomainNameProxyServiceWithOptions(const Models::SaveBatchTaskForDomainNameProxyServiceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveBatchTaskForDomainNameProxyService API to submit a batch domain name proxy service job.
+       * @summary Submits a batch task for the domain name privacy protection service.
        *
-       * @description You can query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+       * @description Query the task execution results by calling the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
        *
        * @param request SaveBatchTaskForDomainNameProxyServiceRequest
        * @return SaveBatchTaskForDomainNameProxyServiceResponse
@@ -1410,9 +1410,9 @@ namespace Domain20180129
       Models::SaveBatchTaskForGenerateDomainCertificateResponse saveBatchTaskForGenerateDomainCertificate(const Models::SaveBatchTaskForGenerateDomainCertificateRequest &request);
 
       /**
-       * @summary Submits a batch task to modify the DNS servers for the specified domain names.
+       * @summary Submits a batch task to modify the DNS servers of domain names.
        *
-       * @description To query the task result, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+       * @description To query the task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
        *
        * @param request SaveBatchTaskForModifyingDomainDnsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1421,9 +1421,9 @@ namespace Domain20180129
       Models::SaveBatchTaskForModifyingDomainDnsResponse saveBatchTaskForModifyingDomainDnsWithOptions(const Models::SaveBatchTaskForModifyingDomainDnsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Submits a batch task to modify the DNS servers for the specified domain names.
+       * @summary Submits a batch task to modify the DNS servers of domain names.
        *
-       * @description To query the task result, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+       * @description To query the task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
        *
        * @param request SaveBatchTaskForModifyingDomainDnsRequest
        * @return SaveBatchTaskForModifyingDomainDnsResponse
@@ -1431,9 +1431,9 @@ namespace Domain20180129
       Models::SaveBatchTaskForModifyingDomainDnsResponse saveBatchTaskForModifyingDomainDns(const Models::SaveBatchTaskForModifyingDomainDnsRequest &request);
 
       /**
-       * @summary Call the SaveBatchTaskForReserveDropListDomain API to submit a batch task for domain reservation.
+       * @summary Submits a batch task to reserve dropped Wanwang domain names.
        *
-       * @description To query task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+       * @description To query the task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
        *
        * @param request SaveBatchTaskForReserveDropListDomainRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1442,9 +1442,9 @@ namespace Domain20180129
       Models::SaveBatchTaskForReserveDropListDomainResponse saveBatchTaskForReserveDropListDomainWithOptions(const Models::SaveBatchTaskForReserveDropListDomainRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Call the SaveBatchTaskForReserveDropListDomain API to submit a batch task for domain reservation.
+       * @summary Submits a batch task to reserve dropped Wanwang domain names.
        *
-       * @description To query task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+       * @description To query the task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
        *
        * @param request SaveBatchTaskForReserveDropListDomainRequest
        * @return SaveBatchTaskForReserveDropListDomainResponse
@@ -1452,9 +1452,9 @@ namespace Domain20180129
       Models::SaveBatchTaskForReserveDropListDomainResponse saveBatchTaskForReserveDropListDomain(const Models::SaveBatchTaskForReserveDropListDomainRequest &request);
 
       /**
-       * @summary Submits a batch transfer-out task for multiple domain names using their authorization codes.
+       * @summary Submits a batch transfer-out task based on an authorization code.
        *
-       * @description This is an asynchronous operation. After submitting the task, call `QueryTaskDetailList` to check its status.
+       * @description Query the task execution results by calling the QueryTaskDetailList operation.
        *
        * @param request SaveBatchTaskForTransferOutByAuthorizationCodeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1463,9 +1463,9 @@ namespace Domain20180129
       Models::SaveBatchTaskForTransferOutByAuthorizationCodeResponse saveBatchTaskForTransferOutByAuthorizationCodeWithOptions(const Models::SaveBatchTaskForTransferOutByAuthorizationCodeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Submits a batch transfer-out task for multiple domain names using their authorization codes.
+       * @summary Submits a batch transfer-out task based on an authorization code.
        *
-       * @description This is an asynchronous operation. After submitting the task, call `QueryTaskDetailList` to check its status.
+       * @description Query the task execution results by calling the QueryTaskDetailList operation.
        *
        * @param request SaveBatchTaskForTransferOutByAuthorizationCodeRequest
        * @return SaveBatchTaskForTransferOutByAuthorizationCodeResponse
@@ -1473,9 +1473,9 @@ namespace Domain20180129
       Models::SaveBatchTaskForTransferOutByAuthorizationCodeResponse saveBatchTaskForTransferOutByAuthorizationCode(const Models::SaveBatchTaskForTransferOutByAuthorizationCodeRequest &request);
 
       /**
-       * @summary Call SaveBatchTaskForTransferProhibitionLock to enable or disable the transfer prohibition lock for multiple domain names.
+       * @summary Submits a batch task to enable the transfer prohibition lock.
        *
-       * @description To check the result of the task, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+       * @description You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution results.
        *
        * @param request SaveBatchTaskForTransferProhibitionLockRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1484,9 +1484,9 @@ namespace Domain20180129
       Models::SaveBatchTaskForTransferProhibitionLockResponse saveBatchTaskForTransferProhibitionLockWithOptions(const Models::SaveBatchTaskForTransferProhibitionLockRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Call SaveBatchTaskForTransferProhibitionLock to enable or disable the transfer prohibition lock for multiple domain names.
+       * @summary Submits a batch task to enable the transfer prohibition lock.
        *
-       * @description To check the result of the task, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+       * @description You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution results.
        *
        * @param request SaveBatchTaskForTransferProhibitionLockRequest
        * @return SaveBatchTaskForTransferProhibitionLockResponse
@@ -1494,9 +1494,9 @@ namespace Domain20180129
       Models::SaveBatchTaskForTransferProhibitionLockResponse saveBatchTaskForTransferProhibitionLock(const Models::SaveBatchTaskForTransferProhibitionLockRequest &request);
 
       /**
-       * @summary Submits a batch task to enable or disable the update prohibition lock for one or more domain names.
+       * @summary Submits a batch task for the update prohibition lock.
        *
-       * @description To check the status of the task, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
+       * @description Call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation to query the task execution result.
        *
        * @param request SaveBatchTaskForUpdateProhibitionLockRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1505,9 +1505,9 @@ namespace Domain20180129
       Models::SaveBatchTaskForUpdateProhibitionLockResponse saveBatchTaskForUpdateProhibitionLockWithOptions(const Models::SaveBatchTaskForUpdateProhibitionLockRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Submits a batch task to enable or disable the update prohibition lock for one or more domain names.
+       * @summary Submits a batch task for the update prohibition lock.
        *
-       * @description To check the status of the task, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
+       * @description Call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation to query the task execution result.
        *
        * @param request SaveBatchTaskForUpdateProhibitionLockRequest
        * @return SaveBatchTaskForUpdateProhibitionLockResponse
@@ -1515,9 +1515,9 @@ namespace Domain20180129
       Models::SaveBatchTaskForUpdateProhibitionLockResponse saveBatchTaskForUpdateProhibitionLock(const Models::SaveBatchTaskForUpdateProhibitionLockRequest &request);
 
       /**
-       * @summary Submit a domain information modification job with new contact information.
+       * @summary Submits a domain name information modification task with new contact information.
        *
-       * @description You can query the job execution result by using the [Query Task Detail List](https://help.aliyun.com/document_detail/67710.html) API.
+       * @description To query the task execution result, call the [Query task detail list](https://help.aliyun.com/document_detail/67710.html) operation.
        *
        * @param request SaveBatchTaskForUpdatingContactInfoByNewContactRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1526,9 +1526,9 @@ namespace Domain20180129
       Models::SaveBatchTaskForUpdatingContactInfoByNewContactResponse saveBatchTaskForUpdatingContactInfoByNewContactWithOptions(const Models::SaveBatchTaskForUpdatingContactInfoByNewContactRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Submit a domain information modification job with new contact information.
+       * @summary Submits a domain name information modification task with new contact information.
        *
-       * @description You can query the job execution result by using the [Query Task Detail List](https://help.aliyun.com/document_detail/67710.html) API.
+       * @description To query the task execution result, call the [Query task detail list](https://help.aliyun.com/document_detail/67710.html) operation.
        *
        * @param request SaveBatchTaskForUpdatingContactInfoByNewContactRequest
        * @return SaveBatchTaskForUpdatingContactInfoByNewContactResponse
@@ -1536,9 +1536,9 @@ namespace Domain20180129
       Models::SaveBatchTaskForUpdatingContactInfoByNewContactResponse saveBatchTaskForUpdatingContactInfoByNewContact(const Models::SaveBatchTaskForUpdatingContactInfoByNewContactRequest &request);
 
       /**
-       * @summary Call SaveBatchTaskForUpdatingContactInfoByRegistrantProfileId to update the contact information of one or more domain names by using a registrant profile.
+       * @summary Submits a batch task to update domain name information by registrant profile ID.
        *
-       * @description To check the task result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
+       * @description You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
        *
        * @param request SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1547,9 +1547,9 @@ namespace Domain20180129
       Models::SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdResponse saveBatchTaskForUpdatingContactInfoByRegistrantProfileIdWithOptions(const Models::SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Call SaveBatchTaskForUpdatingContactInfoByRegistrantProfileId to update the contact information of one or more domain names by using a registrant profile.
+       * @summary Submits a batch task to update domain name information by registrant profile ID.
        *
-       * @description To check the task result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
+       * @description You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
        *
        * @param request SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdRequest
        * @return SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdResponse
@@ -1557,7 +1557,7 @@ namespace Domain20180129
       Models::SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdResponse saveBatchTaskForUpdatingContactInfoByRegistrantProfileId(const Models::SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdRequest &request);
 
       /**
-       * @summary Invoke the SaveDomainGroup API to create or update a domain name group.
+       * @summary Creates or updates a domain name group.
        *
        * @param request SaveDomainGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1566,7 +1566,7 @@ namespace Domain20180129
       Models::SaveDomainGroupResponse saveDomainGroupWithOptions(const Models::SaveDomainGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveDomainGroup API to create or update a domain name group.
+       * @summary Creates or updates a domain name group.
        *
        * @param request SaveDomainGroupRequest
        * @return SaveDomainGroupResponse
@@ -1574,7 +1574,7 @@ namespace Domain20180129
       Models::SaveDomainGroupResponse saveDomainGroup(const Models::SaveDomainGroupRequest &request);
 
       /**
-       * @summary Invoke the SaveRegistrantProfile API to create or update a domain name registrant profile.
+       * @summary Creates or updates a domain name registrant profile.
        *
        * @description The domain name registrant profile contains registrant information. When you create or update a registrant profile, we recommend that you fill in all registrant information according to your actual situation and ensure consistency between the Chinese and English versions. To avoid faults during domain name registry review, we recommend entering all English registrant information in lowercase letters. For specific requirements, see the parameter descriptions below.
        *
@@ -1585,7 +1585,7 @@ namespace Domain20180129
       Models::SaveRegistrantProfileResponse saveRegistrantProfileWithOptions(const Models::SaveRegistrantProfileRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveRegistrantProfile API to create or update a domain name registrant profile.
+       * @summary Creates or updates a domain name registrant profile.
        *
        * @description The domain name registrant profile contains registrant information. When you create or update a registrant profile, we recommend that you fill in all registrant information according to your actual situation and ensure consistency between the Chinese and English versions. To avoid faults during domain name registry review, we recommend entering all English registrant information in lowercase letters. For specific requirements, see the parameter descriptions below.
        *
@@ -1595,7 +1595,7 @@ namespace Domain20180129
       Models::SaveRegistrantProfileResponse saveRegistrantProfile(const Models::SaveRegistrantProfileRequest &request);
 
       /**
-       * @summary Invoke the SaveRegistrantProfileRealNameVerification API to save domain contact and certificate information.
+       * @summary Saves the contact and certificate information for a domain name.
        *
        * @param request SaveRegistrantProfileRealNameVerificationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1604,7 +1604,7 @@ namespace Domain20180129
       Models::SaveRegistrantProfileRealNameVerificationResponse saveRegistrantProfileRealNameVerificationWithOptions(const Models::SaveRegistrantProfileRealNameVerificationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveRegistrantProfileRealNameVerification API to save domain contact and certificate information.
+       * @summary Saves the contact and certificate information for a domain name.
        *
        * @param request SaveRegistrantProfileRealNameVerificationRequest
        * @return SaveRegistrantProfileRealNameVerificationResponse
@@ -1612,7 +1612,7 @@ namespace Domain20180129
       Models::SaveRegistrantProfileRealNameVerificationResponse saveRegistrantProfileRealNameVerification(const Models::SaveRegistrantProfileRealNameVerificationRequest &request);
 
       /**
-       * @summary Invoke the SaveSingleTaskForAddingDSRecord API to submit a job for creating a DS record.
+       * @summary Submits a task to create a DS record.
        *
        * @description You can query the job execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
        *
@@ -1623,7 +1623,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForAddingDSRecordResponse saveSingleTaskForAddingDSRecordWithOptions(const Models::SaveSingleTaskForAddingDSRecordRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveSingleTaskForAddingDSRecord API to submit a job for creating a DS record.
+       * @summary Submits a task to create a DS record.
        *
        * @description You can query the job execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
        *
@@ -1633,9 +1633,9 @@ namespace Domain20180129
       Models::SaveSingleTaskForAddingDSRecordResponse saveSingleTaskForAddingDSRecord(const Models::SaveSingleTaskForAddingDSRecordRequest &request);
 
       /**
-       * @summary Submits a task for a quick transfer-out of a domain name.
+       * @summary Submits a fast domain name transfer-out task.
        *
-       * @description This is an asynchronous operation. To check the task\\"s status, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+       * @description Call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation to query the task execution result.
        *
        * @param request SaveSingleTaskForApplyQuickTransferOutOpenlyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1644,9 +1644,9 @@ namespace Domain20180129
       Models::SaveSingleTaskForApplyQuickTransferOutOpenlyResponse saveSingleTaskForApplyQuickTransferOutOpenlyWithOptions(const Models::SaveSingleTaskForApplyQuickTransferOutOpenlyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Submits a task for a quick transfer-out of a domain name.
+       * @summary Submits a fast domain name transfer-out task.
        *
-       * @description This is an asynchronous operation. To check the task\\"s status, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+       * @description Call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation to query the task execution result.
        *
        * @param request SaveSingleTaskForApplyQuickTransferOutOpenlyRequest
        * @return SaveSingleTaskForApplyQuickTransferOutOpenlyResponse
@@ -1692,7 +1692,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForAssociatingEnsResponse saveSingleTaskForAssociatingEns(const Models::SaveSingleTaskForAssociatingEnsRequest &request);
 
       /**
-       * @summary Invoke the SaveSingleTaskForCancelingTransferIn API to submit a job to cancel a domain name transfer-in.
+       * @summary Submits a task to cancel a domain name transfer-in.
        *
        * @description You can query the job execution result by invoking the QueryTaskDetailList API (~~67710~~).
        *
@@ -1703,7 +1703,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForCancelingTransferInResponse saveSingleTaskForCancelingTransferInWithOptions(const Models::SaveSingleTaskForCancelingTransferInRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveSingleTaskForCancelingTransferIn API to submit a job to cancel a domain name transfer-in.
+       * @summary Submits a task to cancel a domain name transfer-in.
        *
        * @description You can query the job execution result by invoking the QueryTaskDetailList API (~~67710~~).
        *
@@ -1713,7 +1713,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForCancelingTransferInResponse saveSingleTaskForCancelingTransferIn(const Models::SaveSingleTaskForCancelingTransferInRequest &request);
 
       /**
-       * @summary Invoke the SaveSingleTaskForCancelingTransferOut API to submit a job to cancel a domain name transfer-out.
+       * @summary Submits a task to cancel a domain name transfer-out.
        *
        * @description You can query the job execution result by invoking the QueryTaskDetailList API (~~67710~~).
        *
@@ -1724,7 +1724,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForCancelingTransferOutResponse saveSingleTaskForCancelingTransferOutWithOptions(const Models::SaveSingleTaskForCancelingTransferOutRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveSingleTaskForCancelingTransferOut API to submit a job to cancel a domain name transfer-out.
+       * @summary Submits a task to cancel a domain name transfer-out.
        *
        * @description You can query the job execution result by invoking the QueryTaskDetailList API (~~67710~~).
        *
@@ -1734,9 +1734,9 @@ namespace Domain20180129
       Models::SaveSingleTaskForCancelingTransferOutResponse saveSingleTaskForCancelingTransferOut(const Models::SaveSingleTaskForCancelingTransferOutRequest &request);
 
       /**
-       * @summary Invoke SaveSingleTaskForCreatingDnsHost to submit a single job for creating a DNS host.
+       * @summary Submits a single task to create a DNS host.
        *
-       * @description You can query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+       * @description You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
        *
        * @param request SaveSingleTaskForCreatingDnsHostRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1745,9 +1745,9 @@ namespace Domain20180129
       Models::SaveSingleTaskForCreatingDnsHostResponse saveSingleTaskForCreatingDnsHostWithOptions(const Models::SaveSingleTaskForCreatingDnsHostRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke SaveSingleTaskForCreatingDnsHost to submit a single job for creating a DNS host.
+       * @summary Submits a single task to create a DNS host.
        *
-       * @description You can query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+       * @description You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
        *
        * @param request SaveSingleTaskForCreatingDnsHostRequest
        * @return SaveSingleTaskForCreatingDnsHostResponse
@@ -1758,8 +1758,8 @@ namespace Domain20180129
        * @summary Submits a domain name registration task.
        *
        * @description Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
-       * To register a domain name, you must specify the domain name, registrant information, and DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. You can use the default Alibaba Cloud DNS servers or specify custom DNS servers.
-       * You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
+       * To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
+       * To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
        *
        * @param request SaveSingleTaskForCreatingOrderActivateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1771,8 +1771,8 @@ namespace Domain20180129
        * @summary Submits a domain name registration task.
        *
        * @description Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
-       * To register a domain name, you must specify the domain name, registrant information, and DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. You can use the default Alibaba Cloud DNS servers or specify custom DNS servers.
-       * You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
+       * To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
+       * To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
        *
        * @param request SaveSingleTaskForCreatingOrderActivateRequest
        * @return SaveSingleTaskForCreatingOrderActivateResponse
@@ -1780,7 +1780,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForCreatingOrderActivateResponse saveSingleTaskForCreatingOrderActivate(const Models::SaveSingleTaskForCreatingOrderActivateRequest &request);
 
       /**
-       * @summary Invoke SaveSingleTaskForCreatingOrderRedeem to submit a domain redeem job.
+       * @summary Submits a domain name redemption task.
        *
        * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
        *
@@ -1791,7 +1791,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForCreatingOrderRedeemResponse saveSingleTaskForCreatingOrderRedeemWithOptions(const Models::SaveSingleTaskForCreatingOrderRedeemRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke SaveSingleTaskForCreatingOrderRedeem to submit a domain redeem job.
+       * @summary Submits a domain name redemption task.
        *
        * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
        *
@@ -1801,9 +1801,9 @@ namespace Domain20180129
       Models::SaveSingleTaskForCreatingOrderRedeemResponse saveSingleTaskForCreatingOrderRedeem(const Models::SaveSingleTaskForCreatingOrderRedeemRequest &request);
 
       /**
-       * @summary Use SaveSingleTaskForCreatingOrderRenew to submit a domain name renewal task.
+       * @summary Submits a domain name renewal task.
        *
-       * @description To check the execution results of the task, call [QueryTaskDetailList](~~QueryTaskDetailList~~).
+       * @description You can query the task execution result by calling the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
        *
        * @param request SaveSingleTaskForCreatingOrderRenewRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1812,9 +1812,9 @@ namespace Domain20180129
       Models::SaveSingleTaskForCreatingOrderRenewResponse saveSingleTaskForCreatingOrderRenewWithOptions(const Models::SaveSingleTaskForCreatingOrderRenewRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Use SaveSingleTaskForCreatingOrderRenew to submit a domain name renewal task.
+       * @summary Submits a domain name renewal task.
        *
-       * @description To check the execution results of the task, call [QueryTaskDetailList](~~QueryTaskDetailList~~).
+       * @description You can query the task execution result by calling the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
        *
        * @param request SaveSingleTaskForCreatingOrderRenewRequest
        * @return SaveSingleTaskForCreatingOrderRenewResponse
@@ -1822,7 +1822,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForCreatingOrderRenewResponse saveSingleTaskForCreatingOrderRenew(const Models::SaveSingleTaskForCreatingOrderRenewRequest &request);
 
       /**
-       * @summary Invoke the SaveSingleTaskForCreatingOrderTransfer API to submit a domain name transfer-in job.
+       * @summary Submits a domain name transfer-in task.
        *
        * @description You can query the task execution result by calling the QueryTaskDetailList API (~~67710~~).
        *
@@ -1833,7 +1833,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForCreatingOrderTransferResponse saveSingleTaskForCreatingOrderTransferWithOptions(const Models::SaveSingleTaskForCreatingOrderTransferRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveSingleTaskForCreatingOrderTransfer API to submit a domain name transfer-in job.
+       * @summary Submits a domain name transfer-in task.
        *
        * @description You can query the task execution result by calling the QueryTaskDetailList API (~~67710~~).
        *
@@ -1843,7 +1843,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForCreatingOrderTransferResponse saveSingleTaskForCreatingOrderTransfer(const Models::SaveSingleTaskForCreatingOrderTransferRequest &request);
 
       /**
-       * @summary Invoke the SaveSingleTaskForDeletingDSRecord API to submit a job for deleting a DS record.
+       * @summary Submits a task to delete a DS record.
        *
        * @description You can query the task execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
        *
@@ -1854,7 +1854,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForDeletingDSRecordResponse saveSingleTaskForDeletingDSRecordWithOptions(const Models::SaveSingleTaskForDeletingDSRecordRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveSingleTaskForDeletingDSRecord API to submit a job for deleting a DS record.
+       * @summary Submits a task to delete a DS record.
        *
        * @description You can query the task execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
        *
@@ -1864,7 +1864,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForDeletingDSRecordResponse saveSingleTaskForDeletingDSRecord(const Models::SaveSingleTaskForDeletingDSRecordRequest &request);
 
       /**
-       * @summary Invoke the SaveSingleTaskForDeletingDnsHost API to submit a job for deleting a DNS host.
+       * @summary Submits a task to delete a DNS host.
        *
        * @description You can query the job execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
        *
@@ -1875,7 +1875,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForDeletingDnsHostResponse saveSingleTaskForDeletingDnsHostWithOptions(const Models::SaveSingleTaskForDeletingDnsHostRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveSingleTaskForDeletingDnsHost API to submit a job for deleting a DNS host.
+       * @summary Submits a task to delete a DNS host.
        *
        * @description You can query the job execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
        *
@@ -1885,7 +1885,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForDeletingDnsHostResponse saveSingleTaskForDeletingDnsHost(const Models::SaveSingleTaskForDeletingDnsHostRequest &request);
 
       /**
-       * @summary Invoke the SaveSingleTaskForDisassociatingEns API to submit a job for detaching an ENS address.
+       * @summary Submits a task to disassociate an ENS address.
        *
        * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
        *
@@ -1896,7 +1896,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForDisassociatingEnsResponse saveSingleTaskForDisassociatingEnsWithOptions(const Models::SaveSingleTaskForDisassociatingEnsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveSingleTaskForDisassociatingEns API to submit a job for detaching an ENS address.
+       * @summary Submits a task to disassociate an ENS address.
        *
        * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
        *
@@ -1906,9 +1906,9 @@ namespace Domain20180129
       Models::SaveSingleTaskForDisassociatingEnsResponse saveSingleTaskForDisassociatingEns(const Models::SaveSingleTaskForDisassociatingEnsRequest &request);
 
       /**
-       * @summary Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.
+       * @summary Submits a domain name privacy protection service task.
        *
-       * @description Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.
+       * @description Submits a domain name privacy protection service task.
        *
        * @param request SaveSingleTaskForDomainNameProxyServiceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1917,9 +1917,9 @@ namespace Domain20180129
       Models::SaveSingleTaskForDomainNameProxyServiceResponse saveSingleTaskForDomainNameProxyServiceWithOptions(const Models::SaveSingleTaskForDomainNameProxyServiceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.
+       * @summary Submits a domain name privacy protection service task.
        *
-       * @description Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.
+       * @description Submits a domain name privacy protection service task.
        *
        * @param request SaveSingleTaskForDomainNameProxyServiceRequest
        * @return SaveSingleTaskForDomainNameProxyServiceResponse
@@ -1944,7 +1944,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForGenerateDomainCertificateResponse saveSingleTaskForGenerateDomainCertificate(const Models::SaveSingleTaskForGenerateDomainCertificateRequest &request);
 
       /**
-       * @summary Invoke SaveSingleTaskForModifyingDSRecord to submit a job for modifying a DS record.
+       * @summary Submits a task to modify a DS record.
        *
        * @description You can query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
        *
@@ -1955,7 +1955,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForModifyingDSRecordResponse saveSingleTaskForModifyingDSRecordWithOptions(const Models::SaveSingleTaskForModifyingDSRecordRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke SaveSingleTaskForModifyingDSRecord to submit a job for modifying a DS record.
+       * @summary Submits a task to modify a DS record.
        *
        * @description You can query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
        *
@@ -1965,7 +1965,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForModifyingDSRecordResponse saveSingleTaskForModifyingDSRecord(const Models::SaveSingleTaskForModifyingDSRecordRequest &request);
 
       /**
-       * @summary Invoke the SaveSingleTaskForModifyingDnsHost API to submit a job for modifying a DNS host.
+       * @summary Submits a task to modify a DNS host.
        *
        * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
        *
@@ -1976,7 +1976,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForModifyingDnsHostResponse saveSingleTaskForModifyingDnsHostWithOptions(const Models::SaveSingleTaskForModifyingDnsHostRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveSingleTaskForModifyingDnsHost API to submit a job for modifying a DNS host.
+       * @summary Submits a task to modify a DNS host.
        *
        * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
        *
@@ -1986,7 +1986,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForModifyingDnsHostResponse saveSingleTaskForModifyingDnsHost(const Models::SaveSingleTaskForModifyingDnsHostRequest &request);
 
       /**
-       * @summary Invoke the SaveSingleTaskForQueryingTransferAuthorizationCode API to submit a job for retrieving the domain name transfer password.
+       * @summary Submits a task to obtain the transfer password of a domain name.
        *
        * @description You can query the job execution result by calling the QueryTaskDetailList API (~~67710~~). The transfer password is returned in the TaskResult field of the corresponding job.
        *
@@ -1997,7 +1997,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForQueryingTransferAuthorizationCodeResponse saveSingleTaskForQueryingTransferAuthorizationCodeWithOptions(const Models::SaveSingleTaskForQueryingTransferAuthorizationCodeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveSingleTaskForQueryingTransferAuthorizationCode API to submit a job for retrieving the domain name transfer password.
+       * @summary Submits a task to obtain the transfer password of a domain name.
        *
        * @description You can query the job execution result by calling the QueryTaskDetailList API (~~67710~~). The transfer password is returned in the TaskResult field of the corresponding job.
        *
@@ -2024,7 +2024,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForReserveDropListDomainResponse saveSingleTaskForReserveDropListDomain(const Models::SaveSingleTaskForReserveDropListDomainRequest &request);
 
       /**
-       * @summary Invoke the SaveSingleTaskForSaveArtExtension API to submit a job for creating Art extension information.
+       * @summary Submits a task to create Art extension information.
        *
        * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
        *
@@ -2035,7 +2035,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForSaveArtExtensionResponse saveSingleTaskForSaveArtExtensionWithOptions(const Models::SaveSingleTaskForSaveArtExtensionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveSingleTaskForSaveArtExtension API to submit a job for creating Art extension information.
+       * @summary Submits a task to create Art extension information.
        *
        * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
        *
@@ -2045,7 +2045,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForSaveArtExtensionResponse saveSingleTaskForSaveArtExtension(const Models::SaveSingleTaskForSaveArtExtensionRequest &request);
 
       /**
-       * @summary Invoke the SaveSingleTaskForSynchronizingDSRecord API to submit a job for synchronizing a DS record.
+       * @summary Submits a task to synchronize a DS record.
        *
        * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
        *
@@ -2056,7 +2056,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForSynchronizingDSRecordResponse saveSingleTaskForSynchronizingDSRecordWithOptions(const Models::SaveSingleTaskForSynchronizingDSRecordRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveSingleTaskForSynchronizingDSRecord API to submit a job for synchronizing a DS record.
+       * @summary Submits a task to synchronize a DS record.
        *
        * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
        *
@@ -2066,7 +2066,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForSynchronizingDSRecordResponse saveSingleTaskForSynchronizingDSRecord(const Models::SaveSingleTaskForSynchronizingDSRecordRequest &request);
 
       /**
-       * @summary Invoke the SaveSingleTaskForSynchronizingDnsHost API to submit a DNS host synchronization job. This is used to handle cases such as missing or inconsistent DNS hosts.
+       * @summary Submits a task to synchronize a DNS host. This operation is used to handle cases such as missing or inconsistent DNS hosts.
        *
        * @description You can query the job execution result by using the [Query Task Detail List](https://help.aliyun.com/document_detail/67710.html) API.
        *
@@ -2077,7 +2077,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForSynchronizingDnsHostResponse saveSingleTaskForSynchronizingDnsHostWithOptions(const Models::SaveSingleTaskForSynchronizingDnsHostRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveSingleTaskForSynchronizingDnsHost API to submit a DNS host synchronization job. This is used to handle cases such as missing or inconsistent DNS hosts.
+       * @summary Submits a task to synchronize a DNS host. This operation is used to handle cases such as missing or inconsistent DNS hosts.
        *
        * @description You can query the job execution result by using the [Query Task Detail List](https://help.aliyun.com/document_detail/67710.html) API.
        *
@@ -2087,9 +2087,9 @@ namespace Domain20180129
       Models::SaveSingleTaskForSynchronizingDnsHostResponse saveSingleTaskForSynchronizingDnsHost(const Models::SaveSingleTaskForSynchronizingDnsHostRequest &request);
 
       /**
-       * @summary Submits a single transfer-out task based on the transfer key of a domain name.
+       * @summary Submits a single transfer-out task based on an authorization code.
        *
-       * @description The task ID.
+       * @description To query the task execution result, call the QueryTaskDetailList operation.
        *
        * @param request SaveSingleTaskForTransferOutByAuthorizationCodeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2098,9 +2098,9 @@ namespace Domain20180129
       Models::SaveSingleTaskForTransferOutByAuthorizationCodeResponse saveSingleTaskForTransferOutByAuthorizationCodeWithOptions(const Models::SaveSingleTaskForTransferOutByAuthorizationCodeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Submits a single transfer-out task based on the transfer key of a domain name.
+       * @summary Submits a single transfer-out task based on an authorization code.
        *
-       * @description The task ID.
+       * @description To query the task execution result, call the QueryTaskDetailList operation.
        *
        * @param request SaveSingleTaskForTransferOutByAuthorizationCodeRequest
        * @return SaveSingleTaskForTransferOutByAuthorizationCodeResponse
@@ -2108,7 +2108,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForTransferOutByAuthorizationCodeResponse saveSingleTaskForTransferOutByAuthorizationCode(const Models::SaveSingleTaskForTransferOutByAuthorizationCodeRequest &request);
 
       /**
-       * @summary Invoke the SaveSingleTaskForTransferProhibitionLock API to submit a transfer prohibition lock job.
+       * @summary Submits a transfer prohibition lock task.
        *
        * @description You can query the task execution result by using the [List Task Details](https://help.aliyun.com/document_detail/67710.html) API.
        *
@@ -2119,7 +2119,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForTransferProhibitionLockResponse saveSingleTaskForTransferProhibitionLockWithOptions(const Models::SaveSingleTaskForTransferProhibitionLockRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveSingleTaskForTransferProhibitionLock API to submit a transfer prohibition lock job.
+       * @summary Submits a transfer prohibition lock task.
        *
        * @description You can query the task execution result by using the [List Task Details](https://help.aliyun.com/document_detail/67710.html) API.
        *
@@ -2129,7 +2129,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForTransferProhibitionLockResponse saveSingleTaskForTransferProhibitionLock(const Models::SaveSingleTaskForTransferProhibitionLockRequest &request);
 
       /**
-       * @summary Invoke the SaveSingleTaskForUpdateProhibitionLock API to submit a task for the Update Prohibition Lock.
+       * @summary Submits an update prohibition lock task.
        *
        * @description You can query the job execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
        *
@@ -2140,7 +2140,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForUpdateProhibitionLockResponse saveSingleTaskForUpdateProhibitionLockWithOptions(const Models::SaveSingleTaskForUpdateProhibitionLockRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveSingleTaskForUpdateProhibitionLock API to submit a task for the Update Prohibition Lock.
+       * @summary Submits an update prohibition lock task.
        *
        * @description You can query the job execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
        *
@@ -2150,7 +2150,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForUpdateProhibitionLockResponse saveSingleTaskForUpdateProhibitionLock(const Models::SaveSingleTaskForUpdateProhibitionLockRequest &request);
 
       /**
-       * @summary Invoke the SaveSingleTaskForUpdatingContactInfo API to submit a domain contact information update job.
+       * @summary Submits a task to update domain name contact information.
        *
        * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
        *
@@ -2161,7 +2161,7 @@ namespace Domain20180129
       Models::SaveSingleTaskForUpdatingContactInfoResponse saveSingleTaskForUpdatingContactInfoWithOptions(const Models::SaveSingleTaskForUpdatingContactInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveSingleTaskForUpdatingContactInfo API to submit a domain contact information update job.
+       * @summary Submits a task to update domain name contact information.
        *
        * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
        *
@@ -2192,7 +2192,10 @@ namespace Domain20180129
       Models::SaveTaskForSubmittingDomainDeleteResponse saveTaskForSubmittingDomainDelete(const Models::SaveTaskForSubmittingDomainDeleteRequest &request);
 
       /**
-       * @summary Submits real-name verification information for one or more domain names in bulk.
+       * @summary Submits a domain name real-name verification task.
+       *
+       * @description You can query the task execution result by calling the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation. When you submit a real-name verification task, you must upload a Base64-encoded image of the real-name verification material. The original image must be in JPG or BMP format, and the size of the original image must be 55 KB to 1 MB.
+       * > You must call this operation by using the POST method. Otherwise, the call fails. If you use an SDK to call this operation, set the method parameter of the request object to POST.
        *
        * @param request SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2201,7 +2204,10 @@ namespace Domain20180129
       Models::SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialResponse saveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialWithOptions(const Models::SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Submits real-name verification information for one or more domain names in bulk.
+       * @summary Submits a domain name real-name verification task.
+       *
+       * @description You can query the task execution result by calling the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation. When you submit a real-name verification task, you must upload a Base64-encoded image of the real-name verification material. The original image must be in JPG or BMP format, and the size of the original image must be 55 KB to 1 MB.
+       * > You must call this operation by using the POST method. Otherwise, the call fails. If you use an SDK to call this operation, set the method parameter of the request object to POST.
        *
        * @param request SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialRequest
        * @return SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialResponse
@@ -2209,7 +2215,7 @@ namespace Domain20180129
       Models::SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialResponse saveTaskForSubmittingDomainRealNameVerificationByIdentityCredential(const Models::SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialRequest &request);
 
       /**
-       * @summary Creates a task to submit real-name verification information for a domain name by using a specified registrant profile.
+       * @summary Saves the real-name verification information for a domain name based on a registrant profile.
        *
        * @param request SaveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2218,7 +2224,7 @@ namespace Domain20180129
       Models::SaveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDResponse saveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDWithOptions(const Models::SaveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a task to submit real-name verification information for a domain name by using a specified registrant profile.
+       * @summary Saves the real-name verification information for a domain name based on a registrant profile.
        *
        * @param request SaveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDRequest
        * @return SaveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDResponse
@@ -2226,9 +2232,9 @@ namespace Domain20180129
       Models::SaveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDResponse saveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileID(const Models::SaveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDRequest &request);
 
       /**
-       * @summary Invoke the SaveTaskForUpdatingRegistrantInfoByIdentityCredential API to submit a batch job for updating registrant contact information by providing contact details and required documentation. You must provide the corresponding documentation as required.
+       * @summary Submits a batch task to update registrant contact information by using contact details and identity credentials, and requires the corresponding credentials to be provided.
        *
-       * @description Query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+       * @description You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
        *
        * @param request SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2237,9 +2243,9 @@ namespace Domain20180129
       Models::SaveTaskForUpdatingRegistrantInfoByIdentityCredentialResponse saveTaskForUpdatingRegistrantInfoByIdentityCredentialWithOptions(const Models::SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SaveTaskForUpdatingRegistrantInfoByIdentityCredential API to submit a batch job for updating registrant contact information by providing contact details and required documentation. You must provide the corresponding documentation as required.
+       * @summary Submits a batch task to update registrant contact information by using contact details and identity credentials, and requires the corresponding credentials to be provided.
        *
-       * @description Query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+       * @description You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
        *
        * @param request SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest
        * @return SaveTaskForUpdatingRegistrantInfoByIdentityCredentialResponse
@@ -2247,9 +2253,9 @@ namespace Domain20180129
       Models::SaveTaskForUpdatingRegistrantInfoByIdentityCredentialResponse saveTaskForUpdatingRegistrantInfoByIdentityCredential(const Models::SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest &request);
 
       /**
-       * @summary Submits a task to update registrant information using a registrant profile ID.
+       * @summary Submits a task to modify registrant contact information by using a domain name registrant profile ID.
        *
-       * @description Call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx) API to check the task result. After a successful update, the registrant information for the domain name is updated to match the registrant profile. If the domain name requires real-name verification, it becomes verified.
+       * @description To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx) operation. After the modification, the registrant contact information matches the profile information. If real-name verification is mandatory for the domain name, the domain name enters the real-name verification success state after the modification succeeds.
        *
        * @param request SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2258,9 +2264,9 @@ namespace Domain20180129
       Models::SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDResponse saveTaskForUpdatingRegistrantInfoByRegistrantProfileIDWithOptions(const Models::SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Submits a task to update registrant information using a registrant profile ID.
+       * @summary Submits a task to modify registrant contact information by using a domain name registrant profile ID.
        *
-       * @description Call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx) API to check the task result. After a successful update, the registrant information for the domain name is updated to match the registrant profile. If the domain name requires real-name verification, it becomes verified.
+       * @description To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx) operation. After the modification, the registrant contact information matches the profile information. If real-name verification is mandatory for the domain name, the domain name enters the real-name verification success state after the modification succeeds.
        *
        * @param request SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest
        * @return SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDResponse
@@ -2268,9 +2274,9 @@ namespace Domain20180129
       Models::SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDResponse saveTaskForUpdatingRegistrantInfoByRegistrantProfileID(const Models::SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest &request);
 
       /**
-       * @summary Traverses domain names.
+       * @summary Scrolls through a list of domain names.
        *
-       * @description If you have a large number of domain names, a slow response may occur when you call an API operation to query domain names. In this case, you can call this operation to query domain names more quickly. When you call this operation for the first time, specify the request parameters except ScrollId. A scroll ID is returned without other data. In the second request, use the scroll ID obtained from the previous response. In subsequent requests, the newly specified request parameters do not take effect, and the request parameters that are specified in the first request prevail.
+       * @description For users who hold a large number of domain names, querying the domain name list may result in slow API responses. To address this, Alibaba Cloud provides a scroll-based iteration feature for domain name lists. When you call this operation for the first time, you must specify the query conditions but omit the scrollId parameter. The operation returns a scrollId and no data. For subsequent queries, you must specify the scrollId obtained from the previous request. Query conditions specified in subsequent requests do not take effect, and the query conditions from the first request are used.
        *
        * @param request ScrollDomainListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2279,9 +2285,9 @@ namespace Domain20180129
       Models::ScrollDomainListResponse scrollDomainListWithOptions(const Models::ScrollDomainListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Traverses domain names.
+       * @summary Scrolls through a list of domain names.
        *
-       * @description If you have a large number of domain names, a slow response may occur when you call an API operation to query domain names. In this case, you can call this operation to query domain names more quickly. When you call this operation for the first time, specify the request parameters except ScrollId. A scroll ID is returned without other data. In the second request, use the scroll ID obtained from the previous response. In subsequent requests, the newly specified request parameters do not take effect, and the request parameters that are specified in the first request prevail.
+       * @description For users who hold a large number of domain names, querying the domain name list may result in slow API responses. To address this, Alibaba Cloud provides a scroll-based iteration feature for domain name lists. When you call this operation for the first time, you must specify the query conditions but omit the scrollId parameter. The operation returns a scrollId and no data. For subsequent queries, you must specify the scrollId obtained from the previous request. Query conditions specified in subsequent requests do not take effect, and the query conditions from the first request are used.
        *
        * @param request ScrollDomainListRequest
        * @return ScrollDomainListResponse
@@ -2289,7 +2295,7 @@ namespace Domain20180129
       Models::ScrollDomainListResponse scrollDomainList(const Models::ScrollDomainListRequest &request);
 
       /**
-       * @summary Invoke the SetDefaultRegistrantProfile API to set the default contact template for a domain name.
+       * @summary Sets the default domain name registrant profile.
        *
        * @param request SetDefaultRegistrantProfileRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2298,7 +2304,7 @@ namespace Domain20180129
       Models::SetDefaultRegistrantProfileResponse setDefaultRegistrantProfileWithOptions(const Models::SetDefaultRegistrantProfileRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SetDefaultRegistrantProfile API to set the default contact template for a domain name.
+       * @summary Sets the default domain name registrant profile.
        *
        * @param request SetDefaultRegistrantProfileRequest
        * @return SetDefaultRegistrantProfileResponse
@@ -2329,7 +2335,7 @@ namespace Domain20180129
       Models::SetupDomainAutoRenewResponse setupDomainAutoRenew(const Models::SetupDomainAutoRenewRequest &request);
 
       /**
-       * @summary Submit documentation for special domain name services
+       * @summary Submits materials for special domain name services.
        *
        * @param request SubmitDomainSpecialBizCredentialsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2338,7 +2344,7 @@ namespace Domain20180129
       Models::SubmitDomainSpecialBizCredentialsResponse submitDomainSpecialBizCredentialsWithOptions(const Models::SubmitDomainSpecialBizCredentialsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Submit documentation for special domain name services
+       * @summary Submits materials for special domain name services.
        *
        * @param request SubmitDomainSpecialBizCredentialsRequest
        * @return SubmitDomainSpecialBizCredentialsResponse
@@ -2346,9 +2352,9 @@ namespace Domain20180129
       Models::SubmitDomainSpecialBizCredentialsResponse submitDomainSpecialBizCredentials(const Models::SubmitDomainSpecialBizCredentialsRequest &request);
 
       /**
-       * @summary Invoke the SubmitEmailVerification API to send an email verification message.
+       * @summary Sends an email to authenticate the mailbox.
        *
-       * @description After receiving the verification email, you must log on to your mailbox and complete verification within 3 days. If the verification email has expired, you can invoke the [ResendEmailVerification](https://help.aliyun.com/document_detail/67734.html) API to resend the verification email.
+       * @description After receiving the verification email, you must log on to your mailbox and complete the verification within 3 days. If the verification email has expired, you can call the [ResendEmailVerification](https://help.aliyun.com/document_detail/67734.html) operation to resend the verification email.
        *
        * @param request SubmitEmailVerificationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2357,9 +2363,9 @@ namespace Domain20180129
       Models::SubmitEmailVerificationResponse submitEmailVerificationWithOptions(const Models::SubmitEmailVerificationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SubmitEmailVerification API to send an email verification message.
+       * @summary Sends an email to authenticate the mailbox.
        *
-       * @description After receiving the verification email, you must log on to your mailbox and complete verification within 3 days. If the verification email has expired, you can invoke the [ResendEmailVerification](https://help.aliyun.com/document_detail/67734.html) API to resend the verification email.
+       * @description After receiving the verification email, you must log on to your mailbox and complete the verification within 3 days. If the verification email has expired, you can call the [ResendEmailVerification](https://help.aliyun.com/document_detail/67734.html) operation to resend the verification email.
        *
        * @param request SubmitEmailVerificationRequest
        * @return SubmitEmailVerificationResponse
@@ -2367,7 +2373,7 @@ namespace Domain20180129
       Models::SubmitEmailVerificationResponse submitEmailVerification(const Models::SubmitEmailVerificationRequest &request);
 
       /**
-       * @summary Invoke the SubmitOperationAuditInfo API to submit self-service business review information.
+       * @summary Submits self-service business audit information.
        *
        * @param request SubmitOperationAuditInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2376,7 +2382,7 @@ namespace Domain20180129
       Models::SubmitOperationAuditInfoResponse submitOperationAuditInfoWithOptions(const Models::SubmitOperationAuditInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SubmitOperationAuditInfo API to submit self-service business review information.
+       * @summary Submits self-service business audit information.
        *
        * @param request SubmitOperationAuditInfoRequest
        * @return SubmitOperationAuditInfoResponse
@@ -2384,7 +2390,7 @@ namespace Domain20180129
       Models::SubmitOperationAuditInfoResponse submitOperationAuditInfo(const Models::SubmitOperationAuditInfoRequest &request);
 
       /**
-       * @summary Invoke the SubmitOperationCredentials API to submit certificate materials for self-service operations pending review.
+       * @summary Submits the certificate materials pending review for self-service operations.
        *
        * @param request SubmitOperationCredentialsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2393,7 +2399,7 @@ namespace Domain20180129
       Models::SubmitOperationCredentialsResponse submitOperationCredentialsWithOptions(const Models::SubmitOperationCredentialsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the SubmitOperationCredentials API to submit certificate materials for self-service operations pending review.
+       * @summary Submits the certificate materials pending review for self-service operations.
        *
        * @param request SubmitOperationCredentialsRequest
        * @return SubmitOperationCredentialsResponse
@@ -2401,7 +2407,7 @@ namespace Domain20180129
       Models::SubmitOperationCredentialsResponse submitOperationCredentials(const Models::SubmitOperationCredentialsRequest &request);
 
       /**
-       * @summary Calls the TransferInCheckMailToken operation to verify the email token of a domain name registrant.
+       * @summary Calls TransferInCheckMailToken to validate the email token of the domain name registrant.
        *
        * @param request TransferInCheckMailTokenRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2410,7 +2416,7 @@ namespace Domain20180129
       Models::TransferInCheckMailTokenResponse transferInCheckMailTokenWithOptions(const Models::TransferInCheckMailTokenRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Calls the TransferInCheckMailToken operation to verify the email token of a domain name registrant.
+       * @summary Calls TransferInCheckMailToken to validate the email token of the domain name registrant.
        *
        * @param request TransferInCheckMailTokenRequest
        * @return TransferInCheckMailTokenResponse
@@ -2418,7 +2424,7 @@ namespace Domain20180129
       Models::TransferInCheckMailTokenResponse transferInCheckMailToken(const Models::TransferInCheckMailTokenRequest &request);
 
       /**
-       * @summary Invoke the TransferInReenterTransferAuthorizationCode API to re-enter the transfer password for domain name transfer-in.
+       * @summary Re-enters the transfer password for a domain name transfer-in.
        *
        * @param request TransferInReenterTransferAuthorizationCodeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2427,7 +2433,7 @@ namespace Domain20180129
       Models::TransferInReenterTransferAuthorizationCodeResponse transferInReenterTransferAuthorizationCodeWithOptions(const Models::TransferInReenterTransferAuthorizationCodeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the TransferInReenterTransferAuthorizationCode API to re-enter the transfer password for domain name transfer-in.
+       * @summary Re-enters the transfer password for a domain name transfer-in.
        *
        * @param request TransferInReenterTransferAuthorizationCodeRequest
        * @return TransferInReenterTransferAuthorizationCodeResponse
@@ -2435,7 +2441,7 @@ namespace Domain20180129
       Models::TransferInReenterTransferAuthorizationCodeResponse transferInReenterTransferAuthorizationCode(const Models::TransferInReenterTransferAuthorizationCodeRequest &request);
 
       /**
-       * @summary Invoke TransferInRefetchWhoisEmail to perform email verification for domain transfer-in.
+       * @summary Performs email verification for a domain name transfer-in.
        *
        * @description The system automatically retrieves the registrant\\"s email address from WHOIS. If the email address is incorrect or cannot be retrieved, the system will re-scrape the WHOIS email address.
        *
@@ -2446,7 +2452,7 @@ namespace Domain20180129
       Models::TransferInRefetchWhoisEmailResponse transferInRefetchWhoisEmailWithOptions(const Models::TransferInRefetchWhoisEmailRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke TransferInRefetchWhoisEmail to perform email verification for domain transfer-in.
+       * @summary Performs email verification for a domain name transfer-in.
        *
        * @description The system automatically retrieves the registrant\\"s email address from WHOIS. If the email address is incorrect or cannot be retrieved, the system will re-scrape the WHOIS email address.
        *
@@ -2456,7 +2462,7 @@ namespace Domain20180129
       Models::TransferInRefetchWhoisEmailResponse transferInRefetchWhoisEmail(const Models::TransferInRefetchWhoisEmailRequest &request);
 
       /**
-       * @summary Invoke the TransferInResendMailToken API to resend the verification email for domain transfer-in.
+       * @summary Resends the verification email for a domain name transfer-in.
        *
        * @param request TransferInResendMailTokenRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2465,7 +2471,7 @@ namespace Domain20180129
       Models::TransferInResendMailTokenResponse transferInResendMailTokenWithOptions(const Models::TransferInResendMailTokenRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the TransferInResendMailToken API to resend the verification email for domain transfer-in.
+       * @summary Resends the verification email for a domain name transfer-in.
        *
        * @param request TransferInResendMailTokenRequest
        * @return TransferInResendMailTokenResponse
@@ -2473,7 +2479,7 @@ namespace Domain20180129
       Models::TransferInResendMailTokenResponse transferInResendMailToken(const Models::TransferInResendMailTokenRequest &request);
 
       /**
-       * @summary If you use file upload to replace more than 1,000 domain names in a domain name group, the operation is asynchronous. The result is available only after the request is processed.
+       * @summary Sets domain names in a group. If you use file upload to replace more than 1,000 domain names in a group, the operation is asynchronous and you must wait for the system to process the request before you can view the results.
        *
        * @param request UpdateDomainToDomainGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2482,7 +2488,7 @@ namespace Domain20180129
       Models::UpdateDomainToDomainGroupResponse updateDomainToDomainGroupWithOptions(const Models::UpdateDomainToDomainGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary If you use file upload to replace more than 1,000 domain names in a domain name group, the operation is asynchronous. The result is available only after the request is processed.
+       * @summary Sets domain names in a group. If you use file upload to replace more than 1,000 domain names in a group, the operation is asynchronous and you must wait for the system to process the request before you can view the results.
        *
        * @param request UpdateDomainToDomainGroupRequest
        * @return UpdateDomainToDomainGroupResponse
@@ -2507,7 +2513,7 @@ namespace Domain20180129
       Models::VerifyContactFieldResponse verifyContactField(const Models::VerifyContactFieldRequest &request);
 
       /**
-       * @summary Invoke the VerifyEmail API to submit email verification.
+       * @summary Submits an email verification.
        *
        * @param request VerifyEmailRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2516,7 +2522,7 @@ namespace Domain20180129
       Models::VerifyEmailResponse verifyEmailWithOptions(const Models::VerifyEmailRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invoke the VerifyEmail API to submit email verification.
+       * @summary Submits an email verification.
        *
        * @param request VerifyEmailRequest
        * @return VerifyEmailResponse

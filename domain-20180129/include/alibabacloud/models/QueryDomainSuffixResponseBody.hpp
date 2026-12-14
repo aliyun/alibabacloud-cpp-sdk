@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
     shared_ptr<QueryDomainSuffixResponseBody::SuffixList> suffixList_ {};
   };

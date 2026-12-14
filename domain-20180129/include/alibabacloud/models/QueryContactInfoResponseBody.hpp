@@ -195,41 +195,41 @@ namespace Models
 
 
   protected:
-    // Mailing address (English).
+    // The mailing address in English.
     shared_ptr<string> address_ {};
-    // City (English).
+    // The city in English.
     shared_ptr<string> city_ {};
-    // Country code. For example, **CN** represents China and **US** represents the United States.
+    // The country code. For example, **CN** represents China, and **US** represents the United States.
     shared_ptr<string> country_ {};
-    // Domain registration date.
+    // The domain name registration date. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss in the default time zone of the service runtime. For the International site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).
     shared_ptr<string> createDate_ {};
-    // Mailbox.
+    // The email address.
     shared_ptr<string> email_ {};
-    // Postal code.
+    // The postal code.
     shared_ptr<string> postalCode_ {};
-    // Province (English).
+    // The province in English.
     shared_ptr<string> province_ {};
-    // Contact name (English).
+    // The name of the contact in English.
     shared_ptr<string> registrantName_ {};
-    // Registrant name (English).
+    // The name of the domain name registrant in English.
     shared_ptr<string> registrantOrganization_ {};
-    // Unique request access token.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
-    // The country code for the telephone number. For example, the country code for China is **86**.
+    // The country calling code. For example, the country calling code for China is **86**.
     shared_ptr<string> telArea_ {};
-    // Telephone extension number.
+    // The extension number.
     shared_ptr<string> telExt_ {};
-    // Telephone number.
+    // The phone number.
     shared_ptr<string> telephone_ {};
-    // Mailing address (in Chinese).
+    // The mailing address in Chinese.
     shared_ptr<string> zhAddress_ {};
-    // City (Chinese).
+    // The city in Chinese.
     shared_ptr<string> zhCity_ {};
-    // Province (Chinese).
+    // The province in Chinese.
     shared_ptr<string> zhProvince_ {};
-    // Contact name (Chinese).
+    // The name of the contact in Chinese.
     shared_ptr<string> zhRegistrantName_ {};
-    // Registrant name (Chinese).
+    // The name of the domain name registrant in Chinese.
     shared_ptr<string> zhRegistrantOrganization_ {};
   };
 

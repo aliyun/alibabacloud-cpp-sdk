@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_DOMAIN20180129MODEL_HPP_
 #define ALIBABACLOUD_DOMAIN20180129MODEL_HPP_
 #include <darabonba/Core.hpp>
+#include <alibabacloud/models/RealNameContactData.hpp>
 #include <alibabacloud/models/AcknowledgeTaskResultRequest.hpp>
 #include <alibabacloud/models/AcknowledgeTaskResultResponseBody.hpp>
 #include <alibabacloud/models/AcknowledgeTaskResultResponse.hpp>

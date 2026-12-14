@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The business type.
+    // The service type.
     // 
     // This parameter is required.
     shared_ptr<string> bizType_ {};
@@ -65,7 +65,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> domainName_ {};
-    // The IP address of the client.
+    // The IP address of the user client.
     shared_ptr<string> userClientIp_ {};
   };
 

@@ -66,23 +66,23 @@ namespace Models
 
 
   protected:
-    // Domain name.
+    // The domain name.
     // 
     // This parameter is required.
     shared_ptr<string> domainName_ {};
-    // Language of the error message returned by the API. Valid values:
-    // - **zh**: Chinese;
+    // The language of the error message returned by the API. Valid values:
+    // - **zh**: Chinese.
     // - **en**: English.
     // 
     // Default value: **en**.
     shared_ptr<string> lang_ {};
-    // Enabled or shutdown status. Valid values:
-    // - **true**: Enabled;
-    // - **false**: Shutdown.
+    // Specifies whether to enable the service. Valid values:
+    // - **true**: Enabled.
+    // - **false**: Disabled.
     // 
     // This parameter is required.
     shared_ptr<bool> status_ {};
-    // User IP address. You can set it to **127.0.0.1**.
+    // The IP address of the user. You can set this parameter to **127.0.0.1**.
     shared_ptr<string> userClientIp_ {};
   };
 

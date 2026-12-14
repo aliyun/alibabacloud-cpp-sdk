@@ -516,7 +516,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // Indicates whether a previous page exists.
     shared_ptr<bool> prePage_ {};
-    // Unique request access token.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // Total number of records.
     shared_ptr<int32_t> totalItemNum_ {};

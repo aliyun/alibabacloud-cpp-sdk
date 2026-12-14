@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The unique request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

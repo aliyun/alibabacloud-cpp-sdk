@@ -57,17 +57,17 @@ namespace Models
 
 
   protected:
-    // Instance ID.
+    // The instance ID. You can obtain the instance ID by calling the [QueryTransferInList](https://api.aliyun.com/api/Domain/2018-01-29/QueryTransferInList) operation.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // Language of the error message returned by the API. Valid values:
-    // - **zh**: Chinese;
+    // The language of the error message returned by the API operation. Valid values:
+    // - **zh**: Chinese.
     // - **en**: English.
     // 
     // Default value: **en**.
     shared_ptr<string> lang_ {};
-    // User IP address.
+    // The IP address of the client.
     shared_ptr<string> userClientIp_ {};
   };
 

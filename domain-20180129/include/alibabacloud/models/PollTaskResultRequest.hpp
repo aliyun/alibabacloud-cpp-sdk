@@ -103,33 +103,33 @@ namespace Models
 
 
   protected:
-    // Domain name.
+    // The domain name.
     shared_ptr<string> domainName_ {};
-    // Domain instance ID.
+    // The ID of the domain name instance.
     // 
-    // The system automatically generates this after the information template is created successfully. You can invoke the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) API to query the information template ID.
+    // After a registrant profile is created, the system automatically generates the ID. You can call the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) operation to query the registrant profile ID.
     shared_ptr<string> instanceId_ {};
-    // Language of error messages returned by the API. Valid values:
+    // The language of the error message returned by the API operation. Valid values:
     // - **zh**: Chinese.
     // - **en**: English.
     // 
-    // Default value is **en**.
+    // Default value: **en**.
     shared_ptr<string> lang_ {};
-    // Page number.
+    // The page number.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNum_ {};
-    // Page size. Maximum value is **1000**.
+    // The number of entries per page. Maximum value: **1000**.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // Job number.
+    // The task ID.
     shared_ptr<string> taskNo_ {};
-    // Task result status. Valid values:
-    // - **2**: Succeeded.
-    // - **3**: Failed.
+    // The task result type. Valid values:
+    // - **2**: Success.
+    // - **3**: Failure.
     shared_ptr<int32_t> taskResultStatus_ {};
-    // User IP address. It can be set to **127.0.0.1**.
+    // The IP address of the user. You can set this parameter to **127.0.0.1**.
     shared_ptr<string> userClientIp_ {};
   };
 

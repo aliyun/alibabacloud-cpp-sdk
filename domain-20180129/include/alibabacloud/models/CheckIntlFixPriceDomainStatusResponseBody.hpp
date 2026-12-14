@@ -117,15 +117,15 @@ namespace Models
     protected:
       // The currency. Valid values:
       // 
-      // - RMB: Chinese Yuan.
+      // - RMB: RMB.
       // 
-      // - USD: US Dollar.
+      // - USD: USD.
       shared_ptr<string> currency_ {};
-      // The expiration date of the domain name. After this date, the domain name requires renewal.
+      // The expiration date of the domain name. After this time, the domain name must be renewed. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> deadDate_ {};
       // The domain name.
       shared_ptr<string> domain_ {};
-      // The sale deadline of the domain name. After this time, the domain name is no longer available for sale.
+      // The end time of the domain name sale. After this time, the domain name is no longer available for sale. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> endTime_ {};
       // Indicates whether the domain name is a premium domain name. Valid values:
       // 
@@ -135,7 +135,7 @@ namespace Models
       shared_ptr<bool> premium_ {};
       // The price.
       shared_ptr<int64_t> price_ {};
-      // The registration date of the domain name.
+      // The registration date of the domain name. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> regDate_ {};
     };
 

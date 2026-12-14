@@ -79,11 +79,11 @@ namespace Models
 
 
     protected:
-      // Le score du texte récupéré ; plus le score est élevé, plus le résultat est pertinent.
+      // The score of the retrieved text. A higher score indicates a more relevant result.
       shared_ptr<double> score_ {};
-      // La source des résultats récupérés.
+      // Source of retrieve results.
       shared_ptr<string> source_ {};
-      // Le texte récupéré.
+      // Retrieved text.
       shared_ptr<string> text_ {};
     };
 
@@ -106,9 +106,9 @@ namespace Models
 
 
   protected:
-    // La liste des résultats récupérés.
+    // The list of retrieve result.
     shared_ptr<vector<DomainKnowledgeRetrieveResponseBody::Data>> data_ {};
-    // L\\"identifiant de la requête.
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The business ID.
+    // The service ID.
     shared_ptr<int64_t> bizId_ {};
-    // The IP address of the client.
+    // The client IP address.
     shared_ptr<string> userClientIp_ {};
   };
 

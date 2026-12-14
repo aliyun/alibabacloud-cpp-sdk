@@ -2,11 +2,13 @@
 #include <alibabacloud/Domain20180129.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
 using namespace AlibabaCloud::OpenApi::Utils::Models;
@@ -17,6 +19,9 @@ namespace Domain20180129
 {
 
 AlibabaCloud::Domain20180129::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "Domain";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "central";
   this->_endpointMap = json({
     {"ap-southeast-1" , "domain-intl.aliyuncs.com"}
@@ -39,7 +44,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Invoke AcknowledgeTaskResult to confirm the task detail result.
+ * @summary Confirms the result of a task detail.
  *
  * @description After the task detail result is confirmed, it can no longer be queried from the [PollTaskResult](https://help.aliyun.com/document_detail/69361.html) API.
  *
@@ -80,7 +85,7 @@ AcknowledgeTaskResultResponse Client::acknowledgeTaskResultWithOptions(const Ack
 }
 
 /**
- * @summary Invoke AcknowledgeTaskResult to confirm the task detail result.
+ * @summary Confirms the result of a task detail.
  *
  * @description After the task detail result is confirmed, it can no longer be queried from the [PollTaskResult](https://help.aliyun.com/document_detail/69361.html) API.
  *
@@ -93,7 +98,7 @@ AcknowledgeTaskResultResponse Client::acknowledgeTaskResult(const AcknowledgeTas
 }
 
 /**
- * @summary You can invoke BatchFuzzyMatchDomainSensitiveWord to batch check whether domain names contain sensitive words.
+ * @summary Checks whether domain names contain sensitive words in batches.
  *
  * @param request BatchFuzzyMatchDomainSensitiveWordRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -132,7 +137,7 @@ BatchFuzzyMatchDomainSensitiveWordResponse Client::batchFuzzyMatchDomainSensitiv
 }
 
 /**
- * @summary You can invoke BatchFuzzyMatchDomainSensitiveWord to batch check whether domain names contain sensitive words.
+ * @summary Checks whether domain names contain sensitive words in batches.
  *
  * @param request BatchFuzzyMatchDomainSensitiveWordRequest
  * @return BatchFuzzyMatchDomainSensitiveWordResponse
@@ -143,7 +148,7 @@ BatchFuzzyMatchDomainSensitiveWordResponse Client::batchFuzzyMatchDomainSensitiv
 }
 
 /**
- * @summary Cancels real-name verification for a domain name.
+ * @summary Cancels the real-name verification audit for a domain name.
  *
  * @param request CancelDomainVerificationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -186,7 +191,7 @@ CancelDomainVerificationResponse Client::cancelDomainVerificationWithOptions(con
 }
 
 /**
- * @summary Cancels real-name verification for a domain name.
+ * @summary Cancels the real-name verification audit for a domain name.
  *
  * @param request CancelDomainVerificationRequest
  * @return CancelDomainVerificationResponse
@@ -197,7 +202,7 @@ CancelDomainVerificationResponse Client::cancelDomainVerification(const CancelDo
 }
 
 /**
- * @summary Invoke the CancelOperationAudit API to cancel a self-service operation audit.
+ * @summary Cancels a self-service business audit.
  *
  * @param request CancelOperationAuditRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -232,7 +237,7 @@ CancelOperationAuditResponse Client::cancelOperationAuditWithOptions(const Cance
 }
 
 /**
- * @summary Invoke the CancelOperationAudit API to cancel a self-service operation audit.
+ * @summary Cancels a self-service business audit.
  *
  * @param request CancelOperationAuditRequest
  * @return CancelOperationAuditResponse
@@ -297,7 +302,7 @@ CancelQualificationVerificationResponse Client::cancelQualificationVerification(
 }
 
 /**
- * @summary Invoke CancelTask to cancel an ongoing job.
+ * @summary Cancels an ongoing task.
  *
  * @param request CancelTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -336,7 +341,7 @@ CancelTaskResponse Client::cancelTaskWithOptions(const CancelTaskRequest &reques
 }
 
 /**
- * @summary Invoke CancelTask to cancel an ongoing job.
+ * @summary Cancels an ongoing task.
  *
  * @param request CancelTaskRequest
  * @return CancelTaskResponse
@@ -347,7 +352,7 @@ CancelTaskResponse Client::cancelTask(const CancelTaskRequest &request) {
 }
 
 /**
- * @summary Modify the resource group to which a domain name belongs.
+ * @summary Modifies the resource group to which a domain name belongs.
  *
  * @param request ChangeResourceGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -394,7 +399,7 @@ ChangeResourceGroupResponse Client::changeResourceGroupWithOptions(const ChangeR
 }
 
 /**
- * @summary Modify the resource group to which a domain name belongs.
+ * @summary Modifies the resource group to which a domain name belongs.
  *
  * @param request ChangeResourceGroupRequest
  * @return ChangeResourceGroupResponse
@@ -405,10 +410,10 @@ ChangeResourceGroupResponse Client::changeResourceGroup(const ChangeResourceGrou
 }
 
 /**
- * @summary Invoke the CheckDomain API to check whether a domain name can be registered.
+ * @summary Checks whether a domain name can be registered.
  *
- * @description For the legitimacy requirements of domain names, see [Domain Name Legitimacy](https://help.aliyun.com/document_detail/67788.html).
- * > The CheckDomain API has a frequency limit. The combined queries per second (QPS) limit for an Alibaba Cloud account and its RAM users is 10, and the total QPS limit for this API is 100.
+ * @description For domain name validity requirements, see [Domain name validity](https://help.aliyun.com/document_detail/67788.html).
+ * > When you invoke the CheckDomain operation, frequency limits apply. The frequency limit for an Alibaba Cloud account and its Resource Access Management (RAM) users is 10 QPS, and the total frequency limit for the operation is 100 QPS.
  *
  * @param request CheckDomainRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -455,10 +460,10 @@ CheckDomainResponse Client::checkDomainWithOptions(const CheckDomainRequest &req
 }
 
 /**
- * @summary Invoke the CheckDomain API to check whether a domain name can be registered.
+ * @summary Checks whether a domain name can be registered.
  *
- * @description For the legitimacy requirements of domain names, see [Domain Name Legitimacy](https://help.aliyun.com/document_detail/67788.html).
- * > The CheckDomain API has a frequency limit. The combined queries per second (QPS) limit for an Alibaba Cloud account and its RAM users is 10, and the total QPS limit for this API is 100.
+ * @description For domain name validity requirements, see [Domain name validity](https://help.aliyun.com/document_detail/67788.html).
+ * > When you invoke the CheckDomain operation, frequency limits apply. The frequency limit for an Alibaba Cloud account and its Resource Access Management (RAM) users is 10 QPS, and the total frequency limit for the operation is 100 QPS.
  *
  * @param request CheckDomainRequest
  * @return CheckDomainResponse
@@ -519,7 +524,7 @@ CheckDomainSunriseClaimResponse Client::checkDomainSunriseClaim(const CheckDomai
 }
 
 /**
- * @summary Calls CheckIntlFixPriceDomainStatus to check the status and price of an international fixed-price domain name that is on sale.
+ * @summary Checks the status and price of international fixed-price domain names on sale.
  *
  * @param request CheckIntlFixPriceDomainStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -550,7 +555,7 @@ CheckIntlFixPriceDomainStatusResponse Client::checkIntlFixPriceDomainStatusWithO
 }
 
 /**
- * @summary Calls CheckIntlFixPriceDomainStatus to check the status and price of an international fixed-price domain name that is on sale.
+ * @summary Checks the status and price of international fixed-price domain names on sale.
  *
  * @param request CheckIntlFixPriceDomainStatusRequest
  * @return CheckIntlFixPriceDomainStatusResponse
@@ -561,7 +566,7 @@ CheckIntlFixPriceDomainStatusResponse Client::checkIntlFixPriceDomainStatus(cons
 }
 
 /**
- * @summary Detects the maximum number of years for which a domain name can be purchased or renewed.
+ * @summary Checks the maximum number of years for which a domain name can be purchased or renewed.
  *
  * @param request CheckMaxYearOfServerLockRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -604,7 +609,7 @@ CheckMaxYearOfServerLockResponse Client::checkMaxYearOfServerLockWithOptions(con
 }
 
 /**
- * @summary Detects the maximum number of years for which a domain name can be purchased or renewed.
+ * @summary Checks the maximum number of years for which a domain name can be purchased or renewed.
  *
  * @param request CheckMaxYearOfServerLockRequest
  * @return CheckMaxYearOfServerLockResponse
@@ -615,7 +620,7 @@ CheckMaxYearOfServerLockResponse Client::checkMaxYearOfServerLock(const CheckMax
 }
 
 /**
- * @summary Checks whether the domain name has a registry lock service request with the **Processing** status at the domain name registry.
+ * @summary Checks whether a registry lock application for the domain name is in the processing state.
  *
  * @param request CheckProcessingServerLockApplyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -658,7 +663,7 @@ CheckProcessingServerLockApplyResponse Client::checkProcessingServerLockApplyWit
 }
 
 /**
- * @summary Checks whether the domain name has a registry lock service request with the **Processing** status at the domain name registry.
+ * @summary Checks whether a registry lock application for the domain name is in the processing state.
  *
  * @param request CheckProcessingServerLockApplyRequest
  * @return CheckProcessingServerLockApplyResponse
@@ -669,7 +674,7 @@ CheckProcessingServerLockApplyResponse Client::checkProcessingServerLockApply(co
 }
 
 /**
- * @summary Invoke the CheckTransferInFeasibility API to validate whether a domain name can be transferred in.
+ * @summary Checks whether a domain name can be transferred in.
  *
  * @param request CheckTransferInFeasibilityRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -712,7 +717,7 @@ CheckTransferInFeasibilityResponse Client::checkTransferInFeasibilityWithOptions
 }
 
 /**
- * @summary Invoke the CheckTransferInFeasibility API to validate whether a domain name can be transferred in.
+ * @summary Checks whether a domain name can be transferred in.
  *
  * @param request CheckTransferInFeasibilityRequest
  * @return CheckTransferInFeasibilityResponse
@@ -723,9 +728,9 @@ CheckTransferInFeasibilityResponse Client::checkTransferInFeasibility(const Chec
 }
 
 /**
- * @summary Invoke ConfirmTransferInEmail to confirm the transfer-in mailbox.
+ * @summary Confirms the transfer-in email address.
  *
- * @description Directly confirm the transfer-in mailbox.
+ * @description Directly confirms the transfer-in email address.
  *
  * @param request ConfirmTransferInEmailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -768,9 +773,9 @@ ConfirmTransferInEmailResponse Client::confirmTransferInEmailWithOptions(const C
 }
 
 /**
- * @summary Invoke ConfirmTransferInEmail to confirm the transfer-in mailbox.
+ * @summary Confirms the transfer-in email address.
  *
- * @description Directly confirm the transfer-in mailbox.
+ * @description Directly confirms the transfer-in email address.
  *
  * @param request ConfirmTransferInEmailRequest
  * @return ConfirmTransferInEmailResponse
@@ -781,7 +786,7 @@ ConfirmTransferInEmailResponse Client::confirmTransferInEmail(const ConfirmTrans
 }
 
 /**
- * @summary Creates an international fixed-price domain name order by calling CreateIntlFixedPriceDomainOrder.
+ * @summary Creates an international fixed-price domain name order.
  *
  * @param request CreateIntlFixedPriceDomainOrderRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -828,7 +833,7 @@ CreateIntlFixedPriceDomainOrderResponse Client::createIntlFixedPriceDomainOrderW
 }
 
 /**
- * @summary Creates an international fixed-price domain name order by calling CreateIntlFixedPriceDomainOrder.
+ * @summary Creates an international fixed-price domain name order.
  *
  * @param request CreateIntlFixedPriceDomainOrderRequest
  * @return CreateIntlFixedPriceDomainOrderResponse
@@ -839,7 +844,7 @@ CreateIntlFixedPriceDomainOrderResponse Client::createIntlFixedPriceDomainOrder(
 }
 
 /**
- * @summary Batch delete domain contact templates.
+ * @summary Deletes multiple domain name registrant profiles.
  *
  * @param request DeleteContactTemplatesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -874,7 +879,7 @@ DeleteContactTemplatesResponse Client::deleteContactTemplatesWithOptions(const D
 }
 
 /**
- * @summary Batch delete domain contact templates.
+ * @summary Deletes multiple domain name registrant profiles.
  *
  * @param request DeleteContactTemplatesRequest
  * @return DeleteContactTemplatesResponse
@@ -935,9 +940,9 @@ DeleteDomainGroupResponse Client::deleteDomainGroup(const DeleteDomainGroupReque
 }
 
 /**
- * @summary Invoke the DeleteEmailVerification API to delete an email address that has passed verification.
+ * @summary Deletes email addresses that have passed email verification.
  *
- * @description > If you want to use the email address again after deletion, you must complete email verification again.
+ * @description > To continue using an email address after it is deleted, you must complete email verification again.
  *
  * @param request DeleteEmailVerificationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -976,9 +981,9 @@ DeleteEmailVerificationResponse Client::deleteEmailVerificationWithOptions(const
 }
 
 /**
- * @summary Invoke the DeleteEmailVerification API to delete an email address that has passed verification.
+ * @summary Deletes email addresses that have passed email verification.
  *
- * @description > If you want to use the email address again after deletion, you must complete email verification again.
+ * @description > To continue using an email address after it is deleted, you must complete email verification again.
  *
  * @param request DeleteEmailVerificationRequest
  * @return DeleteEmailVerificationResponse
@@ -989,7 +994,7 @@ DeleteEmailVerificationResponse Client::deleteEmailVerification(const DeleteEmai
 }
 
 /**
- * @summary Invoke the DeleteRegistrantProfile API to delete a specified domain name registrant profile.
+ * @summary Deletes a specified domain name registrant profile.
  *
  * @description > If the API call succeeds, the System immediately deletes the corresponding domain name registrant profile.
  *
@@ -1030,7 +1035,7 @@ DeleteRegistrantProfileResponse Client::deleteRegistrantProfileWithOptions(const
 }
 
 /**
- * @summary Invoke the DeleteRegistrantProfile API to delete a specified domain name registrant profile.
+ * @summary Deletes a specified domain name registrant profile.
  *
  * @description > If the API call succeeds, the System immediately deletes the corresponding domain name registrant profile.
  *
@@ -1043,7 +1048,7 @@ DeleteRegistrantProfileResponse Client::deleteRegistrantProfile(const DeleteRegi
 }
 
 /**
- * @summary Retrieves information from the domain name knowledge base.
+ * @summary Queries the domain name knowledge base.
  *
  * @param request DomainKnowledgeRetrieveRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1082,7 +1087,7 @@ DomainKnowledgeRetrieveResponse Client::domainKnowledgeRetrieveWithOptions(const
 }
 
 /**
- * @summary Retrieves information from the domain name knowledge base.
+ * @summary Queries the domain name knowledge base.
  *
  * @param request DomainKnowledgeRetrieveRequest
  * @return DomainKnowledgeRetrieveResponse
@@ -1093,7 +1098,7 @@ DomainKnowledgeRetrieveResponse Client::domainKnowledgeRetrieve(const DomainKnow
 }
 
 /**
- * @summary Cancel the special business process for a domain name
+ * @summary Cancels the special business process for a domain name.
  *
  * @param request DomainSpecialBizCancelRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1130,7 +1135,7 @@ DomainSpecialBizCancelResponse Client::domainSpecialBizCancelWithOptions(const D
 }
 
 /**
- * @summary Cancel the special business process for a domain name
+ * @summary Cancels the special business process for a domain name.
  *
  * @param request DomainSpecialBizCancelRequest
  * @return DomainSpecialBizCancelResponse
@@ -1191,7 +1196,7 @@ EmailVerifiedResponse Client::emailVerified(const EmailVerifiedRequest &request)
 }
 
 /**
- * @summary Invoke FuzzyMatchDomainSensitiveWord to check whether a domain name contains sensitive words.
+ * @summary Checks whether a domain name contains sensitive words.
  *
  * @param request FuzzyMatchDomainSensitiveWordRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1230,7 +1235,7 @@ FuzzyMatchDomainSensitiveWordResponse Client::fuzzyMatchDomainSensitiveWordWithO
 }
 
 /**
- * @summary Invoke FuzzyMatchDomainSensitiveWord to check whether a domain name contains sensitive words.
+ * @summary Checks whether a domain name contains sensitive words.
  *
  * @param request FuzzyMatchDomainSensitiveWordRequest
  * @return FuzzyMatchDomainSensitiveWordResponse
@@ -1241,7 +1246,7 @@ FuzzyMatchDomainSensitiveWordResponse Client::fuzzyMatchDomainSensitiveWord(cons
 }
 
 /**
- * @summary Queries the list of domain names for fixed-price orders at the international site (alibabacloud.com).
+ * @summary Retrieves the URL for the list of international fixed-price domain names for sale.
  *
  * @param request GetIntlFixPriceDomainListUrlRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1272,7 +1277,7 @@ GetIntlFixPriceDomainListUrlResponse Client::getIntlFixPriceDomainListUrlWithOpt
 }
 
 /**
- * @summary Queries the list of domain names for fixed-price orders at the international site (alibabacloud.com).
+ * @summary Retrieves the URL for the list of international fixed-price domain names for sale.
  *
  * @param request GetIntlFixPriceDomainListUrlRequest
  * @return GetIntlFixPriceDomainListUrlResponse
@@ -1283,7 +1288,7 @@ GetIntlFixPriceDomainListUrlResponse Client::getIntlFixPriceDomainListUrl(const 
 }
 
 /**
- * @summary Invoke GetOperationOssUploadPolicy to obtain the storage information for review materials.
+ * @summary Retrieves the storage information for audit materials.
  *
  * @param request GetOperationOssUploadPolicyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1318,7 +1323,7 @@ GetOperationOssUploadPolicyResponse Client::getOperationOssUploadPolicyWithOptio
 }
 
 /**
- * @summary Invoke GetOperationOssUploadPolicy to obtain the storage information for review materials.
+ * @summary Retrieves the storage information for audit materials.
  *
  * @param request GetOperationOssUploadPolicyRequest
  * @return GetOperationOssUploadPolicyResponse
@@ -1329,7 +1334,7 @@ GetOperationOssUploadPolicyResponse Client::getOperationOssUploadPolicy(const Ge
 }
 
 /**
- * @summary Obtain the authorization policy corresponding to the ".restaurant" and ".trademark" domain names.
+ * @summary Retrieves the authorization policies for ".restaurant" and ".trademark" domain names.
  *
  * @param request GetQualificationUploadPolicyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1364,7 +1369,7 @@ GetQualificationUploadPolicyResponse Client::getQualificationUploadPolicyWithOpt
 }
 
 /**
- * @summary Obtain the authorization policy corresponding to the ".restaurant" and ".trademark" domain names.
+ * @summary Retrieves the authorization policies for ".restaurant" and ".trademark" domain names.
  *
  * @param request GetQualificationUploadPolicyRequest
  * @return GetQualificationUploadPolicyResponse
@@ -1375,7 +1380,7 @@ GetQualificationUploadPolicyResponse Client::getQualificationUploadPolicy(const 
 }
 
 /**
- * @summary Invoke the ListEmailVerification API to query the email verification list.
+ * @summary Queries the email verification list.
  *
  * @param request ListEmailVerificationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1434,7 +1439,7 @@ ListEmailVerificationResponse Client::listEmailVerificationWithOptions(const Lis
 }
 
 /**
- * @summary Invoke the ListEmailVerification API to query the email verification list.
+ * @summary Queries the email verification list.
  *
  * @param request ListEmailVerificationRequest
  * @return ListEmailVerificationResponse
@@ -1445,7 +1450,7 @@ ListEmailVerificationResponse Client::listEmailVerification(const ListEmailVerif
 }
 
 /**
- * @summary Queries information about domain names for which registry locks are enabled.
+ * @summary Queries the registry lock list for domain names.
  *
  * @param request ListServerLockRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1524,7 +1529,7 @@ ListServerLockResponse Client::listServerLockWithOptions(const ListServerLockReq
 }
 
 /**
- * @summary Queries information about domain names for which registry locks are enabled.
+ * @summary Queries the registry lock list for domain names.
  *
  * @param request ListServerLockRequest
  * @return ListServerLockResponse
@@ -1535,7 +1540,7 @@ ListServerLockResponse Client::listServerLock(const ListServerLockRequest &reque
 }
 
 /**
- * @summary Call `LookupTmchNotice` to look up a trademark term from the TMCH by passing it as the `key`.
+ * @summary Queries Trademark Clearinghouse (TMCH) information based on the specified claim key.
  *
  * @param request LookupTmchNoticeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1574,7 +1579,7 @@ LookupTmchNoticeResponse Client::lookupTmchNoticeWithOptions(const LookupTmchNot
 }
 
 /**
- * @summary Call `LookupTmchNotice` to look up a trademark term from the TMCH by passing it as the `key`.
+ * @summary Queries Trademark Clearinghouse (TMCH) information based on the specified claim key.
  *
  * @param request LookupTmchNoticeRequest
  * @return LookupTmchNoticeResponse
@@ -1585,9 +1590,9 @@ LookupTmchNoticeResponse Client::lookupTmchNotice(const LookupTmchNoticeRequest 
 }
 
 /**
- * @summary Invoke PollTaskResult to obtain a list of domain name job details that have completed execution (including jobs that succeeded or failed and exceeded the retry count).
+ * @summary Queries the details of completed domain name tasks, including successful tasks and failed tasks that have exceeded the maximum number of retries.
  *
- * @description This API must be used together with [AcknowledgeTaskResult](~~AcknowledgeTaskResult~~) to confirm job results. Once a job result is confirmed, the corresponding job record can no longer be queried through this API.
+ * @description This operation must be used together with [AcknowledgeTaskResult](~~AcknowledgeTaskResult~~) to confirm task results. After a task result is confirmed, the corresponding task record can no longer be queried by using this operation.
  *
  * @param request PollTaskResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1646,9 +1651,9 @@ PollTaskResultResponse Client::pollTaskResultWithOptions(const PollTaskResultReq
 }
 
 /**
- * @summary Invoke PollTaskResult to obtain a list of domain name job details that have completed execution (including jobs that succeeded or failed and exceeded the retry count).
+ * @summary Queries the details of completed domain name tasks, including successful tasks and failed tasks that have exceeded the maximum number of retries.
  *
- * @description This API must be used together with [AcknowledgeTaskResult](~~AcknowledgeTaskResult~~) to confirm job results. Once a job result is confirmed, the corresponding job record can no longer be queried through this API.
+ * @description This operation must be used together with [AcknowledgeTaskResult](~~AcknowledgeTaskResult~~) to confirm task results. After a task result is confirmed, the corresponding task record can no longer be queried by using this operation.
  *
  * @param request PollTaskResultRequest
  * @return PollTaskResultResponse
@@ -1659,7 +1664,7 @@ PollTaskResultResponse Client::pollTaskResult(const PollTaskResultRequest &reque
 }
 
 /**
- * @summary Invoke QueryAdvancedDomainList to perform an advanced search of the domain name list.
+ * @summary Performs an advanced search of the domain name list.
  *
  * @description Search for domain names under your current Alibaba Cloud account that meet specific conditions. A maximum of **5000** entries are displayed. If the result reaches **5000** entries, narrow your search scope.
  *
@@ -1804,7 +1809,7 @@ QueryAdvancedDomainListResponse Client::queryAdvancedDomainListWithOptions(const
 }
 
 /**
- * @summary Invoke QueryAdvancedDomainList to perform an advanced search of the domain name list.
+ * @summary Performs an advanced search of the domain name list.
  *
  * @description Search for domain names under your current Alibaba Cloud account that meet specific conditions. A maximum of **5000** entries are displayed. If the result reaches **5000** entries, narrow your search scope.
  *
@@ -1817,7 +1822,7 @@ QueryAdvancedDomainListResponse Client::queryAdvancedDomainList(const QueryAdvan
 }
 
 /**
- * @summary Invoke the QueryArtExtension API to query Art extension information.
+ * @summary Queries the information about an Art extension.
  *
  * @param request QueryArtExtensionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1856,7 +1861,7 @@ QueryArtExtensionResponse Client::queryArtExtensionWithOptions(const QueryArtExt
 }
 
 /**
- * @summary Invoke the QueryArtExtension API to query Art extension information.
+ * @summary Queries the information about an Art extension.
  *
  * @param request QueryArtExtensionRequest
  * @return QueryArtExtensionResponse
@@ -1867,7 +1872,7 @@ QueryArtExtensionResponse Client::queryArtExtension(const QueryArtExtensionReque
 }
 
 /**
- * @summary Call QueryChangeLogList to get a paginated list of the operation logs.
+ * @summary Queries the operation logs under your current Alibaba Cloud account by page.
  *
  * @param request QueryChangeLogListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1922,7 +1927,7 @@ QueryChangeLogListResponse Client::queryChangeLogListWithOptions(const QueryChan
 }
 
 /**
- * @summary Call QueryChangeLogList to get a paginated list of the operation logs.
+ * @summary Queries the operation logs under your current Alibaba Cloud account by page.
  *
  * @param request QueryChangeLogListRequest
  * @return QueryChangeLogListResponse
@@ -1933,7 +1938,7 @@ QueryChangeLogListResponse Client::queryChangeLogList(const QueryChangeLogListRe
 }
 
 /**
- * @summary Invoke QueryContactInfo to query domain contact information.
+ * @summary Queries the contact information of a domain name.
  *
  * @param request QueryContactInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1976,7 +1981,7 @@ QueryContactInfoResponse Client::queryContactInfoWithOptions(const QueryContactI
 }
 
 /**
- * @summary Invoke QueryContactInfo to query domain contact information.
+ * @summary Queries the contact information of a domain name.
  *
  * @param request QueryContactInfoRequest
  * @return QueryContactInfoResponse
@@ -1987,7 +1992,7 @@ QueryContactInfoResponse Client::queryContactInfo(const QueryContactInfoRequest 
 }
 
 /**
- * @summary Invoke QueryDSRecord to query the DS records of a domain name.
+ * @summary Queries the DS records of a domain name.
  *
  * @param request QueryDSRecordRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2026,7 +2031,7 @@ QueryDSRecordResponse Client::queryDSRecordWithOptions(const QueryDSRecordReques
 }
 
 /**
- * @summary Invoke QueryDSRecord to query the DS records of a domain name.
+ * @summary Queries the DS records of a domain name.
  *
  * @param request QueryDSRecordRequest
  * @return QueryDSRecordResponse
@@ -2037,7 +2042,7 @@ QueryDSRecordResponse Client::queryDSRecord(const QueryDSRecordRequest &request)
 }
 
 /**
- * @summary Queries the DNS host for a domain name.
+ * @summary Queries the DNS host of a domain name.
  *
  * @param request QueryDnsHostRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2076,7 +2081,7 @@ QueryDnsHostResponse Client::queryDnsHostWithOptions(const QueryDnsHostRequest &
 }
 
 /**
- * @summary Queries the DNS host for a domain name.
+ * @summary Queries the DNS host of a domain name.
  *
  * @param request QueryDnsHostRequest
  * @return QueryDnsHostResponse
@@ -2087,7 +2092,7 @@ QueryDnsHostResponse Client::queryDnsHost(const QueryDnsHostRequest &request) {
 }
 
 /**
- * @summary Invoke the QueryDomainAdminDivision API to query Chinese administrative regions.
+ * @summary Queries Chinese administrative regions.
  *
  * @param request QueryDomainAdminDivisionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2122,7 +2127,7 @@ QueryDomainAdminDivisionResponse Client::queryDomainAdminDivisionWithOptions(con
 }
 
 /**
- * @summary Invoke the QueryDomainAdminDivision API to query Chinese administrative regions.
+ * @summary Queries Chinese administrative regions.
  *
  * @param request QueryDomainAdminDivisionRequest
  * @return QueryDomainAdminDivisionResponse
@@ -2133,7 +2138,7 @@ QueryDomainAdminDivisionResponse Client::queryDomainAdminDivision(const QueryDom
 }
 
 /**
- * @summary Call `QueryDomainByDomainName` to retrieve information about a domain name.
+ * @summary Queries the information about a domain name by domain name.
  *
  * @param request QueryDomainByDomainNameRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2172,7 +2177,7 @@ QueryDomainByDomainNameResponse Client::queryDomainByDomainNameWithOptions(const
 }
 
 /**
- * @summary Call `QueryDomainByDomainName` to retrieve information about a domain name.
+ * @summary Queries the information about a domain name by domain name.
  *
  * @param request QueryDomainByDomainNameRequest
  * @return QueryDomainByDomainNameResponse
@@ -2183,7 +2188,7 @@ QueryDomainByDomainNameResponse Client::queryDomainByDomainName(const QueryDomai
 }
 
 /**
- * @summary Call `QueryDomainByInstanceId` to retrieve the basic information of a domain name by instance ID.
+ * @summary Queries the basic information of a domain name based on the domain name instance ID.
  *
  * @param request QueryDomainByInstanceIdRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2222,7 +2227,7 @@ QueryDomainByInstanceIdResponse Client::queryDomainByInstanceIdWithOptions(const
 }
 
 /**
- * @summary Call `QueryDomainByInstanceId` to retrieve the basic information of a domain name by instance ID.
+ * @summary Queries the basic information of a domain name based on the domain name instance ID.
  *
  * @param request QueryDomainByInstanceIdRequest
  * @return QueryDomainByInstanceIdResponse
@@ -2233,7 +2238,7 @@ QueryDomainByInstanceIdResponse Client::queryDomainByInstanceId(const QueryDomai
 }
 
 /**
- * @summary Queries a list of domain groups.
+ * @summary Queries the list of domain name groups.
  *
  * @param request QueryDomainGroupListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2284,7 +2289,7 @@ QueryDomainGroupListResponse Client::queryDomainGroupListWithOptions(const Query
 }
 
 /**
- * @summary Queries a list of domain groups.
+ * @summary Queries the list of domain name groups.
  *
  * @param request QueryDomainGroupListRequest
  * @return QueryDomainGroupListResponse
@@ -2295,7 +2300,7 @@ QueryDomainGroupListResponse Client::queryDomainGroupList(const QueryDomainGroup
 }
 
 /**
- * @summary Returns a paginated list of domain names in your account.
+ * @summary Performs a paging query for the list of domain names under your account.
  *
  * @param request QueryDomainListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2402,7 +2407,7 @@ QueryDomainListResponse Client::queryDomainListWithOptions(const QueryDomainList
 }
 
 /**
- * @summary Returns a paginated list of domain names in your account.
+ * @summary Performs a paging query for the list of domain names under your account.
  *
  * @param request QueryDomainListRequest
  * @return QueryDomainListResponse
@@ -2413,7 +2418,7 @@ QueryDomainListResponse Client::queryDomainList(const QueryDomainListRequest &re
 }
 
 /**
- * @summary Invoke QueryDomainRealNameVerificationInfo to query real-name verification information for a domain name.
+ * @summary Queries the real-name verification information of a domain name.
  *
  * @param request QueryDomainRealNameVerificationInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2456,7 +2461,7 @@ QueryDomainRealNameVerificationInfoResponse Client::queryDomainRealNameVerificat
 }
 
 /**
- * @summary Invoke QueryDomainRealNameVerificationInfo to query real-name verification information for a domain name.
+ * @summary Queries the real-name verification information of a domain name.
  *
  * @param request QueryDomainRealNameVerificationInfoRequest
  * @return QueryDomainRealNameVerificationInfoResponse
@@ -2519,7 +2524,7 @@ QueryDomainRealTimePriceResponse Client::queryDomainRealTimePrice(const QueryDom
 }
 
 /**
- * @summary Query domain name special business details
+ * @summary Queries the details of special domain name services.
  *
  * @param request QueryDomainSpecialBizDetailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2556,7 +2561,7 @@ QueryDomainSpecialBizDetailResponse Client::queryDomainSpecialBizDetailWithOptio
 }
 
 /**
- * @summary Query domain name special business details
+ * @summary Queries the details of special domain name services.
  *
  * @param request QueryDomainSpecialBizDetailRequest
  * @return QueryDomainSpecialBizDetailResponse
@@ -2567,7 +2572,7 @@ QueryDomainSpecialBizDetailResponse Client::queryDomainSpecialBizDetail(const Qu
 }
 
 /**
- * @summary Query domain special business details by domain name
+ * @summary Queries the details of special domain name services for a domain name.
  *
  * @param request QueryDomainSpecialBizInfoByDomainRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2608,7 +2613,7 @@ QueryDomainSpecialBizInfoByDomainResponse Client::queryDomainSpecialBizInfoByDom
 }
 
 /**
- * @summary Query domain special business details by domain name
+ * @summary Queries the details of special domain name services for a domain name.
  *
  * @param request QueryDomainSpecialBizInfoByDomainRequest
  * @return QueryDomainSpecialBizInfoByDomainResponse
@@ -2619,7 +2624,7 @@ QueryDomainSpecialBizInfoByDomainResponse Client::queryDomainSpecialBizInfoByDom
 }
 
 /**
- * @summary Queries the available domain name suffixes.
+ * @summary Queries the list of domain name suffixes for advanced search.
  *
  * @param request QueryDomainSuffixRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2654,7 +2659,7 @@ QueryDomainSuffixResponse Client::queryDomainSuffixWithOptions(const QueryDomain
 }
 
 /**
- * @summary Queries the available domain name suffixes.
+ * @summary Queries the list of domain name suffixes for advanced search.
  *
  * @param request QueryDomainSuffixRequest
  * @return QueryDomainSuffixResponse
@@ -2665,7 +2670,7 @@ QueryDomainSuffixResponse Client::queryDomainSuffix(const QueryDomainSuffixReque
 }
 
 /**
- * @summary Invoke the QueryEmailVerification API to query the email verification result.
+ * @summary Queries the email verification result.
  *
  * @param request QueryEmailVerificationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2704,7 +2709,7 @@ QueryEmailVerificationResponse Client::queryEmailVerificationWithOptions(const Q
 }
 
 /**
- * @summary Invoke the QueryEmailVerification API to query the email verification result.
+ * @summary Queries the email verification result.
  *
  * @param request QueryEmailVerificationRequest
  * @return QueryEmailVerificationResponse
@@ -2715,7 +2720,7 @@ QueryEmailVerificationResponse Client::queryEmailVerification(const QueryEmailVe
 }
 
 /**
- * @summary Invoke the QueryEnsAssociation API to query the wallet address attached in the ENS system.
+ * @summary Queries the wallet address attached in the ENS system.
  *
  * @param request QueryEnsAssociationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2754,7 +2759,7 @@ QueryEnsAssociationResponse Client::queryEnsAssociationWithOptions(const QueryEn
 }
 
 /**
- * @summary Invoke the QueryEnsAssociation API to query the wallet address attached in the ENS system.
+ * @summary Queries the wallet address attached in the ENS system.
  *
  * @param request QueryEnsAssociationRequest
  * @return QueryEnsAssociationResponse
@@ -2765,7 +2770,7 @@ QueryEnsAssociationResponse Client::queryEnsAssociation(const QueryEnsAssociatio
 }
 
 /**
- * @summary Query the reasons for real-name verification (including naming review) failure for a domain name.
+ * @summary Queries the reasons for domain name real-name verification failures, including naming review failures.
  *
  * @param request QueryFailReasonForDomainRealNameVerificationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2808,7 +2813,7 @@ QueryFailReasonForDomainRealNameVerificationResponse Client::queryFailReasonForD
 }
 
 /**
- * @summary Query the reasons for real-name verification (including naming review) failure for a domain name.
+ * @summary Queries the reasons for domain name real-name verification failures, including naming review failures.
  *
  * @param request QueryFailReasonForDomainRealNameVerificationRequest
  * @return QueryFailReasonForDomainRealNameVerificationResponse
@@ -2819,7 +2824,7 @@ QueryFailReasonForDomainRealNameVerificationResponse Client::queryFailReasonForD
 }
 
 /**
- * @summary Invoke the QueryFailReasonForRegistrantProfileRealNameVerification API to query the reasons why identity verification for an information template failed the Review.
+ * @summary Queries the reason for the real-name verification failure of a registrant profile.
  *
  * @param request QueryFailReasonForRegistrantProfileRealNameVerificationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2858,7 +2863,7 @@ QueryFailReasonForRegistrantProfileRealNameVerificationResponse Client::queryFai
 }
 
 /**
- * @summary Invoke the QueryFailReasonForRegistrantProfileRealNameVerification API to query the reasons why identity verification for an information template failed the Review.
+ * @summary Queries the reason for the real-name verification failure of a registrant profile.
  *
  * @param request QueryFailReasonForRegistrantProfileRealNameVerificationRequest
  * @return QueryFailReasonForRegistrantProfileRealNameVerificationResponse
@@ -2869,7 +2874,7 @@ QueryFailReasonForRegistrantProfileRealNameVerificationResponse Client::queryFai
 }
 
 /**
- * @summary Query the reasons for qualification verification failure for ".restaurant" and ".trademark" domain names.
+ * @summary Queries the reasons for qualification verification failures of ".restaurant" and ".trademark" domain names.
  *
  * @param request QueryFailingReasonListForQualificationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2916,7 +2921,7 @@ QueryFailingReasonListForQualificationResponse Client::queryFailingReasonListFor
 }
 
 /**
- * @summary Query the reasons for qualification verification failure for ".restaurant" and ".trademark" domain names.
+ * @summary Queries the reasons for qualification verification failures of ".restaurant" and ".trademark" domain names.
  *
  * @param request QueryFailingReasonListForQualificationRequest
  * @return QueryFailingReasonListForQualificationResponse
@@ -2927,7 +2932,7 @@ QueryFailingReasonListForQualificationResponse Client::queryFailingReasonListFor
 }
 
 /**
- * @summary Queries the list of international fixed-price orders by calling QueryIntlFixedPriceOrderList.
+ * @summary Queries the list of international fixed-price orders.
  *
  * @param request QueryIntlFixedPriceOrderListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2970,7 +2975,7 @@ QueryIntlFixedPriceOrderListResponse Client::queryIntlFixedPriceOrderListWithOpt
 }
 
 /**
- * @summary Queries the list of international fixed-price orders by calling QueryIntlFixedPriceOrderList.
+ * @summary Queries the list of international fixed-price orders.
  *
  * @param request QueryIntlFixedPriceOrderListRequest
  * @return QueryIntlFixedPriceOrderListResponse
@@ -2981,7 +2986,7 @@ QueryIntlFixedPriceOrderListResponse Client::queryIntlFixedPriceOrderList(const 
 }
 
 /**
- * @summary Invoke QueryLocalEnsAssociation to query the ENS binding address recorded in the Alibaba Cloud system.
+ * @summary Queries the ENS binding address recorded in the Alibaba Cloud system.
  *
  * @param request QueryLocalEnsAssociationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3020,7 +3025,7 @@ QueryLocalEnsAssociationResponse Client::queryLocalEnsAssociationWithOptions(con
 }
 
 /**
- * @summary Invoke QueryLocalEnsAssociation to query the ENS binding address recorded in the Alibaba Cloud system.
+ * @summary Queries the ENS binding address recorded in the Alibaba Cloud system.
  *
  * @param request QueryLocalEnsAssociationRequest
  * @return QueryLocalEnsAssociationResponse
@@ -3031,7 +3036,7 @@ QueryLocalEnsAssociationResponse Client::queryLocalEnsAssociation(const QueryLoc
 }
 
 /**
- * @summary Invoke the QueryOperationAuditInfoDetail API to query the details of a self-service operation review record.
+ * @summary Queries the details of audit records for self-service operations.
  *
  * @param request QueryOperationAuditInfoDetailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3066,7 +3071,7 @@ QueryOperationAuditInfoDetailResponse Client::queryOperationAuditInfoDetailWithO
 }
 
 /**
- * @summary Invoke the QueryOperationAuditInfoDetail API to query the details of a self-service operation review record.
+ * @summary Queries the details of audit records for self-service operations.
  *
  * @param request QueryOperationAuditInfoDetailRequest
  * @return QueryOperationAuditInfoDetailResponse
@@ -3077,7 +3082,7 @@ QueryOperationAuditInfoDetailResponse Client::queryOperationAuditInfoDetail(cons
 }
 
 /**
- * @summary You can invoke QueryOperationAuditInfoList to query the list of review records for self-service operations.
+ * @summary Queries the audit records for self-service operations.
  *
  * @param request QueryOperationAuditInfoListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3128,7 +3133,7 @@ QueryOperationAuditInfoListResponse Client::queryOperationAuditInfoListWithOptio
 }
 
 /**
- * @summary You can invoke QueryOperationAuditInfoList to query the list of review records for self-service operations.
+ * @summary Queries the audit records for self-service operations.
  *
  * @param request QueryOperationAuditInfoListRequest
  * @return QueryOperationAuditInfoListResponse
@@ -3193,7 +3198,7 @@ QueryQualificationDetailResponse Client::queryQualificationDetail(const QueryQua
 }
 
 /**
- * @summary Invoke the QueryRegistrantProfileRealNameVerificationInfo API to query the identity verification documents of an information template.
+ * @summary Queries the real-name verification materials of a registrant profile.
  *
  * @param request QueryRegistrantProfileRealNameVerificationInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3236,7 +3241,7 @@ QueryRegistrantProfileRealNameVerificationInfoResponse Client::queryRegistrantPr
 }
 
 /**
- * @summary Invoke the QueryRegistrantProfileRealNameVerificationInfo API to query the identity verification documents of an information template.
+ * @summary Queries the real-name verification materials of a registrant profile.
  *
  * @param request QueryRegistrantProfileRealNameVerificationInfoRequest
  * @return QueryRegistrantProfileRealNameVerificationInfoResponse
@@ -3249,9 +3254,9 @@ QueryRegistrantProfileRealNameVerificationInfoResponse Client::queryRegistrantPr
 /**
  * @summary Queries the domain name registrant profiles under the current account.
  *
- * @description You can pass in optional parameters to help you find registrant profiles more precisely. For example:
- * - If you already know the ID of a registrant profile, you can pass in the registrant profile ID to query detailed profile information.
- * - If you do not know the ID of a registrant profile, you can pass in parameters such as the domain name registrant name to query detailed profile information.
+ * @description You can specify optional parameters to search for registrant profiles more accurately. Examples:
+ * - If you know the ID of the registrant profile, you can specify the ID to query the detailed profile information.
+ * - If you do not know the ID of the registrant profile, you can specify parameters such as the domain name registrant name to query the detailed profile information.
  *
  * @param request QueryRegistrantProfilesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3332,9 +3337,9 @@ QueryRegistrantProfilesResponse Client::queryRegistrantProfilesWithOptions(const
 /**
  * @summary Queries the domain name registrant profiles under the current account.
  *
- * @description You can pass in optional parameters to help you find registrant profiles more precisely. For example:
- * - If you already know the ID of a registrant profile, you can pass in the registrant profile ID to query detailed profile information.
- * - If you do not know the ID of a registrant profile, you can pass in parameters such as the domain name registrant name to query detailed profile information.
+ * @description You can specify optional parameters to search for registrant profiles more accurately. Examples:
+ * - If you know the ID of the registrant profile, you can specify the ID to query the detailed profile information.
+ * - If you do not know the ID of the registrant profile, you can specify parameters such as the domain name registrant name to query the detailed profile information.
  *
  * @param request QueryRegistrantProfilesRequest
  * @return QueryRegistrantProfilesResponse
@@ -3345,7 +3350,7 @@ QueryRegistrantProfilesResponse Client::queryRegistrantProfiles(const QueryRegis
 }
 
 /**
- * @summary Query the registry lock details of a domain name.
+ * @summary Queries the details of the registry lock for a domain name.
  *
  * @param request QueryServerLockRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3384,7 +3389,7 @@ QueryServerLockResponse Client::queryServerLockWithOptions(const QueryServerLock
 }
 
 /**
- * @summary Query the registry lock details of a domain name.
+ * @summary Queries the details of the registry lock for a domain name.
  *
  * @param request QueryServerLockRequest
  * @return QueryServerLockResponse
@@ -3395,7 +3400,7 @@ QueryServerLockResponse Client::queryServerLock(const QueryServerLockRequest &re
 }
 
 /**
- * @summary You can invoke QueryTaskDetailHistory to perform a paged query on the detail history list of a specified domain name job.
+ * @summary Queries the history list of details for a specified domain name node by paging.
  *
  * @param request QueryTaskDetailHistoryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3454,7 +3459,7 @@ QueryTaskDetailHistoryResponse Client::queryTaskDetailHistoryWithOptions(const Q
 }
 
 /**
- * @summary You can invoke QueryTaskDetailHistory to perform a paged query on the detail history list of a specified domain name job.
+ * @summary Queries the history list of details for a specified domain name node by paging.
  *
  * @param request QueryTaskDetailHistoryRequest
  * @return QueryTaskDetailHistoryResponse
@@ -3465,7 +3470,7 @@ QueryTaskDetailHistoryResponse Client::queryTaskDetailHistory(const QueryTaskDet
 }
 
 /**
- * @summary Queries the details list of a specified domain name task by paging.
+ * @summary Queries a paginated list of task details for a specified domain name.
  *
  * @param request QueryTaskDetailListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3524,7 +3529,7 @@ QueryTaskDetailListResponse Client::queryTaskDetailListWithOptions(const QueryTa
 }
 
 /**
- * @summary Queries the details list of a specified domain name task by paging.
+ * @summary Queries a paginated list of task details for a specified domain name.
  *
  * @param request QueryTaskDetailListRequest
  * @return QueryTaskDetailListResponse
@@ -3535,7 +3540,7 @@ QueryTaskDetailListResponse Client::queryTaskDetailList(const QueryTaskDetailLis
 }
 
 /**
- * @summary You can invoke QueryTaskInfoHistory to perform a paged query of the domain name job history list under your account.
+ * @summary Invokes QueryTaskInfoHistory to perform a paging query for the history of domain name nodes in your account.
  *
  * @param request QueryTaskInfoHistoryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3590,7 +3595,7 @@ QueryTaskInfoHistoryResponse Client::queryTaskInfoHistoryWithOptions(const Query
 }
 
 /**
- * @summary You can invoke QueryTaskInfoHistory to perform a paged query of the domain name job history list under your account.
+ * @summary Invokes QueryTaskInfoHistory to perform a paging query for the history of domain name nodes in your account.
  *
  * @param request QueryTaskInfoHistoryRequest
  * @return QueryTaskInfoHistoryResponse
@@ -3601,7 +3606,7 @@ QueryTaskInfoHistoryResponse Client::queryTaskInfoHistory(const QueryTaskInfoHis
 }
 
 /**
- * @summary Invoke QueryTaskList to perform a paged query of the domain name job list under your account.
+ * @summary Queries a paginated list of domain name tasks under your account.
  *
  * @param request QueryTaskListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3652,7 +3657,7 @@ QueryTaskListResponse Client::queryTaskListWithOptions(const QueryTaskListReques
 }
 
 /**
- * @summary Invoke QueryTaskList to perform a paged query of the domain name job list under your account.
+ * @summary Queries a paginated list of domain name tasks under your account.
  *
  * @param request QueryTaskListRequest
  * @return QueryTaskListResponse
@@ -3663,7 +3668,7 @@ QueryTaskListResponse Client::queryTaskList(const QueryTaskListRequest &request)
 }
 
 /**
- * @summary Invoke QueryTransferInByInstanceId to query domain name transfer-in information by instance ID.
+ * @summary Queries the domain name transfer-in information based on the instance ID.
  *
  * @param request QueryTransferInByInstanceIdRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3702,7 +3707,7 @@ QueryTransferInByInstanceIdResponse Client::queryTransferInByInstanceIdWithOptio
 }
 
 /**
- * @summary Invoke QueryTransferInByInstanceId to query domain name transfer-in information by instance ID.
+ * @summary Queries the domain name transfer-in information based on the instance ID.
  *
  * @param request QueryTransferInByInstanceIdRequest
  * @return QueryTransferInByInstanceIdResponse
@@ -3713,7 +3718,7 @@ QueryTransferInByInstanceIdResponse Client::queryTransferInByInstanceId(const Qu
 }
 
 /**
- * @summary Invoke QueryTransferInList to query the domain name transfer-in list.
+ * @summary Queries the domain name transfer-in list.
  *
  * @param request QueryTransferInListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3772,7 +3777,7 @@ QueryTransferInListResponse Client::queryTransferInListWithOptions(const QueryTr
 }
 
 /**
- * @summary Invoke QueryTransferInList to query the domain name transfer-in list.
+ * @summary Queries the domain name transfer-in list.
  *
  * @param request QueryTransferInListRequest
  * @return QueryTransferInListResponse
@@ -3783,7 +3788,7 @@ QueryTransferInListResponse Client::queryTransferInList(const QueryTransferInLis
 }
 
 /**
- * @summary Invoke QueryTransferOutInfo to query domain name transfer-out information.
+ * @summary Queries domain name transfer-out information.
  *
  * @param request QueryTransferOutInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3822,7 +3827,7 @@ QueryTransferOutInfoResponse Client::queryTransferOutInfoWithOptions(const Query
 }
 
 /**
- * @summary Invoke QueryTransferOutInfo to query domain name transfer-out information.
+ * @summary Queries domain name transfer-out information.
  *
  * @param request QueryTransferOutInfoRequest
  * @return QueryTransferOutInfoResponse
@@ -3833,7 +3838,7 @@ QueryTransferOutInfoResponse Client::queryTransferOutInfo(const QueryTransferOut
 }
 
 /**
- * @summary Invoke the RegistrantProfileRealNameVerification API to submit real-name verification for an information template.
+ * @summary Submits real-name verification for a registrant profile.
  *
  * @description - Identity verification document review takes 3 to 5 business days. After the authority completes the review, you can invoke the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) API to query the identity verification result.  
  * - If identity verification fails, refer to [Reasons for Identity Verification Failure and Solutions](https://help.aliyun.com/document_detail/35885.html) for troubleshooting and resolution.
@@ -3890,7 +3895,7 @@ RegistrantProfileRealNameVerificationResponse Client::registrantProfileRealNameV
 }
 
 /**
- * @summary Invoke the RegistrantProfileRealNameVerification API to submit real-name verification for an information template.
+ * @summary Submits real-name verification for a registrant profile.
  *
  * @description - Identity verification document review takes 3 to 5 business days. After the authority completes the review, you can invoke the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) API to query the identity verification result.  
  * - If identity verification fails, refer to [Reasons for Identity Verification Failure and Solutions](https://help.aliyun.com/document_detail/35885.html) for troubleshooting and resolution.
@@ -3905,7 +3910,7 @@ RegistrantProfileRealNameVerificationResponse Client::registrantProfileRealNameV
 }
 
 /**
- * @summary Invoke the ResendEmailVerification API to resend the verification email.
+ * @summary Resends the verification email.
  *
  * @param request ResendEmailVerificationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3944,7 +3949,7 @@ ResendEmailVerificationResponse Client::resendEmailVerificationWithOptions(const
 }
 
 /**
- * @summary Invoke the ResendEmailVerification API to resend the verification email.
+ * @summary Resends the verification email.
  *
  * @param request ResendEmailVerificationRequest
  * @return ResendEmailVerificationResponse
@@ -4005,7 +4010,7 @@ ResetQualificationVerificationResponse Client::resetQualificationVerification(co
 }
 
 /**
- * @summary Invoke SaveBatchDomainRemark to batch save domain name remarks.
+ * @summary Saves the remarks of multiple domain names at a time.
  *
  * @param request SaveBatchDomainRemarkRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4048,7 +4053,7 @@ SaveBatchDomainRemarkResponse Client::saveBatchDomainRemarkWithOptions(const Sav
 }
 
 /**
- * @summary Invoke SaveBatchDomainRemark to batch save domain name remarks.
+ * @summary Saves the remarks of multiple domain names at a time.
  *
  * @param request SaveBatchDomainRemarkRequest
  * @return SaveBatchDomainRemarkResponse
@@ -4115,11 +4120,11 @@ SaveBatchTaskForApplyQuickTransferOutOpenlyResponse Client::saveBatchTaskForAppl
 /**
  * @summary Submits a batch domain name registration task.
  *
- * @description Starting from March 1, 2022, domain names can only be registered by using real-name verified domain name registrant profiles. Passing registrant information directly to register domain names is no longer supported.
- * To register a domain name, you must specify associated domain name to be registered, associated domain name registrant information, and the DNS servers. You must associate associated domain name registrant information by using the ID of a real-name verified domain name registrant profile. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
+ * @description Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
+ * To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
  * > - The total number of domain names registered per week cannot exceed 100,000.
- * > - Registration payments can only be made by using the account cash balance. Credit limits are not supported.
- * - The request parameter format for the **SaveBatchTaskForCreatingOrderActivate** operation is OrderActivateParam.N.*, where N represents the sequence number of associated domain name.
+ * > - Registration fees can be paid only by using the account cash balance. Credit limits are not supported.
+ * - In the **SaveBatchTaskForCreatingOrderActivate** operation, the request parameters are in the format of OrderActivateParam.N.*, where N represents the sequence number of the domain name.
  * To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
  *
  * @param request SaveBatchTaskForCreatingOrderActivateRequest
@@ -4177,11 +4182,11 @@ SaveBatchTaskForCreatingOrderActivateResponse Client::saveBatchTaskForCreatingOr
 /**
  * @summary Submits a batch domain name registration task.
  *
- * @description Starting from March 1, 2022, domain names can only be registered by using real-name verified domain name registrant profiles. Passing registrant information directly to register domain names is no longer supported.
- * To register a domain name, you must specify associated domain name to be registered, associated domain name registrant information, and the DNS servers. You must associate associated domain name registrant information by using the ID of a real-name verified domain name registrant profile. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
+ * @description Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
+ * To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
  * > - The total number of domain names registered per week cannot exceed 100,000.
- * > - Registration payments can only be made by using the account cash balance. Credit limits are not supported.
- * - The request parameter format for the **SaveBatchTaskForCreatingOrderActivate** operation is OrderActivateParam.N.*, where N represents the sequence number of associated domain name.
+ * > - Registration fees can be paid only by using the account cash balance. Credit limits are not supported.
+ * - In the **SaveBatchTaskForCreatingOrderActivate** operation, the request parameters are in the format of OrderActivateParam.N.*, where N represents the sequence number of the domain name.
  * To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
  *
  * @param request SaveBatchTaskForCreatingOrderActivateRequest
@@ -4193,9 +4198,9 @@ SaveBatchTaskForCreatingOrderActivateResponse Client::saveBatchTaskForCreatingOr
 }
 
 /**
- * @summary Invoke the SaveBatchTaskForCreatingOrderRedeem API to submit a batch domain redeem job.
+ * @summary Submits a batch domain name redeem task.
  *
- * @description You can query the job execution result by using the [Query Task Detail List](https://help.aliyun.com/document_detail/67710.html) API.
+ * @description To query the task execution results, call the [Query task detail list](https://help.aliyun.com/document_detail/67710.html) operation.
  *
  * @param request SaveBatchTaskForCreatingOrderRedeemRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4250,9 +4255,9 @@ SaveBatchTaskForCreatingOrderRedeemResponse Client::saveBatchTaskForCreatingOrde
 }
 
 /**
- * @summary Invoke the SaveBatchTaskForCreatingOrderRedeem API to submit a batch domain redeem job.
+ * @summary Submits a batch domain name redeem task.
  *
- * @description You can query the job execution result by using the [Query Task Detail List](https://help.aliyun.com/document_detail/67710.html) API.
+ * @description To query the task execution results, call the [Query task detail list](https://help.aliyun.com/document_detail/67710.html) operation.
  *
  * @param request SaveBatchTaskForCreatingOrderRedeemRequest
  * @return SaveBatchTaskForCreatingOrderRedeemResponse
@@ -4265,7 +4270,7 @@ SaveBatchTaskForCreatingOrderRedeemResponse Client::saveBatchTaskForCreatingOrde
 /**
  * @summary Submits a batch domain name renewal task.
  *
- * @description To query the task result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
+ * @description Call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
  *
  * @param request SaveBatchTaskForCreatingOrderRenewRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4322,7 +4327,7 @@ SaveBatchTaskForCreatingOrderRenewResponse Client::saveBatchTaskForCreatingOrder
 /**
  * @summary Submits a batch domain name renewal task.
  *
- * @description To query the task result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
+ * @description Call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
  *
  * @param request SaveBatchTaskForCreatingOrderRenewRequest
  * @return SaveBatchTaskForCreatingOrderRenewResponse
@@ -4333,7 +4338,7 @@ SaveBatchTaskForCreatingOrderRenewResponse Client::saveBatchTaskForCreatingOrder
 }
 
 /**
- * @summary Invoke the SaveBatchTaskForCreatingOrderTransfer API to submit a batch domain name transfer-in job.
+ * @summary Submits a batch domain name transfer-in task.
  *
  * @description You can query the job execution result by invoking the QueryTaskDetailList API. For more information, see [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.5096389cgV6sng).
  *
@@ -4390,7 +4395,7 @@ SaveBatchTaskForCreatingOrderTransferResponse Client::saveBatchTaskForCreatingOr
 }
 
 /**
- * @summary Invoke the SaveBatchTaskForCreatingOrderTransfer API to submit a batch domain name transfer-in job.
+ * @summary Submits a batch domain name transfer-in task.
  *
  * @description You can query the job execution result by invoking the QueryTaskDetailList API. For more information, see [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.5096389cgV6sng).
  *
@@ -4403,9 +4408,9 @@ SaveBatchTaskForCreatingOrderTransferResponse Client::saveBatchTaskForCreatingOr
 }
 
 /**
- * @summary Invoke the SaveBatchTaskForDomainNameProxyService API to submit a batch domain name proxy service job.
+ * @summary Submits a batch task for the domain name privacy protection service.
  *
- * @description You can query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+ * @description Query the task execution results by calling the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
  *
  * @param request SaveBatchTaskForDomainNameProxyServiceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4452,9 +4457,9 @@ SaveBatchTaskForDomainNameProxyServiceResponse Client::saveBatchTaskForDomainNam
 }
 
 /**
- * @summary Invoke the SaveBatchTaskForDomainNameProxyService API to submit a batch domain name proxy service job.
+ * @summary Submits a batch task for the domain name privacy protection service.
  *
- * @description You can query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+ * @description Query the task execution results by calling the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
  *
  * @param request SaveBatchTaskForDomainNameProxyServiceRequest
  * @return SaveBatchTaskForDomainNameProxyServiceResponse
@@ -4521,9 +4526,9 @@ SaveBatchTaskForGenerateDomainCertificateResponse Client::saveBatchTaskForGenera
 }
 
 /**
- * @summary Submits a batch task to modify the DNS servers for the specified domain names.
+ * @summary Submits a batch task to modify the DNS servers of domain names.
  *
- * @description To query the task result, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+ * @description To query the task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
  *
  * @param request SaveBatchTaskForModifyingDomainDnsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4570,9 +4575,9 @@ SaveBatchTaskForModifyingDomainDnsResponse Client::saveBatchTaskForModifyingDoma
 }
 
 /**
- * @summary Submits a batch task to modify the DNS servers for the specified domain names.
+ * @summary Submits a batch task to modify the DNS servers of domain names.
  *
- * @description To query the task result, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+ * @description To query the task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
  *
  * @param request SaveBatchTaskForModifyingDomainDnsRequest
  * @return SaveBatchTaskForModifyingDomainDnsResponse
@@ -4583,9 +4588,9 @@ SaveBatchTaskForModifyingDomainDnsResponse Client::saveBatchTaskForModifyingDoma
 }
 
 /**
- * @summary Call the SaveBatchTaskForReserveDropListDomain API to submit a batch task for domain reservation.
+ * @summary Submits a batch task to reserve dropped Wanwang domain names.
  *
- * @description To query task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+ * @description To query the task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
  *
  * @param request SaveBatchTaskForReserveDropListDomainRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4620,9 +4625,9 @@ SaveBatchTaskForReserveDropListDomainResponse Client::saveBatchTaskForReserveDro
 }
 
 /**
- * @summary Call the SaveBatchTaskForReserveDropListDomain API to submit a batch task for domain reservation.
+ * @summary Submits a batch task to reserve dropped Wanwang domain names.
  *
- * @description To query task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+ * @description To query the task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
  *
  * @param request SaveBatchTaskForReserveDropListDomainRequest
  * @return SaveBatchTaskForReserveDropListDomainResponse
@@ -4633,9 +4638,9 @@ SaveBatchTaskForReserveDropListDomainResponse Client::saveBatchTaskForReserveDro
 }
 
 /**
- * @summary Submits a batch transfer-out task for multiple domain names using their authorization codes.
+ * @summary Submits a batch transfer-out task based on an authorization code.
  *
- * @description This is an asynchronous operation. After submitting the task, call `QueryTaskDetailList` to check its status.
+ * @description Query the task execution results by calling the QueryTaskDetailList operation.
  *
  * @param request SaveBatchTaskForTransferOutByAuthorizationCodeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4666,9 +4671,9 @@ SaveBatchTaskForTransferOutByAuthorizationCodeResponse Client::saveBatchTaskForT
 }
 
 /**
- * @summary Submits a batch transfer-out task for multiple domain names using their authorization codes.
+ * @summary Submits a batch transfer-out task based on an authorization code.
  *
- * @description This is an asynchronous operation. After submitting the task, call `QueryTaskDetailList` to check its status.
+ * @description Query the task execution results by calling the QueryTaskDetailList operation.
  *
  * @param request SaveBatchTaskForTransferOutByAuthorizationCodeRequest
  * @return SaveBatchTaskForTransferOutByAuthorizationCodeResponse
@@ -4679,9 +4684,9 @@ SaveBatchTaskForTransferOutByAuthorizationCodeResponse Client::saveBatchTaskForT
 }
 
 /**
- * @summary Call SaveBatchTaskForTransferProhibitionLock to enable or disable the transfer prohibition lock for multiple domain names.
+ * @summary Submits a batch task to enable the transfer prohibition lock.
  *
- * @description To check the result of the task, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+ * @description You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution results.
  *
  * @param request SaveBatchTaskForTransferProhibitionLockRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4724,9 +4729,9 @@ SaveBatchTaskForTransferProhibitionLockResponse Client::saveBatchTaskForTransfer
 }
 
 /**
- * @summary Call SaveBatchTaskForTransferProhibitionLock to enable or disable the transfer prohibition lock for multiple domain names.
+ * @summary Submits a batch task to enable the transfer prohibition lock.
  *
- * @description To check the result of the task, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+ * @description You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution results.
  *
  * @param request SaveBatchTaskForTransferProhibitionLockRequest
  * @return SaveBatchTaskForTransferProhibitionLockResponse
@@ -4737,9 +4742,9 @@ SaveBatchTaskForTransferProhibitionLockResponse Client::saveBatchTaskForTransfer
 }
 
 /**
- * @summary Submits a batch task to enable or disable the update prohibition lock for one or more domain names.
+ * @summary Submits a batch task for the update prohibition lock.
  *
- * @description To check the status of the task, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
+ * @description Call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation to query the task execution result.
  *
  * @param request SaveBatchTaskForUpdateProhibitionLockRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4782,9 +4787,9 @@ SaveBatchTaskForUpdateProhibitionLockResponse Client::saveBatchTaskForUpdateProh
 }
 
 /**
- * @summary Submits a batch task to enable or disable the update prohibition lock for one or more domain names.
+ * @summary Submits a batch task for the update prohibition lock.
  *
- * @description To check the status of the task, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
+ * @description Call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation to query the task execution result.
  *
  * @param request SaveBatchTaskForUpdateProhibitionLockRequest
  * @return SaveBatchTaskForUpdateProhibitionLockResponse
@@ -4795,9 +4800,9 @@ SaveBatchTaskForUpdateProhibitionLockResponse Client::saveBatchTaskForUpdateProh
 }
 
 /**
- * @summary Submit a domain information modification job with new contact information.
+ * @summary Submits a domain name information modification task with new contact information.
  *
- * @description You can query the job execution result by using the [Query Task Detail List](https://help.aliyun.com/document_detail/67710.html) API.
+ * @description To query the task execution result, call the [Query task detail list](https://help.aliyun.com/document_detail/67710.html) operation.
  *
  * @param request SaveBatchTaskForUpdatingContactInfoByNewContactRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4912,9 +4917,9 @@ SaveBatchTaskForUpdatingContactInfoByNewContactResponse Client::saveBatchTaskFor
 }
 
 /**
- * @summary Submit a domain information modification job with new contact information.
+ * @summary Submits a domain name information modification task with new contact information.
  *
- * @description You can query the job execution result by using the [Query Task Detail List](https://help.aliyun.com/document_detail/67710.html) API.
+ * @description To query the task execution result, call the [Query task detail list](https://help.aliyun.com/document_detail/67710.html) operation.
  *
  * @param request SaveBatchTaskForUpdatingContactInfoByNewContactRequest
  * @return SaveBatchTaskForUpdatingContactInfoByNewContactResponse
@@ -4925,9 +4930,9 @@ SaveBatchTaskForUpdatingContactInfoByNewContactResponse Client::saveBatchTaskFor
 }
 
 /**
- * @summary Call SaveBatchTaskForUpdatingContactInfoByRegistrantProfileId to update the contact information of one or more domain names by using a registrant profile.
+ * @summary Submits a batch task to update domain name information by registrant profile ID.
  *
- * @description To check the task result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
+ * @description You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
  *
  * @param request SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4978,9 +4983,9 @@ SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdResponse Client::saveBat
 }
 
 /**
- * @summary Call SaveBatchTaskForUpdatingContactInfoByRegistrantProfileId to update the contact information of one or more domain names by using a registrant profile.
+ * @summary Submits a batch task to update domain name information by registrant profile ID.
  *
- * @description To check the task result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
+ * @description You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
  *
  * @param request SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdRequest
  * @return SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdResponse
@@ -4991,7 +4996,7 @@ SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdResponse Client::saveBat
 }
 
 /**
- * @summary Invoke the SaveDomainGroup API to create or update a domain name group.
+ * @summary Creates or updates a domain name group.
  *
  * @param request SaveDomainGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5034,7 +5039,7 @@ SaveDomainGroupResponse Client::saveDomainGroupWithOptions(const SaveDomainGroup
 }
 
 /**
- * @summary Invoke the SaveDomainGroup API to create or update a domain name group.
+ * @summary Creates or updates a domain name group.
  *
  * @param request SaveDomainGroupRequest
  * @return SaveDomainGroupResponse
@@ -5045,7 +5050,7 @@ SaveDomainGroupResponse Client::saveDomainGroup(const SaveDomainGroupRequest &re
 }
 
 /**
- * @summary Invoke the SaveRegistrantProfile API to create or update a domain name registrant profile.
+ * @summary Creates or updates a domain name registrant profile.
  *
  * @description The domain name registrant profile contains registrant information. When you create or update a registrant profile, we recommend that you fill in all registrant information according to your actual situation and ensure consistency between the Chinese and English versions. To avoid faults during domain name registry review, we recommend entering all English registrant information in lowercase letters. For specific requirements, see the parameter descriptions below.
  *
@@ -5162,7 +5167,7 @@ SaveRegistrantProfileResponse Client::saveRegistrantProfileWithOptions(const Sav
 }
 
 /**
- * @summary Invoke the SaveRegistrantProfile API to create or update a domain name registrant profile.
+ * @summary Creates or updates a domain name registrant profile.
  *
  * @description The domain name registrant profile contains registrant information. When you create or update a registrant profile, we recommend that you fill in all registrant information according to your actual situation and ensure consistency between the Chinese and English versions. To avoid faults during domain name registry review, we recommend entering all English registrant information in lowercase letters. For specific requirements, see the parameter descriptions below.
  *
@@ -5175,7 +5180,7 @@ SaveRegistrantProfileResponse Client::saveRegistrantProfile(const SaveRegistrant
 }
 
 /**
- * @summary Invoke the SaveRegistrantProfileRealNameVerification API to save domain contact and certificate information.
+ * @summary Saves the contact and certificate information for a domain name.
  *
  * @param request SaveRegistrantProfileRealNameVerificationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5298,7 +5303,7 @@ SaveRegistrantProfileRealNameVerificationResponse Client::saveRegistrantProfileR
 }
 
 /**
- * @summary Invoke the SaveRegistrantProfileRealNameVerification API to save domain contact and certificate information.
+ * @summary Saves the contact and certificate information for a domain name.
  *
  * @param request SaveRegistrantProfileRealNameVerificationRequest
  * @return SaveRegistrantProfileRealNameVerificationResponse
@@ -5309,7 +5314,7 @@ SaveRegistrantProfileRealNameVerificationResponse Client::saveRegistrantProfileR
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForAddingDSRecord API to submit a job for creating a DS record.
+ * @summary Submits a task to create a DS record.
  *
  * @description You can query the job execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
  *
@@ -5366,7 +5371,7 @@ SaveSingleTaskForAddingDSRecordResponse Client::saveSingleTaskForAddingDSRecordW
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForAddingDSRecord API to submit a job for creating a DS record.
+ * @summary Submits a task to create a DS record.
  *
  * @description You can query the job execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
  *
@@ -5379,9 +5384,9 @@ SaveSingleTaskForAddingDSRecordResponse Client::saveSingleTaskForAddingDSRecord(
 }
 
 /**
- * @summary Submits a task for a quick transfer-out of a domain name.
+ * @summary Submits a fast domain name transfer-out task.
  *
- * @description This is an asynchronous operation. To check the task\\"s status, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+ * @description Call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation to query the task execution result.
  *
  * @param request SaveSingleTaskForApplyQuickTransferOutOpenlyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5420,9 +5425,9 @@ SaveSingleTaskForApplyQuickTransferOutOpenlyResponse Client::saveSingleTaskForAp
 }
 
 /**
- * @summary Submits a task for a quick transfer-out of a domain name.
+ * @summary Submits a fast domain name transfer-out task.
  *
- * @description This is an asynchronous operation. To check the task\\"s status, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+ * @description Call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation to query the task execution result.
  *
  * @param request SaveSingleTaskForApplyQuickTransferOutOpenlyRequest
  * @return SaveSingleTaskForApplyQuickTransferOutOpenlyResponse
@@ -5541,7 +5546,7 @@ SaveSingleTaskForAssociatingEnsResponse Client::saveSingleTaskForAssociatingEns(
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForCancelingTransferIn API to submit a job to cancel a domain name transfer-in.
+ * @summary Submits a task to cancel a domain name transfer-in.
  *
  * @description You can query the job execution result by invoking the QueryTaskDetailList API (~~67710~~).
  *
@@ -5582,7 +5587,7 @@ SaveSingleTaskForCancelingTransferInResponse Client::saveSingleTaskForCancelingT
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForCancelingTransferIn API to submit a job to cancel a domain name transfer-in.
+ * @summary Submits a task to cancel a domain name transfer-in.
  *
  * @description You can query the job execution result by invoking the QueryTaskDetailList API (~~67710~~).
  *
@@ -5595,7 +5600,7 @@ SaveSingleTaskForCancelingTransferInResponse Client::saveSingleTaskForCancelingT
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForCancelingTransferOut API to submit a job to cancel a domain name transfer-out.
+ * @summary Submits a task to cancel a domain name transfer-out.
  *
  * @description You can query the job execution result by invoking the QueryTaskDetailList API (~~67710~~).
  *
@@ -5636,7 +5641,7 @@ SaveSingleTaskForCancelingTransferOutResponse Client::saveSingleTaskForCanceling
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForCancelingTransferOut API to submit a job to cancel a domain name transfer-out.
+ * @summary Submits a task to cancel a domain name transfer-out.
  *
  * @description You can query the job execution result by invoking the QueryTaskDetailList API (~~67710~~).
  *
@@ -5649,9 +5654,9 @@ SaveSingleTaskForCancelingTransferOutResponse Client::saveSingleTaskForCanceling
 }
 
 /**
- * @summary Invoke SaveSingleTaskForCreatingDnsHost to submit a single job for creating a DNS host.
+ * @summary Submits a single task to create a DNS host.
  *
- * @description You can query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+ * @description You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
  *
  * @param request SaveSingleTaskForCreatingDnsHostRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5698,9 +5703,9 @@ SaveSingleTaskForCreatingDnsHostResponse Client::saveSingleTaskForCreatingDnsHos
 }
 
 /**
- * @summary Invoke SaveSingleTaskForCreatingDnsHost to submit a single job for creating a DNS host.
+ * @summary Submits a single task to create a DNS host.
  *
- * @description You can query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+ * @description You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
  *
  * @param request SaveSingleTaskForCreatingDnsHostRequest
  * @return SaveSingleTaskForCreatingDnsHostResponse
@@ -5714,8 +5719,8 @@ SaveSingleTaskForCreatingDnsHostResponse Client::saveSingleTaskForCreatingDnsHos
  * @summary Submits a domain name registration task.
  *
  * @description Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
- * To register a domain name, you must specify the domain name, registrant information, and DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. You can use the default Alibaba Cloud DNS servers or specify custom DNS servers.
- * You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
+ * To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
+ * To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
  *
  * @param request SaveSingleTaskForCreatingOrderActivateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5881,8 +5886,8 @@ SaveSingleTaskForCreatingOrderActivateResponse Client::saveSingleTaskForCreating
  * @summary Submits a domain name registration task.
  *
  * @description Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
- * To register a domain name, you must specify the domain name, registrant information, and DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. You can use the default Alibaba Cloud DNS servers or specify custom DNS servers.
- * You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
+ * To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
+ * To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
  *
  * @param request SaveSingleTaskForCreatingOrderActivateRequest
  * @return SaveSingleTaskForCreatingOrderActivateResponse
@@ -5893,7 +5898,7 @@ SaveSingleTaskForCreatingOrderActivateResponse Client::saveSingleTaskForCreating
 }
 
 /**
- * @summary Invoke SaveSingleTaskForCreatingOrderRedeem to submit a domain redeem job.
+ * @summary Submits a domain name redemption task.
  *
  * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
  *
@@ -5954,7 +5959,7 @@ SaveSingleTaskForCreatingOrderRedeemResponse Client::saveSingleTaskForCreatingOr
 }
 
 /**
- * @summary Invoke SaveSingleTaskForCreatingOrderRedeem to submit a domain redeem job.
+ * @summary Submits a domain name redemption task.
  *
  * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
  *
@@ -5967,9 +5972,9 @@ SaveSingleTaskForCreatingOrderRedeemResponse Client::saveSingleTaskForCreatingOr
 }
 
 /**
- * @summary Use SaveSingleTaskForCreatingOrderRenew to submit a domain name renewal task.
+ * @summary Submits a domain name renewal task.
  *
- * @description To check the execution results of the task, call [QueryTaskDetailList](~~QueryTaskDetailList~~).
+ * @description You can query the task execution result by calling the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
  *
  * @param request SaveSingleTaskForCreatingOrderRenewRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6036,9 +6041,9 @@ SaveSingleTaskForCreatingOrderRenewResponse Client::saveSingleTaskForCreatingOrd
 }
 
 /**
- * @summary Use SaveSingleTaskForCreatingOrderRenew to submit a domain name renewal task.
+ * @summary Submits a domain name renewal task.
  *
- * @description To check the execution results of the task, call [QueryTaskDetailList](~~QueryTaskDetailList~~).
+ * @description You can query the task execution result by calling the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
  *
  * @param request SaveSingleTaskForCreatingOrderRenewRequest
  * @return SaveSingleTaskForCreatingOrderRenewResponse
@@ -6049,7 +6054,7 @@ SaveSingleTaskForCreatingOrderRenewResponse Client::saveSingleTaskForCreatingOrd
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForCreatingOrderTransfer API to submit a domain name transfer-in job.
+ * @summary Submits a domain name transfer-in task.
  *
  * @description You can query the task execution result by calling the QueryTaskDetailList API (~~67710~~).
  *
@@ -6118,7 +6123,7 @@ SaveSingleTaskForCreatingOrderTransferResponse Client::saveSingleTaskForCreating
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForCreatingOrderTransfer API to submit a domain name transfer-in job.
+ * @summary Submits a domain name transfer-in task.
  *
  * @description You can query the task execution result by calling the QueryTaskDetailList API (~~67710~~).
  *
@@ -6131,7 +6136,7 @@ SaveSingleTaskForCreatingOrderTransferResponse Client::saveSingleTaskForCreating
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForDeletingDSRecord API to submit a job for deleting a DS record.
+ * @summary Submits a task to delete a DS record.
  *
  * @description You can query the task execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
  *
@@ -6176,7 +6181,7 @@ SaveSingleTaskForDeletingDSRecordResponse Client::saveSingleTaskForDeletingDSRec
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForDeletingDSRecord API to submit a job for deleting a DS record.
+ * @summary Submits a task to delete a DS record.
  *
  * @description You can query the task execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
  *
@@ -6189,7 +6194,7 @@ SaveSingleTaskForDeletingDSRecordResponse Client::saveSingleTaskForDeletingDSRec
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForDeletingDnsHost API to submit a job for deleting a DNS host.
+ * @summary Submits a task to delete a DNS host.
  *
  * @description You can query the job execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
  *
@@ -6234,7 +6239,7 @@ SaveSingleTaskForDeletingDnsHostResponse Client::saveSingleTaskForDeletingDnsHos
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForDeletingDnsHost API to submit a job for deleting a DNS host.
+ * @summary Submits a task to delete a DNS host.
  *
  * @description You can query the job execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
  *
@@ -6247,7 +6252,7 @@ SaveSingleTaskForDeletingDnsHostResponse Client::saveSingleTaskForDeletingDnsHos
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForDisassociatingEns API to submit a job for detaching an ENS address.
+ * @summary Submits a task to disassociate an ENS address.
  *
  * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
  *
@@ -6288,7 +6293,7 @@ SaveSingleTaskForDisassociatingEnsResponse Client::saveSingleTaskForDisassociati
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForDisassociatingEns API to submit a job for detaching an ENS address.
+ * @summary Submits a task to disassociate an ENS address.
  *
  * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
  *
@@ -6301,9 +6306,9 @@ SaveSingleTaskForDisassociatingEnsResponse Client::saveSingleTaskForDisassociati
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.
+ * @summary Submits a domain name privacy protection service task.
  *
- * @description Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.
+ * @description Submits a domain name privacy protection service task.
  *
  * @param request SaveSingleTaskForDomainNameProxyServiceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6346,9 +6351,9 @@ SaveSingleTaskForDomainNameProxyServiceResponse Client::saveSingleTaskForDomainN
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.
+ * @summary Submits a domain name privacy protection service task.
  *
- * @description Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.
+ * @description Submits a domain name privacy protection service task.
  *
  * @param request SaveSingleTaskForDomainNameProxyServiceRequest
  * @return SaveSingleTaskForDomainNameProxyServiceResponse
@@ -6409,7 +6414,7 @@ SaveSingleTaskForGenerateDomainCertificateResponse Client::saveSingleTaskForGene
 }
 
 /**
- * @summary Invoke SaveSingleTaskForModifyingDSRecord to submit a job for modifying a DS record.
+ * @summary Submits a task to modify a DS record.
  *
  * @description You can query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
  *
@@ -6466,7 +6471,7 @@ SaveSingleTaskForModifyingDSRecordResponse Client::saveSingleTaskForModifyingDSR
 }
 
 /**
- * @summary Invoke SaveSingleTaskForModifyingDSRecord to submit a job for modifying a DS record.
+ * @summary Submits a task to modify a DS record.
  *
  * @description You can query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
  *
@@ -6479,7 +6484,7 @@ SaveSingleTaskForModifyingDSRecordResponse Client::saveSingleTaskForModifyingDSR
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForModifyingDnsHost API to submit a job for modifying a DNS host.
+ * @summary Submits a task to modify a DNS host.
  *
  * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
  *
@@ -6528,7 +6533,7 @@ SaveSingleTaskForModifyingDnsHostResponse Client::saveSingleTaskForModifyingDnsH
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForModifyingDnsHost API to submit a job for modifying a DNS host.
+ * @summary Submits a task to modify a DNS host.
  *
  * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
  *
@@ -6541,7 +6546,7 @@ SaveSingleTaskForModifyingDnsHostResponse Client::saveSingleTaskForModifyingDnsH
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForQueryingTransferAuthorizationCode API to submit a job for retrieving the domain name transfer password.
+ * @summary Submits a task to obtain the transfer password of a domain name.
  *
  * @description You can query the job execution result by calling the QueryTaskDetailList API (~~67710~~). The transfer password is returned in the TaskResult field of the corresponding job.
  *
@@ -6582,7 +6587,7 @@ SaveSingleTaskForQueryingTransferAuthorizationCodeResponse Client::saveSingleTas
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForQueryingTransferAuthorizationCode API to submit a job for retrieving the domain name transfer password.
+ * @summary Submits a task to obtain the transfer password of a domain name.
  *
  * @description You can query the job execution result by calling the QueryTaskDetailList API (~~67710~~). The transfer password is returned in the TaskResult field of the corresponding job.
  *
@@ -6649,7 +6654,7 @@ SaveSingleTaskForReserveDropListDomainResponse Client::saveSingleTaskForReserveD
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForSaveArtExtension API to submit a job for creating Art extension information.
+ * @summary Submits a task to create Art extension information.
  *
  * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
  *
@@ -6726,7 +6731,7 @@ SaveSingleTaskForSaveArtExtensionResponse Client::saveSingleTaskForSaveArtExtens
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForSaveArtExtension API to submit a job for creating Art extension information.
+ * @summary Submits a task to create Art extension information.
  *
  * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
  *
@@ -6739,7 +6744,7 @@ SaveSingleTaskForSaveArtExtensionResponse Client::saveSingleTaskForSaveArtExtens
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForSynchronizingDSRecord API to submit a job for synchronizing a DS record.
+ * @summary Submits a task to synchronize a DS record.
  *
  * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
  *
@@ -6780,7 +6785,7 @@ SaveSingleTaskForSynchronizingDSRecordResponse Client::saveSingleTaskForSynchron
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForSynchronizingDSRecord API to submit a job for synchronizing a DS record.
+ * @summary Submits a task to synchronize a DS record.
  *
  * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
  *
@@ -6793,7 +6798,7 @@ SaveSingleTaskForSynchronizingDSRecordResponse Client::saveSingleTaskForSynchron
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForSynchronizingDnsHost API to submit a DNS host synchronization job. This is used to handle cases such as missing or inconsistent DNS hosts.
+ * @summary Submits a task to synchronize a DNS host. This operation is used to handle cases such as missing or inconsistent DNS hosts.
  *
  * @description You can query the job execution result by using the [Query Task Detail List](https://help.aliyun.com/document_detail/67710.html) API.
  *
@@ -6834,7 +6839,7 @@ SaveSingleTaskForSynchronizingDnsHostResponse Client::saveSingleTaskForSynchroni
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForSynchronizingDnsHost API to submit a DNS host synchronization job. This is used to handle cases such as missing or inconsistent DNS hosts.
+ * @summary Submits a task to synchronize a DNS host. This operation is used to handle cases such as missing or inconsistent DNS hosts.
  *
  * @description You can query the job execution result by using the [Query Task Detail List](https://help.aliyun.com/document_detail/67710.html) API.
  *
@@ -6847,9 +6852,9 @@ SaveSingleTaskForSynchronizingDnsHostResponse Client::saveSingleTaskForSynchroni
 }
 
 /**
- * @summary Submits a single transfer-out task based on the transfer key of a domain name.
+ * @summary Submits a single transfer-out task based on an authorization code.
  *
- * @description The task ID.
+ * @description To query the task execution result, call the QueryTaskDetailList operation.
  *
  * @param request SaveSingleTaskForTransferOutByAuthorizationCodeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6884,9 +6889,9 @@ SaveSingleTaskForTransferOutByAuthorizationCodeResponse Client::saveSingleTaskFo
 }
 
 /**
- * @summary Submits a single transfer-out task based on the transfer key of a domain name.
+ * @summary Submits a single transfer-out task based on an authorization code.
  *
- * @description The task ID.
+ * @description To query the task execution result, call the QueryTaskDetailList operation.
  *
  * @param request SaveSingleTaskForTransferOutByAuthorizationCodeRequest
  * @return SaveSingleTaskForTransferOutByAuthorizationCodeResponse
@@ -6897,7 +6902,7 @@ SaveSingleTaskForTransferOutByAuthorizationCodeResponse Client::saveSingleTaskFo
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForTransferProhibitionLock API to submit a transfer prohibition lock job.
+ * @summary Submits a transfer prohibition lock task.
  *
  * @description You can query the task execution result by using the [List Task Details](https://help.aliyun.com/document_detail/67710.html) API.
  *
@@ -6942,7 +6947,7 @@ SaveSingleTaskForTransferProhibitionLockResponse Client::saveSingleTaskForTransf
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForTransferProhibitionLock API to submit a transfer prohibition lock job.
+ * @summary Submits a transfer prohibition lock task.
  *
  * @description You can query the task execution result by using the [List Task Details](https://help.aliyun.com/document_detail/67710.html) API.
  *
@@ -6955,7 +6960,7 @@ SaveSingleTaskForTransferProhibitionLockResponse Client::saveSingleTaskForTransf
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForUpdateProhibitionLock API to submit a task for the Update Prohibition Lock.
+ * @summary Submits an update prohibition lock task.
  *
  * @description You can query the job execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
  *
@@ -7000,7 +7005,7 @@ SaveSingleTaskForUpdateProhibitionLockResponse Client::saveSingleTaskForUpdatePr
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForUpdateProhibitionLock API to submit a task for the Update Prohibition Lock.
+ * @summary Submits an update prohibition lock task.
  *
  * @description You can query the job execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
  *
@@ -7013,7 +7018,7 @@ SaveSingleTaskForUpdateProhibitionLockResponse Client::saveSingleTaskForUpdatePr
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForUpdatingContactInfo API to submit a domain contact information update job.
+ * @summary Submits a task to update domain name contact information.
  *
  * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
  *
@@ -7070,7 +7075,7 @@ SaveSingleTaskForUpdatingContactInfoResponse Client::saveSingleTaskForUpdatingCo
 }
 
 /**
- * @summary Invoke the SaveSingleTaskForUpdatingContactInfo API to submit a domain contact information update job.
+ * @summary Submits a task to update domain name contact information.
  *
  * @description You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
  *
@@ -7137,7 +7142,10 @@ SaveTaskForSubmittingDomainDeleteResponse Client::saveTaskForSubmittingDomainDel
 }
 
 /**
- * @summary Submits real-name verification information for one or more domain names in bulk.
+ * @summary Submits a domain name real-name verification task.
+ *
+ * @description You can query the task execution result by calling the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation. When you submit a real-name verification task, you must upload a Base64-encoded image of the real-name verification material. The original image must be in JPG or BMP format, and the size of the original image must be 55 KB to 1 MB.
+ * > You must call this operation by using the POST method. Otherwise, the call fails. If you use an SDK to call this operation, set the method parameter of the request object to POST.
  *
  * @param request SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7190,7 +7198,10 @@ SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialResponse Clie
 }
 
 /**
- * @summary Submits real-name verification information for one or more domain names in bulk.
+ * @summary Submits a domain name real-name verification task.
+ *
+ * @description You can query the task execution result by calling the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation. When you submit a real-name verification task, you must upload a Base64-encoded image of the real-name verification material. The original image must be in JPG or BMP format, and the size of the original image must be 55 KB to 1 MB.
+ * > You must call this operation by using the POST method. Otherwise, the call fails. If you use an SDK to call this operation, set the method parameter of the request object to POST.
  *
  * @param request SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialRequest
  * @return SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialResponse
@@ -7201,7 +7212,7 @@ SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialResponse Clie
 }
 
 /**
- * @summary Creates a task to submit real-name verification information for a domain name by using a specified registrant profile.
+ * @summary Saves the real-name verification information for a domain name based on a registrant profile.
  *
  * @param request SaveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7248,7 +7259,7 @@ SaveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDResponse Cli
 }
 
 /**
- * @summary Creates a task to submit real-name verification information for a domain name by using a specified registrant profile.
+ * @summary Saves the real-name verification information for a domain name based on a registrant profile.
  *
  * @param request SaveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDRequest
  * @return SaveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDResponse
@@ -7259,9 +7270,9 @@ SaveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDResponse Cli
 }
 
 /**
- * @summary Invoke the SaveTaskForUpdatingRegistrantInfoByIdentityCredential API to submit a batch job for updating registrant contact information by providing contact details and required documentation. You must provide the corresponding documentation as required.
+ * @summary Submits a batch task to update registrant contact information by using contact details and identity credentials, and requires the corresponding credentials to be provided.
  *
- * @description Query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+ * @description You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
  *
  * @param request SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7386,9 +7397,9 @@ SaveTaskForUpdatingRegistrantInfoByIdentityCredentialResponse Client::saveTaskFo
 }
 
 /**
- * @summary Invoke the SaveTaskForUpdatingRegistrantInfoByIdentityCredential API to submit a batch job for updating registrant contact information by providing contact details and required documentation. You must provide the corresponding documentation as required.
+ * @summary Submits a batch task to update registrant contact information by using contact details and identity credentials, and requires the corresponding credentials to be provided.
  *
- * @description Query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+ * @description You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
  *
  * @param request SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest
  * @return SaveTaskForUpdatingRegistrantInfoByIdentityCredentialResponse
@@ -7399,9 +7410,9 @@ SaveTaskForUpdatingRegistrantInfoByIdentityCredentialResponse Client::saveTaskFo
 }
 
 /**
- * @summary Submits a task to update registrant information using a registrant profile ID.
+ * @summary Submits a task to modify registrant contact information by using a domain name registrant profile ID.
  *
- * @description Call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx) API to check the task result. After a successful update, the registrant information for the domain name is updated to match the registrant profile. If the domain name requires real-name verification, it becomes verified.
+ * @description To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx) operation. After the modification, the registrant contact information matches the profile information. If real-name verification is mandatory for the domain name, the domain name enters the real-name verification success state after the modification succeeds.
  *
  * @param request SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7448,9 +7459,9 @@ SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDResponse Client::saveTaskF
 }
 
 /**
- * @summary Submits a task to update registrant information using a registrant profile ID.
+ * @summary Submits a task to modify registrant contact information by using a domain name registrant profile ID.
  *
- * @description Call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx) API to check the task result. After a successful update, the registrant information for the domain name is updated to match the registrant profile. If the domain name requires real-name verification, it becomes verified.
+ * @description To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx) operation. After the modification, the registrant contact information matches the profile information. If real-name verification is mandatory for the domain name, the domain name enters the real-name verification success state after the modification succeeds.
  *
  * @param request SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest
  * @return SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDResponse
@@ -7461,9 +7472,9 @@ SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDResponse Client::saveTaskF
 }
 
 /**
- * @summary Traverses domain names.
+ * @summary Scrolls through a list of domain names.
  *
- * @description If you have a large number of domain names, a slow response may occur when you call an API operation to query domain names. In this case, you can call this operation to query domain names more quickly. When you call this operation for the first time, specify the request parameters except ScrollId. A scroll ID is returned without other data. In the second request, use the scroll ID obtained from the previous response. In subsequent requests, the newly specified request parameters do not take effect, and the request parameters that are specified in the first request prevail.
+ * @description For users who hold a large number of domain names, querying the domain name list may result in slow API responses. To address this, Alibaba Cloud provides a scroll-based iteration feature for domain name lists. When you call this operation for the first time, you must specify the query conditions but omit the scrollId parameter. The operation returns a scrollId and no data. For subsequent queries, you must specify the scrollId obtained from the previous request. Query conditions specified in subsequent requests do not take effect, and the query conditions from the first request are used.
  *
  * @param request ScrollDomainListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7582,9 +7593,9 @@ ScrollDomainListResponse Client::scrollDomainListWithOptions(const ScrollDomainL
 }
 
 /**
- * @summary Traverses domain names.
+ * @summary Scrolls through a list of domain names.
  *
- * @description If you have a large number of domain names, a slow response may occur when you call an API operation to query domain names. In this case, you can call this operation to query domain names more quickly. When you call this operation for the first time, specify the request parameters except ScrollId. A scroll ID is returned without other data. In the second request, use the scroll ID obtained from the previous response. In subsequent requests, the newly specified request parameters do not take effect, and the request parameters that are specified in the first request prevail.
+ * @description For users who hold a large number of domain names, querying the domain name list may result in slow API responses. To address this, Alibaba Cloud provides a scroll-based iteration feature for domain name lists. When you call this operation for the first time, you must specify the query conditions but omit the scrollId parameter. The operation returns a scrollId and no data. For subsequent queries, you must specify the scrollId obtained from the previous request. Query conditions specified in subsequent requests do not take effect, and the query conditions from the first request are used.
  *
  * @param request ScrollDomainListRequest
  * @return ScrollDomainListResponse
@@ -7595,7 +7606,7 @@ ScrollDomainListResponse Client::scrollDomainList(const ScrollDomainListRequest 
 }
 
 /**
- * @summary Invoke the SetDefaultRegistrantProfile API to set the default contact template for a domain name.
+ * @summary Sets the default domain name registrant profile.
  *
  * @param request SetDefaultRegistrantProfileRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7630,7 +7641,7 @@ SetDefaultRegistrantProfileResponse Client::setDefaultRegistrantProfileWithOptio
 }
 
 /**
- * @summary Invoke the SetDefaultRegistrantProfile API to set the default contact template for a domain name.
+ * @summary Sets the default domain name registrant profile.
  *
  * @param request SetDefaultRegistrantProfileRequest
  * @return SetDefaultRegistrantProfileResponse
@@ -7693,7 +7704,7 @@ SetupDomainAutoRenewResponse Client::setupDomainAutoRenew(const SetupDomainAutoR
 }
 
 /**
- * @summary Submit documentation for special domain name services
+ * @summary Submits materials for special domain name services.
  *
  * @param request SubmitDomainSpecialBizCredentialsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7738,7 +7749,7 @@ SubmitDomainSpecialBizCredentialsResponse Client::submitDomainSpecialBizCredenti
 }
 
 /**
- * @summary Submit documentation for special domain name services
+ * @summary Submits materials for special domain name services.
  *
  * @param request SubmitDomainSpecialBizCredentialsRequest
  * @return SubmitDomainSpecialBizCredentialsResponse
@@ -7749,9 +7760,9 @@ SubmitDomainSpecialBizCredentialsResponse Client::submitDomainSpecialBizCredenti
 }
 
 /**
- * @summary Invoke the SubmitEmailVerification API to send an email verification message.
+ * @summary Sends an email to authenticate the mailbox.
  *
- * @description After receiving the verification email, you must log on to your mailbox and complete verification within 3 days. If the verification email has expired, you can invoke the [ResendEmailVerification](https://help.aliyun.com/document_detail/67734.html) API to resend the verification email.
+ * @description After receiving the verification email, you must log on to your mailbox and complete the verification within 3 days. If the verification email has expired, you can call the [ResendEmailVerification](https://help.aliyun.com/document_detail/67734.html) operation to resend the verification email.
  *
  * @param request SubmitEmailVerificationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7794,9 +7805,9 @@ SubmitEmailVerificationResponse Client::submitEmailVerificationWithOptions(const
 }
 
 /**
- * @summary Invoke the SubmitEmailVerification API to send an email verification message.
+ * @summary Sends an email to authenticate the mailbox.
  *
- * @description After receiving the verification email, you must log on to your mailbox and complete verification within 3 days. If the verification email has expired, you can invoke the [ResendEmailVerification](https://help.aliyun.com/document_detail/67734.html) API to resend the verification email.
+ * @description After receiving the verification email, you must log on to your mailbox and complete the verification within 3 days. If the verification email has expired, you can call the [ResendEmailVerification](https://help.aliyun.com/document_detail/67734.html) operation to resend the verification email.
  *
  * @param request SubmitEmailVerificationRequest
  * @return SubmitEmailVerificationResponse
@@ -7807,7 +7818,7 @@ SubmitEmailVerificationResponse Client::submitEmailVerification(const SubmitEmai
 }
 
 /**
- * @summary Invoke the SubmitOperationAuditInfo API to submit self-service business review information.
+ * @summary Submits self-service business audit information.
  *
  * @param request SubmitOperationAuditInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7854,7 +7865,7 @@ SubmitOperationAuditInfoResponse Client::submitOperationAuditInfoWithOptions(con
 }
 
 /**
- * @summary Invoke the SubmitOperationAuditInfo API to submit self-service business review information.
+ * @summary Submits self-service business audit information.
  *
  * @param request SubmitOperationAuditInfoRequest
  * @return SubmitOperationAuditInfoResponse
@@ -7865,7 +7876,7 @@ SubmitOperationAuditInfoResponse Client::submitOperationAuditInfo(const SubmitOp
 }
 
 /**
- * @summary Invoke the SubmitOperationCredentials API to submit certificate materials for self-service operations pending review.
+ * @summary Submits the certificate materials pending review for self-service operations.
  *
  * @param request SubmitOperationCredentialsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7912,7 +7923,7 @@ SubmitOperationCredentialsResponse Client::submitOperationCredentialsWithOptions
 }
 
 /**
- * @summary Invoke the SubmitOperationCredentials API to submit certificate materials for self-service operations pending review.
+ * @summary Submits the certificate materials pending review for self-service operations.
  *
  * @param request SubmitOperationCredentialsRequest
  * @return SubmitOperationCredentialsResponse
@@ -7923,7 +7934,7 @@ SubmitOperationCredentialsResponse Client::submitOperationCredentials(const Subm
 }
 
 /**
- * @summary Calls the TransferInCheckMailToken operation to verify the email token of a domain name registrant.
+ * @summary Calls TransferInCheckMailToken to validate the email token of the domain name registrant.
  *
  * @param request TransferInCheckMailTokenRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7962,7 +7973,7 @@ TransferInCheckMailTokenResponse Client::transferInCheckMailTokenWithOptions(con
 }
 
 /**
- * @summary Calls the TransferInCheckMailToken operation to verify the email token of a domain name registrant.
+ * @summary Calls TransferInCheckMailToken to validate the email token of the domain name registrant.
  *
  * @param request TransferInCheckMailTokenRequest
  * @return TransferInCheckMailTokenResponse
@@ -7973,7 +7984,7 @@ TransferInCheckMailTokenResponse Client::transferInCheckMailToken(const Transfer
 }
 
 /**
- * @summary Invoke the TransferInReenterTransferAuthorizationCode API to re-enter the transfer password for domain name transfer-in.
+ * @summary Re-enters the transfer password for a domain name transfer-in.
  *
  * @param request TransferInReenterTransferAuthorizationCodeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8016,7 +8027,7 @@ TransferInReenterTransferAuthorizationCodeResponse Client::transferInReenterTran
 }
 
 /**
- * @summary Invoke the TransferInReenterTransferAuthorizationCode API to re-enter the transfer password for domain name transfer-in.
+ * @summary Re-enters the transfer password for a domain name transfer-in.
  *
  * @param request TransferInReenterTransferAuthorizationCodeRequest
  * @return TransferInReenterTransferAuthorizationCodeResponse
@@ -8027,7 +8038,7 @@ TransferInReenterTransferAuthorizationCodeResponse Client::transferInReenterTran
 }
 
 /**
- * @summary Invoke TransferInRefetchWhoisEmail to perform email verification for domain transfer-in.
+ * @summary Performs email verification for a domain name transfer-in.
  *
  * @description The system automatically retrieves the registrant\\"s email address from WHOIS. If the email address is incorrect or cannot be retrieved, the system will re-scrape the WHOIS email address.
  *
@@ -8068,7 +8079,7 @@ TransferInRefetchWhoisEmailResponse Client::transferInRefetchWhoisEmailWithOptio
 }
 
 /**
- * @summary Invoke TransferInRefetchWhoisEmail to perform email verification for domain transfer-in.
+ * @summary Performs email verification for a domain name transfer-in.
  *
  * @description The system automatically retrieves the registrant\\"s email address from WHOIS. If the email address is incorrect or cannot be retrieved, the system will re-scrape the WHOIS email address.
  *
@@ -8081,7 +8092,7 @@ TransferInRefetchWhoisEmailResponse Client::transferInRefetchWhoisEmail(const Tr
 }
 
 /**
- * @summary Invoke the TransferInResendMailToken API to resend the verification email for domain transfer-in.
+ * @summary Resends the verification email for a domain name transfer-in.
  *
  * @param request TransferInResendMailTokenRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8120,7 +8131,7 @@ TransferInResendMailTokenResponse Client::transferInResendMailTokenWithOptions(c
 }
 
 /**
- * @summary Invoke the TransferInResendMailToken API to resend the verification email for domain transfer-in.
+ * @summary Resends the verification email for a domain name transfer-in.
  *
  * @param request TransferInResendMailTokenRequest
  * @return TransferInResendMailTokenResponse
@@ -8131,7 +8142,7 @@ TransferInResendMailTokenResponse Client::transferInResendMailToken(const Transf
 }
 
 /**
- * @summary If you use file upload to replace more than 1,000 domain names in a domain name group, the operation is asynchronous. The result is available only after the request is processed.
+ * @summary Sets domain names in a group. If you use file upload to replace more than 1,000 domain names in a group, the operation is asynchronous and you must wait for the system to process the request before you can view the results.
  *
  * @param request UpdateDomainToDomainGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8188,7 +8199,7 @@ UpdateDomainToDomainGroupResponse Client::updateDomainToDomainGroupWithOptions(c
 }
 
 /**
- * @summary If you use file upload to replace more than 1,000 domain names in a domain name group, the operation is asynchronous. The result is available only after the request is processed.
+ * @summary Sets domain names in a group. If you use file upload to replace more than 1,000 domain names in a group, the operation is asynchronous and you must wait for the system to process the request before you can view the results.
  *
  * @param request UpdateDomainToDomainGroupRequest
  * @return UpdateDomainToDomainGroupResponse
@@ -8317,7 +8328,7 @@ VerifyContactFieldResponse Client::verifyContactField(const VerifyContactFieldRe
 }
 
 /**
- * @summary Invoke the VerifyEmail API to submit email verification.
+ * @summary Submits an email verification.
  *
  * @param request VerifyEmailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8356,7 +8367,7 @@ VerifyEmailResponse Client::verifyEmailWithOptions(const VerifyEmailRequest &req
 }
 
 /**
- * @summary Invoke the VerifyEmail API to submit email verification.
+ * @summary Submits an email verification.
  *
  * @param request VerifyEmailRequest
  * @return VerifyEmailResponse

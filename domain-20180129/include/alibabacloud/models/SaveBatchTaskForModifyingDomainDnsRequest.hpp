@@ -80,10 +80,8 @@ namespace Models
 
 
   protected:
-    // Specifies whether to use Alibaba Cloud DNS servers. Valid values:
-    // 
+    // Specifies whether to change the DNS servers to Alibaba Cloud DNS servers. Valid values:
     // - **true**: Yes.
-    // 
     // - **false**: No.
     // 
     // This parameter is required.
@@ -92,17 +90,15 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<vector<string>> domainName_ {};
-    // The new DNS servers. This parameter is required if **AliyunDns** is set to **false**.
+    // The list of DNS servers. This parameter is required when **AliyunDns** is set to **false**.
     shared_ptr<vector<string>> domainNameServer_ {};
-    // The language of API error messages. Valid values:
-    // 
+    // The language of the error message returned by the API operation. Valid values:
     // - **zh**: Chinese.
-    // 
     // - **en**: English.
     // 
     // Default value: **en**.
     shared_ptr<string> lang_ {};
-    // The user IP address. You can set this parameter to **127.0.0.1**.
+    // The IP address of the client. You can set this parameter to **127.0.0.1**.
     shared_ptr<string> userClientIp_ {};
   };
 

@@ -81,11 +81,11 @@ namespace Models
     shared_ptr<bool> canTransfer_ {};
     // The error code returned when the domain name cannot be transferred in.
     shared_ptr<string> code_ {};
-    // The error description returned when the domain name cannot be transferred in.
+    // The error message returned when the domain name cannot be transferred in.
     shared_ptr<string> message_ {};
-    // The product ID of the domain name.
+    // The ID of the domain name product.
     shared_ptr<string> productId_ {};
-    // The unique request access token.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

@@ -253,87 +253,87 @@ namespace Models
 
 
   protected:
-    // Specific address.
+    // The detailed address.
     shared_ptr<string> address_ {};
-    // City.
+    // The city.
     shared_ptr<string> city_ {};
-    // Country code, such as **CN** or **US**.
+    // The country code, such as **CN** and **US**.
     shared_ptr<string> country_ {};
-    // List of domain names.
+    // The list of domain names.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> domainName_ {};
-    // Mailbox.
+    // The email address.
     shared_ptr<string> email_ {};
-    // Base64-encoded image of the identity verification document. Image requirements:
-    // - Format must be **jpg** or **bmp**.
-    // - Original image size must be between **55 KB and 1 MB**.
+    // The Base64-encoded image of the identity verification certificate. The image must meet the following requirements:
+    // - The image is in **jpg** or **bmp** format.
+    // - The size of the original image is **55 KB to 1 MB**.
     // 
     // This parameter is required.
     shared_ptr<string> identityCredential_ {};
-    // Certificate number used for identity verification, such as an ID card number or Unified Social Credit Code.
+    // The number of the identity verification certificate, such as the ID card number or Unified Social Credit Code.
     // 
     // This parameter is required.
     shared_ptr<string> identityCredentialNo_ {};
-    // Identity verification certificate type. Valid values:
-    // - **SFZ**: Identity card.
+    // The type of the identity verification certificate. Valid values:
+    // - **SFZ**: ID card.
     // - **HZ**: Passport.
     // - **YYZZ**: Business license.
     // - **ORG**: Organization code certificate.
     // - **XYDM**: Unified Social Credit Code certificate.
-    // - **TXZ**: Mainland Travel Permits for Hong Kong and Macao Residents.
+    // - **TXZ**: Mainland Travel Permit for Hong Kong and Macao Residents.
     // 
-    // If your certificate type is not listed above, see [Supported identity verification certificate types](https://help.aliyun.com/document_detail/72209.html) for valid values of other certificate types.
+    // If the certificate you use is not listed above, see [Supported identity verification certificate types](https://help.aliyun.com/document_detail/72209.html) for the values of the corresponding certificate types.
     // 
-    // > You must select the certificate type that matches the document you are submitting.
+    // > Make sure that the selected certificate type matches the certificate you provide.
     // 
     // This parameter is required.
     shared_ptr<string> identityCredentialType_ {};
-    // Language of the error message returned by the API. Valid values:
+    // The language of the error message returned by the API operation. Valid values:
     // - **zh**: Chinese.
     // - **en**: English.
     // 
     // Default value: **en**.
     shared_ptr<string> lang_ {};
-    // Postal code.
+    // The postal code.
     shared_ptr<string> postalCode_ {};
-    // Province.
+    // The province.
     shared_ptr<string> province_ {};
-    // Contact name.
+    // The name of the contact.
     shared_ptr<string> registrantName_ {};
-    // Registrant organization name.
+    // The name of the domain name registrant.
     shared_ptr<string> registrantOrganization_ {};
-    // Domain registrant type. Valid values:
+    // The type of the domain name registrant. Valid values:
     // - **1**: Individual.
-    // - **2**: Organization.
+    // - **2**: Enterprise.
     // 
     // This parameter is required.
     shared_ptr<string> registrantType_ {};
-    // Telephone country code.
+    // The country code for the telephone number.
     // 
     // This parameter is required.
     shared_ptr<string> telArea_ {};
-    // Telephone extension number.
+    // The extension number.
     shared_ptr<string> telExt_ {};
-    // Telephone number.
+    // The telephone number.
     // 
     // This parameter is required.
     shared_ptr<string> telephone_ {};
-    // Whether to add a transfer-out prohibition restriction. This indicates whether modifying the registrant imposes a 60-day restriction on domain name transfer-out. Default value: **false**, which means transfer-out is not restricted.
+    // Specifies whether to add a transfer prohibition lock, which restricts the domain name from being transferred out within 60 days after the registrant information is updated. Default value: **false**, which indicates that the transfer-out is not restricted.
     // 
     // This parameter is required.
     shared_ptr<bool> transferOutProhibited_ {};
-    // User IP address.
+    // The IP address of the user.
     shared_ptr<string> userClientIp_ {};
-    // Chinese address.
+    // The address in Chinese.
     shared_ptr<string> zhAddress_ {};
-    // Chinese city name.
+    // The city name in Chinese.
     shared_ptr<string> zhCity_ {};
-    // Chinese province name.
+    // The province name in Chinese.
     shared_ptr<string> zhProvince_ {};
-    // Chinese contact name.
+    // The name of the contact in Chinese.
     shared_ptr<string> zhRegistrantName_ {};
-    // Chinese registrant organization name.
+    // The name of the domain name registrant in Chinese.
     shared_ptr<string> zhRegistrantOrganization_ {};
   };
 

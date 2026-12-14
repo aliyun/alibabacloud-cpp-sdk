@@ -68,9 +68,9 @@ namespace Models
 
 
     protected:
-      // The authorization code for the domain name.
+      // The authorization code.
       shared_ptr<string> authorizationCode_ {};
-      // The domain name to transfer out.
+      // The domain name.
       shared_ptr<string> domainName_ {};
     };
 
@@ -85,7 +85,7 @@ namespace Models
 
 
   protected:
-    // A list of domain names to transfer out, each with its authorization code.
+    // The list of transfer-out parameters.
     // 
     // This parameter is required.
     shared_ptr<vector<SaveBatchTaskForTransferOutByAuthorizationCodeRequest::TransferOutParamList>> transferOutParamList_ {};

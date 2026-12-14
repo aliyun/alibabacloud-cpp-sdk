@@ -482,11 +482,11 @@ namespace Models
     shared_ptr<ScrollDomainListResponseBody::Data> data_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The request ID.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
     // The scroll ID.
     shared_ptr<string> scrollId_ {};
-    // The number of remaining domain names to be queried.
+    // The total number of remaining entries.
     shared_ptr<int32_t> totalItemNum_ {};
   };
 

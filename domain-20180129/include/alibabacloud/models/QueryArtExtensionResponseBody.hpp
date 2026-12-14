@@ -146,7 +146,7 @@ namespace Models
     shared_ptr<string> objectType_ {};
     // Reference.
     shared_ptr<string> reference_ {};
-    // Unique request access token.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // Art subject.
     shared_ptr<string> subject_ {};

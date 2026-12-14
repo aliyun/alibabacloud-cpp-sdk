@@ -84,25 +84,25 @@ namespace Models
 
 
   protected:
-    // Start time of the creation date range for the query, expressed as the number of milliseconds since 00:00 on January 1, 1970, UTC. Currently, queries are supported only by day.
+    // The start time of the creation date range to query. The value is a timestamp in milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
     shared_ptr<int64_t> beginCreateTime_ {};
-    // End time of the creation date range for the query, expressed as the number of milliseconds since 00:00 on January 1, 1970, UTC. Currently, queries are supported only by day.
+    // The end time of the creation date range to query. The value is a timestamp in milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
     shared_ptr<int64_t> endCreateTime_ {};
-    // Language for API error messages. Valid values:  
-    // - **zh**: Chinese.  
-    // - **en**: English.  
+    // The language of the error message returned by the API. Valid values:
+    // - **zh**: Chinese.
+    // - **en**: English.
     // 
     // Default value: **en**.
     shared_ptr<string> lang_ {};
-    // Page number for paging.
+    // The page number.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNum_ {};
-    // Page size for paging.
+    // The number of entries per page.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // User IP address.
+    // The IP address of the user.
     shared_ptr<string> userClientIp_ {};
   };
 

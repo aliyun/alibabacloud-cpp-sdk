@@ -517,20 +517,20 @@ namespace Models
 
 
   protected:
-    // The current page number.
+    // The current page number of the domain name list.
     shared_ptr<int32_t> currentPageNum_ {};
     shared_ptr<QueryDomainListResponseBody::Data> data_ {};
-    // Indicates whether a next page is available.
+    // Indicates whether a next page exists.
     shared_ptr<bool> nextPage_ {};
-    // The number of domain names per page.
+    // The number of entries per page in the domain name list.
     shared_ptr<int32_t> pageSize_ {};
-    // Indicates whether a previous page is available.
+    // Indicates whether a previous page exists.
     shared_ptr<bool> prePage_ {};
     // The unique request ID.
     shared_ptr<string> requestId_ {};
     // The total number of domain names.
     shared_ptr<int32_t> totalItemNum_ {};
-    // The total number of pages.
+    // The total number of pages in the domain name list.
     shared_ptr<int32_t> totalPageNum_ {};
   };
 

@@ -520,7 +520,7 @@ namespace Models
     // 
     // - ccTLD
     shared_ptr<string> domainType_ {};
-    // The registrant\\"s email.
+    // The registrant\"s email.
     shared_ptr<string> email_ {};
     // Indicates whether the domain name has a `clientHold` status due to email verification failure.
     shared_ptr<bool> emailVerificationClientHold_ {};

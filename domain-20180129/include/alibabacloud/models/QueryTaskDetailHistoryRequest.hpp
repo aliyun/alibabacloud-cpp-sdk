@@ -103,35 +103,35 @@ namespace Models
 
 
   protected:
-    // Domain name.
+    // The domain name.
     shared_ptr<string> domainName_ {};
-    // Domain name cursor.
+    // The domain name cursor.
     shared_ptr<string> domainNameCursor_ {};
-    // Language of error messages returned by the API. Valid values:
+    // The language of the error message returned by the API. Valid values:
     // - **zh**: Chinese.
     // - **en**: English.
     // 
     // Default value: **en**.
     shared_ptr<string> lang_ {};
-    // Page size.
+    // The page size.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // Task detail cursor.
+    // The task detail cursor.
     shared_ptr<string> taskDetailNoCursor_ {};
-    // Job number.
+    // The task ID.
     // 
-    // > You can obtain the job number by calling the [QueryTaskList](https://help.aliyun.com/document_detail/67709.html) API.
+    // > You can obtain the task ID by calling the [QueryTaskList](https://help.aliyun.com/document_detail/67709.html) operation.
     // 
     // This parameter is required.
     shared_ptr<string> taskNo_ {};
-    // Job status. Valid values:
-    // - **0**: Waiting to execute.
-    // - **1**: Executing.
-    // - **2**: Succeeded.
-    // - **3**: Failed.
+    // The task status. Valid values:
+    // - **0**: pending execution
+    // - **1**: executing
+    // - **2**: succeeded
+    // - **3**: failed
     shared_ptr<int32_t> taskStatus_ {};
-    // User IP address.
+    // The IP address of the user.
     shared_ptr<string> userClientIp_ {};
   };
 

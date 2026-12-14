@@ -57,17 +57,17 @@ namespace Models
 
 
   protected:
-    // Domain name keywords, separated by commas (,).
+    // The domain name keywords. Separate multiple keywords with commas (,).
     // 
     // This parameter is required.
     shared_ptr<string> keyword_ {};
-    // Language of the error message returned by the API. Valid values:
+    // The language of the error message returned by the API operation. Valid values:
     // - **zh**: Chinese.
     // - **en**: English.
     // 
     // Default value: **en**.
     shared_ptr<string> lang_ {};
-    // User IP.
+    // The IP address of the user.
     shared_ptr<string> userClientIp_ {};
   };
 

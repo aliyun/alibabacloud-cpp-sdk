@@ -757,7 +757,7 @@ namespace Models
 
   protected:
     shared_ptr<LookupTmchNoticeResponseBody::Claims> claims_ {};
-    // The TMCH notification ID.
+    // The TMCH notice ID.
     shared_ptr<int64_t> id_ {};
     // The trademark label.
     shared_ptr<string> label_ {};
@@ -765,7 +765,7 @@ namespace Models
     shared_ptr<string> notAfter_ {};
     // The start time of the trademark notice.
     shared_ptr<string> notBefore_ {};
-    // A unique identifier for the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

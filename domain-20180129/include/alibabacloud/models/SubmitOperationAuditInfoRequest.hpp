@@ -75,21 +75,21 @@ namespace Models
 
 
   protected:
-    // The information to be reviewed. The displayed information varies by business type.
+    // The information to be audited. The displayed information varies based on the business type.
     shared_ptr<string> auditInfo_ {};
     // The business type. Valid values:
     // 
-    // **1**: Transfer a domain name offline, that is, transfer the domain name from the current Alibaba Cloud account to another Alibaba Cloud account.
+    // **1**: Offline domain name transfer. This transfers a domain name from the current Alibaba Cloud account to another Alibaba Cloud account.
     // 
     // This parameter is required.
     shared_ptr<int32_t> auditType_ {};
-    // The domain name. You can specify one or more domain names, separated by commas (,).
+    // The domain name. You can specify one or more domain names. Separate multiple domain names with commas (,).
     // 
     // This parameter is required.
     shared_ptr<string> domainName_ {};
-    // The review ID.
+    // The audit ID.
     shared_ptr<int64_t> id_ {};
-    // The language of the error message returned by the API. Valid values:
+    // The language of the error message returned by the API operation. Valid values:
     // - **zh**: Chinese.
     // - **en**: English.
     // 

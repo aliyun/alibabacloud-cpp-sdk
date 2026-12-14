@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> bizId_ {};
-    // The IP address of the client.
+    // The IP address of the user client.
     shared_ptr<string> userClientIp_ {};
   };
 

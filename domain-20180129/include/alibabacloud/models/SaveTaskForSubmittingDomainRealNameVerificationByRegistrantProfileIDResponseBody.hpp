@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
-    // The task number.
+    // The ID of the real-name verification task.
     shared_ptr<string> taskNo_ {};
   };
 

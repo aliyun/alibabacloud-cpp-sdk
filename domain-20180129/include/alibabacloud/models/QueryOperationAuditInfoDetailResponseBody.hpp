@@ -121,32 +121,32 @@ namespace Models
 
 
   protected:
-    // Review information.
+    // The audit information.
     shared_ptr<string> auditInfo_ {};
-    // Review Status. Valid values:  
-    // - **0**: Pending supplementary information.  
-    // - **1**, **2**, **3**, **4**: Under review.  
-    // - **5**: Review failed.  
-    // - **6**: Review succeeded.  
+    // The audit status. Valid values:
+    // - **0**: Pending supplementary information.
+    // - **1**, **2**, **3**, **4**: Under review.
+    // - **5**: Review failed.
+    // - **6**: Review succeeded.
     // - **7**: Review canceled.
     shared_ptr<int32_t> auditStatus_ {};
-    // Review Type. Valid value:  
+    // The audit type. Valid values:
     // 
     // **1**: Offline domain name transfer.
     shared_ptr<int32_t> auditType_ {};
-    // Name of the reviewed business.
+    // The name of the audited business.
     shared_ptr<string> businessName_ {};
-    // Record creation time.
+    // The time when the record was created. This value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> createTime_ {};
-    // Domain name.
+    // The domain name.
     shared_ptr<string> domainName_ {};
-    // Review record ID.
+    // The ID of the audit record.
     shared_ptr<string> id_ {};
-    // Review remark.
+    // The audit remark.
     shared_ptr<string> remark_ {};
-    // Request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Record update time.
+    // The time when the record was updated. This value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> updateTime_ {};
   };
 

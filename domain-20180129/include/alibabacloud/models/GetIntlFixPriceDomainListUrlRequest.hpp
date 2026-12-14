@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The date when the list is exported.
+    // The date of the file.
     shared_ptr<string> listDate_ {};
   };
 

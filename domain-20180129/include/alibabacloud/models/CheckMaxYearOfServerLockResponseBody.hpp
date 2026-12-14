@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // Maximum number of years that can be purchased.
+    // The maximum number of years for which the domain name can be purchased.
     shared_ptr<int32_t> maxYear_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

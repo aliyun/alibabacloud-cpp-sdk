@@ -94,25 +94,25 @@ namespace Models
 
 
   protected:
-    // Start time of the creation date range for the query, expressed as the number of milliseconds since 00:00 UTC on January 1, 1970. Currently supports queries by day only.
+    // The start time of the creation date range to query. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
     shared_ptr<int64_t> beginCreateTime_ {};
-    // Cursor for creation date (technical parameter).
+    // The cursor for the creation date. This is a technical parameter.
     shared_ptr<int64_t> createTimeCursor_ {};
-    // End time of the creation date range for the query, expressed as the number of milliseconds since 00:00 UTC on January 1, 1970. Currently supports queries by day only.
+    // The end time of the creation date range to query. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
     shared_ptr<int64_t> endCreateTime_ {};
-    // Language for API error messages. Valid values:  
-    // - **zh**: Chinese  
-    // - **en**: English  
+    // The language of the error message returned by the API. Valid values:
+    // - **zh**: Chinese.
+    // - **en**: English.
     // 
-    // Default value is **en**.
+    // Default value: **en**.
     shared_ptr<string> lang_ {};
-    // Page size.
+    // The number of entries per page.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // Job cursor; pass in the job number from the corresponding page cursor during pagination (technical parameter).
+    // The task cursor. When you navigate to the next page, pass the task number from the cursor of the corresponding page. This is a technical parameter.
     shared_ptr<string> taskNoCursor_ {};
-    // User IP address, which can be set to **127.0.0.1**.
+    // The IP address of the user. You can set this parameter to **127.0.0.1**.
     shared_ptr<string> userClientIp_ {};
   };
 

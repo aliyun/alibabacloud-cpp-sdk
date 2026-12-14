@@ -155,25 +155,29 @@ namespace Models
 
 
     protected:
-      // The instance ID of the domain name.
+      // The domain name instance ID.
       shared_ptr<string> domainInstanceId_ {};
       // The domain name that has valid registry lock information.
       shared_ptr<string> domainName_ {};
-      // The expiration time.
+      // The expiration time. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the International site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
       shared_ptr<string> expireDate_ {};
       // The creation time.
       shared_ptr<string> gmtCreate_ {};
-      // The time when the domain name was last modified.
+      // The last modification time.
       shared_ptr<string> gmtModified_ {};
-      // The instance ID of the domain name for which the registry lock is enabled.
+      // The registry lock instance ID.
       shared_ptr<string> lockInstanceId_ {};
-      // The ID of the product to which the domain name with the registry lock enabled belongs.
+      // The ID of the lock product.
       shared_ptr<string> lockProductId_ {};
-      // The status of the registry lock.
+      // The registry lock status. Valid values:
+      // 
+      // - 1: Not enabled.
+      // - 2: Enabled.
+      // - 3: Disabled.
       shared_ptr<string> serverLockStatus_ {};
-      // The start time.
+      // The start time. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the International site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
       shared_ptr<string> startDate_ {};
-      // The user ID.
+      // The ID of the Alibaba Cloud user.
       shared_ptr<string> userId_ {};
     };
 
@@ -239,21 +243,21 @@ namespace Models
 
 
   protected:
-    // The page number.
+    // The current page number of the domain name list.
     shared_ptr<int32_t> currentPageNum_ {};
-    // The response parameters.
+    // The domain name list.
     shared_ptr<vector<ListServerLockResponseBody::Data>> data_ {};
-    // Indicates whether the current page is followed by a page.
+    // Indicates whether a next page exists.
     shared_ptr<bool> nextPage_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
-    // Indicates whether the current page is preceded by a page.
+    // Indicates whether a previous page exists.
     shared_ptr<bool> prePage_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of domain name records.
     shared_ptr<int32_t> totalItemNum_ {};
-    // The total number of pages returned.
+    // The total number of pages in the domain name list.
     shared_ptr<int32_t> totalPageNum_ {};
   };
 

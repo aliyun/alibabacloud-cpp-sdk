@@ -57,16 +57,16 @@ namespace Models
 
 
   protected:
-    // Domain instance ID.
+    // The domain name instance ID.
     shared_ptr<string> instanceId_ {};
-    // Language of error messages returned by the API. Valid values:
+    // The language of the error message returned by the API operation. Valid values:
     // 
     // - zh: Chinese
     // - en: English
     // 
     // Default value: en.
     shared_ptr<string> lang_ {};
-    // User IP address. You can set it to **127.0.0.1**.
+    // The IP address of the user. You can set this parameter to **127.0.0.1**.
     shared_ptr<string> userClientIp_ {};
   };
 

@@ -57,17 +57,17 @@ namespace Models
 
 
   protected:
-    // The Email to be queried.
+    // The email address to query.
     // 
     // This parameter is required.
     shared_ptr<string> email_ {};
-    // Language of the error message returned by the API. Valid values:
+    // The language of the error message returned by the API operation. Valid values:
     // - **zh**: Chinese.
     // - **en**: English.
     // 
-    // Default Value is **en**.
+    // Default value: **en**.
     shared_ptr<string> lang_ {};
-    // User IP address, which can be set to **127.0.0.1**.
+    // The IP address of the user. You can set this parameter to **127.0.0.1**.
     shared_ptr<string> userClientIp_ {};
   };
 

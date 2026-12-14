@@ -59,7 +59,7 @@ namespace Models
   protected:
     // The trademark keyword key provided by the TMDB database.
     shared_ptr<string> claimKey_ {};
-    // Unique request access token.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // Result. Valid values:
     // - **0**: Not a trademark keyword or not in the claim domain lifecycle.

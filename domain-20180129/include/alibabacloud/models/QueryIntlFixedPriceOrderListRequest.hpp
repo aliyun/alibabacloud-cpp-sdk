@@ -70,9 +70,9 @@ namespace Models
     shared_ptr<string> bizId_ {};
     // The page number.
     shared_ptr<int64_t> currentPage_ {};
-    // The number of entries per page.
+    // The page size.
     shared_ptr<int64_t> pageSize_ {};
-    // The order status.
+    // The status.
     shared_ptr<int64_t> status_ {};
   };
 

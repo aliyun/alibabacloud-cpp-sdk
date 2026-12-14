@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The ENS address recorded in the Alibaba Cloud system.
     shared_ptr<string> address_ {};
-    // Unique request access token.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

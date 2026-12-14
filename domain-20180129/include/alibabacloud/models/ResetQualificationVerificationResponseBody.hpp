@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // Unique request access token.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

@@ -105,11 +105,9 @@ namespace Models
   protected:
     // The domain name.
     shared_ptr<string> domainName_ {};
-    // The domain name instance ID.
-    // 
-    // > You can call <props="china">[QueryDomainByDomainName](https://help.aliyun.com/document_detail/442021.html)<props="intl">[QueryDomainByDomainName](https://help.aliyun.com/document_detail/121704.html) to query the domain name instance ID.
+    // The domain name instance ID. You can obtain the domain name instance ID by calling the <props="china">[QueryDomainByDomainName](https://help.aliyun.com/document_detail/442021.html)<props="intl">[QueryDomainByDomainName](https://help.aliyun.com/document_detail/121704.html) operation.
     shared_ptr<string> instanceId_ {};
-    // The language of the error message returned by the operation. Valid values:
+    // The language of the error message returned by the API. Valid values:
     // - **zh**: Chinese.
     // - **en**: English.
     // 
@@ -123,17 +121,17 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // The task number. This is the TaskNo value returned by a successfully executed task.
+    // The task ID. This is the value of the TaskNo parameter returned for a successfully executed task.
     // 
     // This parameter is required.
     shared_ptr<string> taskNo_ {};
     // The task status. Valid values:
-    // - **0**: Waiting to be executed.
+    // - **0**: Pending.
     // - **1**: Executing.
     // - **2**: Successful.
     // - **3**: Failed.
     shared_ptr<int32_t> taskStatus_ {};
-    // The user IP address. You can set this parameter to **127.0.0.1**.
+    // The IP address of the client. You can set this parameter to **127.0.0.1**.
     shared_ptr<string> userClientIp_ {};
   };
 

@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // Schema of Response
+    // The authorization code.
     // 
     // This parameter is required.
     shared_ptr<string> authorizationCode_ {};
-    // The transfer key.
+    // The domain name.
     // 
     // This parameter is required.
     shared_ptr<string> domainName_ {};

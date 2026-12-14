@@ -78,24 +78,25 @@ namespace Models
 
 
   protected:
-    // List of domain names, separated by commas (,).
+    // The list of domain names. Separate multiple domain names with commas (,).
     // 
     // This parameter is required.
     shared_ptr<vector<string>> domainName_ {};
-    // Language for error messages returned by the API. Valid values:
+    // The language of the error message returned by the API operation. Valid values:
     // - **zh**: Chinese.
     // - **en**: English.
     // 
     // Default value: **en**.
     shared_ptr<string> lang_ {};
+    // The type of the privacy service instance.
     shared_ptr<string> serviceType_ {};
-    // Enabled or shutdown status. Valid values:
+    // Specifies whether to enable the service. Valid values:
     // - **true**: Enabled.
-    // - **false**: Shutdown.
+    // - **false**: Disabled.
     // 
     // This parameter is required.
     shared_ptr<bool> status_ {};
-    // User IP address.
+    // The IP address of the user.
     shared_ptr<string> userClientIp_ {};
   };
 

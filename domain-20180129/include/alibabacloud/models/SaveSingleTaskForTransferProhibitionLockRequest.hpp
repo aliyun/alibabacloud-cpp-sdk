@@ -78,7 +78,7 @@ namespace Models
     shared_ptr<string> lang_ {};
     // Enabled or shutdown status. Valid values:
     // - **true**: Enabled;
-    // - **false**: shutdown.
+    // - **false**: Shutdown.
     // 
     // This parameter is required.
     shared_ptr<bool> status_ {};

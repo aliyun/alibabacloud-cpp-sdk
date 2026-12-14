@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // Unique request access token.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // Quantity of successfully confirmed items.
     shared_ptr<int32_t> result_ {};

@@ -59,7 +59,7 @@ namespace Models
 
 
     protected:
-      // The URL for downloading the list that contains available fixed-price domain names at the international site (alibabacloud.com).
+      // The download URL for the list of international fixed-price domain names for sale.
       shared_ptr<string> downloadUrl_ {};
     };
 
@@ -82,7 +82,7 @@ namespace Models
 
 
   protected:
-    // The returned data.
+    // The response object.
     shared_ptr<GetIntlFixPriceDomainListUrlResponseBody::Module> module_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

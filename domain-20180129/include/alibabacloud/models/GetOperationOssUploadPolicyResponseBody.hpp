@@ -94,19 +94,19 @@ namespace Models
 
 
   protected:
-    // Access ID.
+    // The AccessKey ID.
     shared_ptr<string> accessid_ {};
-    // Encrypted policy.
+    // The encoded policy.
     shared_ptr<string> encodedPolicy_ {};
-    // Expiration time.
+    // The expiration time. The value is a UNIX timestamp in milliseconds.
     shared_ptr<string> expireTime_ {};
-    // File directory.
+    // The file path.
     shared_ptr<string> fileDir_ {};
-    // OSS Endpoint。
+    // The OSS endpoint.
     shared_ptr<string> host_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Signature data.
+    // The signature.
     shared_ptr<string> signature_ {};
   };
 

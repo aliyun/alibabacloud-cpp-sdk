@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the retrieved information template.
+    // The ID of the registrant profile.
     shared_ptr<int64_t> registrantProfileId_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

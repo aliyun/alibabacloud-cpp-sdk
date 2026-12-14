@@ -293,20 +293,20 @@ namespace Models
 
 
   protected:
-    // Current page number.
+    // The current page number.
     shared_ptr<int32_t> currentPageNum_ {};
     shared_ptr<PollTaskResultResponseBody::Data> data_ {};
-    // Indicates whether there is a next page.
+    // Indicates whether a next page exists.
     shared_ptr<bool> nextPage_ {};
-    // Paging size.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
     // Indicates whether a previous page exists.
     shared_ptr<bool> prePage_ {};
-    // Unique request access token.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Total number of items.
+    // The total number of entries.
     shared_ptr<int32_t> totalItemNum_ {};
-    // Total number of pages.
+    // The total number of pages.
     shared_ptr<int32_t> totalPageNum_ {};
   };
 

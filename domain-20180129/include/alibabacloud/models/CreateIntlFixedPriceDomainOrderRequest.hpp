@@ -77,16 +77,17 @@ namespace Models
   protected:
     // Specifies whether to enable automatic payment. Valid values:
     // 
-    // - false (default): manual payment.
+    // - false: Manual payment. This is the default value.
     // 
-    //  - true: automatic payment.
+    // - true: Automatic payment.
     shared_ptr<bool> autoPay_ {};
-    // The contact ID.
+    // The ID of the contact.
     shared_ptr<int64_t> contactId_ {};
     // The domain name.
     shared_ptr<string> domain_ {};
     // The expected price.
     shared_ptr<int64_t> expectedPrice_ {};
+    // The product type.
     shared_ptr<int32_t> productType_ {};
   };
 

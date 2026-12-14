@@ -448,22 +448,22 @@ namespace Models
   protected:
     // The current page number.
     shared_ptr<int32_t> currentPageNum_ {};
-    // Indicates whether there is a next page. Valid values:
+    // Specifies whether a next page exists. Valid values:
     // - **true**: Yes.
     // - **false**: No.
     shared_ptr<bool> nextPage_ {};
-    // The number of records per page. Default value: **0**. Maximum value: **5000**.
+    // The number of entries per page. Default value: **0**. Maximum value: **5000**.
     shared_ptr<int32_t> pageSize_ {};
-    // Indicates whether there is a previous page. Valid values:
+    // Specifies whether a previous page exists. Valid values:
     // - **true**: Yes.
     // - **false**: No.
     shared_ptr<bool> prePage_ {};
     shared_ptr<QueryRegistrantProfilesResponseBody::RegistrantProfiles> registrantProfiles_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of records.
+    // The total number of entries.
     // 
-    // > The total number of records refers to the number of registrant profiles returned by the query. When there are multiple registrant profiles, the next profile is displayed after the previous one.
+    // > The total number of entries refers to the number of queried registrant profiles. If multiple registrant profiles exist, the profiles are displayed one by one.
     shared_ptr<int32_t> totalItemNum_ {};
     // The total number of pages.
     shared_ptr<int32_t> totalPageNum_ {};

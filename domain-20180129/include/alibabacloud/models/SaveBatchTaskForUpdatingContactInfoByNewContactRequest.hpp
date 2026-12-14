@@ -235,65 +235,65 @@ namespace Models
 
 
   protected:
-    // Specific address.
+    // The detailed address.
     shared_ptr<string> address_ {};
-    // City.
+    // The city.
     shared_ptr<string> city_ {};
-    // Contact type. Valid values:  
-    // - **registrant**: Registrant.  
-    // - **admin**: Administrator.  
-    // - **billing**: Billing contact.  
+    // The contact type. Valid values:
+    // - **registrant**: Domain name registrant.
+    // - **admin**: Administrator.
+    // - **billing**: Billing contact.
     // - **tech**: Technical contact.
     // 
     // This parameter is required.
     shared_ptr<string> contactType_ {};
-    // Country code, such as **CN** or **US**.
+    // The country code, such as **CN** or **US**.
     shared_ptr<string> country_ {};
-    // Domain name list.
+    // The list of domain names.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> domainName_ {};
-    // Mailbox.
+    // The email address.
     shared_ptr<string> email_ {};
-    // Language of error messages returned by the API. Valid values:  
-    // - **zh**: Chinese.  
-    // - **en**: English.  
+    // The language of the error message returned by the API operation. Valid values:
+    // - **zh**: Chinese.
+    // - **en**: English.
     // 
     // Default value: **en**.
     shared_ptr<string> lang_ {};
-    // Postal code.
+    // The postal code.
     shared_ptr<string> postalCode_ {};
-    // Province.
+    // The province.
     shared_ptr<string> province_ {};
-    // Contact name.
+    // The name of the contact.
     shared_ptr<string> registrantName_ {};
-    // Registrant organization name.
+    // The name of the registrant.
     shared_ptr<string> registrantOrganization_ {};
-    // Domain registrant type. Valid values:  
-    // - **1**: Individual.  
+    // The registrant type. Valid values:
+    // - **1**: Individual.
     // - **2**: Enterprise.
     // 
     // This parameter is required.
     shared_ptr<string> registrantType_ {};
-    // Telephone country code.
+    // The country code of the phone number.
     shared_ptr<string> telArea_ {};
-    // Extension number.
+    // The extension number.
     shared_ptr<string> telExt_ {};
-    // Telephone number.
+    // The phone number.
     shared_ptr<string> telephone_ {};
-    // Whether to add a transfer-out prohibition restriction. This parameter only takes effect when **ContactType** is **registrant**, indicating whether the domain name is restricted from transfer-out for 60 days after the registrant is modified. The default value is **false**, which means transfer-out is not restricted.
+    // Specifies whether to add a transfer prohibition lock. This parameter takes effect only when **ContactType** is set to **registrant**, and specifies whether to restrict the domain name from being transferred out within 60 days after the registrant is modified. Default value: **false**, which indicates that the transfer-out is not restricted.
     shared_ptr<bool> transferOutProhibited_ {};
-    // User IP.
+    // The IP address of the user.
     shared_ptr<string> userClientIp_ {};
-    // Chinese address.
+    // The address in Chinese.
     shared_ptr<string> zhAddress_ {};
-    // Chinese city.
+    // The city name in Chinese.
     shared_ptr<string> zhCity_ {};
-    // Chinese province.
+    // The province name in Chinese.
     shared_ptr<string> zhProvince_ {};
-    // Chinese contact name.
+    // The contact name in Chinese.
     shared_ptr<string> zhRegistrantName_ {};
-    // Chinese registrant organization name.
+    // The registrant name in Chinese.
     shared_ptr<string> zhRegistrantOrganization_ {};
   };
 

@@ -106,9 +106,9 @@ namespace Models
 
 
     protected:
-      // The key of the tag.
+      // The tag key.
       shared_ptr<string> key_ {};
-      // The value of the tag.
+      // The tag value.
       shared_ptr<string> value_ {};
     };
 
@@ -260,75 +260,68 @@ namespace Models
 
 
   protected:
+    // The auto-renewal status. Valid values:
+    // - true: enabled
+    // - false: disabled
     shared_ptr<bool> autoRenewEnabled_ {};
-    // The name of the domain owner.
+    // The name of the domain name registrant.
     shared_ptr<string> ccompany_ {};
+    // Filters domain names by DNS server name.
     shared_ptr<string> dns_ {};
-    // <props="china">The ID of the domain group. You can obtain this ID by calling the [QueryDomainGroupList](https://help.aliyun.com/document_detail/69362.html) operation.
-    // <props="intl">The ID of the domain group.
+    // <props="china">The ID of the domain name group. You can call the [QueryDomainGroupList](https://help.aliyun.com/document_detail/69362.html) operation to query the ID.
+    // <props="intl">The ID of the domain name group.
     shared_ptr<string> domainGroupId_ {};
-    // The domain name to query.
+    // The domain name. You can search for the domain name in the domain name list.
     shared_ptr<string> domainName_ {};
-    // The end of the expiration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.
+    // The end time for querying the expiration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
     shared_ptr<int64_t> endExpirationDate_ {};
-    // The end of the registration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.
+    // The end time for querying the registration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
     shared_ptr<int64_t> endRegistrationDate_ {};
-    // The language for API error messages. Valid values:
-    // 
+    // The language of the error message returned by the API operation. Valid values:
     // - **zh**: Chinese.
-    // 
     // - **en**: English.
     // 
-    // The default value is **en**.
+    // Default value: **en**.
     shared_ptr<string> lang_ {};
-    // The sort order for the results. Valid values:
-    // 
-    // - **ASC**: Ascending.
-    // 
-    // - **DESC**: Descending.
-    // 
-    // > The default value is **DESC**.
+    // The sort order of the business content, such as the registration time and expiration time. Valid values:
+    // - **ASC**: ascending order
+    // - **DESC**: descending order
+    // > If you do not specify this parameter, the default value is **DESC**.
     shared_ptr<string> orderByType_ {};
-    // The field to use for sorting. Valid values:
+    // The sort field. Valid values:
+    // - **RegistrationDate**: sorts by registration time
+    // - **ExpirationDate**: sorts by expiration time
     // 
-    // - **RegistrationDate**: Sorts by registration date.
-    // 
-    // - **ExpirationDate**: Sorts by expiration date.
-    // 
-    // > By default, the results are sorted by the time they were added to the system.
+    // > If you do not specify this parameter, the default sort field is the creation time.
     shared_ptr<string> orderKeyType_ {};
-    // The page number for the paginated results.
+    // The page number of the domain name list.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNum_ {};
-    // The number of entries to return on each page.
+    // The number of entries per page in the domain name list.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // The domain type. Valid values:
-    // 
-    // - **New gTLD**: new generic top-level domain.
-    // 
-    // - **gTLD**: generic top-level domain.
-    // 
-    // - **ccTLD**: country-code top-level domain.
+    // The domain name type. Valid values:
+    // - **New gTLD**: new generic top-level domain
+    // - **gTLD**: generic top-level domain
+    // - **ccTLD**: country code top-level domain
     shared_ptr<string> productDomainType_ {};
-    // The type of list to return. Valid values:
-    // 
-    // - **1**: Domain names that require urgent renewal.
-    // 
-    // - **2**: Domain names that require urgent redemption.
+    // The type of the list query. Valid values:
+    // - **1**: urgent renewal list
+    // - **2**: urgent redemption list
     shared_ptr<string> queryType_ {};
+    // Filters domain names by domain name registrar.
     shared_ptr<string> registrar_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // The start of the expiration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.
+    // The start time for querying the expiration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
     shared_ptr<int64_t> startExpirationDate_ {};
-    // The start of the registration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.
+    // The start time for querying the registration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
     shared_ptr<int64_t> startRegistrationDate_ {};
-    // A list of tags.
+    // The list of tags.
     shared_ptr<vector<QueryDomainListRequest::Tag>> tag_ {};
-    // The user\\"s client IP address. You can set this parameter to **127.0.0.1**.
+    // The IP address of the user. You can set this parameter to **127.0.0.1**.
     shared_ptr<string> userClientIp_ {};
   };
 

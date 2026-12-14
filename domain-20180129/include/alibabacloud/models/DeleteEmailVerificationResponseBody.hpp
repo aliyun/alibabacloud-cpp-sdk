@@ -81,11 +81,11 @@ namespace Models
 
 
     protected:
-      // Returned code.
+      // The returned code.
       shared_ptr<string> code_ {};
-      // Email address that was successfully deleted.
+      // The email address that was successfully deleted.
       shared_ptr<string> email_ {};
-      // Message returned upon successful deletion of the email address.
+      // The message returned when the email address is successfully deleted.
       shared_ptr<string> message_ {};
     };
 
@@ -136,11 +136,11 @@ namespace Models
 
 
     protected:
-      // Returned code.
+      // The returned code.
       shared_ptr<string> code_ {};
-      // Email address for which deletion failed.
+      // The email address that failed to be deleted.
       shared_ptr<string> email_ {};
-      // Message returned upon failure to delete the email address.
+      // The message returned when the email address fails to be deleted.
       shared_ptr<string> message_ {};
     };
 
@@ -172,11 +172,11 @@ namespace Models
 
 
   protected:
-    // List of email addresses for which deletion failed.
+    // The list of email addresses that failed to be deleted.
     shared_ptr<vector<DeleteEmailVerificationResponseBody::FailList>> failList_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // List of successfully deleted email addresses.
+    // The list of email addresses that were successfully deleted.
     shared_ptr<vector<DeleteEmailVerificationResponseBody::SuccessList>> successList_ {};
   };
 

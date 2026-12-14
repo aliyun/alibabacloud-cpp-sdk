@@ -79,15 +79,15 @@ namespace Models
 
 
     protected:
-      // Date.
+      // The date. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> date_ {};
-      // Review Status. Valid values:  
-      // - **NONAUDIT**: Not authenticated.  
-      // - **SUCCEED**: Succeeded.  
-      // - **FAILED**: Review failed.  
+      // The naming review status. Valid values:
+      // - **NONAUDIT**: Not verified.
+      // - **SUCCEED**: Succeeded.
+      // - **FAILED**: Review failed.
       // - **AUDITING**: Under review.
       shared_ptr<string> domainNameVerificationStatus_ {};
-      // Reason for real-name verification failure.
+      // The reason for the domain name real-name verification failure.
       shared_ptr<string> failReason_ {};
     };
 
@@ -110,9 +110,9 @@ namespace Models
 
 
   protected:
-    // List of reasons for identity verification failure.
+    // The list of reasons for domain name real-name verification failures.
     shared_ptr<vector<QueryFailReasonForDomainRealNameVerificationResponseBody::Data>> data_ {};
-    // Unique request access token.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

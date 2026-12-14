@@ -149,44 +149,40 @@ namespace Models
 
 
   protected:
-    // The start of the time range to query.
+    // The start time for the query. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> beginStartDate_ {};
-    // The domain name for which you want to query the enabled registry lock.
+    // The domain name to query.
     shared_ptr<string> domainName_ {};
-    // The end of the expiration time.
+    // The end of the expiration time range. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> endExpireDate_ {};
-    // The end of the time range to query.
+    // The end time for the query. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> endStartDate_ {};
-    // The language of the error message to return if the request fails. Valid values:
+    // The language of the error message returned by the API. Valid values:
     // 
-    // *   zh: Chinese
-    // *   en: English
+    // - zh: Chinese.
+    // - en: English.
     // 
     // Default value: en.
     shared_ptr<string> lang_ {};
-    // The ID of the product to which the domain name with the registry lock enabled belongs.
+    // The ID of the lock product.
     shared_ptr<string> lockProductId_ {};
-    // The field that you use to sort the query results.
-    // 
-    // Valid values:
-    // 
-    // *   EXPIRE_DATE
+    // The field by which to sort the results.
     shared_ptr<string> orderBy_ {};
-    // The order of the information based on which you want to sort the domain names, such as the registration date and expiration date. Valid values: ASC and DESC. The value ASC specifies the ascending order. The value DESC specifies the descending order. If this parameter is not configured, the default value DESC is used.
+    // The sort order for business content, such as registration time or expiration time. Valid values: ASC: ascending order. DESC: descending order. Default value: DESC.
     shared_ptr<string> orderByType_ {};
-    // The page number.
+    // The page number of the domain name list.
     shared_ptr<int32_t> pageNum_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The status of the registry lock. Valid values:
+    // The registry lock status. Valid values:
     // 
-    // *   1: The registry lock is not enabled.
-    // *   2: The registry lock is enabled.
-    // *   3: The registry lock is disabled.
+    // - 1: Not enabled.
+    // - 2: Enabled.
+    // - 3: Disabled.
     shared_ptr<int32_t> serverLockStatus_ {};
-    // The start of the expiration time.
+    // The start of the expiration time range. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> startExpireDate_ {};
-    // The IP address of the client. For example, you can set the value to **127.0.0.1**.
+    // The IP address of the user. You can set this parameter to **127.0.0.1**.
     shared_ptr<string> userClientIp_ {};
   };
 

@@ -66,24 +66,24 @@ namespace Models
 
 
   protected:
-    // Domain name.
+    // The domain name.
     // 
     // This parameter is required.
     shared_ptr<string> domainName_ {};
-    // Language of error messages returned by the API. Valid values:  
-    // - **zh**: Chinese.  
-    // - **en**: English.  
+    // The language of the error message returned by the API operation. Valid values:
+    // - **zh**: Chinese.
+    // - **en**: English.
     // 
     // Default value: **en**.
     shared_ptr<string> lang_ {};
-    // Review Type. Valid values:  
-    // - **ACTIVATE**: New registration.  
-    // - **CHGHOLDER**: Change of holder.  
+    // The review type. Valid values:
+    // - **ACTIVATE**: New registration.
+    // - **CHGHOLDER**: Ownership transfer.
     // - **TRANSFER**: Transfer-in.
     // 
     // This parameter is required.
     shared_ptr<string> realNameVerificationAction_ {};
-    // User IP address.
+    // The IP address of the user.
     shared_ptr<string> userClientIp_ {};
   };
 

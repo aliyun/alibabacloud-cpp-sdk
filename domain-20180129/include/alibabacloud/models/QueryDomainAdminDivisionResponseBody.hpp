@@ -193,7 +193,7 @@ namespace Models
 
   protected:
     shared_ptr<QueryDomainAdminDivisionResponseBody::AdminDivisions> adminDivisions_ {};
-    // Unique request access token.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

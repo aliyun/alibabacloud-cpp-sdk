@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // Unique request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Job number.
+    // The task ID.
     shared_ptr<string> taskNo_ {};
   };
 

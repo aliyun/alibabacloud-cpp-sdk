@@ -61,9 +61,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> domainName_ {};
-    // The language of the returned error message. Valid values: zh (Chinese) and en (English). The default is en.
+    // The language of the error message returned by the API operation. Valid values: zh: Chinese. en: English. Default value: en.
     shared_ptr<string> lang_ {};
-    // The user\\"s client IP.
+    // The IP address of the user request.
     shared_ptr<string> userClientIp_ {};
   };
 

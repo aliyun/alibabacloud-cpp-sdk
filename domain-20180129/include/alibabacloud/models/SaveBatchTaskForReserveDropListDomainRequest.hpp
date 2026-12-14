@@ -79,19 +79,17 @@ namespace Models
 
 
     protected:
-      // The first custom DNS server.
+      // The custom DNS1.
       // 
-      // > - This parameter is required only if you set **AliyunDns** to **false**.
-      // 
-      // - Make sure that your custom DNS servers are valid. Otherwise, the domain reservation may fail.
+      // > - This parameter is available and required only when **OrderActivateParam.N.AliyunDns** is set to **false**.
+      // > - Make sure that the custom DNS servers are correct. Otherwise, the registration may fail.
       shared_ptr<string> dns1_ {};
-      // The second custom DNS server.
+      // The custom DNS2.
       // 
-      // > - This parameter is required only if you set **AliyunDns** to **false**.
-      // 
-      // - Make sure that your custom DNS servers are valid. Otherwise, the domain reservation may fail.
+      // > - This parameter is available and required only when **AliyunDns** is set to **false**.
+      // > - Make sure that the custom DNS servers are correct. Otherwise, the registration may fail.
       shared_ptr<string> dns2_ {};
-      // The domain name to reserve.
+      // The Wanwang domain name.
       // 
       // This parameter is required.
       shared_ptr<string> domainName_ {};
@@ -116,11 +114,11 @@ namespace Models
 
 
   protected:
-    // The contact template ID.
+    // The ID of the contact template.
     // 
     // This parameter is required.
     shared_ptr<string> contactTemplateId_ {};
-    // The domain list.
+    // The list of domain names.
     // 
     // This parameter is required.
     shared_ptr<vector<SaveBatchTaskForReserveDropListDomainRequest::Domains>> domains_ {};

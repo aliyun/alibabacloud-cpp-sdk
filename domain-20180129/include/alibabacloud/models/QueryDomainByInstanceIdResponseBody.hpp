@@ -14,6 +14,7 @@ namespace Models
   class QueryDomainByInstanceIdResponseBody : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const QueryDomainByInstanceIdResponseBody& obj) { 
+      DARABONBA_PTR_TO_JSON(AutoRenewEnabled, autoRenewEnabled_);
       DARABONBA_PTR_TO_JSON(CnnicPrivacyServiceStatus, cnnicPrivacyServiceStatus_);
       DARABONBA_PTR_TO_JSON(DnsList, dnsList_);
       DARABONBA_PTR_TO_JSON(DomainGroupId, domainGroupId_);
@@ -39,6 +40,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RegistrantOrganization, registrantOrganization_);
       DARABONBA_PTR_TO_JSON(RegistrantType, registrantType_);
       DARABONBA_PTR_TO_JSON(RegistrantUpdatingStatus, registrantUpdatingStatus_);
+      DARABONBA_PTR_TO_JSON(Registrar, registrar_);
       DARABONBA_PTR_TO_JSON(RegistrationDate, registrationDate_);
       DARABONBA_PTR_TO_JSON(RegistrationDateLong, registrationDateLong_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
@@ -53,6 +55,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ZhRegistrantOrganization, zhRegistrantOrganization_);
     };
     friend void from_json(const Darabonba::Json& j, QueryDomainByInstanceIdResponseBody& obj) { 
+      DARABONBA_PTR_FROM_JSON(AutoRenewEnabled, autoRenewEnabled_);
       DARABONBA_PTR_FROM_JSON(CnnicPrivacyServiceStatus, cnnicPrivacyServiceStatus_);
       DARABONBA_PTR_FROM_JSON(DnsList, dnsList_);
       DARABONBA_PTR_FROM_JSON(DomainGroupId, domainGroupId_);
@@ -78,6 +81,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RegistrantOrganization, registrantOrganization_);
       DARABONBA_PTR_FROM_JSON(RegistrantType, registrantType_);
       DARABONBA_PTR_FROM_JSON(RegistrantUpdatingStatus, registrantUpdatingStatus_);
+      DARABONBA_PTR_FROM_JSON(Registrar, registrar_);
       DARABONBA_PTR_FROM_JSON(RegistrationDate, registrationDate_);
       DARABONBA_PTR_FROM_JSON(RegistrationDateLong, registrationDateLong_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
@@ -210,15 +214,22 @@ namespace Models
       shared_ptr<vector<string>> dns_ {};
     };
 
-    virtual bool empty() const override { return this->cnnicPrivacyServiceStatus_ == nullptr
-        && this->dnsList_ == nullptr && this->domainGroupId_ == nullptr && this->domainGroupName_ == nullptr && this->domainLifecycleStatus_ == nullptr && this->domainName_ == nullptr
-        && this->domainNameProxyService_ == nullptr && this->domainNameVerificationStatus_ == nullptr && this->domainStatus_ == nullptr && this->domainType_ == nullptr && this->email_ == nullptr
-        && this->emailVerificationClientHold_ == nullptr && this->emailVerificationStatus_ == nullptr && this->expirationCurrDateDiff_ == nullptr && this->expirationDate_ == nullptr && this->expirationDateLong_ == nullptr
-        && this->expirationDateStatus_ == nullptr && this->instanceId_ == nullptr && this->premium_ == nullptr && this->privacyServiceStatus_ == nullptr && this->realNameStatus_ == nullptr
-        && this->registrantName_ == nullptr && this->registrantOrganization_ == nullptr && this->registrantType_ == nullptr && this->registrantUpdatingStatus_ == nullptr && this->registrationDate_ == nullptr
-        && this->registrationDateLong_ == nullptr && this->remark_ == nullptr && this->requestId_ == nullptr && this->resourceGroupId_ == nullptr && this->tag_ == nullptr
-        && this->transferOutStatus_ == nullptr && this->transferProhibitionLock_ == nullptr && this->updateProhibitionLock_ == nullptr && this->userId_ == nullptr && this->zhRegistrantName_ == nullptr
-        && this->zhRegistrantOrganization_ == nullptr; };
+    virtual bool empty() const override { return this->autoRenewEnabled_ == nullptr
+        && this->cnnicPrivacyServiceStatus_ == nullptr && this->dnsList_ == nullptr && this->domainGroupId_ == nullptr && this->domainGroupName_ == nullptr && this->domainLifecycleStatus_ == nullptr
+        && this->domainName_ == nullptr && this->domainNameProxyService_ == nullptr && this->domainNameVerificationStatus_ == nullptr && this->domainStatus_ == nullptr && this->domainType_ == nullptr
+        && this->email_ == nullptr && this->emailVerificationClientHold_ == nullptr && this->emailVerificationStatus_ == nullptr && this->expirationCurrDateDiff_ == nullptr && this->expirationDate_ == nullptr
+        && this->expirationDateLong_ == nullptr && this->expirationDateStatus_ == nullptr && this->instanceId_ == nullptr && this->premium_ == nullptr && this->privacyServiceStatus_ == nullptr
+        && this->realNameStatus_ == nullptr && this->registrantName_ == nullptr && this->registrantOrganization_ == nullptr && this->registrantType_ == nullptr && this->registrantUpdatingStatus_ == nullptr
+        && this->registrar_ == nullptr && this->registrationDate_ == nullptr && this->registrationDateLong_ == nullptr && this->remark_ == nullptr && this->requestId_ == nullptr
+        && this->resourceGroupId_ == nullptr && this->tag_ == nullptr && this->transferOutStatus_ == nullptr && this->transferProhibitionLock_ == nullptr && this->updateProhibitionLock_ == nullptr
+        && this->userId_ == nullptr && this->zhRegistrantName_ == nullptr && this->zhRegistrantOrganization_ == nullptr; };
+    // autoRenewEnabled Field Functions 
+    bool hasAutoRenewEnabled() const { return this->autoRenewEnabled_ != nullptr;};
+    void deleteAutoRenewEnabled() { this->autoRenewEnabled_ = nullptr;};
+    inline string getAutoRenewEnabled() const { DARABONBA_PTR_GET_DEFAULT(autoRenewEnabled_, "") };
+    inline QueryDomainByInstanceIdResponseBody& setAutoRenewEnabled(string autoRenewEnabled) { DARABONBA_PTR_SET_VALUE(autoRenewEnabled_, autoRenewEnabled) };
+
+
     // cnnicPrivacyServiceStatus Field Functions 
     bool hasCnnicPrivacyServiceStatus() const { return this->cnnicPrivacyServiceStatus_ != nullptr;};
     void deleteCnnicPrivacyServiceStatus() { this->cnnicPrivacyServiceStatus_ = nullptr;};
@@ -396,6 +407,13 @@ namespace Models
     inline QueryDomainByInstanceIdResponseBody& setRegistrantUpdatingStatus(string registrantUpdatingStatus) { DARABONBA_PTR_SET_VALUE(registrantUpdatingStatus_, registrantUpdatingStatus) };
 
 
+    // registrar Field Functions 
+    bool hasRegistrar() const { return this->registrar_ != nullptr;};
+    void deleteRegistrar() { this->registrar_ = nullptr;};
+    inline string getRegistrar() const { DARABONBA_PTR_GET_DEFAULT(registrar_, "") };
+    inline QueryDomainByInstanceIdResponseBody& setRegistrar(string registrar) { DARABONBA_PTR_SET_VALUE(registrar_, registrar) };
+
+
     // registrationDate Field Functions 
     bool hasRegistrationDate() const { return this->registrationDate_ != nullptr;};
     void deleteRegistrationDate() { this->registrationDate_ = nullptr;};
@@ -483,146 +501,122 @@ namespace Models
 
 
   protected:
+    // Indicates whether auto-renewal is enabled.
+    shared_ptr<string> autoRenewEnabled_ {};
+    // The CNNIC registry privacy protection status.
     shared_ptr<string> cnnicPrivacyServiceStatus_ {};
     shared_ptr<QueryDomainByInstanceIdResponseBody::DnsList> dnsList_ {};
-    // The ID of the domain name group. You can call the [QueryDomainGroupList](https://help.aliyun.com/document_detail/69362.html) operation to obtain the ID of the domain name group.
+    // The ID of the domain name group. You can obtain the ID by calling the [QueryDomainGroupList](https://help.aliyun.com/document_detail/69362.html) operation.
     shared_ptr<int64_t> domainGroupId_ {};
     // The name of the domain name group.
     shared_ptr<string> domainGroupName_ {};
+    // The lifecycle status of the domain name. Possible values include REGISTRATION_GRACE_PERIOD (registration grace period), ACTIVE (normal), RENEWAL_GRACE_PERIOD (renewal grace period), REDEMPTION_PERIOD (redemption period), PENDING_DELETE (pending deletion), and EXPIRED (expired). The enumerated values may be extended. Do not rely solely on the current values to implement business logic.
     shared_ptr<string> domainLifecycleStatus_ {};
-    // The domain name.
+    // The queried domain name.
     shared_ptr<string> domainName_ {};
     // Indicates whether the domain name privacy protection service is enabled.
     shared_ptr<bool> domainNameProxyService_ {};
-    // The status of the domain name review. Valid values:
-    // 
-    // - **NONAUDIT**: The domain name is not verified.
-    // 
-    // - **SUCCEED**: The domain name is verified.
-    // 
-    // - **FAILED**: The domain name fails to be verified.
-    // 
-    // - **AUDITING**: The domain name is being verified.
+    // The naming review status of the domain name. Valid values:
+    // - **NONAUDIT**: not reviewed
+    // - **SUCCEED**: approved
+    // - **FAILED**: review failed
+    // - **AUDITING**: under review
     shared_ptr<string> domainNameVerificationStatus_ {};
     // The status of the domain name. Valid values:
     // 
-    // - 1: The domain name needs to be renewed.
-    // 
-    // - 2: The domain name needs to be redeemed.
-    // 
-    // - 3: The domain name is normal.
+    // - 1: renewal required                                 
+    // - 2: redemption required                                 
+    // - 3: normal
     shared_ptr<string> domainStatus_ {};
     // The type of the domain name. Valid values:
     // 
-    // - New gTLD.
-    // 
-    // - gTLD.
-    // 
-    // - ccTLD.
+    // - New gTLD                                 
+    // - gTLD                                 
+    // - ccTLD
     shared_ptr<string> domainType_ {};
     // The email address of the domain name registrant.
     shared_ptr<string> email_ {};
-    // Indicates whether the DNS resolution for the domain name is suspended. Valid values:
+    // Indicates whether the domain name resolution is suspended. Valid values:
     // 
-    // - **false**: The DNS resolution for the domain name is not suspended.
-    // 
-    // - **true**: The DNS resolution for the domain name is suspended.
+    // - **false**: The domain name resolution is not suspended.
+    // - **true**: The domain name resolution is suspended.
     shared_ptr<bool> emailVerificationClientHold_ {};
     // Indicates whether the email address of the domain name registrant is verified. Valid values:
-    // 
     // - **0**: The email address is not verified.
-    // 
     // - **1**: The email address is verified.
     shared_ptr<int32_t> emailVerificationStatus_ {};
-    // The number of days from the expiration date to the current date.
+    // The difference in days between the expiration date of the domain name and the current time.
     shared_ptr<int32_t> expirationCurrDateDiff_ {};
-    // The expiration date of the domain name.
+    // The expiration time of the queried domain name. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss in the default time zone of the service runtime. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
     shared_ptr<string> expirationDate_ {};
-    // The expiration timestamp of the domain name.
+    // The timestamp of the expiration time.
     shared_ptr<int64_t> expirationDateLong_ {};
     // The expiration status of the domain name. Valid values:
-    // 
-    // - **1**: The domain name has not expired.
-    // 
-    // - **2**: The domain name has expired.
+    // - **1**: The domain name is not expired.
+    // - **2**: The domain name is expired.
     shared_ptr<string> expirationDateStatus_ {};
     // The instance ID of the domain name.
     shared_ptr<string> instanceId_ {};
-    // Indicates whether the domain name is a premium domain name. Valid values:
-    // 
-    // - **true**: a premium domain name.
-    // 
-    // - **false**: not a premium domain name.
+    // Indicates whether the domain name is a premium word. Valid values:
+    // - **true**: The domain name is a premium word.
+    // - **false**: The domain name is not a premium word.
     shared_ptr<bool> premium_ {};
+    // The domain name privacy service status.
     shared_ptr<string> privacyServiceStatus_ {};
     // The real-name verification status of the domain name. Valid values:
+    // - **NONAUDIT**: not reviewed
+    // - **SUCCEED**: approved
+    // - **FAILED**: review failed
+    // - **AUDITING**: under review
     // 
-    // - **NONAUDIT**: The real-name verification is not performed.
-    // 
-    // - **SUCCEED**: The real-name verification is successful.
-    // 
-    // - **FAILED**: The real-name verification fails.
-    // 
-    // - **AUDITING**: The real-name verification is in progress.
-    // 
-    // > The real-name verification status of a domain name is a composite status of domain name review and real-name verification. The real-name verification of a domain name is successful only when both the domain name review and real-name verification are successful.
+    // > The real-name verification status is a combination of the domain name naming review status and the real-name verification status. Real-name verification is considered successful only when both the domain name naming review and the real-name verification are approved.
     shared_ptr<string> realNameStatus_ {};
-    // The name of the contact person.
+    // The name of the contact.
     shared_ptr<string> registrantName_ {};
-    // The registrant of the domain name.
+    // The domain name registrant organization.
     shared_ptr<string> registrantOrganization_ {};
     // The type of the domain name registrant. Valid values:
-    // 
-    // - **1**: an individual.
-    // 
-    // - **2**: an enterprise.
+    // - **1**: individual
+    // - **2**: organization
     shared_ptr<string> registrantType_ {};
-    // The status of the domain name registrant. Valid values:
-    // 
-    // - **PENDING**: The information about the domain name registrant is being modified.
-    // 
-    // - **NORMAL**: The information about the domain name registrant is not being modified.
+    // The modification status of the domain name registrant. Valid values:
+    // - **PENDING**: The information of the domain name registrant is being modified.
+    // - **NORMAL**: normal
     shared_ptr<string> registrantUpdatingStatus_ {};
-    // The registration date of the domain name.
+    // The registrar.
+    shared_ptr<string> registrar_ {};
+    // The registration time of the domain name. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss in the default time zone of the service runtime. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
     shared_ptr<string> registrationDate_ {};
-    // The registration timestamp of the domain name.
+    // The timestamp of the registration time.
     shared_ptr<int64_t> registrationDateLong_ {};
-    // The remarks of the domain name.
+    // The remark of the domain name.
     shared_ptr<string> remark_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The ID of the resource group.
+    // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<QueryDomainByInstanceIdResponseBody::Tag> tag_ {};
-    // The status of the domain name transfer. Valid values:
-    // 
-    // - **NORMAL**: The domain name is not being transferred out of Alibaba Cloud.
-    // 
-    // - **PENDING**: The domain name is being transferred out of Alibaba Cloud.
+    // The transfer-out status of the domain name. Valid values:
+    // - **NORMAL**: normal
+    // - **PENDING**: being transferred out of Alibaba Cloud
     shared_ptr<string> transferOutStatus_ {};
-    // The status of the domain name transfer lock. Valid values:
-    // 
-    // - **NONE_SETTING**: The domain name transfer lock is not enabled.
-    // 
-    // - **OPEN**: The domain name transfer lock is enabled.
-    // 
-    // - **CLOSE**: The domain name transfer lock is disabled.
+    // The status of the lock to transfer a domain name to another Alibaba Cloud account. Valid values:
+    // - **NONE_SETTING**: Settings not configured
+    // - **OPEN**: enabled
+    // - **CLOSE**: shutdown
     shared_ptr<string> transferProhibitionLock_ {};
-    // The status of the security lock for the domain name. Valid values:
-    // 
-    // - **NONE_SETTING**: The security lock is not enabled.
-    // 
-    // - **OPEN**: The security lock is enabled.
-    // 
-    // - **CLOSE**: The security lock is disabled.
+    // The update prohibition lock status of the domain name. Valid values:
+    // - **NONE_SETTING**: not set
+    // - **OPEN**: enabled
+    // - **CLOSE**: disabled
     shared_ptr<string> updateProhibitionLock_ {};
-    // The user ID (UID) of the Alibaba Cloud account.
+    // The ID of the Alibaba Cloud user (Alibaba Cloud account UID).
     shared_ptr<string> userId_ {};
-    // The contact person in Chinese.
+    // The Chinese name of the contact.
     // 
     // > This parameter is applicable only to the China site.
     shared_ptr<string> zhRegistrantName_ {};
-    // The registrant of the domain name in Chinese.
+    // The Chinese name of the domain name registrant.
     // 
     // > This parameter is applicable only to the China site.
     shared_ptr<string> zhRegistrantOrganization_ {};

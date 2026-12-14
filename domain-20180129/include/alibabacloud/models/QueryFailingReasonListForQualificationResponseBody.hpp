@@ -70,9 +70,9 @@ namespace Models
 
 
     protected:
-      // Review date.
+      // The verification date. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> date_ {};
-      // Reason for domain name qualification verification failure.
+      // The reason for the domain name qualification verification failure.
       shared_ptr<string> failReason_ {};
     };
 
@@ -95,9 +95,9 @@ namespace Models
 
 
   protected:
-    // List of domain name qualification verification failures.
+    // The list of domain name qualification verification failures.
     shared_ptr<vector<QueryFailingReasonListForQualificationResponseBody::Data>> data_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

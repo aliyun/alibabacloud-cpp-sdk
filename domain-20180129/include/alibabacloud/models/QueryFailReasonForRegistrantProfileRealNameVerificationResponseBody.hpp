@@ -70,11 +70,11 @@ namespace Models
 
 
     protected:
-      // The Review Date.
+      // The date of the verification. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> date_ {};
-      // The reason why identity verification failed the Review.
+      // The reason for the real-name verification failure.
       // 
-      // For Solutions after identity verification fails the Review, see [Reasons for identity verification failure and Solutions](https://help.aliyun.com/document_detail/35885.html).
+      // For more information about how to handle a real-name verification failure, see [Reasons for real-name verification failures and solutions](https://help.aliyun.com/document_detail/35885.html).
       shared_ptr<string> failReason_ {};
     };
 
@@ -97,9 +97,9 @@ namespace Models
 
 
   protected:
-    // The List of reasons why identity verification failed the Review.
+    // The list of reasons for the real-name verification failure.
     shared_ptr<vector<QueryFailReasonForRegistrantProfileRealNameVerificationResponseBody::Data>> data_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

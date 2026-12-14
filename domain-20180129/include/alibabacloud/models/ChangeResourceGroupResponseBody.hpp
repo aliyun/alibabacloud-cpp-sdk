@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The unique ID of this request.
+    // The unique ID of the request.
     shared_ptr<string> requestId_ {};
-    // Operation result. Valid values:
-    // - **true**: The operation succeeded.
-    // - **false**: The operation failed.
+    // The result of the operation. Valid values:
+    // - **true**: The operation is successful.
+    // - **false**: The operation fails.
     shared_ptr<string> result_ {};
   };
 

@@ -48,13 +48,13 @@ namespace Models
 
 
   protected:
-    // Review record ID.
+    // The ID of the audit record.
     // 
     // This parameter is required.
     shared_ptr<int64_t> auditRecordId_ {};
-    // Language for error messages in API responses. Valid values:  
-    // - **zh**: Chinese.  
-    // - **en**: English.  
+    // The language of the error message returned by the API operation. Valid values:
+    // - **zh**: Chinese.
+    // - **en**: English.
     // 
     // Default value: **en**.
     shared_ptr<string> lang_ {};

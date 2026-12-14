@@ -109,7 +109,7 @@ namespace Models
     shared_ptr<string> expirationDate_ {};
     // Time when the transfer-out request was received from the domain name registry.
     shared_ptr<string> pendingRequestDate_ {};
-    // Unique request access token.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // Encoding of the transfer-out failure reason.
     shared_ptr<string> resultCode_ {};

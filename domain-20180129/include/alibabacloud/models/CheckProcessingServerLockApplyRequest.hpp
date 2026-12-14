@@ -70,16 +70,16 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> domainName_ {};
-    // Registration period in years. Unit: **year(s)**. Valid range: **1 to 10** years.
+    // The subscription period. Unit: **year**. Valid values: **1** to **10**.
     shared_ptr<int32_t> feePeriod_ {};
-    // Language of error messages returned by the API. Valid values:
+    // The language of the error message returned by the API operation. Valid values:
     // 
     // - zh: Chinese
     // - en: English
     // 
     // Default value: en.
     shared_ptr<string> lang_ {};
-    // User IP address. You can set it to **127.0.0.1**.
+    // The IP address of the user. You can set this parameter to **127.0.0.1**.
     shared_ptr<string> userClientIp_ {};
   };
 

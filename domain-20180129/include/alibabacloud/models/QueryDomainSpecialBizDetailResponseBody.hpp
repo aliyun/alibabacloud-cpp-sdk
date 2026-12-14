@@ -211,9 +211,9 @@ namespace Models
 
 
       protected:
-        // The cost type.
+        // The charge type.
         shared_ptr<string> actionType_ {};
-        // The amount of the order.
+        // The order amount.
         shared_ptr<double> orderAmount_ {};
         // The currency.
         shared_ptr<string> orderCurrency_ {};
@@ -221,13 +221,13 @@ namespace Models
         shared_ptr<string> orderId_ {};
         // The order status.
         shared_ptr<string> orderStatus_ {};
-        // The time when the order was placed.
+        // The time when the order was placed. The time is displayed in ISO 8601 format in UTC, such as 2023-09-19T14:28Z.
         shared_ptr<string> orderTime_ {};
-        // The validity period.
+        // The validity period in years.
         shared_ptr<int32_t> orderYear_ {};
         // The instance ID.
         shared_ptr<string> saleId_ {};
-        // The suborder ID.
+        // The sub-order ID.
         shared_ptr<string> subOrderId_ {};
       };
 
@@ -315,7 +315,7 @@ namespace Models
 
 
       protected:
-        // The ID of the associated workflow.
+        // The associated process ID.
         shared_ptr<int64_t> bizId_ {};
         // The certificate number.
         shared_ptr<string> credentialNo_ {};
@@ -580,7 +580,7 @@ namespace Models
 
 
       protected:
-        // The business ID.
+        // The service ID.
         shared_ptr<int64_t> bizId_ {};
         // The city.
         shared_ptr<string> CCity_ {};
@@ -608,25 +608,27 @@ namespace Models
         shared_ptr<string> email_ {};
         // The extended information.
         shared_ptr<string> extend_ {};
-        // The fax country code.
+        // The country code of the fax number.
         shared_ptr<string> faxArea_ {};
         // The fax extension number.
         shared_ptr<string> faxExt_ {};
-        // The fax number with an area code or mobile number.
+        // The area code and fax or mobile phone number.
         shared_ptr<string> faxMain_ {};
-        // The mobile number.
+        // The mobile phone number.
         shared_ptr<string> mobile_ {};
-        // The zip code.
+        // The postal code.
         shared_ptr<string> postalcode_ {};
-        // The contact type. Valid values: 1: individual. 2: enterprise.
+        // The registrant type. Valid values:
+        // - 1: Individual.
+        // - 2: Enterprise.
         shared_ptr<int32_t> regType_ {};
         // The registrant ID.
         shared_ptr<string> registrantId_ {};
-        // The calling code of the country or region where the domain name contact is located.
+        // The country code of the phone number.
         shared_ptr<string> telArea_ {};
-        // The telephone extension number.
+        // The phone extension number.
         shared_ptr<string> telExt_ {};
-        // The landline number with an area code or mobile number.
+        // The area code and landline or mobile phone number.
         shared_ptr<string> telMain_ {};
         // The VSP contact ID.
         shared_ptr<string> vspContactId_ {};
@@ -784,17 +786,17 @@ namespace Models
 
 
     protected:
-      // The review information.
+      // The review message.
       shared_ptr<string> auditMsg_ {};
       // The business name.
       shared_ptr<string> bizName_ {};
-      // The business ID.
+      // The business number.
       shared_ptr<string> bizNo_ {};
       // The business status.
       shared_ptr<string> bizStatus_ {};
       // The business type.
       shared_ptr<string> bizType_ {};
-      // The time when the business was created.
+      // The creation time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
       // The domain name.
       shared_ptr<string> domainName_ {};
@@ -802,25 +804,25 @@ namespace Models
       shared_ptr<Module::DomainSpecialBizContact> domainSpecialBizContact_ {};
       // The certificate information.
       shared_ptr<vector<Module::DomainSpecialBizCredentials>> domainSpecialBizCredentials_ {};
-      // The information about the order.
+      // The order information.
       shared_ptr<Module::DomainSpecialOrderResult> domainSpecialOrderResult_ {};
-      // The time when the business was created.
+      // The creation time.
       shared_ptr<string> gmtCreate_ {};
-      // The time when the business was modified.
+      // The update time.
       shared_ptr<string> gmtModified_ {};
       // The primary key.
       shared_ptr<int64_t> id_ {};
       // The order ID.
       shared_ptr<string> orderId_ {};
-      // The service ID.
+      // The product ID.
       shared_ptr<string> productId_ {};
       // The instance ID.
       shared_ptr<string> saleId_ {};
-      // The business status.
+      // The business status displayed on the frontend.
       shared_ptr<int32_t> status_ {};
-      // The description of business status.
+      // The description of the business status displayed on the frontend.
       shared_ptr<string> statusDesc_ {};
-      // The time when the business was updated.
+      // The update time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> updateTime_ {};
       // The user ID.
       shared_ptr<string> userId_ {};
@@ -921,30 +923,29 @@ namespace Models
   protected:
     // Indicates whether retries are allowed.
     shared_ptr<bool> allowRetry_ {};
-    // The name of the application for which the error code is returned.
+    // The name of the application that generated the error code.
     shared_ptr<string> appName_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
     // The dynamic error message.
     shared_ptr<string> dynamicMessage_ {};
-    // The array of error parameters that are returned.
+    // The array of returned error parameters.
     shared_ptr<vector<Darabonba::Json>> errorArgs_ {};
     // The error code.
     shared_ptr<string> errorCode_ {};
     // The error message.
     shared_ptr<string> errorMsg_ {};
-    // The HTTP status code that is directly returned.
+    // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The returned data.
+    // The response object.
     shared_ptr<QueryDomainSpecialBizDetailResponseBody::Module> module_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful. Valid values:
-    // 
-    // *   **true**
-    // *   **false**
+    // Indicates whether the call was successful. Valid values:
+    // - **true**: The call was successful.
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
-    // Indicates whether to perform synchronous processing.
+    // Indicates whether the request is processed synchronously.
     shared_ptr<bool> synchro_ {};
   };
 

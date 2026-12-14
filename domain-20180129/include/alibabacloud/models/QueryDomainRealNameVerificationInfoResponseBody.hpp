@@ -126,7 +126,7 @@ namespace Models
     shared_ptr<string> identityCredentialUrl_ {};
     // Instance ID.
     shared_ptr<string> instanceId_ {};
-    // Unique request access token.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // Updated At.
     shared_ptr<string> submissionDate_ {};

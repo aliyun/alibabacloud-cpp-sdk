@@ -129,7 +129,7 @@ namespace Models
 
   protected:
     shared_ptr<TransferInCheckMailTokenResponseBody::FailList> failList_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     shared_ptr<TransferInCheckMailTokenResponseBody::SuccessList> successList_ {};
   };

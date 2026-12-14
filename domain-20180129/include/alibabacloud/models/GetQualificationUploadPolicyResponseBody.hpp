@@ -103,21 +103,21 @@ namespace Models
 
 
   protected:
-    // Access ID.
+    // The access ID.
     shared_ptr<string> accessid_ {};
-    // File path.
+    // The file directory.
     shared_ptr<string> dir_ {};
-    // Expiration time.
+    // The expiration time.
     shared_ptr<string> expire_ {};
-    // OSS Endpoint.
+    // The OSS endpoint.
     shared_ptr<string> host_ {};
-    // Encryption policy.
+    // The encryption policy.
     shared_ptr<string> policy_ {};
-    // File prefix.
+    // The file prefix.
     shared_ptr<string> prefix_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Signature data.
+    // The signature data.
     shared_ptr<string> signature_ {};
   };
 

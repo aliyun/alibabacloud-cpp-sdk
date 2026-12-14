@@ -75,23 +75,23 @@ namespace Models
 
 
   protected:
-    // Domain name.
+    // The domain name.
     // 
     // This parameter is required.
     shared_ptr<string> domainName_ {};
-    // Operation command. Valid values:  
-    // - **create**: Purchase.  
-    // - **renew**: Renewal.  
-    // - **transfer**: Transfer-in.  
-    // - **restore**: Redeem.
+    // The operation command. Valid values:
+    // - **create**: Registration.
+    // - **renew**: Renewal.
+    // - **transfer**: Transfer-in.
+    // - **restore**: Redemption.
     shared_ptr<string> feeCommand_ {};
-    // Currency type. Valid value: **USD** (US Dollar).
+    // The currency type. Valid value: **USD** (US dollar).
     shared_ptr<string> feeCurrency_ {};
-    // Registration period in years. Unit: **year**. Valid range: **1** to **10** years.
+    // The purchase period in **years**. Valid values: **1** to **10**.
     shared_ptr<int32_t> feePeriod_ {};
-    // Language of error messages returned by the API. Valid values:  
-    // - **zh**: Chinese.  
-    // - **en**: English.  
+    // The language of the error message returned by the operation. Valid values:
+    // - **zh**: Chinese.
+    // - **en**: English.
     // 
     // Default value: **en**.
     shared_ptr<string> lang_ {};

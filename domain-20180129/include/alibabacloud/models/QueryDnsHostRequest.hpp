@@ -57,19 +57,17 @@ namespace Models
 
 
   protected:
-    // The ID of the domain name instance. Call the QueryDomainList API to obtain this ID.
+    // The instance ID of the domain name. You can obtain the ID by calling the QueryDomainList operation.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The language for returned error messages. Valid values:
-    // 
+    // The language of the error message returned by the API operation. Valid values:
     // - **zh**: Chinese.
-    // 
     // - **en**: English.
     // 
     // Default value: **en**.
     shared_ptr<string> lang_ {};
-    // The user\\"s IP address.
+    // The IP address of the user.
     shared_ptr<string> userClientIp_ {};
   };
 

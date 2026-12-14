@@ -80,9 +80,9 @@ namespace Models
 
 
     protected:
-      // Current expiration date of the domain name, represented as the number of milliseconds from 00:00 UTC on January 1, 1970, to the domain’s current expiration date.
+      // The current expiration date of the domain name. The value is calculated as the number of milliseconds between 00:00:00 UTC on January 1, 1970 and the current expiration date of the domain name.
       shared_ptr<int64_t> currentExpirationDate_ {};
-      // Domain name. If multiple domain names are involved, pass a domain name list. You can obtain the domain name list by using the [QueryDomainList](https://help.aliyun.com/document_detail/67712.html) API.
+      // The domain name. If multiple domain names are involved, pass a list of domain names. You can obtain the domain name list by calling the [QueryDomainList](https://help.aliyun.com/document_detail/67712.html) operation.
       shared_ptr<string> domainName_ {};
     };
 
@@ -141,31 +141,31 @@ namespace Models
 
 
   protected:
-    // Coupon number.
+    // The voucher number.
     shared_ptr<string> couponNo_ {};
-    // Language of error messages returned by the API. Valid values:  
-    // - **zh**: Chinese;  
-    // - **en**: English.  
+    // The language of the error message returned by the API operation. Valid values:
+    // - **zh**: Chinese.
+    // - **en**: English.
     // 
     // Default value: **en**.
     shared_ptr<string> lang_ {};
-    // List of job details.
+    // The list of task details.
     // 
     // This parameter is required.
     shared_ptr<vector<SaveBatchTaskForCreatingOrderRedeemRequest::OrderRedeemParam>> orderRedeemParam_ {};
-    // Coupon number.
+    // The coupon number.
     shared_ptr<string> promotionNo_ {};
-    // Is coupon used? Valid values:  
+    // Specifies whether to use a voucher. Valid values:
     // 
-    // - **false**: No.  
+    // - **false**: No.
     // - **true**: Yes.
     shared_ptr<bool> useCoupon_ {};
-    // Is coupon used? Valid values:  
+    // Specifies whether to use a coupon. Valid values:
     // 
-    // - **false**: No.  
+    // - **false**: No.
     // - **true**: Yes.
     shared_ptr<bool> usePromotion_ {};
-    // User IP address. You can set it to **127.0.0.1**.
+    // The IP address of the user. You can set this parameter to **127.0.0.1**.
     shared_ptr<string> userClientIp_ {};
   };
 

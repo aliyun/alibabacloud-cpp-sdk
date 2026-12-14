@@ -75,21 +75,21 @@ namespace Models
 
 
   protected:
-    // The domain name to submit for real-name verification.
+    // The domain name for which you want to submit a real-name verification task.
     // 
     // This parameter is required.
     shared_ptr<string> domainName_ {};
-    // The ID of the domain name instance.
+    // The instance ID of the domain name.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The language of the error message to return. Valid values: `zh` (Chinese) and `en` (English). Default value: `en`.
+    // The language of the error messages returned by the API. Valid values: zh: Chinese. en: English. Default value: en.
     shared_ptr<string> lang_ {};
-    // The ID of the registrant profile to use for real-name verification.
+    // The ID of the domain name registrant profile used for real-name verification.
     // 
     // This parameter is required.
     shared_ptr<int64_t> registrantProfileId_ {};
-    // The IP address of the client that makes the request.
+    // The IP address of the user client.
     shared_ptr<string> userClientIp_ {};
   };
 

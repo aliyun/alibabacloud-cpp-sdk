@@ -178,7 +178,7 @@ namespace Models
 
   protected:
     shared_ptr<QueryDomainGroupListResponseBody::Data> data_ {};
-    // The unique request ID.
+    // The unique ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

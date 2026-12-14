@@ -48,12 +48,12 @@ namespace Models
 
 
   protected:
-    // Indicates whether the domain name has a registry lock service request with the **Processing** status at the domain name registry. Valid values:
+    // Indicates whether a registry lock application for the domain name is in the **processing** state. Valid values:
     // 
-    // - true: exists
-    // - false: does not exist
+    // - true: Yes.
+    // - false: No.
     shared_ptr<bool> exists_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 
