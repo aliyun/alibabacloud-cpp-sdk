@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // Consumer ID of the authentication token.
+    // The ID of the authentication token consumer.
     // 
     // This parameter is required.
     shared_ptr<string> consumerId_ {};
-    // Credential provider identifier.
+    // The identifier of the credential provider.
     // 
     // This parameter is required.
     shared_ptr<string> credentialProviderIdentifier_ {};

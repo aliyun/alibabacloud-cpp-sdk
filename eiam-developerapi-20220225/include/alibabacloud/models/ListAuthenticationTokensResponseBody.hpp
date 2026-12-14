@@ -166,39 +166,37 @@ namespace Models
 
 
     protected:
-      // Authentication token ID.
+      // The ID of the authentication token.
       shared_ptr<string> authenticationTokenId_ {};
-      // Authentication token type. Valid values:
+      // The type of the authentication token. Valid values:
       // 
       // - jwt: JWT authentication token
-      // 
-      // - oauth_access_token: OAuth Access Token authentication token
+      // - oauth_access_token: OAuth access token
       shared_ptr<string> authenticationTokenType_ {};
-      // ID of the authentication token consumer.
+      // The ID of the authentication token consumer.
       shared_ptr<string> consumerId_ {};
-      // Type of the authentication token consumer. Valid values:
+      // The type of the authentication token consumer. Valid values:
       // 
       // - application: Application
-      // 
       // - custom: Custom type
       shared_ptr<string> consumerType_ {};
-      // Creation time of the authentication token, as a UNIX timestamp in milliseconds.
+      // The time when the authentication token was created. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // ID of the authentication token creator.
+      // The ID of the authentication token creator.
       shared_ptr<string> creatorId_ {};
-      // Type of the authentication token creator. Valid values:
+      // The type of the authentication token creator. Valid values:
       // 
       // - application: Application
       shared_ptr<string> creatorType_ {};
-      // Credential provider ID.
+      // The ID of the credential provider.
       shared_ptr<string> credentialProviderId_ {};
-      // Expiration time of the authentication token, as a UNIX timestamp in milliseconds.
+      // The expiration time of the authentication token. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> expirationTime_ {};
-      // Instance ID.
+      // The instance ID.
       shared_ptr<string> instanceId_ {};
       // Indicates whether the authentication token is revoked.
       shared_ptr<bool> revoked_ {};
-      // Last update time of the authentication token, as a UNIX timestamp in milliseconds.
+      // The time when the authentication token was updated. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> updateTime_ {};
     };
 
@@ -235,13 +233,13 @@ namespace Models
 
 
   protected:
-    // List of resource entities.
+    // The resource entity list.
     shared_ptr<vector<ListAuthenticationTokensResponseBody::Entities>> entities_ {};
-    // Maximum number of records returned in this query.
+    // The maximum number of records returned for the current query.
     shared_ptr<int64_t> maxResults_ {};
-    // Token returned by this call. Use it for the next paged query to get the next page.
+    // The pagination token returned by the current call for the next page query. This token specifies the starting position index for the next page.
     shared_ptr<string> nextToken_ {};
-    // Total number of resource entities that match the query criteria.
+    // The total number of resource entity records that meet the conditional query criteria.
     shared_ptr<int64_t> totalCount_ {};
   };
 

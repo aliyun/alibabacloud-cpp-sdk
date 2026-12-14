@@ -123,11 +123,11 @@ namespace Models
 
 
     protected:
-      // The ID of the organizational unit.
+      // The organization ID.
       shared_ptr<string> organizationalUnitId_ {};
-      // The name of the organizational unit.
+      // The organization name.
       shared_ptr<string> organizationalUnitName_ {};
-      // Indicates whether the organizational unit is the primary organizational unit.
+      // Indicates whether the organization is the primary organization.
       shared_ptr<bool> primary_ {};
     };
 
@@ -224,9 +224,10 @@ namespace Models
 
 
     protected:
-      // The name of the extended field.
+      // The identifier of the extended field.
       shared_ptr<string> fieldName_ {};
-      // The value of the extended field. Field values are returned as strings regardless of the data types of the fields. For example, true or false is returned for a Boolean field.
+      // The field value.
+      // Field values of any data type are returned as strings. For example, a Boolean value is returned as "true" or "false".
       shared_ptr<string> fieldValue_ {};
     };
 
@@ -411,65 +412,63 @@ namespace Models
 
 
   protected:
-    // The time when the account expires. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+    // The expiration time of the account. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> accountExpireTime_ {};
-    // The time when the account was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+    // The creation time of the account. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> createTime_ {};
-    // The extended fields of the account.
+    // The list of extended fields of the account.
     shared_ptr<vector<GetUserResponseBody::CustomFields>> customFields_ {};
     // The description of the account.
     shared_ptr<string> description_ {};
     // The display name of the account.
     shared_ptr<string> displayName_ {};
-    // The email address of the user.
+    // The email address.
     shared_ptr<string> email_ {};
-    // Indicates whether the email address has been verified. A value of true indicates that the email address has been verified by the user or has been set to the verified status by the administrator. A value of false indicates that the email address has not been verified.
+    // Indicates whether the email address is verified. A value of true indicates that the email address has been verified by the user or set as verified by the administrator. A value of false indicates that the email address is not verified.
     shared_ptr<bool> emailVerified_ {};
-    // The groups to which the account belongs.
+    // The list of groups to which the account belongs.
     shared_ptr<vector<GetUserResponseBody::Groups>> groups_ {};
     // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // The time when the account lock expires. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+    // The expiration time of the account lock. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> lockExpireTime_ {};
-    // The organizational units to which the account belongs.
+    // The list of organizations to which the account belongs.
     shared_ptr<vector<GetUserResponseBody::OrganizationalUnits>> organizationalUnits_ {};
     // Indicates whether the password is set.
     shared_ptr<bool> passwordSet_ {};
-    // The mobile number of the user who owns the account.
+    // The phone number of the account.
     shared_ptr<string> phoneNumber_ {};
-    // Indicates whether the mobile number has been verified. A value of true indicates that the mobile number has been verified by the user or has been set to the verified status by the administrator. A value of false indicates that the mobile number has not been verified.
+    // Indicates whether the phone number is verified. A value of true indicates that the phone number has been verified by the user or set as verified by the administrator. A value of false indicates that the phone number is not verified.
     shared_ptr<bool> phoneNumberVerified_ {};
-    // The country code of the mobile number. For example, the country code of China is 86 without 00 or +.
+    // The phone region code. For example, the region code for the Chinese mainland is 86, without 00 or +.
     shared_ptr<string> phoneRegion_ {};
-    // The ID of the primary organizational unit of the account.
+    // The ID of the primary organization to which the account belongs.
     shared_ptr<string> primaryOrganizationalUnitId_ {};
-    // The time when the account was registered. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+    // The registration time of the account. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> registerTime_ {};
-    // The status of the account. Valid values: enabled disabled
+    // The status of the account. Valid values:
+    // - enabled: Enabled.
+    // - disabled: Disabled.
     shared_ptr<string> status_ {};
-    // The time when the account was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+    // The last update time of the account. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> updateTime_ {};
-    // The external ID of the account. The external ID can be used to map external data to the data of the account in EIAM of Identity as a Service (IDaaS). By default, the external ID is the account ID.
+    // The external ID of the account. It is used to map external data to the IDaaS account. The default value is the IDaaS account ID.
     // 
-    // Note: For accounts with the same source type and source ID, each account has a unique external ID.
+    // Note: The external ID is unique within the same source type and source ID.
     shared_ptr<string> userExternalId_ {};
     // The account ID.
     shared_ptr<string> userId_ {};
     // The source ID of the account.
     // 
-    // If the account was created in IDaaS, its source ID is the ID of the IDaaS instance. If the account was imported, its source ID is the enterprise ID in the source. For example, if the account was imported from DingTalk, its source ID is the corpId value of the enterprise in DingTalk.
+    // For self-managed accounts, the default value is the instance ID. For other types, the value corresponds to the enterprise ID of the respective source. For example, for accounts imported from DingTalk, the value is the corpId of the DingTalk enterprise.
     shared_ptr<string> userSourceId_ {};
     // The source type of the account. Valid values:
-    // 
-    // - build_in: The account was created in IDaaS.
-    // 
-    // - ding_talk: The account was imported from DingTalk.
-    // 
-    // - ad: The account was imported from Microsoft Active Directory (AD).
-    // 
-    // - ldap: The account was imported from a Lightweight Directory Access Protocol (LDAP) service.
+    // - build_in: self-managed.
+    // - ding_talk: imported from DingTalk.
+    // - ad: imported from AD.
+    // - ldap: imported from LDAP.
     shared_ptr<string> userSourceType_ {};
-    // The username of the account.
+    // The username.
     shared_ptr<string> username_ {};
   };
 

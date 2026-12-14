@@ -168,11 +168,11 @@ namespace Models
 
 
     protected:
-      // The access_token field in the OAuth protocol token endpoint response.
+      // The access_token field in the token endpoint response of the OAuth protocol.
       shared_ptr<string> accessTokenValue_ {};
-      // The scope field in the OAuth protocol token endpoint response.
+      // The scope field in the token endpoint response of the OAuth protocol.
       shared_ptr<string> scope_ {};
-      // The token_type field in the OAuth protocol token endpoint response.
+      // The token_type field in the token endpoint response of the OAuth protocol.
       shared_ptr<string> tokenType_ {};
     };
 
@@ -287,13 +287,13 @@ namespace Models
     shared_ptr<string> authenticationTokenId_ {};
     // The authentication token type.
     // 
-    // > The value is fixed as `oauth_access_token`, indicating an OAuth Access Token type authentication token.
+    // > The value is fixed as `oauth_access_token`, which indicates an OAuth access token.
     shared_ptr<string> authenticationTokenType_ {};
     // The consumer ID of the authentication token.
     shared_ptr<string> consumerId_ {};
     // The consumer type of the authentication token.
     shared_ptr<string> consumerType_ {};
-    // The creation time of the authentication token. This value is a UNIX timestamp in milliseconds.
+    // The time when the authentication token was created. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> createTime_ {};
     // The creator ID of the authentication token.
     shared_ptr<string> creatorId_ {};
@@ -301,17 +301,17 @@ namespace Models
     shared_ptr<string> creatorType_ {};
     // The credential provider ID.
     shared_ptr<string> credentialProviderId_ {};
-    // The expiration time of the authentication token. This value is a UNIX timestamp in milliseconds.
+    // The expiration time of the authentication token. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> expirationTime_ {};
     // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // The content of the OAuth Access Token type authentication token.
+    // The content of the OAuth access token.
     shared_ptr<FetchOAuthAuthenticationTokenResponseBody::OauthAccessTokenContent> oauthAccessTokenContent_ {};
-    // The authorization session of the OAuth user_federation flow. Returned during first-time authorization or when user interaction is required.
+    // The authorization session of the OAuth user_federation flow. This parameter is returned during the initial authorization or when user interaction is required.
     shared_ptr<FetchOAuthAuthenticationTokenResponseBody::OauthAuthorizationSession> oauthAuthorizationSession_ {};
     // Indicates whether the authentication token is revoked.
     shared_ptr<bool> revoked_ {};
-    // The update time of the authentication token. This value is a UNIX timestamp in milliseconds.
+    // The time when the authentication token was updated. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> updateTime_ {};
   };
 

@@ -121,33 +121,29 @@ namespace Models
 
 
   protected:
-    // The time when the organizational unit was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+    // The creation time. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> createTime_ {};
-    // The description of the organizational unit.
+    // The description.
     shared_ptr<string> description_ {};
     // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // The external ID of the organizational unit.
+    // The external ID.
     shared_ptr<string> organizationalUnitExternalId_ {};
-    // The ID of the organizational unit.
+    // The organizational unit ID.
     shared_ptr<string> organizationalUnitId_ {};
-    // The name of the organizational unit.
+    // The organizational unit name.
     shared_ptr<string> organizationalUnitName_ {};
-    // The source ID of the organizational unit.
+    // The source ID.
     shared_ptr<string> organizationalUnitSourceId_ {};
-    // The source type of the organizational unit. Valid values:
-    // 
-    // - build_in: The organizational unit was created in Identity as a Service (IDaaS).
-    // 
-    // - ding_talk: The organizational unit was imported from DingTalk.
-    // 
-    // - ad: The organizational unit was imported from Microsoft Active Directory (AD).
-    // 
-    // - ldap: The organizational unit was imported from a Lightweight Directory Access Protocol (LDAP) service.
+    // The source type. Valid values:
+    // - build_in: Self-managed.
+    // - ding_talk: Imported from DingTalk.
+    // - ad: Imported from AD.
+    // - ldap: Imported from LDAP.
     shared_ptr<string> organizationalUnitSourceType_ {};
-    // The ID of the parent organizational unit.
+    // The parent organizational unit ID.
     shared_ptr<string> parentId_ {};
-    // The time when the organizational unit was last updated. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+    // The last update time. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> updateTime_ {};
   };
 

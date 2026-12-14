@@ -91,9 +91,9 @@ namespace Models
 
 
     protected:
-      // Derived short token for the JWT.
+      // The derived short token of the JWT.
       shared_ptr<string> derivedShortToken_ {};
-      // JWT content.
+      // The JWT content.
       shared_ptr<string> jwtValue_ {};
     };
 
@@ -195,39 +195,37 @@ namespace Models
 
 
   protected:
-    // Authentication token ID.
+    // The authentication token ID.
     shared_ptr<string> authenticationTokenId_ {};
-    // Type of the authentication token.
-    // 
-    // > The value is always `jwt`, indicating a JWT authentication token.
+    // The authentication token type.
+    // > Fixed value: `jwt`, which indicates a JWT authentication token.
     shared_ptr<string> authenticationTokenType_ {};
-    // ID of the authentication token consumer.
+    // The consumer ID of the authentication token.
     shared_ptr<string> consumerId_ {};
-    // Type of the authentication token consumer. Valid values:
+    // The consumer type of the authentication token. Valid values:
     // 
-    // - application
-    // 
-    // - custom
+    // - application: application
+    // - custom: custom type
     shared_ptr<string> consumerType_ {};
-    // Creation time of the authentication token, as a UNIX timestamp in milliseconds.
+    // The creation time of the authentication token. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> createTime_ {};
-    // ID of the authentication token creator.
+    // The creator ID of the authentication token.
     shared_ptr<string> creatorId_ {};
-    // Type of the authentication token creator. Valid values:
+    // The creator type of the authentication token. Valid values:
     // 
-    // - application
+    // - application: application
     shared_ptr<string> creatorType_ {};
-    // Credential provider ID.
+    // The credential provider ID.
     shared_ptr<string> credentialProviderId_ {};
-    // Expiration time of the authentication token, as a UNIX timestamp in milliseconds.
+    // The expiration time of the authentication token. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> expirationTime_ {};
-    // Instance ID.
+    // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // Content of the JWT authentication token.
+    // The content of the JWT authentication token.
     shared_ptr<ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody::JwtContent> jwtContent_ {};
     // Indicates whether the authentication token is revoked.
     shared_ptr<bool> revoked_ {};
-    // Last update time of the authentication token, as a UNIX timestamp in milliseconds.
+    // The update time of the authentication token. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> updateTime_ {};
   };
 

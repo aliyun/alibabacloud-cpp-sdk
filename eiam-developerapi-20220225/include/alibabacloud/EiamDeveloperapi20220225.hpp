@@ -21,7 +21,7 @@ namespace EiamDeveloperapi20220225
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Adds an EIAM account to one or more EIAM organizations. These organizations serve as subordinate organizations for the account. If the account is already a member of a specified organization, no update is performed.
+       * @summary Adds an EIAM account to multiple EIAM organizations as subordinate organizations. If the account already belongs to the specified organizations, no update is performed.
        *
        * @param request AddUserToOrganizationalUnitsRequest
        * @param headers AddUserToOrganizationalUnitsHeaders
@@ -31,7 +31,7 @@ namespace EiamDeveloperapi20220225
       Models::AddUserToOrganizationalUnitsResponse addUserToOrganizationalUnitsWithOptions(const string &instanceId, const string &applicationId, const string &userId, const Models::AddUserToOrganizationalUnitsRequest &request, const Models::AddUserToOrganizationalUnitsHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds an EIAM account to one or more EIAM organizations. These organizations serve as subordinate organizations for the account. If the account is already a member of a specified organization, no update is performed.
+       * @summary Adds an EIAM account to multiple EIAM organizations as subordinate organizations. If the account already belongs to the specified organizations, no update is performed.
        *
        * @param request AddUserToOrganizationalUnitsRequest
        * @return AddUserToOrganizationalUnitsResponse
@@ -39,7 +39,7 @@ namespace EiamDeveloperapi20220225
       Models::AddUserToOrganizationalUnitsResponse addUserToOrganizationalUnits(const string &instanceId, const string &applicationId, const string &userId, const Models::AddUserToOrganizationalUnitsRequest &request);
 
       /**
-       * @summary Adds multiple Employee Identity and Access Management (EIAM) accounts to an EIAM group. If the accounts are already added to the specified group, no update is performed.
+       * @summary Adds multiple EIAM accounts to an EIAM group. If an account already belongs to the group, no update is performed.
        *
        * @param request AddUsersToGroupRequest
        * @param headers AddUsersToGroupHeaders
@@ -49,7 +49,7 @@ namespace EiamDeveloperapi20220225
       Models::AddUsersToGroupResponse addUsersToGroupWithOptions(const string &instanceId, const string &applicationId, const string &groupId, const Models::AddUsersToGroupRequest &request, const Models::AddUsersToGroupHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds multiple Employee Identity and Access Management (EIAM) accounts to an EIAM group. If the accounts are already added to the specified group, no update is performed.
+       * @summary Adds multiple EIAM accounts to an EIAM group. If an account already belongs to the group, no update is performed.
        *
        * @param request AddUsersToGroupRequest
        * @return AddUsersToGroupResponse
@@ -75,7 +75,7 @@ namespace EiamDeveloperapi20220225
       Models::CreateGroupResponse createGroup(const string &instanceId, const string &applicationId, const Models::CreateGroupRequest &request);
 
       /**
-       * @summary Creates an organizational unit.
+       * @summary Creates an organizational unit under a specified organization.
        *
        * @param request CreateOrganizationalUnitRequest
        * @param headers CreateOrganizationalUnitHeaders
@@ -85,7 +85,7 @@ namespace EiamDeveloperapi20220225
       Models::CreateOrganizationalUnitResponse createOrganizationalUnitWithOptions(const string &instanceId, const string &applicationId, const Models::CreateOrganizationalUnitRequest &request, const Models::CreateOrganizationalUnitHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates an organizational unit.
+       * @summary Creates an organizational unit under a specified organization.
        *
        * @param request CreateOrganizationalUnitRequest
        * @return CreateOrganizationalUnitResponse
@@ -93,7 +93,7 @@ namespace EiamDeveloperapi20220225
       Models::CreateOrganizationalUnitResponse createOrganizationalUnit(const string &instanceId, const string &applicationId, const Models::CreateOrganizationalUnitRequest &request);
 
       /**
-       * @summary Creates a new EIAM account in a specified organization.
+       * @summary Creates an EIAM account in a specified organization.
        *
        * @param request CreateUserRequest
        * @param headers CreateUserHeaders
@@ -103,7 +103,7 @@ namespace EiamDeveloperapi20220225
       Models::CreateUserResponse createUserWithOptions(const string &instanceId, const string &applicationId, const Models::CreateUserRequest &request, const Models::CreateUserHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a new EIAM account in a specified organization.
+       * @summary Creates an EIAM account in a specified organization.
        *
        * @param request CreateUserRequest
        * @return CreateUserResponse
@@ -113,8 +113,8 @@ namespace EiamDeveloperapi20220225
       /**
        * @summary Creates an account-specific credential.
        *
-       * @description This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-       * Ensure that the Access Token you pass in has the "Manage Static Credentials" permission for the IDaaS built-in PAM application (Privileged Access Management).
+       * @description This API uses an access token issued by IDaaS for authentication and authorization.
+       * Ensure that the access token has the permission to manage static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.
        * > The corresponding scope is `urn:cloud:idaas:pam|credential:manage`.
        *
        * @param request CreateUserExclusiveCredentialRequest
@@ -127,8 +127,8 @@ namespace EiamDeveloperapi20220225
       /**
        * @summary Creates an account-specific credential.
        *
-       * @description This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-       * Ensure that the Access Token you pass in has the "Manage Static Credentials" permission for the IDaaS built-in PAM application (Privileged Access Management).
+       * @description This API uses an access token issued by IDaaS for authentication and authorization.
+       * Ensure that the access token has the permission to manage static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.
        * > The corresponding scope is `urn:cloud:idaas:pam|credential:manage`.
        *
        * @param request CreateUserExclusiveCredentialRequest
@@ -137,7 +137,7 @@ namespace EiamDeveloperapi20220225
       Models::CreateUserExclusiveCredentialResponse createUserExclusiveCredential(const string &instanceId, const Models::CreateUserExclusiveCredentialRequest &request);
 
       /**
-       * @summary Deletes a group.
+       * @summary Deletes a specified group.
        *
        * @param request DeleteGroupRequest
        * @param headers DeleteGroupHeaders
@@ -147,7 +147,7 @@ namespace EiamDeveloperapi20220225
       Models::DeleteGroupResponse deleteGroupWithOptions(const string &instanceId, const string &applicationId, const string &groupId, const Models::DeleteGroupRequest &request, const Models::DeleteGroupHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a group.
+       * @summary Deletes a specified group.
        *
        * @param request DeleteGroupRequest
        * @return DeleteGroupResponse
@@ -155,7 +155,7 @@ namespace EiamDeveloperapi20220225
       Models::DeleteGroupResponse deleteGroup(const string &instanceId, const string &applicationId, const string &groupId, const Models::DeleteGroupRequest &request);
 
       /**
-       * @summary Deletes an organizational unit.
+       * @summary Deletes a specified organizational unit.
        *
        * @param request DeleteOrganizationalUnitRequest
        * @param headers DeleteOrganizationalUnitHeaders
@@ -165,7 +165,7 @@ namespace EiamDeveloperapi20220225
       Models::DeleteOrganizationalUnitResponse deleteOrganizationalUnitWithOptions(const string &instanceId, const string &applicationId, const string &organizationalUnitId, const Models::DeleteOrganizationalUnitRequest &request, const Models::DeleteOrganizationalUnitHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes an organizational unit.
+       * @summary Deletes a specified organizational unit.
        *
        * @param request DeleteOrganizationalUnitRequest
        * @return DeleteOrganizationalUnitResponse
@@ -173,7 +173,7 @@ namespace EiamDeveloperapi20220225
       Models::DeleteOrganizationalUnitResponse deleteOrganizationalUnit(const string &instanceId, const string &applicationId, const string &organizationalUnitId, const Models::DeleteOrganizationalUnitRequest &request);
 
       /**
-       * @summary Deletes an Employee Identity and Access Management (EIAM) account.
+       * @summary Deletes an EIAM account.
        *
        * @param request DeleteUserRequest
        * @param headers DeleteUserHeaders
@@ -183,7 +183,7 @@ namespace EiamDeveloperapi20220225
       Models::DeleteUserResponse deleteUserWithOptions(const string &instanceId, const string &applicationId, const string &userId, const Models::DeleteUserRequest &request, const Models::DeleteUserHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes an Employee Identity and Access Management (EIAM) account.
+       * @summary Deletes an EIAM account.
        *
        * @param request DeleteUserRequest
        * @return DeleteUserResponse
@@ -209,7 +209,7 @@ namespace EiamDeveloperapi20220225
       Models::DisableUserResponse disableUser(const string &instanceId, const string &applicationId, const string &userId, const Models::DisableUserRequest &request);
 
       /**
-       * @summary Enables an Employee Identity and Access Management (EIAM) account.
+       * @summary Enables a specified EIAM account.
        *
        * @param request EnableUserRequest
        * @param headers EnableUserHeaders
@@ -219,7 +219,7 @@ namespace EiamDeveloperapi20220225
       Models::EnableUserResponse enableUserWithOptions(const string &instanceId, const string &applicationId, const string &userId, const Models::EnableUserRequest &request, const Models::EnableUserHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Enables an Employee Identity and Access Management (EIAM) account.
+       * @summary Enables a specified EIAM account.
        *
        * @param request EnableUserRequest
        * @return EnableUserResponse
@@ -229,8 +229,8 @@ namespace EiamDeveloperapi20220225
       /**
        * @summary Retrieves a valid OAuth authentication token.
        *
-       * @description This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
-       * Ensure that the Access Token you provide has the function authorization to "obtain authentication token" for the IDaaS built-in PAM application (Privileged Access Management).
+       * @description This API performs authentication and authorization based on an access token issued by IDaaS.
+       * Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application in IDaaS and obtain authentication tokens.
        * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:obtain`.
        *
        * @param request FetchOAuthAuthenticationTokenRequest
@@ -243,8 +243,8 @@ namespace EiamDeveloperapi20220225
       /**
        * @summary Retrieves a valid OAuth authentication token.
        *
-       * @description This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
-       * Ensure that the Access Token you provide has the function authorization to "obtain authentication token" for the IDaaS built-in PAM application (Privileged Access Management).
+       * @description This API performs authentication and authorization based on an access token issued by IDaaS.
+       * Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application in IDaaS and obtain authentication tokens.
        * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:obtain`.
        *
        * @param request FetchOAuthAuthenticationTokenRequest
@@ -253,7 +253,7 @@ namespace EiamDeveloperapi20220225
       Models::FetchOAuthAuthenticationTokenResponse fetchOAuthAuthenticationToken(const string &instanceId, const Models::FetchOAuthAuthenticationTokenRequest &request);
 
       /**
-       * @summary Generates a device code.
+       * @summary Generates a device flow code.
        *
        * @param request GenerateDeviceCodeRequest
        * @param headers map
@@ -263,7 +263,7 @@ namespace EiamDeveloperapi20220225
       Models::GenerateDeviceCodeResponse generateDeviceCodeWithOptions(const string &instanceId, const string &applicationId, const Models::GenerateDeviceCodeRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Generates a device code.
+       * @summary Generates a device flow code.
        *
        * @param request GenerateDeviceCodeRequest
        * @return GenerateDeviceCodeResponse
@@ -271,10 +271,10 @@ namespace EiamDeveloperapi20220225
       Models::GenerateDeviceCodeResponse generateDeviceCode(const string &instanceId, const string &applicationId, const Models::GenerateDeviceCodeRequest &request);
 
       /**
-       * @summary Generates a JSON Web Token (JWT) authentication token.
+       * @summary Generates a JWT authentication token.
        *
-       * @description This API performs identity authentication and authorization using the Access Token issued by IDaaS.
-       * Ensure that the provided Access Token has the authorization to access the "Obtain Authentication Token" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
+       * @description This API performs authentication and authorization based on an access token issued by IDaaS.
+       * Make sure that the passed access token has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain authentication tokens.
        * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:obtain`.
        *
        * @param request GenerateJwtAuthenticationTokenRequest
@@ -285,10 +285,10 @@ namespace EiamDeveloperapi20220225
       Models::GenerateJwtAuthenticationTokenResponse generateJwtAuthenticationTokenWithOptions(const string &instanceId, const Models::GenerateJwtAuthenticationTokenRequest &request, const Models::GenerateJwtAuthenticationTokenHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Generates a JSON Web Token (JWT) authentication token.
+       * @summary Generates a JWT authentication token.
        *
-       * @description This API performs identity authentication and authorization using the Access Token issued by IDaaS.
-       * Ensure that the provided Access Token has the authorization to access the "Obtain Authentication Token" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
+       * @description This API performs authentication and authorization based on an access token issued by IDaaS.
+       * Make sure that the passed access token has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain authentication tokens.
        * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:obtain`.
        *
        * @param request GenerateJwtAuthenticationTokenRequest
@@ -297,13 +297,13 @@ namespace EiamDeveloperapi20220225
       Models::GenerateJwtAuthenticationTokenResponse generateJwtAuthenticationToken(const string &instanceId, const Models::GenerateJwtAuthenticationTokenRequest &request);
 
       /**
-       * @summary Generates an access token for an application in a specified IDaaS instance based on credential information.
+       * @summary Generates an access token for an application in a specified IDaaS EIAM instance by using credential information.
        *
-       * @description The following methods are supported: Authorization Code, Device Flow, Refresh Token, Client Credentials, and Password.
-       * ### 1. Authorization Code
-       * Scenario: This is the standard OAuth 2.0 authorization code flow, which is suitable for web applications with frontend interaction.
-       * Example call:
-       * ```
+       * @description Supported grant types: authorization code, device flow, refresh token, client credentials, and password.
+       * ### 1. Authorization code grant (Authorization Code)
+       * Applicable scenario: Standard OAuth 2.0 authorization code flow, suitable for web applications with frontend interaction.
+       * Call example:
+       *  ```
        * POST /v2/{instanceId}/{applicationId}/oauth2/token
        * Content-Type: application/x-www-form-urlencoded
        * grant_type=authorization_code
@@ -311,13 +311,13 @@ namespace EiamDeveloperapi20220225
        * &redirect_uri={redirect_uri}
        * &client_id={client_id}
        * &client_secret={client_secret}
-       * ```
-       * Parameters:
+       *  ```
+       * Parameter description:
        * ● code: The authorization code obtained from the authorization endpoint.
-       * ● redirect_uri: Must be the same as the redirect_uri that was used to obtain the authorization code.
-       * ### 1.1 Authorization Code for public clients
-       * Scenario: This scenario is suitable for applications that cannot securely store a secret, such as single-page applications (SPAs) or native applications. In this flow, a client_secret is not required, but you must use the Proof Key for Code Exchange (PKCE) mechanism. Example call:
-       * ```
+       * ● redirect_uri: Must be the same as the redirect_uri used when obtaining the code.
+       * ### 1.1 Authorization code grant for public clients
+       * Applicable scenario: Suitable for applications that cannot securely store secrets, such as SPAs and native applications. In this flow, client_secret is not required, but the PKCE mechanism must be used. Call example:
+       *  ```
        * POST /v2/{instanceId}/{applicationId}/oauth2/token
        * Content-Type: application/x-www-form-urlencoded
        * grant_type=authorization_code
@@ -325,16 +325,16 @@ namespace EiamDeveloperapi20220225
        * &redirect_uri={redirect_uri}
        * &client_id={client_id}
        * &code_verifier={code_verifier}
-       * ```
-       * Parameters:
-       * ● code_verifier: The code verifier for the PKCE mechanism. The client generates it when initiating an authorization request and uses it to derive the \\`code_challenge\\`. When exchanging for a token, you must submit this value. It must be identical to the value used to generate the \\`code_challenge\\`.
-       * Java example for generating a code_verifier and code_challenge:
-       * ```java
+       *  ```
+       * Parameter description:
+       * ● code_verifier: The verification key in the PKCE mechanism. It is generated by the client when initiating the authorization request and is used to derive the code_challenge. When exchanging the token, this value must be submitted as is and must match the value used to generate the code_challenge.
+       * Java example for generating code_verifier and code_challenge:
+       * ``` java
        * String codeVerifier = Base64.getUrlEncoder().withoutPadding().encodeToString(new SecureRandom().generateSeed(43));
        * String codeChallenge = Base64.getUrlEncoder().withoutPadding().encodeToString(java.security.MessageDigest.getInstance("SHA-256").digest(codeVerifier.getBytes()));
        * ```
-       * ### 2. Device Flow
-       * Scenario: This scenario is suitable for input-constrained devices, such as TVs and IoT devices. Example call:
+       * ### 2. Device flow
+       * Applicable scenario: Suitable for input-constrained devices such as TVs and IoT devices. Call example:
        * ```
        * POST /v2/{instanceId}/{applicationId}/oauth2/token
        * Content-Type: application/x-www-form-urlencoded
@@ -343,9 +343,9 @@ namespace EiamDeveloperapi20220225
        * &client_id={client_id}
        * &client_secret={client_secret}
        * ```
-       * To obtain the device code, first call `/oauth2/device/code` to retrieve the device_code and user_code.
-       * ### 2.1 Device Flow for public clients
-       * Scenario: This scenario is used when interactive logon is not convenient and the client is a public client. Example call:
+       * Obtaining the device code: You must first call `/oauth2/device/code` to obtain the device_code and user_code.
+       * ### 2.1 Device flow for public clients
+       * Applicable scenario: Suitable for public clients where interactive logon is inconvenient. Call example:
        * ```
        * POST /v2/{instanceId}/{applicationId}/oauth2/token
        * Content-Type: application/x-www-form-urlencoded
@@ -353,8 +353,8 @@ namespace EiamDeveloperapi20220225
        * &device_code={device_code}
        * &client_id={client_id}
        * ```
-       * ### 3. Refresh Token
-       * Scenario: This scenario uses a refresh_token to obtain a new access_token. Example call:
+       * ### 3. Refresh token
+       * Applicable scenario: Use a refresh_token to obtain a new access_token. Call example:
        * ```
        * POST /v2/{instanceId}/{applicationId}/oauth2/token
        * Content-Type: application/x-www-form-urlencoded
@@ -363,8 +363,8 @@ namespace EiamDeveloperapi20220225
        * &client_id={client_id}
        * &client_secret={client_secret}
        * ```
-       * ### 4. Client Credentials
-       * Scenario: This scenario is for server-to-server authentication without user involvement. Example call:
+       * ### 4. Client credentials grant
+       * Applicable scenario: Server-to-server authentication without user involvement. Call example:
        * ```
        * POST /v2/{instanceId}/{applicationId}/oauth2/token
        * Content-Type: application/x-www-form-urlencoded
@@ -373,8 +373,8 @@ namespace EiamDeveloperapi20220225
        * &client_secret={client_secret}
        * &scope={scope}
        * ```
-       * ### 5. Password
-       * Scenario: This scenario uses traditional username and password authentication. Use this method with caution. Example call:
+       * ### 5. Password grant
+       * Applicable scenario: Traditional username and password authentication (use with caution). Call example:
        * ```
        * POST /v2/{instanceId}/{applicationId}/oauth2/token
        * Content-Type: application/x-www-form-urlencoded
@@ -393,13 +393,13 @@ namespace EiamDeveloperapi20220225
       Models::GenerateTokenResponse generateTokenWithOptions(const string &instanceId, const string &applicationId, const Models::GenerateTokenRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Generates an access token for an application in a specified IDaaS instance based on credential information.
+       * @summary Generates an access token for an application in a specified IDaaS EIAM instance by using credential information.
        *
-       * @description The following methods are supported: Authorization Code, Device Flow, Refresh Token, Client Credentials, and Password.
-       * ### 1. Authorization Code
-       * Scenario: This is the standard OAuth 2.0 authorization code flow, which is suitable for web applications with frontend interaction.
-       * Example call:
-       * ```
+       * @description Supported grant types: authorization code, device flow, refresh token, client credentials, and password.
+       * ### 1. Authorization code grant (Authorization Code)
+       * Applicable scenario: Standard OAuth 2.0 authorization code flow, suitable for web applications with frontend interaction.
+       * Call example:
+       *  ```
        * POST /v2/{instanceId}/{applicationId}/oauth2/token
        * Content-Type: application/x-www-form-urlencoded
        * grant_type=authorization_code
@@ -407,13 +407,13 @@ namespace EiamDeveloperapi20220225
        * &redirect_uri={redirect_uri}
        * &client_id={client_id}
        * &client_secret={client_secret}
-       * ```
-       * Parameters:
+       *  ```
+       * Parameter description:
        * ● code: The authorization code obtained from the authorization endpoint.
-       * ● redirect_uri: Must be the same as the redirect_uri that was used to obtain the authorization code.
-       * ### 1.1 Authorization Code for public clients
-       * Scenario: This scenario is suitable for applications that cannot securely store a secret, such as single-page applications (SPAs) or native applications. In this flow, a client_secret is not required, but you must use the Proof Key for Code Exchange (PKCE) mechanism. Example call:
-       * ```
+       * ● redirect_uri: Must be the same as the redirect_uri used when obtaining the code.
+       * ### 1.1 Authorization code grant for public clients
+       * Applicable scenario: Suitable for applications that cannot securely store secrets, such as SPAs and native applications. In this flow, client_secret is not required, but the PKCE mechanism must be used. Call example:
+       *  ```
        * POST /v2/{instanceId}/{applicationId}/oauth2/token
        * Content-Type: application/x-www-form-urlencoded
        * grant_type=authorization_code
@@ -421,16 +421,16 @@ namespace EiamDeveloperapi20220225
        * &redirect_uri={redirect_uri}
        * &client_id={client_id}
        * &code_verifier={code_verifier}
-       * ```
-       * Parameters:
-       * ● code_verifier: The code verifier for the PKCE mechanism. The client generates it when initiating an authorization request and uses it to derive the \\`code_challenge\\`. When exchanging for a token, you must submit this value. It must be identical to the value used to generate the \\`code_challenge\\`.
-       * Java example for generating a code_verifier and code_challenge:
-       * ```java
+       *  ```
+       * Parameter description:
+       * ● code_verifier: The verification key in the PKCE mechanism. It is generated by the client when initiating the authorization request and is used to derive the code_challenge. When exchanging the token, this value must be submitted as is and must match the value used to generate the code_challenge.
+       * Java example for generating code_verifier and code_challenge:
+       * ``` java
        * String codeVerifier = Base64.getUrlEncoder().withoutPadding().encodeToString(new SecureRandom().generateSeed(43));
        * String codeChallenge = Base64.getUrlEncoder().withoutPadding().encodeToString(java.security.MessageDigest.getInstance("SHA-256").digest(codeVerifier.getBytes()));
        * ```
-       * ### 2. Device Flow
-       * Scenario: This scenario is suitable for input-constrained devices, such as TVs and IoT devices. Example call:
+       * ### 2. Device flow
+       * Applicable scenario: Suitable for input-constrained devices such as TVs and IoT devices. Call example:
        * ```
        * POST /v2/{instanceId}/{applicationId}/oauth2/token
        * Content-Type: application/x-www-form-urlencoded
@@ -439,9 +439,9 @@ namespace EiamDeveloperapi20220225
        * &client_id={client_id}
        * &client_secret={client_secret}
        * ```
-       * To obtain the device code, first call `/oauth2/device/code` to retrieve the device_code and user_code.
-       * ### 2.1 Device Flow for public clients
-       * Scenario: This scenario is used when interactive logon is not convenient and the client is a public client. Example call:
+       * Obtaining the device code: You must first call `/oauth2/device/code` to obtain the device_code and user_code.
+       * ### 2.1 Device flow for public clients
+       * Applicable scenario: Suitable for public clients where interactive logon is inconvenient. Call example:
        * ```
        * POST /v2/{instanceId}/{applicationId}/oauth2/token
        * Content-Type: application/x-www-form-urlencoded
@@ -449,8 +449,8 @@ namespace EiamDeveloperapi20220225
        * &device_code={device_code}
        * &client_id={client_id}
        * ```
-       * ### 3. Refresh Token
-       * Scenario: This scenario uses a refresh_token to obtain a new access_token. Example call:
+       * ### 3. Refresh token
+       * Applicable scenario: Use a refresh_token to obtain a new access_token. Call example:
        * ```
        * POST /v2/{instanceId}/{applicationId}/oauth2/token
        * Content-Type: application/x-www-form-urlencoded
@@ -459,8 +459,8 @@ namespace EiamDeveloperapi20220225
        * &client_id={client_id}
        * &client_secret={client_secret}
        * ```
-       * ### 4. Client Credentials
-       * Scenario: This scenario is for server-to-server authentication without user involvement. Example call:
+       * ### 4. Client credentials grant
+       * Applicable scenario: Server-to-server authentication without user involvement. Call example:
        * ```
        * POST /v2/{instanceId}/{applicationId}/oauth2/token
        * Content-Type: application/x-www-form-urlencoded
@@ -469,8 +469,8 @@ namespace EiamDeveloperapi20220225
        * &client_secret={client_secret}
        * &scope={scope}
        * ```
-       * ### 5. Password
-       * Scenario: This scenario uses traditional username and password authentication. Use this method with caution. Example call:
+       * ### 5. Password grant
+       * Applicable scenario: Traditional username and password authentication (use with caution). Call example:
        * ```
        * POST /v2/{instanceId}/{applicationId}/oauth2/token
        * Content-Type: application/x-www-form-urlencoded
@@ -487,7 +487,7 @@ namespace EiamDeveloperapi20220225
       Models::GenerateTokenResponse generateToken(const string &instanceId, const string &applicationId, const Models::GenerateTokenRequest &request);
 
       /**
-       * @summary The token endpoint for an instance-level authorization server.
+       * @summary Generates an application authentication token from the instance-level authorization server token endpoint.
        *
        * @param request GenerateTokenByAuthorizationServerRequest
        * @param headers map
@@ -497,7 +497,7 @@ namespace EiamDeveloperapi20220225
       Models::GenerateTokenByAuthorizationServerResponse generateTokenByAuthorizationServerWithOptions(const string &instanceId, const string &authorizationServerId, const Models::GenerateTokenByAuthorizationServerRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary The token endpoint for an instance-level authorization server.
+       * @summary Generates an application authentication token from the instance-level authorization server token endpoint.
        *
        * @param request GenerateTokenByAuthorizationServerRequest
        * @return GenerateTokenByAuthorizationServerResponse
@@ -527,7 +527,7 @@ namespace EiamDeveloperapi20220225
       Models::GetApplicationProvisioningScopeResponse getApplicationProvisioningScope(const string &instanceId, const string &applicationId, const Models::GetApplicationProvisioningScopeRequest &request);
 
       /**
-       * @summary Retrieves the details of a group.
+       * @summary Queries the details of a specified group.
        *
        * @param request GetGroupRequest
        * @param headers GetGroupHeaders
@@ -537,7 +537,7 @@ namespace EiamDeveloperapi20220225
       Models::GetGroupResponse getGroupWithOptions(const string &instanceId, const string &applicationId, const string &groupId, const Models::GetGroupRequest &request, const Models::GetGroupHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of a group.
+       * @summary Queries the details of a specified group.
        *
        * @param request GetGroupRequest
        * @return GetGroupResponse
@@ -563,7 +563,7 @@ namespace EiamDeveloperapi20220225
       Models::GetOAuthAuthorizationSessionResponse getOAuthAuthorizationSession(const string &instanceId, const Models::GetOAuthAuthorizationSessionRequest &request);
 
       /**
-       * @summary Retrieves the information about an organizational unit.
+       * @summary Queries the details of a specified organizational unit.
        *
        * @param request GetOrganizationalUnitRequest
        * @param headers GetOrganizationalUnitHeaders
@@ -573,7 +573,7 @@ namespace EiamDeveloperapi20220225
       Models::GetOrganizationalUnitResponse getOrganizationalUnitWithOptions(const string &instanceId, const string &applicationId, const string &organizationalUnitId, const Models::GetOrganizationalUnitRequest &request, const Models::GetOrganizationalUnitHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the information about an organizational unit.
+       * @summary Queries the details of a specified organizational unit.
        *
        * @param request GetOrganizationalUnitRequest
        * @return GetOrganizationalUnitResponse
@@ -599,7 +599,7 @@ namespace EiamDeveloperapi20220225
       Models::GetOrganizationalUnitIdByExternalIdResponse getOrganizationalUnitIdByExternalId(const string &instanceId, const string &applicationId, const Models::GetOrganizationalUnitIdByExternalIdRequest &request);
 
       /**
-       * @summary Retrieves the details of an Employee Identity and Access Management (EIAM) account.
+       * @summary Queries the details of an EIAM account.
        *
        * @param request GetUserRequest
        * @param headers GetUserHeaders
@@ -609,7 +609,7 @@ namespace EiamDeveloperapi20220225
       Models::GetUserResponse getUserWithOptions(const string &instanceId, const string &applicationId, const string &userId, const Models::GetUserRequest &request, const Models::GetUserHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of an Employee Identity and Access Management (EIAM) account.
+       * @summary Queries the details of an EIAM account.
        *
        * @param request GetUserRequest
        * @return GetUserResponse
@@ -617,7 +617,7 @@ namespace EiamDeveloperapi20220225
       Models::GetUserResponse getUser(const string &instanceId, const string &applicationId, const string &userId, const Models::GetUserRequest &request);
 
       /**
-       * @summary Queries the ID of an Employee Identity and Access Management (EIAM) account by email address.
+       * @summary Retrieves the EIAM account ID by email address.
        *
        * @param request GetUserIdByEmailRequest
        * @param headers GetUserIdByEmailHeaders
@@ -627,7 +627,7 @@ namespace EiamDeveloperapi20220225
       Models::GetUserIdByEmailResponse getUserIdByEmailWithOptions(const string &instanceId, const string &applicationId, const Models::GetUserIdByEmailRequest &request, const Models::GetUserIdByEmailHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the ID of an Employee Identity and Access Management (EIAM) account by email address.
+       * @summary Retrieves the EIAM account ID by email address.
        *
        * @param request GetUserIdByEmailRequest
        * @return GetUserIdByEmailResponse
@@ -709,9 +709,9 @@ namespace EiamDeveloperapi20220225
       /**
        * @summary Lists authentication tokens.
        *
-       * @description This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-       * Ensure that the Access Token you provide has the Query authentication tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.
-       * > The required scope is `urn:cloud:idaas:pam|authentication_token:read`.
+       * @description This API authenticates and authorizes requests based on an access token issued by IDaaS.
+       * Ensure that the provided access token is authorized to query authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.
+       * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:read`.
        *
        * @param request ListAuthenticationTokensRequest
        * @param headers ListAuthenticationTokensHeaders
@@ -723,9 +723,9 @@ namespace EiamDeveloperapi20220225
       /**
        * @summary Lists authentication tokens.
        *
-       * @description This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-       * Ensure that the Access Token you provide has the Query authentication tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.
-       * > The required scope is `urn:cloud:idaas:pam|authentication_token:read`.
+       * @description This API authenticates and authorizes requests based on an access token issued by IDaaS.
+       * Ensure that the provided access token is authorized to query authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.
+       * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:read`.
        *
        * @param request ListAuthenticationTokensRequest
        * @return ListAuthenticationTokensResponse
@@ -855,10 +855,10 @@ namespace EiamDeveloperapi20220225
       Models::ListUsersForGroupResponse listUsersForGroup(const string &instanceId, const string &applicationId, const string &groupId, const Models::ListUsersForGroupRequest &request);
 
       /**
-       * @summary Retrieves temporary access credentials for a cloud account role (CloudAccountRole).
+       * @summary Retrieves temporary access credentials for a cloud role.
        *
-       * @description This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
-       * Ensure that the Access Token you provide has the "Obtain Cloud Role Access Credential" permission for the IDaaS built-in PAM application (Privileged Access Management).
+       * @description This API performs authentication and authorization based on an access token issued by IDaaS.
+       * Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.
        * > The corresponding scope is `urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential`.
        *
        * @param request ObtainCloudAccountRoleAccessCredentialRequest
@@ -869,10 +869,10 @@ namespace EiamDeveloperapi20220225
       Models::ObtainCloudAccountRoleAccessCredentialResponse obtainCloudAccountRoleAccessCredentialWithOptions(const string &instanceId, const Models::ObtainCloudAccountRoleAccessCredentialRequest &request, const Models::ObtainCloudAccountRoleAccessCredentialHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves temporary access credentials for a cloud account role (CloudAccountRole).
+       * @summary Retrieves temporary access credentials for a cloud role.
        *
-       * @description This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
-       * Ensure that the Access Token you provide has the "Obtain Cloud Role Access Credential" permission for the IDaaS built-in PAM application (Privileged Access Management).
+       * @description This API performs authentication and authorization based on an access token issued by IDaaS.
+       * Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.
        * > The corresponding scope is `urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential`.
        *
        * @param request ObtainCloudAccountRoleAccessCredentialRequest
@@ -883,8 +883,8 @@ namespace EiamDeveloperapi20220225
       /**
        * @summary Queries credential information and retrieves the credential plaintext.
        *
-       * @description This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-       * Ensure that the Access Token you pass in has the "Obtain Static Credential" permission for the IDaaS built-in PAM application (Privileged Access Management).
+       * @description This API performs authentication and authorization based on an access token issued by IDaaS.
+       * Ensure that the access token passed in has the functional authorization to obtain static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.
        * > The corresponding scope is `urn:cloud:idaas:pam|credential:obtain`.
        *
        * @param request ObtainCredentialRequest
@@ -897,8 +897,8 @@ namespace EiamDeveloperapi20220225
       /**
        * @summary Queries credential information and retrieves the credential plaintext.
        *
-       * @description This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-       * Ensure that the Access Token you pass in has the "Obtain Static Credential" permission for the IDaaS built-in PAM application (Privileged Access Management).
+       * @description This API performs authentication and authorization based on an access token issued by IDaaS.
+       * Ensure that the access token passed in has the functional authorization to obtain static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.
        * > The corresponding scope is `urn:cloud:idaas:pam|credential:obtain`.
        *
        * @param request ObtainCredentialRequest
@@ -907,10 +907,10 @@ namespace EiamDeveloperapi20220225
       Models::ObtainCredentialResponse obtainCredential(const string &instanceId, const Models::ObtainCredentialRequest &request);
 
       /**
-       * @summary Obtains a JWT authentication token.
+       * @summary Retrieves the plaintext of a JWT authentication token.
        *
-       * @description This API requires an access token issued by IDaaS for authentication and authorization.
-       * The provided access token must have permission to obtain authentication tokens for the built-in privileged access management (PAM) application in IDaaS.
+       * @description This API performs authentication and authorization based on an access token issued by IDaaS.
+       * Ensure that the provided access token is authorized to access the "Obtain Authentication Token" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
        * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:obtain`.
        *
        * @param request ObtainJwtAuthenticationTokenRequest
@@ -921,10 +921,10 @@ namespace EiamDeveloperapi20220225
       Models::ObtainJwtAuthenticationTokenResponse obtainJwtAuthenticationTokenWithOptions(const string &instanceId, const Models::ObtainJwtAuthenticationTokenRequest &request, const Models::ObtainJwtAuthenticationTokenHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains a JWT authentication token.
+       * @summary Retrieves the plaintext of a JWT authentication token.
        *
-       * @description This API requires an access token issued by IDaaS for authentication and authorization.
-       * The provided access token must have permission to obtain authentication tokens for the built-in privileged access management (PAM) application in IDaaS.
+       * @description This API performs authentication and authorization based on an access token issued by IDaaS.
+       * Ensure that the provided access token is authorized to access the "Obtain Authentication Token" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
        * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:obtain`.
        *
        * @param request ObtainJwtAuthenticationTokenRequest
@@ -933,7 +933,7 @@ namespace EiamDeveloperapi20220225
       Models::ObtainJwtAuthenticationTokenResponse obtainJwtAuthenticationToken(const string &instanceId, const Models::ObtainJwtAuthenticationTokenRequest &request);
 
       /**
-       * @summary Obtain a JWT authentication token using a derived short token.
+       * @summary Queries a JWT authentication token based on a derived short token.
        *
        * @param request ObtainJwtAuthenticationTokenByDerivedShortTokenRequest
        * @param headers map
@@ -943,7 +943,7 @@ namespace EiamDeveloperapi20220225
       Models::ObtainJwtAuthenticationTokenByDerivedShortTokenResponse obtainJwtAuthenticationTokenByDerivedShortTokenWithOptions(const string &instanceId, const Models::ObtainJwtAuthenticationTokenByDerivedShortTokenRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtain a JWT authentication token using a derived short token.
+       * @summary Queries a JWT authentication token based on a derived short token.
        *
        * @param request ObtainJwtAuthenticationTokenByDerivedShortTokenRequest
        * @return ObtainJwtAuthenticationTokenByDerivedShortTokenResponse
@@ -1031,13 +1031,12 @@ namespace EiamDeveloperapi20220225
       Models::PatchUserResponse patchUser(const string &instanceId, const string &applicationId, const string &userId, const Models::PatchUserRequest &request);
 
       /**
-       * @summary Reinstate an authentication token.
+       * @summary Recovers an authentication token.
        *
-       * @description This API uses an IDaaS-issued Access Token for identity authentication and authorization.
-       * Ensure that the Access Token you provide has the Manage authentication tokens permission for the IDaaS built-in Privileged Access Management (PAM) application.
-       * > The required scope is `urn:cloud:idaas:pam|authentication_token:manage`.
-       * >Notice: 
-       * Only JWT authentication tokens support this operation.
+       * @description This API authenticates and authorizes requests based on an access token issued by IDaaS.
+       * Make sure that the access token you pass is authorized with the Manage Authentication Tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.
+       * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
+       * >Notice: Currently, only JWT authentication tokens support this operation.
        *
        * @param request ReinstateAuthenticationTokenRequest
        * @param headers ReinstateAuthenticationTokenHeaders
@@ -1047,13 +1046,12 @@ namespace EiamDeveloperapi20220225
       Models::ReinstateAuthenticationTokenResponse reinstateAuthenticationTokenWithOptions(const string &instanceId, const Models::ReinstateAuthenticationTokenRequest &request, const Models::ReinstateAuthenticationTokenHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Reinstate an authentication token.
+       * @summary Recovers an authentication token.
        *
-       * @description This API uses an IDaaS-issued Access Token for identity authentication and authorization.
-       * Ensure that the Access Token you provide has the Manage authentication tokens permission for the IDaaS built-in Privileged Access Management (PAM) application.
-       * > The required scope is `urn:cloud:idaas:pam|authentication_token:manage`.
-       * >Notice: 
-       * Only JWT authentication tokens support this operation.
+       * @description This API authenticates and authorizes requests based on an access token issued by IDaaS.
+       * Make sure that the access token you pass is authorized with the Manage Authentication Tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.
+       * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
+       * >Notice: Currently, only JWT authentication tokens support this operation.
        *
        * @param request ReinstateAuthenticationTokenRequest
        * @return ReinstateAuthenticationTokenResponse
@@ -1061,13 +1059,12 @@ namespace EiamDeveloperapi20220225
       Models::ReinstateAuthenticationTokenResponse reinstateAuthenticationToken(const string &instanceId, const Models::ReinstateAuthenticationTokenRequest &request);
 
       /**
-       * @summary Reinstate an authentication token for a consumer.
+       * @summary Recovers an authentication token based on the consumer.
        *
-       * @description This API uses an access token issued by IDaaS to perform identity authentication and authorization.
-       * Ensure that the provided access token is authorized to access the Manage Authentication Token feature in the IDaaS built-in PAM (Privileged Access Management) application.
+       * @description This API authenticates and authorizes requests based on an access token issued by IDaaS.
+       * Ensure that the provided access token is authorized to manage authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.
        * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
-       * >Notice: 
-       * This operation supports only JWT-type authentication tokens.
+       * >Notice: Currently, only JWT authentication tokens support this operation.
        *
        * @param request ReinstateAuthenticationTokenByConsumerRequest
        * @param headers ReinstateAuthenticationTokenByConsumerHeaders
@@ -1077,13 +1074,12 @@ namespace EiamDeveloperapi20220225
       Models::ReinstateAuthenticationTokenByConsumerResponse reinstateAuthenticationTokenByConsumerWithOptions(const string &instanceId, const Models::ReinstateAuthenticationTokenByConsumerRequest &request, const Models::ReinstateAuthenticationTokenByConsumerHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Reinstate an authentication token for a consumer.
+       * @summary Recovers an authentication token based on the consumer.
        *
-       * @description This API uses an access token issued by IDaaS to perform identity authentication and authorization.
-       * Ensure that the provided access token is authorized to access the Manage Authentication Token feature in the IDaaS built-in PAM (Privileged Access Management) application.
+       * @description This API authenticates and authorizes requests based on an access token issued by IDaaS.
+       * Ensure that the provided access token is authorized to manage authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.
        * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
-       * >Notice: 
-       * This operation supports only JWT-type authentication tokens.
+       * >Notice: Currently, only JWT authentication tokens support this operation.
        *
        * @param request ReinstateAuthenticationTokenByConsumerRequest
        * @return ReinstateAuthenticationTokenByConsumerResponse
@@ -1129,11 +1125,10 @@ namespace EiamDeveloperapi20220225
       /**
        * @summary Revokes an authentication token.
        *
-       * @description This API uses an Access Token issued by IDaaS to perform identity authentication and authorization.
-       * Ensure that the Access Token is authorized to access the "Manage Authentication Tokens" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
+       * @description This API uses an access token issued by IDaaS for authentication and authorization.
+       * Ensure that the provided access token is authorized to manage authentication tokens for the built-in Privileged Access Management (PAM) application in IDaaS.
        * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
-       * >Notice: 
-       * This operation currently supports only JWT authentication tokens.
+       * >Notice: Currently, only JWT-based authentication tokens support this operation.
        *
        * @param request RevokeAuthenticationTokenRequest
        * @param headers RevokeAuthenticationTokenHeaders
@@ -1145,11 +1140,10 @@ namespace EiamDeveloperapi20220225
       /**
        * @summary Revokes an authentication token.
        *
-       * @description This API uses an Access Token issued by IDaaS to perform identity authentication and authorization.
-       * Ensure that the Access Token is authorized to access the "Manage Authentication Tokens" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
+       * @description This API uses an access token issued by IDaaS for authentication and authorization.
+       * Ensure that the provided access token is authorized to manage authentication tokens for the built-in Privileged Access Management (PAM) application in IDaaS.
        * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
-       * >Notice: 
-       * This operation currently supports only JWT authentication tokens.
+       * >Notice: Currently, only JWT-based authentication tokens support this operation.
        *
        * @param request RevokeAuthenticationTokenRequest
        * @return RevokeAuthenticationTokenResponse
@@ -1157,13 +1151,12 @@ namespace EiamDeveloperapi20220225
       Models::RevokeAuthenticationTokenResponse revokeAuthenticationToken(const string &instanceId, const Models::RevokeAuthenticationTokenRequest &request);
 
       /**
-       * @summary Revokes an authentication token for a consumer.
+       * @summary Revokes an authentication token based on the consumer.
        *
-       * @description This API uses an access token issued by IDaaS to authenticate and authorize requests.
-       * Make sure that the access token you provide has the \\"Manage authentication tokens\\" permission for the built-in Privileged Access Management (PAM) application in IDaaS.
-       * > The required scope is `urn:cloud:idaas:pam|authentication_token:manage`.
-       * >Notice: 
-       * This operation can revoke only JWT authentication tokens.
+       * @description This API performs identity authentication and authorization based on the access token issued by IDaaS.
+       * Ensure that the access token you pass has the required permissions to access the "Manage Authentication Tokens" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
+       * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
+       * >Notice: Currently, only JWT authentication tokens support this operation.
        *
        * @param request RevokeAuthenticationTokenByConsumerRequest
        * @param headers RevokeAuthenticationTokenByConsumerHeaders
@@ -1173,13 +1166,12 @@ namespace EiamDeveloperapi20220225
       Models::RevokeAuthenticationTokenByConsumerResponse revokeAuthenticationTokenByConsumerWithOptions(const string &instanceId, const Models::RevokeAuthenticationTokenByConsumerRequest &request, const Models::RevokeAuthenticationTokenByConsumerHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Revokes an authentication token for a consumer.
+       * @summary Revokes an authentication token based on the consumer.
        *
-       * @description This API uses an access token issued by IDaaS to authenticate and authorize requests.
-       * Make sure that the access token you provide has the \\"Manage authentication tokens\\" permission for the built-in Privileged Access Management (PAM) application in IDaaS.
-       * > The required scope is `urn:cloud:idaas:pam|authentication_token:manage`.
-       * >Notice: 
-       * This operation can revoke only JWT authentication tokens.
+       * @description This API performs identity authentication and authorization based on the access token issued by IDaaS.
+       * Ensure that the access token you pass has the required permissions to access the "Manage Authentication Tokens" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
+       * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
+       * >Notice: Currently, only JWT authentication tokens support this operation.
        *
        * @param request RevokeAuthenticationTokenByConsumerRequest
        * @return RevokeAuthenticationTokenByConsumerResponse
@@ -1187,7 +1179,7 @@ namespace EiamDeveloperapi20220225
       Models::RevokeAuthenticationTokenByConsumerResponse revokeAuthenticationTokenByConsumer(const string &instanceId, const Models::RevokeAuthenticationTokenByConsumerRequest &request);
 
       /**
-       * @summary Revokes an access token or refresh token.
+       * @summary Revokes a specified access token or refresh token.
        *
        * @param request RevokeTokenRequest
        * @param headers map
@@ -1197,7 +1189,7 @@ namespace EiamDeveloperapi20220225
       Models::RevokeTokenResponse revokeTokenWithOptions(const string &instanceId, const string &applicationId, const Models::RevokeTokenRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Revokes an access token or refresh token.
+       * @summary Revokes a specified access token or refresh token.
        *
        * @param request RevokeTokenRequest
        * @return RevokeTokenResponse
@@ -1223,7 +1215,7 @@ namespace EiamDeveloperapi20220225
       Models::SetUserPrimaryOrganizationalUnitResponse setUserPrimaryOrganizationalUnit(const string &instanceId, const string &applicationId, const string &userId, const Models::SetUserPrimaryOrganizationalUnitRequest &request);
 
       /**
-       * @summary Updates the password for a specified EIAM account.
+       * @summary Updates the password information of a specified EIAM account.
        *
        * @param request UpdateUserPasswordRequest
        * @param headers UpdateUserPasswordHeaders
@@ -1233,7 +1225,7 @@ namespace EiamDeveloperapi20220225
       Models::UpdateUserPasswordResponse updateUserPasswordWithOptions(const string &instanceId, const string &applicationId, const string &userId, const Models::UpdateUserPasswordRequest &request, const Models::UpdateUserPasswordHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the password for a specified EIAM account.
+       * @summary Updates the password information of a specified EIAM account.
        *
        * @param request UpdateUserPasswordRequest
        * @return UpdateUserPasswordResponse
@@ -1243,8 +1235,7 @@ namespace EiamDeveloperapi20220225
       /**
        * @summary Validates an authentication token.
        *
-       * @description >Notice: 
-       * This operation is supported only for JSON Web Token (JWT) authentication tokens.
+       * @description >Notice: Currently, only JWT authentication tokens support this operation.</notice>
        *
        * @param request ValidateAuthenticationTokenRequest
        * @param headers map
@@ -1256,8 +1247,7 @@ namespace EiamDeveloperapi20220225
       /**
        * @summary Validates an authentication token.
        *
-       * @description >Notice: 
-       * This operation is supported only for JSON Web Token (JWT) authentication tokens.
+       * @description >Notice: Currently, only JWT authentication tokens support this operation.</notice>
        *
        * @param request ValidateAuthenticationTokenRequest
        * @return ValidateAuthenticationTokenResponse

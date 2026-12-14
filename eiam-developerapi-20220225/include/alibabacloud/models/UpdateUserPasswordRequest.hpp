@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The new password. For the password requirements, see the password policy in the console.
+    // The new password. For password rules, refer to the password policy description in the console.
     shared_ptr<string> password_ {};
   };
 

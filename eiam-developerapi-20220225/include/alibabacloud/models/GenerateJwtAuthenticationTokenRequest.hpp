@@ -99,27 +99,25 @@ namespace Models
 
 
   protected:
-    // The \\`aud\\` field of the JWT.
+    // The aud field of the JWT.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> audiences_ {};
-    // Credential provider identity.
+    // The credential provider identifier.
     // 
     // This parameter is required.
     shared_ptr<string> credentialProviderIdentifier_ {};
-    // Custom claims.
+    // The custom claims.
     // 
-    // >Notice: 
-    // 
-    // Key-value pairs. Keys must be strings.
+    // >Notice: The claims are in key-value pairs, where the keys must be of the string type.
     Darabonba::Json customClaims_ {};
     // The validity period of the JWT, in seconds.
     shared_ptr<int32_t> expiration_ {};
-    // Whether the generated JWT needs to include a "derived short token".
+    // Specifies whether to include a derived short token when generating the JWT.
     shared_ptr<bool> includeDerivedShortToken_ {};
-    // The \\`iss\\` field of the JWT.
+    // The iss field of the JWT.
     shared_ptr<string> issuer_ {};
-    // The \\`sub\\` field of the JWT.
+    // The sub field of the JWT.
     // 
     // This parameter is required.
     shared_ptr<string> subject_ {};

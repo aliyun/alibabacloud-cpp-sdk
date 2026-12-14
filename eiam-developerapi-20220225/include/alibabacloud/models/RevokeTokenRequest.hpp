@@ -74,7 +74,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> token_ {};
-    // The type of the token. Valid values: access_token refresh_token
+    // The token type. Valid values:
+    // access_token
+    // refresh_token
     shared_ptr<string> tokenTypeHint_ {};
   };
 

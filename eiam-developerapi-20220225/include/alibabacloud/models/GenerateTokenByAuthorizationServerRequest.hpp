@@ -176,41 +176,39 @@ namespace Models
 
 
   protected:
-    // Federated application credential name.
+    // The application federated credential name.
     shared_ptr<string> applicationFederatedCredentialName_ {};
-    // Client assertion.
+    // The client assertion.
     shared_ptr<string> clientAssertion_ {};
-    // Client assertion type.
+    // The client assertion type.
     shared_ptr<string> clientAssertionType_ {};
-    // Client ID.
-    // 
-    // This parameter is required.
+    // The client ID.
     shared_ptr<string> clientId_ {};
-    // Client key.
+    // The client secret.
     shared_ptr<string> clientSecret_ {};
-    // Client certificate.
+    // The client certificate.
     shared_ptr<string> clientX509_ {};
-    // Intermediate certificate list.
+    // The list of intermediate certificates.
     shared_ptr<string> clientX509Chain_ {};
-    // Authorization code. Required when grant_type is authorization_code.
+    // The authorization code. Required when grant_type is set to authorization_code for the authorization code grant type.
     shared_ptr<string> code_ {};
-    // You can validate the code.
+    // The code verifier.
     shared_ptr<string> codeVerifier_ {};
-    // Device code. Required when grant_type is urn:ietf:params:oauth:grant-type:device_code.
+    // The device code. Required when grant_type is set to urn:ietf:params:oauth:grant-type:device_code for the device authorization grant type.
     shared_ptr<string> deviceCode_ {};
-    // Grant type.
+    // The grant type.
     // 
     // This parameter is required.
     shared_ptr<string> grantType_ {};
-    // Password.
+    // The user password.
     shared_ptr<string> password_ {};
-    // Redirection URI. Required when grant_type is authorization_code. Must match the redirect_uri used in the authorization code request.
+    // The redirect URI. Required when grant_type is set to authorization_code for the authorization code grant type. The value must be identical to the redirect URI used in the authorization code request.
     shared_ptr<string> redirectUri_ {};
-    // Refresh token.
+    // The refresh token.
     shared_ptr<string> refreshToken_ {};
-    // Scope.
+    // The scope.
     shared_ptr<string> scope_ {};
-    // Username.
+    // The username.
     shared_ptr<string> username_ {};
   };
 

@@ -2,6 +2,7 @@
 #include <alibabacloud/EiamDeveloperapi20220225.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 #include <darabonba/Convert.hpp>
@@ -9,6 +10,7 @@
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
 using namespace AlibabaCloud::OpenApi::Utils::Models;
@@ -19,6 +21,9 @@ namespace EiamDeveloperapi20220225
 {
 
 AlibabaCloud::EiamDeveloperapi20220225::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "Eiam-developerapi";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("eiam-developerapi", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -38,7 +43,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Adds an EIAM account to one or more EIAM organizations. These organizations serve as subordinate organizations for the account. If the account is already a member of a specified organization, no update is performed.
+ * @summary Adds an EIAM account to multiple EIAM organizations as subordinate organizations. If the account already belongs to the specified organizations, no update is performed.
  *
  * @param request AddUserToOrganizationalUnitsRequest
  * @param headers AddUserToOrganizationalUnitsHeaders
@@ -80,7 +85,7 @@ AddUserToOrganizationalUnitsResponse Client::addUserToOrganizationalUnitsWithOpt
 }
 
 /**
- * @summary Adds an EIAM account to one or more EIAM organizations. These organizations serve as subordinate organizations for the account. If the account is already a member of a specified organization, no update is performed.
+ * @summary Adds an EIAM account to multiple EIAM organizations as subordinate organizations. If the account already belongs to the specified organizations, no update is performed.
  *
  * @param request AddUserToOrganizationalUnitsRequest
  * @return AddUserToOrganizationalUnitsResponse
@@ -92,7 +97,7 @@ AddUserToOrganizationalUnitsResponse Client::addUserToOrganizationalUnits(const 
 }
 
 /**
- * @summary Adds multiple Employee Identity and Access Management (EIAM) accounts to an EIAM group. If the accounts are already added to the specified group, no update is performed.
+ * @summary Adds multiple EIAM accounts to an EIAM group. If an account already belongs to the group, no update is performed.
  *
  * @param request AddUsersToGroupRequest
  * @param headers AddUsersToGroupHeaders
@@ -134,7 +139,7 @@ AddUsersToGroupResponse Client::addUsersToGroupWithOptions(const string &instanc
 }
 
 /**
- * @summary Adds multiple Employee Identity and Access Management (EIAM) accounts to an EIAM group. If the accounts are already added to the specified group, no update is performed.
+ * @summary Adds multiple EIAM accounts to an EIAM group. If an account already belongs to the group, no update is performed.
  *
  * @param request AddUsersToGroupRequest
  * @return AddUsersToGroupResponse
@@ -204,7 +209,7 @@ CreateGroupResponse Client::createGroup(const string &instanceId, const string &
 }
 
 /**
- * @summary Creates an organizational unit.
+ * @summary Creates an organizational unit under a specified organization.
  *
  * @param request CreateOrganizationalUnitRequest
  * @param headers CreateOrganizationalUnitHeaders
@@ -258,7 +263,7 @@ CreateOrganizationalUnitResponse Client::createOrganizationalUnitWithOptions(con
 }
 
 /**
- * @summary Creates an organizational unit.
+ * @summary Creates an organizational unit under a specified organization.
  *
  * @param request CreateOrganizationalUnitRequest
  * @return CreateOrganizationalUnitResponse
@@ -270,7 +275,7 @@ CreateOrganizationalUnitResponse Client::createOrganizationalUnit(const string &
 }
 
 /**
- * @summary Creates a new EIAM account in a specified organization.
+ * @summary Creates an EIAM account in a specified organization.
  *
  * @param request CreateUserRequest
  * @param headers CreateUserHeaders
@@ -360,7 +365,7 @@ CreateUserResponse Client::createUserWithOptions(const string &instanceId, const
 }
 
 /**
- * @summary Creates a new EIAM account in a specified organization.
+ * @summary Creates an EIAM account in a specified organization.
  *
  * @param request CreateUserRequest
  * @return CreateUserResponse
@@ -374,8 +379,8 @@ CreateUserResponse Client::createUser(const string &instanceId, const string &ap
 /**
  * @summary Creates an account-specific credential.
  *
- * @description This API uses an Access Token issued by IDaaS for identity authentication and authorization.
- * Ensure that the Access Token you pass in has the "Manage Static Credentials" permission for the IDaaS built-in PAM application (Privileged Access Management).
+ * @description This API uses an access token issued by IDaaS for authentication and authorization.
+ * Ensure that the access token has the permission to manage static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.
  * > The corresponding scope is `urn:cloud:idaas:pam|credential:manage`.
  *
  * @param request CreateUserExclusiveCredentialRequest
@@ -448,8 +453,8 @@ CreateUserExclusiveCredentialResponse Client::createUserExclusiveCredentialWithO
 /**
  * @summary Creates an account-specific credential.
  *
- * @description This API uses an Access Token issued by IDaaS for identity authentication and authorization.
- * Ensure that the Access Token you pass in has the "Manage Static Credentials" permission for the IDaaS built-in PAM application (Privileged Access Management).
+ * @description This API uses an access token issued by IDaaS for authentication and authorization.
+ * Ensure that the access token has the permission to manage static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.
  * > The corresponding scope is `urn:cloud:idaas:pam|credential:manage`.
  *
  * @param request CreateUserExclusiveCredentialRequest
@@ -462,7 +467,7 @@ CreateUserExclusiveCredentialResponse Client::createUserExclusiveCredential(cons
 }
 
 /**
- * @summary Deletes a group.
+ * @summary Deletes a specified group.
  *
  * @param request DeleteGroupRequest
  * @param headers DeleteGroupHeaders
@@ -498,7 +503,7 @@ DeleteGroupResponse Client::deleteGroupWithOptions(const string &instanceId, con
 }
 
 /**
- * @summary Deletes a group.
+ * @summary Deletes a specified group.
  *
  * @param request DeleteGroupRequest
  * @return DeleteGroupResponse
@@ -510,7 +515,7 @@ DeleteGroupResponse Client::deleteGroup(const string &instanceId, const string &
 }
 
 /**
- * @summary Deletes an organizational unit.
+ * @summary Deletes a specified organizational unit.
  *
  * @param request DeleteOrganizationalUnitRequest
  * @param headers DeleteOrganizationalUnitHeaders
@@ -546,7 +551,7 @@ DeleteOrganizationalUnitResponse Client::deleteOrganizationalUnitWithOptions(con
 }
 
 /**
- * @summary Deletes an organizational unit.
+ * @summary Deletes a specified organizational unit.
  *
  * @param request DeleteOrganizationalUnitRequest
  * @return DeleteOrganizationalUnitResponse
@@ -558,7 +563,7 @@ DeleteOrganizationalUnitResponse Client::deleteOrganizationalUnit(const string &
 }
 
 /**
- * @summary Deletes an Employee Identity and Access Management (EIAM) account.
+ * @summary Deletes an EIAM account.
  *
  * @param request DeleteUserRequest
  * @param headers DeleteUserHeaders
@@ -594,7 +599,7 @@ DeleteUserResponse Client::deleteUserWithOptions(const string &instanceId, const
 }
 
 /**
- * @summary Deletes an Employee Identity and Access Management (EIAM) account.
+ * @summary Deletes an EIAM account.
  *
  * @param request DeleteUserRequest
  * @return DeleteUserResponse
@@ -654,7 +659,7 @@ DisableUserResponse Client::disableUser(const string &instanceId, const string &
 }
 
 /**
- * @summary Enables an Employee Identity and Access Management (EIAM) account.
+ * @summary Enables a specified EIAM account.
  *
  * @param request EnableUserRequest
  * @param headers EnableUserHeaders
@@ -690,7 +695,7 @@ EnableUserResponse Client::enableUserWithOptions(const string &instanceId, const
 }
 
 /**
- * @summary Enables an Employee Identity and Access Management (EIAM) account.
+ * @summary Enables a specified EIAM account.
  *
  * @param request EnableUserRequest
  * @return EnableUserResponse
@@ -704,8 +709,8 @@ EnableUserResponse Client::enableUser(const string &instanceId, const string &ap
 /**
  * @summary Retrieves a valid OAuth authentication token.
  *
- * @description This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
- * Ensure that the Access Token you provide has the function authorization to "obtain authentication token" for the IDaaS built-in PAM application (Privileged Access Management).
+ * @description This API performs authentication and authorization based on an access token issued by IDaaS.
+ * Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application in IDaaS and obtain authentication tokens.
  * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:obtain`.
  *
  * @param request FetchOAuthAuthenticationTokenRequest
@@ -762,8 +767,8 @@ FetchOAuthAuthenticationTokenResponse Client::fetchOAuthAuthenticationTokenWithO
 /**
  * @summary Retrieves a valid OAuth authentication token.
  *
- * @description This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
- * Ensure that the Access Token you provide has the function authorization to "obtain authentication token" for the IDaaS built-in PAM application (Privileged Access Management).
+ * @description This API performs authentication and authorization based on an access token issued by IDaaS.
+ * Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application in IDaaS and obtain authentication tokens.
  * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:obtain`.
  *
  * @param request FetchOAuthAuthenticationTokenRequest
@@ -776,7 +781,7 @@ FetchOAuthAuthenticationTokenResponse Client::fetchOAuthAuthenticationToken(cons
 }
 
 /**
- * @summary Generates a device code.
+ * @summary Generates a device flow code.
  *
  * @param request GenerateDeviceCodeRequest
  * @param headers map
@@ -809,7 +814,7 @@ GenerateDeviceCodeResponse Client::generateDeviceCodeWithOptions(const string &i
 }
 
 /**
- * @summary Generates a device code.
+ * @summary Generates a device flow code.
  *
  * @param request GenerateDeviceCodeRequest
  * @return GenerateDeviceCodeResponse
@@ -821,10 +826,10 @@ GenerateDeviceCodeResponse Client::generateDeviceCode(const string &instanceId, 
 }
 
 /**
- * @summary Generates a JSON Web Token (JWT) authentication token.
+ * @summary Generates a JWT authentication token.
  *
- * @description This API performs identity authentication and authorization using the Access Token issued by IDaaS.
- * Ensure that the provided Access Token has the authorization to access the "Obtain Authentication Token" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
+ * @description This API performs authentication and authorization based on an access token issued by IDaaS.
+ * Make sure that the passed access token has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain authentication tokens.
  * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:obtain`.
  *
  * @param request GenerateJwtAuthenticationTokenRequest
@@ -891,10 +896,10 @@ GenerateJwtAuthenticationTokenResponse Client::generateJwtAuthenticationTokenWit
 }
 
 /**
- * @summary Generates a JSON Web Token (JWT) authentication token.
+ * @summary Generates a JWT authentication token.
  *
- * @description This API performs identity authentication and authorization using the Access Token issued by IDaaS.
- * Ensure that the provided Access Token has the authorization to access the "Obtain Authentication Token" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
+ * @description This API performs authentication and authorization based on an access token issued by IDaaS.
+ * Make sure that the passed access token has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain authentication tokens.
  * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:obtain`.
  *
  * @param request GenerateJwtAuthenticationTokenRequest
@@ -907,13 +912,13 @@ GenerateJwtAuthenticationTokenResponse Client::generateJwtAuthenticationToken(co
 }
 
 /**
- * @summary Generates an access token for an application in a specified IDaaS instance based on credential information.
+ * @summary Generates an access token for an application in a specified IDaaS EIAM instance by using credential information.
  *
- * @description The following methods are supported: Authorization Code, Device Flow, Refresh Token, Client Credentials, and Password.
- * ### 1. Authorization Code
- * Scenario: This is the standard OAuth 2.0 authorization code flow, which is suitable for web applications with frontend interaction.
- * Example call:
- * ```
+ * @description Supported grant types: authorization code, device flow, refresh token, client credentials, and password.
+ * ### 1. Authorization code grant (Authorization Code)
+ * Applicable scenario: Standard OAuth 2.0 authorization code flow, suitable for web applications with frontend interaction.
+ * Call example:
+ *  ```
  * POST /v2/{instanceId}/{applicationId}/oauth2/token
  * Content-Type: application/x-www-form-urlencoded
  * grant_type=authorization_code
@@ -921,13 +926,13 @@ GenerateJwtAuthenticationTokenResponse Client::generateJwtAuthenticationToken(co
  * &redirect_uri={redirect_uri}
  * &client_id={client_id}
  * &client_secret={client_secret}
- * ```
- * Parameters:
+ *  ```
+ * Parameter description:
  * ● code: The authorization code obtained from the authorization endpoint.
- * ● redirect_uri: Must be the same as the redirect_uri that was used to obtain the authorization code.
- * ### 1.1 Authorization Code for public clients
- * Scenario: This scenario is suitable for applications that cannot securely store a secret, such as single-page applications (SPAs) or native applications. In this flow, a client_secret is not required, but you must use the Proof Key for Code Exchange (PKCE) mechanism. Example call:
- * ```
+ * ● redirect_uri: Must be the same as the redirect_uri used when obtaining the code.
+ * ### 1.1 Authorization code grant for public clients
+ * Applicable scenario: Suitable for applications that cannot securely store secrets, such as SPAs and native applications. In this flow, client_secret is not required, but the PKCE mechanism must be used. Call example:
+ *  ```
  * POST /v2/{instanceId}/{applicationId}/oauth2/token
  * Content-Type: application/x-www-form-urlencoded
  * grant_type=authorization_code
@@ -935,16 +940,16 @@ GenerateJwtAuthenticationTokenResponse Client::generateJwtAuthenticationToken(co
  * &redirect_uri={redirect_uri}
  * &client_id={client_id}
  * &code_verifier={code_verifier}
- * ```
- * Parameters:
- * ● code_verifier: The code verifier for the PKCE mechanism. The client generates it when initiating an authorization request and uses it to derive the \\`code_challenge\\`. When exchanging for a token, you must submit this value. It must be identical to the value used to generate the \\`code_challenge\\`.
- * Java example for generating a code_verifier and code_challenge:
- * ```java
+ *  ```
+ * Parameter description:
+ * ● code_verifier: The verification key in the PKCE mechanism. It is generated by the client when initiating the authorization request and is used to derive the code_challenge. When exchanging the token, this value must be submitted as is and must match the value used to generate the code_challenge.
+ * Java example for generating code_verifier and code_challenge:
+ * ``` java
  * String codeVerifier = Base64.getUrlEncoder().withoutPadding().encodeToString(new SecureRandom().generateSeed(43));
  * String codeChallenge = Base64.getUrlEncoder().withoutPadding().encodeToString(java.security.MessageDigest.getInstance("SHA-256").digest(codeVerifier.getBytes()));
  * ```
- * ### 2. Device Flow
- * Scenario: This scenario is suitable for input-constrained devices, such as TVs and IoT devices. Example call:
+ * ### 2. Device flow
+ * Applicable scenario: Suitable for input-constrained devices such as TVs and IoT devices. Call example:
  * ```
  * POST /v2/{instanceId}/{applicationId}/oauth2/token
  * Content-Type: application/x-www-form-urlencoded
@@ -953,9 +958,9 @@ GenerateJwtAuthenticationTokenResponse Client::generateJwtAuthenticationToken(co
  * &client_id={client_id}
  * &client_secret={client_secret}
  * ```
- * To obtain the device code, first call `/oauth2/device/code` to retrieve the device_code and user_code.
- * ### 2.1 Device Flow for public clients
- * Scenario: This scenario is used when interactive logon is not convenient and the client is a public client. Example call:
+ * Obtaining the device code: You must first call `/oauth2/device/code` to obtain the device_code and user_code.
+ * ### 2.1 Device flow for public clients
+ * Applicable scenario: Suitable for public clients where interactive logon is inconvenient. Call example:
  * ```
  * POST /v2/{instanceId}/{applicationId}/oauth2/token
  * Content-Type: application/x-www-form-urlencoded
@@ -963,8 +968,8 @@ GenerateJwtAuthenticationTokenResponse Client::generateJwtAuthenticationToken(co
  * &device_code={device_code}
  * &client_id={client_id}
  * ```
- * ### 3. Refresh Token
- * Scenario: This scenario uses a refresh_token to obtain a new access_token. Example call:
+ * ### 3. Refresh token
+ * Applicable scenario: Use a refresh_token to obtain a new access_token. Call example:
  * ```
  * POST /v2/{instanceId}/{applicationId}/oauth2/token
  * Content-Type: application/x-www-form-urlencoded
@@ -973,8 +978,8 @@ GenerateJwtAuthenticationTokenResponse Client::generateJwtAuthenticationToken(co
  * &client_id={client_id}
  * &client_secret={client_secret}
  * ```
- * ### 4. Client Credentials
- * Scenario: This scenario is for server-to-server authentication without user involvement. Example call:
+ * ### 4. Client credentials grant
+ * Applicable scenario: Server-to-server authentication without user involvement. Call example:
  * ```
  * POST /v2/{instanceId}/{applicationId}/oauth2/token
  * Content-Type: application/x-www-form-urlencoded
@@ -983,8 +988,8 @@ GenerateJwtAuthenticationTokenResponse Client::generateJwtAuthenticationToken(co
  * &client_secret={client_secret}
  * &scope={scope}
  * ```
- * ### 5. Password
- * Scenario: This scenario uses traditional username and password authentication. Use this method with caution. Example call:
+ * ### 5. Password grant
+ * Applicable scenario: Traditional username and password authentication (use with caution). Call example:
  * ```
  * POST /v2/{instanceId}/{applicationId}/oauth2/token
  * Content-Type: application/x-www-form-urlencoded
@@ -1070,13 +1075,13 @@ GenerateTokenResponse Client::generateTokenWithOptions(const string &instanceId,
 }
 
 /**
- * @summary Generates an access token for an application in a specified IDaaS instance based on credential information.
+ * @summary Generates an access token for an application in a specified IDaaS EIAM instance by using credential information.
  *
- * @description The following methods are supported: Authorization Code, Device Flow, Refresh Token, Client Credentials, and Password.
- * ### 1. Authorization Code
- * Scenario: This is the standard OAuth 2.0 authorization code flow, which is suitable for web applications with frontend interaction.
- * Example call:
- * ```
+ * @description Supported grant types: authorization code, device flow, refresh token, client credentials, and password.
+ * ### 1. Authorization code grant (Authorization Code)
+ * Applicable scenario: Standard OAuth 2.0 authorization code flow, suitable for web applications with frontend interaction.
+ * Call example:
+ *  ```
  * POST /v2/{instanceId}/{applicationId}/oauth2/token
  * Content-Type: application/x-www-form-urlencoded
  * grant_type=authorization_code
@@ -1084,13 +1089,13 @@ GenerateTokenResponse Client::generateTokenWithOptions(const string &instanceId,
  * &redirect_uri={redirect_uri}
  * &client_id={client_id}
  * &client_secret={client_secret}
- * ```
- * Parameters:
+ *  ```
+ * Parameter description:
  * ● code: The authorization code obtained from the authorization endpoint.
- * ● redirect_uri: Must be the same as the redirect_uri that was used to obtain the authorization code.
- * ### 1.1 Authorization Code for public clients
- * Scenario: This scenario is suitable for applications that cannot securely store a secret, such as single-page applications (SPAs) or native applications. In this flow, a client_secret is not required, but you must use the Proof Key for Code Exchange (PKCE) mechanism. Example call:
- * ```
+ * ● redirect_uri: Must be the same as the redirect_uri used when obtaining the code.
+ * ### 1.1 Authorization code grant for public clients
+ * Applicable scenario: Suitable for applications that cannot securely store secrets, such as SPAs and native applications. In this flow, client_secret is not required, but the PKCE mechanism must be used. Call example:
+ *  ```
  * POST /v2/{instanceId}/{applicationId}/oauth2/token
  * Content-Type: application/x-www-form-urlencoded
  * grant_type=authorization_code
@@ -1098,16 +1103,16 @@ GenerateTokenResponse Client::generateTokenWithOptions(const string &instanceId,
  * &redirect_uri={redirect_uri}
  * &client_id={client_id}
  * &code_verifier={code_verifier}
- * ```
- * Parameters:
- * ● code_verifier: The code verifier for the PKCE mechanism. The client generates it when initiating an authorization request and uses it to derive the \\`code_challenge\\`. When exchanging for a token, you must submit this value. It must be identical to the value used to generate the \\`code_challenge\\`.
- * Java example for generating a code_verifier and code_challenge:
- * ```java
+ *  ```
+ * Parameter description:
+ * ● code_verifier: The verification key in the PKCE mechanism. It is generated by the client when initiating the authorization request and is used to derive the code_challenge. When exchanging the token, this value must be submitted as is and must match the value used to generate the code_challenge.
+ * Java example for generating code_verifier and code_challenge:
+ * ``` java
  * String codeVerifier = Base64.getUrlEncoder().withoutPadding().encodeToString(new SecureRandom().generateSeed(43));
  * String codeChallenge = Base64.getUrlEncoder().withoutPadding().encodeToString(java.security.MessageDigest.getInstance("SHA-256").digest(codeVerifier.getBytes()));
  * ```
- * ### 2. Device Flow
- * Scenario: This scenario is suitable for input-constrained devices, such as TVs and IoT devices. Example call:
+ * ### 2. Device flow
+ * Applicable scenario: Suitable for input-constrained devices such as TVs and IoT devices. Call example:
  * ```
  * POST /v2/{instanceId}/{applicationId}/oauth2/token
  * Content-Type: application/x-www-form-urlencoded
@@ -1116,9 +1121,9 @@ GenerateTokenResponse Client::generateTokenWithOptions(const string &instanceId,
  * &client_id={client_id}
  * &client_secret={client_secret}
  * ```
- * To obtain the device code, first call `/oauth2/device/code` to retrieve the device_code and user_code.
- * ### 2.1 Device Flow for public clients
- * Scenario: This scenario is used when interactive logon is not convenient and the client is a public client. Example call:
+ * Obtaining the device code: You must first call `/oauth2/device/code` to obtain the device_code and user_code.
+ * ### 2.1 Device flow for public clients
+ * Applicable scenario: Suitable for public clients where interactive logon is inconvenient. Call example:
  * ```
  * POST /v2/{instanceId}/{applicationId}/oauth2/token
  * Content-Type: application/x-www-form-urlencoded
@@ -1126,8 +1131,8 @@ GenerateTokenResponse Client::generateTokenWithOptions(const string &instanceId,
  * &device_code={device_code}
  * &client_id={client_id}
  * ```
- * ### 3. Refresh Token
- * Scenario: This scenario uses a refresh_token to obtain a new access_token. Example call:
+ * ### 3. Refresh token
+ * Applicable scenario: Use a refresh_token to obtain a new access_token. Call example:
  * ```
  * POST /v2/{instanceId}/{applicationId}/oauth2/token
  * Content-Type: application/x-www-form-urlencoded
@@ -1136,8 +1141,8 @@ GenerateTokenResponse Client::generateTokenWithOptions(const string &instanceId,
  * &client_id={client_id}
  * &client_secret={client_secret}
  * ```
- * ### 4. Client Credentials
- * Scenario: This scenario is for server-to-server authentication without user involvement. Example call:
+ * ### 4. Client credentials grant
+ * Applicable scenario: Server-to-server authentication without user involvement. Call example:
  * ```
  * POST /v2/{instanceId}/{applicationId}/oauth2/token
  * Content-Type: application/x-www-form-urlencoded
@@ -1146,8 +1151,8 @@ GenerateTokenResponse Client::generateTokenWithOptions(const string &instanceId,
  * &client_secret={client_secret}
  * &scope={scope}
  * ```
- * ### 5. Password
- * Scenario: This scenario uses traditional username and password authentication. Use this method with caution. Example call:
+ * ### 5. Password grant
+ * Applicable scenario: Traditional username and password authentication (use with caution). Call example:
  * ```
  * POST /v2/{instanceId}/{applicationId}/oauth2/token
  * Content-Type: application/x-www-form-urlencoded
@@ -1168,7 +1173,7 @@ GenerateTokenResponse Client::generateToken(const string &instanceId, const stri
 }
 
 /**
- * @summary The token endpoint for an instance-level authorization server.
+ * @summary Generates an application authentication token from the instance-level authorization server token endpoint.
  *
  * @param request GenerateTokenByAuthorizationServerRequest
  * @param headers map
@@ -1261,7 +1266,7 @@ GenerateTokenByAuthorizationServerResponse Client::generateTokenByAuthorizationS
 }
 
 /**
- * @summary The token endpoint for an instance-level authorization server.
+ * @summary Generates an application authentication token from the instance-level authorization server token endpoint.
  *
  * @param request GenerateTokenByAuthorizationServerRequest
  * @return GenerateTokenByAuthorizationServerResponse
@@ -1325,7 +1330,7 @@ GetApplicationProvisioningScopeResponse Client::getApplicationProvisioningScope(
 }
 
 /**
- * @summary Retrieves the details of a group.
+ * @summary Queries the details of a specified group.
  *
  * @param request GetGroupRequest
  * @param headers GetGroupHeaders
@@ -1361,7 +1366,7 @@ GetGroupResponse Client::getGroupWithOptions(const string &instanceId, const str
 }
 
 /**
- * @summary Retrieves the details of a group.
+ * @summary Queries the details of a specified group.
  *
  * @param request GetGroupRequest
  * @return GetGroupResponse
@@ -1427,7 +1432,7 @@ GetOAuthAuthorizationSessionResponse Client::getOAuthAuthorizationSession(const 
 }
 
 /**
- * @summary Retrieves the information about an organizational unit.
+ * @summary Queries the details of a specified organizational unit.
  *
  * @param request GetOrganizationalUnitRequest
  * @param headers GetOrganizationalUnitHeaders
@@ -1463,7 +1468,7 @@ GetOrganizationalUnitResponse Client::getOrganizationalUnitWithOptions(const str
 }
 
 /**
- * @summary Retrieves the information about an organizational unit.
+ * @summary Queries the details of a specified organizational unit.
  *
  * @param request GetOrganizationalUnitRequest
  * @return GetOrganizationalUnitResponse
@@ -1537,7 +1542,7 @@ GetOrganizationalUnitIdByExternalIdResponse Client::getOrganizationalUnitIdByExt
 }
 
 /**
- * @summary Retrieves the details of an Employee Identity and Access Management (EIAM) account.
+ * @summary Queries the details of an EIAM account.
  *
  * @param request GetUserRequest
  * @param headers GetUserHeaders
@@ -1573,7 +1578,7 @@ GetUserResponse Client::getUserWithOptions(const string &instanceId, const strin
 }
 
 /**
- * @summary Retrieves the details of an Employee Identity and Access Management (EIAM) account.
+ * @summary Queries the details of an EIAM account.
  *
  * @param request GetUserRequest
  * @return GetUserResponse
@@ -1585,7 +1590,7 @@ GetUserResponse Client::getUser(const string &instanceId, const string &applicat
 }
 
 /**
- * @summary Queries the ID of an Employee Identity and Access Management (EIAM) account by email address.
+ * @summary Retrieves the EIAM account ID by email address.
  *
  * @param request GetUserIdByEmailRequest
  * @param headers GetUserIdByEmailHeaders
@@ -1627,7 +1632,7 @@ GetUserIdByEmailResponse Client::getUserIdByEmailWithOptions(const string &insta
 }
 
 /**
- * @summary Queries the ID of an Employee Identity and Access Management (EIAM) account by email address.
+ * @summary Retrieves the EIAM account ID by email address.
  *
  * @param request GetUserIdByEmailRequest
  * @return GetUserIdByEmailResponse
@@ -1859,9 +1864,9 @@ GetUserInfoResponse Client::getUserInfo(const string &instanceId, const string &
 /**
  * @summary Lists authentication tokens.
  *
- * @description This API uses an Access Token issued by IDaaS for identity authentication and authorization.
- * Ensure that the Access Token you provide has the Query authentication tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.
- * > The required scope is `urn:cloud:idaas:pam|authentication_token:read`.
+ * @description This API authenticates and authorizes requests based on an access token issued by IDaaS.
+ * Ensure that the provided access token is authorized to query authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.
+ * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:read`.
  *
  * @param request ListAuthenticationTokensRequest
  * @param headers ListAuthenticationTokensHeaders
@@ -1925,9 +1930,9 @@ ListAuthenticationTokensResponse Client::listAuthenticationTokensWithOptions(con
 /**
  * @summary Lists authentication tokens.
  *
- * @description This API uses an Access Token issued by IDaaS for identity authentication and authorization.
- * Ensure that the Access Token you provide has the Query authentication tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.
- * > The required scope is `urn:cloud:idaas:pam|authentication_token:read`.
+ * @description This API authenticates and authorizes requests based on an access token issued by IDaaS.
+ * Ensure that the provided access token is authorized to query authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.
+ * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:read`.
  *
  * @param request ListAuthenticationTokensRequest
  * @return ListAuthenticationTokensResponse
@@ -2303,10 +2308,10 @@ ListUsersForGroupResponse Client::listUsersForGroup(const string &instanceId, co
 }
 
 /**
- * @summary Retrieves temporary access credentials for a cloud account role (CloudAccountRole).
+ * @summary Retrieves temporary access credentials for a cloud role.
  *
- * @description This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
- * Ensure that the Access Token you provide has the "Obtain Cloud Role Access Credential" permission for the IDaaS built-in PAM application (Privileged Access Management).
+ * @description This API performs authentication and authorization based on an access token issued by IDaaS.
+ * Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.
  * > The corresponding scope is `urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential`.
  *
  * @param request ObtainCloudAccountRoleAccessCredentialRequest
@@ -2353,10 +2358,10 @@ ObtainCloudAccountRoleAccessCredentialResponse Client::obtainCloudAccountRoleAcc
 }
 
 /**
- * @summary Retrieves temporary access credentials for a cloud account role (CloudAccountRole).
+ * @summary Retrieves temporary access credentials for a cloud role.
  *
- * @description This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
- * Ensure that the Access Token you provide has the "Obtain Cloud Role Access Credential" permission for the IDaaS built-in PAM application (Privileged Access Management).
+ * @description This API performs authentication and authorization based on an access token issued by IDaaS.
+ * Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.
  * > The corresponding scope is `urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential`.
  *
  * @param request ObtainCloudAccountRoleAccessCredentialRequest
@@ -2371,8 +2376,8 @@ ObtainCloudAccountRoleAccessCredentialResponse Client::obtainCloudAccountRoleAcc
 /**
  * @summary Queries credential information and retrieves the credential plaintext.
  *
- * @description This API uses an Access Token issued by IDaaS for identity authentication and authorization.
- * Ensure that the Access Token you pass in has the "Obtain Static Credential" permission for the IDaaS built-in PAM application (Privileged Access Management).
+ * @description This API performs authentication and authorization based on an access token issued by IDaaS.
+ * Ensure that the access token passed in has the functional authorization to obtain static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.
  * > The corresponding scope is `urn:cloud:idaas:pam|credential:obtain`.
  *
  * @param request ObtainCredentialRequest
@@ -2417,8 +2422,8 @@ ObtainCredentialResponse Client::obtainCredentialWithOptions(const string &insta
 /**
  * @summary Queries credential information and retrieves the credential plaintext.
  *
- * @description This API uses an Access Token issued by IDaaS for identity authentication and authorization.
- * Ensure that the Access Token you pass in has the "Obtain Static Credential" permission for the IDaaS built-in PAM application (Privileged Access Management).
+ * @description This API performs authentication and authorization based on an access token issued by IDaaS.
+ * Ensure that the access token passed in has the functional authorization to obtain static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.
  * > The corresponding scope is `urn:cloud:idaas:pam|credential:obtain`.
  *
  * @param request ObtainCredentialRequest
@@ -2431,10 +2436,10 @@ ObtainCredentialResponse Client::obtainCredential(const string &instanceId, cons
 }
 
 /**
- * @summary Obtains a JWT authentication token.
+ * @summary Retrieves the plaintext of a JWT authentication token.
  *
- * @description This API requires an access token issued by IDaaS for authentication and authorization.
- * The provided access token must have permission to obtain authentication tokens for the built-in privileged access management (PAM) application in IDaaS.
+ * @description This API performs authentication and authorization based on an access token issued by IDaaS.
+ * Ensure that the provided access token is authorized to access the "Obtain Authentication Token" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
  * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:obtain`.
  *
  * @param request ObtainJwtAuthenticationTokenRequest
@@ -2481,10 +2486,10 @@ ObtainJwtAuthenticationTokenResponse Client::obtainJwtAuthenticationTokenWithOpt
 }
 
 /**
- * @summary Obtains a JWT authentication token.
+ * @summary Retrieves the plaintext of a JWT authentication token.
  *
- * @description This API requires an access token issued by IDaaS for authentication and authorization.
- * The provided access token must have permission to obtain authentication tokens for the built-in privileged access management (PAM) application in IDaaS.
+ * @description This API performs authentication and authorization based on an access token issued by IDaaS.
+ * Ensure that the provided access token is authorized to access the "Obtain Authentication Token" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
  * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:obtain`.
  *
  * @param request ObtainJwtAuthenticationTokenRequest
@@ -2497,7 +2502,7 @@ ObtainJwtAuthenticationTokenResponse Client::obtainJwtAuthenticationToken(const 
 }
 
 /**
- * @summary Obtain a JWT authentication token using a derived short token.
+ * @summary Queries a JWT authentication token based on a derived short token.
  *
  * @param request ObtainJwtAuthenticationTokenByDerivedShortTokenRequest
  * @param headers map
@@ -2530,7 +2535,7 @@ ObtainJwtAuthenticationTokenByDerivedShortTokenResponse Client::obtainJwtAuthent
 }
 
 /**
- * @summary Obtain a JWT authentication token using a derived short token.
+ * @summary Queries a JWT authentication token based on a derived short token.
  *
  * @param request ObtainJwtAuthenticationTokenByDerivedShortTokenRequest
  * @return ObtainJwtAuthenticationTokenByDerivedShortTokenResponse
@@ -2798,13 +2803,12 @@ PatchUserResponse Client::patchUser(const string &instanceId, const string &appl
 }
 
 /**
- * @summary Reinstate an authentication token.
+ * @summary Recovers an authentication token.
  *
- * @description This API uses an IDaaS-issued Access Token for identity authentication and authorization.
- * Ensure that the Access Token you provide has the Manage authentication tokens permission for the IDaaS built-in Privileged Access Management (PAM) application.
- * > The required scope is `urn:cloud:idaas:pam|authentication_token:manage`.
- * >Notice: 
- * Only JWT authentication tokens support this operation.
+ * @description This API authenticates and authorizes requests based on an access token issued by IDaaS.
+ * Make sure that the access token you pass is authorized with the Manage Authentication Tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.
+ * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
+ * >Notice: Currently, only JWT authentication tokens support this operation.
  *
  * @param request ReinstateAuthenticationTokenRequest
  * @param headers ReinstateAuthenticationTokenHeaders
@@ -2850,13 +2854,12 @@ ReinstateAuthenticationTokenResponse Client::reinstateAuthenticationTokenWithOpt
 }
 
 /**
- * @summary Reinstate an authentication token.
+ * @summary Recovers an authentication token.
  *
- * @description This API uses an IDaaS-issued Access Token for identity authentication and authorization.
- * Ensure that the Access Token you provide has the Manage authentication tokens permission for the IDaaS built-in Privileged Access Management (PAM) application.
- * > The required scope is `urn:cloud:idaas:pam|authentication_token:manage`.
- * >Notice: 
- * Only JWT authentication tokens support this operation.
+ * @description This API authenticates and authorizes requests based on an access token issued by IDaaS.
+ * Make sure that the access token you pass is authorized with the Manage Authentication Tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.
+ * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
+ * >Notice: Currently, only JWT authentication tokens support this operation.
  *
  * @param request ReinstateAuthenticationTokenRequest
  * @return ReinstateAuthenticationTokenResponse
@@ -2868,13 +2871,12 @@ ReinstateAuthenticationTokenResponse Client::reinstateAuthenticationToken(const 
 }
 
 /**
- * @summary Reinstate an authentication token for a consumer.
+ * @summary Recovers an authentication token based on the consumer.
  *
- * @description This API uses an access token issued by IDaaS to perform identity authentication and authorization.
- * Ensure that the provided access token is authorized to access the Manage Authentication Token feature in the IDaaS built-in PAM (Privileged Access Management) application.
+ * @description This API authenticates and authorizes requests based on an access token issued by IDaaS.
+ * Ensure that the provided access token is authorized to manage authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.
  * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
- * >Notice: 
- * This operation supports only JWT-type authentication tokens.
+ * >Notice: Currently, only JWT authentication tokens support this operation.
  *
  * @param request ReinstateAuthenticationTokenByConsumerRequest
  * @param headers ReinstateAuthenticationTokenByConsumerHeaders
@@ -2920,13 +2922,12 @@ ReinstateAuthenticationTokenByConsumerResponse Client::reinstateAuthenticationTo
 }
 
 /**
- * @summary Reinstate an authentication token for a consumer.
+ * @summary Recovers an authentication token based on the consumer.
  *
- * @description This API uses an access token issued by IDaaS to perform identity authentication and authorization.
- * Ensure that the provided access token is authorized to access the Manage Authentication Token feature in the IDaaS built-in PAM (Privileged Access Management) application.
+ * @description This API authenticates and authorizes requests based on an access token issued by IDaaS.
+ * Ensure that the provided access token is authorized to manage authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.
  * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
- * >Notice: 
- * This operation supports only JWT-type authentication tokens.
+ * >Notice: Currently, only JWT authentication tokens support this operation.
  *
  * @param request ReinstateAuthenticationTokenByConsumerRequest
  * @return ReinstateAuthenticationTokenByConsumerResponse
@@ -3048,11 +3049,10 @@ RemoveUsersFromGroupResponse Client::removeUsersFromGroup(const string &instance
 /**
  * @summary Revokes an authentication token.
  *
- * @description This API uses an Access Token issued by IDaaS to perform identity authentication and authorization.
- * Ensure that the Access Token is authorized to access the "Manage Authentication Tokens" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
+ * @description This API uses an access token issued by IDaaS for authentication and authorization.
+ * Ensure that the provided access token is authorized to manage authentication tokens for the built-in Privileged Access Management (PAM) application in IDaaS.
  * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
- * >Notice: 
- * This operation currently supports only JWT authentication tokens.
+ * >Notice: Currently, only JWT-based authentication tokens support this operation.
  *
  * @param request RevokeAuthenticationTokenRequest
  * @param headers RevokeAuthenticationTokenHeaders
@@ -3100,11 +3100,10 @@ RevokeAuthenticationTokenResponse Client::revokeAuthenticationTokenWithOptions(c
 /**
  * @summary Revokes an authentication token.
  *
- * @description This API uses an Access Token issued by IDaaS to perform identity authentication and authorization.
- * Ensure that the Access Token is authorized to access the "Manage Authentication Tokens" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
+ * @description This API uses an access token issued by IDaaS for authentication and authorization.
+ * Ensure that the provided access token is authorized to manage authentication tokens for the built-in Privileged Access Management (PAM) application in IDaaS.
  * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
- * >Notice: 
- * This operation currently supports only JWT authentication tokens.
+ * >Notice: Currently, only JWT-based authentication tokens support this operation.
  *
  * @param request RevokeAuthenticationTokenRequest
  * @return RevokeAuthenticationTokenResponse
@@ -3116,13 +3115,12 @@ RevokeAuthenticationTokenResponse Client::revokeAuthenticationToken(const string
 }
 
 /**
- * @summary Revokes an authentication token for a consumer.
+ * @summary Revokes an authentication token based on the consumer.
  *
- * @description This API uses an access token issued by IDaaS to authenticate and authorize requests.
- * Make sure that the access token you provide has the \\"Manage authentication tokens\\" permission for the built-in Privileged Access Management (PAM) application in IDaaS.
- * > The required scope is `urn:cloud:idaas:pam|authentication_token:manage`.
- * >Notice: 
- * This operation can revoke only JWT authentication tokens.
+ * @description This API performs identity authentication and authorization based on the access token issued by IDaaS.
+ * Ensure that the access token you pass has the required permissions to access the "Manage Authentication Tokens" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
+ * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
+ * >Notice: Currently, only JWT authentication tokens support this operation.
  *
  * @param request RevokeAuthenticationTokenByConsumerRequest
  * @param headers RevokeAuthenticationTokenByConsumerHeaders
@@ -3168,13 +3166,12 @@ RevokeAuthenticationTokenByConsumerResponse Client::revokeAuthenticationTokenByC
 }
 
 /**
- * @summary Revokes an authentication token for a consumer.
+ * @summary Revokes an authentication token based on the consumer.
  *
- * @description This API uses an access token issued by IDaaS to authenticate and authorize requests.
- * Make sure that the access token you provide has the \\"Manage authentication tokens\\" permission for the built-in Privileged Access Management (PAM) application in IDaaS.
- * > The required scope is `urn:cloud:idaas:pam|authentication_token:manage`.
- * >Notice: 
- * This operation can revoke only JWT authentication tokens.
+ * @description This API performs identity authentication and authorization based on the access token issued by IDaaS.
+ * Ensure that the access token you pass has the required permissions to access the "Manage Authentication Tokens" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
+ * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
+ * >Notice: Currently, only JWT authentication tokens support this operation.
  *
  * @param request RevokeAuthenticationTokenByConsumerRequest
  * @return RevokeAuthenticationTokenByConsumerResponse
@@ -3186,7 +3183,7 @@ RevokeAuthenticationTokenByConsumerResponse Client::revokeAuthenticationTokenByC
 }
 
 /**
- * @summary Revokes an access token or refresh token.
+ * @summary Revokes a specified access token or refresh token.
  *
  * @param request RevokeTokenRequest
  * @param headers map
@@ -3231,7 +3228,7 @@ RevokeTokenResponse Client::revokeTokenWithOptions(const string &instanceId, con
 }
 
 /**
- * @summary Revokes an access token or refresh token.
+ * @summary Revokes a specified access token or refresh token.
  *
  * @param request RevokeTokenRequest
  * @return RevokeTokenResponse
@@ -3297,7 +3294,7 @@ SetUserPrimaryOrganizationalUnitResponse Client::setUserPrimaryOrganizationalUni
 }
 
 /**
- * @summary Updates the password for a specified EIAM account.
+ * @summary Updates the password information of a specified EIAM account.
  *
  * @param request UpdateUserPasswordRequest
  * @param headers UpdateUserPasswordHeaders
@@ -3339,7 +3336,7 @@ UpdateUserPasswordResponse Client::updateUserPasswordWithOptions(const string &i
 }
 
 /**
- * @summary Updates the password for a specified EIAM account.
+ * @summary Updates the password information of a specified EIAM account.
  *
  * @param request UpdateUserPasswordRequest
  * @return UpdateUserPasswordResponse
@@ -3353,8 +3350,7 @@ UpdateUserPasswordResponse Client::updateUserPassword(const string &instanceId, 
 /**
  * @summary Validates an authentication token.
  *
- * @description >Notice: 
- * This operation is supported only for JSON Web Token (JWT) authentication tokens.
+ * @description >Notice: Currently, only JWT authentication tokens support this operation.</notice>
  *
  * @param request ValidateAuthenticationTokenRequest
  * @param headers map
@@ -3393,8 +3389,7 @@ ValidateAuthenticationTokenResponse Client::validateAuthenticationTokenWithOptio
 /**
  * @summary Validates an authentication token.
  *
- * @description >Notice: 
- * This operation is supported only for JSON Web Token (JWT) authentication tokens.
+ * @description >Notice: Currently, only JWT authentication tokens support this operation.</notice>
  *
  * @param request ValidateAuthenticationTokenRequest
  * @return ValidateAuthenticationTokenResponse

@@ -112,27 +112,20 @@ namespace Models
 
 
     protected:
-      // The password forced update status. By default, this feature is disabled. Valid values:
-      // 
-      // - `enabled`: Enables the feature.
-      // 
-      // - `disabled`: Disables the feature.
+      // Specifies whether to force the user to change the password. By default, this feature is disabled. Valid values:
+      // - enabled: Enabled.
+      // - disabled: Disabled.
       shared_ptr<string> passwordForcedUpdateStatus_ {};
-      // The priority of the password initialization policy. Valid values:
-      // 
-      // - `global`: Uses the instance-level password initialization policy and ignores the custom settings in this request. For more information, see the password initialization policy configuration in the IDaaS console.
-      // 
-      // - `custom`: Uses the custom password initialization policy defined in this request. This includes settings for forced password updates, the initialization type, and notification channels.
+      // The password initialization policy priority. By default, this parameter does not take effect. Valid values:
+      // - global: Global priority. The instance-level password initialization policy is used, and the password initialization settings specified in this request do not take effect. For more information, refer to the password initialization policy in the password-related policies.
+      // - custom: Custom priority. The password initialization policy specified in this request takes effect, including whether to force password change, the password initialization method, and the notification channel.
       shared_ptr<string> passwordInitializationPolicyPriority_ {};
-      // The password initialization type. Valid values:
-      // 
-      // - `random`: A randomly generated password.
+      // The password initialization method. Valid values:
+      // - random: Random.
       shared_ptr<string> passwordInitializationType_ {};
-      // The user notification channels. Valid values:
-      // 
-      // - `email`: Email
-      // 
-      // - `sms`: SMS
+      // The notification channels for the password. Valid values:
+      // - email: Email.
+      // - sms: SMS.
       shared_ptr<vector<string>> userNotificationChannels_ {};
     };
 
@@ -174,9 +167,9 @@ namespace Models
 
 
     protected:
-      // The name of the custom field. You can view the field\\"s data type and value range in the IDaaS console.
+      // The identifier of the extended field. You can view the detailed information of the corresponding extended field value, including the type and value range, in the console.
       shared_ptr<string> fieldName_ {};
-      // The value of the custom field.
+      // The value of the extended field.
       shared_ptr<string> fieldValue_ {};
     };
 
@@ -280,33 +273,33 @@ namespace Models
 
 
   protected:
-    // A list of custom fields for the account.
+    // The list of extended fields for the account.
     shared_ptr<vector<CreateUserRequest::CustomFields>> customFields_ {};
-    // The account description. The maximum length is 256 characters.
+    // The description of the account. The maximum length is 256 characters.
     shared_ptr<string> description_ {};
-    // The display name. The maximum length is 128 characters.
+    // The display name of the account. The maximum length is 128 characters.
     shared_ptr<string> displayName_ {};
-    // The email address. The local-part of the address can contain uppercase and lowercase letters, digits, periods (`.`), underscores (`_`), and hyphens (`-`). The maximum length is 128 characters.
+    // The email address. The email prefix can contain uppercase and lowercase letters, digits, periods (.), underscores (_), and hyphens (-). The maximum length is 128 characters.
     shared_ptr<string> email_ {};
-    // Specifies whether the email is verified. This parameter is required if `email` is set. Typically, set this to `true`.
+    // Specifies whether the email address is verified. This field is required if the email address is specified. Set this parameter to true if no special business requirements exist.
     shared_ptr<bool> emailVerified_ {};
-    // The account password. For password complexity rules, see the password policy in the IDaaS console.
+    // The account password. For password rules, refer to the password policy in the IDaaS console.
     shared_ptr<string> password_ {};
     // The password initialization configuration.
     shared_ptr<CreateUserRequest::PasswordInitializationConfig> passwordInitializationConfig_ {};
-    // The account phone number. It must be 6 to 15 digits long.
+    // The mobile phone number of the account. It must be 6 to 15 digits in length.
     shared_ptr<string> phoneNumber_ {};
-    // Specifies whether the phone number is verified. This parameter is required if `phoneNumber` is set. Typically, set this to `true`.
+    // Specifies whether the mobile phone number is verified. This field is required if the mobile phone number is specified. Set this parameter to true if no special business requirements exist.
     shared_ptr<bool> phoneNumberVerified_ {};
-    // The phone region code. For example, the code for the Chinese mainland is `86`. Do not include a `00` prefix or a plus sign (`+`). This parameter is required if `phoneNumber` is set.
+    // The region code of the mobile phone number. Example: 86 for the Chinese mainland, without 00 or +. This parameter is required if the mobile phone number is specified.
     shared_ptr<string> phoneRegion_ {};
     // The ID of the primary organizational unit.
     // 
     // This parameter is required.
     shared_ptr<string> primaryOrganizationalUnitId_ {};
-    // The external user ID, used to associate the account with an external system. The maximum length is 128 characters. If unspecified, it defaults to the account ID.
+    // The external ID of the account, which is used to associate the account with an external system. The maximum length is 128 characters. If this parameter is not specified, the account ID is used by default.
     shared_ptr<string> userExternalId_ {};
-    // The username. It can contain letters, digits, and the following special characters: underscore (`_`), period (`.`), at sign (`@`), and hyphen (`-`). The maximum length is 256 characters.
+    // The username. It can contain letters, digits, and the following special characters: underscore (_), period (.), at sign (@), and hyphen (-). The maximum length is 256 characters.
     // 
     // This parameter is required.
     shared_ptr<string> username_ {};

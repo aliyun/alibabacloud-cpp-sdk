@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // A list of organization IDs.
+    // The list of organization IDs.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> organizationalUnitIds_ {};

@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The authorization scope.
+    // The scope.
     shared_ptr<string> scope_ {};
   };
 

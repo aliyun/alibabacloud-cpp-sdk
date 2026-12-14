@@ -52,9 +52,9 @@ namespace Models
 
   protected:
     shared_ptr<map<string, string>> commonHeaders_ {};
-    // The authentication credential. The format is `Bearer ${access_token}`.
+    // The authentication information. The format is Bearer ${access_token}.
     // 
-    // > Use an access token issued by IDaaS.
+    // > Enter the access token issued by IDaaS.
     // 
     // This parameter is required.
     shared_ptr<string> authorization_ {};

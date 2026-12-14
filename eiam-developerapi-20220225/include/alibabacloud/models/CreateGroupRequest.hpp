@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The external ID.
     shared_ptr<string> groupExternalId_ {};
-    // The organization name.
+    // The group name.
     // 
     // This parameter is required.
     shared_ptr<string> groupName_ {};

@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // The account IDs.
+    // The list of account IDs.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> userIds_ {};

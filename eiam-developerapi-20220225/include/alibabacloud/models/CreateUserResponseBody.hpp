@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The user ID.
+    // The account ID.
     shared_ptr<string> userId_ {};
   };
 

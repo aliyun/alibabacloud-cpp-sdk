@@ -66,13 +66,11 @@ namespace Models
 
 
   protected:
-    // The description of the organizational unit.
+    // The description of the organizational unit. The maximum length is 128 characters.
     shared_ptr<string> description_ {};
-    // The external ID of the organizational unit. The external ID can be used to map external data to the data of the organizational unit in Employee Identity and Access Management (EIAM) of Identity as a Service (IDaaS). By default, the external ID is the organizational unit ID.
-    // 
-    // For organizational units with the same source type and source ID, each organizational unit has a unique external ID.
+    // The external ID of the organizational unit. This ID is used to map external data to IDaaS organizational units. Default value: the ID of the IDaaS organizational unit. The maximum length is 64 characters.
     shared_ptr<string> organizationalUnitExternalId_ {};
-    // The name of the organizational unit.
+    // The name of the organizational unit. The maximum length is 64 characters.
     // 
     // This parameter is required.
     shared_ptr<string> organizationalUnitName_ {};

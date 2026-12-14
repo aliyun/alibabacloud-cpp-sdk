@@ -90,7 +90,7 @@ namespace Models
 
 
       protected:
-        // The value of the API Key.
+        // The value of the API key.
         // 
         // This parameter is required.
         shared_ptr<string> apiKey_ {};
@@ -107,7 +107,7 @@ namespace Models
 
 
     protected:
-      // The credential content for the API Key credential type.
+      // The credential content for the API key type.
       shared_ptr<CredentialContent::ApiKeyContent> apiKeyContent_ {};
     };
 
@@ -173,7 +173,7 @@ namespace Models
 
 
   protected:
-    // The credential content.
+    // The content of the credential.
     // 
     // This parameter is required.
     shared_ptr<CreateUserExclusiveCredentialRequest::CredentialContent> credentialContent_ {};
@@ -187,19 +187,19 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> credentialName_ {};
-    // The scenarios label of the credential. Valid values:
-    // - llm: large language model.
-    // - saas: third-party SaaS service.
+    // The Scenarios label of the credential. Valid values:
+    // - llm: Large language model.
+    // - saas: Third-party SaaS service.
     shared_ptr<string> credentialScenarioLabel_ {};
     // The credential type. Valid values:
-    // - api_key: API Key authentication credential.
-    // - oauth_client: OAuth client authentication credential.
+    // - api_key: API key credential.
+    // - oauth_client: OAuth client credential.
     // 
     // This parameter is required.
     shared_ptr<string> credentialType_ {};
-    // The credential description.
+    // The description of the credential.
     shared_ptr<string> description_ {};
-    // Specifies whether to return the encrypted ciphertext of the credential.
+    // Specifies whether to return the ciphertext of the encrypted credential.
     shared_ptr<bool> returnCiphertext_ {};
   };
 

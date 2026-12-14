@@ -94,19 +94,19 @@ namespace Models
 
 
   protected:
-    // Access credential.
+    // The access token.
     shared_ptr<string> accessToken_ {};
-    // Expiration time of the access credential, as a UNIX timestamp in seconds.
+    // The expiration time of the access token. The value is a UNIX timestamp in seconds.
     shared_ptr<int64_t> expiresAt_ {};
-    // Validity period of the access credential, in seconds.
+    // The validity period of the access token, in seconds.
     shared_ptr<int64_t> expiresIn_ {};
-    // Identity credential.
+    // The ID token.
     shared_ptr<string> idToken_ {};
-    // Refresh token.
+    // The refresh token.
     shared_ptr<string> refreshToken_ {};
-    // Scope.
+    // The scope.
     shared_ptr<string> scope_ {};
-    // Token type.
+    // The token type.
     shared_ptr<string> tokenType_ {};
   };
 

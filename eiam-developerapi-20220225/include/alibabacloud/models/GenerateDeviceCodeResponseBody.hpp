@@ -96,11 +96,11 @@ namespace Models
   protected:
     // The device code.
     shared_ptr<string> deviceCode_ {};
-    // The time when the token expires. This value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+    // The expiration time in the UNIX timestamp format, in seconds.
     shared_ptr<int64_t> expiresAt_ {};
-    // The remaining validity period of the device code. Unit: seconds.
+    // The validity period in seconds.
     shared_ptr<int64_t> expiresIn_ {};
-    // The timeout period of the request token. Unit: seconds.
+    // The timeout period for requesting the token endpoint, in seconds.
     shared_ptr<int64_t> interval_ {};
     // The user authorization code.
     shared_ptr<string> userCode_ {};

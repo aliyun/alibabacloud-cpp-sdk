@@ -112,7 +112,7 @@ namespace Models
 
 
   protected:
-    // The time when the group was created. The value is a UNIX timestamp. Unit: milliseconds.
+    // The time when the group was created. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> createTime_ {};
     // The group description.
     shared_ptr<string> description_ {};
@@ -122,13 +122,13 @@ namespace Models
     shared_ptr<string> groupId_ {};
     // The group name.
     shared_ptr<string> groupName_ {};
-    // The source ID of the group.
+    // The group source ID.
     shared_ptr<string> groupSourceId_ {};
-    // The source type of the group. Valid values: build_in, ding_talk, ad, and ldap.
+    // The group source type. Valid values: build_in (custom), ding_talk (DingTalk import), ad (AD import), and ldap (LDAP import).
     shared_ptr<string> groupSourceType_ {};
     // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // The time when the group was last updated. The value is a UNIX timestamp. Unit: milliseconds.
+    // The time when the group was last updated. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> updateTime_ {};
   };
 

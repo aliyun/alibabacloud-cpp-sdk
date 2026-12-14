@@ -84,21 +84,21 @@ namespace Models
 
 
   protected:
-    // ID of the authentication token consumer.
+    // The ID of the authentication token consumer.
     // 
     // This parameter is required.
     shared_ptr<string> consumerId_ {};
-    // Credential provider identifier.
+    // The identifier of the credential provider.
     // 
     // This parameter is required.
     shared_ptr<string> credentialProviderIdentifier_ {};
-    // Indicates whether the authentication token is expired.
+    // Specifies whether the authentication token is expired.
     shared_ptr<bool> expired_ {};
-    // Maximum number of records to return in this paged query.
+    // The maximum number of records to return for the current paging in the paged query.
     shared_ptr<int64_t> maxResults_ {};
-    // Token that marks the start of the next page in a paged query.
+    // The paging token for the paged query. This token specifies the starting position index for the next page.
     shared_ptr<string> nextToken_ {};
-    // Indicates whether the authentication token is revoked.
+    // Specifies whether the authentication token is revoked.
     shared_ptr<bool> revoked_ {};
   };
 

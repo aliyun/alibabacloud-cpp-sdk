@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The email address of the user who owns the account.
+    // The email address of the account.
     // 
     // This parameter is required.
     shared_ptr<string> email_ {};

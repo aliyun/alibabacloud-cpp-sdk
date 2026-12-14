@@ -154,7 +154,7 @@ namespace Models
 
 
       protected:
-        // The value of the API Key.
+        // The value of the API key.
         shared_ptr<string> apiKey_ {};
       };
 
@@ -179,7 +179,7 @@ namespace Models
 
 
     protected:
-      // The credential content of the API Key credential type.
+      // The credential content of the API key credential type.
       shared_ptr<CredentialContent::ApiKeyContent> apiKeyContent_ {};
       // The credential content of the OAuth client authentication credential type.
       shared_ptr<CredentialContent::OauthClientContent> oauthClientContent_ {};
@@ -312,13 +312,13 @@ namespace Models
 
 
   protected:
-    // The creation time, in UNIX timestamp format. Unit: milliseconds.
+    // The creation time. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> createTime_ {};
     // The credential content.
     shared_ptr<ObtainCredentialResponseBody::CredentialContent> credentialContent_ {};
     // The creation type of the credential. Valid values:
     // - system_init: Created by the system.
-    // - user_custom: Created by the user.
+    // - user_custom: Created by a user.
     shared_ptr<string> credentialCreationType_ {};
     // The external unique identifier of the credential.
     shared_ptr<string> credentialExternalId_ {};
@@ -328,19 +328,19 @@ namespace Models
     shared_ptr<string> credentialIdentifier_ {};
     // The credential name.
     shared_ptr<string> credentialName_ {};
-    // The Scenarios label of the credential. Valid values:
+    // The scenarios label of the credential. Valid values:
     // - llm: Large language model.
     // - saas: Third-party SaaS service.
     shared_ptr<string> credentialScenarioLabel_ {};
     // The credential sharing scope.
     shared_ptr<string> credentialSharingScope_ {};
-    // The subject ID that the credential belongs to.
+    // The ID of the subject to which the credential belongs.
     shared_ptr<string> credentialSubjectId_ {};
-    // The subject type that the credential belongs to. Valid values:
+    // The subject type to which the credential belongs. Valid values:
     // - authentication_token_provider: Authentication token provider.
     shared_ptr<string> credentialSubjectType_ {};
     // The credential type. Valid values:
-    // - api_key: API Key authentication credential.
+    // - api_key: API key authentication credential.
     // - oauth_client: OAuth client authentication credential.
     shared_ptr<string> credentialType_ {};
     // The credential description.
@@ -353,7 +353,7 @@ namespace Models
     // - enabled: Enabled.
     // - disabled: Disabled.
     shared_ptr<string> status_ {};
-    // The update time, in UNIX timestamp format. Unit: milliseconds.
+    // The update time. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> updateTime_ {};
   };
 

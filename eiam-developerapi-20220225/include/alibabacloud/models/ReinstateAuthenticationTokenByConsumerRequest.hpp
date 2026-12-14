@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> consumerId_ {};
-    // The credential provider identifier.
+    // The identifier of the credential provider.
     // 
     // This parameter is required.
     shared_ptr<string> credentialProviderIdentifier_ {};

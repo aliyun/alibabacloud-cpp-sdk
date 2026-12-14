@@ -48,17 +48,15 @@ namespace Models
 
 
   protected:
-    // The original authentication token.
+    // The plaintext of the authentication token.
     // 
-    // > You can pass either the original authentication token or its derived short token.
+    // > You can pass either the plaintext of the authentication token or its derived short token.
     // 
     // This parameter is required.
     shared_ptr<string> token_ {};
-    // A hint about the authentication token type.
+    // The authentication token type hint.
     // 
-    // >Notice: 
-    // 
-    // Do not provide a value for this parameter.
+    // >Notice: Currently, no value is required.
     shared_ptr<string> tokenTypeHint_ {};
   };
 

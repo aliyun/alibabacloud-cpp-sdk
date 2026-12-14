@@ -88,15 +88,15 @@ namespace Models
     shared_ptr<string> accessToken_ {};
     // The expiration time. The value is a UNIX timestamp in seconds.
     shared_ptr<int64_t> expiresAt_ {};
-    // The validity period of the token in seconds.
+    // The validity period, in seconds.
     shared_ptr<int64_t> expiresIn_ {};
     // The ID token.
     shared_ptr<string> idToken_ {};
     // The refresh token.
     shared_ptr<string> refreshToken_ {};
     // The token type. Valid values:
-    // Basic - Basic type
-    // Bearer - Bearer type
+    // - Basic: Basic type.
+    // - Bearer: Bearer type.
     shared_ptr<string> tokenType_ {};
   };
 
