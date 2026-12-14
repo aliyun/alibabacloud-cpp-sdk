@@ -98,7 +98,7 @@ namespace Models
     shared_ptr<string> cenId_ {};
     // The environment.
     shared_ptr<string> environment_ {};
-    // The language type.
+    // The language.
     shared_ptr<string> lang_ {};
     // The UID of the Cloud Firewall member account.
     shared_ptr<string> memberUid_ {};
