@@ -136,6 +136,9 @@
 #include <alibabacloud/models/ListSatellitesRequest.hpp>
 #include <alibabacloud/models/ListSatellitesResponseBody.hpp>
 #include <alibabacloud/models/ListSatellitesResponse.hpp>
+#include <alibabacloud/models/ListTasksRequest.hpp>
+#include <alibabacloud/models/ListTasksResponseBody.hpp>
+#include <alibabacloud/models/ListTasksResponse.hpp>
 #include <alibabacloud/models/ListThreadsRequest.hpp>
 #include <alibabacloud/models/ListThreadsShrinkRequest.hpp>
 #include <alibabacloud/models/ListThreadsResponseBody.hpp>

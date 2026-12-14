@@ -331,7 +331,7 @@ namespace STAROps20260428
       /**
        * @summary Deletes a mission.
        *
-       * @description Deletes a specified mission and its associated scheduling configurations.
+       * @description Deletes the specified mission and its associated scheduling configurations.
        *
        * @param request DeleteMissionRequest
        * @param headers map
@@ -343,7 +343,7 @@ namespace STAROps20260428
       /**
        * @summary Deletes a mission.
        *
-       * @description Deletes a specified mission and its associated scheduling configurations.
+       * @description Deletes the specified mission and its associated scheduling configurations.
        *
        * @param request DeleteMissionRequest
        * @return DeleteMissionResponse
@@ -611,9 +611,9 @@ namespace STAROps20260428
       Models::GetMcpServiceResponse getMcpService(const string &name, const string &mcpServiceName, const Models::GetMcpServiceRequest &request);
 
       /**
-       * @summary Queries the complete configuration information of a specified mission.
+       * @summary Queries the full configuration of a specified mission.
        *
-       * @description Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
+       * @description Queries the complete definition of a mission by its name, including the basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
        *
        * @param request GetMissionRequest
        * @param headers map
@@ -623,9 +623,9 @@ namespace STAROps20260428
       Models::GetMissionResponse getMissionWithOptions(const string &name, const Models::GetMissionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the complete configuration information of a specified mission.
+       * @summary Queries the full configuration of a specified mission.
        *
-       * @description Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
+       * @description Queries the complete definition of a mission by its name, including the basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
        *
        * @param request GetMissionRequest
        * @return GetMissionResponse
@@ -833,7 +833,7 @@ namespace STAROps20260428
       /**
        * @summary Lists missions.
        *
-       * @description Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.
+       * @description Performs a paged query to list missions under the current account. Supports paging and filtering by digital employee name.
        *
        * @param request ListMissionsRequest
        * @param headers map
@@ -845,7 +845,7 @@ namespace STAROps20260428
       /**
        * @summary Lists missions.
        *
-       * @description Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.
+       * @description Performs a paged query to list missions under the current account. Supports paging and filtering by digital employee name.
        *
        * @param request ListMissionsRequest
        * @return ListMissionsResponse
@@ -919,6 +919,28 @@ namespace STAROps20260428
       Models::ListSatellitesResponse listSatellites(const string &name, const Models::ListSatellitesRequest &request);
 
       /**
+       * @summary Lists the tasks of a mission.
+       *
+       * @description Performs a paging query for tasks under a specified mission. Supports filtering by blueprint ID, task status, and trigger time range, and summarizes the number of tasks by status. Tasks are returned in descending order of trigger time.
+       *
+       * @param request ListTasksRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListTasksResponse
+       */
+      Models::ListTasksResponse listTasksWithOptions(const string &name, const Models::ListTasksRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Lists the tasks of a mission.
+       *
+       * @description Performs a paging query for tasks under a specified mission. Supports filtering by blueprint ID, task status, and trigger time range, and summarizes the number of tasks by status. Tasks are returned in descending order of trigger time.
+       *
+       * @param request ListTasksRequest
+       * @return ListTasksResponse
+       */
+      Models::ListTasksResponse listTasks(const string &name, const Models::ListTasksRequest &request);
+
+      /**
        * @summary Lists sessions.
        *
        * @description Lists sessions.
@@ -965,7 +987,7 @@ namespace STAROps20260428
       /**
        * @summary Runs a Mission blueprint.
        *
-       * @description Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.
+       * @description Immediately triggers a task execution for an enabled blueprint under the specified Mission and returns the generated session ID and task ID.
        *
        * @param request RunMissionTaskRequest
        * @param headers map
@@ -977,7 +999,7 @@ namespace STAROps20260428
       /**
        * @summary Runs a Mission blueprint.
        *
-       * @description Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.
+       * @description Immediately triggers a task execution for an enabled blueprint under the specified Mission and returns the generated session ID and task ID.
        *
        * @param request RunMissionTaskRequest
        * @return RunMissionTaskResponse
@@ -1093,7 +1115,7 @@ namespace STAROps20260428
       /**
        * @summary Updates the configuration of a specified mission.
        *
-       * @description Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.
+       * @description Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and subfields under configuration that are not provided retain their original values. The digitalEmployeeName and variables fields cannot be modified.
        *
        * @param request UpdateMissionRequest
        * @param headers map
@@ -1105,7 +1127,7 @@ namespace STAROps20260428
       /**
        * @summary Updates the configuration of a specified mission.
        *
-       * @description Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.
+       * @description Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and subfields under configuration that are not provided retain their original values. The digitalEmployeeName and variables fields cannot be modified.
        *
        * @param request UpdateMissionRequest
        * @return UpdateMissionResponse

@@ -105,11 +105,11 @@ namespace Models
 
 
     protected:
-      // The mapping of human-in-the-loop (HIL) interactive card recipients grouped by IM platform identifier. The identifiers are in lowercase and support dingtalk, feishu, lark, wecom, slack, and msteams.
+      // The mapping of human-in-the-loop (HIL) interactive card recipients grouped by IM platform identifier. Supported lowercase identifiers include dingtalk, feishu, lark, wecom, slack, and msteams.
       shared_ptr<map<string, vector<MissionConnectorTarget>>> hilChannels_ {};
-      // The ID of the region associated with the notification policy. You must specify this parameter together with workspace.
+      // The ID of the region associated with the notification policy. This parameter must be specified together with workspace.
       shared_ptr<string> region_ {};
-      // The name of the observability workspace associated with the notification policy. You must specify this parameter together with region.
+      // The name of the observability workspace associated with the notification policy. This parameter must be specified together with region.
       shared_ptr<string> workspace_ {};
     };
 
@@ -244,25 +244,25 @@ namespace Models
 
 
     protected:
-      // Reserved field. This field is not currently supported. The voice call notification channel is disabled. Do not use this field.
+      // Reserved field. This field is currently not supported. The voice call notification channel is disabled. Do not use this field.
       shared_ptr<vector<string>> call_ {};
-      // The notification receiving target mapping grouped by IM platform identifier. The identifier is in lowercase and supports dingtalk, feishu, lark, wecom, slack, and msteams.
+      // The mapping of notification receiving targets grouped by IM platform identifier. The identifier is in lowercase and supports dingtalk, feishu, lark, wecom, slack, and msteams.
       shared_ptr<map<string, vector<MissionConnectorTarget>>> connector_ {};
-      // Reserved field. This field is not currently supported. The contact group notification channel is not active. Do not use this field.
+      // Reserved field. This field is currently not supported. The contact group notification channel is not active. Do not use this field.
       shared_ptr<vector<string>> contactGroup_ {};
       // The list of CloudMonitor DingTalk chatbot IDs.
       shared_ptr<vector<string>> dingtalk_ {};
       // The list of CloudMonitor contact IDs. Each contact must have an email address configured.
       shared_ptr<vector<string>> email_ {};
-      // The list of CloudMonitor Lark chatbot IDs.
+      // The list of Lark chatbot IDs for CloudMonitor.
       shared_ptr<vector<string>> feishu_ {};
-      // The list of CloudMonitor Slack chatbot IDs.
+      // The list of CloudMonitor Slack bot IDs.
       shared_ptr<vector<string>> slack_ {};
       // The list of CloudMonitor contact IDs. Each contact must have a phone number configured.
       shared_ptr<vector<string>> sms_ {};
-      // The list of CloudMonitor custom alert webhook IDs.
+      // The list of custom alert webhook IDs for CloudMonitor.
       shared_ptr<vector<string>> webhook_ {};
-      // The list of CloudMonitor WeCom chatbot IDs.
+      // The list of CloudMonitor WeCom bot IDs.
       shared_ptr<vector<string>> wechat_ {};
     };
 
@@ -333,15 +333,15 @@ namespace Models
 
 
     protected:
-      // Reserved field. Not currently supported. The maximum credit quota for the mission. Currently, this value is only saved and echoed back, and does not trigger quota interception. Do not rely on this field.
+      // Reserved field. Not supported. The maximum credit quota for the mission. Currently, it is only saved and echoed back without triggering quota interception. Do not rely on this field.
       shared_ptr<int32_t> credits_ {};
-      // The user-defined extended configuration key-value pairs. The value is a JSON object where values only support strings. The platform only persistently saves and echoes back the configuration without parsing the specific content.
+      // The user-defined extended configuration key-value pairs, formatted as a JSON object with string values. The platform only persistently saves and echoes back the configuration without parsing the specific content.
       Darabonba::Json customConfig_ {};
-      // Specifies whether to enable login-free share links for task report artifacts.
+      // Specifies whether to enable the logon-free sharing link for task report artifacts.
       shared_ptr<bool> enableShareToken_ {};
       // The JSON string for model configuration. It supports specifying provider and modelId (which must be provided in pairs), as well as inference parameters such as temperature, maxTokens, contextWindow, enableThinking, thinkingBudget, preserveThinking, and reasoningEffort.
       shared_ptr<string> modelConfig_ {};
-      // The execution plan description of the mission in Markdown text. This parameter is optional and is used to guide task execution after configuration. If it is not empty, the length must be 256 to 40,960 bytes.
+      // The execution plan description of the mission in Markdown text. This parameter is optional and is used to guide task execution after configuration. If not empty, the length must be 256 to 40,960 bytes.
       shared_ptr<string> plan_ {};
     };
 
@@ -527,10 +527,7 @@ namespace Models
 
 
       protected:
-        // The concurrent execution control policy for event triggers. Settings:
-        // - skip: skips the current trigger if the number of nodes in concurrent execution reaches maxConcurrency.
-        // - queue: does not queue the node currently and will execute as a direct trigger.
-        // Default value: skip.
+        // The concurrent execution control policy for event triggers. If set to skip, the current trigger is skipped when the number of concurrent tasks reaches maxConcurrency. If set to queue, tasks are not currently queued and are executed as direct triggers. Default value: skip.
         shared_ptr<string> concurrencyPolicy_ {};
         // The event aggregation debounce time window in seconds. Valid values: 60 to 3600. Default value: 300.
         shared_ptr<int32_t> debounceSeconds_ {};
@@ -542,7 +539,7 @@ namespace Models
         shared_ptr<bool> enabled_ {};
         // The unique identifier of the blueprint. It must be unique within the current mission and be 1 to 64 characters in length.
         shared_ptr<string> id_ {};
-        // The name of the Simple Log Service (SLS) Logstore to which the event source belongs. This parameter must be specified together with project.
+        // The name of the SLS Logstore to which the event source belongs. This parameter must be specified together with project.
         shared_ptr<string> logstore_ {};
         // The maximum number of concurrent event-triggered tasks. Valid values: 1 to 100. Default value: 1.
         shared_ptr<int32_t> maxConcurrency_ {};
@@ -552,13 +549,13 @@ namespace Models
         shared_ptr<string> project_ {};
         // The execution instruction (prompt) passed to the digital employee when the task is triggered. The length cannot exceed 65,536 characters.
         shared_ptr<string> prompt_ {};
-        // The SPL statement for event filtering. It must start with an asterisk (*) and use pipe filtering (for example, * | where level = \"ERROR\"). If this parameter is left empty, all events are forwarded.
+        // The Search Processing Language (SPL) statement for event filtering. It must start with an asterisk (*) and use pipe filtering, such as * | where level = \"ERROR\". If left empty, all events are forwarded.
         shared_ptr<string> spl_ {};
-        // The task timeout period in seconds. Valid values: 60 to 7200. Default value: 3600. Automatic event triggers do not currently enforce timeout cancellation based on this value. It is only used to check the time window for incomplete tasks when manually triggered through RunMissionTask.
+        // The task timeout period in seconds. Valid values: 60 to 7200. Default value: 3600. Automatic event triggers do not currently cancel tasks based on this timeout value. It is only used to check the time window for incomplete tasks when manually triggered by using RunMissionTask.
         shared_ptr<int32_t> timeoutSeconds_ {};
-        // The custom variable key-value pairs passed to the blueprint task. The value is a JSON object where values are strings.
+        // The custom variable key-value pairs passed to the blueprint task, formatted as a JSON object with string values.
         Darabonba::Json variables_ {};
-        // The name of the observable workspace to which the listened events belong. You can specify this parameter alone or in combination with project or logstore.
+        // The name of the observability workspace to which the listened events belong. You can specify this parameter alone or use it together with project and logstore.
         shared_ptr<string> workspace_ {};
       };
 
@@ -703,10 +700,7 @@ namespace Models
 
 
       protected:
-        // The concurrent execution policy. Valid values:
-        // - skip: Skips the current trigger if the previous task is not completed.
-        // - queue: Queues the task for execution.
-        // Default value: skip.
+        // The concurrent execution policy. Valid values: skip (skips the current trigger if the previous task is not completed) and queue (queues the task for execution). Default value: skip.
         shared_ptr<string> concurrencyPolicy_ {};
         // The standard cron expression. The minimum trigger interval is 5 minutes, and the length cannot exceed 256 characters.
         shared_ptr<string> cronExpression_ {};
@@ -724,13 +718,13 @@ namespace Models
         shared_ptr<int32_t> priority_ {};
         // The execution instruction (prompt) passed to the digital employee when the task is triggered. The length cannot exceed 65,536 characters.
         shared_ptr<string> prompt_ {};
-        // Reserved field. Not currently supported. Specifies whether to trigger execution immediately after creation or enabling. Do not use this field.
+        // Reserved field. Not supported. Specifies whether to trigger execution immediately after creation or enabling. Do not use this field.
         shared_ptr<bool> runImmediately_ {};
         // The scheduling time zone in the ±HHMM format. Default value: +0800.
         shared_ptr<string> timeZone_ {};
         // The timeout period for a single task execution in seconds. Valid values: 60 to 7200. Default value: 3600.
         shared_ptr<int32_t> timeoutSeconds_ {};
-        // The custom variable key-value pairs passed to the blueprint task. The value is a JSON object where values are strings.
+        // The custom variable key-value pairs passed to the blueprint task, formatted as a JSON object with string values.
         Darabonba::Json variables_ {};
       };
 
@@ -875,34 +869,31 @@ namespace Models
 
 
       protected:
-        // (Reserved field. Not currently supported.) The concurrent execution policy. Valid values:
-        // - skip: Skips the current trigger if the previous task is not completed.
-        // - queue: Queues the task for execution.
-        // Default value: skip.
+        // (Reserved field. Not supported.) The concurrent execution policy. Valid values: skip (skips the current trigger if the previous task is not completed) and queue (queues the task for execution). Default value: skip.
         shared_ptr<string> concurrencyPolicy_ {};
-        // (Reserved field. Not currently supported.) The trigger delay time in seconds. Valid values: 0 to 86400. Default value: 0.
+        // (Reserved field. Not supported.) The trigger delay time in seconds. Valid values: 0 to 86400. Default value: 0.
         shared_ptr<int32_t> delay_ {};
-        // (Reserved field. Not currently supported.) The description of the blueprint. The length cannot exceed 512 characters.
+        // (Reserved field. Not supported.) The description of the blueprint. The length cannot exceed 512 characters.
         shared_ptr<string> description_ {};
-        // (Reserved field. Not currently supported.) The display name of the blueprint. The length cannot exceed 255 characters.
+        // (Reserved field. Not supported.) The display name of the blueprint. The length cannot exceed 255 characters.
         shared_ptr<string> displayName_ {};
-        // (Reserved field. Not currently supported.) Specifies whether the blueprint is enabled.
+        // (Reserved field. Not supported.) Specifies whether the blueprint is enabled.
         shared_ptr<bool> enabled_ {};
-        // (Reserved field. Not currently supported.) The unique identifier of the blueprint. It must be unique within the current mission and be 1 to 64 characters in length.
+        // (Reserved field. Not supported.) The unique identifier of the blueprint. It must be unique within the current mission and be 1 to 64 characters in length.
         shared_ptr<string> id_ {};
-        // (Reserved field. Not currently supported.) The task scheduling priority. Valid values: 1 to 10. A larger value indicates a higher priority. Default value: 1.
+        // (Reserved field. Not supported.) The task scheduling priority. Valid values: 1 to 10. A larger value indicates a higher priority. Default value: 1.
         shared_ptr<int32_t> priority_ {};
-        // (Reserved field. Not currently supported.) The execution instruction (prompt) passed to the digital employee when the task is triggered. The length cannot exceed 65,536 characters.
+        // (Reserved field. Not supported.) The execution instruction (prompt) passed to the digital employee when the task is triggered. The length cannot exceed 65,536 characters.
         shared_ptr<string> prompt_ {};
-        // (Reserved field. Not currently supported.) The iCalendar RRULE recurrence rule expression that complies with RFC 5545. The length cannot exceed 1,024 characters.
+        // (Reserved field. Not supported.) The iCalendar RRULE recurrence rule expression that complies with RFC 5545. The length cannot exceed 1,024 characters.
         shared_ptr<string> rrule_ {};
-        // (Reserved field. Not currently supported.) Specifies whether to trigger execution immediately after creation or enabling. Do not use this field.
+        // (Reserved field. Not supported.) Specifies whether to trigger execution immediately after creation or enabling. Do not use this field.
         shared_ptr<bool> runImmediately_ {};
-        // (Reserved field. Not currently supported.) The scheduling time zone in the ±HHMM format. Default value: +0800.
+        // (Reserved field. Not supported.) The scheduling time zone in the ±HHMM format. Default value: +0800.
         shared_ptr<string> timeZone_ {};
-        // (Reserved field. Not currently supported.) The timeout period for a single task execution in seconds. Valid values: 60 to 7200. Default value: 3600.
+        // (Reserved field. Not supported.) The timeout period for a single task execution in seconds. Valid values: 60 to 7200. Default value: 3600.
         shared_ptr<int32_t> timeoutSeconds_ {};
-        // (Reserved field. Not currently supported.) The custom variable key-value pairs passed to the blueprint task. The value is a JSON object where values are strings.
+        // (Reserved field. Not supported.) The custom variable key-value pairs passed to the blueprint task, formatted as a JSON object with string values.
         Darabonba::Json variables_ {};
       };
 
@@ -936,9 +927,9 @@ namespace Models
 
 
     protected:
-      // Reserved field. Not currently supported. The list of calendar-based scheduled blueprints. Do not use this field.
+      // Reserved field. Not supported. The list of calendar-based scheduled blueprints. Do not use this field.
       shared_ptr<vector<Blueprint::Calendar>> calendar_ {};
-      // The list of cron timed scheduling blueprints.
+      // The list of cron-based timed scheduling blueprints.
       shared_ptr<vector<Blueprint::Cron>> cron_ {};
       // The list of event-triggered blueprints based on log or workspace events.
       shared_ptr<vector<Blueprint::Event>> event_ {};
@@ -1064,9 +1055,9 @@ namespace Models
     shared_ptr<string> digitalEmployeeName_ {};
     // The display name of the mission.
     shared_ptr<string> displayName_ {};
-    // Indicates whether the mission is enabled.
+    // Specifies whether the mission is enabled.
     shared_ptr<bool> enabled_ {};
-    // The name of the mission. The name can contain lowercase letters, digits, hyphens (-), and underscores (_). It must start with a lowercase letter or a digit and cannot exceed 64 characters in length.
+    // The name of the mission. The name can contain lowercase letters, digits, hyphens (-), and underscores (_). It must start with a lowercase letter or a digit and be up to 64 characters in length.
     shared_ptr<string> name_ {};
     // The task notification configuration of the mission, including the list of CloudMonitor notification recipient IDs (the total number of recipients excluding connectors cannot exceed 10) and the IM connector receiving targets.
     shared_ptr<GetMissionResponseBody::Notification> notification_ {};
@@ -1078,7 +1069,7 @@ namespace Models
     // 
     // Use the UTC time format: yyyy-MM-ddTHH:mmZ
     shared_ptr<string> updateTime_ {};
-    // The custom variable key-value pairs at the mission level. This is a JSON object where the values are strings.
+    // The key-value pairs of custom variables at the mission level. The variables are represented as a JSON object with string values.
     Darabonba::Json variables_ {};
   };
 

@@ -124,11 +124,11 @@ namespace Models
 
 
       protected:
-        // The mapping of human-in-the-loop (HIL) interactive card recipients, grouped by IM platform identifier. The identifier must be in lowercase. Valid values: dingtalk, feishu, lark, wecom, slack, and msteams.
+        // The mapping of human-in-the-loop (HIL) interactive card receiving targets, grouped by IM platform identifier. The identifiers are in lowercase and support dingtalk, feishu, lark, wecom, slack, and msteams.
         shared_ptr<map<string, vector<MissionConnectorTarget>>> hilChannels_ {};
-        // The ID of the region associated with the notification policy. This parameter must be specified together with workspace.
+        // The ID of the region associated with the notification policy. It must be specified together with the workspace.
         shared_ptr<string> region_ {};
-        // The name of the observability workspace associated with the notification policy. This parameter must be specified together with region.
+        // The name of the observability workspace associated with the notification policy. It must be specified together with the region.
         shared_ptr<string> workspace_ {};
       };
 
@@ -205,7 +205,7 @@ namespace Models
     protected:
       // The identifier of the Alibaba Cloud service that hosts the mission. This field is read-only and is empty for regular missions.
       shared_ptr<string> cloudProduct_ {};
-      // The creation time of the mission, in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ).
+      // The time when the mission was created. The time is in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ).
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> createTime_ {};
@@ -213,13 +213,13 @@ namespace Models
       shared_ptr<string> digitalEmployeeName_ {};
       // The display name of the mission.
       shared_ptr<string> displayName_ {};
-      // Indicates whether the mission is enabled.
+      // Specifies whether the mission is enabled overall.
       shared_ptr<bool> enabled_ {};
       // The mission name. The name can contain lowercase letters, digits, hyphens (-), and underscores (_). It must start with a lowercase letter or a digit and can be up to 64 characters in length.
       shared_ptr<string> name_ {};
       // The notification policy configuration for the mission, including the event routing region, workspace, and human-in-the-loop (HIL) notification channels.
       shared_ptr<Missions::NotificationPolicy> notificationPolicy_ {};
-      // The last update time of the mission, in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ).
+      // The time when the mission was last updated. The time is in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ).
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> updateTime_ {};
@@ -267,7 +267,7 @@ namespace Models
 
 
   protected:
-    // The actual maximum number of records returned per page in this query.
+    // The actual maximum number of records returned per page for this query.
     shared_ptr<int32_t> maxResults_ {};
     // The list of mission summaries.
     shared_ptr<vector<ListMissionsResponseBody::Missions>> missions_ {};

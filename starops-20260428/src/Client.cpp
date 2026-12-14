@@ -946,7 +946,7 @@ DeleteMcpServiceResponse Client::deleteMcpService(const string &name, const stri
 /**
  * @summary Deletes a mission.
  *
- * @description Deletes a specified mission and its associated scheduling configurations.
+ * @description Deletes the specified mission and its associated scheduling configurations.
  *
  * @param request DeleteMissionRequest
  * @param headers map
@@ -975,7 +975,7 @@ DeleteMissionResponse Client::deleteMissionWithOptions(const string &name, const
 /**
  * @summary Deletes a mission.
  *
- * @description Deletes a specified mission and its associated scheduling configurations.
+ * @description Deletes the specified mission and its associated scheduling configurations.
  *
  * @param request DeleteMissionRequest
  * @return DeleteMissionResponse
@@ -1568,9 +1568,9 @@ GetMcpServiceResponse Client::getMcpService(const string &name, const string &mc
 }
 
 /**
- * @summary Queries the complete configuration information of a specified mission.
+ * @summary Queries the full configuration of a specified mission.
  *
- * @description Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
+ * @description Queries the complete definition of a mission by its name, including the basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
  *
  * @param request GetMissionRequest
  * @param headers map
@@ -1597,9 +1597,9 @@ GetMissionResponse Client::getMissionWithOptions(const string &name, const GetMi
 }
 
 /**
- * @summary Queries the complete configuration information of a specified mission.
+ * @summary Queries the full configuration of a specified mission.
  *
- * @description Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
+ * @description Queries the complete definition of a mission by its name, including the basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
  *
  * @param request GetMissionRequest
  * @return GetMissionResponse
@@ -2088,7 +2088,7 @@ ListMcpServicesResponse Client::listMcpServices(const string &name, const ListMc
 /**
  * @summary Lists missions.
  *
- * @description Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.
+ * @description Performs a paged query to list missions under the current account. Supports paging and filtering by digital employee name.
  *
  * @param request ListMissionsRequest
  * @param headers map
@@ -2131,7 +2131,7 @@ ListMissionsResponse Client::listMissionsWithOptions(const ListMissionsRequest &
 /**
  * @summary Lists missions.
  *
- * @description Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.
+ * @description Performs a paged query to list missions under the current account. Supports paging and filtering by digital employee name.
  *
  * @param request ListMissionsRequest
  * @return ListMissionsResponse
@@ -2292,6 +2292,75 @@ ListSatellitesResponse Client::listSatellites(const string &name, const ListSate
 }
 
 /**
+ * @summary Lists the tasks of a mission.
+ *
+ * @description Performs a paging query for tasks under a specified mission. Supports filtering by blueprint ID, task status, and trigger time range, and summarizes the number of tasks by status. Tasks are returned in descending order of trigger time.
+ *
+ * @param request ListTasksRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListTasksResponse
+ */
+ListTasksResponse Client::listTasksWithOptions(const string &name, const ListTasksRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBlueprintId()) {
+    query["blueprintId"] = request.getBlueprintId();
+  }
+
+  if (!!request.hasEndTime()) {
+    query["endTime"] = request.getEndTime();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["maxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["nextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasStartTime()) {
+    query["startTime"] = request.getStartTime();
+  }
+
+  if (!!request.hasStatus()) {
+    query["status"] = request.getStatus();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListTasks"},
+    {"version" , "2026-04-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/mission/" , Darabonba::Encode::Encoder::percentEncode(name) , "/tasks")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListTasksResponse>();
+}
+
+/**
+ * @summary Lists the tasks of a mission.
+ *
+ * @description Performs a paging query for tasks under a specified mission. Supports filtering by blueprint ID, task status, and trigger time range, and summarizes the number of tasks by status. Tasks are returned in descending order of trigger time.
+ *
+ * @param request ListTasksRequest
+ * @return ListTasksResponse
+ */
+ListTasksResponse Client::listTasks(const string &name, const ListTasksRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listTasksWithOptions(name, request, headers, runtime);
+}
+
+/**
  * @summary Lists sessions.
  *
  * @description Lists sessions.
@@ -2412,7 +2481,7 @@ RecheckSatelliteExtensionResponse Client::recheckSatelliteExtension(const string
 /**
  * @summary Runs a Mission blueprint.
  *
- * @description Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.
+ * @description Immediately triggers a task execution for an enabled blueprint under the specified Mission and returns the generated session ID and task ID.
  *
  * @param request RunMissionTaskRequest
  * @param headers map
@@ -2441,7 +2510,7 @@ RunMissionTaskResponse Client::runMissionTaskWithOptions(const string &name, con
 /**
  * @summary Runs a Mission blueprint.
  *
- * @description Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.
+ * @description Immediately triggers a task execution for an enabled blueprint under the specified Mission and returns the generated session ID and task ID.
  *
  * @param request RunMissionTaskRequest
  * @return RunMissionTaskResponse
@@ -2754,7 +2823,7 @@ UpdateMcpServiceResponse Client::updateMcpService(const string &name, const stri
 /**
  * @summary Updates the configuration of a specified mission.
  *
- * @description Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.
+ * @description Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and subfields under configuration that are not provided retain their original values. The digitalEmployeeName and variables fields cannot be modified.
  *
  * @param request UpdateMissionRequest
  * @param headers map
@@ -2821,7 +2890,7 @@ UpdateMissionResponse Client::updateMissionWithOptions(const string &name, const
 /**
  * @summary Updates the configuration of a specified mission.
  *
- * @description Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.
+ * @description Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and subfields under configuration that are not provided retain their original values. The digitalEmployeeName and variables fields cannot be modified.
  *
  * @param request UpdateMissionRequest
  * @return UpdateMissionResponse
