@@ -399,6 +399,9 @@
 #include <alibabacloud/models/TransferClusterBackupRequest.hpp>
 #include <alibabacloud/models/TransferClusterBackupResponseBody.hpp>
 #include <alibabacloud/models/TransferClusterBackupResponse.hpp>
+#include <alibabacloud/models/TransformDBInstanceToEcsRequest.hpp>
+#include <alibabacloud/models/TransformDBInstanceToEcsResponseBody.hpp>
+#include <alibabacloud/models/TransformDBInstanceToEcsResponse.hpp>
 #include <alibabacloud/models/TransformInstanceChargeTypeRequest.hpp>
 #include <alibabacloud/models/TransformInstanceChargeTypeResponseBody.hpp>
 #include <alibabacloud/models/TransformInstanceChargeTypeResponse.hpp>

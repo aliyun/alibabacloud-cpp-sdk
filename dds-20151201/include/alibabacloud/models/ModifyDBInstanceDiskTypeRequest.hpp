@@ -16,9 +16,11 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AutoPay, autoPay_);
       DARABONBA_PTR_TO_JSON(AutoRenew, autoRenew_);
       DARABONBA_PTR_TO_JSON(BusinessInfo, businessInfo_);
+      DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(CouponNo, couponNo_);
       DARABONBA_PTR_TO_JSON(DBInstanceId, DBInstanceId_);
       DARABONBA_PTR_TO_JSON(DbInstanceStorageType, dbInstanceStorageType_);
+      DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(ExtraParam, extraParam_);
       DARABONBA_PTR_TO_JSON(OrderType, orderType_);
       DARABONBA_PTR_TO_JSON(ProvisionedIops, provisionedIops_);
@@ -28,9 +30,11 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(AutoPay, autoPay_);
       DARABONBA_PTR_FROM_JSON(AutoRenew, autoRenew_);
       DARABONBA_PTR_FROM_JSON(BusinessInfo, businessInfo_);
+      DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(CouponNo, couponNo_);
       DARABONBA_PTR_FROM_JSON(DBInstanceId, DBInstanceId_);
       DARABONBA_PTR_FROM_JSON(DbInstanceStorageType, dbInstanceStorageType_);
+      DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(ExtraParam, extraParam_);
       DARABONBA_PTR_FROM_JSON(OrderType, orderType_);
       DARABONBA_PTR_FROM_JSON(ProvisionedIops, provisionedIops_);
@@ -48,8 +52,9 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->autoPay_ == nullptr
-        && this->autoRenew_ == nullptr && this->businessInfo_ == nullptr && this->couponNo_ == nullptr && this->DBInstanceId_ == nullptr && this->dbInstanceStorageType_ == nullptr
-        && this->extraParam_ == nullptr && this->orderType_ == nullptr && this->provisionedIops_ == nullptr && this->resourceOwnerId_ == nullptr; };
+        && this->autoRenew_ == nullptr && this->businessInfo_ == nullptr && this->clientToken_ == nullptr && this->couponNo_ == nullptr && this->DBInstanceId_ == nullptr
+        && this->dbInstanceStorageType_ == nullptr && this->dryRun_ == nullptr && this->extraParam_ == nullptr && this->orderType_ == nullptr && this->provisionedIops_ == nullptr
+        && this->resourceOwnerId_ == nullptr; };
     // autoPay Field Functions 
     bool hasAutoPay() const { return this->autoPay_ != nullptr;};
     void deleteAutoPay() { this->autoPay_ = nullptr;};
@@ -71,6 +76,13 @@ namespace Models
     inline ModifyDBInstanceDiskTypeRequest& setBusinessInfo(string businessInfo) { DARABONBA_PTR_SET_VALUE(businessInfo_, businessInfo) };
 
 
+    // clientToken Field Functions 
+    bool hasClientToken() const { return this->clientToken_ != nullptr;};
+    void deleteClientToken() { this->clientToken_ = nullptr;};
+    inline string getClientToken() const { DARABONBA_PTR_GET_DEFAULT(clientToken_, "") };
+    inline ModifyDBInstanceDiskTypeRequest& setClientToken(string clientToken) { DARABONBA_PTR_SET_VALUE(clientToken_, clientToken) };
+
+
     // couponNo Field Functions 
     bool hasCouponNo() const { return this->couponNo_ != nullptr;};
     void deleteCouponNo() { this->couponNo_ = nullptr;};
@@ -90,6 +102,13 @@ namespace Models
     void deleteDbInstanceStorageType() { this->dbInstanceStorageType_ = nullptr;};
     inline string getDbInstanceStorageType() const { DARABONBA_PTR_GET_DEFAULT(dbInstanceStorageType_, "") };
     inline ModifyDBInstanceDiskTypeRequest& setDbInstanceStorageType(string dbInstanceStorageType) { DARABONBA_PTR_SET_VALUE(dbInstanceStorageType_, dbInstanceStorageType) };
+
+
+    // dryRun Field Functions 
+    bool hasDryRun() const { return this->dryRun_ != nullptr;};
+    void deleteDryRun() { this->dryRun_ = nullptr;};
+    inline bool getDryRun() const { DARABONBA_PTR_GET_DEFAULT(dryRun_, false) };
+    inline ModifyDBInstanceDiskTypeRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
 
 
     // extraParam Field Functions 
@@ -122,20 +141,22 @@ namespace Models
 
   protected:
     // Specifies whether to enable automatic payment. Valid values:
-    // - **true**: enables automatic payment. Make sure that your account has sufficient balance.
-    // <props="china">- **false**: disables automatic payment. You can manually pay for the order in the console. Log on to the ApsaraDB for MongoDB console. In the upper-right corner of the page, choose **Expenses** > **Expenses and Costs**. In the left-side navigation pane, choose **Orders** > **My Orders**. On the **Orders** tab, find the target order and complete the payment.
-    // <props="intl">- **false**: disables automatic payment. You can manually pay for the order in the console. Log on to the ApsaraDB for MongoDB console. In the upper-right corner of the page, choose **Expenses** > **Expenses and Costs**. In the left-side navigation pane, click **Order Management**. On the **Orders** page, find the target order and complete the payment.
+    // - **true**: Automatic payment. Make sure that your account has sufficient balance.
+    // <props="china">- **false**: Manual payment in the console. Log on to the ApsaraDB for MongoDB console. In the upper-right corner of the page, choose **Expenses and Costs** > **Expenses and Costs**. In the left-side navigation pane, choose **Orders** > **My Orders**. On the **Orders** tab, find the target order and complete the payment.
+    // <props="intl">- **false**: Manual payment in the console. Log on to the ApsaraDB for MongoDB console. In the upper-right corner of the page, choose **Expenses and Costs** > **Expenses and Costs**. In the left-side navigation pane, click **Order Management**. On the **Orders** page, find the target order and complete the payment.
     // 
     // Default value: **true**.
     shared_ptr<bool> autoPay_ {};
     // Specifies whether to enable auto-renewal. Valid values:
-    // - **true**: enables auto-renewal.
-    // - **false**: disables auto-renewal.
+    // - **true**: Enables auto-renewal.
+    // - **false**: Disables auto-renewal.
     // 
     // Default value: **false**.
     shared_ptr<string> autoRenew_ {};
     // The additional parameter for business information.
     shared_ptr<string> businessInfo_ {};
+    // The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the parameter value on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.
+    shared_ptr<string> clientToken_ {};
     // The coupon code. Default value: `youhuiquan_promotion_option_id_for_blank`.
     shared_ptr<string> couponNo_ {};
     // The instance ID.
@@ -145,20 +166,24 @@ namespace Models
     // The new disk type. Valid values:
     // - **cloud_auto**: ESSD AutoPL cloud disk.
     // 
-    // > Prerequisite: The disk space of the instance must be at least 40 GB before you call this operation. If the disk space is insufficient, call ModifyDBInstanceSpec to expand the disk.
+    // > Prerequisites: The disk space of the instance must be no less than 40 GB before you call this operation. If the disk space is insufficient, call ModifyDBInstanceSpec to expand the disk first.
     shared_ptr<string> dbInstanceStorageType_ {};
+    // Specifies whether to perform a dry run on the request. Valid values:
+    // - true: Performs a dry run without calling the operation. The system checks the request parameters, request format, business limits, and inventory. If the request fails the check, the corresponding error is returned. If the request passes the check, the DryRunOperation error code is returned.
+    // - false (default): Sends a normal request and directly performs the operation after the request passes the check.
+    shared_ptr<bool> dryRun_ {};
     // The additional parameter.
     shared_ptr<string> extraParam_ {};
-    // The specification change type. Valid values:
+    // The configuration change type. Valid values:
     // 
-    // - **UPGRADE**: upgrades the configurations.
-    // - **DOWNGRADE**: downgrades the configurations.
+    // - **UPGRADE**: Upgrades the configuration.
+    // - **DOWNGRADE**: Downgrades the configuration.
     // 
     // > This parameter is available only when the billing method of the instance is subscription.
     shared_ptr<string> orderType_ {};
     // The provisioned performance (IOPS). Valid values: 0 to 50,000.
     // 
-    // > If DbInstanceStorageType is set to cloud_auto, this parameter is conditionally required and can be set to 0. If this parameter is not specified, the API returns InvalidParameter.
+    // > If DbInstanceStorageType is set to cloud_auto, this parameter is conditionally required and can be set to 0. If this parameter is not provided, the API returns InvalidParameter.
     shared_ptr<int64_t> provisionedIops_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
   };

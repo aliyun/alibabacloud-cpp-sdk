@@ -36,6 +36,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(MaintainEndTime, maintainEndTime_);
       DARABONBA_PTR_TO_JSON(MaintainStartTime, maintainStartTime_);
       DARABONBA_PTR_TO_JSON(NetworkType, networkType_);
+      DARABONBA_PTR_TO_JSON(OpenSearch, openSearch_);
       DARABONBA_PTR_TO_JSON(OwnerAccount, ownerAccount_);
       DARABONBA_PTR_TO_JSON(OwnerId, ownerId_);
       DARABONBA_PTR_TO_JSON(Period, period_);
@@ -48,6 +49,9 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ResourceOwnerId, resourceOwnerId_);
       DARABONBA_PTR_TO_JSON(RestoreTime, restoreTime_);
       DARABONBA_PTR_TO_JSON(RestoreType, restoreType_);
+      DARABONBA_PTR_TO_JSON(SearchClass, searchClass_);
+      DARABONBA_PTR_TO_JSON(SearchCount, searchCount_);
+      DARABONBA_PTR_TO_JSON(SearchStorage, searchStorage_);
       DARABONBA_PTR_TO_JSON(SecondaryZoneId, secondaryZoneId_);
       DARABONBA_PTR_TO_JSON(SecurityIPList, securityIPList_);
       DARABONBA_PTR_TO_JSON(SrcDBInstanceId, srcDBInstanceId_);
@@ -83,6 +87,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(MaintainEndTime, maintainEndTime_);
       DARABONBA_PTR_FROM_JSON(MaintainStartTime, maintainStartTime_);
       DARABONBA_PTR_FROM_JSON(NetworkType, networkType_);
+      DARABONBA_PTR_FROM_JSON(OpenSearch, openSearch_);
       DARABONBA_PTR_FROM_JSON(OwnerAccount, ownerAccount_);
       DARABONBA_PTR_FROM_JSON(OwnerId, ownerId_);
       DARABONBA_PTR_FROM_JSON(Period, period_);
@@ -95,6 +100,9 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ResourceOwnerId, resourceOwnerId_);
       DARABONBA_PTR_FROM_JSON(RestoreTime, restoreTime_);
       DARABONBA_PTR_FROM_JSON(RestoreType, restoreType_);
+      DARABONBA_PTR_FROM_JSON(SearchClass, searchClass_);
+      DARABONBA_PTR_FROM_JSON(SearchCount, searchCount_);
+      DARABONBA_PTR_FROM_JSON(SearchStorage, searchStorage_);
       DARABONBA_PTR_FROM_JSON(SecondaryZoneId, secondaryZoneId_);
       DARABONBA_PTR_FROM_JSON(SecurityIPList, securityIPList_);
       DARABONBA_PTR_FROM_JSON(SrcDBInstanceId, srcDBInstanceId_);
@@ -169,11 +177,12 @@ namespace Models
         && this->clusterId_ == nullptr && this->couponNo_ == nullptr && this->DBInstanceClass_ == nullptr && this->DBInstanceDescription_ == nullptr && this->DBInstanceStorage_ == nullptr
         && this->databaseNames_ == nullptr && this->dryRun_ == nullptr && this->encrypted_ == nullptr && this->encryptionKey_ == nullptr && this->engine_ == nullptr
         && this->engineVersion_ == nullptr && this->globalSecurityGroupIds_ == nullptr && this->hiddenZoneId_ == nullptr && this->maintainEndTime_ == nullptr && this->maintainStartTime_ == nullptr
-        && this->networkType_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->period_ == nullptr && this->provisionedIops_ == nullptr
-        && this->readonlyReplicas_ == nullptr && this->regionId_ == nullptr && this->replicationFactor_ == nullptr && this->resourceGroupId_ == nullptr && this->resourceOwnerAccount_ == nullptr
-        && this->resourceOwnerId_ == nullptr && this->restoreTime_ == nullptr && this->restoreType_ == nullptr && this->secondaryZoneId_ == nullptr && this->securityIPList_ == nullptr
-        && this->srcDBInstanceId_ == nullptr && this->srcRegion_ == nullptr && this->storageEngine_ == nullptr && this->storageType_ == nullptr && this->TTLEnabled_ == nullptr
-        && this->tag_ == nullptr && this->vSwitchId_ == nullptr && this->vpcId_ == nullptr && this->zoneId_ == nullptr; };
+        && this->networkType_ == nullptr && this->openSearch_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->period_ == nullptr
+        && this->provisionedIops_ == nullptr && this->readonlyReplicas_ == nullptr && this->regionId_ == nullptr && this->replicationFactor_ == nullptr && this->resourceGroupId_ == nullptr
+        && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->restoreTime_ == nullptr && this->restoreType_ == nullptr && this->searchClass_ == nullptr
+        && this->searchCount_ == nullptr && this->searchStorage_ == nullptr && this->secondaryZoneId_ == nullptr && this->securityIPList_ == nullptr && this->srcDBInstanceId_ == nullptr
+        && this->srcRegion_ == nullptr && this->storageEngine_ == nullptr && this->storageType_ == nullptr && this->TTLEnabled_ == nullptr && this->tag_ == nullptr
+        && this->vSwitchId_ == nullptr && this->vpcId_ == nullptr && this->zoneId_ == nullptr; };
     // accountPassword Field Functions 
     bool hasAccountPassword() const { return this->accountPassword_ != nullptr;};
     void deleteAccountPassword() { this->accountPassword_ = nullptr;};
@@ -328,6 +337,13 @@ namespace Models
     inline CreateDBInstanceRequest& setNetworkType(string networkType) { DARABONBA_PTR_SET_VALUE(networkType_, networkType) };
 
 
+    // openSearch Field Functions 
+    bool hasOpenSearch() const { return this->openSearch_ != nullptr;};
+    void deleteOpenSearch() { this->openSearch_ = nullptr;};
+    inline bool getOpenSearch() const { DARABONBA_PTR_GET_DEFAULT(openSearch_, false) };
+    inline CreateDBInstanceRequest& setOpenSearch(bool openSearch) { DARABONBA_PTR_SET_VALUE(openSearch_, openSearch) };
+
+
     // ownerAccount Field Functions 
     bool hasOwnerAccount() const { return this->ownerAccount_ != nullptr;};
     void deleteOwnerAccount() { this->ownerAccount_ = nullptr;};
@@ -410,6 +426,27 @@ namespace Models
     void deleteRestoreType() { this->restoreType_ = nullptr;};
     inline string getRestoreType() const { DARABONBA_PTR_GET_DEFAULT(restoreType_, "") };
     inline CreateDBInstanceRequest& setRestoreType(string restoreType) { DARABONBA_PTR_SET_VALUE(restoreType_, restoreType) };
+
+
+    // searchClass Field Functions 
+    bool hasSearchClass() const { return this->searchClass_ != nullptr;};
+    void deleteSearchClass() { this->searchClass_ = nullptr;};
+    inline string getSearchClass() const { DARABONBA_PTR_GET_DEFAULT(searchClass_, "") };
+    inline CreateDBInstanceRequest& setSearchClass(string searchClass) { DARABONBA_PTR_SET_VALUE(searchClass_, searchClass) };
+
+
+    // searchCount Field Functions 
+    bool hasSearchCount() const { return this->searchCount_ != nullptr;};
+    void deleteSearchCount() { this->searchCount_ = nullptr;};
+    inline int32_t getSearchCount() const { DARABONBA_PTR_GET_DEFAULT(searchCount_, 0) };
+    inline CreateDBInstanceRequest& setSearchCount(int32_t searchCount) { DARABONBA_PTR_SET_VALUE(searchCount_, searchCount) };
+
+
+    // searchStorage Field Functions 
+    bool hasSearchStorage() const { return this->searchStorage_ != nullptr;};
+    void deleteSearchStorage() { this->searchStorage_ = nullptr;};
+    inline int32_t getSearchStorage() const { DARABONBA_PTR_GET_DEFAULT(searchStorage_, 0) };
+    inline CreateDBInstanceRequest& setSearchStorage(int32_t searchStorage) { DARABONBA_PTR_SET_VALUE(searchStorage_, searchStorage) };
 
 
     // secondaryZoneId Field Functions 
@@ -495,59 +532,59 @@ namespace Models
     // The password of the root account. The password must meet the following requirements:
     // 
     // - It must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
-    // - Special characters include !@#$%^&*()_+-=.
+    // - Special characters include ! @ # $ % ^ & * ( ) _ + - =
     // - It must be 8 to 32 characters in length.
     // 
-    // > For more information about how to resolve the issue where database connection fails due to special characters in the account password in the connection string, see [What do I do if the connection to an ApsaraDB for MongoDB instance fails because the username or password in the connection string contains special characters?](https://help.aliyun.com/document_detail/471568.html).
+    // > For more information about how to troubleshoot the issue where the database connection fails because the account password in the connection string contains special characters, see [What do I do if the connection to an ApsaraDB for MongoDB instance fails because the account password in the connection string contains special characters?](https://help.aliyun.com/document_detail/471568.html).
     shared_ptr<string> accountPassword_ {};
     // Specifies whether to enable auto-renewal for the instance. Valid values:
     // 
-    // - **true**: enables auto-renewal.
-    // - **false**: disables auto-renewal. In this case, you must manually renew the instance. This is the default value.
+    // - **true**: Enables auto-renewal.
+    // - **false**: Disables auto-renewal. Manual renewal is required. This is the default value.
     // 
     // > This parameter is valid and optional only when the **ChargeType** parameter is set to **PrePaid**.
     shared_ptr<string> autoRenew_ {};
-    // The ID of the backup set. You can call the [DescribeBackups](https://help.aliyun.com/document_detail/62172.html) operation to query the backup set ID.
-    // > This parameter is required only when you call this operation to clone an instance from a backup set. You must also specify the **SrcDBInstanceId** parameter.
+    // The ID of the backup set. You can invoke the [DescribeBackups](https://help.aliyun.com/document_detail/62172.html) operation to query the backup set ID.
+    // > This parameter is required only when you invoke this operation to clone instance from a backup set. You must also specify the **SrcDBInstanceId** parameter.
     shared_ptr<string> backupId_ {};
     // The additional parameter for business information.
     shared_ptr<string> businessInfo_ {};
     // The billing method of the instance. Valid values:
     // 
-    // - **PostPaid**: pay-as-you-go. This is the default value.
-    // - **PrePaid**: subscription.
+    // - **PostPaid**: Pay-as-you-go. This is the default value.
+    // - **PrePaid**: Subscription.
     // 
     // > When this parameter is set to **PrePaid**, you must also specify the **Period** parameter.
     shared_ptr<string> chargeType_ {};
-    // The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.
+    // The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The value can be up to 64 ASCII characters in length and cannot contain non-ASCII characters.
     shared_ptr<string> clientToken_ {};
     shared_ptr<string> clusterId_ {};
     // Specifies whether to use a coupon. Valid values:
-    // - **default** or **null**: uses a coupon. This is the default value.
-    // - **youhuiquan_promotion_option_id_for_blank**: does not use a coupon.
+    // - **default** or **null**: Uses a coupon. This is the default value.
+    // - **youhuiquan_promotion_option_id_for_blank**: Does not use a coupon.
     shared_ptr<string> couponNo_ {};
     // The instance type. You can call the [DescribeAvailableResource](https://help.aliyun.com/document_detail/149719.html) operation to query the available instance types.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceClass_ {};
-    // The name of the instance. The name must meet the following requirements:
+    // The instance name. The name must meet the following requirements:
     // 
     // - It must start with a letter or a Chinese character.
-    // - It can contain digits, letters, Chinese characters, underscores (_), periods (.), and hyphens (-).
+    // - It can contain letters, digits, Chinese characters, underscores (_), periods (.), and hyphens (-).
     // - It must be 2 to 256 characters in length.
     shared_ptr<string> DBInstanceDescription_ {};
-    // The instance storage. Unit: GB.
+    // The instance storage space. Unit: GB.
     // 
     // The valid values are subject to the instance type. For details, see [Replica set instance types](https://help.aliyun.com/document_detail/311410.html).
     // 
     // This parameter is required.
     shared_ptr<int32_t> DBInstanceStorage_ {};
-    // The name of the database.
-    // > When you call this operation to clone an instance, you can specify this parameter to specify the databases to be cloned. If you do not specify this parameter, all databases of the instance are cloned.
+    // The names of the databases.
+    // > When you invoke this operation to clone instance, you can specify this parameter to clone specific databases. If you do not specify this parameter, all databases of the instance are cloned.
     shared_ptr<string> databaseNames_ {};
     // Specifies whether to perform a dry run on the request. Valid values:
-    // - true: performs a dry run without calling the operation. The system checks items such as request parameters, request format, business limits, and inventory. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.
-    // - false (default): sends a normal request. After the check succeeds, the operation is directly executed.
+    // - true: Performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+    // - false: Sends the request. If the request passes the check, the operation is performed. Default value: false.
     shared_ptr<bool> dryRun_ {};
     // Specifies whether to enable cloud disk encryption.
     shared_ptr<bool> encrypted_ {};
@@ -566,13 +603,13 @@ namespace Models
     // 
     // > When you call this operation to clone clone instance or restore clone instance from the recycle bin, the value of this parameter must be the same as that of the source instance.
     // 
-    // >Warning: Versions 3.4 and earlier are no longer available for sale.
+    // >Warning: Versions 3.4 and earlier are no longer available for purchase.
     // 
     // This parameter is required.
     shared_ptr<string> engineVersion_ {};
     // The global IP address whitelist templates of the instance. Separate multiple templates with commas (,). Duplicate templates are not allowed. This feature is in canary release.
     shared_ptr<string> globalSecurityGroupIds_ {};
-    // The zone where the hidden node resides. You can specify this parameter for multi-zone deployment. Valid values:
+    // The zone ID of the hidden node. You can specify this parameter to implement multi-zone deployment. Valid values:
     // 
     // - **cn-hangzhou-g**: Hangzhou Zone G.
     // - **cn-hangzhou-h**: Hangzhou Zone H.
@@ -593,7 +630,7 @@ namespace Models
     // - **eu-central-1b**: Frankfurt Zone B.
     // - **eu-central-1c**: Frankfurt Zone C.
     // 
-    // > - This parameter is active only when the instance uses cloud disks.
+    // > - This parameter is active only when the instance uses a cloud disk.
     // > - The value of this parameter cannot be the same as the value of the **ZoneId** or **SecondaryZoneId** parameter.
     shared_ptr<string> hiddenZoneId_ {};
     // The end time of the maintenance window.
@@ -604,17 +641,19 @@ namespace Models
     // 
     // **VPC**: Virtual Private Cloud (VPC).
     shared_ptr<string> networkType_ {};
+    // Specifies whether to enable the search node.
+    shared_ptr<bool> openSearch_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The subscription duration of the instance. Unit: month.
+    // The subscription duration of the instance. Unit: months.
     // 
-    // Valid values: **1** to **9** (integers), **12**, **24**, **36**, and **60**.
+    // Valid values: **1** to **9**, **12**, **24**, **36**, and **60**.
     // 
     // > This parameter is required and valid only when the **ChargeType** parameter is set to **PrePaid**.
     shared_ptr<int32_t> period_ {};
     // The provisioned performance (IOPS). Valid values: 0 to 50000.
     shared_ptr<int64_t> provisionedIops_ {};
-    // The number of **read-only nodes** in the replica set instance. Valid values: **0** to **5** (integers). Default value: **0**.
+    // The number of **read-only nodes** in the replica set instance. Valid values: **0** to **5**. Default value: **0**.
     shared_ptr<string> readonlyReplicas_ {};
     // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query the region ID.
     // > When you call this operation to clone clone instance or restore clone instance from the recycle bin, the value of this parameter must be the same as that of the source instance.
@@ -623,7 +662,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The number of **primary and secondary nodes** in the replica set instance. Valid values:
     // 
-    // - **3** (default)
+    // - **3**: This is the default value.
     // - **5**
     // - **7**
     // 
@@ -632,16 +671,22 @@ namespace Models
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
-    // > This parameter is required only when you call this operation to clone an instance to a specific point in time. You must also specify the **SrcDBInstanceId** parameter.
+    // The point in time to which you want to recover the instance. You can specify any point in time within the last seven days. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
+    // > This parameter is required only when you invoke this operation to clone instance to a specific point in time. You must also specify the **SrcDBInstanceId** parameter.
     shared_ptr<string> restoreTime_ {};
-    // The backup restoration type of the instance. Valid values:
-    // - 0: restores the instance to a specified backup set
-    // - 1: restores the instance to a specified point in time
-    // - 2: restores a released instance to a specified backup set
-    // - 3: restores the instance to a specified geo-redundancy backup set
+    // Recover the instance from a backup.
+    // - 0: Recover the instance to a specified backup set.
+    // - 1: Recover the instance to a specified point in time.
+    // - 2: Recover a released instance to a specified backup set.
+    // - 3: Recover the instance to a specified geo-redundancy backup set.
     shared_ptr<string> restoreType_ {};
-    // The zone where the secondary node resides. You can specify this parameter for multi-zone deployment. Valid values:
+    // The node specifications of the search node.
+    shared_ptr<string> searchClass_ {};
+    // The number of search nodes. Default value: 2.
+    shared_ptr<int32_t> searchCount_ {};
+    // The storage capacity of the search node. Unit: GB.
+    shared_ptr<int32_t> searchStorage_ {};
+    // The zone ID of the secondary node. You can specify this parameter to implement multi-zone deployment. Valid values:
     // 
     // - **cn-hangzhou-g**: Hangzhou Zone G.
     // - **cn-hangzhou-h**: Hangzhou Zone H.
@@ -662,37 +707,37 @@ namespace Models
     // - **eu-central-1b**: Frankfurt Zone B.
     // - **eu-central-1c**: Frankfurt Zone C.
     // 
-    // > - This parameter is active only when the instance uses cloud disks.
+    // > - This parameter is active only when the instance uses a cloud disk.
     // > - The value of this parameter cannot be the same as the value of the **ZoneId** or **HiddenZoneId** parameter.
     shared_ptr<string> secondaryZoneId_ {};
-    // The IP address whitelist of the instance. Separate multiple IP addresses with commas (,). Duplicate IP addresses are not allowed. The following three formats are supported:
+    // The IP address whitelist of the instance. Separate multiple IP addresses with commas (,). Duplicate IP addresses are not allowed. The following formats are supported:
     // 
     // - 0.0.0.0/0
     // - IP address format, such as 10.23.12.24.
-    // - CIDR format, such as 10.23.12.0/24. 24 indicates the length of the prefix in the CIDR block, and the valid range is 1 to 32.
+    // - CIDR block format, such as 10.23.12.0/24. 24 indicates the length of the prefix in the CIDR block, and the valid range is 1 to 32.
     // 
-    // > - You can add up to 1,000 IP addresses or CIDR blocks to each instance. The total number of IP addresses or CIDR blocks in all IP address whitelist groups cannot exceed 1,000.
-    // > - 0.0.0.0/0 indicates that all IP addresses can access the databases of the instance. This is a high-risk setting. Proceed with caution.
+    // > - You can add up to 1,000 IP addresses or CIDR blocks to the whitelist of an instance. The total number of IP addresses or CIDR blocks in all whitelist groups cannot exceed 1,000.
+    // > - 0.0.0.0/0 indicates that all IP addresses can access the instance. This is a high-risk setting. Configure this setting with caution.
     shared_ptr<string> securityIPList_ {};
     // The source instance ID.
-    // > When you call this operation to clone an instance, you must specify this parameter and the **BackupId** or **RestoreTime** parameter. When you call this operation to restore a revoked instance, you only need to specify this parameter, and you do not need to specify the **BackupId** or **RestoreTime** parameter.
+    // > When you invoke this operation to clone instance, you must specify this parameter and the **BackupId** or **RestoreTime** parameter. When you invoke this operation to recover a revoked instance, you only need to specify this parameter, and you do not need to specify the **BackupId** or **RestoreTime** parameter.
     shared_ptr<string> srcDBInstanceId_ {};
-    // The region where the source instance resides.
+    // The region of the source instance.
     // 
     // >- This parameter is required when the backup restoration type is 2 or 3.
     shared_ptr<string> srcRegion_ {};
     // The storage engine of the instance. Set the value to **WiredTiger**.
     // > - When you call this operation to clone clone instance or restore clone instance from the recycle bin, the value of this parameter must be the same as that of the source instance.
-    // > - For more information about the constraints on the selection of storage engines and versions, see [Versions and storage engines](https://help.aliyun.com/document_detail/61906.html).
+    // > - For more information about the constraints on storage engines and versions, see [Versions and storage engines](https://help.aliyun.com/document_detail/61906.html).
     shared_ptr<string> storageEngine_ {};
     // The storage type. Valid values:
     // - **cloud_essd1**: PL1 ESSD.
     // - **cloud_essd2**: PL2 ESSD.
     // - **cloud_essd3**: PL3 ESSD.
     // - **cloud_auto**: ESSD AutoPL cloud disk.
-    // - **local_ssd**: local SSD.
+    // - **local_ssd**: Local SSD.
     // 
-    // > - If you specify cloud_essd1 when you purchase a standalone instance, the instance actually uses a cloud_essd cloud disk.
+    // > - If you purchase a standalone instance and specify cloud_essd1, the instance actually uses an ESSD cloud disk.
     // > - ESSD AutoPL cloud disks are supported only on the Alibaba Cloud China site.
     // > - The default value for instances of version 4.4 and later is **cloud_essd1**.
     // > - The default value for instances of version 4.2 and earlier is **local_ssd**.

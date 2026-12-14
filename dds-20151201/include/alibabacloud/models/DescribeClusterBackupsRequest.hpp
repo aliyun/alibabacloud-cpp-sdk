@@ -175,9 +175,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
-    // The region where the cross-region backup resides.
+    // The region where the geo-redundancy backup resides.
     // 
-    // > This parameter is required when you query cross-region backups.
+    // > This parameter is required when you query geo-redundancy backups.
     shared_ptr<string> destRegion_ {};
     // The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
     // > This parameter does not take effect when BackupId is specified.
@@ -203,7 +203,7 @@ namespace Models
     // The region where the instance resides.
     // 
     // > - This parameter is required when you query the backup sets of a released instance.
-    // > - This parameter is required when you query cross-region backups.
+    // > - This parameter is required when you query geo-redundancy backups.
     shared_ptr<string> srcRegion_ {};
     // The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
     // > This parameter does not take effect when BackupId is specified.

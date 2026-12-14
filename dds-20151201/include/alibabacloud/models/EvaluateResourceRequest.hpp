@@ -164,7 +164,7 @@ namespace Models
     shared_ptr<string> DBInstanceClass_ {};
     // The instance ID. This parameter is required when you evaluate resources for changing instance specifications.
     shared_ptr<string> DBInstanceId_ {};
-    // The database engine. Set the value to **MongoDB**.
+    // The database engine. Valid value: **MongoDB**.
     shared_ptr<string> engine_ {};
     // The database engine version.
     // 
@@ -174,19 +174,19 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     // The number of read-only nodes in the instance. Valid values: **1** to **5**.
     // 
-    // > This parameter is not required for standalone instances<ph props ="china"> or serverless instances</ph>.
+    // > This parameter is not required for standalone instances<ph props ="china"> and serverless instances</ph>.
     shared_ptr<string> readonlyReplicas_ {};
-    // The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) to query available regions.
+    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query available regions.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
     // The number of nodes in the instance.
     // 
-    // - For a standalone instance, set the value to **1**.
+    // - Set the value to **1** for a standalone instance.
     // 
-    // - For an instance with shared storage, set the value to **2**.
+    // - Set the value to **2** for a shared storage instance.
     // 
-    // - For a replica set instance, valid values are **3**, **5**, and **7**.
+    // - Valid values for a replica set instance: **3**, **5**, and **7**.
     // 
     // <props="china">
     // > This parameter is not required for serverless instances.
@@ -195,7 +195,7 @@ namespace Models
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The shard information of the sharded cluster instance. This parameter is required when you evaluate resources for a sharded cluster instance.
     // 
-    // When you evaluate resources for a new sharded cluster instance, you must specify the specifications of each shard in a JSON-formatted character string. Example:
+    // When you evaluate resources for purchasing a new sharded cluster instance, you must specify the specifications of each shard in a JSON-formatted character string. Example:
     // 
     // ```
     // {
@@ -207,30 +207,30 @@ namespace Models
     //          [{"Storage":50,"DBInstanceClass":"dds.shard.standard"},{"Storage":50,"DBInstanceClass":"dds.shard.standard"},   {"Storage":50,"DBInstanceClass":"dds.shard.standard"}]
     //  }
     // ```
-    // The parameter descriptions in the example are as follows:
+    // The metric description in the example is as follows:
     // 
-    //  - ConfigSvrs: the Configserver nodes.
-    //  - Mongos: the mongos nodes.
-    //  - Shards: the shard nodes.
+    //  - ConfigSvrs: the ConfigServer node.
+    //  - Mongos: the mongos node.
+    //  - Shards: the shard node.
     //  - Storage: the storage capacity of the target shard.
-    //  - DBInstanceClass: the instance type of the target shard. For more information, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
+    //  - DBInstanceClass: the instance type of the target shard. For more details, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
     // 
-    // When you evaluate resources for upgrading or downgrading a sharded cluster instance, you only need to specify the node information in a JSON-formatted character string. Example:
+    // When you evaluate resources for the Upgrade/Downgrade of a sharded cluster instance, you only need to specify the node information in a JSON-formatted character string. Example:
     // 
     // ```
     // {
     //      "NodeId": "d-bp147c4d9ca7****", "NodeClass": "dds.shard.standard"
     // } 
     // ```
-    // The parameter descriptions in the example are as follows:
+    // The metric description in the example is as follows:
     // 
     // - NodeId: the ID of the target node.
-    // - NodeClass: the instance type of the target node. For more information, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
+    // - NodeClass: the instance type of the target node. For more details, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
     shared_ptr<string> shardsInfo_ {};
     // The storage capacity of the replica set instance. Unit: GB.
     // > This parameter is required when the instance uses cloud disks.
     shared_ptr<string> storage_ {};
-    // The zone ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) to query available zones.
+    // The zone ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query available zones.
     // 
     // This parameter is required.
     shared_ptr<string> zoneId_ {};

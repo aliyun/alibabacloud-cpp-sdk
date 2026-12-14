@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(CouponNo, couponNo_);
       DARABONBA_PTR_TO_JSON(DBInstanceId, DBInstanceId_);
+      DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(EffectiveTime, effectiveTime_);
       DARABONBA_PTR_TO_JSON(NodesInfo, nodesInfo_);
       DARABONBA_PTR_TO_JSON(OrderType, orderType_);
@@ -39,6 +40,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(CouponNo, couponNo_);
       DARABONBA_PTR_FROM_JSON(DBInstanceId, DBInstanceId_);
+      DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(EffectiveTime, effectiveTime_);
       DARABONBA_PTR_FROM_JSON(NodesInfo, nodesInfo_);
       DARABONBA_PTR_FROM_JSON(OrderType, orderType_);
@@ -65,9 +67,9 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->alignPrimaryZone_ == nullptr
         && this->autoPay_ == nullptr && this->businessInfo_ == nullptr && this->clientToken_ == nullptr && this->couponNo_ == nullptr && this->DBInstanceId_ == nullptr
-        && this->effectiveTime_ == nullptr && this->nodesInfo_ == nullptr && this->orderType_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr
-        && this->regionId_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->targetHiddenZoneId_ == nullptr && this->targetSecondaryZoneId_ == nullptr
-        && this->targetVswitchId_ == nullptr && this->targetZoneId_ == nullptr; };
+        && this->dryRun_ == nullptr && this->effectiveTime_ == nullptr && this->nodesInfo_ == nullptr && this->orderType_ == nullptr && this->ownerAccount_ == nullptr
+        && this->ownerId_ == nullptr && this->regionId_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->targetHiddenZoneId_ == nullptr
+        && this->targetSecondaryZoneId_ == nullptr && this->targetVswitchId_ == nullptr && this->targetZoneId_ == nullptr; };
     // alignPrimaryZone Field Functions 
     bool hasAlignPrimaryZone() const { return this->alignPrimaryZone_ != nullptr;};
     void deleteAlignPrimaryZone() { this->alignPrimaryZone_ = nullptr;};
@@ -108,6 +110,13 @@ namespace Models
     void deleteDBInstanceId() { this->DBInstanceId_ = nullptr;};
     inline string getDBInstanceId() const { DARABONBA_PTR_GET_DEFAULT(DBInstanceId_, "") };
     inline ModifyNodeSpecBatchRequest& setDBInstanceId(string DBInstanceId) { DARABONBA_PTR_SET_VALUE(DBInstanceId_, DBInstanceId) };
+
+
+    // dryRun Field Functions 
+    bool hasDryRun() const { return this->dryRun_ != nullptr;};
+    void deleteDryRun() { this->dryRun_ = nullptr;};
+    inline bool getDryRun() const { DARABONBA_PTR_GET_DEFAULT(dryRun_, false) };
+    inline ModifyNodeSpecBatchRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
 
 
     // effectiveTime Field Functions 
@@ -195,38 +204,43 @@ namespace Models
 
 
   protected:
-    // Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for a multi-zone instance. If you choose not to align the node, one primary/secondary switchover (transient connection) is prevented. Default value: true.
+    // Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for a multi-zone instance. If you choose not to align the primary node, a primary/secondary switchover (transient connection) is avoided. Default value: true.
     shared_ptr<bool> alignPrimaryZone_ {};
     // Specifies whether to enable automatic payment. Valid values:
     // - **true**: enables automatic payment. Make sure that your account has sufficient balance.
-    // <props="china">- **false**: disables automatic payment. You can log on to the ApsaraDB for MongoDB console, choose **Expenses** > **Expenses and Costs** in the upper-right corner, choose **Orders** > **My Orders** in the left-side navigation pane, and then find the target order on the **Orders** tab to complete the payment.
-    // <props="intl">- **false**: disables automatic payment. You can log on to the ApsaraDB for MongoDB console, choose **Expenses** > **Expenses and Costs** in the upper-right corner, click **Order Management** in the left-side navigation pane, and then find the target order on the **Orders** page to complete the payment.
+    // <props="china">- **false**: disables automatic payment. You can log on to the ApsaraDB for MongoDB console, choose **Billing** > **Expenses and Costs** in the upper-right corner, and then choose **Orders** > **My Orders** in the left-side navigation pane. On the **Orders** tab, find the target order and complete the payment.
+    // <props="intl">- **false**: disables automatic payment. You can log on to the ApsaraDB for MongoDB console, choose **Billing** > **Expenses and Costs** in the upper-right corner, and then click **Order Management** in the left-side navigation pane. On the **Orders** page, find the target order and complete the payment.
     // 
     // Default value: **true**.
     shared_ptr<bool> autoPay_ {};
     // The business information.
     shared_ptr<string> businessInfo_ {};
-    // The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain a maximum of 64 ASCII characters and cannot contain non-ASCII characters.
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
     // Specifies whether to use a coupon. Valid values:
     // - **default** or **null**: uses a coupon. This is the default value.
     // - **youhuiquan_promotion_option_id_for_blank**: does not use a coupon.
     shared_ptr<string> couponNo_ {};
-    // The instance ID of the instance whose configurations you want to modify.
+    // The instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
+    // Specifies whether to perform a dry run on the request. Valid values:
+    // - true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+    // - false: sends the request. If the request passes the check, the operation is performed.
+    // Default value: false.
+    shared_ptr<bool> dryRun_ {};
     // The effective period of the configuration change. Valid values:
     // 
     // - **Immediately**: The configuration change takes effect immediately.
-    // - **MaintainTime**: The configuration change takes effect during the maintenance window of the instance.
+    // - **MaintainTime**: The configuration change takes effect within the maintenance window of the instance.
     // 
     // > - You can invoke the [ModifyDBInstanceMaintainTime](https://help.aliyun.com/document_detail/62008.html) operation to modify the maintenance window of the instance.
-    // > - You can invoke the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/62010.html) operation to view the maintenance window of the instance.
+    // > - You can invoke the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/62010.html) operation to query the maintenance window of the instance.
     // 
     // Default value: **Immediately**.
     shared_ptr<string> effectiveTime_ {};
-    // The specifications of the Mongos or shard nodes to be modified. For more information, see [Instance types](https://help.aliyun.com/document_detail/57141.html).
+    // The specifications of the Mongos or shard nodes whose configurations you want to modify. For more information, see [Instance types](https://help.aliyun.com/document_detail/57141.html).
     // 
     // This parameter is required.
     shared_ptr<string> nodesInfo_ {};
@@ -243,29 +257,29 @@ namespace Models
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The destination zone of the hidden node when you migrate the instance across zones and change its configurations at the same time.
-    // >Notice: This parameter is supported only for cloud disk instances.</notice>
+    // The destination zone of the hidden node when you cloud disk instance across zones and change its configurations at the same time.
+    // >Notice: This parameter is supported only for instances with cloud disks.</notice>
     // >Notice: The value of this parameter cannot be the same as the value of the TargetZoneId or TargetSecondaryZoneId parameter.</notice>
     // 
     // > 
-    // > - You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.
+    // > - This parameter is required only when you cloud disk instance across zones and change its configurations at the same time.
     shared_ptr<string> targetHiddenZoneId_ {};
-    // The destination zone of the secondary node when you migrate the instance across zones and change its configurations at the same time.
-    // >Notice: This parameter is supported only for cloud disk instances.</notice>
+    // The destination zone of the secondary node when you cloud disk instance across zones and change its configurations at the same time.
+    // >Notice: This parameter is supported only for instances with cloud disks.</notice>
     // >Notice: The value of this parameter cannot be the same as the value of the TargetZoneId or TargetHiddenZoneId parameter.</notice>
     // > 
-    // > - You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.
+    // > - This parameter is required only when you cloud disk instance across zones and change its configurations at the same time.
     shared_ptr<string> targetSecondaryZoneId_ {};
-    // The ID of the destination vSwitch when you migrate the instance across zones and change its configurations at the same time.
-    // >Notice: This parameter is supported only for cloud disk instances.</notice>
+    // The ID of the destination vSwitch when you cloud disk instance across zones and change its configurations at the same time.
+    // >Notice: This parameter is supported only for instances with cloud disks.</notice>
     // > 
-    // > - You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.
+    // > - This parameter is required only when you cloud disk instance across zones and change its configurations at the same time.
     shared_ptr<string> targetVswitchId_ {};
-    // The destination zone of the primary node when you migrate the instance across zones and change its configurations at the same time.
-    // >Notice: This parameter is supported only for cloud disk instances.</notice>
+    // The destination zone of the primary node when you cloud disk instance across zones and change its configurations at the same time.
+    // >Notice: This parameter is supported only for instances with cloud disks.</notice>
     // >Notice: The value of this parameter cannot be the same as the value of the TargetSecondaryZoneId or TargetHiddenZoneId parameter.</notice>
     // > 
-    // > - You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.
+    // > - This parameter is required only when you cloud disk instance across zones and change its configurations at the same time.
     shared_ptr<string> targetZoneId_ {};
   };
 

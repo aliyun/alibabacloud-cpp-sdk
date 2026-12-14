@@ -169,26 +169,26 @@ namespace Models
   protected:
     // The instance ID.
     // 
-    // If you set the **DBInstanceId** parameter to the ID of a sharded cluster instance, the number of instance IDs is the same as the number of shard nodes. Separate multiple instance IDs with commas (,).
+    // If the **DBInstanceId** parameter is set to the ID of a sharded cluster instance, the number of instance IDs must be the same as the number of shard nodes. Separate multiple instance IDs with commas (,).
     shared_ptr<string> backupId_ {};
-    // The backup task ID.
+    // The backup job ID.
     shared_ptr<string> backupJobId_ {};
     // The instance ID.
-    // > If you set this parameter to the ID of a sharded cluster instance, you must also specify the **NodeId** parameter.
+    // > If the ID of a sharded cluster instance is specified for this parameter, you must also specify the **NodeId** parameter.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
     // The region where the backup resides.
     // 
     // 
-    // > This parameter is required for geo-redundancy backups.
+    // > Required for geo-redundancy.
     shared_ptr<string> destRegion_ {};
-    // The end of the time range to query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format (UTC).
-    // > This parameter is invalid if BackupId is specified.
+    // The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
+    // > This parameter does not take effect if BackupId is specified.
     shared_ptr<string> endTime_ {};
     // Instance ID of the shard node in the sharded cluster instance.
     // 
-    // > This parameter is required if you set the **DBInstanceId** parameter to instance ID of a sharded cluster instance.
+    // > This parameter is required if the **DBInstanceId** parameter is set to instance ID of a sharded cluster instance.
     shared_ptr<string> nodeId_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
@@ -207,13 +207,13 @@ namespace Models
     // The region where the instance resides.
     // 
     // > 
-    // > - This parameter is required to restore a deleted instance.
-    // > - This parameter is required for geo-redundancy backups.
+    // > - Required for restoring deleted instances.
+    // > - Required for geo-redundancy.
     shared_ptr<string> srcRegion_ {};
-    // The beginning of the time range to query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format (UTC).
+    // The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
     // 
     // 
-    // > This parameter is invalid if BackupId is specified.
+    // > This parameter does not take effect if BackupId is specified.
     shared_ptr<string> startTime_ {};
   };
 

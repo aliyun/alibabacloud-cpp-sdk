@@ -94,13 +94,11 @@ namespace Models
 
 
   protected:
-    // Additional business information, provided as a JSON string.
+    // The additional business information parameter.
     shared_ptr<string> businessInfo_ {};
     // Specifies whether to use a coupon. Valid values:
-    // 
-    // - **default** or **null** (default): Use a coupon.
-    // 
-    // - **youhuiquan_promotion_option_id_for_blank**: Do not use a coupon.
+    // - **default** or **null** (default): Uses a coupon.
+    // - **youhuiquan_promotion_option_id_for_blank**: Does not use a coupon.
     shared_ptr<string> couponNo_ {};
     // The instance ID.
     // 

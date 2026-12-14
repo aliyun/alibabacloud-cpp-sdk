@@ -75,7 +75,9 @@ namespace Models
           DARABONBA_PTR_TO_JSON(BackupStartTime, backupStartTime_);
           DARABONBA_PTR_TO_JSON(BackupStatus, backupStatus_);
           DARABONBA_PTR_TO_JSON(BackupType, backupType_);
+          DARABONBA_PTR_TO_JSON(Comment, comment_);
           DARABONBA_PTR_TO_JSON(EngineVersion, engineVersion_);
+          DARABONBA_PTR_TO_JSON(HasSearchBackup, hasSearchBackup_);
           DARABONBA_PTR_TO_JSON(IsAvail, isAvail_);
         };
         friend void from_json(const Darabonba::Json& j, Backup& obj) { 
@@ -94,7 +96,9 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(BackupStartTime, backupStartTime_);
           DARABONBA_PTR_FROM_JSON(BackupStatus, backupStatus_);
           DARABONBA_PTR_FROM_JSON(BackupType, backupType_);
+          DARABONBA_PTR_FROM_JSON(Comment, comment_);
           DARABONBA_PTR_FROM_JSON(EngineVersion, engineVersion_);
+          DARABONBA_PTR_FROM_JSON(HasSearchBackup, hasSearchBackup_);
           DARABONBA_PTR_FROM_JSON(IsAvail, isAvail_);
         };
         Backup() = default ;
@@ -111,8 +115,8 @@ namespace Models
         virtual bool empty() const override { return this->backupDBNames_ == nullptr
         && this->backupDownloadURL_ == nullptr && this->backupEndTime_ == nullptr && this->backupExpireTime_ == nullptr && this->backupId_ == nullptr && this->backupIntranetDownloadURL_ == nullptr
         && this->backupJobId_ == nullptr && this->backupMethod_ == nullptr && this->backupMode_ == nullptr && this->backupName_ == nullptr && this->backupScale_ == nullptr
-        && this->backupSize_ == nullptr && this->backupStartTime_ == nullptr && this->backupStatus_ == nullptr && this->backupType_ == nullptr && this->engineVersion_ == nullptr
-        && this->isAvail_ == nullptr; };
+        && this->backupSize_ == nullptr && this->backupStartTime_ == nullptr && this->backupStatus_ == nullptr && this->backupType_ == nullptr && this->comment_ == nullptr
+        && this->engineVersion_ == nullptr && this->hasSearchBackup_ == nullptr && this->isAvail_ == nullptr; };
         // backupDBNames Field Functions 
         bool hasBackupDBNames() const { return this->backupDBNames_ != nullptr;};
         void deleteBackupDBNames() { this->backupDBNames_ = nullptr;};
@@ -218,11 +222,25 @@ namespace Models
         inline Backup& setBackupType(string backupType) { DARABONBA_PTR_SET_VALUE(backupType_, backupType) };
 
 
+        // comment Field Functions 
+        bool hasComment() const { return this->comment_ != nullptr;};
+        void deleteComment() { this->comment_ = nullptr;};
+        inline string getComment() const { DARABONBA_PTR_GET_DEFAULT(comment_, "") };
+        inline Backup& setComment(string comment) { DARABONBA_PTR_SET_VALUE(comment_, comment) };
+
+
         // engineVersion Field Functions 
         bool hasEngineVersion() const { return this->engineVersion_ != nullptr;};
         void deleteEngineVersion() { this->engineVersion_ = nullptr;};
         inline string getEngineVersion() const { DARABONBA_PTR_GET_DEFAULT(engineVersion_, "") };
         inline Backup& setEngineVersion(string engineVersion) { DARABONBA_PTR_SET_VALUE(engineVersion_, engineVersion) };
+
+
+        // hasSearchBackup Field Functions 
+        bool hasHasSearchBackup() const { return this->hasSearchBackup_ != nullptr;};
+        void deleteHasSearchBackup() { this->hasSearchBackup_ = nullptr;};
+        inline bool getHasSearchBackup() const { DARABONBA_PTR_GET_DEFAULT(hasSearchBackup_, false) };
+        inline Backup& setHasSearchBackup(bool hasSearchBackup) { DARABONBA_PTR_SET_VALUE(hasSearchBackup_, hasSearchBackup) };
 
 
         // isAvail Field Functions 
@@ -248,7 +266,9 @@ namespace Models
         shared_ptr<string> backupStartTime_ {};
         shared_ptr<string> backupStatus_ {};
         shared_ptr<string> backupType_ {};
+        shared_ptr<string> comment_ {};
         shared_ptr<string> engineVersion_ {};
+        shared_ptr<bool> hasSearchBackup_ {};
         shared_ptr<bool> isAvail_ {};
       };
 

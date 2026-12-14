@@ -74,9 +74,9 @@ namespace Models
 
 
     protected:
-      // The key of the tag.
+      // The tag key.
       shared_ptr<string> tagKey_ {};
-      // The values of the tags.
+      // The tag values.
       shared_ptr<vector<string>> tagValues_ {};
     };
 
@@ -107,12 +107,11 @@ namespace Models
 
   protected:
     // The token used to start the next query.
-    // 
-    // > If not all results are returned in the first query, this parameter is returned. You can pass in the value of this parameter in the next query.
+    // > This parameter is returned if a single query does not return all results. You can pass this value in a subsequent query to continue the query.
     shared_ptr<string> nextToken_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Details about the tags.
+    // The tag information.
     shared_ptr<vector<DescribeTagsResponseBody::Tags>> tags_ {};
   };
 

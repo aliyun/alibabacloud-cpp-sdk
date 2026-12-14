@@ -266,13 +266,13 @@ namespace Models
 
   protected:
     shared_ptr<DescribeBinlogFilesResponseBody::Items> items_ {};
-    // The number of entries to return on each page.
+    // The number of entries returned per page.
     shared_ptr<int32_t> maxRecordsPerPage_ {};
-    // The page number of the returned results.
+    // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of binlog files found.
+    // The total number of binary log files.
     shared_ptr<int32_t> totalRecordCount_ {};
   };
 

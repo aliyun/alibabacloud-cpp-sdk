@@ -135,7 +135,7 @@ namespace Models
     shared_ptr<string> DBInstanceId_ {};
     // The database to which the account belongs.
     // 
-    // - The name cannot contain the following characters: \\0, /, \\, ., space, ", and $.
+    // - The name cannot contain the following characters: \0, /, \, ., space, ", and $.
     // - The name cannot be local.
     shared_ptr<string> DBName_ {};
     shared_ptr<string> ownerAccount_ {};

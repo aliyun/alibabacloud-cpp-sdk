@@ -1828,11 +1828,11 @@ namespace Models
           shared_ptr<int64_t> activityId_ {};
           // The activity name.
           shared_ptr<string> activityName_ {};
-          // The price after discount.
+          // The final price after the discount.
           shared_ptr<double> finalFee_ {};
           // The total discount amount.
           shared_ptr<double> finalPromFee_ {};
-          // The promotion ID.
+          // The discount ID.
           shared_ptr<string> optionCode_ {};
           shared_ptr<ContractActivity::OptionIds> optionIds_ {};
           // The original price.
@@ -1915,7 +1915,7 @@ namespace Models
 
 
       protected:
-        // The price reduction ratio.
+        // The price reduction rate.
         shared_ptr<double> cheapRate_ {};
         // The total price on the official website after the price reduction.
         shared_ptr<double> cheapStandAmount_ {};
@@ -1927,7 +1927,7 @@ namespace Models
         shared_ptr<string> differentialName_ {};
         // Indicates whether a contract discount is applied.
         shared_ptr<bool> isContractActivity_ {};
-        // Indicates whether the price reduction margin is displayed.
+        // Specifies whether to display the price reduction margin.
         shared_ptr<string> isShow_ {};
         // The list price.
         shared_ptr<double> listPrice_ {};
@@ -2276,18 +2276,18 @@ namespace Models
       shared_ptr<bool> isContractActivity_ {};
       // The order message.
       shared_ptr<string> message_ {};
-      // The list of promotion information.
+      // The list of promotion activity information.
       shared_ptr<string> optionalPromotions_ {};
       // The original price of the order.
       shared_ptr<string> originalAmount_ {};
-      // The matched promotions.
+      // The matched promotion activities.
       shared_ptr<string> promDetailList_ {};
       shared_ptr<Order::RuleIds> ruleIds_ {};
-      // Indicates whether the discount information is displayed.
+      // Specifies whether to display the discount information.
       shared_ptr<bool> showDiscountInfo_ {};
-      // The discounted price.
+      // The discount price.
       shared_ptr<double> standDiscountPrice_ {};
-      // The standard discounted price.
+      // The discounted price.
       shared_ptr<double> standPrice_ {};
       // The aggregated price of the order.
       shared_ptr<double> totalCostAmount_ {};
@@ -2349,7 +2349,7 @@ namespace Models
     // The order information list.
     shared_ptr<DescribePriceResponseBody::Order> order_ {};
     // The order parameters.
-    // >This parameter is returned only when the **OrderParamOut** parameter is set to **true**.
+    // > This parameter is returned only when the **OrderParamOut** parameter is set to **true**.
     shared_ptr<string> orderParams_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

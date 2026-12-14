@@ -715,7 +715,7 @@ CreateAccountResponse Client::createAccount(const CreateAccountRequest &request)
 /**
  * @summary Creates a backup for an ApsaraDB for MongoDB instance.
  *
- * @description The instance status must be running when you invoke the CreateBackup operation.
+ * @description The instance status must be Running when you invoke the CreateBackup operation.
  *
  * @param request CreateBackupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -730,6 +730,10 @@ CreateBackupResponse Client::createBackupWithOptions(const CreateBackupRequest &
 
   if (!!request.hasBackupRetentionPeriod()) {
     query["BackupRetentionPeriod"] = request.getBackupRetentionPeriod();
+  }
+
+  if (!!request.hasComment()) {
+    query["Comment"] = request.getComment();
   }
 
   if (!!request.hasDBInstanceId()) {
@@ -772,7 +776,7 @@ CreateBackupResponse Client::createBackupWithOptions(const CreateBackupRequest &
 /**
  * @summary Creates a backup for an ApsaraDB for MongoDB instance.
  *
- * @description The instance status must be running when you invoke the CreateBackup operation.
+ * @description The instance status must be Running when you invoke the CreateBackup operation.
  *
  * @param request CreateBackupRequest
  * @return CreateBackupResponse
@@ -786,7 +790,7 @@ CreateBackupResponse Client::createBackup(const CreateBackupRequest &request) {
  * @summary Creates or clones an ApsaraDB for MongoDB replica set instance.
  *
  * @description Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
- * For more information about ApsaraDB for MongoDB instance specifications, see [Instance specifications](https://help.aliyun.com/document_detail/57141.html).
+ * For the specifications of ApsaraDB for MongoDB instances, see [Instance specifications](https://help.aliyun.com/document_detail/57141.html).
  * To create a sharded cluster instance, call the [CreateShardingDBInstance](https://help.aliyun.com/document_detail/61884.html) operation.
  *
  * @param request CreateDBInstanceRequest
@@ -884,6 +888,10 @@ CreateDBInstanceResponse Client::createDBInstanceWithOptions(const CreateDBInsta
     query["NetworkType"] = request.getNetworkType();
   }
 
+  if (!!request.hasOpenSearch()) {
+    query["OpenSearch"] = request.getOpenSearch();
+  }
+
   if (!!request.hasOwnerAccount()) {
     query["OwnerAccount"] = request.getOwnerAccount();
   }
@@ -930,6 +938,18 @@ CreateDBInstanceResponse Client::createDBInstanceWithOptions(const CreateDBInsta
 
   if (!!request.hasRestoreType()) {
     query["RestoreType"] = request.getRestoreType();
+  }
+
+  if (!!request.hasSearchClass()) {
+    query["SearchClass"] = request.getSearchClass();
+  }
+
+  if (!!request.hasSearchCount()) {
+    query["SearchCount"] = request.getSearchCount();
+  }
+
+  if (!!request.hasSearchStorage()) {
+    query["SearchStorage"] = request.getSearchStorage();
   }
 
   if (!!request.hasSecondaryZoneId()) {
@@ -997,7 +1017,7 @@ CreateDBInstanceResponse Client::createDBInstanceWithOptions(const CreateDBInsta
  * @summary Creates or clones an ApsaraDB for MongoDB replica set instance.
  *
  * @description Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
- * For more information about ApsaraDB for MongoDB instance specifications, see [Instance specifications](https://help.aliyun.com/document_detail/57141.html).
+ * For the specifications of ApsaraDB for MongoDB instances, see [Instance specifications](https://help.aliyun.com/document_detail/57141.html).
  * To create a sharded cluster instance, call the [CreateShardingDBInstance](https://help.aliyun.com/document_detail/61884.html) operation.
  *
  * @param request CreateDBInstanceRequest
@@ -1316,8 +1336,16 @@ CreateNodeBatchResponse Client::createNodeBatch(const CreateNodeBatchRequest &re
 CreateNodeRoleTagResponse Client::createNodeRoleTagWithOptions(const CreateNodeRoleTagRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasDBInstanceId()) {
     query["DBInstanceId"] = request.getDBInstanceId();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
   }
 
   if (!!request.hasOwnerAccount()) {
@@ -1458,6 +1486,10 @@ CreateShardingDBInstanceResponse Client::createShardingDBInstanceWithOptions(con
     query["NetworkType"] = request.getNetworkType();
   }
 
+  if (!!request.hasOpenSearch()) {
+    query["OpenSearch"] = request.getOpenSearch();
+  }
+
   if (!!request.hasOwnerAccount()) {
     query["OwnerAccount"] = request.getOwnerAccount();
   }
@@ -1504,6 +1536,18 @@ CreateShardingDBInstanceResponse Client::createShardingDBInstanceWithOptions(con
 
   if (!!request.hasRestoreType()) {
     query["RestoreType"] = request.getRestoreType();
+  }
+
+  if (!!request.hasSearchClass()) {
+    query["SearchClass"] = request.getSearchClass();
+  }
+
+  if (!!request.hasSearchCount()) {
+    query["SearchCount"] = request.getSearchCount();
+  }
+
+  if (!!request.hasSearchStorage()) {
+    query["SearchStorage"] = request.getSearchStorage();
   }
 
   if (!!request.hasSecondaryZoneId()) {
@@ -1799,13 +1843,13 @@ DeleteGlobalSecurityIPGroupResponse Client::deleteGlobalSecurityIPGroup(const De
 }
 
 /**
- * @summary Deletes a shard or mongos node from an ApsaraDB for MongoDB sharded cluster instance.
+ * @summary Deletes a shard or Mongos node from a MongoDB sharded cluster instance.
  *
- * @description When you invoke this operation, the instance must meet the following requirements: 
+ * @description When you invoke this operation, the instance must meet the following conditions: 
  * - The instance status is Running.
  * - The instance is a sharded cluster instance.
  * - The billing method of the instance is pay-as-you-go.
- * - The number of shard or mongos nodes in the instance is greater than 2.
+ * - The number of shard or Mongos nodes in the instance must be greater than 2.
  *
  * @param request DeleteNodeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1820,6 +1864,10 @@ DeleteNodeResponse Client::deleteNodeWithOptions(const DeleteNodeRequest &reques
 
   if (!!request.hasDBInstanceId()) {
     query["DBInstanceId"] = request.getDBInstanceId();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
   }
 
   if (!!request.hasNodeId()) {
@@ -1860,13 +1908,13 @@ DeleteNodeResponse Client::deleteNodeWithOptions(const DeleteNodeRequest &reques
 }
 
 /**
- * @summary Deletes a shard or mongos node from an ApsaraDB for MongoDB sharded cluster instance.
+ * @summary Deletes a shard or Mongos node from a MongoDB sharded cluster instance.
  *
- * @description When you invoke this operation, the instance must meet the following requirements: 
+ * @description When you invoke this operation, the instance must meet the following conditions: 
  * - The instance status is Running.
  * - The instance is a sharded cluster instance.
  * - The billing method of the instance is pay-as-you-go.
- * - The number of shard or mongos nodes in the instance is greater than 2.
+ * - The number of shard or Mongos nodes in the instance must be greater than 2.
  *
  * @param request DeleteNodeRequest
  * @return DeleteNodeResponse
@@ -2933,7 +2981,9 @@ DescribeAvailableEngineVersionResponse Client::describeAvailableEngineVersion(co
 }
 
 /**
- * @summary Queries the available resources in the specified zone.
+ * @summary Queries the list of instance types available for sale in a specified zone, which reflects product sales constraints rather than real-time inventory.
+ *
+ * @description This operation returns product sales constraint information, which includes the allowed values for engines, instance types, and storage types in a specified region or zone. This information does not reflect real-time inventory availability and should not be used to determine whether resources are available. To evaluate whether a specific instance type has available inventory in a zone and whether an instance can be created, call the [EvaluateResource](https://www.alibabacloud.com/help/en/mongodb/developer-reference/api-dds-2015-12-01-evaluateresource) operation.
  *
  * @param request DescribeAvailableResourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3012,7 +3062,9 @@ DescribeAvailableResourceResponse Client::describeAvailableResourceWithOptions(c
 }
 
 /**
- * @summary Queries the available resources in the specified zone.
+ * @summary Queries the list of instance types available for sale in a specified zone, which reflects product sales constraints rather than real-time inventory.
+ *
+ * @description This operation returns product sales constraint information, which includes the allowed values for engines, instance types, and storage types in a specified region or zone. This information does not reflect real-time inventory availability and should not be used to determine whether resources are available. To evaluate whether a specific instance type has available inventory in a zone and whether an instance can be created, call the [EvaluateResource](https://www.alibabacloud.com/help/en/mongodb/developer-reference/api-dds-2015-12-01-evaluateresource) operation.
  *
  * @param request DescribeAvailableResourceRequest
  * @return DescribeAvailableResourceResponse
@@ -3425,7 +3477,7 @@ DescribeBackupsResponse Client::describeBackups(const DescribeBackupsRequest &re
 }
 
 /**
- * @summary Query log backup files for an ApsaraDB for MongoDB instance.
+ * @summary Queries the log backup files of an ApsaraDB for MongoDB instance.
  *
  * @param request DescribeBinlogFilesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3512,7 +3564,7 @@ DescribeBinlogFilesResponse Client::describeBinlogFilesWithOptions(const Describ
 }
 
 /**
- * @summary Query log backup files for an ApsaraDB for MongoDB instance.
+ * @summary Queries the log backup files of an ApsaraDB for MongoDB instance.
  *
  * @param request DescribeBinlogFilesRequest
  * @return DescribeBinlogFilesResponse
@@ -3523,10 +3575,10 @@ DescribeBinlogFilesResponse Client::describeBinlogFiles(const DescribeBinlogFile
 }
 
 /**
- * @summary Queries the cluster backup sets of an ApsaraDB for MongoDB sharded cluster instance with cloud disks.
+ * @summary Queries the cluster backup sets of an ApsaraDB for MongoDB sharded cluster instance that uses cloud disks.
  *
  * @description For sharded cluster instances with cloud disks created before October 19, 2023, you must call the [TransferClusterBackup](https://help.aliyun.com/document_detail/2587931.html) operation to convert shard backups to cluster backups before calling this operation.
- * Sharded cluster instances with cloud disks created on or after October 19, 2023 use cluster backups by default.
+ * For sharded cluster instances with cloud disks created on or after October 19, 2023, cluster backups are used by default.
  *
  * @param request DescribeClusterBackupsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3613,10 +3665,10 @@ DescribeClusterBackupsResponse Client::describeClusterBackupsWithOptions(const D
 }
 
 /**
- * @summary Queries the cluster backup sets of an ApsaraDB for MongoDB sharded cluster instance with cloud disks.
+ * @summary Queries the cluster backup sets of an ApsaraDB for MongoDB sharded cluster instance that uses cloud disks.
  *
  * @description For sharded cluster instances with cloud disks created before October 19, 2023, you must call the [TransferClusterBackup](https://help.aliyun.com/document_detail/2587931.html) operation to convert shard backups to cluster backups before calling this operation.
- * Sharded cluster instances with cloud disks created on or after October 19, 2023 use cluster backups by default.
+ * For sharded cluster instances with cloud disks created on or after October 19, 2023, cluster backups are used by default.
  *
  * @param request DescribeClusterBackupsRequest
  * @return DescribeClusterBackupsResponse
@@ -3707,7 +3759,7 @@ DescribeClusterRecoverTimeResponse Client::describeClusterRecoverTime(const Desc
 }
 
 /**
- * @summary Queries the details of an ApsaraDB for MongoDB instance.
+ * @summary Queries the information of ApsaraDB for MongoDB instances.
  *
  * @param request DescribeDBInstanceAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3770,7 +3822,7 @@ DescribeDBInstanceAttributeResponse Client::describeDBInstanceAttributeWithOptio
 }
 
 /**
- * @summary Queries the details of an ApsaraDB for MongoDB instance.
+ * @summary Queries the information of ApsaraDB for MongoDB instances.
  *
  * @param request DescribeDBInstanceAttributeRequest
  * @return DescribeDBInstanceAttributeResponse
@@ -4271,10 +4323,10 @@ DescribeDBInstanceTDEInfoResponse Client::describeDBInstanceTDEInfo(const Descri
 }
 
 /**
- * @summary Queries a list of MongoDB instances.
+ * @summary Queries a list of ApsaraDB for MongoDB instances.
  *
- * @description <props="china">By default, this operation queries the list of replica set instances (including single-node instances). If the request parameter **DBInstanceType** is not specified, the default value of this parameter is **replicate**. To query the list of sharded cluster instances, set **DBInstanceType** to **sharding**. To query the list of Serverless instances, set **DBInstanceType** to **serverless**.
- * <props="intl">By default, this operation queries the list of replica set instances (including single-node instances). If the request parameter **DBInstanceType** is not specified, the default value of this parameter is **replicate**. To query the list of sharded cluster instances, set **DBInstanceType** to **sharding**.
+ * @description <props="china">By default, this operation queries a list of replica set instances (including standalone instances). If the **DBInstanceType** request parameter is not specified, the default value is **replicate**. To query a list of sharded cluster instances, set **DBInstanceType** to **sharding**. To query a list of serverless instances, set **DBInstanceType** to **serverless**.
+ * <props="intl">By default, this operation queries a list of replica set instances (including standalone instances). If the **DBInstanceType** request parameter is not specified, the default value is **replicate**. To query a list of sharded cluster instances, set **DBInstanceType** to **sharding**.
  *
  * @param request DescribeDBInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4329,6 +4381,10 @@ DescribeDBInstancesResponse Client::describeDBInstancesWithOptions(const Describ
 
   if (!!request.hasExpired()) {
     query["Expired"] = request.getExpired();
+  }
+
+  if (!!request.hasKeyId()) {
+    query["KeyId"] = request.getKeyId();
   }
 
   if (!!request.hasNetworkType()) {
@@ -4405,10 +4461,10 @@ DescribeDBInstancesResponse Client::describeDBInstancesWithOptions(const Describ
 }
 
 /**
- * @summary Queries a list of MongoDB instances.
+ * @summary Queries a list of ApsaraDB for MongoDB instances.
  *
- * @description <props="china">By default, this operation queries the list of replica set instances (including single-node instances). If the request parameter **DBInstanceType** is not specified, the default value of this parameter is **replicate**. To query the list of sharded cluster instances, set **DBInstanceType** to **sharding**. To query the list of Serverless instances, set **DBInstanceType** to **serverless**.
- * <props="intl">By default, this operation queries the list of replica set instances (including single-node instances). If the request parameter **DBInstanceType** is not specified, the default value of this parameter is **replicate**. To query the list of sharded cluster instances, set **DBInstanceType** to **sharding**.
+ * @description <props="china">By default, this operation queries a list of replica set instances (including standalone instances). If the **DBInstanceType** request parameter is not specified, the default value is **replicate**. To query a list of sharded cluster instances, set **DBInstanceType** to **sharding**. To query a list of serverless instances, set **DBInstanceType** to **serverless**.
+ * <props="intl">By default, this operation queries a list of replica set instances (including standalone instances). If the **DBInstanceType** request parameter is not specified, the default value is **replicate**. To query a list of sharded cluster instances, set **DBInstanceType** to **sharding**.
  *
  * @param request DescribeDBInstancesRequest
  * @return DescribeDBInstancesResponse
@@ -5127,7 +5183,7 @@ DescribeInstanceRecoverTimeResponse Client::describeInstanceRecoverTime(const De
 }
 
 /**
- * @summary Queries the release notes of minor engine versions for a MongoDB instance.
+ * @summary Queries the release notes of minor versions for a MongoDB instance.
  *
  * @param request DescribeKernelReleaseNotesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5136,6 +5192,10 @@ DescribeInstanceRecoverTimeResponse Client::describeInstanceRecoverTime(const De
 DescribeKernelReleaseNotesResponse Client::describeKernelReleaseNotesWithOptions(const DescribeKernelReleaseNotesRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasCharacterType()) {
+    query["CharacterType"] = request.getCharacterType();
+  }
+
   if (!!request.hasKernelVersion()) {
     query["KernelVersion"] = request.getKernelVersion();
   }
@@ -5174,7 +5234,7 @@ DescribeKernelReleaseNotesResponse Client::describeKernelReleaseNotesWithOptions
 }
 
 /**
- * @summary Queries the release notes of minor engine versions for a MongoDB instance.
+ * @summary Queries the release notes of minor versions for a MongoDB instance.
  *
  * @param request DescribeKernelReleaseNotesRequest
  * @return DescribeKernelReleaseNotesResponse
@@ -5550,6 +5610,10 @@ DescribePriceResponse Client::describePriceWithOptions(const DescribePriceReques
     query["DBInstances"] = request.getDBInstances();
   }
 
+  if (!!request.hasIgnoreExistingNodes()) {
+    query["IgnoreExistingNodes"] = request.getIgnoreExistingNodes();
+  }
+
   if (!!request.hasOrderParamOut()) {
     query["OrderParamOut"] = request.getOrderParamOut();
   }
@@ -5817,7 +5881,7 @@ DescribeRegionsResponse Client::describeRegions(const DescribeRegionsRequest &re
 }
 
 /**
- * @summary Get the price to renew a specific MongoDB instance for one month.
+ * @summary Queries the price of renewing a specified MongoDB instance for one month.
  *
  * @description This operation applies to subscription MongoDB instances.
  *
@@ -5874,7 +5938,7 @@ DescribeRenewalPriceResponse Client::describeRenewalPriceWithOptions(const Descr
 }
 
 /**
- * @summary Get the price to renew a specific MongoDB instance for one month.
+ * @summary Queries the price of renewing a specified MongoDB instance for one month.
  *
  * @description This operation applies to subscription MongoDB instances.
  *
@@ -6547,7 +6611,7 @@ DescribeSlowLogRecordsResponse Client::describeSlowLogRecords(const DescribeSlow
 }
 
 /**
- * @summary Queries all tags in a specified region.
+ * @summary Queries all tags in a specified region for ApsaraDB for MongoDB.
  *
  * @param request DescribeTagsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6606,7 +6670,7 @@ DescribeTagsResponse Client::describeTagsWithOptions(const DescribeTagsRequest &
 }
 
 /**
- * @summary Queries all tags in a specified region.
+ * @summary Queries all tags in a specified region for ApsaraDB for MongoDB.
  *
  * @param request DescribeTagsRequest
  * @return DescribeTagsResponse
@@ -6849,10 +6913,11 @@ DestroyInstanceResponse Client::destroyInstance(const DestroyInstanceRequest &re
 }
 
 /**
- * @summary Evaluates whether sufficient resources are available before you create an instance or change the specifications of an instance.
+ * @summary Evaluates whether sufficient resources are available before purchasing a new instance or changing the specifications of an instance.
  *
- * @description This operation evaluates resources for ApsaraDB for MongoDB replica set and sharded cluster instances. It supports resource evaluation for creating replica set and sharded cluster instances, changing instance specifications, and adding nodes to sharded cluster instances.
- * > You can call this operation up to 200 times per minute. Exceeding this limit triggers throttling.
+ * @description This operation is applicable to evaluating resources for ApsaraDB for MongoDB replica set and sharded cluster instances. It supports resource evaluation for purchasing new replica set and sharded cluster instances, changing instance specifications, and adding nodes to sharded clusters.
+ * > You can call this operation up to 200 times per minute. If the limit is exceeded, traffic is throttled.
+ * To query the list of available instance types in a specified zone (based on sales constraints rather than real-time inventory), use the [DescribeAvailableResource](https://www.alibabacloud.com/help/en/mongodb/developer-reference/api-dds-2015-12-01-describeavailableresource) operation.
  *
  * @param request EvaluateResourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6935,10 +7000,11 @@ EvaluateResourceResponse Client::evaluateResourceWithOptions(const EvaluateResou
 }
 
 /**
- * @summary Evaluates whether sufficient resources are available before you create an instance or change the specifications of an instance.
+ * @summary Evaluates whether sufficient resources are available before purchasing a new instance or changing the specifications of an instance.
  *
- * @description This operation evaluates resources for ApsaraDB for MongoDB replica set and sharded cluster instances. It supports resource evaluation for creating replica set and sharded cluster instances, changing instance specifications, and adding nodes to sharded cluster instances.
- * > You can call this operation up to 200 times per minute. Exceeding this limit triggers throttling.
+ * @description This operation is applicable to evaluating resources for ApsaraDB for MongoDB replica set and sharded cluster instances. It supports resource evaluation for purchasing new replica set and sharded cluster instances, changing instance specifications, and adding nodes to sharded clusters.
+ * > You can call this operation up to 200 times per minute. If the limit is exceeded, traffic is throttled.
+ * To query the list of available instance types in a specified zone (based on sales constraints rather than real-time inventory), use the [DescribeAvailableResource](https://www.alibabacloud.com/help/en/mongodb/developer-reference/api-dds-2015-12-01-describeavailableresource) operation.
  *
  * @param request EvaluateResourceRequest
  * @return EvaluateResourceResponse
@@ -7907,9 +7973,9 @@ ModifyBackupPolicyResponse Client::modifyBackupPolicy(const ModifyBackupPolicyRe
 }
 
 /**
- * @summary Modifies instance release protection configuration.
+ * @summary Configures release protection for an instance.
  *
- * @description This operation is applicable only to pay-as-you-go instances.
+ * @description Applies only to pay-as-you-go instances.
  *
  * @param request ModifyDBInstanceAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7918,12 +7984,20 @@ ModifyBackupPolicyResponse Client::modifyBackupPolicy(const ModifyBackupPolicyRe
 ModifyDBInstanceAttributeResponse Client::modifyDBInstanceAttributeWithOptions(const ModifyDBInstanceAttributeRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasDBInstanceId()) {
     query["DBInstanceId"] = request.getDBInstanceId();
   }
 
   if (!!request.hasDBInstanceReleaseProtection()) {
     query["DBInstanceReleaseProtection"] = request.getDBInstanceReleaseProtection();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
   }
 
   if (!!request.hasOwnerAccount()) {
@@ -7960,9 +8034,9 @@ ModifyDBInstanceAttributeResponse Client::modifyDBInstanceAttributeWithOptions(c
 }
 
 /**
- * @summary Modifies instance release protection configuration.
+ * @summary Configures release protection for an instance.
  *
- * @description This operation is applicable only to pay-as-you-go instances.
+ * @description Applies only to pay-as-you-go instances.
  *
  * @param request ModifyDBInstanceAttributeRequest
  * @return ModifyDBInstanceAttributeResponse
@@ -7973,7 +8047,7 @@ ModifyDBInstanceAttributeResponse Client::modifyDBInstanceAttribute(const Modify
 }
 
 /**
- * @summary Modifies instance configuration
+ * @summary Modifies the configuration of an instance.
  *
  * @param request ModifyDBInstanceConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7982,6 +8056,10 @@ ModifyDBInstanceAttributeResponse Client::modifyDBInstanceAttribute(const Modify
 ModifyDBInstanceConfigResponse Client::modifyDBInstanceConfigWithOptions(const ModifyDBInstanceConfigRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasConfigName()) {
     query["ConfigName"] = request.getConfigName();
   }
@@ -7992,6 +8070,10 @@ ModifyDBInstanceConfigResponse Client::modifyDBInstanceConfigWithOptions(const M
 
   if (!!request.hasDBInstanceId()) {
     query["DBInstanceId"] = request.getDBInstanceId();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
   }
 
   if (!!request.hasOwnerAccount()) {
@@ -8028,7 +8110,7 @@ ModifyDBInstanceConfigResponse Client::modifyDBInstanceConfigWithOptions(const M
 }
 
 /**
- * @summary Modifies instance configuration
+ * @summary Modifies the configuration of an instance.
  *
  * @param request ModifyDBInstanceConfigRequest
  * @return ModifyDBInstanceConfigResponse
@@ -8203,7 +8285,7 @@ ModifyDBInstanceDescriptionResponse Client::modifyDBInstanceDescription(const Mo
  *
  * @description - This feature is not supported if the disk space is less than 40 GB.
  * - Only Upgrade/Downgrade to the cloud_auto cloud disk type is supported.
- * - The interval between two modifications of the IOPS provisioned performance for a single instance must exceed one hour. For more information, see [Modify the performance configurations of an ESSD AutoPL cloud disk](https://help.aliyun.com/document_detail/413275.html).
+ * - The interval between two modifications of the IOPS provisioned performance for a single instance must be more than one hour. For more information, see [Modify the performance configuration of an ESSD AutoPL cloud disk](https://help.aliyun.com/document_detail/413275.html).
  *
  * @param request ModifyDBInstanceDiskTypeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8224,6 +8306,10 @@ ModifyDBInstanceDiskTypeResponse Client::modifyDBInstanceDiskTypeWithOptions(con
     query["BusinessInfo"] = request.getBusinessInfo();
   }
 
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasCouponNo()) {
     query["CouponNo"] = request.getCouponNo();
   }
@@ -8234,6 +8320,10 @@ ModifyDBInstanceDiskTypeResponse Client::modifyDBInstanceDiskTypeWithOptions(con
 
   if (!!request.hasDbInstanceStorageType()) {
     query["DbInstanceStorageType"] = request.getDbInstanceStorageType();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
   }
 
   if (!!request.hasExtraParam()) {
@@ -8274,7 +8364,7 @@ ModifyDBInstanceDiskTypeResponse Client::modifyDBInstanceDiskTypeWithOptions(con
  *
  * @description - This feature is not supported if the disk space is less than 40 GB.
  * - Only Upgrade/Downgrade to the cloud_auto cloud disk type is supported.
- * - The interval between two modifications of the IOPS provisioned performance for a single instance must exceed one hour. For more information, see [Modify the performance configurations of an ESSD AutoPL cloud disk](https://help.aliyun.com/document_detail/413275.html).
+ * - The interval between two modifications of the IOPS provisioned performance for a single instance must be more than one hour. For more information, see [Modify the performance configuration of an ESSD AutoPL cloud disk](https://help.aliyun.com/document_detail/413275.html).
  *
  * @param request ModifyDBInstanceDiskTypeRequest
  * @return ModifyDBInstanceDiskTypeResponse
@@ -8285,7 +8375,7 @@ ModifyDBInstanceDiskTypeResponse Client::modifyDBInstanceDiskType(const ModifyDB
 }
 
 /**
- * @summary Modifies the maintenance window of an ApsaraDB for MongoDB instance.
+ * @summary Modifies the maintenance window of a MongoDB instance.
  *
  * @param request ModifyDBInstanceMaintainTimeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8294,8 +8384,16 @@ ModifyDBInstanceDiskTypeResponse Client::modifyDBInstanceDiskType(const ModifyDB
 ModifyDBInstanceMaintainTimeResponse Client::modifyDBInstanceMaintainTimeWithOptions(const ModifyDBInstanceMaintainTimeRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasDBInstanceId()) {
     query["DBInstanceId"] = request.getDBInstanceId();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
   }
 
   if (!!request.hasMaintainEndTime()) {
@@ -8340,7 +8438,7 @@ ModifyDBInstanceMaintainTimeResponse Client::modifyDBInstanceMaintainTimeWithOpt
 }
 
 /**
- * @summary Modifies the maintenance window of an ApsaraDB for MongoDB instance.
+ * @summary Modifies the maintenance window of a MongoDB instance.
  *
  * @param request ModifyDBInstanceMaintainTimeRequest
  * @return ModifyDBInstanceMaintainTimeResponse
@@ -8351,12 +8449,12 @@ ModifyDBInstanceMaintainTimeResponse Client::modifyDBInstanceMaintainTime(const 
 }
 
 /**
- * @summary Set the monitoring collection granularity for a MongoDB instance.
+ * @summary Sets the monitoring collection granularity for a MongoDB instance.
  *
- * @description > Due to changes in the monitoring collection granularity adjustment feature, this operation is only applicable to the previous version of the MongoDB console.
- * To use this operation, the instance must meet the following requirements:
- * - A replica set or sharded cluster instance is used.
- * - MongoDB 3.4 (the latest minor version) or MongoDB 4.0 is selected.
+ * @description >Due to changes in the monitoring collection granularity adjustment feature, this operation is only applicable to the legacy MongoDB console.
+ * When you call this operation, the instance must meet the following requirements:
+ * - The instance is a replica set instance or a sharded cluster instance.
+ * - The instance runs MongoDB 3.4 (latest minor version) or 4.0.
  *
  * @param request ModifyDBInstanceMonitorRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8365,8 +8463,16 @@ ModifyDBInstanceMaintainTimeResponse Client::modifyDBInstanceMaintainTime(const 
 ModifyDBInstanceMonitorResponse Client::modifyDBInstanceMonitorWithOptions(const ModifyDBInstanceMonitorRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasDBInstanceId()) {
     query["DBInstanceId"] = request.getDBInstanceId();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
   }
 
   if (!!request.hasGranularity()) {
@@ -8407,12 +8513,12 @@ ModifyDBInstanceMonitorResponse Client::modifyDBInstanceMonitorWithOptions(const
 }
 
 /**
- * @summary Set the monitoring collection granularity for a MongoDB instance.
+ * @summary Sets the monitoring collection granularity for a MongoDB instance.
  *
- * @description > Due to changes in the monitoring collection granularity adjustment feature, this operation is only applicable to the previous version of the MongoDB console.
- * To use this operation, the instance must meet the following requirements:
- * - A replica set or sharded cluster instance is used.
- * - MongoDB 3.4 (the latest minor version) or MongoDB 4.0 is selected.
+ * @description >Due to changes in the monitoring collection granularity adjustment feature, this operation is only applicable to the legacy MongoDB console.
+ * When you call this operation, the instance must meet the following requirements:
+ * - The instance is a replica set instance or a sharded cluster instance.
+ * - The instance runs MongoDB 3.4 (latest minor version) or 4.0.
  *
  * @param request ModifyDBInstanceMonitorRequest
  * @return ModifyDBInstanceMonitorResponse
@@ -8671,10 +8777,10 @@ ModifyDBInstanceSSLResponse Client::modifyDBInstanceSSL(const ModifyDBInstanceSS
 }
 
 /**
- * @summary Modifies the specifications or storage space of ApsaraDB for MongoDB standalone instances, replica set instances, and serverless instances. Serverless instances are supported only on the China site.
+ * @summary Modifies the specifications or storage capacity of an ApsaraDB for MongoDB standalone instance, replica set instance, or serverless instance. Serverless instances are supported only on the China site.
  *
  * @description Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
- * This operation is applicable only to ApsaraDB for MongoDB <props="china"><ph>standalone instances, replica set instances, and serverless instances</ph><props="intl"><ph>standalone instances and replica set instances</ph>. To modify the configurations of a sharded cluster instance, you can call the [ModifyNodeSpec](https://help.aliyun.com/document_detail/61923.html), [CreateNode](https://help.aliyun.com/document_detail/61911.html), [DeleteNode](https://help.aliyun.com/document_detail/61922.html), or [ModifyNodeSpecBatch](https://help.aliyun.com/document_detail/61816.html) operation based on your business requirements.
+ * This operation is applicable only to ApsaraDB for MongoDB <props="china"><ph>standalone instances, replica set instances, and serverless instances</ph><props="intl"><ph>standalone instances and replica set instances</ph>. To modify the configurations of a sharded cluster instance, call the [ModifyNodeSpec](https://help.aliyun.com/document_detail/61923.html), [CreateNode](https://help.aliyun.com/document_detail/61911.html), [DeleteNode](https://help.aliyun.com/document_detail/61922.html), or [ModifyNodeSpecBatch](https://help.aliyun.com/document_detail/61816.html) operation based on your business requirements.
  *
  * @param request ModifyDBInstanceSpecRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8713,6 +8819,10 @@ ModifyDBInstanceSpecResponse Client::modifyDBInstanceSpecWithOptions(const Modif
 
   if (!!request.hasDBInstanceStorage()) {
     query["DBInstanceStorage"] = request.getDBInstanceStorage();
+  }
+
+  if (!!request.hasDeleteRoleIds()) {
+    query["DeleteRoleIds"] = request.getDeleteRoleIds();
   }
 
   if (!!request.hasDryRun()) {
@@ -8801,10 +8911,10 @@ ModifyDBInstanceSpecResponse Client::modifyDBInstanceSpecWithOptions(const Modif
 }
 
 /**
- * @summary Modifies the specifications or storage space of ApsaraDB for MongoDB standalone instances, replica set instances, and serverless instances. Serverless instances are supported only on the China site.
+ * @summary Modifies the specifications or storage capacity of an ApsaraDB for MongoDB standalone instance, replica set instance, or serverless instance. Serverless instances are supported only on the China site.
  *
  * @description Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
- * This operation is applicable only to ApsaraDB for MongoDB <props="china"><ph>standalone instances, replica set instances, and serverless instances</ph><props="intl"><ph>standalone instances and replica set instances</ph>. To modify the configurations of a sharded cluster instance, you can call the [ModifyNodeSpec](https://help.aliyun.com/document_detail/61923.html), [CreateNode](https://help.aliyun.com/document_detail/61911.html), [DeleteNode](https://help.aliyun.com/document_detail/61922.html), or [ModifyNodeSpecBatch](https://help.aliyun.com/document_detail/61816.html) operation based on your business requirements.
+ * This operation is applicable only to ApsaraDB for MongoDB <props="china"><ph>standalone instances, replica set instances, and serverless instances</ph><props="intl"><ph>standalone instances and replica set instances</ph>. To modify the configurations of a sharded cluster instance, call the [ModifyNodeSpec](https://help.aliyun.com/document_detail/61923.html), [CreateNode](https://help.aliyun.com/document_detail/61911.html), [DeleteNode](https://help.aliyun.com/document_detail/61922.html), or [ModifyNodeSpecBatch](https://help.aliyun.com/document_detail/61816.html) operation based on your business requirements.
  *
  * @param request ModifyDBInstanceSpecRequest
  * @return ModifyDBInstanceSpecResponse
@@ -9111,11 +9221,11 @@ ModifyGlobalSecurityIPGroupRelationResponse Client::modifyGlobalSecurityIPGroupR
 }
 
 /**
- * @summary Enables or disables auto-renewal for an ApsaraDB for MongoDB instance.
+ * @summary Configures auto-renewal for an ApsaraDB for MongoDB instance.
  *
- * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing).
- * This operation is applicable to subscription instances.
- * >  When auto-renewal is enabled, your payment will be collected nine days before the expiration date of ApsaraDB for MongoDB. Ensure that your account has sufficient balance.
+ * @description Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
+ * This operation applies only to subscription instances.
+ * > Auto-renewal payments are deducted 9 days before the service expires. Make sure that your account balance is sufficient.
  *
  * @param request ModifyInstanceAutoRenewalAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9128,8 +9238,16 @@ ModifyInstanceAutoRenewalAttributeResponse Client::modifyInstanceAutoRenewalAttr
     query["AutoRenew"] = request.getAutoRenew();
   }
 
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasDBInstanceId()) {
     query["DBInstanceId"] = request.getDBInstanceId();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
   }
 
   if (!!request.hasDuration()) {
@@ -9174,11 +9292,11 @@ ModifyInstanceAutoRenewalAttributeResponse Client::modifyInstanceAutoRenewalAttr
 }
 
 /**
- * @summary Enables or disables auto-renewal for an ApsaraDB for MongoDB instance.
+ * @summary Configures auto-renewal for an ApsaraDB for MongoDB instance.
  *
- * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing).
- * This operation is applicable to subscription instances.
- * >  When auto-renewal is enabled, your payment will be collected nine days before the expiration date of ApsaraDB for MongoDB. Ensure that your account has sufficient balance.
+ * @description Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
+ * This operation applies only to subscription instances.
+ * > Auto-renewal payments are deducted 9 days before the service expires. Make sure that your account balance is sufficient.
  *
  * @param request ModifyInstanceAutoRenewalAttributeRequest
  * @return ModifyInstanceAutoRenewalAttributeResponse
@@ -9267,9 +9385,9 @@ ModifyInstanceVpcAuthModeResponse Client::modifyInstanceVpcAuthMode(const Modify
 }
 
 /**
- * @summary Modifies the specifications and storage space of nodes in a MongoDB sharded cluster instance.
+ * @summary Modifies the specifications and storage space of nodes in an ApsaraDB for MongoDB sharded cluster instance.
  *
- * @description Make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB before you call this operation.
+ * @description Before calling this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
  * > This operation is applicable only to sharded cluster instances.
  *
  * @param request ModifyNodeSpecRequest
@@ -9301,6 +9419,10 @@ ModifyNodeSpecResponse Client::modifyNodeSpecWithOptions(const ModifyNodeSpecReq
 
   if (!!request.hasDBInstanceId()) {
     query["DBInstanceId"] = request.getDBInstanceId();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
   }
 
   if (!!request.hasEffectiveTime()) {
@@ -9385,9 +9507,9 @@ ModifyNodeSpecResponse Client::modifyNodeSpecWithOptions(const ModifyNodeSpecReq
 }
 
 /**
- * @summary Modifies the specifications and storage space of nodes in a MongoDB sharded cluster instance.
+ * @summary Modifies the specifications and storage space of nodes in an ApsaraDB for MongoDB sharded cluster instance.
  *
- * @description Make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB before you call this operation.
+ * @description Before calling this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
  * > This operation is applicable only to sharded cluster instances.
  *
  * @param request ModifyNodeSpecRequest
@@ -9401,10 +9523,9 @@ ModifyNodeSpecResponse Client::modifyNodeSpec(const ModifyNodeSpecRequest &reque
 /**
  * @summary Modifies the configurations of one or more Mongos or shard nodes in an ApsaraDB for MongoDB sharded cluster instance.
  *
- * @description Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
- *  This operation is applicable only to ApsaraDB for MongoDB sharded cluster instances.
- * When you perform batch upgrade or decrease the quota on multiple sharded cluster instances, the target specifications are subject to certain constraints. For example, for storage capacity expansion, the target capacity must be greater than or equal to the current capacity. If the specifications of multiple sharded cluster instances are inconsistent, the system randomly selects the specifications of one sharded cluster instance to construct the constraints, which may cause the upgrade or decrease the quota to fail.
- * If the batch upgrade or decrease the quota process is not Normal, we recommend that you use the ModifyNodeSpec operation to perform an Upgrade/Downgrade on a single sharded cluster instance.
+ * @description Before calling this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
+ * This operation is applicable only to ApsaraDB for MongoDB sharded cluster instances.
+ * When you perform batch operations to upgrade or decrease the quota for multiple sharded cluster instances, the target specifications are subject to certain constraints. For example, during storage capacity expansion, the target capacity must be greater than or equal to the current capacity. If the specifications of multiple sharded cluster instances are inconsistent, the system randomly selects the specifications of one sharded cluster instance to construct the constraint conditions, which may result in the failure to upgrade or decrease the quota. If the batch upgrade or decrease the quota cannot be performed normally, we recommend that you use the ModifyNodeSpec operation to Upgrade/Downgrade a single sharded cluster instance.
  *
  * @param request ModifyNodeSpecBatchRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9435,6 +9556,10 @@ ModifyNodeSpecBatchResponse Client::modifyNodeSpecBatchWithOptions(const ModifyN
 
   if (!!request.hasDBInstanceId()) {
     query["DBInstanceId"] = request.getDBInstanceId();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
   }
 
   if (!!request.hasEffectiveTime()) {
@@ -9505,10 +9630,9 @@ ModifyNodeSpecBatchResponse Client::modifyNodeSpecBatchWithOptions(const ModifyN
 /**
  * @summary Modifies the configurations of one or more Mongos or shard nodes in an ApsaraDB for MongoDB sharded cluster instance.
  *
- * @description Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
- *  This operation is applicable only to ApsaraDB for MongoDB sharded cluster instances.
- * When you perform batch upgrade or decrease the quota on multiple sharded cluster instances, the target specifications are subject to certain constraints. For example, for storage capacity expansion, the target capacity must be greater than or equal to the current capacity. If the specifications of multiple sharded cluster instances are inconsistent, the system randomly selects the specifications of one sharded cluster instance to construct the constraints, which may cause the upgrade or decrease the quota to fail.
- * If the batch upgrade or decrease the quota process is not Normal, we recommend that you use the ModifyNodeSpec operation to perform an Upgrade/Downgrade on a single sharded cluster instance.
+ * @description Before calling this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
+ * This operation is applicable only to ApsaraDB for MongoDB sharded cluster instances.
+ * When you perform batch operations to upgrade or decrease the quota for multiple sharded cluster instances, the target specifications are subject to certain constraints. For example, during storage capacity expansion, the target capacity must be greater than or equal to the current capacity. If the specifications of multiple sharded cluster instances are inconsistent, the system randomly selects the specifications of one sharded cluster instance to construct the constraint conditions, which may result in the failure to upgrade or decrease the quota. If the batch upgrade or decrease the quota cannot be performed normally, we recommend that you use the ModifyNodeSpec operation to Upgrade/Downgrade a single sharded cluster instance.
  *
  * @param request ModifyNodeSpecBatchRequest
  * @return ModifyNodeSpecBatchResponse
@@ -10285,7 +10409,7 @@ ResetAccountPasswordResponse Client::resetAccountPassword(const ResetAccountPass
 /**
  * @summary Restarts a MongoDB instance.
  *
- * @description You can call this operation to restart an instance, or to restart a specific shard or mongos node in a sharded cluster instance.
+ * @description You can call this operation to restart an instance or a specific shard or mongos node in a sharded cluster instance.
  *
  * @param request RestartDBInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10294,8 +10418,16 @@ ResetAccountPasswordResponse Client::resetAccountPassword(const ResetAccountPass
 RestartDBInstanceResponse Client::restartDBInstanceWithOptions(const RestartDBInstanceRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasDBInstanceId()) {
     query["DBInstanceId"] = request.getDBInstanceId();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
   }
 
   if (!!request.hasNodeId()) {
@@ -10350,7 +10482,7 @@ RestartDBInstanceResponse Client::restartDBInstanceWithOptions(const RestartDBIn
 /**
  * @summary Restarts a MongoDB instance.
  *
- * @description You can call this operation to restart an instance, or to restart a specific shard or mongos node in a sharded cluster instance.
+ * @description You can call this operation to restart an instance or a specific shard or mongos node in a sharded cluster instance.
  *
  * @param request RestartDBInstanceRequest
  * @return RestartDBInstanceResponse
@@ -10364,8 +10496,8 @@ RestartDBInstanceResponse Client::restartDBInstance(const RestartDBInstanceReque
  * @summary Restarts a single node of an ApsaraDB for MongoDB instance.
  *
  * @description Limits:
- * *   The instance is in the running state.
- * *   The instance is a standard replica set or sharded cluster instance.
+ * * The instance is in the running state.
+ * * The instance is a standard replica set or sharded cluster instance.
  *
  * @param request RestartNodeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10374,8 +10506,16 @@ RestartDBInstanceResponse Client::restartDBInstance(const RestartDBInstanceReque
 RestartNodeResponse Client::restartNodeWithOptions(const RestartNodeRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasDBInstanceId()) {
     query["DBInstanceId"] = request.getDBInstanceId();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
   }
 
   if (!!request.hasNodeId()) {
@@ -10427,8 +10567,8 @@ RestartNodeResponse Client::restartNodeWithOptions(const RestartNodeRequest &req
  * @summary Restarts a single node of an ApsaraDB for MongoDB instance.
  *
  * @description Limits:
- * *   The instance is in the running state.
- * *   The instance is a standard replica set or sharded cluster instance.
+ * * The instance is in the running state.
+ * * The instance is a standard replica set or sharded cluster instance.
  *
  * @param request RestartNodeRequest
  * @return RestartNodeResponse
@@ -10439,12 +10579,11 @@ RestartNodeResponse Client::restartNode(const RestartNodeRequest &request) {
 }
 
 /**
- * @summary Switches the primary and secondary nodes for an ApsaraDB for MongoDB instance.
+ * @summary Switches the primary and secondary nodes of a MongoDB instance.
  *
- * @description The instance must be running when you call this operation.
- * >
- * - This operation is applicable to replica set instances and sharded cluster instances, but cannot be performed on standalone instances.
- * - On replica set instances, the switch is performed between instances. On sharded cluster instances, the switch is performed between shards.
+ * @description When you invoke this operation, the required instance status is Running.
+ * > - This operation is applicable to replica set instances and sharded cluster instances. Standalone instances are not supported.
+ * > - For a replica set instance, the switchover is performed at the instance level. For a sharded cluster instance, the switchover is performed at the shard level.
  *
  * @param request SwitchDBInstanceHARequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10453,8 +10592,16 @@ RestartNodeResponse Client::restartNode(const RestartNodeRequest &request) {
 SwitchDBInstanceHAResponse Client::switchDBInstanceHAWithOptions(const SwitchDBInstanceHARequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasDBInstanceId()) {
     query["DBInstanceId"] = request.getDBInstanceId();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
   }
 
   if (!!request.hasNodeId()) {
@@ -10503,12 +10650,11 @@ SwitchDBInstanceHAResponse Client::switchDBInstanceHAWithOptions(const SwitchDBI
 }
 
 /**
- * @summary Switches the primary and secondary nodes for an ApsaraDB for MongoDB instance.
+ * @summary Switches the primary and secondary nodes of a MongoDB instance.
  *
- * @description The instance must be running when you call this operation.
- * >
- * - This operation is applicable to replica set instances and sharded cluster instances, but cannot be performed on standalone instances.
- * - On replica set instances, the switch is performed between instances. On sharded cluster instances, the switch is performed between shards.
+ * @description When you invoke this operation, the required instance status is Running.
+ * > - This operation is applicable to replica set instances and sharded cluster instances. Standalone instances are not supported.
+ * > - For a replica set instance, the switchover is performed at the instance level. For a sharded cluster instance, the switchover is performed at the shard level.
  *
  * @param request SwitchDBInstanceHARequest
  * @return SwitchDBInstanceHAResponse
@@ -10671,13 +10817,89 @@ TransferClusterBackupResponse Client::transferClusterBackup(const TransferCluste
 }
 
 /**
- * @summary Transforms the billing method of an ApsaraDB for MongoDB database instance by converting a pay-as-you-go instance to an upfront subscription instance or a subscription instance to a pay-as-you-go instance.
+ * @summary Migrates an instance from the local disk architecture to the cloud disk architecture.
  *
- * @description Ensure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB before you call this operation.
+ * @description Invokes the TransformDBInstanceToEcs operation to perform the instance migration of an ApsaraDB for MongoDB database instance from the local disk architecture to the cloud disk (ECS) architecture. Returns the order ID upon successful migration.
+ * > - Only pay-as-you-go instances are supported.
+ *
+ * @param request TransformDBInstanceToEcsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return TransformDBInstanceToEcsResponse
+ */
+TransformDBInstanceToEcsResponse Client::transformDBInstanceToEcsWithOptions(const TransformDBInstanceToEcsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAutoPay()) {
+    query["AutoPay"] = request.getAutoPay();
+  }
+
+  if (!!request.hasCouponNo()) {
+    query["CouponNo"] = request.getCouponNo();
+  }
+
+  if (!!request.hasDBInstanceId()) {
+    query["DBInstanceId"] = request.getDBInstanceId();
+  }
+
+  if (!!request.hasDBInstanceStorageType()) {
+    query["DBInstanceStorageType"] = request.getDBInstanceStorageType();
+  }
+
+  if (!!request.hasEffectiveTime()) {
+    query["EffectiveTime"] = request.getEffectiveTime();
+  }
+
+  if (!!request.hasOrderType()) {
+    query["OrderType"] = request.getOrderType();
+  }
+
+  if (!!request.hasStorage()) {
+    query["Storage"] = request.getStorage();
+  }
+
+  if (!!request.hasTargetClass()) {
+    query["TargetClass"] = request.getTargetClass();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "TransformDBInstanceToEcs"},
+    {"version" , "2015-12-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<TransformDBInstanceToEcsResponse>();
+}
+
+/**
+ * @summary Migrates an instance from the local disk architecture to the cloud disk architecture.
+ *
+ * @description Invokes the TransformDBInstanceToEcs operation to perform the instance migration of an ApsaraDB for MongoDB database instance from the local disk architecture to the cloud disk (ECS) architecture. Returns the order ID upon successful migration.
+ * > - Only pay-as-you-go instances are supported.
+ *
+ * @param request TransformDBInstanceToEcsRequest
+ * @return TransformDBInstanceToEcsResponse
+ */
+TransformDBInstanceToEcsResponse Client::transformDBInstanceToEcs(const TransformDBInstanceToEcsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return transformDBInstanceToEcsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Converts the billing method of an ApsaraDB for MongoDB instance from pay-as-you-go to subscription, or from subscription to pay-as-you-go.
+ *
+ * @description Make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB before you call this operation.
  * When you call this operation, the instance must meet the following requirements:
- * - The instance status is Running.
- * - The instance does not have unpaid orders for billing method transform.
- * - The instance type is not a legacy instance type (an instance type that is no longer available). For more information about legacy instance types, see [Instance types](https://help.aliyun.com/document_detail/57141.html).
+ * - The instance is in the Running state.
+ * - The instance does not have unpaid orders for changing the billing method.
+ * - The instance type is not a legacy instance type (no longer available for sale). For more information about legacy instance types, see [Instance types](https://help.aliyun.com/document_detail/57141.html).
  * > To change the billing method of an instance of a legacy instance type, call the [ModifyDBInstanceSpec](https://help.aliyun.com/document_detail/61816.html) or [ModifyNodeSpec](https://help.aliyun.com/document_detail/61923.html) operation to change the instance type first.
  *
  * @param request TransformInstanceChargeTypeRequest
@@ -10703,8 +10925,16 @@ TransformInstanceChargeTypeResponse Client::transformInstanceChargeTypeWithOptio
     query["ChargeType"] = request.getChargeType();
   }
 
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasCouponNo()) {
     query["CouponNo"] = request.getCouponNo();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
   }
 
   if (!!request.hasInstanceId()) {
@@ -10753,13 +10983,13 @@ TransformInstanceChargeTypeResponse Client::transformInstanceChargeTypeWithOptio
 }
 
 /**
- * @summary Transforms the billing method of an ApsaraDB for MongoDB database instance by converting a pay-as-you-go instance to an upfront subscription instance or a subscription instance to a pay-as-you-go instance.
+ * @summary Converts the billing method of an ApsaraDB for MongoDB instance from pay-as-you-go to subscription, or from subscription to pay-as-you-go.
  *
- * @description Ensure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB before you call this operation.
+ * @description Make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB before you call this operation.
  * When you call this operation, the instance must meet the following requirements:
- * - The instance status is Running.
- * - The instance does not have unpaid orders for billing method transform.
- * - The instance type is not a legacy instance type (an instance type that is no longer available). For more information about legacy instance types, see [Instance types](https://help.aliyun.com/document_detail/57141.html).
+ * - The instance is in the Running state.
+ * - The instance does not have unpaid orders for changing the billing method.
+ * - The instance type is not a legacy instance type (no longer available for sale). For more information about legacy instance types, see [Instance types](https://help.aliyun.com/document_detail/57141.html).
  * > To change the billing method of an instance of a legacy instance type, call the [ModifyDBInstanceSpec](https://help.aliyun.com/document_detail/61816.html) or [ModifyNodeSpec](https://help.aliyun.com/document_detail/61923.html) operation to change the instance type first.
  *
  * @param request TransformInstanceChargeTypeRequest
@@ -10961,14 +11191,12 @@ UntagResourcesResponse Client::untagResources(const UntagResourcesRequest &reque
 }
 
 /**
- * @summary Upgrades the database version of an ApsaraDB for MongoDB instance.
+ * @summary Upgrades the database version of a MongoDB instance.
  *
- * @description The instance must be in the running state when you call this operation.
- * > - The available database versions depend on the storage engine used by the instance. For more information, see [Upgrades of MongoDB major versions](https://help.aliyun.com/document_detail/398673.html). You can also call the [DescribeAvailableEngineVersion](https://help.aliyun.com/document_detail/141355.html) operation to query the available database versions.
- * >
- * > - You cannot downgrade the MongoDB version of an instance after you upgrade it.
- * >
- * > - The instance is automatically restarted for two to three times during the upgrade process. Make sure that you upgrade the instance during off-peak hours.
+ * @description When you invoke this operation, the instance status must be Running.
+ * > - The storage DPI engine of the instance imposes constraints on the selection of database versions. For details, see [MongoDB database version upgrade instructions](https://help.aliyun.com/document_detail/398673.html). You can also invoke the [DescribeAvailableEngineVersion](https://help.aliyun.com/document_detail/141355.html) operation to query the versions to which the instance can be upgraded.
+ * > - After you upgrade the database version, you cannot downgrade it.
+ * > - During the upgrade procedure, the instance is automatically restarted two or three times. Make sure that you execute the upgrade during off-peak hours.
  *
  * @param request UpgradeDBInstanceEngineVersionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10977,8 +11205,16 @@ UntagResourcesResponse Client::untagResources(const UntagResourcesRequest &reque
 UpgradeDBInstanceEngineVersionResponse Client::upgradeDBInstanceEngineVersionWithOptions(const UpgradeDBInstanceEngineVersionRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasDBInstanceId()) {
     query["DBInstanceId"] = request.getDBInstanceId();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
   }
 
   if (!!request.hasEngineVersion()) {
@@ -11023,14 +11259,12 @@ UpgradeDBInstanceEngineVersionResponse Client::upgradeDBInstanceEngineVersionWit
 }
 
 /**
- * @summary Upgrades the database version of an ApsaraDB for MongoDB instance.
+ * @summary Upgrades the database version of a MongoDB instance.
  *
- * @description The instance must be in the running state when you call this operation.
- * > - The available database versions depend on the storage engine used by the instance. For more information, see [Upgrades of MongoDB major versions](https://help.aliyun.com/document_detail/398673.html). You can also call the [DescribeAvailableEngineVersion](https://help.aliyun.com/document_detail/141355.html) operation to query the available database versions.
- * >
- * > - You cannot downgrade the MongoDB version of an instance after you upgrade it.
- * >
- * > - The instance is automatically restarted for two to three times during the upgrade process. Make sure that you upgrade the instance during off-peak hours.
+ * @description When you invoke this operation, the instance status must be Running.
+ * > - The storage DPI engine of the instance imposes constraints on the selection of database versions. For details, see [MongoDB database version upgrade instructions](https://help.aliyun.com/document_detail/398673.html). You can also invoke the [DescribeAvailableEngineVersion](https://help.aliyun.com/document_detail/141355.html) operation to query the versions to which the instance can be upgraded.
+ * > - After you upgrade the database version, you cannot downgrade it.
+ * > - During the upgrade procedure, the instance is automatically restarted two or three times. Make sure that you execute the upgrade during off-peak hours.
  *
  * @param request UpgradeDBInstanceEngineVersionRequest
  * @return UpgradeDBInstanceEngineVersionResponse
@@ -11041,11 +11275,11 @@ UpgradeDBInstanceEngineVersionResponse Client::upgradeDBInstanceEngineVersion(co
 }
 
 /**
- * @summary Upgrades the minor version of an ApsaraDB for MongoDB instance.
+ * @summary Upgrades the minor database version of a MongoDB instance.
  *
- * @description When you call the UpgradeDBInstanceKernelVersion operation, the instance must be in the Running state.
- * > * The UpgradeDBInstanceKernelVersion operation is applicable to replica set and sharded cluster instances, but not to standalone instances.
- * > * The instance will be restarted once during the upgrade. Call this operation during off-peak hours.
+ * @description When you invoke the UpgradeDBInstanceKernelVersion operation, the instance status must be Running.
+ * > - The UpgradeDBInstanceKernelVersion operation applies to replica set instances and sharded cluster instances. Standalone instances are not supported.
+ * > - During the upgrade procedure, the instance is restarted once. Execute this operation during off-peak hours.
  *
  * @param request UpgradeDBInstanceKernelVersionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11054,8 +11288,20 @@ UpgradeDBInstanceEngineVersionResponse Client::upgradeDBInstanceEngineVersion(co
 UpgradeDBInstanceKernelVersionResponse Client::upgradeDBInstanceKernelVersionWithOptions(const UpgradeDBInstanceKernelVersionRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasCharacterType()) {
+    query["CharacterType"] = request.getCharacterType();
+  }
+
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasDBInstanceId()) {
     query["DBInstanceId"] = request.getDBInstanceId();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
   }
 
   if (!!request.hasOwnerAccount()) {
@@ -11096,11 +11342,11 @@ UpgradeDBInstanceKernelVersionResponse Client::upgradeDBInstanceKernelVersionWit
 }
 
 /**
- * @summary Upgrades the minor version of an ApsaraDB for MongoDB instance.
+ * @summary Upgrades the minor database version of a MongoDB instance.
  *
- * @description When you call the UpgradeDBInstanceKernelVersion operation, the instance must be in the Running state.
- * > * The UpgradeDBInstanceKernelVersion operation is applicable to replica set and sharded cluster instances, but not to standalone instances.
- * > * The instance will be restarted once during the upgrade. Call this operation during off-peak hours.
+ * @description When you invoke the UpgradeDBInstanceKernelVersion operation, the instance status must be Running.
+ * > - The UpgradeDBInstanceKernelVersion operation applies to replica set instances and sharded cluster instances. Standalone instances are not supported.
+ * > - During the upgrade procedure, the instance is restarted once. Execute this operation during off-peak hours.
  *
  * @param request UpgradeDBInstanceKernelVersionRequest
  * @return UpgradeDBInstanceKernelVersionResponse

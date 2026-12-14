@@ -123,7 +123,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The O\\&M tasks.
+    // The O\&M tasks.
     shared_ptr<vector<DescribeActiveOperationTaskTypeResponseBody::TypeList>> typeList_ {};
   };
 

@@ -17,7 +17,9 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AutoRenew, autoRenew_);
       DARABONBA_PTR_TO_JSON(BusinessInfo, businessInfo_);
       DARABONBA_PTR_TO_JSON(ChargeType, chargeType_);
+      DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(CouponNo, couponNo_);
+      DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(OwnerAccount, ownerAccount_);
       DARABONBA_PTR_TO_JSON(OwnerId, ownerId_);
@@ -31,7 +33,9 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(AutoRenew, autoRenew_);
       DARABONBA_PTR_FROM_JSON(BusinessInfo, businessInfo_);
       DARABONBA_PTR_FROM_JSON(ChargeType, chargeType_);
+      DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(CouponNo, couponNo_);
+      DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(OwnerAccount, ownerAccount_);
       DARABONBA_PTR_FROM_JSON(OwnerId, ownerId_);
@@ -52,9 +56,9 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->autoPay_ == nullptr
-        && this->autoRenew_ == nullptr && this->businessInfo_ == nullptr && this->chargeType_ == nullptr && this->couponNo_ == nullptr && this->instanceId_ == nullptr
-        && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->period_ == nullptr && this->pricingCycle_ == nullptr && this->resourceOwnerAccount_ == nullptr
-        && this->resourceOwnerId_ == nullptr; };
+        && this->autoRenew_ == nullptr && this->businessInfo_ == nullptr && this->chargeType_ == nullptr && this->clientToken_ == nullptr && this->couponNo_ == nullptr
+        && this->dryRun_ == nullptr && this->instanceId_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->period_ == nullptr
+        && this->pricingCycle_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr; };
     // autoPay Field Functions 
     bool hasAutoPay() const { return this->autoPay_ != nullptr;};
     void deleteAutoPay() { this->autoPay_ = nullptr;};
@@ -83,11 +87,25 @@ namespace Models
     inline TransformInstanceChargeTypeRequest& setChargeType(string chargeType) { DARABONBA_PTR_SET_VALUE(chargeType_, chargeType) };
 
 
+    // clientToken Field Functions 
+    bool hasClientToken() const { return this->clientToken_ != nullptr;};
+    void deleteClientToken() { this->clientToken_ = nullptr;};
+    inline string getClientToken() const { DARABONBA_PTR_GET_DEFAULT(clientToken_, "") };
+    inline TransformInstanceChargeTypeRequest& setClientToken(string clientToken) { DARABONBA_PTR_SET_VALUE(clientToken_, clientToken) };
+
+
     // couponNo Field Functions 
     bool hasCouponNo() const { return this->couponNo_ != nullptr;};
     void deleteCouponNo() { this->couponNo_ = nullptr;};
     inline string getCouponNo() const { DARABONBA_PTR_GET_DEFAULT(couponNo_, "") };
     inline TransformInstanceChargeTypeRequest& setCouponNo(string couponNo) { DARABONBA_PTR_SET_VALUE(couponNo_, couponNo) };
+
+
+    // dryRun Field Functions 
+    bool hasDryRun() const { return this->dryRun_ != nullptr;};
+    void deleteDryRun() { this->dryRun_ = nullptr;};
+    inline bool getDryRun() const { DARABONBA_PTR_GET_DEFAULT(dryRun_, false) };
+    inline TransformInstanceChargeTypeRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
 
 
     // instanceId Field Functions 
@@ -140,21 +158,21 @@ namespace Models
 
 
   protected:
-    // Specifies whether automatic payment is enabled for the order. Valid values:
+    // Specifies whether the order is automatically paid. Valid values:
     // 
-    // - **true**: enables automatic payment for the order.
-    // - **false**: requires manual payment for the order.
+    // - **true**: The order is automatically paid.
+    // - **false**: The order is manually paid.
     // 
-    // > Default value: **true**.
+    // Default value: **true**.
     shared_ptr<bool> autoPay_ {};
     // Specifies whether to enable auto-renewal upon expiration. Valid values:
     // 
     // - **true**: enables auto-renewal.
     // - **false**: disables auto-renewal.
     // 
-    // > Default value: **false**.
+    // Default value: **false**.
     shared_ptr<string> autoRenew_ {};
-    // The additional parameter for business information.
+    // The additional business information.
     shared_ptr<string> businessInfo_ {};
     // The billing method of the instance. Valid values:
     // - **PrePaid**: subscription.
@@ -162,10 +180,16 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> chargeType_ {};
+    // The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+    shared_ptr<string> clientToken_ {};
     // Specifies whether to use a coupon. Valid values:
     // - **default** or **null** (default): uses a coupon.
     // - **youhuiquan_promotion_option_id_for_blank**: does not use a coupon.
     shared_ptr<string> couponNo_ {};
+    // Specifies whether to perform a dry run on the request. Valid values:
+    // - true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the DryRunOperation error code.
+    // - false (default): sends the request. If the request passes the dry run, the system performs the operation.
+    shared_ptr<bool> dryRun_ {};
     // The instance ID.
     // 
     // This parameter is required.
@@ -179,8 +203,8 @@ namespace Models
     // - If PricingCycle is set to Year: **1**, **2**, **3**, and **5**.
     shared_ptr<int64_t> period_ {};
     // The unit of the subscription duration. Valid values:
-    // - **Month**: months.
-    // - **Year**: years.
+    // - **Month**: month.
+    // - **Year**: year.
     // 
     // Default value: Month.
     shared_ptr<string> pricingCycle_ {};

@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CommodityCode, commodityCode_);
       DARABONBA_PTR_TO_JSON(CouponNo, couponNo_);
       DARABONBA_PTR_TO_JSON(DBInstances, DBInstances_);
+      DARABONBA_PTR_TO_JSON(IgnoreExistingNodes, ignoreExistingNodes_);
       DARABONBA_PTR_TO_JSON(OrderParamOut, orderParamOut_);
       DARABONBA_PTR_TO_JSON(OrderType, orderType_);
       DARABONBA_PTR_TO_JSON(OwnerAccount, ownerAccount_);
@@ -32,6 +33,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CommodityCode, commodityCode_);
       DARABONBA_PTR_FROM_JSON(CouponNo, couponNo_);
       DARABONBA_PTR_FROM_JSON(DBInstances, DBInstances_);
+      DARABONBA_PTR_FROM_JSON(IgnoreExistingNodes, ignoreExistingNodes_);
       DARABONBA_PTR_FROM_JSON(OrderParamOut, orderParamOut_);
       DARABONBA_PTR_FROM_JSON(OrderType, orderType_);
       DARABONBA_PTR_FROM_JSON(OwnerAccount, ownerAccount_);
@@ -54,9 +56,9 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->businessInfo_ == nullptr
-        && this->commodityCode_ == nullptr && this->couponNo_ == nullptr && this->DBInstances_ == nullptr && this->orderParamOut_ == nullptr && this->orderType_ == nullptr
-        && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->productCode_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr
-        && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr; };
+        && this->commodityCode_ == nullptr && this->couponNo_ == nullptr && this->DBInstances_ == nullptr && this->ignoreExistingNodes_ == nullptr && this->orderParamOut_ == nullptr
+        && this->orderType_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->productCode_ == nullptr && this->regionId_ == nullptr
+        && this->resourceGroupId_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr; };
     // businessInfo Field Functions 
     bool hasBusinessInfo() const { return this->businessInfo_ != nullptr;};
     void deleteBusinessInfo() { this->businessInfo_ = nullptr;};
@@ -83,6 +85,13 @@ namespace Models
     void deleteDBInstances() { this->DBInstances_ = nullptr;};
     inline string getDBInstances() const { DARABONBA_PTR_GET_DEFAULT(DBInstances_, "") };
     inline DescribePriceRequest& setDBInstances(string DBInstances) { DARABONBA_PTR_SET_VALUE(DBInstances_, DBInstances) };
+
+
+    // ignoreExistingNodes Field Functions 
+    bool hasIgnoreExistingNodes() const { return this->ignoreExistingNodes_ != nullptr;};
+    void deleteIgnoreExistingNodes() { this->ignoreExistingNodes_ = nullptr;};
+    inline bool getIgnoreExistingNodes() const { DARABONBA_PTR_GET_DEFAULT(ignoreExistingNodes_, false) };
+    inline DescribePriceRequest& setIgnoreExistingNodes(bool ignoreExistingNodes) { DARABONBA_PTR_SET_VALUE(ignoreExistingNodes_, ignoreExistingNodes) };
 
 
     // orderParamOut Field Functions 
@@ -149,35 +158,37 @@ namespace Models
 
 
   protected:
-    // The additional parameter for business information.
+    // The additional business information.
     shared_ptr<string> businessInfo_ {};
     // The commodity code. Valid values:
-    // - **dds**: pay-as-you-go replica set instance
-    // - **badds**: subscription replica set instance
-    // - **dds_sharding**: pay-as-you-go sharded cluster instance
-    // - **badds_sharding**: subscription sharded cluster instance
-    // - **badds_sharding_intl**: subscription sharded cluster instance on the international site
-    // - **dds_sharding_intl**: pay-as-you-go sharded cluster instance on the international site
-    // - **badds_sharding_jp**: subscription sharded cluster instance on the Japan site
-    // - **badds_intl**: subscription replica set instance on the international site
-    // - **dds_intl**: pay-as-you-go replica set instance on the international site
+    // - **dds**: pay-as-you-go Replica Set Edition.
+    // - **badds**: subscription Replica Set Edition.
+    // - **dds_sharding**: pay-as-you-go Sharded Cluster Edition.
+    // - **badds_sharding**: subscription Sharded Cluster Edition.
+    // - **badds_sharding_intl**: subscription Sharded Cluster Edition (international site).
+    // - **dds_sharding_intl**: pay-as-you-go Sharded Cluster Edition (international site).
+    // - **badds_sharding_jp**: subscription Sharded Cluster Edition (Japan site).
+    // - **badds_intl**: subscription Replica Set Edition (international site).
+    // - **dds_intl**: pay-as-you-go Replica Set Edition (international site).
     shared_ptr<string> commodityCode_ {};
     // Specifies whether to use a coupon. Valid values:
-    // - **default** or **null** (default): Use a coupon.
-    // - **youhuiquan_promotion_option_id_for_blank**: Do not use a coupon.
+    // - **default** or **null** (default): Uses a coupon.
+    // - **youhuiquan_promotion_option_id_for_blank**: Does not use a coupon.
     shared_ptr<string> couponNo_ {};
-    // The JSON-formatted string that contains multiple pieces of information about instances. For metric descriptions and more JSON format examples, see [DBInstances metric description for the DescribePrice operation](https://help.aliyun.com/document_detail/197291.html).
+    // The JSON-formatted string that contains multiple pieces of instance information. For metric descriptions and more JSON format examples, see [DBInstances metric description for the DescribePrice operation](https://help.aliyun.com/document_detail/197291.html).
     // 
     // This parameter is required.
     shared_ptr<string> DBInstances_ {};
+    // Specifies whether to ignore the existing nodes of the instance. If you set this parameter to true, the existing nodes of the instance are not automatically populated, and the price is queried only based on the nodes specified in DBInstances. This is used to calculate refunds for node deletion. If you set this parameter to false or do not specify this parameter, the default behavior is maintained, and unspecified nodes are supplemented based on the current configurations of the instance.
+    shared_ptr<bool> ignoreExistingNodes_ {};
     // Specifies whether to return order parameters. Valid values:
-    // - **false** (default): Do not return order parameters.
-    // - **true**: Return order parameters.
+    // - **false** (default): Does not return order parameters.
+    // - **true**: Returns order parameters.
     shared_ptr<string> orderParamOut_ {};
     // The order type. Valid values:
-    // - **BUY**: Create an instance.
-    // - **UPGRADE**: Upgrade instance configurations.
-    // - **RENEW**: Renew an instance.
+    // - **BUY**: Creates an instance.
+    // - **UPGRADE**: Modifies the configurations.
+    // - **RENEW**: Renews the instance.
     // 
     // This parameter is required.
     shared_ptr<string> orderType_ {};

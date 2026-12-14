@@ -26,6 +26,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(EngineVersion, engineVersion_);
       DARABONBA_PTR_TO_JSON(ExpireTime, expireTime_);
       DARABONBA_PTR_TO_JSON(Expired, expired_);
+      DARABONBA_PTR_TO_JSON(KeyId, keyId_);
       DARABONBA_PTR_TO_JSON(NetworkType, networkType_);
       DARABONBA_PTR_TO_JSON(OwnerAccount, ownerAccount_);
       DARABONBA_PTR_TO_JSON(OwnerId, ownerId_);
@@ -54,6 +55,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(EngineVersion, engineVersion_);
       DARABONBA_PTR_FROM_JSON(ExpireTime, expireTime_);
       DARABONBA_PTR_FROM_JSON(Expired, expired_);
+      DARABONBA_PTR_FROM_JSON(KeyId, keyId_);
       DARABONBA_PTR_FROM_JSON(NetworkType, networkType_);
       DARABONBA_PTR_FROM_JSON(OwnerAccount, ownerAccount_);
       DARABONBA_PTR_FROM_JSON(OwnerId, ownerId_);
@@ -120,24 +122,25 @@ namespace Models
     protected:
       // The tag key of the instance. Valid values of N: **1** to **20**.
       // 
-      // - The tag key cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
-      // - The tag key can be up to 64 characters in length.
-      // - The tag key cannot be an empty string.
+      // - It cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
+      // - It can be up to 64 characters in length.
+      // - It cannot be an empty string.
       shared_ptr<string> key_ {};
       // The tag value of the instance. Valid values of N: **1** to **20**.
       // 
-      // - The tag value cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
-      // - The tag value can be up to 128 characters in length.
-      // - The tag value can be an empty string.
+      // - It cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
+      // - It can be up to 128 characters in length.
+      // - The tag value can be empty.
       shared_ptr<string> value_ {};
     };
 
     virtual bool empty() const override { return this->chargeType_ == nullptr
         && this->connectionDomain_ == nullptr && this->DBInstanceClass_ == nullptr && this->DBInstanceDescription_ == nullptr && this->DBInstanceId_ == nullptr && this->DBInstanceStatus_ == nullptr
         && this->DBInstanceType_ == nullptr && this->DBNodeType_ == nullptr && this->engine_ == nullptr && this->engineVersion_ == nullptr && this->expireTime_ == nullptr
-        && this->expired_ == nullptr && this->networkType_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->pageNumber_ == nullptr
-        && this->pageSize_ == nullptr && this->regionId_ == nullptr && this->replicationFactor_ == nullptr && this->resourceGroupId_ == nullptr && this->resourceOwnerAccount_ == nullptr
-        && this->resourceOwnerId_ == nullptr && this->tag_ == nullptr && this->vSwitchId_ == nullptr && this->vpcId_ == nullptr && this->zoneId_ == nullptr; };
+        && this->expired_ == nullptr && this->keyId_ == nullptr && this->networkType_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr
+        && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->regionId_ == nullptr && this->replicationFactor_ == nullptr && this->resourceGroupId_ == nullptr
+        && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->tag_ == nullptr && this->vSwitchId_ == nullptr && this->vpcId_ == nullptr
+        && this->zoneId_ == nullptr; };
     // chargeType Field Functions 
     bool hasChargeType() const { return this->chargeType_ != nullptr;};
     void deleteChargeType() { this->chargeType_ = nullptr;};
@@ -220,6 +223,13 @@ namespace Models
     void deleteExpired() { this->expired_ = nullptr;};
     inline string getExpired() const { DARABONBA_PTR_GET_DEFAULT(expired_, "") };
     inline DescribeDBInstancesRequest& setExpired(string expired) { DARABONBA_PTR_SET_VALUE(expired_, expired) };
+
+
+    // keyId Field Functions 
+    bool hasKeyId() const { return this->keyId_ != nullptr;};
+    void deleteKeyId() { this->keyId_ = nullptr;};
+    inline string getKeyId() const { DARABONBA_PTR_GET_DEFAULT(keyId_, "") };
+    inline DescribeDBInstancesRequest& setKeyId(string keyId) { DARABONBA_PTR_SET_VALUE(keyId_, keyId) };
 
 
     // networkType Field Functions 
@@ -324,38 +334,40 @@ namespace Models
 
   protected:
     // The billing method of the instance. Valid values:
+    // 
     // - **PrePaid**: subscription.
     // - **PostPaid**: pay-as-you-go.
     shared_ptr<string> chargeType_ {};
     // The endpoint of the node. You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/62010.html) operation to query the endpoint.
     shared_ptr<string> connectionDomain_ {};
-    // The instance specification. For more information about valid values, see [Instance specifications](https://help.aliyun.com/document_detail/57141.html).
+    // The instance specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/57141.html).
     shared_ptr<string> DBInstanceClass_ {};
     // The instance name. The name must meet the following requirements:
     // 
-    // - It must start with a Chinese character or a letter.
-    // - It can contain digits, Chinese characters, letters, underscores (_), and hyphens (-).
+    // - It must start with a letter or a Chinese character.
+    // - It can contain digits, letters, Chinese characters, underscores (_), and hyphens (-).
     // - It must be 2 to 256 characters in length.
     shared_ptr<string> DBInstanceDescription_ {};
     // The instance ID.
     shared_ptr<string> DBInstanceId_ {};
-    // The instance status. For more details about valid values, see [Instance status table](https://help.aliyun.com/document_detail/63870.html).
+    // The instance status. For details, see [Instance status table](https://help.aliyun.com/document_detail/63870.html).
     shared_ptr<string> DBInstanceStatus_ {};
     // The instance type. Valid values: 
     // - **sharding**: sharded cluster instance.
-    // - **replicate**: default value. Replica set instance or single-node instance.
+    // - **replicate**: replica set and standalone instances (default).
     //  <props="china">
-    // - **serverless**: Serverless instance.
+    // - **serverless**: serverless instance.
     shared_ptr<string> DBInstanceType_ {};
-    // Specifies whether to filter standard or test instances.
+    // Specifies whether to filter standard instances or test instances. Valid values:
     // 
-    // 1. Single-node instances and DBFS instances: customized
-    // 2. Standard instances (replica set and sharded cluster): standard
-    // 3. Default (displays all instances): default
+    // - **customized**: standalone instances and DBFS instances.
+    // - **standard**: standard instances, including replica set and sharded cluster instances.
+    // - **default**: all instances (default).
     shared_ptr<string> DBNodeType_ {};
     // The database engine. Set the value to **MongoDB**.
     shared_ptr<string> engine_ {};
     // The database engine version. Valid values:
+    // 
     // - **7.0**
     // - **6.0**
     // - **5.0**
@@ -364,13 +376,18 @@ namespace Models
     // - **4.0**
     // - **3.4**
     shared_ptr<string> engineVersion_ {};
-    // The expiration time of the instance in the yyyy-MM-ddTHH:mm:ssZ format (UTC). This parameter is used to filter instances whose expiration time is earlier than or equal to the specified time.
+    // The expiration time of the instance. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+    // This parameter is used to filter instances whose expiration time is earlier than or equal to the specified time.
     shared_ptr<string> expireTime_ {};
     // The expiration status of the instance. Valid values:
-    // - **true**: expired.
-    // - **false**: not expired.
+    // 
+    // - **true**: The instance has expired.
+    // - **false**: The instance has not expired.
     shared_ptr<string> expired_ {};
+    // The KMS key ID. If you specify this parameter, only instances that use this key for storage encryption (cloud disk encryption or TDE) are returned. If you do not specify this parameter, instances are not filtered by key, and all instances are returned. You can combine this parameter with other filter conditions such as DBInstanceId to perform an intersection query. Note: Instances with column encryption (encryption in transit, not encrypted at rest) are not included in key-based queries.
+    shared_ptr<string> keyId_ {};
     // The network type of the instance. Valid values:
+    // 
     // - **Classic**: classic network.
     // - **VPC**: VPC.
     shared_ptr<string> networkType_ {};
@@ -384,7 +401,7 @@ namespace Models
     // - **50**
     // - **100**
     shared_ptr<int32_t> pageSize_ {};
-    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query the region ID.
+    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query region IDs.
     shared_ptr<string> regionId_ {};
     // The number of nodes in the replica set instance. Valid values:
     // 
@@ -398,11 +415,11 @@ namespace Models
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The tags.
     shared_ptr<vector<DescribeDBInstancesRequest::Tag>> tag_ {};
-    // The vSwitch ID of the VPC.
+    // The vSwitch ID.
     shared_ptr<string> vSwitchId_ {};
     // The VPC ID.
     shared_ptr<string> vpcId_ {};
-    // The zone ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query the zone ID.
+    // The zone ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query zone IDs.
     shared_ptr<string> zoneId_ {};
   };
 

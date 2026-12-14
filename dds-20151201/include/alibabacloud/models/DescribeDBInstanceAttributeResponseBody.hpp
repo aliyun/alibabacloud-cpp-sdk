@@ -398,6 +398,7 @@ namespace Models
             friend void to_json(Darabonba::Json& j, const ShardAttribute& obj) { 
               DARABONBA_PTR_TO_JSON(ConnectString, connectString_);
               DARABONBA_PTR_TO_JSON(CurrentKernelVersion, currentKernelVersion_);
+              DARABONBA_PTR_TO_JSON(DrainStatus, drainStatus_);
               DARABONBA_PTR_TO_JSON(EbsBandwidth, ebsBandwidth_);
               DARABONBA_PTR_TO_JSON(EbsIOPS, ebsIOPS_);
               DARABONBA_PTR_TO_JSON(EcsBandwidth, ecsBandwidth_);
@@ -418,6 +419,7 @@ namespace Models
             friend void from_json(const Darabonba::Json& j, ShardAttribute& obj) { 
               DARABONBA_PTR_FROM_JSON(ConnectString, connectString_);
               DARABONBA_PTR_FROM_JSON(CurrentKernelVersion, currentKernelVersion_);
+              DARABONBA_PTR_FROM_JSON(DrainStatus, drainStatus_);
               DARABONBA_PTR_FROM_JSON(EbsBandwidth, ebsBandwidth_);
               DARABONBA_PTR_FROM_JSON(EbsIOPS, ebsIOPS_);
               DARABONBA_PTR_FROM_JSON(EcsBandwidth, ecsBandwidth_);
@@ -447,10 +449,10 @@ namespace Models
             virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
             virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
             virtual bool empty() const override { return this->connectString_ == nullptr
-        && this->currentKernelVersion_ == nullptr && this->ebsBandwidth_ == nullptr && this->ebsIOPS_ == nullptr && this->ecsBandwidth_ == nullptr && this->ecsIOPS_ == nullptr
-        && this->lockMode_ == nullptr && this->maxConnections_ == nullptr && this->maxDiskMbps_ == nullptr && this->maxIOPS_ == nullptr && this->nodeClass_ == nullptr
-        && this->nodeDescription_ == nullptr && this->nodeId_ == nullptr && this->nodeStorage_ == nullptr && this->port_ == nullptr && this->readonlyReplicas_ == nullptr
-        && this->replicaSetName_ == nullptr && this->status_ == nullptr; };
+        && this->currentKernelVersion_ == nullptr && this->drainStatus_ == nullptr && this->ebsBandwidth_ == nullptr && this->ebsIOPS_ == nullptr && this->ecsBandwidth_ == nullptr
+        && this->ecsIOPS_ == nullptr && this->lockMode_ == nullptr && this->maxConnections_ == nullptr && this->maxDiskMbps_ == nullptr && this->maxIOPS_ == nullptr
+        && this->nodeClass_ == nullptr && this->nodeDescription_ == nullptr && this->nodeId_ == nullptr && this->nodeStorage_ == nullptr && this->port_ == nullptr
+        && this->readonlyReplicas_ == nullptr && this->replicaSetName_ == nullptr && this->status_ == nullptr; };
             // connectString Field Functions 
             bool hasConnectString() const { return this->connectString_ != nullptr;};
             void deleteConnectString() { this->connectString_ = nullptr;};
@@ -463,6 +465,13 @@ namespace Models
             void deleteCurrentKernelVersion() { this->currentKernelVersion_ = nullptr;};
             inline string getCurrentKernelVersion() const { DARABONBA_PTR_GET_DEFAULT(currentKernelVersion_, "") };
             inline ShardAttribute& setCurrentKernelVersion(string currentKernelVersion) { DARABONBA_PTR_SET_VALUE(currentKernelVersion_, currentKernelVersion) };
+
+
+            // drainStatus Field Functions 
+            bool hasDrainStatus() const { return this->drainStatus_ != nullptr;};
+            void deleteDrainStatus() { this->drainStatus_ = nullptr;};
+            inline string getDrainStatus() const { DARABONBA_PTR_GET_DEFAULT(drainStatus_, "") };
+            inline ShardAttribute& setDrainStatus(string drainStatus) { DARABONBA_PTR_SET_VALUE(drainStatus_, drainStatus) };
 
 
             // ebsBandwidth Field Functions 
@@ -580,6 +589,8 @@ namespace Models
           protected:
             shared_ptr<string> connectString_ {};
             shared_ptr<string> currentKernelVersion_ {};
+            // draining：数据迁移中；drained：数据已迁空。未返回时不能据此认定迁移完成。
+            shared_ptr<string> drainStatus_ {};
             shared_ptr<int32_t> ebsBandwidth_ {};
             shared_ptr<int32_t> ebsIOPS_ {};
             shared_ptr<int32_t> ecsBandwidth_ {};

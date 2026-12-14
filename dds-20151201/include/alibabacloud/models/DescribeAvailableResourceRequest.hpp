@@ -149,49 +149,40 @@ namespace Models
 
 
   protected:
-    // The instance type of the instance.
+    // The instance type.
     shared_ptr<string> DBInstanceClass_ {};
-    // The architecture of the instance. Valid values:
-    // 
-    // - **normal**: replica set instance
-    // 
-    // - **sharding**: sharded cluster instance
+    // The database type of the instance. Valid values:
+    // - **normal**: replica set instance.
+    // - **sharding**: sharded cluster instance.
     shared_ptr<string> dbType_ {};
-    // The major engine version of the instance.
+    // The database engine version.
     shared_ptr<string> engineVersion_ {};
-    // The billing method of the instance. Valid values:
-    // 
-    // - **PrePaid** (default): subscription
-    // 
-    // - **PostPaid**: pay-as-you-go
+    // The billing method. Valid values:
+    // - **PrePaid** (default): subscription.
+    // - **PostPaid**: pay-as-you-go.
     shared_ptr<string> instanceChargeType_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The ID of the region. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query the latest available regions.
+    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query available regions.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The number of nodes, only applicable to replica sets.
+    // The number of nodes. This parameter is applicable only to replica set instances.
     shared_ptr<string> replicationFactor_ {};
-    // The ID of the resource group.
+    // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The storage type of the instance. Valid values:
+    // The storage type. Valid values:
+    // - local_ssd: local SSD.
+    // - cloud_essd1: PL1 ESSD.
+    // - cloud_essd2: PL2 ESSD.
+    // - cloud_essd3: PL3 ESSD.
+    // - cloud_auto: AutoPL cloud disk.
     // 
-    // - local_ssd: local SSD
-    // 
-    // - cloud_essd1: PL1 enhanced SSD (ESSD)
-    // 
-    // - cloud_essd2: PL2 ESSD
-    // 
-    // - cloud_essd3: PL3 ESSD
-    // 
-    // - cloud_auto: ESSD AutoPL disk
-    // 
-    // This parameter is empty by default, which indicates all types of storage resources are queried.
+    // Default value: empty, which indicates that all storage types are queried.
     shared_ptr<string> storageType_ {};
-    // The ID of the zone. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query the available zones.
+    // The zone ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query available zones.
     shared_ptr<string> zoneId_ {};
   };
 

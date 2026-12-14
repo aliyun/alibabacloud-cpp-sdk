@@ -50,6 +50,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ClusterBackupSize, clusterBackupSize_);
         DARABONBA_PTR_TO_JSON(ClusterBackupStartTime, clusterBackupStartTime_);
         DARABONBA_PTR_TO_JSON(ClusterBackupStatus, clusterBackupStatus_);
+        DARABONBA_PTR_TO_JSON(Comment, comment_);
         DARABONBA_PTR_TO_JSON(EngineVersion, engineVersion_);
         DARABONBA_PTR_TO_JSON(ExtraInfo, extraInfo_);
         DARABONBA_PTR_TO_JSON(IsAvail, isAvail_);
@@ -65,6 +66,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(ClusterBackupSize, clusterBackupSize_);
         DARABONBA_PTR_FROM_JSON(ClusterBackupStartTime, clusterBackupStartTime_);
         DARABONBA_PTR_FROM_JSON(ClusterBackupStatus, clusterBackupStatus_);
+        DARABONBA_PTR_FROM_JSON(Comment, comment_);
         DARABONBA_PTR_FROM_JSON(EngineVersion, engineVersion_);
         DARABONBA_PTR_FROM_JSON(ExtraInfo, extraInfo_);
         DARABONBA_PTR_FROM_JSON(IsAvail, isAvail_);
@@ -125,6 +127,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(BackupStartTime, backupStartTime_);
           DARABONBA_PTR_TO_JSON(BackupStatus, backupStatus_);
           DARABONBA_PTR_TO_JSON(ExtraInfo, extraInfo_);
+          DARABONBA_PTR_TO_JSON(HasSearchBackup, hasSearchBackup_);
           DARABONBA_PTR_TO_JSON(InstanceName, instanceName_);
           DARABONBA_PTR_TO_JSON(IsAvail, isAvail_);
         };
@@ -138,6 +141,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(BackupStartTime, backupStartTime_);
           DARABONBA_PTR_FROM_JSON(BackupStatus, backupStatus_);
           DARABONBA_PTR_FROM_JSON(ExtraInfo, extraInfo_);
+          DARABONBA_PTR_FROM_JSON(HasSearchBackup, hasSearchBackup_);
           DARABONBA_PTR_FROM_JSON(InstanceName, instanceName_);
           DARABONBA_PTR_FROM_JSON(IsAvail, isAvail_);
         };
@@ -220,7 +224,8 @@ namespace Models
 
         virtual bool empty() const override { return this->backupDownloadURL_ == nullptr
         && this->backupEndTime_ == nullptr && this->backupId_ == nullptr && this->backupIntranetDownloadURL_ == nullptr && this->backupName_ == nullptr && this->backupSize_ == nullptr
-        && this->backupStartTime_ == nullptr && this->backupStatus_ == nullptr && this->extraInfo_ == nullptr && this->instanceName_ == nullptr && this->isAvail_ == nullptr; };
+        && this->backupStartTime_ == nullptr && this->backupStatus_ == nullptr && this->extraInfo_ == nullptr && this->hasSearchBackup_ == nullptr && this->instanceName_ == nullptr
+        && this->isAvail_ == nullptr; };
         // backupDownloadURL Field Functions 
         bool hasBackupDownloadURL() const { return this->backupDownloadURL_ != nullptr;};
         void deleteBackupDownloadURL() { this->backupDownloadURL_ = nullptr;};
@@ -286,6 +291,13 @@ namespace Models
         inline Backups& setExtraInfo(Backups::ExtraInfo && extraInfo) { DARABONBA_PTR_SET_RVALUE(extraInfo_, extraInfo) };
 
 
+        // hasSearchBackup Field Functions 
+        bool hasHasSearchBackup() const { return this->hasSearchBackup_ != nullptr;};
+        void deleteHasSearchBackup() { this->hasSearchBackup_ = nullptr;};
+        inline bool getHasSearchBackup() const { DARABONBA_PTR_GET_DEFAULT(hasSearchBackup_, false) };
+        inline Backups& setHasSearchBackup(bool hasSearchBackup) { DARABONBA_PTR_SET_VALUE(hasSearchBackup_, hasSearchBackup) };
+
+
         // instanceName Field Functions 
         bool hasInstanceName() const { return this->instanceName_ != nullptr;};
         void deleteInstanceName() { this->instanceName_ = nullptr;};
@@ -303,17 +315,17 @@ namespace Models
       protected:
         // The public endpoint used to download the backup file. If the backup file cannot be downloaded, an empty string is returned.
         shared_ptr<string> backupDownloadURL_ {};
-        // The end time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+        // The end time of the current backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format and displayed in UTC.
         shared_ptr<string> backupEndTime_ {};
         // The backup ID.
         shared_ptr<string> backupId_ {};
-        // The internal endpoint used to download the backup file. If the backup file cannot be downloaded, a null value is returned.
+        // The internal endpoint used to download the backup file. If the backup file cannot be downloaded, an empty value is returned.
         shared_ptr<string> backupIntranetDownloadURL_ {};
         // The backup name.
         shared_ptr<string> backupName_ {};
         // The size of the backup file. Unit: bytes.
         shared_ptr<string> backupSize_ {};
-        // The start time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+        // The start time of the current backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format and displayed in UTC.
         shared_ptr<string> backupStartTime_ {};
         // The backup status. Valid values:
         // - **Success**: The backup is successful.
@@ -321,18 +333,20 @@ namespace Models
         shared_ptr<string> backupStatus_ {};
         // The information about the instance node associated with the backup.
         shared_ptr<Backups::ExtraInfo> extraInfo_ {};
+        // Indicates whether the shard backup set contains the backup of the Search node.
+        shared_ptr<bool> hasSearchBackup_ {};
         // The name of the MongoDB shard.
         shared_ptr<string> instanceName_ {};
         // Indicates whether the backup set is available. Valid values:
-        // * **0**: unavailable.
-        // * **1**: available.
+        // - **0**: Unavailable.
+        // - **1**: Available.
         shared_ptr<string> isAvail_ {};
       };
 
       virtual bool empty() const override { return this->attachLogStatus_ == nullptr
         && this->backupExpireTime_ == nullptr && this->backups_ == nullptr && this->clusterBackupEndTime_ == nullptr && this->clusterBackupId_ == nullptr && this->clusterBackupMode_ == nullptr
-        && this->clusterBackupSize_ == nullptr && this->clusterBackupStartTime_ == nullptr && this->clusterBackupStatus_ == nullptr && this->engineVersion_ == nullptr && this->extraInfo_ == nullptr
-        && this->isAvail_ == nullptr && this->progress_ == nullptr; };
+        && this->clusterBackupSize_ == nullptr && this->clusterBackupStartTime_ == nullptr && this->clusterBackupStatus_ == nullptr && this->comment_ == nullptr && this->engineVersion_ == nullptr
+        && this->extraInfo_ == nullptr && this->isAvail_ == nullptr && this->progress_ == nullptr; };
       // attachLogStatus Field Functions 
       bool hasAttachLogStatus() const { return this->attachLogStatus_ != nullptr;};
       void deleteAttachLogStatus() { this->attachLogStatus_ = nullptr;};
@@ -398,6 +412,13 @@ namespace Models
       inline ClusterBackups& setClusterBackupStatus(string clusterBackupStatus) { DARABONBA_PTR_SET_VALUE(clusterBackupStatus_, clusterBackupStatus) };
 
 
+      // comment Field Functions 
+      bool hasComment() const { return this->comment_ != nullptr;};
+      void deleteComment() { this->comment_ = nullptr;};
+      inline string getComment() const { DARABONBA_PTR_GET_DEFAULT(comment_, "") };
+      inline ClusterBackups& setComment(string comment) { DARABONBA_PTR_SET_VALUE(comment_, comment) };
+
+
       // engineVersion Field Functions 
       bool hasEngineVersion() const { return this->engineVersion_ != nullptr;};
       void deleteEngineVersion() { this->engineVersion_ = nullptr;};
@@ -430,22 +451,22 @@ namespace Models
 
     protected:
       // The status of the attached log backup. Valid values:
-      // - **Init**: The attached log backup is being initialized.
+      // - **Init**: Initialized.
       // - **No_Need**: No attached log backup is required.
       // - **Running**: The attached log backup is in progress.
-      // - **Ready**: The attached log backup is complete.
+      // - **Ready**: The attached log backup is completed.
       // - **Failed**: The attached log backup fails.
       // 
-      // > When the **ClusterBackupStatus** parameter is set to OK, it only indicates that the full backup phase is successful. For cluster instances with log backup enabled, the attached log backup must be complete to perform point-in-time recovery or achieve consistent recovery.
+      // > When the **ClusterBackupStatus** parameter is set to OK, it only indicates that the full backup phase is successful. For cluster instances with log backup enabled, the attached log backup must be completed to perform point-in-time recovery or achieve consistent recovery.
       shared_ptr<string> attachLogStatus_ {};
-      // The expire time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+      // The expire time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format and displayed in UTC.
       // 
       // 
       // >Notice: A value of "9999-01-01T00:00:00Z" indicates long-term retention (LTR).</notice>
       shared_ptr<string> backupExpireTime_ {};
-      // The backup sets of child nodes in a single cluster backup set.
+      // The backup sets of the child nodes in a single cluster backup set.
       shared_ptr<vector<ClusterBackups::Backups>> backups_ {};
-      // The end time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The end time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC.
       shared_ptr<string> clusterBackupEndTime_ {};
       // The cluster backup set ID.
       shared_ptr<string> clusterBackupId_ {};
@@ -453,10 +474,12 @@ namespace Models
       shared_ptr<string> clusterBackupMode_ {};
       // The size of the cluster backup set. Unit: bytes.
       shared_ptr<string> clusterBackupSize_ {};
-      // The start time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The start time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC.
       shared_ptr<string> clusterBackupStartTime_ {};
       // The status of the cluster backup set.
       shared_ptr<string> clusterBackupStatus_ {};
+      // The backup comment.
+      shared_ptr<string> comment_ {};
       // The instance version at the time of backup. Valid values:
       // 
       // - **7.0**
@@ -520,7 +543,7 @@ namespace Models
   protected:
     // The cluster backup sets. A cluster backup set contains the backup sets of all nodes.
     shared_ptr<vector<DescribeClusterBackupsResponseBody::ClusterBackups>> clusterBackups_ {};
-    // The maximum number of entries returned for the request.
+    // The maximum number of entries returned for the current request.
     shared_ptr<int32_t> maxResults_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};

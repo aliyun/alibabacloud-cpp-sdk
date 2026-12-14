@@ -15,6 +15,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const CreateBackupRequest& obj) { 
       DARABONBA_PTR_TO_JSON(BackupMethod, backupMethod_);
       DARABONBA_PTR_TO_JSON(BackupRetentionPeriod, backupRetentionPeriod_);
+      DARABONBA_PTR_TO_JSON(Comment, comment_);
       DARABONBA_PTR_TO_JSON(DBInstanceId, DBInstanceId_);
       DARABONBA_PTR_TO_JSON(OwnerAccount, ownerAccount_);
       DARABONBA_PTR_TO_JSON(OwnerId, ownerId_);
@@ -24,6 +25,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, CreateBackupRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(BackupMethod, backupMethod_);
       DARABONBA_PTR_FROM_JSON(BackupRetentionPeriod, backupRetentionPeriod_);
+      DARABONBA_PTR_FROM_JSON(Comment, comment_);
       DARABONBA_PTR_FROM_JSON(DBInstanceId, DBInstanceId_);
       DARABONBA_PTR_FROM_JSON(OwnerAccount, ownerAccount_);
       DARABONBA_PTR_FROM_JSON(OwnerId, ownerId_);
@@ -42,8 +44,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->backupMethod_ == nullptr
-        && this->backupRetentionPeriod_ == nullptr && this->DBInstanceId_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->resourceOwnerAccount_ == nullptr
-        && this->resourceOwnerId_ == nullptr; };
+        && this->backupRetentionPeriod_ == nullptr && this->comment_ == nullptr && this->DBInstanceId_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr
+        && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr; };
     // backupMethod Field Functions 
     bool hasBackupMethod() const { return this->backupMethod_ != nullptr;};
     void deleteBackupMethod() { this->backupMethod_ = nullptr;};
@@ -56,6 +58,13 @@ namespace Models
     void deleteBackupRetentionPeriod() { this->backupRetentionPeriod_ = nullptr;};
     inline int64_t getBackupRetentionPeriod() const { DARABONBA_PTR_GET_DEFAULT(backupRetentionPeriod_, 0L) };
     inline CreateBackupRequest& setBackupRetentionPeriod(int64_t backupRetentionPeriod) { DARABONBA_PTR_SET_VALUE(backupRetentionPeriod_, backupRetentionPeriod) };
+
+
+    // comment Field Functions 
+    bool hasComment() const { return this->comment_ != nullptr;};
+    void deleteComment() { this->comment_ = nullptr;};
+    inline string getComment() const { DARABONBA_PTR_GET_DEFAULT(comment_, "") };
+    inline CreateBackupRequest& setComment(string comment) { DARABONBA_PTR_SET_VALUE(comment_, comment) };
 
 
     // DBInstanceId Field Functions 
@@ -95,19 +104,21 @@ namespace Models
 
   protected:
     // The backup method of the instance. Valid values:
-    // - **Snapshot**: snapshot backup
-    // - **Logical**: logical backup
-    // - **Physical**: physical backup (default)
+    // - **Snapshot**: snapshot backup.
+    // - **Logical**: logical backup.
+    // - **Physical** (default): physical backup.
     // 
-    // > - Cloud disk instances support only snapshot backup.
-    // > - Only replica set and sharded cluster instances support selecting the backup method. You do not need to specify this parameter for standalone instances. The backup method is fixed to snapshot backup.
+    // > - Cloud disk instances support only snapshot backups.
+    // > - Only replica set and sharded cluster instances support selecting a backup method. For standalone instances, you do not need to specify this parameter, and snapshot backup is used by default.
     shared_ptr<string> backupMethod_ {};
-    // The retention period of the backup. This parameter is applicable only to replica set and sharded cluster instances with cloud disks.
+    // The retention period of the backup. This parameter is applicable only to cloud disk replica set and cloud disk sharded cluster instances.
     // 
-    // > If you do not specify this parameter, the default backup policy applies. Valid values: 
-    // > - 7 to 730: 7 to 730 days
-    // > - -1: long-term retention
+    // > If you do not specify this parameter, the retention period remains the same as that in the default backup policy. Valid values: 
+    // > - 7 to 730: The backup is retained for 7 to 730 days.
+    // > - -1: The backup is permanently retained.
     shared_ptr<int64_t> backupRetentionPeriod_ {};
+    // The backup note. It cannot start with http:// or https://. It can contain uppercase and lowercase letters, Chinese characters, digits, underscores (_), and hyphens (-). The value must be 2 to 256 characters in length.
+    shared_ptr<string> comment_ {};
     // The instance ID.
     // 
     // This parameter is required.

@@ -167,23 +167,23 @@ namespace Models
 
 
   protected:
-    // The binlog ID. This parameter is not currently supported.
+    // The ID of the binary logs. This parameter is not supported.
     shared_ptr<string> binlogId_ {};
-    // The ID of the instance. If the instance is a sharded cluster, you must also specify the **NodeId** parameter.
+    // The instance ID. If this parameter is set to the ID of a sharded cluster instance, you must also specify the **nodeid** parameter.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
-    // The region where the cross-region backup is stored.
+    // The region where the geo-redundancy backup resides.
     // 
-    // > This parameter is required when you query cross-region backups.
+    // > This parameter is required when you query geo-redundancy backups.
     shared_ptr<string> destRegion_ {};
-    // The end time of the query. The time must be later than the start time. The time is in the *yyyy-MM-dd*T*HH:mm:ss.xxx*Z format. The time is displayed in UTC.
+    // The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss.xxx</i>Z format. The time must be in UTC.
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
-    // The ID of the mongos node or shard node in the sharded cluster instance.
+    // Instance ID of the mongos or shard node in a sharded cluster instance.
     // 
-    // > This parameter is applicable only to sharded cluster instances.
+    // > This parameter is valid only when the **DBInstanceId** parameter is set to instance ID of a sharded cluster instance.
     shared_ptr<string> nodeId_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
@@ -191,17 +191,17 @@ namespace Models
     shared_ptr<int64_t> pageNumber_ {};
     // The number of entries to return on each page.
     shared_ptr<int64_t> pageSize_ {};
-    // The ID of the region.
+    // The region ID.
     shared_ptr<string> regionId_ {};
     // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The region of the source instance for a cross-region backup.
-    // 
-    // > - This parameter is required when you query cross-region backups.
+    // The region where the source instance for geo-redundancy backup resides.
+    // > 
+    // > - This parameter is required when you query geo-redundancy backups.
     shared_ptr<string> srcRegion_ {};
-    // The start time of the query. The time is in the *yyyy-MM-dd*T*HH:mm:ss.xxx*Z format. The time is displayed in UTC.
+    // The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss.xxx</i>Z format. The time must be in UTC.
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};

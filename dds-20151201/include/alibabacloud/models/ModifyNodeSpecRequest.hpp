@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(CouponNo, couponNo_);
       DARABONBA_PTR_TO_JSON(DBInstanceId, DBInstanceId_);
+      DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(EffectiveTime, effectiveTime_);
       DARABONBA_PTR_TO_JSON(FromApp, fromApp_);
       DARABONBA_PTR_TO_JSON(NodeClass, nodeClass_);
@@ -43,6 +44,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(CouponNo, couponNo_);
       DARABONBA_PTR_FROM_JSON(DBInstanceId, DBInstanceId_);
+      DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(EffectiveTime, effectiveTime_);
       DARABONBA_PTR_FROM_JSON(FromApp, fromApp_);
       DARABONBA_PTR_FROM_JSON(NodeClass, nodeClass_);
@@ -73,10 +75,10 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->alignPrimaryZone_ == nullptr
         && this->autoPay_ == nullptr && this->businessInfo_ == nullptr && this->clientToken_ == nullptr && this->couponNo_ == nullptr && this->DBInstanceId_ == nullptr
-        && this->effectiveTime_ == nullptr && this->fromApp_ == nullptr && this->nodeClass_ == nullptr && this->nodeId_ == nullptr && this->nodeStorage_ == nullptr
-        && this->orderType_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->readonlyReplicas_ == nullptr && this->resourceOwnerAccount_ == nullptr
-        && this->resourceOwnerId_ == nullptr && this->switchTime_ == nullptr && this->targetHiddenZoneId_ == nullptr && this->targetSecondaryZoneId_ == nullptr && this->targetVswitchId_ == nullptr
-        && this->targetZoneId_ == nullptr; };
+        && this->dryRun_ == nullptr && this->effectiveTime_ == nullptr && this->fromApp_ == nullptr && this->nodeClass_ == nullptr && this->nodeId_ == nullptr
+        && this->nodeStorage_ == nullptr && this->orderType_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->readonlyReplicas_ == nullptr
+        && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->switchTime_ == nullptr && this->targetHiddenZoneId_ == nullptr && this->targetSecondaryZoneId_ == nullptr
+        && this->targetVswitchId_ == nullptr && this->targetZoneId_ == nullptr; };
     // alignPrimaryZone Field Functions 
     bool hasAlignPrimaryZone() const { return this->alignPrimaryZone_ != nullptr;};
     void deleteAlignPrimaryZone() { this->alignPrimaryZone_ = nullptr;};
@@ -117,6 +119,13 @@ namespace Models
     void deleteDBInstanceId() { this->DBInstanceId_ = nullptr;};
     inline string getDBInstanceId() const { DARABONBA_PTR_GET_DEFAULT(DBInstanceId_, "") };
     inline ModifyNodeSpecRequest& setDBInstanceId(string DBInstanceId) { DARABONBA_PTR_SET_VALUE(DBInstanceId_, DBInstanceId) };
+
+
+    // dryRun Field Functions 
+    bool hasDryRun() const { return this->dryRun_ != nullptr;};
+    void deleteDryRun() { this->dryRun_ = nullptr;};
+    inline bool getDryRun() const { DARABONBA_PTR_GET_DEFAULT(dryRun_, false) };
+    inline ModifyNodeSpecRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
 
 
     // effectiveTime Field Functions 
@@ -232,24 +241,28 @@ namespace Models
 
 
   protected:
-    // Specifies whether to automatically align the primary node to the primary zone after operations such as specification changes for multi-zone instances. If you choose not to align the node, one primary/secondary switchover (transient disconnection) is avoided. Default value: true.
+    // Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for multi-zone instances. If you choose not to align the node, one primary/secondary switchover (transient disconnection) is avoided. Default value: true (aligned).
     shared_ptr<bool> alignPrimaryZone_ {};
     // Specifies whether to enable automatic payment. Valid values:
-    // - **true** (default): Automatic payment is enabled. Make sure that your account has sufficient balance.
-    // - **false**: Manual payment is enabled.
+    // - **true** (default): Enables automatic payment. Make sure that your account has sufficient balance.
+    // - **false**: Disables automatic payment and requires manual payment.
     shared_ptr<bool> autoPay_ {};
     // The additional parameter that contains business information.
     shared_ptr<string> businessInfo_ {};
     // The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. Make sure that the value is unique across different requests and contains a maximum of 64 ASCII characters. The value cannot contain non-ASCII characters.
     shared_ptr<string> clientToken_ {};
     // Specifies whether to use a coupon. Valid values:
-    // - **default** or **null** (default): Use a coupon.
-    // - **youhuiquan_promotion_option_id_for_blank**: Do not use a coupon.
+    // - **default** or **null** (default): Uses a coupon.
+    // - **youhuiquan_promotion_option_id_for_blank**: Does not use a coupon.
     shared_ptr<string> couponNo_ {};
     // The instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
+    // Specifies whether to perform a dry run on the request. Valid values:
+    // - true: Performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+    // - false (default): Sends the normal request and directly performs the operation after the request passes the check.
+    shared_ptr<bool> dryRun_ {};
     // The effective period of the configuration change. Valid values: 
     // - **Immediately** (default): The configuration change takes effect immediately.
     // - **MaintainTime**: The configuration change takes effect within the maintenance window of the instance.
@@ -262,14 +275,14 @@ namespace Models
     shared_ptr<string> nodeClass_ {};
     // The ID of the shard or mongos node in the sharded cluster instance. You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/62010.html) operation to query the node ID.
     // 
-    // > If the value is a shard node ID, you must also specify the **NodeStorage** parameter.
+    // > If you specify a shard node ID, you must also specify the **NodeStorage** parameter.
     // 
     // This parameter is required.
     shared_ptr<string> nodeId_ {};
-    // The storage space of the shard node. The step size is 10 GB.
+    // The storage space of the shard node. The step size is 10. Unit: GB.
     // 
-    // - For local SSDs, valid values: **10** to **2000**.
-    // - For PL1 ESSDs, valid values: **20** to **16000**.
+    // - Local SSD: **10** to **2000**.
+    // - PL1 ESSD: **20** to **16000**.
     shared_ptr<int32_t> nodeStorage_ {};
     // The order type. Valid values:
     // - **UPGRADE**: Upgrade.
@@ -287,16 +300,16 @@ namespace Models
     // > **[Deprecated]** This parameter is deprecated. Use the EffectiveTime parameter instead.
     shared_ptr<string> switchTime_ {};
     // The destination hidden zone for zone migration.
-    // >Notice: This parameter is supported only for cloud disk instances.</notice>
+    // >Notice: Only cloud disk instances are supported.</notice>
     shared_ptr<string> targetHiddenZoneId_ {};
     // The destination secondary zone for zone migration.
-    // >Notice: This parameter is supported only for cloud disk instances.</notice>
+    // >Notice: Only cloud disk instances are supported.</notice>
     shared_ptr<string> targetSecondaryZoneId_ {};
     // The ID of the destination vSwitch for zone migration.
-    // >Notice: This parameter is supported only for cloud disk instances.</notice>
+    // >Notice: Only cloud disk instances are supported.</notice>
     shared_ptr<string> targetVswitchId_ {};
     // The destination primary zone for zone migration.
-    // >Notice: This parameter is supported only for cloud disk instances.</notice>
+    // >Notice: Only cloud disk instances are supported.</notice>
     shared_ptr<string> targetZoneId_ {};
   };
 

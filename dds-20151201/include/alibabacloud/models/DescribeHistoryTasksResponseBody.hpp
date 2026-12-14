@@ -282,7 +282,7 @@ namespace Models
       shared_ptr<string> currentStepName_ {};
       // The database type. The value is fixed to mongodb.
       shared_ptr<string> dbType_ {};
-      // The end time of the performed O\\&M task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The end time of the performed O\&M task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
       shared_ptr<string> endTime_ {};
       // The instance ID
       shared_ptr<string> instanceId_ {};
@@ -300,7 +300,7 @@ namespace Models
       shared_ptr<string> regionId_ {};
       // The estimated remaining execution time. Unit: seconds. The value 0 indicates that the task is completed.
       shared_ptr<int32_t> remainTime_ {};
-      // The start time of the performed O\\&M task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The start time of the performed O\&M task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
       shared_ptr<string> startTime_ {};
       // The task status. Valid values:
       // 
