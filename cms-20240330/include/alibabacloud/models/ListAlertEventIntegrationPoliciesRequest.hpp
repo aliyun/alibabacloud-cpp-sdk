@@ -112,7 +112,7 @@ namespace Models
     // - **asc**: Ascending order.
     // - **desc**: Descending order.
     // 
-    // > A forward query indicates that the results are sorted in ascending order of time.
+    // > A forward query indicates that the results are sorted in ascending chronological order.
     shared_ptr<string> direction_ {};
     // Specifies whether the integration is enabled.
     shared_ptr<bool> enable_ {};

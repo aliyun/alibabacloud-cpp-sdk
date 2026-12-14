@@ -93,7 +93,7 @@ namespace Models
       shared_ptr<string> prometheusInstanceId_ {};
       // The region.
       shared_ptr<string> regionId_ {};
-      // The user ID.
+      // The ID of the user.
       shared_ptr<string> userId_ {};
     };
 
@@ -152,7 +152,7 @@ namespace Models
 
 
   protected:
-    // The authentication-free read policy. IP CIDR blocks and VPC IDs are supported.
+    // The authentication-free read policy, which supports IP address ranges and VPC IDs.
     shared_ptr<string> authFreeReadPolicy_ {};
     // Specifies whether authentication-free read is supported.
     shared_ptr<bool> enableAuthFreeRead_ {};

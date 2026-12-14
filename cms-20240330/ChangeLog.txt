@@ -1,3 +1,7 @@
+2026-12-14 Version: 10.8.0
+- Support API ListWorkspaceAddonReleases.
+
+
 2026-12-10 Version: 10.7.0
 - Support API CreateChat.
 - Support API CreateManagedCollector.

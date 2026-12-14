@@ -806,6 +806,10 @@
 #include <alibabacloud/models/ListUserNotifyHistoriesRequest.hpp>
 #include <alibabacloud/models/ListUserNotifyHistoriesResponseBody.hpp>
 #include <alibabacloud/models/ListUserNotifyHistoriesResponse.hpp>
+#include <alibabacloud/models/ListWorkspaceAddonReleasesRequest.hpp>
+#include <alibabacloud/models/ListWorkspaceAddonReleasesShrinkRequest.hpp>
+#include <alibabacloud/models/ListWorkspaceAddonReleasesResponseBody.hpp>
+#include <alibabacloud/models/ListWorkspaceAddonReleasesResponse.hpp>
 #include <alibabacloud/models/ListWorkspacesRequest.hpp>
 #include <alibabacloud/models/ListWorkspacesShrinkRequest.hpp>
 #include <alibabacloud/models/ListWorkspacesResponseBody.hpp>

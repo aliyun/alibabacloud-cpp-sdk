@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The instance ID of the Prometheus view graph instance.
+    // The graph instance ID of the Prometheus view.
     shared_ptr<string> prometheusViewId_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

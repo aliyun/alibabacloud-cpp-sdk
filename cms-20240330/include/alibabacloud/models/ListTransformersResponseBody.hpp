@@ -70,13 +70,13 @@ namespace Models
 
 
   protected:
-    // The maximum number of results per page.
+    // The page size.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token.
     shared_ptr<string> nextToken_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // The list of event transformers.
+    // The list of event processing flows.
     shared_ptr<vector<TransformerForView>> transformerList_ {};
   };
 

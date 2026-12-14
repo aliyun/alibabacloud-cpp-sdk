@@ -62,9 +62,9 @@ namespace Models
   protected:
     // The maximum number of results returned for the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The unique identifier of the request, used for troubleshooting.
+    // The unique identifier of the request, which is used for troubleshooting.
     shared_ptr<string> requestId_ {};
-    // The list of all matching tag values.
+    // The list of all matched tag values.
     shared_ptr<vector<string>> values_ {};
   };
 

@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The workspace name.
+    // The name of the workspace.
     shared_ptr<string> workspace_ {};
   };
 

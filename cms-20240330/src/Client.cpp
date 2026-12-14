@@ -34,6 +34,7 @@ AlibabaCloud::Cms20240330::Client::Client(Config &config): OpenApiClient(config)
     {"ap-northeast-2" , "metrics.ap-northeast-2.aliyuncs.com"},
     {"ap-northeast-1" , "metrics.ap-northeast-1.aliyuncs.com"},
     {"ap-southeast-1" , "metrics.ap-southeast-1.aliyuncs.com"},
+    {"ap-southeast-2" , "metrics.ap-southeast-2.aliyuncs.com"},
     {"ap-southeast-3" , "metrics.ap-southeast-3.aliyuncs.com"},
     {"ap-southeast-5" , "metrics.ap-southeast-5.aliyuncs.com"},
     {"ap-southeast-6" , "metrics.ap-southeast-6.aliyuncs.com"},
@@ -46,6 +47,8 @@ AlibabaCloud::Cms20240330::Client::Client(Config &config): OpenApiClient(config)
     {"cn-shanghai" , "metrics.cn-shanghai.aliyuncs.com"},
     {"cn-hongkong" , "metrics.cn-hongkong.aliyuncs.com"},
     {"cn-shenzhen" , "metrics.cn-shenzhen.aliyuncs.com"},
+    {"cn-nanjing" , "metrics.cn-nanjing.aliyuncs.com"},
+    {"cn-fuzhou" , "metrics.cn-fuzhou.aliyuncs.com"},
     {"cn-chengdu" , "metrics.cn-chengdu.aliyuncs.com"},
     {"cn-guangzhou" , "metrics.cn-guangzhou.aliyuncs.com"},
     {"cn-huhehaote" , "metrics.cn-huhehaote.aliyuncs.com"},
@@ -53,8 +56,10 @@ AlibabaCloud::Cms20240330::Client::Client(Config &config): OpenApiClient(config)
     {"us-southeast-1" , "metrics.us-southeast-1.aliyuncs.com"},
     {"eu-west-1" , "metrics.eu-west-1.aliyuncs.com"},
     {"eu-west-2" , "metrics.eu-west-2.aliyuncs.com"},
+    {"eu-west-3" , "metrics.eu-west-3.aliyuncs.com"},
     {"eu-central-1" , "metrics.eu-central-1.aliyuncs.com"},
     {"us-east-1" , "metrics.us-east-1.aliyuncs.com"},
+    {"sa-east-1" , "metrics.sa-east-1.aliyuncs.com"},
     {"us-west-1" , "metrics.us-west-1.aliyuncs.com"},
     {"na-south-1" , "metrics.na-south-1.aliyuncs.com"},
     {"me-east-1" , "metrics.me-east-1.aliyuncs.com"},
@@ -8725,7 +8730,7 @@ ListEventLabelCacheKeysResponse Client::listEventLabelCacheKeys(const ListEventL
 }
 
 /**
- * @summary Queries the list of cached event tag values.
+ * @summary Queries a list of cached event tag values.
  *
  * @param request ListEventLabelCacheValuesRequest
  * @param headers map
@@ -8770,7 +8775,7 @@ ListEventLabelCacheValuesResponse Client::listEventLabelCacheValuesWithOptions(c
 }
 
 /**
- * @summary Queries the list of cached event tag values.
+ * @summary Queries a list of cached event tag values.
  *
  * @param request ListEventLabelCacheValuesRequest
  * @return ListEventLabelCacheValuesResponse
@@ -8782,9 +8787,9 @@ ListEventLabelCacheValuesResponse Client::listEventLabelCacheValues(const ListEv
 }
 
 /**
- * @summary Queries the incident list.
+ * @summary Queries the list of incidents.
  *
- * @description Queries the incident list.
+ * @description Queries the list of incidents.
  *
  * @param request ListIncidentsRequest
  * @param headers map
@@ -8905,9 +8910,9 @@ ListIncidentsResponse Client::listIncidentsWithOptions(const ListIncidentsReques
 }
 
 /**
- * @summary Queries the incident list.
+ * @summary Queries the list of incidents.
  *
- * @description Queries the incident list.
+ * @description Queries the list of incidents.
  *
  * @param request ListIncidentsRequest
  * @return ListIncidentsResponse
@@ -10552,7 +10557,7 @@ ListTagResourcesResponse Client::listTagResources(const ListTagResourcesRequest 
 }
 
 /**
- * @summary Queries event transformers.
+ * @summary Queries event processing flows.
  *
  * @param request ListTransformersRequest
  * @param headers map
@@ -10613,7 +10618,7 @@ ListTransformersResponse Client::listTransformersWithOptions(const ListTransform
 }
 
 /**
- * @summary Queries event transformers.
+ * @summary Queries event processing flows.
  *
  * @param request ListTransformersRequest
  * @return ListTransformersResponse
@@ -10759,6 +10764,73 @@ ListUserNotifyHistoriesResponse Client::listUserNotifyHistories(const ListUserNo
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return listUserNotifyHistoriesWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.
+ *
+ * @description Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
+ *
+ * @param tmpReq ListWorkspaceAddonReleasesRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListWorkspaceAddonReleasesResponse
+ */
+ListWorkspaceAddonReleasesResponse Client::listWorkspaceAddonReleasesWithOptions(const string &workspace, const ListWorkspaceAddonReleasesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListWorkspaceAddonReleasesShrinkRequest request = ListWorkspaceAddonReleasesShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasAddonName()) {
+    request.setAddonNameShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAddonName(), "addonName", "simple"));
+  }
+
+  json query = {};
+  if (!!request.hasAddonNameShrink()) {
+    query["addonName"] = request.getAddonNameShrink();
+  }
+
+  if (!!request.hasEnvType()) {
+    query["envType"] = request.getEnvType();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["maxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["nextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListWorkspaceAddonReleases"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspaces/" , Darabonba::Encode::Encoder::percentEncode(workspace) , "/addon-releases")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListWorkspaceAddonReleasesResponse>();
+}
+
+/**
+ * @summary Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.
+ *
+ * @description Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
+ *
+ * @param request ListWorkspaceAddonReleasesRequest
+ * @return ListWorkspaceAddonReleasesResponse
+ */
+ListWorkspaceAddonReleasesResponse Client::listWorkspaceAddonReleases(const string &workspace, const ListWorkspaceAddonReleasesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listWorkspaceAddonReleasesWithOptions(workspace, request, headers, runtime);
 }
 
 /**
@@ -12791,9 +12863,9 @@ UpdateMaintainWindowResponse Client::updateMaintainWindow(const string &maintain
 }
 
 /**
- * @summary 修改托管 Collector 实例
+ * @summary Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
  *
- * @description 修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。
+ * @description Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
  *
  * @param request UpdateManagedCollectorRequest
  * @param headers map
@@ -12858,9 +12930,9 @@ UpdateManagedCollectorResponse Client::updateManagedCollectorWithOptions(const s
 }
 
 /**
- * @summary 修改托管 Collector 实例
+ * @summary Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
  *
- * @description 修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。
+ * @description Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
  *
  * @param request UpdateManagedCollectorRequest
  * @return UpdateManagedCollectorResponse

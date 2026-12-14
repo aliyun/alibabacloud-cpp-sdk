@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The maximum number of session data records to return. Maximum value: 100.
+    // The maximum number of session data items to return. Maximum value: 100.
     shared_ptr<int64_t> maxResults_ {};
     // The pagination cursor.
     shared_ptr<string> nextToken_ {};

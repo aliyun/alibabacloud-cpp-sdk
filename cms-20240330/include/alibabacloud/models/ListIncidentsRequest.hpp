@@ -255,13 +255,13 @@ namespace Models
     shared_ptr<string> owner_ {};
     // The account ID of the participant.
     shared_ptr<string> participant_ {};
-    // The ID of the backup plan.
+    // The backup plan ID.
     shared_ptr<string> planId_ {};
     // The UUID of the associated incident.
     shared_ptr<string> relatedIncidentUuid_ {};
     // The resource product, such as ECS.
     shared_ptr<string> resourceDomain_ {};
-    // The ID of the resource entity.
+    // The resource entity ID.
     shared_ptr<string> resourceEntityId_ {};
     // The resource entity type.
     shared_ptr<string> resourceEntityType_ {};
@@ -273,19 +273,19 @@ namespace Models
     shared_ptr<string> rootCauseCategory_ {};
     // The severity level.
     shared_ptr<string> severity_ {};
-    // The Solutions description.
+    // The solution description.
     shared_ptr<string> solution_ {};
     // The effective start time.
     shared_ptr<int64_t> startTime_ {};
     // The collector state.
     shared_ptr<string> state_ {};
-    // The array of tags.
+    // The tag array.
     shared_ptr<string> tags_ {};
     // The text node index.
     shared_ptr<string> textIndex_ {};
     // The session title.
     shared_ptr<string> title_ {};
-    // The name of the workspace.
+    // The workspace name.
     // 
     // This parameter is required.
     shared_ptr<string> workspace_ {};

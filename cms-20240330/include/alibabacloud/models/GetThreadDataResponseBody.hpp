@@ -212,7 +212,7 @@ namespace Models
 
 
       protected:
-        // The list of invoked agents.
+        // The list of called agents.
         shared_ptr<vector<Darabonba::Json>> agents_ {};
         // The artifact output information.
         shared_ptr<vector<Darabonba::Json>> artifacts_ {};
@@ -226,7 +226,7 @@ namespace Models
         shared_ptr<vector<Darabonba::Json>> events_ {};
         // The execution ID of the parent level.
         shared_ptr<string> parentCallId_ {};
-        // The role of the message initiator.
+        // The role that initiated the message.
         shared_ptr<string> role_ {};
         // The sequence number of the message.
         shared_ptr<int32_t> seq_ {};
@@ -268,10 +268,10 @@ namespace Models
     protected:
       // The list of messages in the session.
       shared_ptr<vector<Data::Messages>> messages_ {};
-      // The request ID of the current message request.
+      // The ID of the current message request.
       // The first request ID in the root data.
       shared_ptr<string> requestId_ {};
-      // The trace ID of the current message request.
+      // The ID of the current message request.
       // The first trace ID in the root data.
       shared_ptr<string> traceId_ {};
     };

@@ -3171,7 +3171,7 @@ namespace Cms20240330
       Models::ListEventLabelCacheKeysResponse listEventLabelCacheKeys(const Models::ListEventLabelCacheKeysRequest &request);
 
       /**
-       * @summary Queries the list of cached event tag values.
+       * @summary Queries a list of cached event tag values.
        *
        * @param request ListEventLabelCacheValuesRequest
        * @param headers map
@@ -3181,7 +3181,7 @@ namespace Cms20240330
       Models::ListEventLabelCacheValuesResponse listEventLabelCacheValuesWithOptions(const Models::ListEventLabelCacheValuesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of cached event tag values.
+       * @summary Queries a list of cached event tag values.
        *
        * @param request ListEventLabelCacheValuesRequest
        * @return ListEventLabelCacheValuesResponse
@@ -3189,9 +3189,9 @@ namespace Cms20240330
       Models::ListEventLabelCacheValuesResponse listEventLabelCacheValues(const Models::ListEventLabelCacheValuesRequest &request);
 
       /**
-       * @summary Queries the incident list.
+       * @summary Queries the list of incidents.
        *
-       * @description Queries the incident list.
+       * @description Queries the list of incidents.
        *
        * @param request ListIncidentsRequest
        * @param headers map
@@ -3201,9 +3201,9 @@ namespace Cms20240330
       Models::ListIncidentsResponse listIncidentsWithOptions(const Models::ListIncidentsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the incident list.
+       * @summary Queries the list of incidents.
        *
-       * @description Queries the incident list.
+       * @description Queries the list of incidents.
        *
        * @param request ListIncidentsRequest
        * @return ListIncidentsResponse
@@ -3731,7 +3731,7 @@ namespace Cms20240330
       Models::ListTagResourcesResponse listTagResources(const Models::ListTagResourcesRequest &request);
 
       /**
-       * @summary Queries event transformers.
+       * @summary Queries event processing flows.
        *
        * @param request ListTransformersRequest
        * @param headers map
@@ -3741,7 +3741,7 @@ namespace Cms20240330
       Models::ListTransformersResponse listTransformersWithOptions(const Models::ListTransformersRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries event transformers.
+       * @summary Queries event processing flows.
        *
        * @param request ListTransformersRequest
        * @return ListTransformersResponse
@@ -3765,6 +3765,28 @@ namespace Cms20240330
        * @return ListUserNotifyHistoriesResponse
        */
       Models::ListUserNotifyHistoriesResponse listUserNotifyHistories(const Models::ListUserNotifyHistoriesRequest &request);
+
+      /**
+       * @summary Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.
+       *
+       * @description Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
+       *
+       * @param tmpReq ListWorkspaceAddonReleasesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListWorkspaceAddonReleasesResponse
+       */
+      Models::ListWorkspaceAddonReleasesResponse listWorkspaceAddonReleasesWithOptions(const string &workspace, const Models::ListWorkspaceAddonReleasesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.
+       *
+       * @description Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
+       *
+       * @param request ListWorkspaceAddonReleasesRequest
+       * @return ListWorkspaceAddonReleasesResponse
+       */
+      Models::ListWorkspaceAddonReleasesResponse listWorkspaceAddonReleases(const string &workspace, const Models::ListWorkspaceAddonReleasesRequest &request);
 
       /**
        * @summary Retrieves a list of workspaces.
@@ -4385,9 +4407,9 @@ namespace Cms20240330
       Models::UpdateMaintainWindowResponse updateMaintainWindow(const string &maintainWindowId, const Models::UpdateMaintainWindowRequest &request);
 
       /**
-       * @summary 修改托管 Collector 实例
+       * @summary Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
        *
-       * @description 修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。
+       * @description Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
        *
        * @param request UpdateManagedCollectorRequest
        * @param headers map
@@ -4397,9 +4419,9 @@ namespace Cms20240330
       Models::UpdateManagedCollectorResponse updateManagedCollectorWithOptions(const string &workspace, const string &collectorId, const Models::UpdateManagedCollectorRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 修改托管 Collector 实例
+       * @summary Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
        *
-       * @description 修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。
+       * @description Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
        *
        * @param request UpdateManagedCollectorRequest
        * @return UpdateManagedCollectorResponse

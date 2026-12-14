@@ -57,9 +57,9 @@ namespace Models
 
 
   protected:
-    // The input metric ID used to confirm the request source.
+    // The input metric ID used to identify the request source.
     shared_ptr<string> alertMetricId_ {};
-    // The rendered complete query expression that can be directly executed.
+    // The fully rendered query expression that can be directly executed.
     shared_ptr<string> expr_ {};
     // The unique ID of the request.
     shared_ptr<string> requestId_ {};

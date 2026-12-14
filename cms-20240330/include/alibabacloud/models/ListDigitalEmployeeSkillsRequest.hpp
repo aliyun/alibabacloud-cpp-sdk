@@ -59,7 +59,7 @@ namespace Models
   protected:
     // The maximum number of records to return for the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next page. A null value indicates that no additional pages are available.
+    // The token for the next page. A null value indicates that no more pages are available.
     shared_ptr<string> nextToken_ {};
     // The name of the skill.
     shared_ptr<string> skillName_ {};

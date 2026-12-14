@@ -200,7 +200,7 @@ namespace Models
     shared_ptr<string> digitalEmployeeName_ {};
     // The list of messages.
     shared_ptr<vector<CreateChatRequest::Messages>> messages_ {};
-    // The ID of the conversation thread.
+    // The ID of the session thread.
     shared_ptr<string> threadId_ {};
     // The list of variables.
     Darabonba::Json variables_ {};

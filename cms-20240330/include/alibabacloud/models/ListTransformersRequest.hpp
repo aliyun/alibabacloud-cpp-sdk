@@ -104,20 +104,20 @@ namespace Models
 
   protected:
     // The sort order of the returned versions. Valid values:
-    // asc: Ascending order. 
-    // desc: Descending order.
+    // - asc: Ascending order. 
+    // - desc: Descending order.
     shared_ptr<string> direction_ {};
-    // Specifies whether the event transformer is enabled.
+    // Specifies whether the event processing flow is enabled.
     shared_ptr<bool> enable_ {};
-    // The maximum number of results per page.
+    // The page size.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token.
     shared_ptr<string> nextToken_ {};
-    // The field by which to sort the results.
+    // The sort field.
     shared_ptr<string> orderBy_ {};
-    // The ID of the event transformer.
+    // The ID of the event processing flow.
     shared_ptr<string> transformerId_ {};
-    // The name of the event transformer.
+    // The name of the event processing flow.
     shared_ptr<string> transformerName_ {};
     // The name of the workspace.
     shared_ptr<string> workspace_ {};
