@@ -140,19 +140,19 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
-    // The list of fields to return.
+    // The list of returned fields.
     shared_ptr<string> fieldsShrink_ {};
-    // The filter conditions. Single conditions support all operators. AND, OR, and NOT support one-level scalar sub-conditions. For complex expressions, split them into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
+    // The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. Split complex expressions into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
     shared_ptr<string> filterShrink_ {};
-    // The maximum number of records to return for a single query. Valid values: 1 to 10000. Default value: 100. The actual number of records that can be returned is limited by the response size.
+    // The maximum number of records to return in a single query. Valid values: 1 to 10000. Default value: 100. The actual number of records that can be returned is limited by the response size.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination cursor returned by the previous request.
     shared_ptr<string> nextToken_ {};
-    // The customer-facing node of the MySQL cluster, such as rn-xxx. Filters events within filtered query time window by the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.
+    // The customer-facing node rn-xxx of the MySQL cluster. Filters events within filtered query time window by the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.
     shared_ptr<string> nodeId_ {};
     // The list of sorting rules.
     shared_ptr<string> orderByShrink_ {};
-    // The ID of the region where the instance resides. The request uses the RDS endpoint of this region.
+    // The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

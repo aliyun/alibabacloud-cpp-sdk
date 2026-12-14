@@ -176,7 +176,7 @@ namespace Models
 
 
     protected:
-      // The watermark of committed data in ISO 8601 format. If it is earlier than the request end time, the entire window cannot be claimed as complete.
+      // The watermark of committed data in ISO 8601 format. If this time is earlier than the request end time, the entire window cannot be claimed as complete.
       shared_ptr<string> completeThrough_ {};
       // The estimated data lake ingestion lag in seconds. A missing value indicates that the lag is unknown and is not defaulted to 0.
       shared_ptr<int64_t> ingestionLagSeconds_ {};
@@ -281,21 +281,21 @@ namespace Models
 
 
     protected:
-      // The historical aggregation capability marker. Grouping is subject to Groupable, and aggregate functions are subject to the SupportedAggregateFunctions of the column.
+      // The historical aggregation capability flag. Grouping is subject to Groupable, and aggregate functions are subject to the SupportedAggregateFunctions of this column.
       shared_ptr<bool> aggregatable_ {};
       // The field description.
       shared_ptr<string> description_ {};
-      // Specifies whether the column can be used as a filter field. This is also subject to the limits of SupportedOperators.
+      // Specifies whether the column can be used as a filter field. This is also restricted by SupportedOperators.
       shared_ptr<bool> filterable_ {};
-      // The field name. The original name returned by the current schema is used during the query.
+      // The field name. The original name returned by the current schema is used in queries.
       shared_ptr<string> name_ {};
       // Specifies whether the column allows null values. Missing values cannot be forcibly converted to zero or empty strings.
       shared_ptr<bool> nullable_ {};
       // Specifies whether the column can be used as an OrderBy field.
       shared_ptr<bool> sortable_ {};
-      // The filter operators supported by the field. Arbitrary operators cannot be used simply because the field is readable.
+      // The filter operators supported by this field. Do not use arbitrary operators simply because the field is readable.
       shared_ptr<vector<string>> supportedOperators_ {};
-      // The logical type of the field. Numerical, Boolean, time, and null values are processed based on the type.
+      // The logical type of the field. Numeric, Boolean, time, and null values are processed based on this type.
       shared_ptr<string> type_ {};
     };
 

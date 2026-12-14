@@ -173,33 +173,33 @@ namespace Models
     shared_ptr<string> DBInstanceId_ {};
     // The name of the primary database. This parameter supports single-value exact match filtering.
     shared_ptr<string> databaseName_ {};
-    // The end time of the window. The time must be in RFC 3339 format and include the time zone. The window is left-closed and right-open, with a maximum duration of 7 days.
+    // The end time of the window. The time must be in RFC 3339 format and include the time zone. The window is left-closed and right-open, and the maximum duration is 7 days.
     shared_ptr<string> endTime_ {};
     // Specifies whether to return the parameterized SQL text in window mode. Default value: false.
     shared_ptr<bool> includeSQL_ {};
-    // Specifies whether to return the bucketed trend for the fixed top 5 members by total execution count in window mode.
+    // Specifies whether to return the bucketed trends for the fixed top 5 members by total execution count in window mode.
     shared_ptr<bool> includeTrend_ {};
     // The maximum number of entries to return per page. Default value: 100. Maximum value: 500.
     shared_ptr<int32_t> maxResults_ {};
     // The opaque cursor for the next page. If the cursor becomes invalid due to catalog changes, retry the query from the first page.
     shared_ptr<string> nextToken_ {};
-    // The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.
+    // The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
     // The SQL type. This parameter supports single-value exact match filtering, such as SELECT.
     shared_ptr<string> SQLType_ {};
-    // The field by which to sort the normal list. Valid values: EXECUTION_COUNT_7D, ERROR_RATE_7D, AVG_LATENCY_US_7D, MAX_LATENCY_US_7D, ROWS_EXAMINED_7D, FIRST_SEEN_AT, and LAST_SEEN_AT. For window analysis, the original interval enumerations are used.
+    // The field by which to sort the results. For a normal list, valid values are EXECUTION_COUNT_7D, ERROR_RATE_7D, AVG_LATENCY_US_7D, MAX_LATENCY_US_7D, ROWS_EXAMINED_7D, FIRST_SEEN_AT, and LAST_SEEN_AT. For window analysis, the original interval enumerations are used.
     shared_ptr<string> sortBy_ {};
     // The sort order for the normal template list. Valid values: ASC and DESC. Default value: DESC. This parameter is not supported for window analysis.
     shared_ptr<string> sortOrder_ {};
     // The start time of the window. The time must be in RFC 3339 format and include the time zone. This parameter is required when WindowAnalysis is set to true.
     shared_ptr<string> startTime_ {};
-    // The text keyword of the tables involved in the normal template list. The match is case-sensitive and literal. This parameter does not indicate table member matching and is not supported for window analysis.
+    // The text keyword of the tables involved in the normal template list. The match is case-sensitive and literal. This does not indicate table member matching. This parameter is not supported for window analysis.
     shared_ptr<string> tableKeyword_ {};
-    // The bucket width for the window trend. Valid values: 1m, 5m, 15m, 1h, 6h, and 1d. By default, the bucket width is adaptive, and the total number of data points is up to 1,000.
+    // The bucket width for window trends. Valid values: 1m, 5m, 15m, 1h, 6h, and 1d. By default, the value is adaptive, and the maximum number of data points is 1,000.
     shared_ptr<string> timeBucketInterval_ {};
-    // Specifies whether to explicitly enable the selected window analysis. By default, the 7-day profile list is retained.
+    // Specifies whether to explicitly enable window analysis. By default, the 7-day profile list is retained.
     shared_ptr<bool> windowAnalysis_ {};
   };
 

@@ -75,13 +75,13 @@ namespace Models
 
 
   protected:
-    // The configuration status filter for discovery mode. If this parameter is not specified, the server processes it as ACTIVE by default.
+    // The configuration status filter for discovery mode. If this parameter is not specified, the server processes it as ACTIVE.
     shared_ptr<string> auditStatus_ {};
-    // The list of instance IDs, separated by commas. Up to 100 instances are supported. If this parameter is left empty, the system directly discovers instances that have SQL assets enabled for the current account in the specified region.
+    // The list of instance IDs. Separate multiple IDs with commas. A maximum of 100 instances can be specified. If this parameter is left empty, the system discovers instances that have SQL assets enabled for the current account in the specified region.
     shared_ptr<string> DBInstanceNames_ {};
-    // The number of instances per page in discovery mode. If this parameter is not specified, the server processes it as 100 by default. The maximum value is 500.
+    // The number of instances per page in discovery mode. If this parameter is not specified, the server processes it as 100. The maximum value is 500.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination cursor for discovery mode. Do not specify this parameter for the first request. For subsequent requests, pass the NextToken value returned in the response as is.
+    // The pagination cursor for discovery mode. Do not specify this parameter for the first request. For subsequent requests, pass the NextToken value returned in the response.
     shared_ptr<string> nextToken_ {};
     // The region ID. This parameter is required in discovery mode and recommended in specified instance mode.
     shared_ptr<string> regionId_ {};

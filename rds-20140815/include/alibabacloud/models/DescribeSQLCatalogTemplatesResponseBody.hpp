@@ -244,13 +244,13 @@ namespace Models
 
 
       protected:
-        // The average latency of executed SQL statements in microseconds for the specified window. The value can be a decimal.
+        // The average execute duration in microseconds for the specified window. This value can be a decimal.
         shared_ptr<double> averageLatencyMicroseconds_ {};
-        // The number of failed executions in the specified window.
+        // The number of failed executions within the specified window.
         shared_ptr<int64_t> errorCount_ {};
         // The number of executions in the current time bucket or specified window.
         shared_ptr<int64_t> executionCount_ {};
-        // The maximum latency of executed SQL statements in microseconds for the specified window.
+        // The maximum execute duration in microseconds for the specified window.
         shared_ptr<int64_t> maximumLatencyMicroseconds_ {};
         // The total number of rows examined in the specified window. This is not an average value.
         shared_ptr<int64_t> rowsExamined_ {};
@@ -664,19 +664,19 @@ namespace Models
       shared_ptr<vector<Darabonba::Json>> alertRuleReferences_ {};
       // The reserved list of template anomaly flags. The absence of this list does not prove that there are no anomalies.
       shared_ptr<vector<string>> anomalyFlags_ {};
-      // The reserved 30-day average latency of executed SQL statements in microseconds. The current implementation may not return this field.
+      // The reserved field for the 30-day average execute duration in microseconds. The current implementation may not return this field.
       shared_ptr<int64_t> averageLatencyMicroseconds30Days_ {};
-      // The average latency of executed SQL statements in microseconds for the current 7-calendar-day window. This field can be null if no latency samples are available.
+      // The average execute duration in microseconds for the current 7-day window. This field can be empty if no latency samples are available.
       shared_ptr<int64_t> averageLatencyMicroseconds7Days_ {};
       // Indicates whether catalog metadata is available for the window statistics item. A value of false does not negate the window execution metrics for this item.
       shared_ptr<bool> catalogAvailable_ {};
-      // The fact coverage mode identifier, which is used to interpret the current data coverage. This does not equate to end-to-end integrity certification.
+      // The fact coverage mode identifier used to interpret the current data coverage. This does not equate to end-to-end integrity certification.
       shared_ptr<string> coverageMode_ {};
-      // The earliest time actually covered by the current facts. You cannot fill the previously uncovered time with zeros.
+      // The earliest time actually covered by the current facts. Uncovered time prior to this must not be padded with zeros.
       shared_ptr<string> coverageStart_ {};
-      // Indicates whether the template belongs to the top set maintained by the current service. This is not a ranking of all templates in the instance.
+      // Indicates whether the template belongs to the top set maintained by the current service. This is not a ranking of all templates across the instance.
       shared_ptr<bool> currentTop_ {};
-      // The primary database name. The request uses equality filtering. If the returned value is empty, you cannot substitute it with another database.
+      // The primary database name. The request uses equality filtering. If the returned value is empty, the client must not substitute it with another database.
       shared_ptr<string> databaseName_ {};
       // The reserved 30-day error count field. The current implementation may not return this field.
       shared_ptr<int64_t> errorCount30Days_ {};
@@ -684,13 +684,13 @@ namespace Models
       shared_ptr<int64_t> errorCount7Days_ {};
       // The reserved 30-day error rate field. The current implementation may not return this field.
       shared_ptr<string> errorRate30Days_ {};
-      // The decimal string ratio of the error count to the count of executed SQL statements, not a percentage. Multiply by 100 to display as a percentage.
+      // The decimal character string ratio of the error count to the execute count, not a percentage. Multiply by 100 to display as a percentage.
       shared_ptr<string> errorRate7Days_ {};
-      // The reserved 30-day count of executed SQL statements. The current standard catalog relies on the 7-day field and does not treat missing values as zero.
+      // The reserved field for the 30-day execute count. The current standard catalog relies on the 7-day field and does not treat missing values as 0.
       shared_ptr<int64_t> executionCount30Days_ {};
-      // The number of SQL executions within the current 7-day fact window. For actual coverage, see UsageWindowStart, UsageWindowEnd, CoverageStart, and FactsAsOf.
+      // The number of SQL executions within the current 7-day fact window. For actual coverage, refer to UsageWindowStart, UsageWindowEnd, CoverageStart, and FactsAsOf.
       shared_ptr<int64_t> executionCount7Days_ {};
-      // The reserved cumulative count of executed SQL statements. The current standard catalog does not guarantee the return of cumulative values.
+      // The reserved field for the cumulative execute count. The current standard catalog does not guarantee the return of cumulative values.
       shared_ptr<int64_t> executionCountTotal_ {};
       // The statistical cutoff time for the current template facts in ISO 8601 format. The absence of this field indicates that the statistical watermark is unknown.
       shared_ptr<string> factsAsOf_ {};
@@ -698,69 +698,69 @@ namespace Models
       shared_ptr<string> firstSeenAt_ {};
       // The time when the catalog last observed this template in ISO 8601 format.
       shared_ptr<string> lastSeenAt_ {};
-      // The number of samples used for latency statistics in the current 7-day window. This does not necessarily equal the total number of executions.
+      // The number of samples used for latency statistics in the current 7-day window. This value does not necessarily equal the total execute count.
       shared_ptr<int64_t> latencySampleCount7Days_ {};
       // The user-confirmed or revised profile object. Pass an empty object to clear the manual profile. Dynamic members may be JSON strings, and consumers must process them according to their value types.
       Darabonba::Json manualProfile_ {};
-      // The reserved 30-day maximum latency of executed SQL statements in microseconds. The current implementation may not return this field.
+      // The reserved field for the 30-day maximum execute duration in microseconds. The current implementation may not return this field.
       shared_ptr<int64_t> maximumLatencyMicroseconds30Days_ {};
-      // The maximum latency of executed SQL statements in microseconds for the current 7-calendar-day window.
+      // The maximum execute duration in microseconds for the current 7-day window.
       shared_ptr<int64_t> maximumLatencyMicroseconds7Days_ {};
       // The reserved 30-day P95 latency field in microseconds. The current implementation may not return this field.
       shared_ptr<int64_t> p95LatencyMicroseconds30Days_ {};
-      // The reserved 7-day P95 latency field in microseconds. This field is empty when there is no valid percentile and is not replaced by the average or maximum value.
+      // The reserved 7-day P95 latency field in microseconds. This is empty when there is no valid percentile and is not replaced by the average or maximum value.
       shared_ptr<int64_t> p95LatencyMicroseconds7Days_ {};
-      // The reserved 7-day P99 latency field in microseconds. This field is empty when there is no valid percentile.
+      // The reserved 7-day P99 latency field in microseconds. This is empty when there is no valid percentile.
       shared_ptr<int64_t> p99LatencyMicroseconds7Days_ {};
       // The reserved parameter profile digest field. The current implementation may not return this field.
       shared_ptr<string> parameterHash_ {};
       // The reserved parameter profile version field. The current implementation may not return this field.
       shared_ptr<string> parameterVersion_ {};
-      // The AI-generated profile object. This field can be empty when no profile is available. The object members have a dynamic structure and must not be treated as verified business or execution plan facts.
+      // The AI-generated profile object. This can be empty when no profile is available. Object members have a dynamic structure and must not be treated as verified business or execution plan facts.
       Darabonba::Json profile_ {};
-      // The profile status, such as NONE, PENDING, PROCESSING, READY, or FAILED. NONE indicates that no profile is available. READY does not mean that the SQL statement is optimized.
+      // The profile status, such as NONE, PENDING, PROCESSING, READY, or FAILED. NONE indicates that no profile is available. READY does not mean that the SQL has been optimized.
       shared_ptr<string> profileStatus_ {};
-      // The identifier of the currently visible profile task. This field may be empty and does not equate to the instance switch task ID.
+      // The identifier of the currently visible profile task. This may be empty and is not equivalent to the instance switch task ID.
       shared_ptr<string> profileTaskId_ {};
-      // The current version of the profile and user edits. During modifications, use the recently read version as ExpectedProfileVersion.
+      // The current version of the profile and user edits. When modifying, use the recently read version as ExpectedProfileVersion.
       shared_ptr<int64_t> profileVersion_ {};
       // The reserved 30-day total rows examined field. The current implementation may not return this field.
       shared_ptr<int64_t> rowsExamined30Days_ {};
       // The total number of rows examined in the current 7-day window. This is not the average number of rows examined.
       shared_ptr<int64_t> rowsExamined7Days_ {};
-      // The available native SQL digest. This field may be empty. You must not reverse-engineer this value from the TemplateId.
+      // The available native SQL digest. This may be empty and must not be reverse-engineered from the TemplateId.
       shared_ptr<string> SQLDigest_ {};
-      // The SQL type, such as SELECT. In the standard catalog mode, this is used for equality filtering. The window mode does not accept this filter condition.
+      // The SQL type, such as SELECT. In standard catalog mode, this is used for equality filtering. Window mode does not accept this filter condition.
       shared_ptr<string> SQLType_ {};
       // The source watermark for the current template facts in ISO 8601 format. The absence of this field indicates that the watermark is unknown.
       shared_ptr<string> sourceCompleteThrough_ {};
       // The source snapshot identifier corresponding to the template facts.
       shared_ptr<string> sourceSnapshotId_ {};
-      // The list of table names referenced by historical SQL statements. This does not prove that the tables currently exist, nor is it a complete list of tables in the instance.
+      // The list of table names referenced by historical SQL statements. This does not prove that the tables currently exist, nor is it a complete list of tables for the instance.
       shared_ptr<vector<string>> tableNames_ {};
-      // The list of user tags. This field must be provided during modifications. A maximum of 20 tags are allowed. Each tag must be 1 to 64 UTF-8 bytes after leading and trailing whitespaces are removed. Pass an empty array to clear the tags.
+      // The list of user tags. This must be provided during modifications, with a maximum of 20 tags. Each tag must be 1 to 64 UTF-8 bytes after trimming leading and trailing whitespace. Pass an empty array to clear all tags.
       shared_ptr<vector<string>> tags_ {};
-      // The SQL template identifier, in the format of t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.
+      // The SQL template identifier, formatted as t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.
       shared_ptr<string> templateId_ {};
-      // The parameterized SQL template text. This is returned only when IncludeSQL is explicitly enabled in an allowed request mode. This field may contain business-sensitive information.
+      // The parameterized SQL template text. This is returned only when IncludeSQL is explicitly enabled in an allowed request mode. It may contain business-sensitive information.
       shared_ptr<string> templateSQL_ {};
-      // The reserved full template text UTF-8 byte array field. The current implementation may not return this field.
+      // The reserved full template text UTF-8 byte count field. The current implementation may not return this field.
       shared_ptr<int64_t> templateSQLFullBytes_ {};
-      // The reserved template text digest field. The current implementation may not return this field. The client must not fabricate this value.
+      // The reserved template text digest field. The current implementation may not return this field, and the client must not fabricate it.
       shared_ptr<string> templateSQLSHA256_ {};
-      // The reserved stored template text UTF-8 byte array field. The current implementation may not return this field.
+      // The reserved stored template text UTF-8 byte count field. The current implementation may not return this field.
       shared_ptr<int64_t> templateSQLStoredBytes_ {};
       // The reserved template text truncation flag. The absence of this field does not equate to false.
       shared_ptr<bool> templateSQLTruncated_ {};
-      // The references to associated SQL throttling rules. The dynamic object is not an authorization or parameter for creating throttling rules.
+      // The references to associated SQL throttling rules. Dynamic objects are not authorizations or parameters for creating throttling rules.
       shared_ptr<vector<Darabonba::Json>> throttleRuleReferences_ {};
-      // The reserved template update version field. The current implementation may not return this field. You cannot infer that the template is not updated based on the absence of this field.
+      // The reserved template update generation field. The current implementation may not return this field. The absence of this field does not imply that the template has not been updated.
       shared_ptr<int64_t> updatedGeneration_ {};
       // The end time of the template statistics fact window in ISO 8601 format. This end time is exclusive.
       shared_ptr<string> usageWindowEnd_ {};
       // The start time of the template statistics fact window in ISO 8601 format.
       shared_ptr<string> usageWindowStart_ {};
-      // The metrics for the user-specified query time window. Interpret these metrics separately from the 7-day catalog fact fields.
+      // The metrics for the user-specified query time window. These are interpreted separately from the 7-day catalog fact fields.
       shared_ptr<TrendTemplates::WindowMetrics> windowMetrics_ {};
     };
 
@@ -815,7 +815,7 @@ namespace Models
       shared_ptr<string> bucketStart_ {};
       // The number of executions in the current time bucket or specified window.
       shared_ptr<int64_t> executionCount_ {};
-      // The SQL template identifier, in the format of t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.
+      // The SQL template identifier, formatted as t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.
       shared_ptr<string> templateId_ {};
     };
 
@@ -1009,13 +1009,13 @@ namespace Models
 
 
       protected:
-        // The average execution duration in the specified window in microseconds. This value can be a decimal.
+        // The average execute duration in the specified window in microseconds. This can be a decimal value.
         shared_ptr<double> averageLatencyMicroseconds_ {};
-        // The number of failed executions in the specified window.
+        // The number of failed executions within the specified window.
         shared_ptr<int64_t> errorCount_ {};
         // The number of executions in the current time bucket or specified window.
         shared_ptr<int64_t> executionCount_ {};
-        // The maximum execution duration in the specified window in microseconds.
+        // The maximum execute duration in the specified window in microseconds.
         shared_ptr<int64_t> maximumLatencyMicroseconds_ {};
         // The total number of rows examined in the specified window. This is not an average value.
         shared_ptr<int64_t> rowsExamined_ {};
@@ -1436,19 +1436,19 @@ namespace Models
       shared_ptr<vector<Darabonba::Json>> alertRuleReferences_ {};
       // The reserved list of template anomaly flags. The absence of this list does not prove that there are no anomalies.
       shared_ptr<vector<string>> anomalyFlags_ {};
-      // The reserved 30-day average execution duration field in microseconds. The current implementation may not return this field.
+      // The reserved 30-day average execute duration field in microseconds. The current implementation may not return this field.
       shared_ptr<int64_t> averageLatencyMicroseconds30Days_ {};
-      // The average execution duration in the current 7-day window in microseconds. This field can be empty when there are no duration samples.
+      // The average execute duration in the current 7-day window in microseconds. This can be empty when there are no duration samples.
       shared_ptr<int64_t> averageLatencyMicroseconds7Days_ {};
       // Indicates whether catalog metadata is available for the window statistics item. A value of false does not negate the window execution metrics for this item.
       shared_ptr<bool> catalogAvailable_ {};
-      // The fact coverage mode identifier, which is used to interpret the current data coverage. This does not equate to end-to-end integrity certification.
+      // The fact coverage mode identifier used to interpret the current data coverage. This does not equate to end-to-end integrity certification.
       shared_ptr<string> coverageMode_ {};
-      // The earliest time actually covered by the current facts. You cannot fill the previously uncovered time with zeros.
+      // The earliest time actually covered by the current facts. Uncovered time prior to this must not be padded with zeros.
       shared_ptr<string> coverageStart_ {};
-      // Indicates whether the template belongs to the top set maintained by the current service. This is not a ranking of all templates in the instance.
+      // Indicates whether the template belongs to the top set maintained by the current service. This is not a ranking of all templates across the instance.
       shared_ptr<bool> currentTop_ {};
-      // The primary database name. The request uses equality filtering. If the returned value is empty, you cannot substitute it with another database.
+      // The primary database name. The request uses equality filtering. If the returned value is empty, the client must not substitute it with another database.
       shared_ptr<string> databaseName_ {};
       // The reserved 30-day error count field. The current implementation may not return this field.
       shared_ptr<int64_t> errorCount30Days_ {};
@@ -1456,13 +1456,13 @@ namespace Models
       shared_ptr<int64_t> errorCount7Days_ {};
       // The reserved 30-day error rate field. The current implementation may not return this field.
       shared_ptr<string> errorRate30Days_ {};
-      // The decimal string ratio of the error count to the execution count. This is not a percentage. Multiply by 100 to display it as a percentage.
+      // The decimal character string ratio of the error count to the execute count. This is not a percentage. Multiply by 100 to display as a percentage.
       shared_ptr<string> errorRate7Days_ {};
-      // The reserved 30-day execution count field. The current standard catalog relies on the 7-day field and does not treat the absence of this field as 0.
+      // The reserved 30-day execute count field. The current standard catalog relies on the 7-day field and does not treat the absence of this field as 0.
       shared_ptr<int64_t> executionCount30Days_ {};
-      // The number of SQL executions within the current 7-day fact window. For actual coverage, see UsageWindowStart, UsageWindowEnd, CoverageStart, and FactsAsOf.
+      // The number of SQL executions within the current 7-day fact window. For actual coverage, refer to UsageWindowStart, UsageWindowEnd, CoverageStart, and FactsAsOf.
       shared_ptr<int64_t> executionCount7Days_ {};
-      // The reserved cumulative execution count field. The current standard catalog does not guarantee the return of cumulative values.
+      // The reserved cumulative execute count field. The current standard catalog does not guarantee the return of cumulative values.
       shared_ptr<int64_t> executionCountTotal_ {};
       // The statistical cutoff time for the current template facts in ISO 8601 format. The absence of this field indicates that the statistical watermark is unknown.
       shared_ptr<string> factsAsOf_ {};
@@ -1470,71 +1470,71 @@ namespace Models
       shared_ptr<string> firstSeenAt_ {};
       // The time when the catalog last observed this template in ISO 8601 format.
       shared_ptr<string> lastSeenAt_ {};
-      // The number of samples used for latency statistics in the current 7-day window. This does not necessarily equal the total number of executions.
+      // The number of samples used for duration statistics in the current 7-day window. This does not necessarily equal the total execute count.
       shared_ptr<int64_t> latencySampleCount7Days_ {};
       // The user-confirmed or revised profile object. Pass an empty object to clear the manual profile. Dynamic members may be JSON strings, and consumers must process them according to their value types.
       Darabonba::Json manualProfile_ {};
-      // The reserved 30-day maximum execution duration field in microseconds. The current implementation may not return this field.
+      // The reserved 30-day maximum execute duration field in microseconds. The current implementation may not return this field.
       shared_ptr<int64_t> maximumLatencyMicroseconds30Days_ {};
-      // The maximum execution duration in the current 7-day window in microseconds.
+      // The maximum execute duration in the current 7-day window in microseconds.
       shared_ptr<int64_t> maximumLatencyMicroseconds7Days_ {};
       // The reserved 30-day P95 latency field in microseconds. The current implementation may not return this field.
       shared_ptr<int64_t> p95LatencyMicroseconds30Days_ {};
-      // The reserved 7-day P95 latency field in microseconds. This field is empty when there is no valid percentile and is not replaced by the average or maximum value.
+      // The reserved 7-day P95 latency field in microseconds. This is empty when there is no valid percentile and is not replaced by the average or maximum value.
       shared_ptr<int64_t> p95LatencyMicroseconds7Days_ {};
-      // The reserved 7-day P99 latency field in microseconds. This field is empty when there is no valid percentile.
+      // The reserved 7-day P99 latency field in microseconds. This is empty when there is no valid percentile.
       shared_ptr<int64_t> p99LatencyMicroseconds7Days_ {};
       // The reserved parameter profile digest field. The current implementation may not return this field.
       shared_ptr<string> parameterHash_ {};
       // The reserved parameter profile version field. The current implementation may not return this field.
       shared_ptr<string> parameterVersion_ {};
-      // The AI-generated profile object. This field can be empty when no profile is available. The object members have a dynamic structure and must not be treated as verified business or execution plan facts.
+      // The AI-generated profile object. This can be empty when no profile is available. Object members have a dynamic structure and must not be treated as verified business or execution plan facts.
       Darabonba::Json profile_ {};
-      // The profile status, such as NONE, PENDING, PROCESSING, READY, or FAILED. NONE indicates that no profile is available. READY does not mean that the SQL statement is optimized.
+      // The profile status, such as NONE, PENDING, PROCESSING, READY, or FAILED. NONE indicates that no profile is available. READY does not mean that the SQL has been optimized.
       shared_ptr<string> profileStatus_ {};
-      // The identifier of the currently visible profile task. This field may be empty and does not equate to the instance switch task ID.
+      // The identifier of the currently visible profile task. This may be empty and is not equivalent to the instance switch task ID.
       shared_ptr<string> profileTaskId_ {};
-      // The current version of the profile and user edits. During modifications, use the recently read version as ExpectedProfileVersion.
+      // The current version of the profile and user edits. When modifying, use the recently read version as ExpectedProfileVersion.
       shared_ptr<int64_t> profileVersion_ {};
       // The reserved 30-day total rows examined field. The current implementation may not return this field.
       shared_ptr<int64_t> rowsExamined30Days_ {};
       // The total number of rows examined in the current 7-day window. This is not the average number of rows examined.
       shared_ptr<int64_t> rowsExamined7Days_ {};
-      // The available native SQL digest. This field may be empty. You must not reverse-engineer this value from the TemplateId.
+      // The available native SQL digest. This may be empty and must not be reverse-engineered from the TemplateId.
       shared_ptr<string> SQLDigest_ {};
-      // The SQL type, such as SELECT. In the standard catalog mode, this is used for equality filtering. The window mode does not accept this filter condition.
+      // The SQL type, such as SELECT. In standard catalog mode, this is used for equality filtering. Window mode does not accept this filter condition.
       shared_ptr<string> SQLType_ {};
       // The source watermark for the current template facts in ISO 8601 format. The absence of this field indicates that the watermark is unknown.
       shared_ptr<string> sourceCompleteThrough_ {};
       // The source snapshot identifier corresponding to the template facts.
       shared_ptr<string> sourceSnapshotId_ {};
-      // The native table name text. The original value from the data lake is retained. Completeness is not guaranteed, and the value is not split by commas.
+      // The native table name text. This retains the original value from the data lake side, does not guarantee completeness, and is not split by commas.
       shared_ptr<string> tableList_ {};
-      // The list of table names referenced by historical SQL statements. This does not prove that the tables currently exist, nor is it a complete list of tables in the instance.
+      // The list of table names referenced by historical SQL statements. This does not prove that the tables currently exist, nor is it a complete list of tables for the instance.
       shared_ptr<vector<string>> tableNames_ {};
-      // The list of user tags. This field must be provided during modifications. A maximum of 20 tags are allowed. Each tag must be 1 to 64 UTF-8 bytes after leading and trailing whitespaces are removed. Pass an empty array to clear the tags.
+      // The list of user tags. This must be provided during modifications, with a maximum of 20 tags. Each tag must be 1 to 64 UTF-8 bytes after trimming leading and trailing whitespace. Pass an empty array to clear all tags.
       shared_ptr<vector<string>> tags_ {};
-      // The SQL template identifier, in the format of t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.
+      // The SQL template identifier, formatted as t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.
       shared_ptr<string> templateId_ {};
-      // The parameterized SQL template text. This is returned only when IncludeSQL is explicitly enabled in an allowed request mode. This field may contain business-sensitive information.
+      // The parameterized SQL template text. This is returned only when IncludeSQL is explicitly enabled in an allowed request mode. It may contain business-sensitive information.
       shared_ptr<string> templateSQL_ {};
-      // The reserved full template text UTF-8 byte array field. The current implementation may not return this field.
+      // The reserved full template text UTF-8 byte count field. The current implementation may not return this field.
       shared_ptr<int64_t> templateSQLFullBytes_ {};
-      // The reserved template text digest field. The current implementation may not return this field. The client must not fabricate this value.
+      // The reserved template text digest field. The current implementation may not return this field, and the client must not fabricate it.
       shared_ptr<string> templateSQLSHA256_ {};
-      // The reserved stored template text UTF-8 byte array field. The current implementation may not return this field.
+      // The reserved stored template text UTF-8 byte count field. The current implementation may not return this field.
       shared_ptr<int64_t> templateSQLStoredBytes_ {};
       // The reserved template text truncation flag. The absence of this field does not equate to false.
       shared_ptr<bool> templateSQLTruncated_ {};
-      // The references to associated SQL throttling rules. The dynamic object is not an authorization or parameter for creating throttling rules.
+      // The references to associated SQL throttling rules. Dynamic objects are not authorizations or parameters for creating throttling rules.
       shared_ptr<vector<Darabonba::Json>> throttleRuleReferences_ {};
-      // The reserved template update version field. The current implementation may not return this field. You cannot infer that the template is not updated based on the absence of this field.
+      // The reserved template update generation field. The current implementation may not return this field. The absence of this field does not imply that the template has not been updated.
       shared_ptr<int64_t> updatedGeneration_ {};
       // The end time of the template statistics fact window in ISO 8601 format. This end time is exclusive.
       shared_ptr<string> usageWindowEnd_ {};
       // The start time of the template statistics fact window in ISO 8601 format.
       shared_ptr<string> usageWindowStart_ {};
-      // The metrics for the user-specified query time window. Interpret these metrics separately from the 7-day catalog fact fields.
+      // The metrics for the user-specified query time window. These are interpreted separately from the 7-day catalog fact fields.
       shared_ptr<Templates::WindowMetrics> windowMetrics_ {};
     };
 
@@ -1576,9 +1576,9 @@ namespace Models
 
 
     protected:
-      // The data watermark in ISO 8601 format. The entire window cannot be considered complete if this timestamp is earlier than the request end time.
+      // The submitted data watermark in ISO 8601 format. The entire window cannot be considered complete if this time is earlier than the request end time.
       shared_ptr<string> completeThrough_ {};
-      // The current data completeness status. Combine this with CompleteThrough to determine the window coverage. The status itself does not prove end-to-end zero data loss.
+      // The current data completeness status. Use this in conjunction with CompleteThrough to determine window coverage. The status itself does not prove end-to-end zero data loss.
       shared_ptr<string> status_ {};
     };
 
@@ -1695,27 +1695,27 @@ namespace Models
   protected:
     // The data watermark and completeness status for this read operation. This only describes the visible commit range and does not prove zero data loss at the source.
     shared_ptr<DescribeSQLCatalogTemplatesResponseBody::DataCompleteness> dataCompleteness_ {};
-    // The catalog release version for this read operation, which is used to interpret the version and pagination consistency of template facts.
+    // The catalog release version for this read operation, used to interpret the version and pagination consistency of template facts.
     shared_ptr<int64_t> generation_ {};
-    // The source commit watermark for the template facts in ISO 8601 format. This is not a proof of end-to-end zero data loss from the source to the data lake.
+    // The source commit watermark for template facts in ISO 8601 format. This is not a proof of end-to-end zero data loss from the source to the data lake.
     shared_ptr<string> latestSourceCompleteThrough_ {};
-    // The source snapshot identifier corresponding to the currently published template facts. This identifier cannot be parsed by the client.
+    // The source snapshot identifier corresponding to the currently published template facts. This cannot be parsed by the client.
     shared_ptr<string> latestSourceSnapshotId_ {};
-    // The opaque cursor for the next page. To retrieve the next page, keep all other parameters identical and replace only this value. An empty value indicates that the read view is fully consumed. If the cursor expires, restart the query from the first page.
+    // The opaque cursor for the next page. When fetching the next page, keep all other parameters identical and only replace this value. An empty value indicates that the read view is fully consumed. If the cursor expires, restart the query from the first page.
     shared_ptr<string> nextToken_ {};
     // The SQL template normalization rule version. Template identifiers or text may change after an upgrade.
     shared_ptr<string> normalizerVersion_ {};
     // The request ID used for troubleshooting. This is not an asynchronous task ID.
     shared_ptr<string> requestId_ {};
-    // The statistics mode. ROLLING_7_DAYS represents the catalog fact window, and QUERY_RANGE represents the user-specified time window. Do not mix metrics between modes.
+    // The statistics mode. ROLLING_7_DAYS represents the catalog fact window, and QUERY_RANGE represents the user-specified time window. Metrics from different modes must not be mixed.
     shared_ptr<string> statisticsWindow_ {};
-    // The list of SQL template profiles. The list does not return the template text or anomaly evidence.
+    // The SQL template profile list. The list does not return template text or anomaly evidence.
     shared_ptr<vector<DescribeSQLCatalogTemplatesResponseBody::Templates>> templates_ {};
-    // The window trend granularity. Valid values: 1m, 5m, 15m, 1h, 6h, and 1d. If this parameter is omitted, the service selects a granularity that meets the data point budget.
+    // The window trend granularity. Valid values: 1m, 5m, 15m, 1h, 6h, and 1d. If omitted, the service selects a granularity that meets the data point budget.
     shared_ptr<string> timeBucketInterval_ {};
-    // The trend time buckets for the template. The standard mode uses existing calendar-day facts, and the window mode uses the specified time window. Missing coverage cannot be filled with zeros.
+    // The time buckets for template trends. The standard mode uses existing daily facts, while the window mode uses the specified time window. Missing coverage cannot be filled with zeros.
     shared_ptr<vector<DescribeSQLCatalogTemplatesResponseBody::TrendPoints>> trendPoints_ {};
-    // The fixed top 5 members selected by total execution count across the full window, independent of ranking metrics.
+    // The top 5 members selected by total execution count across the full window, independent of ranking metrics.
     shared_ptr<vector<DescribeSQLCatalogTemplatesResponseBody::TrendTemplates>> trendTemplates_ {};
     // The end time of the current analysis window in ISO 8601 format. This end time is exclusive.
     shared_ptr<string> windowEndTime_ {};

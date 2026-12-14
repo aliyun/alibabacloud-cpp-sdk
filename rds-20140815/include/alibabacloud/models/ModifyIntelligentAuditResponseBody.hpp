@@ -86,11 +86,11 @@ namespace Models
   protected:
     // The number of days to retain audit details.
     shared_ptr<int32_t> auditRetentionDays_ {};
-    // The SQL asset task status. After the current operation delivers an asynchronous task, PENDING is returned.
+    // The status of the SQL asset task. The value PENDING is returned after this operation submits an asynchronous task.
     shared_ptr<string> auditStatus_ {};
     // The instance ID.
     shared_ptr<string> DBInstanceName_ {};
-    // Specifies whether to retain the legacy SLS SQL asset delivery.
+    // Indicates whether legacy SLS SQL asset delivery is retained.
     shared_ptr<bool> keepOldAudit_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

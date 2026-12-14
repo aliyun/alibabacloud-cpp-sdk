@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
-    // The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.
+    // The region ID of the instance. The request uses the ApsaraDB RDS endpoint in this region.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

@@ -116,9 +116,9 @@ namespace Models
       shared_ptr<int64_t> elapsedMillis_ {};
       // The number of rows returned in this response. This is not the total number of rows for the entire query or instance.
       shared_ptr<int64_t> returnedRows_ {};
-      // The number of bytes scanned in this query. This is not equal to the number of bytes returned or downloaded.
+      // The number of bytes scanned by this query. This is not equal to the number of bytes returned or downloaded.
       shared_ptr<int64_t> scannedBytes_ {};
-      // The number of rows scanned in this query. This is not equal to the number of rows returned.
+      // The number of rows scanned by this query. This is not equal to the number of rows returned.
       shared_ptr<int64_t> scannedRows_ {};
     };
 
@@ -178,9 +178,9 @@ namespace Models
 
 
     protected:
-      // The watermark of committed data in ISO 8601 format. If this is earlier than the request end time, the entire window cannot be claimed as complete.
+      // The committed data watermark in ISO 8601 format. If this is earlier than the request end time, the entire window cannot be claimed as complete.
       shared_ptr<string> completeThrough_ {};
-      // The estimated data lake ingestion lag, in seconds. A missing value indicates that the lag is unknown and is not padded with 0.
+      // The estimated data ingestion lag in seconds. A missing value indicates that the lag is unknown and is not defaulted to 0.
       shared_ptr<int64_t> ingestionLagSeconds_ {};
       // The time of the most recent event in the currently visible data, in ISO 8601 format. This value may be empty.
       shared_ptr<string> latestEventTime_ {};
@@ -283,7 +283,7 @@ namespace Models
 
 
     protected:
-      // The historical aggregation capability marker. Grouping is subject to Groupable, and aggregate functions are subject to SupportedAggregateFunctions of the column.
+      // The historical aggregation capability flag. Grouping is subject to Groupable, and aggregate functions are subject to the SupportedAggregateFunctions of the column.
       shared_ptr<bool> aggregatable_ {};
       // The description of the field.
       shared_ptr<string> description_ {};
@@ -295,9 +295,9 @@ namespace Models
       shared_ptr<bool> nullable_ {};
       // Indicates whether the column can be used as an OrderBy field.
       shared_ptr<bool> sortable_ {};
-      // The filter operators supported by the field. Not all operators can be used simply because the field is readable.
+      // The filter operators supported by the field. Arbitrary operators cannot be used simply because the field is readable.
       shared_ptr<vector<string>> supportedOperators_ {};
-      // The logical type of the field. Numerical, Boolean, time, and null values are processed based on this type.
+      // The logical type of the field. Values such as numbers, booleans, timestamps, and nulls are processed based on this type.
       shared_ptr<string> type_ {};
     };
 
@@ -428,7 +428,7 @@ namespace Models
     shared_ptr<string> nextToken_ {};
     // The query ID.
     shared_ptr<string> queryId_ {};
-    // The list of SQL asset detail records. Records use a dynamic key-value structure, and field types are defined by the columns with the same names in Columns.
+    // The list of SQL asset detail records. Each record is a dynamic key-value structure, and the field types are defined by the columns with the same names in Columns.
     shared_ptr<vector<Darabonba::Json>> records_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

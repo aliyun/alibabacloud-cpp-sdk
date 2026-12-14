@@ -61,7 +61,7 @@ namespace Models
     shared_ptr<string> exportId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The status of the task. After creation, the status is typically PENDING.
+    // The task status. The value is usually PENDING after creation.
     shared_ptr<string> status_ {};
   };
 

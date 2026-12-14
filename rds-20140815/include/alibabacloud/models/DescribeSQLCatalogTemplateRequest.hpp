@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The ID of the ApsaraDB RDS instance.
+    // The RDS instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
@@ -83,11 +83,11 @@ namespace Models
     shared_ptr<bool> includeAnomalyEvidence_ {};
     // Specifies whether to return the template body. Default value: false. Enable this parameter only when necessary.
     shared_ptr<bool> includeSQL_ {};
-    // The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.
+    // The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the SQL template.
+    // The SQL template ID.
     // 
     // This parameter is required.
     shared_ptr<string> templateId_ {};

@@ -84,7 +84,7 @@ namespace Models
 
 
     protected:
-      // The sort direction. Valid values: ASC and DESC. The value must be consistent with the sort fields allowed by the current operation.
+      // The sort direction. Valid values: ASC and DESC. The value must be consistent with the sort fields allowed by the current API operation.
       shared_ptr<string> direction_ {};
       // The field name allowed by the current schema. This field is not used for logical filter operators.
       shared_ptr<string> field_ {};
@@ -222,7 +222,7 @@ namespace Models
       shared_ptr<string> operator_ {};
       // The value used for single-value filtering, encoded as a string based on the field type. This parameter is not used for IN, NOT_IN, or BETWEEN.
       shared_ptr<string> value_ {};
-      // The list of values for IN, NOT_IN, or BETWEEN. For BETWEEN, two boundary values are used.
+      // The list of values for IN, NOT_IN, or BETWEEN. BETWEEN uses two boundary values.
       shared_ptr<vector<string>> values_ {};
     };
 
@@ -299,7 +299,7 @@ namespace Models
 
 
   protected:
-    // The idempotency token. The same token for the same instance returns the same export task.
+    // The idempotency token. The same token under the same instance returns the same export task.
     // 
     // This parameter is required.
     shared_ptr<string> clientToken_ {};
@@ -307,7 +307,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
-    // The end time of the export task. The time must be in RFC 3339 format.
+    // The end time of the export task in RFC 3339 format.
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
@@ -315,15 +315,15 @@ namespace Models
     shared_ptr<string> exportFormat_ {};
     // The list of fields to export.
     shared_ptr<vector<string>> fields_ {};
-    // The filter conditions. The conditions must be consistent with those in QueryAuditLogs.
+    // The filter conditions, which are consistent with those in QueryAuditLogs.
     shared_ptr<CreateAuditLogExportRequest::Filter> filter_ {};
-    // The list of sorting rules.
+    // The list of sorting collations.
     shared_ptr<vector<CreateAuditLogExportRequest::OrderBy>> orderBy_ {};
     // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The start time of the export task. The time must be in RFC 3339 format.
+    // The start time of the export task in RFC 3339 format.
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};

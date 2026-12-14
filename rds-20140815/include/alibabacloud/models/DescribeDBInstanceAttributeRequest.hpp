@@ -57,8 +57,8 @@ namespace Models
 
 
   protected:
-    // The instance ID. You can call the DescribeDBInstances operation to obtain the ID.
-    // > <warning>Do not specify multiple instance IDs for batch queries. Otherwise, the query will time out and fail.</warning>
+    // The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.
+    // >Warning: Do not specify multiple instance IDs for batch queries at the same time. Otherwise, the query will time out and fail.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};

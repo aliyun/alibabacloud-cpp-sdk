@@ -162,7 +162,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
-    // Specifies whether to perform only validation and scan volume estimation without actual execution.
+    // Specifies whether to perform only validation and estimate the scan volume without actual execution.
     shared_ptr<bool> dryRun_ {};
     // The end time of the query in ISO 8601 format.
     // 
@@ -170,19 +170,19 @@ namespace Models
     shared_ptr<string> endTime_ {};
     // The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. Split complex expressions into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
     shared_ptr<string> filterShrink_ {};
-    // The list of dimensions for aggregation grouping.
+    // The list of aggregation grouping dimensions.
     shared_ptr<string> groupByShrink_ {};
     // The maximum number of aggregation results to return.
     shared_ptr<int32_t> limit_ {};
-    // The list of measure definitions for aggregation.
+    // The list of aggregation metric definitions.
     shared_ptr<string> measuresShrink_ {};
-    // The cursor for the next page. This token is bound to the fixed snapshot selected in the initial request, along with its filter, group by, measure, and order by conditions. These conditions must remain unchanged during pagination.
+    // The cursor for the next page. This token is bound to the fixed snapshot selected in the initial request and its filtering, grouping, metric, and sorting conditions. These conditions must remain unchanged during pagination.
     shared_ptr<string> nextToken_ {};
-    // The client-facing node of the MySQL cluster, such as rn-xxx. Filters events within filtered query time window based on the host and port of the current node, without tracing historical node ownership. If omitted, filtered query remains at the instance level.
+    // The MySQL cluster client-facing node rn-xxx. Filters events within filtered query time window based on the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.
     shared_ptr<string> nodeId_ {};
     // The list of sorting rules.
     shared_ptr<string> orderByShrink_ {};
-    // The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.
+    // The region ID of the instance. The request uses the RDS endpoint of this region.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
@@ -192,7 +192,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};
-    // The configuration for time bucket aggregation.
+    // The time bucket aggregation configuration.
     shared_ptr<string> timeBucketShrink_ {};
   };
 

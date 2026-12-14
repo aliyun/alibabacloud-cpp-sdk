@@ -82,7 +82,7 @@ namespace Models
     shared_ptr<string> DBInstanceId_ {};
     // The order ID.
     shared_ptr<string> orderId_ {};
-    // The port number of the new instance.
+    // The connection port of the new instance.
     // > The **DBInstanceNetType** parameter determines whether the port is an internal port or a public port.
     shared_ptr<string> port_ {};
     // The request ID.

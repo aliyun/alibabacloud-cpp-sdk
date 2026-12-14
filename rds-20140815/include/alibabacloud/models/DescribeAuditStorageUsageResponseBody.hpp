@@ -136,19 +136,19 @@ namespace Models
     shared_ptr<int64_t> billableStorageBytes_ {};
     // The instance ID.
     shared_ptr<string> DBInstanceId_ {};
-    // The end time of the attributed hour in UNIX seconds.
+    // The end time of the associated hour in UNIX seconds.
     shared_ptr<int64_t> hourEndUtc_ {};
-    // The start time of the attributed hour in UNIX seconds.
+    // The start time of the associated hour in UNIX seconds.
     shared_ptr<int64_t> hourStartUtc_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The actual end time of the sampling in UNIX seconds.
     shared_ptr<int64_t> sampleFinishedAtUtc_ {};
     // The actual start time of the sampling in UNIX seconds.
     shared_ptr<int64_t> sampleStartedAtUtc_ {};
-    // The account sealing time in UNIX seconds.
+    // The time of account sealing in UNIX seconds.
     shared_ptr<int64_t> sealedAtUtc_ {};
-    // The total physical bytes of data. This field is empty when data collection is pending.
+    // The total physical bytes of data. This field is empty when data is pending collection.
     shared_ptr<int64_t> storageBytes_ {};
     // PENDING/CURRENT/STALE
     shared_ptr<string> usageStatus_ {};

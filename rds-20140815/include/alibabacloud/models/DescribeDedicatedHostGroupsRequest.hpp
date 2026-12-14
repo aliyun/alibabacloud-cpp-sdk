@@ -84,12 +84,12 @@ namespace Models
 
 
   protected:
-    // The ID of the dedicated cluster.
+    // The dedicated cluster ID.
     shared_ptr<string> dedicatedHostGroupId_ {};
     // The host image used to query dedicated clusters. Valid values:
-    // * **WindowsWithMssqlStdLicense**: Windows (with SQL Server Standard Edition license).
-    // * **WindowsWithMssqlEntLisence**: Windows (with SQL Server Enterprise Edition license).
-    // * **WindowsWithMssqlWebLisence**: Windows (with SQL Server Web Edition license).
+    // * **WindowsWithMssqlStdLicense**: Windows (including the SQL Server Standard Edition license).
+    // * **WindowsWithMssqlEntLisence**: Windows (including the SQL Server Enterprise Edition license).
+    // * **WindowsWithMssqlWebLisence**: Windows (including the SQL Server Web Edition license).
     // * **AliLinux**: Linux.
     shared_ptr<string> imageCategory_ {};
     shared_ptr<int64_t> ownerId_ {};

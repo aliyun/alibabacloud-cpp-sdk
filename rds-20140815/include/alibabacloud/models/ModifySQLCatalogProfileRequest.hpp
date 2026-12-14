@@ -93,11 +93,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
-    // The read profile version, used for concurrent update checks.
+    // The profile version that was read, which is used for concurrent update checks.
     // 
     // This parameter is required.
     shared_ptr<int64_t> expectedProfileVersion_ {};
-    // The profile fields that are manually confirmed or revised. Pass an empty object to clear the manual profile.
+    // The manually confirmed or revised profile fields. Pass an empty object to clear the manual profile.
     // 
     // This parameter is required.
     Darabonba::Json manualProfile_ {};
@@ -105,7 +105,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The tags of the template. You can specify up to 20 tags. Pass an empty array to clear the tags.
+    // The tags of the template. A maximum of 20 tags are allowed. Pass an empty array to clear the tags.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> tags_ {};

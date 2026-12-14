@@ -91,9 +91,9 @@ namespace Models
 
 
     protected:
-      // The data completeness cutoff time.
+      // The data completeness end time.
       shared_ptr<string> completeThrough_ {};
-      // The data lake ingestion lag, in seconds.
+      // The data lake ingestion latency, in seconds.
       shared_ptr<int64_t> ingestionLagSeconds_ {};
       // The latest event time.
       shared_ptr<string> latestEventTime_ {};

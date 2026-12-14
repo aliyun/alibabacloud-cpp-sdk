@@ -107,7 +107,7 @@ namespace Models
       shared_ptr<string> alias_ {};
       // The time bucket field. Default value: event_time.
       shared_ptr<string> field_ {};
-      // The time bucket interval. Valid values: 1m, 5m, 15m, 1h, 6h, and 1d.
+      // The time bucket granularity. Valid values: 1m, 5m, 15m, 1h, 6h, and 1d.
       shared_ptr<string> interval_ {};
     };
 
@@ -149,9 +149,9 @@ namespace Models
 
 
     protected:
-      // The sort direction. Valid values: asc and desc.
+      // The sorting direction. Valid values: asc and desc.
       shared_ptr<string> direction_ {};
-      // The field to sort by.
+      // The sorting field.
       shared_ptr<string> field_ {};
     };
 
@@ -358,13 +358,13 @@ namespace Models
 
 
     protected:
-      // The alias for the result.
+      // The result alias.
       shared_ptr<string> alias_ {};
-      // The field to aggregate.
+      // The aggregation field.
       shared_ptr<string> field_ {};
-      // The filter condition for the current measure. In the first phase, only COUNT is supported, which is used to calculate the total number of executions and the number of errors simultaneously within the same group.
+      // The filter condition for the current metric. In the first phase, only COUNT is supported, which is used to calculate the total execute count and error count simultaneously within the same group.
       shared_ptr<Measures::Filter> filter_ {};
-      // The aggregation functions, such as count, sum, avg, max, min, and percentile.
+      // The aggregate functions, such as count, sum, avg, max, min, or percentile.
       shared_ptr<string> function_ {};
       // The percentile value used for the percentile function. The value must be greater than 0 and less than 100. For example, 95 indicates P95.
       shared_ptr<double> percentile_ {};
@@ -623,7 +623,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
-    // Specifies whether to perform only validation and scan volume estimation without actual execution.
+    // Specifies whether to perform only validation and estimate the scan volume without actual execution.
     shared_ptr<bool> dryRun_ {};
     // The end time of the query in ISO 8601 format.
     // 
@@ -631,19 +631,19 @@ namespace Models
     shared_ptr<string> endTime_ {};
     // The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. Split complex expressions into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
     shared_ptr<AggregateAuditLogsRequest::Filter> filter_ {};
-    // The list of dimensions for aggregation grouping.
+    // The list of aggregation grouping dimensions.
     shared_ptr<vector<string>> groupBy_ {};
     // The maximum number of aggregation results to return.
     shared_ptr<int32_t> limit_ {};
-    // The list of measure definitions for aggregation.
+    // The list of aggregation metric definitions.
     shared_ptr<vector<AggregateAuditLogsRequest::Measures>> measures_ {};
-    // The cursor for the next page. This token is bound to the fixed snapshot selected in the initial request, along with its filter, group by, measure, and order by conditions. These conditions must remain unchanged during pagination.
+    // The cursor for the next page. This token is bound to the fixed snapshot selected in the initial request and its filtering, grouping, metric, and sorting conditions. These conditions must remain unchanged during pagination.
     shared_ptr<string> nextToken_ {};
-    // The client-facing node of the MySQL cluster, such as rn-xxx. Filters events within filtered query time window based on the host and port of the current node, without tracing historical node ownership. If omitted, filtered query remains at the instance level.
+    // The MySQL cluster client-facing node rn-xxx. Filters events within filtered query time window based on the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.
     shared_ptr<string> nodeId_ {};
     // The list of sorting rules.
     shared_ptr<vector<AggregateAuditLogsRequest::OrderBy>> orderBy_ {};
-    // The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.
+    // The region ID of the instance. The request uses the RDS endpoint of this region.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
@@ -653,7 +653,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};
-    // The configuration for time bucket aggregation.
+    // The time bucket aggregation configuration.
     shared_ptr<AggregateAuditLogsRequest::TimeBucket> timeBucket_ {};
   };
 

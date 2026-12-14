@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The number of days to retain SQL asset details. If this parameter is omitted, the existing configuration is retained. Default value for the first time: 7.
+    // The number of days to retain SQL asset details. If omitted, the existing configuration is retained. Default value when enabled for the first time: 7.
     shared_ptr<int32_t> auditRetentionDays_ {};
     // The SQL asset switch. Valid values:
     // - **enable**: Enables the SQL asset.
@@ -87,11 +87,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceName_ {};
-    // Specifies whether to retain the legacy SLS SQL asset delivery. If this parameter is omitted, the existing configuration is retained. Default value for the first time: **true**. Valid values:
-    // - **true**: Retains the legacy SLS SQL asset delivery.
-    // - **false**: Does not retain the legacy SLS SQL asset delivery.
+    // Specifies whether to retain legacy SLS SQL asset delivery. If omitted, the existing configuration is retained. Default value when enabled for the first time: **true**. Valid values:
+    // - **true**: Retains legacy SLS SQL asset delivery.
+    // - **false**: Does not retain legacy SLS SQL asset delivery.
     shared_ptr<bool> keepOldAudit_ {};
-    // The region ID. You can call the DescribeRegions operation to query the region ID.
+    // The region ID. You can call DescribeRegions to query the region ID.
     shared_ptr<string> regionId_ {};
   };
 

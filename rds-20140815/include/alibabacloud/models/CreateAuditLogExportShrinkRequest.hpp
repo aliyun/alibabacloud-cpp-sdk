@@ -112,7 +112,7 @@ namespace Models
 
 
   protected:
-    // The idempotency token. The same token for the same instance returns the same export task.
+    // The idempotency token. The same token under the same instance returns the same export task.
     // 
     // This parameter is required.
     shared_ptr<string> clientToken_ {};
@@ -120,7 +120,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
-    // The end time of the export task. The time must be in RFC 3339 format.
+    // The end time of the export task in RFC 3339 format.
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
@@ -128,15 +128,15 @@ namespace Models
     shared_ptr<string> exportFormat_ {};
     // The list of fields to export.
     shared_ptr<string> fieldsShrink_ {};
-    // The filter conditions. The conditions must be consistent with those in QueryAuditLogs.
+    // The filter conditions, which are consistent with those in QueryAuditLogs.
     shared_ptr<string> filterShrink_ {};
-    // The list of sorting rules.
+    // The list of sorting collations.
     shared_ptr<string> orderByShrink_ {};
     // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The start time of the export task. The time must be in RFC 3339 format.
+    // The start time of the export task in RFC 3339 format.
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};

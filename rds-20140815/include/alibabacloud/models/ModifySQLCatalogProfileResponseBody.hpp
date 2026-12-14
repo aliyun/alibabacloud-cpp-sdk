@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The current version of the profile and user edits. When you modify the profile, set ExpectedProfileVersion to the most recently read version.
+    // The current version of the profile and user edits. When modifying, use the recently read version as ExpectedProfileVersion.
     shared_ptr<int64_t> profileVersion_ {};
-    // The request ID, used for troubleshooting. This is not an asynchronous task ID.
+    // The ID of the request, which is used for troubleshooting. This is not an asynchronous task ID.
     shared_ptr<string> requestId_ {};
-    // The status of the current object. For a profile task, READY indicates that the task is complete, whereas PENDING or PROCESSING indicates that the task is accepted or being executed. For the data watermark status, you must check it together with CompleteThrough.
+    // The status of the current object. For profile tasks, READY indicates completion, while PENDING or PROCESSING only indicates that the task is accepted or being executed. The data watermark status must be evaluated together with CompleteThrough.
     shared_ptr<string> status_ {};
-    // The asynchronous task identifier. Use DescribeTaskInfo to query switch tasks. For profile tasks, read the result back by using ProfileStatus and ProfileTaskId in the template details.
+    // The ID of the asynchronous task. Use DescribeTaskInfo to query switch tasks. For profile tasks, read the status back through ProfileStatus and ProfileTaskId in the template details.
     shared_ptr<string> taskId_ {};
-    // The SQL template identifier, in the format of t2_ followed by 64 lowercase hexadecimal characters. You can obtain this identifier from the template list of the current instance.
+    // The ID of the SQL template. The format is t2_ followed by 64 lowercase hexadecimal characters. You can obtain it from the template list of the current instance.
     shared_ptr<string> templateId_ {};
   };
 
