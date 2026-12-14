@@ -95,6 +95,9 @@
 #include <alibabacloud/models/ListUserBindInfosRequest.hpp>
 #include <alibabacloud/models/ListUserBindInfosResponseBody.hpp>
 #include <alibabacloud/models/ListUserBindInfosResponse.hpp>
+#include <alibabacloud/models/ListUserInvitationCodesRequest.hpp>
+#include <alibabacloud/models/ListUserInvitationCodesResponseBody.hpp>
+#include <alibabacloud/models/ListUserInvitationCodesResponse.hpp>
 #include <alibabacloud/models/ListVersionDistributionRequest.hpp>
 #include <alibabacloud/models/ListVersionDistributionResponseBody.hpp>
 #include <alibabacloud/models/ListVersionDistributionResponse.hpp>

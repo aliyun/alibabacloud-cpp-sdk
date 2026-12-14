@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The main business type.
     shared_ptr<string> mainBizType_ {};
-    // The ID of the terminal group.
+    // The group ID.
     shared_ptr<string> terminalGroupId_ {};
   };
 

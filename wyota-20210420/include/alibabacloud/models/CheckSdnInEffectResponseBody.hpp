@@ -84,17 +84,19 @@ namespace Models
 
 
   protected:
-    // The status code that indicates the business processing result. If the call fails, you can use this code along with the error message for troubleshooting.
+    // The status code that indicates the business processing result. If the call fails, you can use this code and the error message to troubleshoot the issue.
     shared_ptr<string> code_ {};
-    // The check results for the current effective scope of the SDN configuration.
+    // The check result for the current effective scope of the SDN configuration.
     shared_ptr<string> data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The error message returned when the call fails.
     shared_ptr<string> message_ {};
-    // The request ID, which is used to locate the call.
+    // The request ID used to trace the call.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call is successful. A value of true indicates success, and a value of false indicates failure.
+    // Indicates whether the call was successful. Valid values:
+    // - true: The call was successful.
+    // - false: The call failed.
     shared_ptr<bool> success_ {};
   };
 

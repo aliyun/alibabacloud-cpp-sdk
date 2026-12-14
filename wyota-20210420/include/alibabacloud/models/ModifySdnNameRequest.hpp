@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The name of the virtual leased line.
+    // The name of the virtual private line.
     shared_ptr<string> name_ {};
     // The ID of the workspace.
     shared_ptr<string> officeSiteId_ {};
     // The region of the workspace.
     shared_ptr<string> officeSiteRegion_ {};
-    // The ID of the virtual leased line.
+    // The ID of the virtual private line.
     shared_ptr<string> sdnId_ {};
   };
 

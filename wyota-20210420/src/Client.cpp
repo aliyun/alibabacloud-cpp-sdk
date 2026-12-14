@@ -203,7 +203,7 @@ AutoUpgradeInOneGroupResponse Client::autoUpgradeInOneGroup(const AutoUpgradeInO
 }
 
 /**
- * @summary Adds the specified resource groups to a virtual Express Connect circuit in batches.
+ * @summary Adds the specified resource groups to a virtual circuit in batches.
  *
  * @param request BatchAddRgToSdnRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -246,7 +246,7 @@ BatchAddRgToSdnResponse Client::batchAddRgToSdnWithOptions(const BatchAddRgToSdn
 }
 
 /**
- * @summary Adds the specified resource groups to a virtual Express Connect circuit in batches.
+ * @summary Adds the specified resource groups to a virtual circuit in batches.
  *
  * @param request BatchAddRgToSdnRequest
  * @return BatchAddRgToSdnResponse
@@ -1649,6 +1649,80 @@ ListUserBindInfosResponse Client::listUserBindInfos(const ListUserBindInfosReque
 }
 
 /**
+ * @summary Performs a paging query for user-specific terminal management invitation codes under the current Alibaba Cloud account to check the usage status, validity period, and attached terminals of specified invitation codes.
+ *
+ * @description To verify a management application, pass the InvitationCode returned during creation. A single user can have multiple invitation codes. A Status of USED indicates that the code has been bound, and BindTime is the completion time. If Status is ACTIVE and Uuid has a value, the device has occupied the code, but the binding is still pending confirmation. Only when an exact match record simultaneously meets the conditions of Status being ACTIVE, Expired being true, and Uuid being empty, it indicates that the code has expired and is not occupied by any device. If no record is found or an error occurs during the call, the binding result of the code cannot be determined.
+ *
+ * @param request ListUserInvitationCodesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListUserInvitationCodesResponse
+ */
+ListUserInvitationCodesResponse Client::listUserInvitationCodesWithOptions(const ListUserInvitationCodesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasEndUserId()) {
+    body["EndUserId"] = request.getEndUserId();
+  }
+
+  if (!!request.hasInvitationCode()) {
+    body["InvitationCode"] = request.getInvitationCode();
+  }
+
+  if (!!request.hasPageNumber()) {
+    body["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    body["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasSearchKeyword()) {
+    body["SearchKeyword"] = request.getSearchKeyword();
+  }
+
+  if (!!request.hasStatus()) {
+    body["Status"] = request.getStatus();
+  }
+
+  if (!!request.hasTerminalGroupId()) {
+    body["TerminalGroupId"] = request.getTerminalGroupId();
+  }
+
+  if (!!request.hasUserName()) {
+    body["UserName"] = request.getUserName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ListUserInvitationCodes"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListUserInvitationCodesResponse>();
+}
+
+/**
+ * @summary Performs a paging query for user-specific terminal management invitation codes under the current Alibaba Cloud account to check the usage status, validity period, and attached terminals of specified invitation codes.
+ *
+ * @description To verify a management application, pass the InvitationCode returned during creation. A single user can have multiple invitation codes. A Status of USED indicates that the code has been bound, and BindTime is the completion time. If Status is ACTIVE and Uuid has a value, the device has occupied the code, but the binding is still pending confirmation. Only when an exact match record simultaneously meets the conditions of Status being ACTIVE, Expired being true, and Uuid being empty, it indicates that the code has expired and is not occupied by any device. If no record is found or an error occurs during the call, the binding result of the code cannot be determined.
+ *
+ * @param request ListUserInvitationCodesRequest
+ * @return ListUserInvitationCodesResponse
+ */
+ListUserInvitationCodesResponse Client::listUserInvitationCodes(const ListUserInvitationCodesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listUserInvitationCodesWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the distribution of endpoint versions.
  *
  * @param request ListVersionDistributionRequest
@@ -1707,7 +1781,7 @@ ListVersionDistributionResponse Client::listVersionDistribution(const ListVersio
 }
 
 /**
- * @summary Modifies the name of a virtual leased line in a specified workspace.
+ * @summary Modifies the name of a virtual private line in a specified workspace.
  *
  * @param request ModifySdnNameRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1750,7 +1824,7 @@ ModifySdnNameResponse Client::modifySdnNameWithOptions(const ModifySdnNameReques
 }
 
 /**
- * @summary Modifies the name of a virtual leased line in a specified workspace.
+ * @summary Modifies the name of a virtual private line in a specified workspace.
  *
  * @param request ModifySdnNameRequest
  * @return ModifySdnNameResponse
@@ -2067,7 +2141,7 @@ UnbindPasswordFreeLoginUserResponse Client::unbindPasswordFreeLoginUser(const Un
 }
 
 /**
- * @summary Disassociates the specified on-premises device.
+ * @summary Disassociates a specified on-premises device.
  *
  * @param request UnbindSdnDeviceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2098,7 +2172,7 @@ UnbindSdnDeviceResponse Client::unbindSdnDeviceWithOptions(const UnbindSdnDevice
 }
 
 /**
- * @summary Disassociates the specified on-premises device.
+ * @summary Disassociates a specified on-premises device.
  *
  * @param request UnbindSdnDeviceRequest
  * @return UnbindSdnDeviceResponse

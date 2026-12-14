@@ -72,7 +72,7 @@ namespace Wyota20210420
       Models::AutoUpgradeInOneGroupResponse autoUpgradeInOneGroup(const Models::AutoUpgradeInOneGroupRequest &request);
 
       /**
-       * @summary Adds the specified resource groups to a virtual Express Connect circuit in batches.
+       * @summary Adds the specified resource groups to a virtual circuit in batches.
        *
        * @param request BatchAddRgToSdnRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -81,7 +81,7 @@ namespace Wyota20210420
       Models::BatchAddRgToSdnResponse batchAddRgToSdnWithOptions(const Models::BatchAddRgToSdnRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds the specified resource groups to a virtual Express Connect circuit in batches.
+       * @summary Adds the specified resource groups to a virtual circuit in batches.
        *
        * @param request BatchAddRgToSdnRequest
        * @return BatchAddRgToSdnResponse
@@ -568,6 +568,27 @@ namespace Wyota20210420
       Models::ListUserBindInfosResponse listUserBindInfos(const Models::ListUserBindInfosRequest &request);
 
       /**
+       * @summary Performs a paging query for user-specific terminal management invitation codes under the current Alibaba Cloud account to check the usage status, validity period, and attached terminals of specified invitation codes.
+       *
+       * @description To verify a management application, pass the InvitationCode returned during creation. A single user can have multiple invitation codes. A Status of USED indicates that the code has been bound, and BindTime is the completion time. If Status is ACTIVE and Uuid has a value, the device has occupied the code, but the binding is still pending confirmation. Only when an exact match record simultaneously meets the conditions of Status being ACTIVE, Expired being true, and Uuid being empty, it indicates that the code has expired and is not occupied by any device. If no record is found or an error occurs during the call, the binding result of the code cannot be determined.
+       *
+       * @param request ListUserInvitationCodesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListUserInvitationCodesResponse
+       */
+      Models::ListUserInvitationCodesResponse listUserInvitationCodesWithOptions(const Models::ListUserInvitationCodesRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs a paging query for user-specific terminal management invitation codes under the current Alibaba Cloud account to check the usage status, validity period, and attached terminals of specified invitation codes.
+       *
+       * @description To verify a management application, pass the InvitationCode returned during creation. A single user can have multiple invitation codes. A Status of USED indicates that the code has been bound, and BindTime is the completion time. If Status is ACTIVE and Uuid has a value, the device has occupied the code, but the binding is still pending confirmation. Only when an exact match record simultaneously meets the conditions of Status being ACTIVE, Expired being true, and Uuid being empty, it indicates that the code has expired and is not occupied by any device. If no record is found or an error occurs during the call, the binding result of the code cannot be determined.
+       *
+       * @param request ListUserInvitationCodesRequest
+       * @return ListUserInvitationCodesResponse
+       */
+      Models::ListUserInvitationCodesResponse listUserInvitationCodes(const Models::ListUserInvitationCodesRequest &request);
+
+      /**
        * @summary Queries the distribution of endpoint versions.
        *
        * @param request ListVersionDistributionRequest
@@ -585,7 +606,7 @@ namespace Wyota20210420
       Models::ListVersionDistributionResponse listVersionDistribution(const Models::ListVersionDistributionRequest &request);
 
       /**
-       * @summary Modifies the name of a virtual leased line in a specified workspace.
+       * @summary Modifies the name of a virtual private line in a specified workspace.
        *
        * @param request ModifySdnNameRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -594,7 +615,7 @@ namespace Wyota20210420
       Models::ModifySdnNameResponse modifySdnNameWithOptions(const Models::ModifySdnNameRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the name of a virtual leased line in a specified workspace.
+       * @summary Modifies the name of a virtual private line in a specified workspace.
        *
        * @param request ModifySdnNameRequest
        * @return ModifySdnNameResponse
@@ -704,7 +725,7 @@ namespace Wyota20210420
       Models::UnbindPasswordFreeLoginUserResponse unbindPasswordFreeLoginUser(const Models::UnbindPasswordFreeLoginUserRequest &request);
 
       /**
-       * @summary Disassociates the specified on-premises device.
+       * @summary Disassociates a specified on-premises device.
        *
        * @param request UnbindSdnDeviceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -713,7 +734,7 @@ namespace Wyota20210420
       Models::UnbindSdnDeviceResponse unbindSdnDeviceWithOptions(const Models::UnbindSdnDeviceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Disassociates the specified on-premises device.
+       * @summary Disassociates a specified on-premises device.
        *
        * @param request UnbindSdnDeviceRequest
        * @return UnbindSdnDeviceResponse

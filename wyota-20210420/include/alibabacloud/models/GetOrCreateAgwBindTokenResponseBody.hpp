@@ -138,9 +138,9 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The error message returned when the call fails.
     shared_ptr<string> message_ {};
-    // The request ID used to locate this call.
+    // The request ID used to locate the call.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call is successful. Valid values: true: Successful. false: Failed.
+    // Indicates whether the call was successful. A value of true indicates success, and a value of false indicates failure.
     shared_ptr<bool> success_ {};
   };
 

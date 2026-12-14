@@ -61,7 +61,7 @@ namespace Models
     shared_ptr<string> officeSiteId_ {};
     // The region ID of the office network where the custom proxy is located.
     shared_ptr<string> officeSiteRegion_ {};
-    // The proxy ID.
+    // The ID of the proxy.
     shared_ptr<string> proxyId_ {};
   };
 

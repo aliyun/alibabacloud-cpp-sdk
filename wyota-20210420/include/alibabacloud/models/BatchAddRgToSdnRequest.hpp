@@ -68,7 +68,7 @@ namespace Models
   protected:
     // The workspace ID.
     shared_ptr<string> officeSiteId_ {};
-    // The region of the workspace.
+    // The workspace region.
     shared_ptr<string> officeSiteRegion_ {};
     // The list of resource group IDs.
     shared_ptr<string> resourceGroupIdJsonList_ {};

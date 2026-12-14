@@ -70,7 +70,7 @@ namespace Models
 
 
     protected:
-      // The list of locations for the public IP addresses of terminals.
+      // The list of locations of the public IP addresses of terminals.
       shared_ptr<vector<string>> locationLists_ {};
     };
 
@@ -121,7 +121,7 @@ namespace Models
 
 
   protected:
-    // The status code that indicates the business processing result. You can use this code along with the error message for troubleshooting when a call fails.
+    // The status code that indicates the business processing result. If the call fails, you can use this code along with the error message for troubleshooting.
     shared_ptr<string> code_ {};
     // The query result for the location of the public IP address of the terminal.
     shared_ptr<ListIpGeolocationResponseBody::Data> data_ {};
@@ -131,7 +131,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID used to locate the call.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call is successful. Valid values: true: The call is successful. false: The call failed.
+    // Indicates whether the call is successful. Valid values: true: successful, false: failed.
     shared_ptr<bool> success_ {};
   };
 
