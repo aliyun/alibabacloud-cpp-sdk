@@ -151,11 +151,11 @@ namespace Models
     protected:
       // The list of workspace file entries.
       shared_ptr<vector<Data::Files>> files_ {};
-      // The maximum number of entries returned on a single page for this query.
+      // The maximum number of entries returned on a single page for the current query.
       // 
       // This parameter is required.
       shared_ptr<int32_t> maxResults_ {};
-      // The pagination cursor for the next page. If this value is empty or not returned, the last page has been reached.
+      // The pagination cursor for the next page. If this parameter is empty or not returned, the last page has been reached.
       shared_ptr<string> nextToken_ {};
       // The session ID. You can obtain the session ID by calling CreateSession or ListSessions.
       // 
@@ -189,7 +189,7 @@ namespace Models
 
 
   protected:
-    // The list of files in the session workspace and pagination information.
+    // The list of session workspace files and pagination information.
     // 
     // This parameter is required.
     shared_ptr<ListWorkspaceFilesResponseBody::Data> data_ {};

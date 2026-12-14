@@ -244,7 +244,7 @@ namespace Models
             shared_ptr<string> id_ {};
             // The extended metadata of the tool invocation.
             Darabonba::Json metadata_ {};
-            // The type of the tool invocation. The value is fixed as `function`.
+            // The tool invocation type. The value is fixed as `function`.
             shared_ptr<string> type_ {};
           };
 
@@ -326,7 +326,7 @@ namespace Models
               shared_ptr<string> interruptId_ {};
               // The processing result for the corresponding interrupt, which must comply with the responseSchema of the interrupt.
               Darabonba::Json payload_ {};
-              // The response method for the interrupt. Valid values: `resolved` (the answer, confirmation, or tool result required by the interrupt has been submitted, including the `payload`) and `cancelled` (the interrupt has been canceled, excluding the `payload`).
+              // The response method for the current interrupt. Valid values: `resolved` (the answer, confirmation, or tool result required by the interrupt has been submitted, including the `payload`) and `cancelled` (the interrupt has been canceled, excluding the `payload`).
               shared_ptr<string> status_ {};
             };
 
@@ -505,7 +505,7 @@ namespace Models
                 protected:
                   // The name of the API action.
                   shared_ptr<string> action_ {};
-                  // 待审批的命令原文
+                  // The original command pending approval.
                   shared_ptr<string> command_ {};
                   // The description of the operation pending approval.
                   shared_ptr<string> description_ {};
@@ -560,7 +560,7 @@ namespace Models
               protected:
                 // The list of API operations that require approval.
                 shared_ptr<vector<Data::ApiCalls>> apiCalls_ {};
-                // The ID of the associated approval request.
+                // The ID of the associated approval ticket.
                 shared_ptr<string> approvalId_ {};
                 // The URL of the approval page. The example URL cannot be used for actual approval.
                 shared_ptr<string> approvalUrl_ {};
@@ -638,7 +638,7 @@ namespace Models
 
 
             protected:
-              // The supplementary business data of the interrupt.
+              // The supplementary business data for the interrupt.
               shared_ptr<Interrupts::Data> data_ {};
               // The expiration time of the interrupt, in RFC 3339 format.
               shared_ptr<string> expiresAt_ {};
@@ -648,7 +648,7 @@ namespace Models
               shared_ptr<string> message_ {};
               // The extended metadata of the interrupt.
               Darabonba::Json metadata_ {};
-              // The reason for the interrupt. Valid values: `tool_call` (a tool invocation needs to be processed), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
+              // The reason for the interrupt. Valid values: `tool_call` (the tool invocation needs to be processed), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
               shared_ptr<string> reason_ {};
               // The JSON schema that the resume result payload must follow.
               Darabonba::Json responseSchema_ {};
@@ -677,7 +677,7 @@ namespace Models
           protected:
             // The list of historical interrupts.
             shared_ptr<vector<InterruptOutcome::Interrupts>> interrupts_ {};
-            // The type of the interrupt result. The value is fixed as `interrupt`.
+            // The interrupt result type. The value is fixed as `interrupt`.
             shared_ptr<string> type_ {};
           };
 
@@ -782,7 +782,7 @@ namespace Models
         protected:
           // The type identifier of the activity message.
           shared_ptr<string> activityType_ {};
-          // The content of the message. The structure is determined by the message type.
+          // The message content. The structure is determined by the message type.
           Darabonba::Json content_ {};
           // The encrypted content. The example is an invalid placeholder value and does not contain real ciphertext.
           shared_ptr<string> encryptedValue_ {};
@@ -798,7 +798,7 @@ namespace Models
           shared_ptr<string> name_ {};
           // The resume input corresponding to the historical interrupt.
           shared_ptr<Message::ResumeInput> resumeInput_ {};
-          // The role of the message. Valid values: `user` (user message), `assistant` (assistant message), `tool` (tool result), `activity` (activity message), `reasoning` (reasoning message), and `interrupt` (interrupt record).
+          // The message role. Valid values: `user` (user message), `assistant` (assistant message), `tool` (tool result), `activity` (activity message), `reasoning` (reasoning message), and `interrupt` (interrupt record).
           shared_ptr<string> role_ {};
           // The ID of the tool invocation associated with the tool result.
           shared_ptr<string> toolCallId_ {};
@@ -959,9 +959,9 @@ namespace Models
         shared_ptr<string> unit_ {};
         // The number of tokens used in the current context. When the capacity is unknown, this value is null along with limit and usedPercentage.
         shared_ptr<int64_t> used_ {};
-        // The context usage ratio, which is equal to used divided by limit, without being multiplied by 100. For example, 0.31 indicates 31%. Results of 0 and greater than 1 are retained. When the capacity is unknown, this value is null along with used and limit.
+        // The context usage ratio, which is equal to used divided by limit, without being multiplied by 100. For example, 0.31 indicates 31%. The values 0 and results greater than 1 are retained. When the capacity is unknown, this value is null along with used and limit.
         shared_ptr<double> usedPercentage_ {};
-        // The ordered version of the capacity snapshot. The run is compared first, and then the observation within the same run is compared. A larger version indicates a newer observation.
+        // The ordered version of the capacity snapshot. The run is compared first, and then the observation within the same run. A larger version indicates a newer observation.
         shared_ptr<ContextUsage::Version> version_ {};
       };
 
@@ -1007,13 +1007,13 @@ namespace Models
 
 
     protected:
-      // The latest context observation of the current session. It has the same structure as the value of SSE openagent.context.usage and does not roll back with historical pagination or runId filtering. The value is null when no run exists.
+      // The latest context observation for the current session. It shares the same structure as the value of SSE openagent.context.usage and does not roll back with historical pagination or runId filtering. The value is null when no run exists.
       shared_ptr<Data::ContextUsage> contextUsage_ {};
       // The pagination token for the next page. A value of null indicates that no more data is available.
       shared_ptr<string> nextToken_ {};
-      // The ID of the session to which the messages belong.
+      // The ID of the session to which the message belongs.
       shared_ptr<string> sessionId_ {};
-      // The message records returned in the timeline.
+      // The message records returned in chronological order.
       shared_ptr<vector<Data::Timeline>> timeline_ {};
       // The number of timeline records on the current page, which is equal to the length of the timeline array.
       shared_ptr<int32_t> total_ {};

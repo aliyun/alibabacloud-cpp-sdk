@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // Specifies whether to pin the session. If this field is not specified, the pinned status remains unchanged.
+    // Specifies whether to pin the session. If this parameter is not specified, the pinned status remains unchanged.
     shared_ptr<bool> pinned_ {};
-    // The updated title of the session. If you do not need to update the title, you can leave this field unspecified.
+    // The updated title of the session. If no update is required, you can omit this parameter.
     shared_ptr<string> title_ {};
   };
 

@@ -80,11 +80,11 @@ namespace Models
 
 
     protected:
-      // The temporary HTTPS download URL of the file. You can use an HTTP GET request to download the file content.
+      // The temporary HTTPS download URL for the file. You can use an HTTP GET request to download the file content.
       // 
       // This parameter is required.
       shared_ptr<string> downloadUrl_ {};
-      // The expiration time of the credential or download link in ISO 8601 format (UTC).
+      // The expiration time of the credential or download link, in ISO 8601 format (UTC).
       // 
       // This parameter is required.
       shared_ptr<string> expiresAt_ {};

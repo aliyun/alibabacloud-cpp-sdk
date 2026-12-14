@@ -105,19 +105,19 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> expiresAt_ {};
-      // The attachment file ID, which is returned by the upload task creation API.
+      // The ID of the attachment file, returned by the upload task creation API.
       // 
       // This parameter is required.
       shared_ptr<string> fileId_ {};
-      // The set of signature fields required for form-based direct upload. When uploading the file, you must submit all key-value pairs as form fields exactly as they are.
+      // The set of signature fields required for direct form-based upload. When uploading the file, you must submit all key-value pairs as form fields exactly as they are.
       // 
       // This parameter is required.
       shared_ptr<map<string, string>> formFields_ {};
-      // The destination HTTPS URL for form-based direct upload of the file (HTTP POST multipart/form-data).
+      // The destination HTTPS URL for direct form-based upload of the file (HTTP POST multipart/form-data).
       // 
       // This parameter is required.
       shared_ptr<string> uploadUrl_ {};
-      // The relative path of the file in the session workspace, which is consistent with the workspacePath returned when the upload task is created.
+      // The relative path of the file in the session workspace. This path is consistent with the workspacePath returned when the upload task is created.
       // 
       // This parameter is required.
       shared_ptr<string> workspacePath_ {};

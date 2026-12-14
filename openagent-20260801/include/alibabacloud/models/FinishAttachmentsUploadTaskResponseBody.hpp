@@ -89,7 +89,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. A value of true indicates success.
+    // Indicates whether the request is successful. A value of true indicates success.
     // 
     // This parameter is required.
     shared_ptr<bool> success_ {};

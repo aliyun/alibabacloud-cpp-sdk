@@ -98,15 +98,15 @@ namespace Models
 
 
     protected:
-      // The configuration name. The value is fixed to readonly.
+      // The configuration name, which is fixed to readonly.
       shared_ptr<string> configName_ {};
-      // Indicates whether a configuration record exists.
+      // Indicates whether a configuration record already exists.
       shared_ptr<bool> exists_ {};
       // The last update time in ISO 8601 format.
       shared_ptr<string> gmtUpdate_ {};
-      // The current effective configuration value, returned as a string of true or false.
+      // The currently active configuration value, which returns true or false as a string.
       shared_ptr<string> value_ {};
-      // The type of the configuration value. The value is BOOL for this operation.
+      // The type of the configuration value. For this operation, the value is BOOL.
       shared_ptr<string> valueType_ {};
     };
 
@@ -136,11 +136,11 @@ namespace Models
 
 
   protected:
-    // The current effective configuration information.
+    // The currently active configuration information.
     shared_ptr<UpdateReadonlyModeResponseBody::Data> data_ {};
     // The request ID, which is used to locate and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. A value of true indicates success.
+    // Indicates whether the request is successful. A value of true indicates success.
     shared_ptr<bool> success_ {};
   };
 

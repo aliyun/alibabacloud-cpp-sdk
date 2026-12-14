@@ -106,7 +106,7 @@ namespace Models
       shared_ptr<string> sessionId_ {};
       // The session status. The value is fixed to `IDLE` upon successful creation.
       shared_ptr<string> status_ {};
-      // The time when the session was last updated, in ISO 8601 format.
+      // The last update time of the session in ISO 8601 format.
       shared_ptr<string> updatedAt_ {};
     };
 

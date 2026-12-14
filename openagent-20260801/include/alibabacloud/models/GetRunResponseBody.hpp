@@ -254,9 +254,9 @@ namespace Models
             shared_ptr<string> approvalId_ {};
             // The approval URL.
             shared_ptr<string> approvalUrl_ {};
-            // Indicates whether the interrupt can be canceled.
+            // Indicates whether it can be cancelled.
             shared_ptr<bool> cancellable_ {};
-            // The change summary.
+            // The change digest.
             shared_ptr<string> changeDigest_ {};
             // The approval title.
             shared_ptr<string> title_ {};
@@ -334,19 +334,15 @@ namespace Models
           shared_ptr<string> expiresAt_ {};
           // The interrupt ID.
           shared_ptr<string> id_ {};
-          // The interrupt message.
+          // The interrupt prompt.
           shared_ptr<string> message_ {};
           // The extended information.
           Darabonba::Json metadata_ {};
-          // The interrupt reason. Valid values:
-          // - `tool_call`: tool invoke processing required
-          // - `input_required`: user input required
-          // - `confirmation`: confirmation required
-          // - `out_of_band_approval`: out-of-band approval pending
+          // The interrupt reason. Valid values: `tool_call` (tool invocation requires handling), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
           shared_ptr<string> reason_ {};
-          // The JSON Schema that the payload must conform to when resuming the interrupt.
+          // The JSON schema that the payload must conform to when resuming the interrupt.
           Darabonba::Json responseSchema_ {};
-          // The tool invoke ID.
+          // The tool invocation ID.
           shared_ptr<string> toolCallId_ {};
         };
 
@@ -371,9 +367,7 @@ namespace Models
       protected:
         // The list of interrupts.
         shared_ptr<vector<Outcome::Interrupts>> interrupts_ {};
-        // The outcome type. Valid values:
-        // - `success`: successfully completed
-        // - `interrupt`: waiting for interrupt processing
+        // The outcome type. Valid values: `success` (successfully completed) and `interrupt` (waiting for interrupt handling).
         shared_ptr<string> type_ {};
       };
 
@@ -424,7 +418,7 @@ namespace Models
 
 
     protected:
-      // The creation time of the run, in ISO 8601 format.
+      // The time when the run was created, in ISO 8601 format.
       shared_ptr<string> createdAt_ {};
       // The run outcome.
       shared_ptr<Data::Outcome> outcome_ {};
@@ -432,16 +426,9 @@ namespace Models
       shared_ptr<string> runId_ {};
       // The session ID.
       shared_ptr<string> sessionId_ {};
-      // The run status. Valid values:
-      // - `PENDING`: pending execution
-      // - `RUNNING`: running
-      // - `WAITING_USER`: waiting for interrupt processing
-      // - `COMPLETED`: completed
-      // - `FAILED`: failed
-      // - `CANCELLED`: canceled
-      // - `REJECTED`: rejected
+      // The run status. Valid values: `PENDING` (pending execution), `RUNNING` (running), `WAITING_USER` (waiting for interrupt handling), `COMPLETED` (completed), `FAILED` (failed), `CANCELLED` (cancelled), and `REJECTED` (rejected).
       shared_ptr<string> status_ {};
-      // The last update time of the run, in ISO 8601 format.
+      // The time when the run was last updated, in ISO 8601 format.
       shared_ptr<string> updatedAt_ {};
     };
 

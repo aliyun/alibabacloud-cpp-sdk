@@ -176,7 +176,7 @@ namespace Models
 
 
       protected:
-        // The file type of the artifact. Valid values: image, document, spreadsheet, ppt, html, code, and other.
+        // The type of the artifact file. Valid values: image (images), document (documents), spreadsheet (spreadsheets), ppt (presentations), html (web pages), code (code), and other (others).
         // 
         // This parameter is required.
         shared_ptr<string> fileType_ {};
@@ -184,11 +184,11 @@ namespace Models
         // 
         // This parameter is required.
         shared_ptr<string> id_ {};
-        // The ID of the associated scheduled task execution instance. This value is always null for artifacts from regular sessions.
+        // The ID of the associated scheduled task execution instance. This value is always null for regular session artifacts.
         // 
         // This parameter is required.
         shared_ptr<string> jobExecutionId_ {};
-        // The ID of the associated scheduled task. This value is always null for artifacts from regular sessions.
+        // The ID of the associated scheduled task. This value is always null for regular session artifacts.
         // 
         // This parameter is required.
         shared_ptr<string> jobScheduleId_ {};
@@ -204,7 +204,7 @@ namespace Models
         // 
         // This parameter is required.
         shared_ptr<string> path_ {};
-        // The ID of the session to which the artifact belongs. You can use this ID together with the path to call GetWorkspaceFileUrl and obtain a temporary download URL.
+        // The ID of the session to which the artifact belongs. You can use this ID together with path to call GetWorkspaceFileUrl and obtain a temporary download URL.
         // 
         // This parameter is required.
         shared_ptr<string> sessionId_ {};
@@ -316,15 +316,15 @@ namespace Models
 
 
   protected:
-    // The paging list and statistics information of artifacts in regular sessions.
+    // The paging list and statistics information of regular session artifacts.
     // 
     // This parameter is required.
     shared_ptr<ListArtifactsResponseBody::Data> data_ {};
-    // The business error code. This field is not returned when the request is successful.
+    // The business error code. This field is not returned if the request is successful.
     shared_ptr<string> errorCode_ {};
-    // The HTTP status code. This field is not returned when the request is successful.
+    // The HTTP status code. This field is not returned if the request is successful.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The error message. This field is not returned when the request is successful.
+    // The error message. This field is not returned if the request is successful.
     shared_ptr<string> message_ {};
     // The request ID, which is used to locate and troubleshoot issues.
     // 

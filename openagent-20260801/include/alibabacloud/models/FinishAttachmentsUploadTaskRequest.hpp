@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The lowercase file name extension without a leading dot. This value must be the same as the one specified when the upload task is created.
+    // The lowercase file extension without a leading dot. Keep this value consistent with the one used when creating the upload task.
     // 
     // This parameter is required.
     shared_ptr<string> fileExtension_ {};
@@ -65,7 +65,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> sourceName_ {};
-    // The relative path of the file in the session workspace. This value must be the same as the workspacePath returned when the upload task is created.
+    // The relative path of the file in the session workspace. Keep this value consistent with the workspacePath returned when creating the upload task.
     // 
     // This parameter is required.
     shared_ptr<string> workspacePath_ {};

@@ -20,6 +20,9 @@
 #include <alibabacloud/models/FinishAttachmentsUploadTaskRequest.hpp>
 #include <alibabacloud/models/FinishAttachmentsUploadTaskResponseBody.hpp>
 #include <alibabacloud/models/FinishAttachmentsUploadTaskResponse.hpp>
+#include <alibabacloud/models/GetJobWorkspaceFileUrlRequest.hpp>
+#include <alibabacloud/models/GetJobWorkspaceFileUrlResponseBody.hpp>
+#include <alibabacloud/models/GetJobWorkspaceFileUrlResponse.hpp>
 #include <alibabacloud/models/GetReadonlyModeRequest.hpp>
 #include <alibabacloud/models/GetReadonlyModeResponseBody.hpp>
 #include <alibabacloud/models/GetReadonlyModeResponse.hpp>
