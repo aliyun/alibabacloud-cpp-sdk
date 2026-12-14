@@ -49,6 +49,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(name, name_);
         DARABONBA_PTR_TO_JSON(networkConfiguration, networkConfiguration_);
         DARABONBA_PTR_TO_JSON(regionId, regionId_);
+        DARABONBA_PTR_TO_JSON(resourceGroupId, resourceGroupId_);
         DARABONBA_PTR_TO_JSON(status, status_);
         DARABONBA_PTR_TO_JSON(statusReason, statusReason_);
         DARABONBA_PTR_TO_JSON(storageType, storageType_);
@@ -62,6 +63,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(name, name_);
         DARABONBA_PTR_FROM_JSON(networkConfiguration, networkConfiguration_);
         DARABONBA_PTR_FROM_JSON(regionId, regionId_);
+        DARABONBA_PTR_FROM_JSON(resourceGroupId, resourceGroupId_);
         DARABONBA_PTR_FROM_JSON(status, status_);
         DARABONBA_PTR_FROM_JSON(statusReason, statusReason_);
         DARABONBA_PTR_FROM_JSON(storageType, storageType_);
@@ -217,7 +219,8 @@ namespace Models
 
       virtual bool empty() const override { return this->authorizationStatus_ == nullptr
         && this->bucketName_ == nullptr && this->createTime_ == nullptr && this->name_ == nullptr && this->networkConfiguration_ == nullptr && this->regionId_ == nullptr
-        && this->status_ == nullptr && this->statusReason_ == nullptr && this->storageType_ == nullptr && this->tenantId_ == nullptr && this->workspaceId_ == nullptr; };
+        && this->resourceGroupId_ == nullptr && this->status_ == nullptr && this->statusReason_ == nullptr && this->storageType_ == nullptr && this->tenantId_ == nullptr
+        && this->workspaceId_ == nullptr; };
       // authorizationStatus Field Functions 
       bool hasAuthorizationStatus() const { return this->authorizationStatus_ != nullptr;};
       void deleteAuthorizationStatus() { this->authorizationStatus_ = nullptr;};
@@ -260,6 +263,13 @@ namespace Models
       void deleteRegionId() { this->regionId_ = nullptr;};
       inline string getRegionId() const { DARABONBA_PTR_GET_DEFAULT(regionId_, "") };
       inline Data& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
+
+
+      // resourceGroupId Field Functions 
+      bool hasResourceGroupId() const { return this->resourceGroupId_ != nullptr;};
+      void deleteResourceGroupId() { this->resourceGroupId_ = nullptr;};
+      inline string getResourceGroupId() const { DARABONBA_PTR_GET_DEFAULT(resourceGroupId_, "") };
+      inline Data& setResourceGroupId(string resourceGroupId) { DARABONBA_PTR_SET_VALUE(resourceGroupId_, resourceGroupId) };
 
 
       // status Field Functions 
@@ -310,6 +320,7 @@ namespace Models
       shared_ptr<Data::NetworkConfiguration> networkConfiguration_ {};
       // The region ID of the workspace.
       shared_ptr<string> regionId_ {};
+      shared_ptr<string> resourceGroupId_ {};
       // The workspace status. Valid values: Initializing, InitializationFailed, Initialized, Deleting, and Deleted.
       shared_ptr<string> status_ {};
       // The reason for the workspace status.

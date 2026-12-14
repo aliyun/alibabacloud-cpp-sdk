@@ -161,23 +161,23 @@ namespace Models
     protected:
       // The user ID.
       shared_ptr<string> agentCoreUserId_ {};
-      // The authentication method of the user. A value of password indicates that local password authentication in the workspace is used. A value of dingtalk or feishu indicates that the user is synchronized and authenticated by the corresponding external identity provider.
+      // The authentication method of the user. A value of password indicates that the user is authenticated by using the local password of the workspace. A value of dingtalk or feishu indicates that the user is synchronized and authenticated by the corresponding external identity provider.
       shared_ptr<string> authMethod_ {};
-      // The creation time in UTC format based on RFC 3339.
+      // The creation time in RFC 3339 format.
       shared_ptr<string> createdAt_ {};
       // The display name of the user. The name must be 1 to 32 characters in length.
       shared_ptr<string> displayName_ {};
       // The email address of the user. The email address can be up to 256 characters in length.
       shared_ptr<string> email_ {};
-      // The username. The username must be unique within the workspace and can contain only lowercase letters, digits, and hyphens. It must start and end with a lowercase letter or a digit, and must be 1 to 32 characters in length.
+      // The username. The username must be unique within the workspace, can contain only lowercase letters, digits, and hyphens, must start and end with a lowercase letter or a digit, and must be 1 to 32 characters in length.
       shared_ptr<string> name_ {};
       // The note for the user. The note can be up to 1,024 characters in length.
       shared_ptr<string> note_ {};
       // The region ID of the resource.
       shared_ptr<string> regionId_ {};
-      // The user status. Valid values: Creating, Active, Updating, Deleting, Failed, and DeleteFailed.
+      // The status of the user. Valid values: Creating, Active, Updating, Deleting, Failed, and DeleteFailed.
       shared_ptr<string> status_ {};
-      // The last modification time in UTC format based on RFC 3339.
+      // The time of the last modification in RFC 3339 format.
       shared_ptr<string> updatedAt_ {};
       // The workspace ID.
       shared_ptr<string> workspaceId_ {};

@@ -154,21 +154,21 @@ namespace Models
 
 
     protected:
-      // The channel behavior configuration.
+      // The channel behavior configuration. The first phase supports controlling the display of the thinking process and tool calling.
       shared_ptr<Body::ChannelConfig> channelConfig_ {};
       // The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).
       // 
       // This parameter is required.
       shared_ptr<string> channelType_ {};
-      // The channel credentials. You must pass all credential fields and ensure that the field values are non-empty strings. For DingTalk, use clientID and clientSecret. For Lark, use appId and appSecret. For WeCom, use botId and secret.
+      // The channel credentials. All fields must be provided and their values must be non-empty strings. For DingTalk, use clientID and clientSecret. For Lark, use appId and appSecret. For WeCom, use botId and secret.
       // 
       // This parameter is required.
       shared_ptr<map<string, string>> credential_ {};
       // Specifies whether to enable the IM channel. Default value: true.
       shared_ptr<bool> enabled_ {};
-      // Optional. For high-code agents, you can specify the protocol supported by the selected service endpoint. If you do not specify this parameter, the system automatically selects a protocol. If both protocols are supported, AG-UI is preferred.
+      // Optional. For high-code agents, you can specify the protocol supported by the selected service endpoint. If not specified, the protocol is automatically selected. If both protocols are supported, AG-UI is preferred.
       shared_ptr<string> protocolType_ {};
-      // The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.
+      // The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.
       // 
       // This parameter is required.
       shared_ptr<string> serviceEndpointId_ {};

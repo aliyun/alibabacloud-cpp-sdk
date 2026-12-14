@@ -104,9 +104,9 @@ namespace Models
 
 
       protected:
-        // The business error code for image preparation. Used to identify the failure type. For the specific cause, see the message.
+        // The business error code for image preparation. This code is used to identify the failure type. For the specific cause, see the message.
         shared_ptr<string> code_ {};
-        // The specific cause of the failure. It may include underlying errors such as image not found, authentication failure, network timeout, or certificate verification error. Passwords, tokens, or authentication headers are not returned. A general description is returned if the underlying cause is not provided.
+        // The specific cause of the failure. This may include underlying errors such as image not found, authentication failure, network timeout, or certificate verification error. Passwords, tokens, and authentication headers are not returned. If the underlying system does not provide a cause, a general description is returned.
         shared_ptr<string> message_ {};
       };
 
@@ -150,11 +150,11 @@ namespace Models
 
 
     protected:
-      // The ID of the target agent.
+      // The target agent ID.
       shared_ptr<string> agentId_ {};
-      // The error information. Returned only when the preparation fails. Otherwise, the value is null.
+      // The error information. This parameter is returned only when the task fails. Otherwise, the value is null.
       shared_ptr<Data::Error> error_ {};
-      // The phase where the failure occurred. Returned only when the phase is FAILED. Otherwise, the value is null.
+      // The phase where the failure occurred. This parameter is returned only when the phase is FAILED. Otherwise, the value is null.
       shared_ptr<string> failedPhase_ {};
       // The current phase. Only SUCCEEDED indicates that the target version is deployed successfully.
       shared_ptr<string> phase_ {};
@@ -211,7 +211,7 @@ namespace Models
   protected:
     // The business status code.
     shared_ptr<string> code_ {};
-    // The preparation query result. Check the phase for the asynchronous execution status.
+    // The preparation query result. For the asynchronous execution status, see the phase.
     shared_ptr<FindCustomAgentImagePreparationResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};

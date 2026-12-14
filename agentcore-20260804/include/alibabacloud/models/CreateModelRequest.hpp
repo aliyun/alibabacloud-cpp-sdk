@@ -157,11 +157,11 @@ namespace Models
         shared_ptr<bool> audio_ {};
         // Specifies whether the model supports document input.
         shared_ptr<bool> document_ {};
-        // Specifies whether the model is able to invoke tool calling multiple times in a single response.
+        // Specifies whether the model is able to invoke multiple tool calling operations in a single response.
         shared_ptr<bool> multiToolCall_ {};
         // Specifies whether the model supports reasoning capabilities.
         shared_ptr<bool> reasoning_ {};
-        // Specifies whether the model is able to invoke tool calling in a streaming manner.
+        // Specifies whether the model is able to invoke streaming tool calling.
         shared_ptr<bool> streamToolCall_ {};
         // Specifies whether the model supports tool calling.
         shared_ptr<bool> toolCall_ {};
@@ -218,7 +218,7 @@ namespace Models
 
 
     protected:
-      // The model capability configurations.
+      // The model capability configuration.
       shared_ptr<Body::Capabilities> capabilities_ {};
       // The model connection ID.
       // 
@@ -228,7 +228,7 @@ namespace Models
       shared_ptr<int64_t> contextSize_ {};
       // The model description. Maximum length: 255 characters.
       shared_ptr<string> description_ {};
-      // The maximum number of output tokens supported by the model in a single generation.
+      // The maximum number of output tokens supported per generation.
       shared_ptr<int64_t> maxTokens_ {};
       // The upstream model name.
       // 

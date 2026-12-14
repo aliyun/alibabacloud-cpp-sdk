@@ -170,21 +170,21 @@ namespace Models
       shared_ptr<string> assetId_ {};
       // The logical sequence number starting from 1 within the published asset. Re-chunking may change the sequence number. When editing, you must pass back the chunkToken of this item at the same time.
       shared_ptr<int32_t> chunkSeq_ {};
-      // The number of UTF-16 code units in the chunk content, following the EB ChunkSize metric.
+      // The number of UTF-16 code units in the chunk content. This uses the same ChunkSize metric as EB.
       shared_ptr<int32_t> chunkSize_ {};
-      // The opaque token passed back as is during updates. The token is verified against the current publish result at the beginning of the request. If the token has expired, an error is returned. After a pure enable or disable operation starts, the token does not follow new concurrent publish results. Do not parse or generate this token manually.
+      // The opaque token passed back as is during updates. The token is verified against the current publish result at the beginning of the request. If the token has expired, an error is returned. After a pure enable or disable operation starts, the token does not follow new concurrent publish results. Do not parse or generate this token.
       shared_ptr<string> chunkToken_ {};
       // The content of the currently published chunk.
       shared_ptr<string> content_ {};
       // The creation time in ISO 8601 UTC format.
       shared_ptr<string> createdAt_ {};
-      // Indicates whether the chunk is enabled. Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&M queries.
+      // Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&M queries.
       shared_ptr<bool> enabled_ {};
       // The name of the original file corresponding to the published chunk.
       shared_ptr<string> fileName_ {};
-      // The location in the original file, following the EB positioning format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The old location is not returned if manual editing invalidates the mapping.
+      // Uses the EB location format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The old location is not returned if manual editing invalidates the mapping.
       shared_ptr<string> sourceLocation_ {};
-      // The hierarchical title path where the chunk is located. This parameter is not returned if the location cannot be determined.
+      // The hierarchical title path where the chunk is located. This parameter is not returned if the path cannot be located.
       shared_ptr<string> titlePath_ {};
       // The creation time in ISO 8601 UTC format.
       shared_ptr<string> updatedAt_ {};
@@ -265,17 +265,17 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The currently published chunks. Chunks within a single asset are sorted by chunkSeq. Chunks across assets are sorted by assetId and chunkSeq.
     shared_ptr<vector<ListChunksResponseBody::Items>> items_ {};
-    // The page size used for this request.
+    // The page size used for the current request.
     shared_ptr<int32_t> maxResults_ {};
     // The description of the data masking result.
     shared_ptr<string> message_ {};
-    // The next token. Pass the nextToken from the previous response as is to continue pagination. If this parameter is empty, pagination ends.
+    // The token for the next page. Pass the nextToken from the previous response as is to continue pagination. If this parameter is empty, pagination ends.
     shared_ptr<string> nextToken_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
-    // The total number of chunks that meet the filter conditions in the current published generation of the asset. This parameter is returned only when assetId is specified. It is not returned for cross-asset queries.
+    // Returned only when assetId is specified. This parameter indicates the total number of chunks that meet the filter conditions in the current published generation of the asset. This parameter is not returned for cross-asset queries.
     shared_ptr<int64_t> totalCount_ {};
   };
 

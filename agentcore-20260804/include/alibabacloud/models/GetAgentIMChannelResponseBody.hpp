@@ -128,7 +128,7 @@ namespace Models
 
 
       protected:
-        // The list of configured secret field names, excluding secret values.
+        // The list of configured secret field names. Secret values are not included.
         shared_ptr<vector<string>> configuredSecretFields_ {};
         // The non-sensitive credential fields and their values.
         shared_ptr<map<string, string>> nonSecretFields_ {};
@@ -289,23 +289,23 @@ namespace Models
       shared_ptr<string> agentId_ {};
       // The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.
       shared_ptr<string> appliedProtocolType_ {};
-      // The behavior configuration of the channel.
+      // The channel behavior configuration.
       shared_ptr<Data::ChannelConfig> channelConfig_ {};
       // The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).
       shared_ptr<string> channelType_ {};
       // The creation time in RFC 3339 format.
       shared_ptr<string> createTime_ {};
-      // The credential summary of the channel. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
+      // The channel credential summary. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
       shared_ptr<Data::CredentialSummary> credentialSummary_ {};
       // Specifies whether the IM channel is enabled. Default value: true.
       shared_ptr<bool> enabled_ {};
-      // The public network access URL of the attached ServiceEndpoint.
+      // The public network access URL of the attached service endpoint.
       shared_ptr<string> endpointUrl_ {};
       // The IM channel ID.
       shared_ptr<string> imChannelId_ {};
-      // The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public IP address.
+      // The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.
       shared_ptr<string> serviceEndpointId_ {};
-      // The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).
+      // The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).
       shared_ptr<string> status_ {};
       // The reason for the current status of the IM channel.
       shared_ptr<string> statusReason_ {};
@@ -362,13 +362,13 @@ namespace Models
 
 
   protected:
-    // The business status code. The value is SUCCESS if the request is successful.
+    // The business status code. The value is SUCCESS for a successful request.
     shared_ptr<string> code_ {};
     // The IM channel details.
     shared_ptr<GetAgentIMChannelResponseBody::Data> data_ {};
-    // The HTTP status code. The value is 200 if the request is successful.
+    // The HTTP status code. The value is 200 for a successful request.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The message about the request processing result.
+    // The request processing result message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

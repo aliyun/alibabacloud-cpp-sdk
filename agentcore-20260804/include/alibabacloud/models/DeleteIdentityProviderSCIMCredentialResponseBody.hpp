@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The business result code. If the request fails, use this code together with the HTTP status code and message for troubleshooting.
+    // The business result code. If the request fails, troubleshoot the issue based on the HTTP status code and the message.
     shared_ptr<string> code_ {};
-    // The HTTP status code of the request. This does not indicate the final result of the background task.
+    // The HTTP status code of the request. This code indicates the processing status of the current request and does not represent the final result of the background task.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The message indicating whether the request is accepted or an error message. For asynchronous tasks, check the task result by calling the corresponding query operation.
+    // The message indicating request acceptance or an error. For asynchronous tasks, check the task result by calling the corresponding query operation.
     shared_ptr<string> message_ {};
-    // The request ID. Retain this ID for troubleshooting if the request fails.
+    // The request ID. You can use this ID to troubleshoot issues. Keep the ID for future reference if the request fails.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful. A value of true indicates that the request is successful. For asynchronous write operations, you must continue to query the task result.
+    // Indicates whether the request was successful. A value of true indicates that the request was processed successfully. For asynchronous write operations, you must continue to query the task result.
     shared_ptr<bool> success_ {};
   };
 

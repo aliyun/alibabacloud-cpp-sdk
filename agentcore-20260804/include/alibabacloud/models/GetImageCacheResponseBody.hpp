@@ -122,7 +122,7 @@ namespace Models
 
 
       protected:
-        // The error code for the creation failure.
+        // The error code for creation failure.
         // 
         // This parameter is required.
         shared_ptr<string> code_ {};
@@ -253,11 +253,11 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<bool> canDelete_ {};
-      // The resource creation time. It uses the RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
+      // The resource creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
       // 
       // This parameter is required.
       shared_ptr<string> createdAt_ {};
-      // The reason why deletion is blocked.
+      // The reason for blocking deletion.
       // 
       // This parameter is required.
       shared_ptr<string> deleteBlockReason_ {};
@@ -265,7 +265,7 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> digest_ {};
-      // The reason for the cache failure.
+      // The cache failure reason.
       // 
       // This parameter is required.
       shared_ptr<Data::Error> error_ {};
@@ -342,11 +342,11 @@ namespace Models
 
 
   protected:
-    // The business response code.
+    // The service response code.
     // 
     // This parameter is required.
     shared_ptr<string> code_ {};
-    // The query result of the image cache details.
+    // The query result for image cache details.
     // 
     // This parameter is required.
     shared_ptr<GetImageCacheResponseBody::Data> data_ {};
@@ -358,7 +358,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> message_ {};
-    // The request ID, which is used for troubleshooting.
+    // The request ID, used for troubleshooting.
     // 
     // This parameter is required.
     shared_ptr<string> requestId_ {};

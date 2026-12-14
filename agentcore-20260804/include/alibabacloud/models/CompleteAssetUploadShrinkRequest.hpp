@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // Explicitly specifies the upload session returned by BeginAssetUpload to prevent delayed confirmations from affecting subsequent uploads.
+    // Explicitly specifies the upload session returned by BeginAssetUpload to prevent late confirmations from affecting subsequent uploads.
     // 
     // This parameter is required.
     shared_ptr<string> bodyShrink_ {};

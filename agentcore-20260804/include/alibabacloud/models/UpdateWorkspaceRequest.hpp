@@ -14,10 +14,12 @@ namespace Models
   class UpdateWorkspaceRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const UpdateWorkspaceRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(body, body_);
       DARABONBA_PTR_TO_JSON(clientToken, clientToken_);
     };
     friend void from_json(const Darabonba::Json& j, UpdateWorkspaceRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(body, body_);
       DARABONBA_PTR_FROM_JSON(clientToken, clientToken_);
     };
@@ -203,8 +205,15 @@ namespace Models
       shared_ptr<Body::NetworkConfiguration> networkConfiguration_ {};
     };
 
-    virtual bool empty() const override { return this->body_ == nullptr
-        && this->clientToken_ == nullptr; };
+    virtual bool empty() const override { return this->regionId_ == nullptr
+        && this->body_ == nullptr && this->clientToken_ == nullptr; };
+    // regionId Field Functions 
+    bool hasRegionId() const { return this->regionId_ != nullptr;};
+    void deleteRegionId() { this->regionId_ = nullptr;};
+    inline string getRegionId() const { DARABONBA_PTR_GET_DEFAULT(regionId_, "") };
+    inline UpdateWorkspaceRequest& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
+
+
     // body Field Functions 
     bool hasBody() const { return this->body_ != nullptr;};
     void deleteBody() { this->body_ = nullptr;};
@@ -222,6 +231,8 @@ namespace Models
 
 
   protected:
+    // 工作空间所在的地域 ID。
+    shared_ptr<string> regionId_ {};
     // The update workspace request body.
     shared_ptr<UpdateWorkspaceRequest::Body> body_ {};
     // The client idempotency token.

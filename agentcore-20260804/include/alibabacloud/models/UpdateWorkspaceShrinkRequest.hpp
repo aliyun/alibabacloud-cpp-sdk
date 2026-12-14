@@ -13,10 +13,12 @@ namespace Models
   class UpdateWorkspaceShrinkRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const UpdateWorkspaceShrinkRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(body, bodyShrink_);
       DARABONBA_PTR_TO_JSON(clientToken, clientToken_);
     };
     friend void from_json(const Darabonba::Json& j, UpdateWorkspaceShrinkRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(body, bodyShrink_);
       DARABONBA_PTR_FROM_JSON(clientToken, clientToken_);
     };
@@ -31,8 +33,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->bodyShrink_ == nullptr
-        && this->clientToken_ == nullptr; };
+    virtual bool empty() const override { return this->regionId_ == nullptr
+        && this->bodyShrink_ == nullptr && this->clientToken_ == nullptr; };
+    // regionId Field Functions 
+    bool hasRegionId() const { return this->regionId_ != nullptr;};
+    void deleteRegionId() { this->regionId_ = nullptr;};
+    inline string getRegionId() const { DARABONBA_PTR_GET_DEFAULT(regionId_, "") };
+    inline UpdateWorkspaceShrinkRequest& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
+
+
     // bodyShrink Field Functions 
     bool hasBodyShrink() const { return this->bodyShrink_ != nullptr;};
     void deleteBodyShrink() { this->bodyShrink_ = nullptr;};
@@ -48,6 +57,8 @@ namespace Models
 
 
   protected:
+    // 工作空间所在的地域 ID。
+    shared_ptr<string> regionId_ {};
     // The update workspace request body.
     shared_ptr<string> bodyShrink_ {};
     // The client idempotency token.
