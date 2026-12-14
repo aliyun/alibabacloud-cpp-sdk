@@ -77,7 +77,7 @@ namespace Models
   protected:
     // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The returned message. The value is typically successful if the request is successful, or the corresponding error message if an error occurs.
+    // The return message. successful is returned if the request is successful. If an error occurs, the corresponding error message is returned.
     shared_ptr<string> message_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
@@ -85,7 +85,7 @@ namespace Models
     // - true: The request is successful.
     // - false: The request failed.
     shared_ptr<bool> success_ {};
-    // The download URL of the error file. The URL is a signed temporary Object Storage Service (OSS) URL and is valid for 1 hour.
+    // The download URL of the error file. It is a signed temporary Object Storage Service (OSS) URL that is valid for 1 hour.
     shared_ptr<string> url_ {};
   };
 

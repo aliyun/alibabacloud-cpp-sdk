@@ -4860,7 +4860,7 @@ GetBasicStatisticsResponse Client::getBasicStatistics(const GetBasicStatisticsRe
 }
 
 /**
- * @summary Retrieves the download URL of the error file for a backup point, which records backup failure information.
+ * @summary Retrieves the download link for a backup point error file that records backup failure information.
  *
  * @param request GetSnapshotErrorFileDownloadLinkRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4903,7 +4903,7 @@ GetSnapshotErrorFileDownloadLinkResponse Client::getSnapshotErrorFileDownloadLin
 }
 
 /**
- * @summary Retrieves the download URL of the error file for a backup point, which records backup failure information.
+ * @summary Retrieves the download link for a backup point error file that records backup failure information.
  *
  * @param request GetSnapshotErrorFileDownloadLinkRequest
  * @return GetSnapshotErrorFileDownloadLinkResponse
@@ -6429,6 +6429,60 @@ UpdatePolicyV2Response Client::updatePolicyV2WithOptions(const UpdatePolicyV2Req
 UpdatePolicyV2Response Client::updatePolicyV2(const UpdatePolicyV2Request &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return updatePolicyV2WithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates the expiration time of a backup point.
+ *
+ * @param request UpdateSnapshotExpireTimeRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateSnapshotExpireTimeResponse
+ */
+UpdateSnapshotExpireTimeResponse Client::updateSnapshotExpireTimeWithOptions(const UpdateSnapshotExpireTimeRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasExpireTime()) {
+    query["ExpireTime"] = request.getExpireTime();
+  }
+
+  if (!!request.hasSnapshotId()) {
+    query["SnapshotId"] = request.getSnapshotId();
+  }
+
+  if (!!request.hasSourceType()) {
+    query["SourceType"] = request.getSourceType();
+  }
+
+  if (!!request.hasVaultId()) {
+    query["VaultId"] = request.getVaultId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateSnapshotExpireTime"},
+    {"version" , "2017-09-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateSnapshotExpireTimeResponse>();
+}
+
+/**
+ * @summary Updates the expiration time of a backup point.
+ *
+ * @param request UpdateSnapshotExpireTimeRequest
+ * @return UpdateSnapshotExpireTimeResponse
+ */
+UpdateSnapshotExpireTimeResponse Client::updateSnapshotExpireTime(const UpdateSnapshotExpireTimeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateSnapshotExpireTimeWithOptions(request, runtime);
 }
 
 /**

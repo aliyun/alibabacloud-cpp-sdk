@@ -1449,7 +1449,7 @@ namespace Hbr20170908
       Models::GetBasicStatisticsResponse getBasicStatistics(const Models::GetBasicStatisticsRequest &request);
 
       /**
-       * @summary Retrieves the download URL of the error file for a backup point, which records backup failure information.
+       * @summary Retrieves the download link for a backup point error file that records backup failure information.
        *
        * @param request GetSnapshotErrorFileDownloadLinkRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1458,7 +1458,7 @@ namespace Hbr20170908
       Models::GetSnapshotErrorFileDownloadLinkResponse getSnapshotErrorFileDownloadLinkWithOptions(const Models::GetSnapshotErrorFileDownloadLinkRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the download URL of the error file for a backup point, which records backup failure information.
+       * @summary Retrieves the download link for a backup point error file that records backup failure information.
        *
        * @param request GetSnapshotErrorFileDownloadLinkRequest
        * @return GetSnapshotErrorFileDownloadLinkResponse
@@ -1896,6 +1896,23 @@ namespace Hbr20170908
        * @return UpdatePolicyV2Response
        */
       Models::UpdatePolicyV2Response updatePolicyV2(const Models::UpdatePolicyV2Request &request);
+
+      /**
+       * @summary Updates the expiration time of a backup point.
+       *
+       * @param request UpdateSnapshotExpireTimeRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateSnapshotExpireTimeResponse
+       */
+      Models::UpdateSnapshotExpireTimeResponse updateSnapshotExpireTimeWithOptions(const Models::UpdateSnapshotExpireTimeRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates the expiration time of a backup point.
+       *
+       * @param request UpdateSnapshotExpireTimeRequest
+       * @return UpdateSnapshotExpireTimeResponse
+       */
+      Models::UpdateSnapshotExpireTimeResponse updateSnapshotExpireTime(const Models::UpdateSnapshotExpireTimeRequest &request);
 
       /**
        * @summary Updates the configurations of a backup vault.

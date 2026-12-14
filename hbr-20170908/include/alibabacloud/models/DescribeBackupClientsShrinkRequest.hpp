@@ -90,15 +90,15 @@ namespace Models
     protected:
       // The tag key of the vault. Valid values of N: 1 to 20.
       // 
-      // - The tag key cannot start with `aliyun` or `acs:`. 
-      // - The tag key cannot contain `http://` or `https://`.
-      // - The tag key cannot be an empty string.
+      // - The key cannot start with `aliyun` or `acs:`. 
+      // - The key cannot contain `http://` or `https://`.
+      // - The key cannot be an empty string.
       shared_ptr<string> key_ {};
       // The tag value of the vault. Valid values of N: 1 to 20.
       // 
-      // - The tag value cannot start with `aliyun` or `acs:`. 
-      // - The tag value cannot contain `http://` or `https://`.
-      // - The tag value cannot be an empty string.
+      // - The value cannot start with `aliyun` or `acs:`. 
+      // - The value cannot contain `http://` or `https://`.
+      // - The value cannot be an empty string.
       shared_ptr<string> value_ {};
     };
 
@@ -238,7 +238,7 @@ namespace Models
     // The type of the backup client. Valid values:
     // - **ECS_CLIENT**: ECS file backup client.
     // - **CONTAINER_CLIENT**: container backup client.
-    // - **LOCAL_CLIENT**: local NAS backup, CPFS backup, archiving, or data synchronization client.
+    // - **LOCAL_CLIENT**: local NAS backup, CPFS backup, archive, or data synchronization client.
     // 
     // This parameter is required.
     shared_ptr<string> clientType_ {};
@@ -254,11 +254,11 @@ namespace Models
     shared_ptr<int64_t> crossAccountUserId_ {};
     // The query filters.
     shared_ptr<vector<DescribeBackupClientsShrinkRequest::Filters>> filters_ {};
-    // The ECS instance IDs.
+    // The list of ECS instance IDs.
     shared_ptr<string> instanceIdsShrink_ {};
-    // The page number. Pages start from 1. Default value: 1.
+    // The number of the page to return. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Valid values: 1 to 99. Default value: 10.
+    // The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
     // The tag information.
     shared_ptr<vector<DescribeBackupClientsShrinkRequest::Tag>> tag_ {};

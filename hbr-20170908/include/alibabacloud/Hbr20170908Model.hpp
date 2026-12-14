@@ -308,6 +308,9 @@
 #include <alibabacloud/models/UpdatePolicyV2ShrinkRequest.hpp>
 #include <alibabacloud/models/UpdatePolicyV2ResponseBody.hpp>
 #include <alibabacloud/models/UpdatePolicyV2Response.hpp>
+#include <alibabacloud/models/UpdateSnapshotExpireTimeRequest.hpp>
+#include <alibabacloud/models/UpdateSnapshotExpireTimeResponseBody.hpp>
+#include <alibabacloud/models/UpdateSnapshotExpireTimeResponse.hpp>
 #include <alibabacloud/models/UpdateVaultRequest.hpp>
 #include <alibabacloud/models/UpdateVaultResponseBody.hpp>
 #include <alibabacloud/models/UpdateVaultResponse.hpp>
