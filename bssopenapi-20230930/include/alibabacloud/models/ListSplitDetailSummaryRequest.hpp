@@ -88,7 +88,7 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> tagKey_ {};
-      // The list of tag values to match. If this parameter is omitted or an empty array is passed, resources are filtered by the TagKey, matching all resources that have this tag key.
+      // The list of tag values to match. If omitted or an empty array is passed, resources with the specified TagKey are filtered.
       shared_ptr<vector<string>> tagValues_ {};
     };
 
@@ -139,9 +139,9 @@ namespace Models
 
 
     protected:
-      // Required for daily aggregation. Specify the end date in the YYYY-MM-DD format. The end date can be the same as the start date, but it must fall within the same billing month and cannot be earlier than the start date. For monthly aggregation, this parameter is optional. If specified, it must be the same as StartTime.
+      // Required for daily aggregation. Specify the end date in the YYYY-MM-DD format. The end date can be the same as the start date, must be within the same billing month, and cannot be earlier than the start date. For monthly aggregation, this parameter is optional. If specified, it must be the same as StartTime.
       shared_ptr<string> endTime_ {};
-      // The aggregation granularity. DAILY aggregates data by billing date. MONTHLY aggregates data by billing month.
+      // The aggregation granularity. DAILY aggregates data by billing date, and MONTHLY aggregates data by billing month.
       shared_ptr<string> granularity_ {};
       // Required. For daily aggregation, specify the start date in the YYYY-MM-DD format. For monthly aggregation, specify the billing month in the YYYY-MM format.
       shared_ptr<string> startTime_ {};
@@ -187,7 +187,7 @@ namespace Models
 
 
     protected:
-      // The list of account IDs to access. If this parameter is empty, all accounts under the current entity ID are selected.
+      // The list of accounts to access. If empty, all accounts under the current entity ID are selected.
       shared_ptr<vector<int64_t>> accountIds_ {};
       // The ID of the enterprise entity.
       shared_ptr<string> ecId_ {};
@@ -233,11 +233,11 @@ namespace Models
 
 
     protected:
-      // The cost category name used for filtering.
+      // The name of the cost category used for filtering.
       // 
       // This parameter is required.
       shared_ptr<string> costCategoriesKey_ {};
-      // The list of cost category values to match. If this parameter is omitted or an empty array is passed, records are filtered by the CostCategoriesKey, matching all records that have this cost category.
+      // The list of cost category values to match. If omitted or an empty array is passed, records with the specified CostCategoriesKey are filtered.
       shared_ptr<vector<string>> costCategoriesValues_ {};
     };
 
@@ -290,11 +290,11 @@ namespace Models
 
 
     protected:
-      // The name of the field used for filtering. For example, ProductCode represents the product code, and FinanceUnitId represents the financial unit ID.
+      // The name of the field used for filtering. For example, ProductCode indicates the product code, and FinanceUnitId indicates the financial unit ID.
       shared_ptr<string> filterField_ {};
-      // The matching operation. IN matches the given values. NOT excludes the given values. PREFIX matches by literal prefix. If omitted, IN is used. For the operations supported by each field, refer to the description below.
+      // The matching operation. IN matches the given values, NOT excludes the given values, and PREFIX matches by literal prefix. If omitted, IN is used. For the operations supported by each field, see the description below.
       shared_ptr<string> operation_ {};
-      // The list of string values to match with the FilterField. For example, to query Elastic Compute Service (ECS) by ProductCode, pass `["ecs"]`.
+      // The list of string values to match with FilterField. For example, pass `["ecs"]` when querying Elastic Compute Service (ECS) by ProductCode.
       shared_ptr<vector<string>> values_ {};
     };
 
@@ -368,15 +368,15 @@ namespace Models
 
 
   protected:
-    // The list of common filter conditions. Each item specifies the filter field, matching operation, and values through FilterField, Operation, and Values. For supported combinations, refer to the supplementary description of request parameters below.
+    // The list of common filter conditions. Each item specifies the filter field, matching operation, and values through FilterField, Operation, and Values. For supported combinations, see the supplementary description of request parameters below.
     shared_ptr<vector<ListSplitDetailSummaryRequest::CommonFilters>> commonFilters_ {};
     // Filters results by cost category. Each condition specifies a cost category name and the category values to match.
     shared_ptr<vector<ListSplitDetailSummaryRequest::CostCategoriesFilters>> costCategoriesFilters_ {};
-    // The list of enterprises and accounts. If this parameter is empty, the current account is queried.
+    // The list of enterprises and accounts. If empty, the current account is queried.
     shared_ptr<vector<ListSplitDetailSummaryRequest::EcIdAccountIds>> ecIdAccountIds_ {};
     // The maximum number of split bill summary records returned per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The ID of the primary sales site. If this parameter is empty, the ID of the sales site to which the current user belongs is used by default.
+    // The ID of the primary marketplace. If empty, the ID of the marketplace to which the current user belongs is used by default.
     shared_ptr<string> nbid_ {};
     // The pagination cursor. Omit this parameter for the first query. To query the next page, pass the NextToken returned from the previous page as is, and keep the billing cycle and filter conditions consistent.
     shared_ptr<string> nextToken_ {};

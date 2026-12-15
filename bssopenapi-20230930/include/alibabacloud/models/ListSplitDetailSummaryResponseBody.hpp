@@ -488,65 +488,65 @@ namespace Models
 
 
     protected:
-      // The amount after discount. The amount after deducting the subscription-covered portion and the bill discount, which still includes the portion that can be offset by coupons.
-      // AmountAfterDiscount = GrossAmount - SubscriptionDeductGrossAmount - DiscountAmount.
+      // The amount after discount. The amount after deducting the subscription-covered portion and bill discounts, which still includes the portion that can be offset by coupons.
+      // Amount after discount (AmountAfterDiscount) = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount).
       shared_ptr<string> amountAfterDiscount_ {};
-      // The amount after subscription deduction. The remaining pay-as-you-go cost after deducting the gross amount of the subscription-covered portion from the total gross amount.
-      // AmountAfterSubscriptionDeduction = GrossAmount - SubscriptionDeductGrossAmount.
-      // In the example, the 5 CNY pay-as-you-go cost is fully covered by the savings plan, leaving 0 CNY.
+      // The amount after subscription deduction. The remaining pay-as-you-go costs after deducting the gross amount of the subscription-covered portion from the total gross amount.
+      // Amount after subscription deduction (AmountAfterSubscriptionDeduction) = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount).
+      // In the example, the 5 CNY pay-as-you-go costs are fully covered by the savings plan, leaving 0 CNY.
       shared_ptr<string> amountAfterSubscriptionDeduction_ {};
       // The billing date. The date when the customer incurred consumption by using cloud products. For daily summaries, this value is returned in the yyyy-MM-dd format. For example, August 6, 2025 is returned as 2025-08-06.
       shared_ptr<string> billingDate_ {};
-      // The billing item code. Identifies the specific item within the commodity that incurred the cost. In the new version of the bill, the billing item code for the instance type of the ECS commodity is instance_type.
+      // The billing item code. Identifies the specific item within a commodity that incurred the cost. In the new version of bills, the billing item code for the instance type of the ecs commodity is instance_type.
       shared_ptr<string> billingItemCode_ {};
       // The billing item name. Indicates the specific charge item to which this cloud resource cost belongs, such as the instance type of ECS.
       shared_ptr<string> billingItemName_ {};
       // The billing month. The month to which the bill belongs as listed in the contract. The API returns this value in the yyyy-MM format. For example, August 2025 is returned as 2025-08.
       shared_ptr<string> billingMonth_ {};
-      // The duration. The duration that is billed when purchasing or using the cloud product. If the duration is offset by benefits such as reserved instances, the billed duration is equal to the duration before the offset minus the offset duration.
+      // The charge duration. The duration used for billing when purchasing or using a cloud product. If benefits such as reserved instances are used to offset the duration, the billed duration is equal to the original duration minus the offset duration.
       shared_ptr<string> chargeDuration_ {};
-      // The duration unit. Used to explain the value of ChargeDuration. For example, 1 hour corresponds to the value 1 and the unit Hour.
+      // The charge duration unit. Used to interpret the value of ChargeDuration. For example, 1 hour corresponds to the value 1 and the unit Hour.
       shared_ptr<string> chargeDurationUnit_ {};
-      // The commodity code. Identifies a specific commodity sold under the cloud product. For example, the ECS product also includes the snapshot commodity with the code snapshot.
+      // The commodity code. Identifies a specific commodity sold under a cloud product. For example, the Elastic Compute Service product also includes the snapshot commodity with the code snapshot.
       shared_ptr<string> commodityCode_ {};
-      // The commodity name. The name of the commodity sold corresponding to CommodityCode. For example, when the commodity code is snapshot, the commodity name is snapshot.
+      // The commodity name. The name of the commodity sold, corresponding to CommodityCode. For example, when the commodity code is snapshot, the commodity name is snapshot.
       shared_ptr<string> commodityName_ {};
-      // The transaction type. A subscription order can correspond to a new purchase, renewal, downgrade, upgrade, unsubscription, or exchange. Pay-as-you-go corresponds to postpaid. An increase or decrease in a historical bill corresponds to an adjustment. An installment business can correspond to a fixed-fee installment.
+      // The transaction type. Subscription orders can correspond to new purchases, renewals, downgrades, upgrades, unsubscriptions, or exchanges. Pay-as-you-go corresponds to postpayment. Increases or decreases to historical bills correspond to adjustments. Installment services can correspond to fixed-fee installments.
       shared_ptr<string> consumeType_ {};
-      // The cost category. Records the name and value of the cost category that this cost matches, returned as a string. The example indicates that this cost is classified under the Retail value in the Business Line category.
+      // The cost category. Records the name and value of the cost category that this cost hits, returned as a string. The example indicates that this cost is classified under the "Business line" category as "Retail".
       shared_ptr<string> costCategories_ {};
-      // The cost center. A cost classification unit maintained by the customer, which can be used to allocate split bill costs by department or project.
+      // The financial unit. A cost classification unit maintained by the customer that can be used to aggregate split bill costs by department or project.
       shared_ptr<string> costCenter_ {};
       // The coupon deduction amount. The amount offset by coupons for this bill. This amount cannot be used for invoicing.
       shared_ptr<string> couponDeductionAmount_ {};
-      // The currency. Indicates the currency used for the list price. CNY indicates Chinese Yuan.
+      // The currency. The currency used for the list price. CNY indicates Chinese Yuan.
       shared_ptr<string> currency_ {};
-      // The discount amount. The total amount of discounts enjoyed by this bill, including official website discounts and contract discounts. The coupon deduction amount is separately listed in CouponDeductionAmount.
+      // The discount amount. The total amount of discounts enjoyed by this bill, including website discounts and contract discounts. The coupon deduction amount is separately listed in CouponDeductionAmount.
       shared_ptr<string> discountAmount_ {};
-      // The gross amount. The total cost calculated based on the list price of the resource configuration selected by the customer. In the savings plan example in the documentation, 5 instances run for 1 hour each, and the list price per instance per hour is 1 CNY, resulting in a total gross amount of 5 CNY.
+      // The gross amount. The total cost calculated based on the list price of the resource configuration selected by the customer. In the savings plan example in the documentation, 5 instances run for 1 hour each, and the list price is 1 CNY per instance per hour, resulting in a total gross amount of 5 CNY.
       shared_ptr<string> grossAmount_ {};
-      // The instance ID at the billing granularity. The cloud product aggregates costs based on this object. The billing granularity varies for different products. If the billing object is inconsistent with the resource granularity managed by the enterprise, costs can be further aggregated by attached resource.
+      // The instance ID (billing granularity). The cloud product aggregates costs based on this object. The billing granularity varies across products. If the billing object is inconsistent with the resource granularity managed by the enterprise, costs can be further aggregated by attached resource.
       shared_ptr<string> instanceId_ {};
-      // The instance specification. Indicates the cloud resource specification corresponding to this billing item. For example, ecs.g6.xlarge is an ECS instance type.
+      // The instance specification. Indicates the cloud resource specification corresponding to this billing item. For example, ecs.g6.xlarge is an instance type of ECS.
       shared_ptr<string> instanceSpec_ {};
       // The public IP address. The public IP address of the cloud resource corresponding to the bill.
       shared_ptr<string> internetIp_ {};
-      // The private IP address. The IP address of the cloud resource corresponding to the bill in the private network.
+      // The private IP address. The private IP address of the cloud resource corresponding to the bill.
       shared_ptr<string> intranetIp_ {};
-      // The ID of the split bill summary record. Used to identify a record in the current daily or monthly summary result.
+      // The split bill summary record ID. Used to identify a record in the current daily or monthly summary results.
       shared_ptr<string> lineItemId_ {};
-      // The line item type. Indicates the cause of the cost. Subscription prepaid costs are incurred when paying for subscription, resource plan, or savings plan orders. Subscription postpaid costs correspond to the postpaid portion of a subscription. Subscription unsubscription costs correspond to unsubscription refunds. Pay-as-you-go costs for cloud resources are generated based on the actual usage within the billing cycle. Other types include adjustment costs, rounding costs, minimum commitment and cap costs, and commission costs.
+      // The line item type. Indicates the cause of the cost. Subscription prepaid costs are incurred when paying for subscription, resource plan, or savings plan orders. Subscription postpaid costs correspond to the postpaid portion of a subscription. Subscription unsubscription costs correspond to refunds for unsubscriptions. Pay-as-you-go costs for cloud resources are incurred based on the actual usage within a billing cycle. Other types include adjustment costs, rounding costs, guaranteed minimum and capped maximum costs, and commission costs.
       shared_ptr<string> lineItemType_ {};
-      // The list price. The list unit price applicable to the commodity billing item. For example, when ECS is priced by instance and by hour, this parameter specifies the list unit price per instance per hour.
+      // The list price. The list unit price applicable to the commodity billing item. For example, when ECS is priced by instance and by hour, this field indicates the list unit price per instance per hour.
       shared_ptr<string> listPrice_ {};
       // The price unit. The pricing unit of the list price, corresponding to the usage and duration units of the billing item.
       shared_ptr<string> listPriceUnit_ {};
-      // <props="china">The payable amount (tax-inclusive): the actual amount payable by the user after enjoying subscription deduction, discounts, and coupon deduction.
-      // Payable amount = GrossAmount - SubscriptionDeductGrossAmount - DiscountAmount - CouponDeductionAmount.
-      // <props="intl">The payable amount: the actual amount payable by the user after enjoying subscription deduction, discounts, and coupon deduction. Taxes are listed separately as an independent line item type, so the payable amount in a single bill line is tax-exclusive.
-      // Payable amount = GrossAmount - SubscriptionDeductGrossAmount - DiscountAmount - CouponDeductionAmount.
+      // <props="china">The payable amount (tax-inclusive): The actual amount payable by the user after enjoying subscription deductions, discounts, and coupon deductions.
+      // Payable amount = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount) - Coupon deduction amount (CouponDeductionAmount).
+      // <props="intl">The payable amount: The actual amount payable by the user after enjoying subscription deductions, discounts, and coupon deductions. Taxes are listed separately as an independent line item type, so the payable amount in a single bill line is tax-exclusive.
+      // Payable amount = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount) - Coupon deduction amount (CouponDeductionAmount).
       shared_ptr<string> payableAmount_ {};
-      // The product code. Identifies the Alibaba Cloud product that incurred the cost. You can also verify the cost by specific commodity and billing item under the product.
+      // The product code. Identifies the Alibaba Cloud product that incurred the cost. Under a product, costs can also be verified by specific commodity and billing item.
       shared_ptr<string> productCode_ {};
       // The product name. The name of the cloud product corresponding to ProductCode.
       shared_ptr<string> productName_ {};
@@ -554,37 +554,37 @@ namespace Models
       shared_ptr<string> purchaseConfiguration_ {};
       // The region. The region selected when placing an order for a product deployed across regions, corresponding to RegionCode.
       shared_ptr<string> region_ {};
-      // The region code. The standard code of the logical region to which the cloud resource belongs. For example, cn-beijing indicates China (Beijing) and cn-shanghai indicates China (Shanghai).
+      // The region code. The standard code of the logical region to which the cloud resource belongs. For example, cn-beijing indicates China (Beijing), and cn-shanghai indicates China (Shanghai).
       shared_ptr<string> regionCode_ {};
       // The resource group. The group specified by the customer for the cloud resource in the Resource Management console.
       shared_ptr<string> resourceGroup_ {};
-      // The resource ID. The identifier used to uniquely identify the resource in the cloud product, allowing the customer to verify the cost by actual cloud resource.
+      // The resource ID. The identifier used to uniquely identify the resource in the cloud product, allowing customers to verify costs by actual cloud resource.
       shared_ptr<string> resourceId_ {};
       // The resource name. The name set by the customer for the cloud resource, which can be used to identify the resource in the bill.
       shared_ptr<string> resourceName_ {};
       // The resource ownership account. The name of the account that actually uses the cloud resource instance, corresponding to ResourceOwnerAccountId.
       shared_ptr<string> resourceOwnerAccount_ {};
-      // The ID of the resource ownership account. Identifies the account that actually uses the cloud resource instance, which can be different from the ID of the account that purchased the instance.
+      // The ID of the resource ownership account. The identity of the account that actually uses the cloud resource instance, which can be different from the ID of the account that purchased the instance.
       shared_ptr<string> resourceOwnerAccountId_ {};
-      // The resource purchase account. The name of the Alibaba Cloud account that purchased the cloud resource instance, corresponding to ResourcePurchaseAccountId.
+      // The account that purchased the resource. The name of the Alibaba Cloud account that purchased the cloud resource instance, corresponding to ResourcePurchaseAccountId.
       shared_ptr<string> resourcePurchaseAccount_ {};
-      // The ID of the resource purchase account. Identifies the Alibaba Cloud account that purchased the cloud resource instance.
+      // The ID of the account that purchased the resource. Identifies the Alibaba Cloud account that purchased the cloud resource instance.
       shared_ptr<string> resourcePurchaseAccountId_ {};
       // The resource tag. The key-value pair added by the customer to the cloud resource. In the example, the tag key is department and the tag value is R&D.
       shared_ptr<string> resourceTag_ {};
       // The service entity. The company that provides the product or service listed in the bill. The service entity may vary for different products.
       shared_ptr<string> serviceEntity_ {};
-      // The ID of the attached resource. The identity of the specific object to which the cost is split. When billed by OSS bucket, this parameter returns the identity of the corresponding bucket. When billed by elastic IP address (EIP) under an Internet Shared Bandwidth, this parameter returns the identity of the corresponding EIP.
+      // The ID of the attached resource. The identity of the specific object to which the cost is split. When bills are split by OSS bucket, this field returns the identity of the corresponding bucket. When bills are split by elastic IP address (EIP) under an Internet Shared Bandwidth, this field returns the identity of the corresponding EIP.
       shared_ptr<string> splitItemId_ {};
-      // The name of the attached resource. The name of the specific object to which this cost is split. For example, when Object Storage Service (OSS) is billed by bucket, this parameter returns the name of the corresponding bucket.
+      // The name of the attached resource. The name of the specific object to which this cost is split. For example, when Object Storage Service (OSS) splits bills by bucket, this field returns the name of the corresponding bucket.
       shared_ptr<string> splitItemName_ {};
-      // The subscription deduction amount. The committed spend actually consumed by the savings plan to cover the pay-as-you-go costs. In the example, the 5 CNY list price is offset at a 40% discount, consuming 2 CNY of the committed spend.
+      // The subscription deducted amount. The committed spend actually consumed by the savings plan to cover pay-as-you-go costs. In the example, the 5 CNY list price is offset at a 40% rate, consuming 2 CNY of the committed spend.
       shared_ptr<string> subscriptionDeductAmount_ {};
-      // The subscription deducted gross amount. The pay-as-you-go resource costs covered by the savings plan are valued at the list price. In the documentation example, 5 instances run for 1 hour each, and the list price per instance per hour is 1 CNY, resulting in a total deducted gross amount of 5 CNY.
+      // The subscription deducted gross amount. The pay-as-you-go resource costs covered by the savings plan are valued at the list price. In the documentation example, 5 instances run for 1 hour each, and the list price is 1 CNY per instance per hour, resulting in a total deducted gross amount of 5 CNY.
       shared_ptr<string> subscriptionDeductGrossAmount_ {};
-      // The usage. The actual quantity that enters the billing formula after purchasing or using the cloud product. When the usage is offset by a resource plan or free quota, the billed usage is equal to the usage before the offset minus the offset usage.
+      // The usage. The actual quantity entered into the billing formula after purchasing or using a cloud product. When resource plans or free quotas are used to offset the usage, the billed usage is equal to the original usage minus the offset usage.
       shared_ptr<string> usage_ {};
-      // The usage unit. Used to explain the value of Usage. The specific unit varies depending on the billing item.
+      // The usage unit. Used to interpret the value of Usage. The specific unit varies depending on the billing item.
       shared_ptr<string> usageUnit_ {};
       // The zone. The specific zone within the region where the cloud resource is deployed.
       shared_ptr<string> zone_ {};
@@ -623,11 +623,11 @@ namespace Models
 
 
   protected:
-    // The split bill summary records for the current page. Each record corresponds to a split bill summary result at the selected daily or monthly granularity.
+    // The split bill summary records on the current page. Each record corresponds to a split bill summary result at the selected daily or monthly granularity.
     shared_ptr<vector<ListSplitDetailSummaryResponseBody::Data>> data_ {};
     // The maximum number of records returned per page for this query.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination cursor for the next page. An empty value indicates that the last page is reached.
+    // The pagination cursor for the next page. An empty value indicates that the last page has been reached.
     shared_ptr<string> nextToken_ {};
     // The unique identifier for this API request. You can provide this value when troubleshooting issues.
     shared_ptr<string> requestId_ {};

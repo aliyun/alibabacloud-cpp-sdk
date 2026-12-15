@@ -103,15 +103,15 @@ namespace Models
 
 
   protected:
-    // The list of common filter conditions. Each item specifies the filter field, matching operation, and values through FilterField, Operation, and Values. For supported combinations, refer to the supplementary description of request parameters below.
+    // The list of common filter conditions. Each item specifies the filter field, matching operation, and values through FilterField, Operation, and Values. For supported combinations, see the supplementary description of request parameters below.
     shared_ptr<string> commonFiltersShrink_ {};
     // Filters results by cost category. Each condition specifies a cost category name and the category values to match.
     shared_ptr<string> costCategoriesFiltersShrink_ {};
-    // The list of enterprises and accounts. If this parameter is empty, the current account is queried.
+    // The list of enterprises and accounts. If empty, the current account is queried.
     shared_ptr<string> ecIdAccountIdsShrink_ {};
     // The maximum number of split bill summary records returned per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The ID of the primary sales site. If this parameter is empty, the ID of the sales site to which the current user belongs is used by default.
+    // The ID of the primary marketplace. If empty, the ID of the marketplace to which the current user belongs is used by default.
     shared_ptr<string> nbid_ {};
     // The pagination cursor. Omit this parameter for the first query. To query the next page, pass the NextToken returned from the previous page as is, and keep the billing cycle and filter conditions consistent.
     shared_ptr<string> nextToken_ {};

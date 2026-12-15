@@ -94,19 +94,19 @@ namespace Models
 
 
   protected:
-    // The list of bill filter conditions. Each item specifies a field, a matching method, and candidate values. Multiple fields can be combined for filtering.
+    // The list of billing filter conditions. Each item specifies a field, a matching method, and candidate values. Multiple fields can be combined for filtering.
     shared_ptr<string> commonFiltersShrink_ {};
-    // The summary dimension. BILLING_ITEM summarizes by billing item, which is the default value. RESOURCE summarizes by resource. PRODUCT summarizes by product. ACCOUNT summarizes by account.
+    // The aggregation dimension. BILLING_ITEM aggregates by billing item, which is the default value. RESOURCE aggregates by resource. PRODUCT aggregates by product. ACCOUNT aggregates by account.
     shared_ptr<string> dimensionType_ {};
     // The enterprises and their accounts to query. If omitted or an empty list is passed, the current account is queried.
     shared_ptr<string> ecIdAccountIdsShrink_ {};
-    // The maximum number of summary records returned per page. Pass in a positive integer.
+    // The maximum number of summary records to return per page. Specify a positive integer.
     shared_ptr<int32_t> maxResults_ {};
-    // The level-1 marketplace ID. If omitted, the marketplace to which the current user belongs is used.
+    // The ID of the primary sales site. If omitted, the sales site to which the current user belongs is used.
     shared_ptr<string> nbid_ {};
-    // The pagination token. Omit this parameter for the first query. For subsequent queries, pass in the NextToken returned in the previous response.
+    // The pagination token. Omit this parameter for the first query. For subsequent queries, pass the NextToken returned in the previous response.
     shared_ptr<string> nextToken_ {};
-    // The billing period and time granularity for the query. Query a date range within the same billing month by day, or query a single billing month by month.
+    // The billing period and time granularity for the query. Specify a date range within the same billing month for daily queries, or a single billing month for monthly queries.
     // 
     // This parameter is required.
     shared_ptr<string> periodShrink_ {};
