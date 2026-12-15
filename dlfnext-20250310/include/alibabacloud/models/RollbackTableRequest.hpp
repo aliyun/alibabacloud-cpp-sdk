@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // The details of the instance.
+    // The rollback instance information.
     shared_ptr<FullInstant> instant_ {};
   };
 

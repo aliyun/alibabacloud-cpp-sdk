@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // Specifies whether the access is from a VPC.
+    // Specifies whether the access is over the internal network.
     shared_ptr<bool> isInternal_ {};
   };
 

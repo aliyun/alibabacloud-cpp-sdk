@@ -293,11 +293,11 @@ namespace Models
     shared_ptr<string> lastRequester_ {};
     // The storage size of the latest snapshot, in bytes.
     shared_ptr<int64_t> latestSnapshotDataSizeInBytes_ {};
-    // The storage size of archive data files.
+    // The storage size of archived data files.
     shared_ptr<int64_t> objTypeArchiveSize_ {};
     // The storage size of cold archive data files.
     shared_ptr<int64_t> objTypeColdArchiveSize_ {};
-    // The storage size of infrequent access data files.
+    // The storage size of infrequently accessed data files.
     shared_ptr<int64_t> objTypeIaSize_ {};
     // The storage size of standard data files.
     shared_ptr<int64_t> objTypeStandardSize_ {};
@@ -307,7 +307,7 @@ namespace Models
     shared_ptr<string> path_ {};
     // The storage action parameters.
     shared_ptr<map<string, string>> storageActionParams_ {};
-    // The storage class transition time.
+    // The storage class conversion time.
     shared_ptr<int64_t> storageActionTimestamp_ {};
     // The storage class.
     shared_ptr<string> storageClass_ {};
@@ -323,13 +323,13 @@ namespace Models
     shared_ptr<int64_t> totalFileAccessNum7d_ {};
     // The total number of table files.
     shared_ptr<int64_t> totalFileCount_ {};
-    // The table storage capacity, in bytes.
+    // The storage capacity of the table, in bytes.
     shared_ptr<int64_t> totalFileSizeInBytes_ {};
     // The number of metadata files.
     shared_ptr<int64_t> totalMetaFileCount_ {};
     // The storage size of metadata files.
     shared_ptr<int64_t> totalMetaSizeInBytes_ {};
-    // The number of standard or infrequent access partitions that have not been accessed in the last 180 days.
+    // The number of standard or infrequently accessed partitions that have not been accessed in the last 180 days.
     shared_ptr<int64_t> unaccessedStdIaPartitionCount180d_ {};
     // The number of standard storage partitions that have not been accessed in the last 30 days.
     shared_ptr<int64_t> unaccessedStdPartitionCount30d_ {};

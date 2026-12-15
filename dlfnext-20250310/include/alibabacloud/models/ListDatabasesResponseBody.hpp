@@ -51,9 +51,9 @@ namespace Models
 
 
   protected:
-    // The databases.
+    // The list of databases.
     shared_ptr<vector<string>> databases_ {};
-    // The token for the next page of results. A null value indicates that this is the last page.
+    // The pagination token used to retrieve the next page of results. A null value indicates that the current page is the last page of results.
     shared_ptr<string> nextPageToken_ {};
   };
 

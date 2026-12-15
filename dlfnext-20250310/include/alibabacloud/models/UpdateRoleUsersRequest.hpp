@@ -51,9 +51,9 @@ namespace Models
 
 
   protected:
-    // The resource descriptor of the DLF role.
+    // The resource descriptor of a role.
     shared_ptr<string> rolePrincipal_ {};
-    // The resource descriptors of the users.
+    // The list of resource descriptors for users.
     shared_ptr<vector<string>> userPrincipals_ {};
   };
 

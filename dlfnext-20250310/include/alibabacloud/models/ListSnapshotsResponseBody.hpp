@@ -52,9 +52,9 @@ namespace Models
 
 
   protected:
-    // The token used to retrieve the next page of results. If this parameter is not returned, all results have been returned.
+    // The page token used to retrieve the next page of results. A null value indicates that the current query has reached the last page of results.
     shared_ptr<string> nextPageToken_ {};
-    // A list of snapshots.
+    // The list of snapshots.
     shared_ptr<vector<Snapshot>> snapshots_ {};
   };
 

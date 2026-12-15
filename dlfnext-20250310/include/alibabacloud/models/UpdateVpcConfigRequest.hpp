@@ -75,7 +75,7 @@ namespace Models
     protected:
       // The list of configuration items.
       shared_ptr<map<string, string>> extendedOptions_ {};
-      // VPC ID。
+      // The VPC ID.
       shared_ptr<string> vpcId_ {};
     };
 
@@ -100,7 +100,7 @@ namespace Models
 
 
   protected:
-    // The list of VPC IDs to delete.
+    // The list of VPC IDs to remove.
     shared_ptr<vector<string>> removals_ {};
     // The list of VPCs to update.
     shared_ptr<vector<UpdateVpcConfigRequest::Updates>> updates_ {};

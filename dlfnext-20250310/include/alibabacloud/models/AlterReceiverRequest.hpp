@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The comment.
     shared_ptr<string> comment_ {};
-    // The name of the sink.
+    // The name of the receiver.
     shared_ptr<string> receiverName_ {};
   };
 

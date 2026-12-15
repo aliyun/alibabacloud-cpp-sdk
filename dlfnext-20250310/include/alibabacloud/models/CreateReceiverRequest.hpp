@@ -59,9 +59,9 @@ namespace Models
   protected:
     // The comment.
     shared_ptr<string> comment_ {};
-    // The name of the receiver.
+    // The name of the recipient.
     shared_ptr<string> receiverName_ {};
-    // The ID of the receiver\\"s account.
+    // The account ID of the recipient.
     shared_ptr<int64_t> receiverTenantId_ {};
   };
 

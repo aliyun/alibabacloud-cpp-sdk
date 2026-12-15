@@ -42,7 +42,7 @@ namespace Models
 
 
   protected:
-    // The list of permissions to be revoked.
+    // The list of authorizations to revoke.
     shared_ptr<vector<Permission>> permissions_ {};
   };
 

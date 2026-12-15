@@ -2,12 +2,14 @@
 #include <alibabacloud/DlfNext20250310.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 #include <darabonba/encode/Encoder.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
 using namespace AlibabaCloud::OpenApi::Utils::Models;
@@ -18,6 +20,9 @@ namespace DlfNext20250310
 {
 
 AlibabaCloud::DlfNext20250310::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "DlfNext";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("dlfnext", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -37,7 +42,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Updates a catalog.
+ * @summary Updates the data catalog.
  *
  * @param request AlterCatalogRequest
  * @param headers map
@@ -74,7 +79,7 @@ AlterCatalogResponse Client::alterCatalogWithOptions(const string &catalog, cons
 }
 
 /**
- * @summary Updates a catalog.
+ * @summary Updates the data catalog.
  *
  * @param request AlterCatalogRequest
  * @return AlterCatalogResponse
@@ -135,7 +140,7 @@ AlterDatabaseResponse Client::alterDatabase(const string &catalogId, const strin
 }
 
 /**
- * @summary Updates a sink.
+ * @summary Updates a receiver.
  *
  * @param request AlterReceiverRequest
  * @param headers map
@@ -172,7 +177,7 @@ AlterReceiverResponse Client::alterReceiverWithOptions(const string &receiver, c
 }
 
 /**
- * @summary Updates a sink.
+ * @summary Updates a receiver.
  *
  * @param request AlterReceiverRequest
  * @return AlterReceiverResponse
@@ -237,7 +242,7 @@ AlterShareResponse Client::alterShare(const string &share, const AlterShareReque
 }
 
 /**
- * @summary Updates the receivers of a share.
+ * @summary Updates the receivers in a share.
  *
  * @param request AlterShareReceiversRequest
  * @param headers map
@@ -274,7 +279,7 @@ AlterShareReceiversResponse Client::alterShareReceiversWithOptions(const string 
 }
 
 /**
- * @summary Updates the receivers of a share.
+ * @summary Updates the receivers in a share.
  *
  * @param request AlterShareReceiversRequest
  * @return AlterShareReceiversResponse
@@ -335,7 +340,7 @@ AlterShareResourcesResponse Client::alterShareResources(const string &share, con
 }
 
 /**
- * @summary Updates a table.
+ * @summary Updates table information in the data lake by name.
  *
  * @param request AlterTableRequest
  * @param headers map
@@ -368,7 +373,7 @@ AlterTableResponse Client::alterTableWithOptions(const string &catalogId, const 
 }
 
 /**
- * @summary Updates a table.
+ * @summary Updates table information in the data lake by name.
  *
  * @param request AlterTableRequest
  * @return AlterTableResponse
@@ -470,7 +475,7 @@ BatchGrantPermissionsResponse Client::batchGrantPermissions(const string &catalo
 }
 
 /**
- * @summary Revokes permissions in batches.
+ * @summary Revokes authorizations in batches.
  *
  * @param request BatchRevokePermissionsRequest
  * @param headers map
@@ -503,7 +508,7 @@ BatchRevokePermissionsResponse Client::batchRevokePermissionsWithOptions(const s
 }
 
 /**
- * @summary Revokes permissions in batches.
+ * @summary Revokes authorizations in batches.
  *
  * @param request BatchRevokePermissionsRequest
  * @return BatchRevokePermissionsResponse
@@ -625,7 +630,7 @@ CreateDatabaseResponse Client::createDatabase(const string &catalogId, const Cre
 }
 
 /**
- * @summary Creates a receiver.
+ * @summary Creates a recipient.
  *
  * @param request CreateReceiverRequest
  * @param headers map
@@ -666,7 +671,7 @@ CreateReceiverResponse Client::createReceiverWithOptions(const CreateReceiverReq
 }
 
 /**
- * @summary Creates a receiver.
+ * @summary Creates a recipient.
  *
  * @param request CreateReceiverRequest
  * @return CreateReceiverResponse
@@ -678,7 +683,7 @@ CreateReceiverResponse Client::createReceiver(const CreateReceiverRequest &reque
 }
 
 /**
- * @summary Creates a DLF role.
+ * @summary Creates a role.
  *
  * @param request CreateRoleRequest
  * @param headers map
@@ -719,7 +724,7 @@ CreateRoleResponse Client::createRoleWithOptions(const CreateRoleRequest &reques
 }
 
 /**
- * @summary Creates a DLF role.
+ * @summary Creates a role.
  *
  * @param request CreateRoleRequest
  * @return CreateRoleResponse
@@ -784,7 +789,7 @@ CreateShareResponse Client::createShare(const CreateShareRequest &request) {
 }
 
 /**
- * @summary Creates a table.
+ * @summary Creates a data table in a data lake.
  *
  * @param request CreateTableRequest
  * @param headers map
@@ -821,7 +826,7 @@ CreateTableResponse Client::createTableWithOptions(const string &catalogId, cons
 }
 
 /**
- * @summary Creates a table.
+ * @summary Creates a data table in a data lake.
  *
  * @param request CreateTableRequest
  * @return CreateTableResponse
@@ -833,7 +838,7 @@ CreateTableResponse Client::createTable(const string &catalogId, const string &d
 }
 
 /**
- * @summary Deletes a DLF role.
+ * @summary Deletes a role.
  *
  * @param request DeleteRoleRequest
  * @param headers map
@@ -866,7 +871,7 @@ DeleteRoleResponse Client::deleteRoleWithOptions(const DeleteRoleRequest &reques
 }
 
 /**
- * @summary Deletes a DLF role.
+ * @summary Deletes a role.
  *
  * @param request DeleteRoleRequest
  * @return DeleteRoleResponse
@@ -878,7 +883,7 @@ DeleteRoleResponse Client::deleteRole(const DeleteRoleRequest &request) {
 }
 
 /**
- * @summary Retrieves the regions where DLF is activated.
+ * @summary Queries the regions where DLF is activated.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -903,7 +908,7 @@ DescribeRegionsResponse Client::describeRegionsWithOptions(const map<string, str
 }
 
 /**
- * @summary Retrieves the regions where DLF is activated.
+ * @summary Queries the regions where DLF is activated.
  *
  * @return DescribeRegionsResponse
  */
@@ -914,7 +919,7 @@ DescribeRegionsResponse Client::describeRegions() {
 }
 
 /**
- * @summary Deletes a DLF catalog. The deletion fails unless the following conditions are met: all tables and databases under the catalog have been deleted, and the databases and tables have been deleted for at least 24 hours.
+ * @summary Deletes a data lake data catalog. The deletion fails unless the following conditions are met: all tables and self-managed databases in the catalog are deleted, and at least 24 hours have passed since the databases and tables were deleted.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -939,7 +944,7 @@ DropCatalogResponse Client::dropCatalogWithOptions(const string &catalog, const 
 }
 
 /**
- * @summary Deletes a DLF catalog. The deletion fails unless the following conditions are met: all tables and databases under the catalog have been deleted, and the databases and tables have been deleted for at least 24 hours.
+ * @summary Deletes a data lake data catalog. The deletion fails unless the following conditions are met: all tables and self-managed databases in the catalog are deleted, and at least 24 hours have passed since the databases and tables were deleted.
  *
  * @return DropCatalogResponse
  */
@@ -950,7 +955,7 @@ DropCatalogResponse Client::dropCatalog(const string &catalog) {
 }
 
 /**
- * @summary Drops a database.
+ * @summary Deletes a database in a data lake.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -975,7 +980,7 @@ DropDatabaseResponse Client::dropDatabaseWithOptions(const string &catalogId, co
 }
 
 /**
- * @summary Drops a database.
+ * @summary Deletes a database in a data lake.
  *
  * @return DropDatabaseResponse
  */
@@ -986,7 +991,7 @@ DropDatabaseResponse Client::dropDatabase(const string &catalogId, const string 
 }
 
 /**
- * @summary Removes a receiver.
+ * @summary Deletes a recipient.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -1011,7 +1016,7 @@ DropReceiverResponse Client::dropReceiverWithOptions(const string &receiver, con
 }
 
 /**
- * @summary Removes a receiver.
+ * @summary Deletes a recipient.
  *
  * @return DropReceiverResponse
  */
@@ -1058,7 +1063,7 @@ DropShareResponse Client::dropShare(const string &share) {
 }
 
 /**
- * @summary Drops a table.
+ * @summary Deletes a table in a data lake.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -1083,7 +1088,7 @@ DropTableResponse Client::dropTableWithOptions(const string &catalogId, const st
 }
 
 /**
- * @summary Drops a table.
+ * @summary Deletes a table in a data lake.
  *
  * @return DropTableResponse
  */
@@ -1094,7 +1099,46 @@ DropTableResponse Client::dropTable(const string &catalogId, const string &datab
 }
 
 /**
- * @summary Retrieves the details of a catalog.
+ * @summary Retrieves the tenant access control settings.
+ *
+ * @param request GetAccessControlSettingsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetAccessControlSettingsResponse
+ */
+GetAccessControlSettingsResponse Client::getAccessControlSettingsWithOptions(const GetAccessControlSettingsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetAccessControlSettings"},
+    {"version" , "2025-03-10"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/dlf/v1/auth/access-control-settings")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetAccessControlSettingsResponse>();
+}
+
+/**
+ * @summary Retrieves the tenant access control settings.
+ *
+ * @param request GetAccessControlSettingsRequest
+ * @return GetAccessControlSettingsResponse
+ */
+GetAccessControlSettingsResponse Client::getAccessControlSettings(const GetAccessControlSettingsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getAccessControlSettingsWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Retrieves the details of the data catalog.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -1119,7 +1163,7 @@ GetCatalogResponse Client::getCatalogWithOptions(const string &catalog, const ma
 }
 
 /**
- * @summary Retrieves the details of a catalog.
+ * @summary Retrieves the details of the data catalog.
  *
  * @return GetCatalogResponse
  */
@@ -1130,7 +1174,7 @@ GetCatalogResponse Client::getCatalog(const string &catalog) {
 }
 
 /**
- * @summary Retrieves the details of a catalog.
+ * @summary Retrieves the details of a data catalog.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -1155,7 +1199,7 @@ GetCatalogByIdResponse Client::getCatalogByIdWithOptions(const string &id, const
 }
 
 /**
- * @summary Retrieves the details of a catalog.
+ * @summary Retrieves the details of a data catalog.
  *
  * @return GetCatalogByIdResponse
  */
@@ -1254,7 +1298,7 @@ GetCatalogSummaryResponse Client::getCatalogSummary(const string &catalogId, con
 }
 
 /**
- * @summary Retrieves the storage overview trends of the data catalog.
+ * @summary Retrieves the storage overview trends of a data catalog.
  *
  * @param request GetCatalogSummaryTrendRequest
  * @param headers map
@@ -1291,7 +1335,7 @@ GetCatalogSummaryTrendResponse Client::getCatalogSummaryTrendWithOptions(const s
 }
 
 /**
- * @summary Retrieves the storage overview trends of the data catalog.
+ * @summary Retrieves the storage overview trends of a data catalog.
  *
  * @param request GetCatalogSummaryTrendRequest
  * @return GetCatalogSummaryTrendResponse
@@ -1303,7 +1347,7 @@ GetCatalogSummaryTrendResponse Client::getCatalogSummaryTrend(const string &cata
 }
 
 /**
- * @summary Obtains a temporary access credential (token) for a catalog.
+ * @summary Obtains temporary access credentials for a data lake catalog.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -1328,7 +1372,7 @@ GetCatalogTokenResponse Client::getCatalogTokenWithOptions(const string &catalog
 }
 
 /**
- * @summary Obtains a temporary access credential (token) for a catalog.
+ * @summary Obtains temporary access credentials for a data lake catalog.
  *
  * @return GetCatalogTokenResponse
  */
@@ -1420,7 +1464,7 @@ GetDatabaseSummaryResponse Client::getDatabaseSummary(const string &catalogId, c
 }
 
 /**
- * @summary Queries an Iceberg database.
+ * @summary Queries the Iceberg database.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -1445,7 +1489,7 @@ GetIcebergNamespaceResponse Client::getIcebergNamespaceWithOptions(const string 
 }
 
 /**
- * @summary Queries an Iceberg database.
+ * @summary Queries the Iceberg database.
  *
  * @return GetIcebergNamespaceResponse
  */
@@ -1648,7 +1692,7 @@ GetRoleResponse Client::getRole(const GetRoleRequest &request) {
 }
 
 /**
- * @summary Retrieves the details of a share.
+ * @summary Retrieves a share.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -1673,7 +1717,7 @@ GetShareResponse Client::getShareWithOptions(const string &share, const map<stri
 }
 
 /**
- * @summary Retrieves the details of a share.
+ * @summary Retrieves a share.
  *
  * @return GetShareResponse
  */
@@ -1684,7 +1728,7 @@ GetShareResponse Client::getShare(const string &share) {
 }
 
 /**
- * @summary Retrieves the details of a table in a data lake.
+ * @summary Retrieves the details of a data table in a data lake.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -1709,7 +1753,7 @@ GetTableResponse Client::getTableWithOptions(const string &catalogId, const stri
 }
 
 /**
- * @summary Retrieves the details of a table in a data lake.
+ * @summary Retrieves the details of a data table in a data lake.
  *
  * @return GetTableResponse
  */
@@ -1720,7 +1764,7 @@ GetTableResponse Client::getTable(const string &catalogId, const string &databas
 }
 
 /**
- * @summary Retrieves the compaction details of a table.
+ * @summary Queries the compaction details of a table.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -1745,7 +1789,7 @@ GetTableCompactionResponse Client::getTableCompactionWithOptions(const string &c
 }
 
 /**
- * @summary Retrieves the compaction details of a table.
+ * @summary Queries the compaction details of a table.
  *
  * @return GetTableCompactionResponse
  */
@@ -1756,7 +1800,7 @@ GetTableCompactionResponse Client::getTableCompaction(const string &catalogId, c
 }
 
 /**
- * @summary Queries a table snapshot.
+ * @summary Retrieves a table snapshot.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -1781,7 +1825,7 @@ GetTableSnapshotResponse Client::getTableSnapshotWithOptions(const string &catal
 }
 
 /**
- * @summary Queries a table snapshot.
+ * @summary Retrieves a table snapshot.
  *
  * @return GetTableSnapshotResponse
  */
@@ -1837,7 +1881,7 @@ GetTableSummaryResponse Client::getTableSummary(const string &catalogId, const s
 }
 
 /**
- * @summary Obtains a temporary access credential for a data lake table.
+ * @summary Obtains temporary access credentials for a data lake table.
  *
  * @param request GetTableTokenRequest
  * @param headers map
@@ -1870,7 +1914,7 @@ GetTableTokenResponse Client::getTableTokenWithOptions(const string &catalogId, 
 }
 
 /**
- * @summary Obtains a temporary access credential for a data lake table.
+ * @summary Obtains temporary access credentials for a data lake table.
  *
  * @param request GetTableTokenRequest
  * @return GetTableTokenResponse
@@ -1927,7 +1971,7 @@ GetUserResponse Client::getUser(const GetUserRequest &request) {
 }
 
 /**
- * @summary Obtain the VPC configuration.
+ * @summary Retrieves the VPC configuration.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -1952,7 +1996,7 @@ GetVpcConfigResponse Client::getVpcConfigWithOptions(const map<string, string> &
 }
 
 /**
- * @summary Obtain the VPC configuration.
+ * @summary Retrieves the VPC configuration.
  *
  * @return GetVpcConfigResponse
  */
@@ -1963,7 +2007,7 @@ GetVpcConfigResponse Client::getVpcConfig() {
 }
 
 /**
- * @summary Grants a role to one or more users.
+ * @summary Grants role permissions to users in batches.
  *
  * @param request GrantRoleToUsersRequest
  * @param headers map
@@ -2000,7 +2044,7 @@ GrantRoleToUsersResponse Client::grantRoleToUsersWithOptions(const GrantRoleToUs
 }
 
 /**
- * @summary Grants a role to one or more users.
+ * @summary Grants role permissions to users in batches.
  *
  * @param request GrantRoleToUsersRequest
  * @return GrantRoleToUsersResponse
@@ -2012,7 +2056,7 @@ GrantRoleToUsersResponse Client::grantRoleToUsers(const GrantRoleToUsersRequest 
 }
 
 /**
- * @summary Queries the list of catalogs.
+ * @summary Lists data catalogs.
  *
  * @param request ListCatalogsRequest
  * @param headers map
@@ -2053,7 +2097,7 @@ ListCatalogsResponse Client::listCatalogsWithOptions(const ListCatalogsRequest &
 }
 
 /**
- * @summary Queries the list of catalogs.
+ * @summary Lists data catalogs.
  *
  * @param request ListCatalogsRequest
  * @return ListCatalogsResponse
@@ -2065,9 +2109,9 @@ ListCatalogsResponse Client::listCatalogs(const ListCatalogsRequest &request) {
 }
 
 /**
- * @summary Queries the list of databases in the data lake by using a paged query with paging.
+ * @summary Performs a paged query to retrieve the list of databases in the data lake by using paging.
  *
- * @description This operation returns the DLF data access role and KMS key policy authorization statements required to configure BYOK SSE KMS. The customer master key is configured at the catalog level by using oss.sse.kms.key-id. When you create a table, you can enable SSE KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.
+ * @description This operation returns the Data Lake Formation (DLF) data access role and Key Management Service (KMS) key policy authorization statements required to configure Bring Your Own Key (BYOK) server-side encryption (SSE) with KMS. The customer master key is configured at the catalog level by using the oss.sse.kms.key-id property. When you create a table, you can enable SSE-KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.
  *
  * @param request ListDatabaseDetailsRequest
  * @param headers map
@@ -2112,9 +2156,9 @@ ListDatabaseDetailsResponse Client::listDatabaseDetailsWithOptions(const string 
 }
 
 /**
- * @summary Queries the list of databases in the data lake by using a paged query with paging.
+ * @summary Performs a paged query to retrieve the list of databases in the data lake by using paging.
  *
- * @description This operation returns the DLF data access role and KMS key policy authorization statements required to configure BYOK SSE KMS. The customer master key is configured at the catalog level by using oss.sse.kms.key-id. When you create a table, you can enable SSE KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.
+ * @description This operation returns the Data Lake Formation (DLF) data access role and Key Management Service (KMS) key policy authorization statements required to configure Bring Your Own Key (BYOK) server-side encryption (SSE) with KMS. The customer master key is configured at the catalog level by using the oss.sse.kms.key-id property. When you create a table, you can enable SSE-KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.
  *
  * @param request ListDatabaseDetailsRequest
  * @return ListDatabaseDetailsResponse
@@ -2126,7 +2170,7 @@ ListDatabaseDetailsResponse Client::listDatabaseDetails(const string &catalogId,
 }
 
 /**
- * @summary Retrieves databases.
+ * @summary Lists databases.
  *
  * @param request ListDatabasesRequest
  * @param headers map
@@ -2167,7 +2211,7 @@ ListDatabasesResponse Client::listDatabasesWithOptions(const string &catalogId, 
 }
 
 /**
- * @summary Retrieves databases.
+ * @summary Lists databases.
  *
  * @param request ListDatabasesRequest
  * @return ListDatabasesResponse
@@ -2232,7 +2276,7 @@ ListFunctionsResponse Client::listFunctions(const string &catalogId, const strin
 }
 
 /**
- * @summary Lists Iceberg namespaces.
+ * @summary Queries the list of Iceberg databases.
  *
  * @param request ListIcebergNamespaceDetailsRequest
  * @param headers map
@@ -2273,7 +2317,7 @@ ListIcebergNamespaceDetailsResponse Client::listIcebergNamespaceDetailsWithOptio
 }
 
 /**
- * @summary Lists Iceberg namespaces.
+ * @summary Queries the list of Iceberg databases.
  *
  * @param request ListIcebergNamespaceDetailsRequest
  * @return ListIcebergNamespaceDetailsResponse
@@ -2334,7 +2378,7 @@ ListIcebergSnapshotsResponse Client::listIcebergSnapshots(const string &catalogI
 }
 
 /**
- * @summary Lists the details of Iceberg tables.
+ * @summary Queries the details of Iceberg tables.
  *
  * @param request ListIcebergTableDetailsRequest
  * @param headers map
@@ -2375,7 +2419,7 @@ ListIcebergTableDetailsResponse Client::listIcebergTableDetailsWithOptions(const
 }
 
 /**
- * @summary Lists the details of Iceberg tables.
+ * @summary Queries the details of Iceberg tables.
  *
  * @param request ListIcebergTableDetailsRequest
  * @return ListIcebergTableDetailsResponse
@@ -2440,7 +2484,7 @@ ListPartitionSummariesResponse Client::listPartitionSummaries(const string &cata
 }
 
 /**
- * @summary Lists the partitions of a data table.
+ * @summary Retrieves the list of partitions for a data table.
  *
  * @param request ListPartitionsRequest
  * @param headers map
@@ -2481,7 +2525,7 @@ ListPartitionsResponse Client::listPartitionsWithOptions(const string &catalogId
 }
 
 /**
- * @summary Lists the partitions of a data table.
+ * @summary Retrieves the list of partitions for a data table.
  *
  * @param request ListPartitionsRequest
  * @return ListPartitionsResponse
@@ -2493,7 +2537,7 @@ ListPartitionsResponse Client::listPartitions(const string &catalogId, const str
 }
 
 /**
- * @summary Retrieves a list of partitions by their names.
+ * @summary Retrieves a list of partitions by name.
  *
  * @param request ListPartitionsByNamesRequest
  * @param headers map
@@ -2526,7 +2570,7 @@ ListPartitionsByNamesResponse Client::listPartitionsByNamesWithOptions(const str
 }
 
 /**
- * @summary Retrieves a list of partitions by their names.
+ * @summary Retrieves a list of partitions by name.
  *
  * @param request ListPartitionsByNamesRequest
  * @return ListPartitionsByNamesResponse
@@ -2538,7 +2582,7 @@ ListPartitionsByNamesResponse Client::listPartitionsByNames(const string &catalo
 }
 
 /**
- * @summary Retrieves the permission information of a specified resource or a specified principal.
+ * @summary Retrieves the permissions for a specified resource or principal.
  *
  * @param request ListPermissionsRequest
  * @param headers map
@@ -2599,7 +2643,7 @@ ListPermissionsResponse Client::listPermissionsWithOptions(const string &catalog
 }
 
 /**
- * @summary Retrieves the permission information of a specified resource or a specified principal.
+ * @summary Retrieves the permissions for a specified resource or principal.
  *
  * @param request ListPermissionsRequest
  * @return ListPermissionsResponse
@@ -2611,7 +2655,7 @@ ListPermissionsResponse Client::listPermissions(const string &catalogId, const L
 }
 
 /**
- * @summary Retrieves shares.
+ * @summary Retrieves a list of provided shares.
  *
  * @param request ListProvidedSharesRequest
  * @param headers map
@@ -2648,7 +2692,7 @@ ListProvidedSharesResponse Client::listProvidedSharesWithOptions(const ListProvi
 }
 
 /**
- * @summary Retrieves shares.
+ * @summary Retrieves a list of provided shares.
  *
  * @param request ListProvidedSharesRequest
  * @return ListProvidedSharesResponse
@@ -2660,7 +2704,7 @@ ListProvidedSharesResponse Client::listProvidedShares(const ListProvidedSharesRe
 }
 
 /**
- * @summary Retrieves received shares.
+ * @summary Retrieves the list of accepted shares.
  *
  * @param request ListReceivedSharesRequest
  * @param headers map
@@ -2697,7 +2741,7 @@ ListReceivedSharesResponse Client::listReceivedSharesWithOptions(const ListRecei
 }
 
 /**
- * @summary Retrieves received shares.
+ * @summary Retrieves the list of accepted shares.
  *
  * @param request ListReceivedSharesRequest
  * @return ListReceivedSharesResponse
@@ -2709,7 +2753,7 @@ ListReceivedSharesResponse Client::listReceivedShares(const ListReceivedSharesRe
 }
 
 /**
- * @summary Queries a list of receivers.
+ * @summary Retrieves a list of recipients.
  *
  * @param request ListReceiversRequest
  * @param headers map
@@ -2750,7 +2794,7 @@ ListReceiversResponse Client::listReceiversWithOptions(const ListReceiversReques
 }
 
 /**
- * @summary Queries a list of receivers.
+ * @summary Retrieves a list of recipients.
  *
  * @param request ListReceiversRequest
  * @return ListReceiversResponse
@@ -2762,7 +2806,7 @@ ListReceiversResponse Client::listReceivers(const ListReceiversRequest &request)
 }
 
 /**
- * @summary Retrieves the users for a role.
+ * @summary Retrieves the list of users for a role.
  *
  * @param request ListRoleUsersRequest
  * @param headers map
@@ -2803,7 +2847,7 @@ ListRoleUsersResponse Client::listRoleUsersWithOptions(const ListRoleUsersReques
 }
 
 /**
- * @summary Retrieves the users for a role.
+ * @summary Retrieves the list of users for a role.
  *
  * @param request ListRoleUsersRequest
  * @return ListRoleUsersResponse
@@ -2815,7 +2859,7 @@ ListRoleUsersResponse Client::listRoleUsers(const ListRoleUsersRequest &request)
 }
 
 /**
- * @summary Retrieves roles.
+ * @summary Retrieves a list of roles.
  *
  * @param request ListRolesRequest
  * @param headers map
@@ -2856,7 +2900,7 @@ ListRolesResponse Client::listRolesWithOptions(const ListRolesRequest &request, 
 }
 
 /**
- * @summary Retrieves roles.
+ * @summary Retrieves a list of roles.
  *
  * @param request ListRolesRequest
  * @return ListRolesResponse
@@ -2868,7 +2912,7 @@ ListRolesResponse Client::listRoles(const ListRolesRequest &request) {
 }
 
 /**
- * @summary Gets the receivers of a share.
+ * @summary Retrieves the list of receivers in a share.
  *
  * @param request ListShareReceiversRequest
  * @param headers map
@@ -2905,7 +2949,7 @@ ListShareReceiversResponse Client::listShareReceiversWithOptions(const string &s
 }
 
 /**
- * @summary Gets the receivers of a share.
+ * @summary Retrieves the list of receivers in a share.
  *
  * @param request ListShareReceiversRequest
  * @return ListShareReceiversResponse
@@ -2917,7 +2961,7 @@ ListShareReceiversResponse Client::listShareReceivers(const string &share, const
 }
 
 /**
- * @summary Retrieves shared resources.
+ * @summary Retrieves a list of shared resources.
  *
  * @param request ListShareResourcesRequest
  * @param headers map
@@ -2954,7 +2998,7 @@ ListShareResourcesResponse Client::listShareResourcesWithOptions(const string &s
 }
 
 /**
- * @summary Retrieves shared resources.
+ * @summary Retrieves a list of shared resources.
  *
  * @param request ListShareResourcesRequest
  * @return ListShareResourcesResponse
@@ -2966,7 +3010,7 @@ ListShareResourcesResponse Client::listShareResources(const string &share, const
 }
 
 /**
- * @summary Returns a list of table snapshots.
+ * @summary Lists the snapshots of a table.
  *
  * @param request ListSnapshotsRequest
  * @param headers map
@@ -3003,7 +3047,7 @@ ListSnapshotsResponse Client::listSnapshotsWithOptions(const string &catalogId, 
 }
 
 /**
- * @summary Returns a list of table snapshots.
+ * @summary Lists the snapshots of a table.
  *
  * @param request ListSnapshotsRequest
  * @return ListSnapshotsResponse
@@ -3015,7 +3059,7 @@ ListSnapshotsResponse Client::listSnapshots(const string &catalogId, const strin
 }
 
 /**
- * @summary Queries the details of tables.
+ * @summary Retrieves a list of table details.
  *
  * @param request ListTableDetailsRequest
  * @param headers map
@@ -3064,7 +3108,7 @@ ListTableDetailsResponse Client::listTableDetailsWithOptions(const string &catal
 }
 
 /**
- * @summary Queries the details of tables.
+ * @summary Retrieves a list of table details.
  *
  * @param request ListTableDetailsRequest
  * @return ListTableDetailsResponse
@@ -3076,7 +3120,7 @@ ListTableDetailsResponse Client::listTableDetails(const string &catalogId, const
 }
 
 /**
- * @summary Retrieves a list of tables.
+ * @summary Retrieves a list of tables in the data lake.
  *
  * @param request ListTablesRequest
  * @param headers map
@@ -3117,7 +3161,7 @@ ListTablesResponse Client::listTablesWithOptions(const string &catalogId, const 
 }
 
 /**
- * @summary Retrieves a list of tables.
+ * @summary Retrieves a list of tables in the data lake.
  *
  * @param request ListTablesRequest
  * @return ListTablesResponse
@@ -3129,7 +3173,7 @@ ListTablesResponse Client::listTables(const string &catalogId, const string &dat
 }
 
 /**
- * @summary Retrieves the roles assigned to a user.
+ * @summary Retrieves a list of user roles.
  *
  * @param request ListUserRolesRequest
  * @param headers map
@@ -3170,7 +3214,7 @@ ListUserRolesResponse Client::listUserRolesWithOptions(const ListUserRolesReques
 }
 
 /**
- * @summary Retrieves the roles assigned to a user.
+ * @summary Retrieves a list of user roles.
  *
  * @param request ListUserRolesRequest
  * @return ListUserRolesResponse
@@ -3239,7 +3283,7 @@ ListUsersResponse Client::listUsers(const ListUsersRequest &request) {
 }
 
 /**
- * @summary Lists the details of one or more views.
+ * @summary Retrieves a list of view details.
  *
  * @param request ListViewDetailsRequest
  * @param headers map
@@ -3280,7 +3324,7 @@ ListViewDetailsResponse Client::listViewDetailsWithOptions(const string &catalog
 }
 
 /**
- * @summary Lists the details of one or more views.
+ * @summary Retrieves a list of view details.
  *
  * @param request ListViewDetailsRequest
  * @return ListViewDetailsResponse
@@ -3292,7 +3336,7 @@ ListViewDetailsResponse Client::listViewDetails(const string &catalogId, const s
 }
 
 /**
- * @summary Returns the names of views.
+ * @summary Retrieves the list of view names.
  *
  * @param request ListViewsRequest
  * @param headers map
@@ -3333,7 +3377,7 @@ ListViewsResponse Client::listViewsWithOptions(const string &catalogId, const st
 }
 
 /**
- * @summary Returns the names of views.
+ * @summary Retrieves the list of view names.
  *
  * @param request ListViewsRequest
  * @return ListViewsResponse
@@ -3381,7 +3425,7 @@ RefreshUserSyncResponse Client::refreshUserSync() {
 }
 
 /**
- * @summary Revokes a role from one or more users.
+ * @summary Removes multiple users from a role.
  *
  * @param request RevokeRoleFromUsersRequest
  * @param headers map
@@ -3418,7 +3462,7 @@ RevokeRoleFromUsersResponse Client::revokeRoleFromUsersWithOptions(const RevokeR
 }
 
 /**
- * @summary Revokes a role from one or more users.
+ * @summary Removes multiple users from a role.
  *
  * @param request RevokeRoleFromUsersRequest
  * @return RevokeRoleFromUsersResponse
@@ -3639,7 +3683,52 @@ UntagResourcesResponse Client::untagResources(const UntagResourcesRequest &reque
 }
 
 /**
- * @summary Updates a DLF role.
+ * @summary Updates the tenant access control settings.
+ *
+ * @param request UpdateAccessControlSettingsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateAccessControlSettingsResponse
+ */
+UpdateAccessControlSettingsResponse Client::updateAccessControlSettingsWithOptions(const UpdateAccessControlSettingsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasCatalogVisibilityEnabled()) {
+    body["catalogVisibilityEnabled"] = request.getCatalogVisibilityEnabled();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateAccessControlSettings"},
+    {"version" , "2025-03-10"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/dlf/v1/auth/access-control-settings")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "none"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateAccessControlSettingsResponse>();
+}
+
+/**
+ * @summary Updates the tenant access control settings.
+ *
+ * @param request UpdateAccessControlSettingsRequest
+ * @return UpdateAccessControlSettingsResponse
+ */
+UpdateAccessControlSettingsResponse Client::updateAccessControlSettings(const UpdateAccessControlSettingsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return updateAccessControlSettingsWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Updates a role.
  *
  * @param request UpdateRoleRequest
  * @param headers map
@@ -3680,7 +3769,7 @@ UpdateRoleResponse Client::updateRoleWithOptions(const UpdateRoleRequest &reques
 }
 
 /**
- * @summary Updates a DLF role.
+ * @summary Updates a role.
  *
  * @param request UpdateRoleRequest
  * @return UpdateRoleResponse
@@ -3692,7 +3781,7 @@ UpdateRoleResponse Client::updateRole(const UpdateRoleRequest &request) {
 }
 
 /**
- * @summary Updates the users for a role.
+ * @summary Updates role users.
  *
  * @param request UpdateRoleUsersRequest
  * @param headers map
@@ -3729,7 +3818,7 @@ UpdateRoleUsersResponse Client::updateRoleUsersWithOptions(const UpdateRoleUsers
 }
 
 /**
- * @summary Updates the users for a role.
+ * @summary Updates role users.
  *
  * @param request UpdateRoleUsersRequest
  * @return UpdateRoleUsersResponse

@@ -53,9 +53,9 @@ namespace Models
 
 
   protected:
-    // The receivers to add.
+    // The list of added receivers.
     shared_ptr<vector<string>> addedReceivers_ {};
-    // The receivers to remove.
+    // The list of removed receivers.
     shared_ptr<vector<string>> removedReceivers_ {};
   };
 

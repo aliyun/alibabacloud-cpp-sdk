@@ -54,9 +54,9 @@ namespace Models
 
 
   protected:
-    // The items to delete.
+    // The list of removals.
     shared_ptr<vector<string>> removals_ {};
-    // The items to update.
+    // The list of updates.
     shared_ptr<map<string, string>> updates_ {};
   };
 

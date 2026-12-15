@@ -70,9 +70,9 @@ namespace Models
     shared_ptr<int64_t> fieldId_ {};
     // The partition name.
     shared_ptr<string> name_ {};
-    // The source ID.
+    // The ID of the corresponding column.
     shared_ptr<int64_t> sourceId_ {};
-    // The transformation rule.
+    // The transform rule.
     shared_ptr<string> transform_ {};
   };
 

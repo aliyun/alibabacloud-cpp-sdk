@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The maximum number of records to return in a single request.
+    // The maximum number of records to retrieve at a time.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next page of results. If the response does not include this token, pass an empty string ("").
+    // The pagination token used to retrieve the next page of results. If not provided in the response, pass an empty string ("") or an empty character (\"\").
     shared_ptr<string> pageToken_ {};
-    // A pattern to filter view names.
+    // The fuzzy match pattern for the view name.
     shared_ptr<string> viewNamePattern_ {};
   };
 

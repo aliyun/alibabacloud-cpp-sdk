@@ -173,7 +173,7 @@ namespace Models
     shared_ptr<bool> deterministic_ {};
     // ID
     shared_ptr<string> id_ {};
-    // The field input parameters.
+    // The input parameters.
     shared_ptr<vector<DataField>> inputParams_ {};
     // The function name.
     shared_ptr<string> name_ {};

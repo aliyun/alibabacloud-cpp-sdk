@@ -51,9 +51,9 @@ namespace Models
 
 
   protected:
-    // The token to retrieve the next page of results. A null value indicates that this is the last page.
+    // The pagination token used to retrieve the next page of results. A value of null indicates that the current query has reached the last page of results.
     shared_ptr<string> nextPageToken_ {};
-    // A list of view names.
+    // The list of view names.
     shared_ptr<vector<string>> views_ {};
   };
 

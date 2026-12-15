@@ -78,15 +78,15 @@ namespace Models
 
 
   protected:
-    // Specifies whether the catalog is a shared data catalog.
+    // Specifies whether the data catalog is shared.
     shared_ptr<bool> isShared_ {};
-    // The name of the data catalog.
+    // The name.
     shared_ptr<string> name_ {};
     // The configuration parameter struct.
     shared_ptr<map<string, string>> options_ {};
     // The share ID.
     shared_ptr<string> shareId_ {};
-    // The type of the data catalog.
+    // The type.
     shared_ptr<string> type_ {};
   };
 

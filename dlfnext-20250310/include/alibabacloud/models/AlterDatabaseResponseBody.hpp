@@ -64,11 +64,11 @@ namespace Models
 
 
   protected:
-    // The items that remain unchanged.
+    // The list of missing items.
     shared_ptr<vector<string>> missing_ {};
-    // The deleted items.
+    // The list of removals.
     shared_ptr<vector<string>> removed_ {};
-    // The updated items.
+    // The list of updates.
     shared_ptr<vector<string>> updated_ {};
   };
 

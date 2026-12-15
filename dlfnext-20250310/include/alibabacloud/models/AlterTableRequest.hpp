@@ -42,7 +42,7 @@ namespace Models
 
 
   protected:
-    // The changes made to the table.
+    // The list of table change information.
     shared_ptr<vector<FullSchemaChange>> changes_ {};
   };
 

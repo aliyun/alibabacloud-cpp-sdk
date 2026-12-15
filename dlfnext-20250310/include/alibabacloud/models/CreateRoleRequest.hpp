@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The role description.
+    // The description of the role.
     shared_ptr<string> description_ {};
-    // The role display name.
+    // The display name of the role.
     shared_ptr<string> displayName_ {};
-    // The role name.
+    // The name of the role.
     shared_ptr<string> roleName_ {};
   };
 

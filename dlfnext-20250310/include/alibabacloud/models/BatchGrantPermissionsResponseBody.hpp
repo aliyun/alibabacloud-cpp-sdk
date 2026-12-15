@@ -61,13 +61,11 @@ namespace Models
 
 
   protected:
-    // The error message. This parameter is not empty when success is false, indicating a business error. This parameter is empty when success is true.
+    // The business error message. This value is not empty when success is set to false, and is empty when success is set to true.
     shared_ptr<string> errorMessage_ {};
-    // The list of permissions that failed to be granted.
+    // The list of failed grants.
     shared_ptr<vector<FailurePermission>> failurePermissions_ {};
-    // Indicates whether the API call was successful. Valid values:
-    // - true: The API call was successful.
-    // - false: The API call failed.
+    // Indicates whether the API call is successful.
     shared_ptr<bool> success_ {};
   };
 

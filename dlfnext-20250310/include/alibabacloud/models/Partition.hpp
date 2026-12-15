@@ -24,8 +24,10 @@ namespace Models
       DARABONBA_PTR_TO_JSON(recordCount, recordCount_);
       DARABONBA_ANY_TO_JSON(spec, spec_);
       DARABONBA_PTR_TO_JSON(storageAction, storageAction_);
+      DARABONBA_PTR_TO_JSON(storageActionParams, storageActionParams_);
       DARABONBA_PTR_TO_JSON(storageActionTimestamp, storageActionTimestamp_);
       DARABONBA_PTR_TO_JSON(storageClass, storageClass_);
+      DARABONBA_PTR_TO_JSON(storageRefreshStatus, storageRefreshStatus_);
       DARABONBA_PTR_TO_JSON(totalBuckets, totalBuckets_);
       DARABONBA_PTR_TO_JSON(updatedAt, updatedAt_);
       DARABONBA_PTR_TO_JSON(updatedBy, updatedBy_);
@@ -41,8 +43,10 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(recordCount, recordCount_);
       DARABONBA_ANY_FROM_JSON(spec, spec_);
       DARABONBA_PTR_FROM_JSON(storageAction, storageAction_);
+      DARABONBA_PTR_FROM_JSON(storageActionParams, storageActionParams_);
       DARABONBA_PTR_FROM_JSON(storageActionTimestamp, storageActionTimestamp_);
       DARABONBA_PTR_FROM_JSON(storageClass, storageClass_);
+      DARABONBA_PTR_FROM_JSON(storageRefreshStatus, storageRefreshStatus_);
       DARABONBA_PTR_FROM_JSON(totalBuckets, totalBuckets_);
       DARABONBA_PTR_FROM_JSON(updatedAt, updatedAt_);
       DARABONBA_PTR_FROM_JSON(updatedBy, updatedBy_);
@@ -60,8 +64,9 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->createdAt_ == nullptr
         && this->createdBy_ == nullptr && this->done_ == nullptr && this->fileCount_ == nullptr && this->fileSizeInBytes_ == nullptr && this->lastFileCreationTime_ == nullptr
-        && this->options_ == nullptr && this->recordCount_ == nullptr && this->spec_ == nullptr && this->storageAction_ == nullptr && this->storageActionTimestamp_ == nullptr
-        && this->storageClass_ == nullptr && this->totalBuckets_ == nullptr && this->updatedAt_ == nullptr && this->updatedBy_ == nullptr; };
+        && this->options_ == nullptr && this->recordCount_ == nullptr && this->spec_ == nullptr && this->storageAction_ == nullptr && this->storageActionParams_ == nullptr
+        && this->storageActionTimestamp_ == nullptr && this->storageClass_ == nullptr && this->storageRefreshStatus_ == nullptr && this->totalBuckets_ == nullptr && this->updatedAt_ == nullptr
+        && this->updatedBy_ == nullptr; };
     // createdAt Field Functions 
     bool hasCreatedAt() const { return this->createdAt_ != nullptr;};
     void deleteCreatedAt() { this->createdAt_ = nullptr;};
@@ -136,6 +141,15 @@ namespace Models
     inline Partition& setStorageAction(string storageAction) { DARABONBA_PTR_SET_VALUE(storageAction_, storageAction) };
 
 
+    // storageActionParams Field Functions 
+    bool hasStorageActionParams() const { return this->storageActionParams_ != nullptr;};
+    void deleteStorageActionParams() { this->storageActionParams_ = nullptr;};
+    inline const map<string, string> & getStorageActionParams() const { DARABONBA_PTR_GET_CONST(storageActionParams_, map<string, string>) };
+    inline map<string, string> getStorageActionParams() { DARABONBA_PTR_GET(storageActionParams_, map<string, string>) };
+    inline Partition& setStorageActionParams(const map<string, string> & storageActionParams) { DARABONBA_PTR_SET_VALUE(storageActionParams_, storageActionParams) };
+    inline Partition& setStorageActionParams(map<string, string> && storageActionParams) { DARABONBA_PTR_SET_RVALUE(storageActionParams_, storageActionParams) };
+
+
     // storageActionTimestamp Field Functions 
     bool hasStorageActionTimestamp() const { return this->storageActionTimestamp_ != nullptr;};
     void deleteStorageActionTimestamp() { this->storageActionTimestamp_ = nullptr;};
@@ -148,6 +162,13 @@ namespace Models
     void deleteStorageClass() { this->storageClass_ = nullptr;};
     inline string getStorageClass() const { DARABONBA_PTR_GET_DEFAULT(storageClass_, "") };
     inline Partition& setStorageClass(string storageClass) { DARABONBA_PTR_SET_VALUE(storageClass_, storageClass) };
+
+
+    // storageRefreshStatus Field Functions 
+    bool hasStorageRefreshStatus() const { return this->storageRefreshStatus_ != nullptr;};
+    void deleteStorageRefreshStatus() { this->storageRefreshStatus_ = nullptr;};
+    inline string getStorageRefreshStatus() const { DARABONBA_PTR_GET_DEFAULT(storageRefreshStatus_, "") };
+    inline Partition& setStorageRefreshStatus(string storageRefreshStatus) { DARABONBA_PTR_SET_VALUE(storageRefreshStatus_, storageRefreshStatus) };
 
 
     // totalBuckets Field Functions 
@@ -176,26 +197,30 @@ namespace Models
     shared_ptr<int64_t> createdAt_ {};
     // The creator.
     shared_ptr<string> createdBy_ {};
-    // Indicates whether the tagging is complete.
+    // Indicates whether the marking is completed.
     shared_ptr<bool> done_ {};
     // The number of files.
     shared_ptr<int64_t> fileCount_ {};
     // The file size.
     shared_ptr<int64_t> fileSizeInBytes_ {};
-    // The creation time of the latest file.
+    // The latest file creation time.
     shared_ptr<int64_t> lastFileCreationTime_ {};
-    // The extension options.
+    // The extended options.
     shared_ptr<map<string, string>> options_ {};
     // The number of records.
     shared_ptr<int64_t> recordCount_ {};
-    // The key-value pairs of the partition values.
+    // The key-value pairs of partition values.
     Darabonba::Json spec_ {};
-    // The storage type conversion status.
+    // The storage class transition status.
     shared_ptr<string> storageAction_ {};
-    // The storage type conversion time.
+    // The storage action parameters.
+    shared_ptr<map<string, string>> storageActionParams_ {};
+    // The storage class transition time.
     shared_ptr<int64_t> storageActionTimestamp_ {};
-    // The storage type.
+    // The storage class.
     shared_ptr<string> storageClass_ {};
+    // The storage class refresh status.
+    shared_ptr<string> storageRefreshStatus_ {};
     // The total number of buckets.
     shared_ptr<int32_t> totalBuckets_ {};
     // The update time.

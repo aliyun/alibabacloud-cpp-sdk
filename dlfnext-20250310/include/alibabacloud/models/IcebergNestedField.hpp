@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The comment for the field.
+    // The comment.
     shared_ptr<string> doc_ {};
-    // The field ID.
+    // id
     shared_ptr<int64_t> id_ {};
-    // The field name.
+    // The column name.
     shared_ptr<string> name_ {};
-    // Indicates whether the field is optional.
+    // Specifies whether the column is optional.
     shared_ptr<bool> optional_ {};
-    // The field type.
+    // The type.
     shared_ptr<string> type_ {};
   };
 

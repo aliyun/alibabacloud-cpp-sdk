@@ -86,15 +86,15 @@ namespace Models
 
 
   protected:
-    // The comment for the table.
+    // The comment information of the table.
     shared_ptr<string> comment_ {};
-    // A list of table column definitions.
+    // The list of field definitions for the table.
     shared_ptr<vector<DataField>> fields_ {};
-    // A list of table configuration options.
+    // The list of configuration parameters for the table.
     shared_ptr<map<string, string>> options_ {};
-    // A list of partition column names.
+    // The list of partition field names for the table.
     shared_ptr<vector<string>> partitionKeys_ {};
-    // A list of primary key column names.
+    // The list of primary key field names for the table.
     shared_ptr<vector<string>> primaryKeys_ {};
   };
 

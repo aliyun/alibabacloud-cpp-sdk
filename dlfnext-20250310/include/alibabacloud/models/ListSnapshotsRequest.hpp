@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The maximum number of records to return on a single page.
+    // The maximum number of records to return in a single request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that is used to retrieve the next page of results. If the response does not provide this token, pass an empty string ("").
+    // The page token used to retrieve the next page of results. If no token is provided in the response, pass an empty string ("") or an empty character (\"\").
     shared_ptr<string> pageToken_ {};
   };
 

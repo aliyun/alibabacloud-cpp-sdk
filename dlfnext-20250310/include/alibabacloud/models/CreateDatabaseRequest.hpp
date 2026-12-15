@@ -51,9 +51,9 @@ namespace Models
 
 
   protected:
-    // The name of the database.
+    // The database name.
     shared_ptr<string> name_ {};
-    // The configuration options.
+    // The list of configuration parameters.
     shared_ptr<map<string, string>> options_ {};
   };
 

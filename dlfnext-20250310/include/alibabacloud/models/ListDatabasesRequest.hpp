@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The database name pattern for fuzzy matching.
+    // The fuzzy match pattern for the database name.
     shared_ptr<string> databaseNamePattern_ {};
-    // The maximum number of records to return in a single request.
+    // The maximum number of records to retrieve at a time.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next page of results. If the response does not provide a token, pass an empty string ("").
+    // The pagination token used to retrieve the next page of results. If not provided in the response, pass an empty string ("") or an empty character (\"\").
     shared_ptr<string> pageToken_ {};
   };
 

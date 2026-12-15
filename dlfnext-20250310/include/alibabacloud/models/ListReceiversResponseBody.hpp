@@ -52,9 +52,9 @@ namespace Models
 
 
   protected:
-    // The token to retrieve the next page of results. A null value indicates that this is the last page.
+    // The pagination token used to retrieve the next page of data. A null value indicates that the current page is the last page of results.
     shared_ptr<string> nextPageToken_ {};
-    // A list of receivers.
+    // The list of recipients.
     shared_ptr<vector<Receiver>> receivers_ {};
   };
 

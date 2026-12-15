@@ -66,7 +66,7 @@ namespace Models
   protected:
     // The list of catalogs.
     shared_ptr<vector<Catalog>> catalogs_ {};
-    // The pagination token used to retrieve the next page of results. A null value indicates that the current query has reached the last page of results.
+    // The pagination token used to retrieve the next page of results. A null value indicates that the last page of results has been reached.
     shared_ptr<string> nextPageToken_ {};
     // The list of subscription compute resources.
     shared_ptr<vector<PrepayResource>> prepayResource_ {};

@@ -52,9 +52,9 @@ namespace Models
 
 
   protected:
-    // The ID of the catalog.
+    // The data catalog ID.
     shared_ptr<string> catalogId_ {};
-    // The shared resources.
+    // The list of shared resources.
     shared_ptr<vector<ShareResource>> shareResourceList_ {};
   };
 

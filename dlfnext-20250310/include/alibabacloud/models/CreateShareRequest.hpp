@@ -61,7 +61,7 @@ namespace Models
     shared_ptr<string> comment_ {};
     // Specifies whether to enable write permissions for the share.
     shared_ptr<bool> enableWrite_ {};
-    // The share name.
+    // The name of the share.
     // 
     // This parameter is required.
     shared_ptr<string> shareName_ {};

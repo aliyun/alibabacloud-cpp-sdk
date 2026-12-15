@@ -137,17 +137,17 @@ namespace Models
     shared_ptr<int64_t> createdAt_ {};
     // The creator.
     shared_ptr<string> createdBy_ {};
-    // The UUID of the database.
+    // The database UUID.
     shared_ptr<string> id_ {};
-    // The storage path of the database.
+    // The database storage path.
     shared_ptr<string> location_ {};
-    // The name of the database.
+    // The database name.
     shared_ptr<string> name_ {};
-    // The extension options.
+    // The extended options.
     shared_ptr<map<string, string>> options_ {};
-    // The owner of the database.
+    // The database owner.
     shared_ptr<string> owner_ {};
-    // The status of the database.
+    // The database status.
     shared_ptr<string> status_ {};
     // The number of tables in the database.
     shared_ptr<int64_t> tableCount_ {};

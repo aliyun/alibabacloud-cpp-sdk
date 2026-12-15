@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The number of entries per page.
+    // The maximum number of results per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token used to retrieve the next page of data. If the response does not provide this token, pass an empty string ("").
+    // The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string ("") or an empty character (\"\").
     shared_ptr<string> pageToken_ {};
-    // The resource descriptor for the user.
+    // The resource descriptor of the user.
     shared_ptr<string> userPrincipal_ {};
   };
 

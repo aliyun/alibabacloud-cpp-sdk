@@ -61,11 +61,11 @@ namespace Models
 
 
   protected:
-    // The ID of the catalog.
+    // The ID of the data catalog.
     shared_ptr<string> catalogId_ {};
-    // The token used to page through results. A null value indicates that this is the last page.
+    // The pagination token used to retrieve the next page of data. A null value indicates that the last page of results is returned.
     shared_ptr<string> nextPageToken_ {};
-    // The shared resources.
+    // The list of shared resources.
     shared_ptr<vector<ShareResource>> shareResources_ {};
   };
 

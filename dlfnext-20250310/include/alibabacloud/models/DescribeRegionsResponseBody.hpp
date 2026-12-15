@@ -88,7 +88,7 @@ namespace Models
     protected:
       // The description.
       shared_ptr<string> description_ {};
-      // The region ID.
+      // The name.
       shared_ptr<string> name_ {};
       // The display name.
       shared_ptr<string> showName_ {};
@@ -107,7 +107,7 @@ namespace Models
 
 
   protected:
-    // The regions.
+    // The list of regions.
     shared_ptr<vector<DescribeRegionsResponseBody::Regions>> regions_ {};
   };
 

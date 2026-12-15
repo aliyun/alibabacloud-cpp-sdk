@@ -51,9 +51,9 @@ namespace Models
 
 
   protected:
-    // The expiration time of the temporary access credential.
+    // The expiration time of the temporary access credentials.
     shared_ptr<int64_t> expiresAtMillis_ {};
-    // The temporary access credential for the catalog hosting the table.
+    // The temporary access credentials for the data catalog of the table.
     shared_ptr<map<string, string>> token_ {};
   };
 

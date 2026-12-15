@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The date of the storage overview, in the YYYY-MM-DD format.
+    // The date of the storage overview, in YYYY-MM-DD format.
     shared_ptr<string> date_ {};
   };
 

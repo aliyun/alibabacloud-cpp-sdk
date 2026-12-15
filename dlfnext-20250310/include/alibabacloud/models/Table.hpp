@@ -4,6 +4,7 @@
 #include <darabonba/Core.hpp>
 #include <alibabacloud/models/IcebergTableMetadata.hpp>
 #include <alibabacloud/models/Schema.hpp>
+#include <map>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -27,8 +28,10 @@ namespace Models
       DARABONBA_PTR_TO_JSON(schemaId, schemaId_);
       DARABONBA_PTR_TO_JSON(status, status_);
       DARABONBA_PTR_TO_JSON(storageAction, storageAction_);
+      DARABONBA_PTR_TO_JSON(storageActionParams, storageActionParams_);
       DARABONBA_PTR_TO_JSON(storageActionTimestamp, storageActionTimestamp_);
       DARABONBA_PTR_TO_JSON(storageClass, storageClass_);
+      DARABONBA_PTR_TO_JSON(storageRefreshStatus, storageRefreshStatus_);
       DARABONBA_PTR_TO_JSON(type, type_);
       DARABONBA_PTR_TO_JSON(updatedAt, updatedAt_);
       DARABONBA_PTR_TO_JSON(updatedBy, updatedBy_);
@@ -46,8 +49,10 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(schemaId, schemaId_);
       DARABONBA_PTR_FROM_JSON(status, status_);
       DARABONBA_PTR_FROM_JSON(storageAction, storageAction_);
+      DARABONBA_PTR_FROM_JSON(storageActionParams, storageActionParams_);
       DARABONBA_PTR_FROM_JSON(storageActionTimestamp, storageActionTimestamp_);
       DARABONBA_PTR_FROM_JSON(storageClass, storageClass_);
+      DARABONBA_PTR_FROM_JSON(storageRefreshStatus, storageRefreshStatus_);
       DARABONBA_PTR_FROM_JSON(type, type_);
       DARABONBA_PTR_FROM_JSON(updatedAt, updatedAt_);
       DARABONBA_PTR_FROM_JSON(updatedBy, updatedBy_);
@@ -66,8 +71,8 @@ namespace Models
     virtual bool empty() const override { return this->createdAt_ == nullptr
         && this->createdBy_ == nullptr && this->icebergTableMetadata_ == nullptr && this->id_ == nullptr && this->isExternal_ == nullptr && this->name_ == nullptr
         && this->owner_ == nullptr && this->path_ == nullptr && this->schema_ == nullptr && this->schemaId_ == nullptr && this->status_ == nullptr
-        && this->storageAction_ == nullptr && this->storageActionTimestamp_ == nullptr && this->storageClass_ == nullptr && this->type_ == nullptr && this->updatedAt_ == nullptr
-        && this->updatedBy_ == nullptr; };
+        && this->storageAction_ == nullptr && this->storageActionParams_ == nullptr && this->storageActionTimestamp_ == nullptr && this->storageClass_ == nullptr && this->storageRefreshStatus_ == nullptr
+        && this->type_ == nullptr && this->updatedAt_ == nullptr && this->updatedBy_ == nullptr; };
     // createdAt Field Functions 
     bool hasCreatedAt() const { return this->createdAt_ != nullptr;};
     void deleteCreatedAt() { this->createdAt_ = nullptr;};
@@ -156,6 +161,15 @@ namespace Models
     inline Table& setStorageAction(string storageAction) { DARABONBA_PTR_SET_VALUE(storageAction_, storageAction) };
 
 
+    // storageActionParams Field Functions 
+    bool hasStorageActionParams() const { return this->storageActionParams_ != nullptr;};
+    void deleteStorageActionParams() { this->storageActionParams_ = nullptr;};
+    inline const map<string, string> & getStorageActionParams() const { DARABONBA_PTR_GET_CONST(storageActionParams_, map<string, string>) };
+    inline map<string, string> getStorageActionParams() { DARABONBA_PTR_GET(storageActionParams_, map<string, string>) };
+    inline Table& setStorageActionParams(const map<string, string> & storageActionParams) { DARABONBA_PTR_SET_VALUE(storageActionParams_, storageActionParams) };
+    inline Table& setStorageActionParams(map<string, string> && storageActionParams) { DARABONBA_PTR_SET_RVALUE(storageActionParams_, storageActionParams) };
+
+
     // storageActionTimestamp Field Functions 
     bool hasStorageActionTimestamp() const { return this->storageActionTimestamp_ != nullptr;};
     void deleteStorageActionTimestamp() { this->storageActionTimestamp_ = nullptr;};
@@ -168,6 +182,13 @@ namespace Models
     void deleteStorageClass() { this->storageClass_ = nullptr;};
     inline string getStorageClass() const { DARABONBA_PTR_GET_DEFAULT(storageClass_, "") };
     inline Table& setStorageClass(string storageClass) { DARABONBA_PTR_SET_VALUE(storageClass_, storageClass) };
+
+
+    // storageRefreshStatus Field Functions 
+    bool hasStorageRefreshStatus() const { return this->storageRefreshStatus_ != nullptr;};
+    void deleteStorageRefreshStatus() { this->storageRefreshStatus_ = nullptr;};
+    inline string getStorageRefreshStatus() const { DARABONBA_PTR_GET_DEFAULT(storageRefreshStatus_, "") };
+    inline Table& setStorageRefreshStatus(string storageRefreshStatus) { DARABONBA_PTR_SET_VALUE(storageRefreshStatus_, storageRefreshStatus) };
 
 
     // type Field Functions 
@@ -198,28 +219,32 @@ namespace Models
     shared_ptr<string> createdBy_ {};
     // The Iceberg table metadata.
     shared_ptr<IcebergTableMetadata> icebergTableMetadata_ {};
-    // The table UUID.
+    // The UUID of the table.
     shared_ptr<string> id_ {};
     // Specifies whether the table is an external table.
     shared_ptr<bool> isExternal_ {};
-    // The table name.
+    // The name of the table.
     shared_ptr<string> name_ {};
-    // The table owner.
+    // The owner of the table.
     shared_ptr<string> owner_ {};
-    // The table path.
+    // The path of the table.
     shared_ptr<string> path_ {};
     // The table schema information.
     shared_ptr<Schema> schema_ {};
-    // The table schema ID.
+    // The ID of the table schema information.
     shared_ptr<int64_t> schemaId_ {};
     // The table status. A value of active indicates that the table is normal. A value of retained indicates that the table is soft-deleted but still retained in the recycle bin. A value of releasing indicates that the table is about to be permanently purged.
     shared_ptr<string> status_ {};
     // The storage class transition status.
     shared_ptr<string> storageAction_ {};
-    // The storage class transition time.
+    // The parameters for the storage action.
+    shared_ptr<map<string, string>> storageActionParams_ {};
+    // The time of the storage class transition.
     shared_ptr<int64_t> storageActionTimestamp_ {};
     // The storage class.
     shared_ptr<string> storageClass_ {};
+    // The refresh status of the storage class.
+    shared_ptr<string> storageRefreshStatus_ {};
     // The type.
     shared_ptr<string> type_ {};
     // The update time.

@@ -69,13 +69,13 @@ namespace Models
 
 
   protected:
-    // The column description.
+    // The description of the table field.
     shared_ptr<string> description_ {};
-    // The column ID.
+    // The ID of the table field.
     shared_ptr<int32_t> id_ {};
-    // The column name.
+    // The name of the table field.
     shared_ptr<string> name_ {};
-    // The column type.
+    // The type of the table field.
     shared_ptr<FullDataType> type_ {};
   };
 

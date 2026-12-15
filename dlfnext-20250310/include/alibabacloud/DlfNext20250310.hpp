@@ -21,7 +21,7 @@ namespace DlfNext20250310
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Updates a catalog.
+       * @summary Updates the data catalog.
        *
        * @param request AlterCatalogRequest
        * @param headers map
@@ -31,7 +31,7 @@ namespace DlfNext20250310
       Models::AlterCatalogResponse alterCatalogWithOptions(const string &catalog, const Models::AlterCatalogRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates a catalog.
+       * @summary Updates the data catalog.
        *
        * @param request AlterCatalogRequest
        * @return AlterCatalogResponse
@@ -57,7 +57,7 @@ namespace DlfNext20250310
       Models::AlterDatabaseResponse alterDatabase(const string &catalogId, const string &database, const Models::AlterDatabaseRequest &request);
 
       /**
-       * @summary Updates a sink.
+       * @summary Updates a receiver.
        *
        * @param request AlterReceiverRequest
        * @param headers map
@@ -67,7 +67,7 @@ namespace DlfNext20250310
       Models::AlterReceiverResponse alterReceiverWithOptions(const string &receiver, const Models::AlterReceiverRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates a sink.
+       * @summary Updates a receiver.
        *
        * @param request AlterReceiverRequest
        * @return AlterReceiverResponse
@@ -93,7 +93,7 @@ namespace DlfNext20250310
       Models::AlterShareResponse alterShare(const string &share, const Models::AlterShareRequest &request);
 
       /**
-       * @summary Updates the receivers of a share.
+       * @summary Updates the receivers in a share.
        *
        * @param request AlterShareReceiversRequest
        * @param headers map
@@ -103,7 +103,7 @@ namespace DlfNext20250310
       Models::AlterShareReceiversResponse alterShareReceiversWithOptions(const string &share, const Models::AlterShareReceiversRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the receivers of a share.
+       * @summary Updates the receivers in a share.
        *
        * @param request AlterShareReceiversRequest
        * @return AlterShareReceiversResponse
@@ -129,7 +129,7 @@ namespace DlfNext20250310
       Models::AlterShareResourcesResponse alterShareResources(const string &share, const Models::AlterShareResourcesRequest &request);
 
       /**
-       * @summary Updates a table.
+       * @summary Updates table information in the data lake by name.
        *
        * @param request AlterTableRequest
        * @param headers map
@@ -139,7 +139,7 @@ namespace DlfNext20250310
       Models::AlterTableResponse alterTableWithOptions(const string &catalogId, const string &database, const string &table, const Models::AlterTableRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates a table.
+       * @summary Updates table information in the data lake by name.
        *
        * @param request AlterTableRequest
        * @return AlterTableResponse
@@ -183,7 +183,7 @@ namespace DlfNext20250310
       Models::BatchGrantPermissionsResponse batchGrantPermissions(const string &catalogId, const Models::BatchGrantPermissionsRequest &request);
 
       /**
-       * @summary Revokes permissions in batches.
+       * @summary Revokes authorizations in batches.
        *
        * @param request BatchRevokePermissionsRequest
        * @param headers map
@@ -193,7 +193,7 @@ namespace DlfNext20250310
       Models::BatchRevokePermissionsResponse batchRevokePermissionsWithOptions(const string &catalogId, const Models::BatchRevokePermissionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Revokes permissions in batches.
+       * @summary Revokes authorizations in batches.
        *
        * @param request BatchRevokePermissionsRequest
        * @return BatchRevokePermissionsResponse
@@ -237,7 +237,7 @@ namespace DlfNext20250310
       Models::CreateDatabaseResponse createDatabase(const string &catalogId, const Models::CreateDatabaseRequest &request);
 
       /**
-       * @summary Creates a receiver.
+       * @summary Creates a recipient.
        *
        * @param request CreateReceiverRequest
        * @param headers map
@@ -247,7 +247,7 @@ namespace DlfNext20250310
       Models::CreateReceiverResponse createReceiverWithOptions(const Models::CreateReceiverRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a receiver.
+       * @summary Creates a recipient.
        *
        * @param request CreateReceiverRequest
        * @return CreateReceiverResponse
@@ -255,7 +255,7 @@ namespace DlfNext20250310
       Models::CreateReceiverResponse createReceiver(const Models::CreateReceiverRequest &request);
 
       /**
-       * @summary Creates a DLF role.
+       * @summary Creates a role.
        *
        * @param request CreateRoleRequest
        * @param headers map
@@ -265,7 +265,7 @@ namespace DlfNext20250310
       Models::CreateRoleResponse createRoleWithOptions(const Models::CreateRoleRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a DLF role.
+       * @summary Creates a role.
        *
        * @param request CreateRoleRequest
        * @return CreateRoleResponse
@@ -291,7 +291,7 @@ namespace DlfNext20250310
       Models::CreateShareResponse createShare(const Models::CreateShareRequest &request);
 
       /**
-       * @summary Creates a table.
+       * @summary Creates a data table in a data lake.
        *
        * @param request CreateTableRequest
        * @param headers map
@@ -301,7 +301,7 @@ namespace DlfNext20250310
       Models::CreateTableResponse createTableWithOptions(const string &catalogId, const string &database, const Models::CreateTableRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a table.
+       * @summary Creates a data table in a data lake.
        *
        * @param request CreateTableRequest
        * @return CreateTableResponse
@@ -309,7 +309,7 @@ namespace DlfNext20250310
       Models::CreateTableResponse createTable(const string &catalogId, const string &database, const Models::CreateTableRequest &request);
 
       /**
-       * @summary Deletes a DLF role.
+       * @summary Deletes a role.
        *
        * @param request DeleteRoleRequest
        * @param headers map
@@ -319,7 +319,7 @@ namespace DlfNext20250310
       Models::DeleteRoleResponse deleteRoleWithOptions(const Models::DeleteRoleRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a DLF role.
+       * @summary Deletes a role.
        *
        * @param request DeleteRoleRequest
        * @return DeleteRoleResponse
@@ -327,7 +327,7 @@ namespace DlfNext20250310
       Models::DeleteRoleResponse deleteRole(const Models::DeleteRoleRequest &request);
 
       /**
-       * @summary Retrieves the regions where DLF is activated.
+       * @summary Queries the regions where DLF is activated.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -336,14 +336,14 @@ namespace DlfNext20250310
       Models::DescribeRegionsResponse describeRegionsWithOptions(const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the regions where DLF is activated.
+       * @summary Queries the regions where DLF is activated.
        *
        * @return DescribeRegionsResponse
        */
       Models::DescribeRegionsResponse describeRegions();
 
       /**
-       * @summary Deletes a DLF catalog. The deletion fails unless the following conditions are met: all tables and databases under the catalog have been deleted, and the databases and tables have been deleted for at least 24 hours.
+       * @summary Deletes a data lake data catalog. The deletion fails unless the following conditions are met: all tables and self-managed databases in the catalog are deleted, and at least 24 hours have passed since the databases and tables were deleted.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -352,14 +352,14 @@ namespace DlfNext20250310
       Models::DropCatalogResponse dropCatalogWithOptions(const string &catalog, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a DLF catalog. The deletion fails unless the following conditions are met: all tables and databases under the catalog have been deleted, and the databases and tables have been deleted for at least 24 hours.
+       * @summary Deletes a data lake data catalog. The deletion fails unless the following conditions are met: all tables and self-managed databases in the catalog are deleted, and at least 24 hours have passed since the databases and tables were deleted.
        *
        * @return DropCatalogResponse
        */
       Models::DropCatalogResponse dropCatalog(const string &catalog);
 
       /**
-       * @summary Drops a database.
+       * @summary Deletes a database in a data lake.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -368,14 +368,14 @@ namespace DlfNext20250310
       Models::DropDatabaseResponse dropDatabaseWithOptions(const string &catalogId, const string &database, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Drops a database.
+       * @summary Deletes a database in a data lake.
        *
        * @return DropDatabaseResponse
        */
       Models::DropDatabaseResponse dropDatabase(const string &catalogId, const string &database);
 
       /**
-       * @summary Removes a receiver.
+       * @summary Deletes a recipient.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -384,7 +384,7 @@ namespace DlfNext20250310
       Models::DropReceiverResponse dropReceiverWithOptions(const string &receiver, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Removes a receiver.
+       * @summary Deletes a recipient.
        *
        * @return DropReceiverResponse
        */
@@ -407,7 +407,7 @@ namespace DlfNext20250310
       Models::DropShareResponse dropShare(const string &share);
 
       /**
-       * @summary Drops a table.
+       * @summary Deletes a table in a data lake.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -416,14 +416,32 @@ namespace DlfNext20250310
       Models::DropTableResponse dropTableWithOptions(const string &catalogId, const string &database, const string &table, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Drops a table.
+       * @summary Deletes a table in a data lake.
        *
        * @return DropTableResponse
        */
       Models::DropTableResponse dropTable(const string &catalogId, const string &database, const string &table);
 
       /**
-       * @summary Retrieves the details of a catalog.
+       * @summary Retrieves the tenant access control settings.
+       *
+       * @param request GetAccessControlSettingsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetAccessControlSettingsResponse
+       */
+      Models::GetAccessControlSettingsResponse getAccessControlSettingsWithOptions(const Models::GetAccessControlSettingsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the tenant access control settings.
+       *
+       * @param request GetAccessControlSettingsRequest
+       * @return GetAccessControlSettingsResponse
+       */
+      Models::GetAccessControlSettingsResponse getAccessControlSettings(const Models::GetAccessControlSettingsRequest &request);
+
+      /**
+       * @summary Retrieves the details of the data catalog.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -432,14 +450,14 @@ namespace DlfNext20250310
       Models::GetCatalogResponse getCatalogWithOptions(const string &catalog, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of a catalog.
+       * @summary Retrieves the details of the data catalog.
        *
        * @return GetCatalogResponse
        */
       Models::GetCatalogResponse getCatalog(const string &catalog);
 
       /**
-       * @summary Retrieves the details of a catalog.
+       * @summary Retrieves the details of a data catalog.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -448,7 +466,7 @@ namespace DlfNext20250310
       Models::GetCatalogByIdResponse getCatalogByIdWithOptions(const string &id, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of a catalog.
+       * @summary Retrieves the details of a data catalog.
        *
        * @return GetCatalogByIdResponse
        */
@@ -495,7 +513,7 @@ namespace DlfNext20250310
       Models::GetCatalogSummaryResponse getCatalogSummary(const string &catalogId, const Models::GetCatalogSummaryRequest &request);
 
       /**
-       * @summary Retrieves the storage overview trends of the data catalog.
+       * @summary Retrieves the storage overview trends of a data catalog.
        *
        * @param request GetCatalogSummaryTrendRequest
        * @param headers map
@@ -505,7 +523,7 @@ namespace DlfNext20250310
       Models::GetCatalogSummaryTrendResponse getCatalogSummaryTrendWithOptions(const string &catalogId, const Models::GetCatalogSummaryTrendRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the storage overview trends of the data catalog.
+       * @summary Retrieves the storage overview trends of a data catalog.
        *
        * @param request GetCatalogSummaryTrendRequest
        * @return GetCatalogSummaryTrendResponse
@@ -513,7 +531,7 @@ namespace DlfNext20250310
       Models::GetCatalogSummaryTrendResponse getCatalogSummaryTrend(const string &catalogId, const Models::GetCatalogSummaryTrendRequest &request);
 
       /**
-       * @summary Obtains a temporary access credential (token) for a catalog.
+       * @summary Obtains temporary access credentials for a data lake catalog.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -522,7 +540,7 @@ namespace DlfNext20250310
       Models::GetCatalogTokenResponse getCatalogTokenWithOptions(const string &catalog, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains a temporary access credential (token) for a catalog.
+       * @summary Obtains temporary access credentials for a data lake catalog.
        *
        * @return GetCatalogTokenResponse
        */
@@ -563,7 +581,7 @@ namespace DlfNext20250310
       Models::GetDatabaseSummaryResponse getDatabaseSummary(const string &catalogId, const string &database, const Models::GetDatabaseSummaryRequest &request);
 
       /**
-       * @summary Queries an Iceberg database.
+       * @summary Queries the Iceberg database.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -572,7 +590,7 @@ namespace DlfNext20250310
       Models::GetIcebergNamespaceResponse getIcebergNamespaceWithOptions(const string &catalogId, const string &_namespace, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries an Iceberg database.
+       * @summary Queries the Iceberg database.
        *
        * @return GetIcebergNamespaceResponse
        */
@@ -663,7 +681,7 @@ namespace DlfNext20250310
       Models::GetRoleResponse getRole(const Models::GetRoleRequest &request);
 
       /**
-       * @summary Retrieves the details of a share.
+       * @summary Retrieves a share.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -672,14 +690,14 @@ namespace DlfNext20250310
       Models::GetShareResponse getShareWithOptions(const string &share, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of a share.
+       * @summary Retrieves a share.
        *
        * @return GetShareResponse
        */
       Models::GetShareResponse getShare(const string &share);
 
       /**
-       * @summary Retrieves the details of a table in a data lake.
+       * @summary Retrieves the details of a data table in a data lake.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -688,14 +706,14 @@ namespace DlfNext20250310
       Models::GetTableResponse getTableWithOptions(const string &catalogId, const string &database, const string &table, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of a table in a data lake.
+       * @summary Retrieves the details of a data table in a data lake.
        *
        * @return GetTableResponse
        */
       Models::GetTableResponse getTable(const string &catalogId, const string &database, const string &table);
 
       /**
-       * @summary Retrieves the compaction details of a table.
+       * @summary Queries the compaction details of a table.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -704,14 +722,14 @@ namespace DlfNext20250310
       Models::GetTableCompactionResponse getTableCompactionWithOptions(const string &catalogId, const string &database, const string &table, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the compaction details of a table.
+       * @summary Queries the compaction details of a table.
        *
        * @return GetTableCompactionResponse
        */
       Models::GetTableCompactionResponse getTableCompaction(const string &catalogId, const string &database, const string &table);
 
       /**
-       * @summary Queries a table snapshot.
+       * @summary Retrieves a table snapshot.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -720,7 +738,7 @@ namespace DlfNext20250310
       Models::GetTableSnapshotResponse getTableSnapshotWithOptions(const string &catalogId, const string &database, const string &table, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a table snapshot.
+       * @summary Retrieves a table snapshot.
        *
        * @return GetTableSnapshotResponse
        */
@@ -745,7 +763,7 @@ namespace DlfNext20250310
       Models::GetTableSummaryResponse getTableSummary(const string &catalogId, const string &database, const string &table, const Models::GetTableSummaryRequest &request);
 
       /**
-       * @summary Obtains a temporary access credential for a data lake table.
+       * @summary Obtains temporary access credentials for a data lake table.
        *
        * @param request GetTableTokenRequest
        * @param headers map
@@ -755,7 +773,7 @@ namespace DlfNext20250310
       Models::GetTableTokenResponse getTableTokenWithOptions(const string &catalogId, const string &database, const string &table, const Models::GetTableTokenRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains a temporary access credential for a data lake table.
+       * @summary Obtains temporary access credentials for a data lake table.
        *
        * @param request GetTableTokenRequest
        * @return GetTableTokenResponse
@@ -781,7 +799,7 @@ namespace DlfNext20250310
       Models::GetUserResponse getUser(const Models::GetUserRequest &request);
 
       /**
-       * @summary Obtain the VPC configuration.
+       * @summary Retrieves the VPC configuration.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -790,14 +808,14 @@ namespace DlfNext20250310
       Models::GetVpcConfigResponse getVpcConfigWithOptions(const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtain the VPC configuration.
+       * @summary Retrieves the VPC configuration.
        *
        * @return GetVpcConfigResponse
        */
       Models::GetVpcConfigResponse getVpcConfig();
 
       /**
-       * @summary Grants a role to one or more users.
+       * @summary Grants role permissions to users in batches.
        *
        * @param request GrantRoleToUsersRequest
        * @param headers map
@@ -807,7 +825,7 @@ namespace DlfNext20250310
       Models::GrantRoleToUsersResponse grantRoleToUsersWithOptions(const Models::GrantRoleToUsersRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Grants a role to one or more users.
+       * @summary Grants role permissions to users in batches.
        *
        * @param request GrantRoleToUsersRequest
        * @return GrantRoleToUsersResponse
@@ -815,7 +833,7 @@ namespace DlfNext20250310
       Models::GrantRoleToUsersResponse grantRoleToUsers(const Models::GrantRoleToUsersRequest &request);
 
       /**
-       * @summary Queries the list of catalogs.
+       * @summary Lists data catalogs.
        *
        * @param request ListCatalogsRequest
        * @param headers map
@@ -825,7 +843,7 @@ namespace DlfNext20250310
       Models::ListCatalogsResponse listCatalogsWithOptions(const Models::ListCatalogsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of catalogs.
+       * @summary Lists data catalogs.
        *
        * @param request ListCatalogsRequest
        * @return ListCatalogsResponse
@@ -833,9 +851,9 @@ namespace DlfNext20250310
       Models::ListCatalogsResponse listCatalogs(const Models::ListCatalogsRequest &request);
 
       /**
-       * @summary Queries the list of databases in the data lake by using a paged query with paging.
+       * @summary Performs a paged query to retrieve the list of databases in the data lake by using paging.
        *
-       * @description This operation returns the DLF data access role and KMS key policy authorization statements required to configure BYOK SSE KMS. The customer master key is configured at the catalog level by using oss.sse.kms.key-id. When you create a table, you can enable SSE KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.
+       * @description This operation returns the Data Lake Formation (DLF) data access role and Key Management Service (KMS) key policy authorization statements required to configure Bring Your Own Key (BYOK) server-side encryption (SSE) with KMS. The customer master key is configured at the catalog level by using the oss.sse.kms.key-id property. When you create a table, you can enable SSE-KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.
        *
        * @param request ListDatabaseDetailsRequest
        * @param headers map
@@ -845,9 +863,9 @@ namespace DlfNext20250310
       Models::ListDatabaseDetailsResponse listDatabaseDetailsWithOptions(const string &catalogId, const Models::ListDatabaseDetailsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of databases in the data lake by using a paged query with paging.
+       * @summary Performs a paged query to retrieve the list of databases in the data lake by using paging.
        *
-       * @description This operation returns the DLF data access role and KMS key policy authorization statements required to configure BYOK SSE KMS. The customer master key is configured at the catalog level by using oss.sse.kms.key-id. When you create a table, you can enable SSE KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.
+       * @description This operation returns the Data Lake Formation (DLF) data access role and Key Management Service (KMS) key policy authorization statements required to configure Bring Your Own Key (BYOK) server-side encryption (SSE) with KMS. The customer master key is configured at the catalog level by using the oss.sse.kms.key-id property. When you create a table, you can enable SSE-KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.
        *
        * @param request ListDatabaseDetailsRequest
        * @return ListDatabaseDetailsResponse
@@ -855,7 +873,7 @@ namespace DlfNext20250310
       Models::ListDatabaseDetailsResponse listDatabaseDetails(const string &catalogId, const Models::ListDatabaseDetailsRequest &request);
 
       /**
-       * @summary Retrieves databases.
+       * @summary Lists databases.
        *
        * @param request ListDatabasesRequest
        * @param headers map
@@ -865,7 +883,7 @@ namespace DlfNext20250310
       Models::ListDatabasesResponse listDatabasesWithOptions(const string &catalogId, const Models::ListDatabasesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves databases.
+       * @summary Lists databases.
        *
        * @param request ListDatabasesRequest
        * @return ListDatabasesResponse
@@ -891,7 +909,7 @@ namespace DlfNext20250310
       Models::ListFunctionsResponse listFunctions(const string &catalogId, const string &database, const Models::ListFunctionsRequest &request);
 
       /**
-       * @summary Lists Iceberg namespaces.
+       * @summary Queries the list of Iceberg databases.
        *
        * @param request ListIcebergNamespaceDetailsRequest
        * @param headers map
@@ -901,7 +919,7 @@ namespace DlfNext20250310
       Models::ListIcebergNamespaceDetailsResponse listIcebergNamespaceDetailsWithOptions(const string &catalogId, const Models::ListIcebergNamespaceDetailsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists Iceberg namespaces.
+       * @summary Queries the list of Iceberg databases.
        *
        * @param request ListIcebergNamespaceDetailsRequest
        * @return ListIcebergNamespaceDetailsResponse
@@ -927,7 +945,7 @@ namespace DlfNext20250310
       Models::ListIcebergSnapshotsResponse listIcebergSnapshots(const string &catalogId, const string &_namespace, const string &table, const Models::ListIcebergSnapshotsRequest &request);
 
       /**
-       * @summary Lists the details of Iceberg tables.
+       * @summary Queries the details of Iceberg tables.
        *
        * @param request ListIcebergTableDetailsRequest
        * @param headers map
@@ -937,7 +955,7 @@ namespace DlfNext20250310
       Models::ListIcebergTableDetailsResponse listIcebergTableDetailsWithOptions(const string &catalogId, const string &_namespace, const Models::ListIcebergTableDetailsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists the details of Iceberg tables.
+       * @summary Queries the details of Iceberg tables.
        *
        * @param request ListIcebergTableDetailsRequest
        * @return ListIcebergTableDetailsResponse
@@ -963,7 +981,7 @@ namespace DlfNext20250310
       Models::ListPartitionSummariesResponse listPartitionSummaries(const string &catalogId, const string &database, const string &table, const Models::ListPartitionSummariesRequest &request);
 
       /**
-       * @summary Lists the partitions of a data table.
+       * @summary Retrieves the list of partitions for a data table.
        *
        * @param request ListPartitionsRequest
        * @param headers map
@@ -973,7 +991,7 @@ namespace DlfNext20250310
       Models::ListPartitionsResponse listPartitionsWithOptions(const string &catalogId, const string &database, const string &table, const Models::ListPartitionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists the partitions of a data table.
+       * @summary Retrieves the list of partitions for a data table.
        *
        * @param request ListPartitionsRequest
        * @return ListPartitionsResponse
@@ -981,7 +999,7 @@ namespace DlfNext20250310
       Models::ListPartitionsResponse listPartitions(const string &catalogId, const string &database, const string &table, const Models::ListPartitionsRequest &request);
 
       /**
-       * @summary Retrieves a list of partitions by their names.
+       * @summary Retrieves a list of partitions by name.
        *
        * @param request ListPartitionsByNamesRequest
        * @param headers map
@@ -991,7 +1009,7 @@ namespace DlfNext20250310
       Models::ListPartitionsByNamesResponse listPartitionsByNamesWithOptions(const string &catalogId, const string &database, const string &table, const Models::ListPartitionsByNamesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of partitions by their names.
+       * @summary Retrieves a list of partitions by name.
        *
        * @param request ListPartitionsByNamesRequest
        * @return ListPartitionsByNamesResponse
@@ -999,7 +1017,7 @@ namespace DlfNext20250310
       Models::ListPartitionsByNamesResponse listPartitionsByNames(const string &catalogId, const string &database, const string &table, const Models::ListPartitionsByNamesRequest &request);
 
       /**
-       * @summary Retrieves the permission information of a specified resource or a specified principal.
+       * @summary Retrieves the permissions for a specified resource or principal.
        *
        * @param request ListPermissionsRequest
        * @param headers map
@@ -1009,7 +1027,7 @@ namespace DlfNext20250310
       Models::ListPermissionsResponse listPermissionsWithOptions(const string &catalogId, const Models::ListPermissionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the permission information of a specified resource or a specified principal.
+       * @summary Retrieves the permissions for a specified resource or principal.
        *
        * @param request ListPermissionsRequest
        * @return ListPermissionsResponse
@@ -1017,7 +1035,7 @@ namespace DlfNext20250310
       Models::ListPermissionsResponse listPermissions(const string &catalogId, const Models::ListPermissionsRequest &request);
 
       /**
-       * @summary Retrieves shares.
+       * @summary Retrieves a list of provided shares.
        *
        * @param request ListProvidedSharesRequest
        * @param headers map
@@ -1027,7 +1045,7 @@ namespace DlfNext20250310
       Models::ListProvidedSharesResponse listProvidedSharesWithOptions(const Models::ListProvidedSharesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves shares.
+       * @summary Retrieves a list of provided shares.
        *
        * @param request ListProvidedSharesRequest
        * @return ListProvidedSharesResponse
@@ -1035,7 +1053,7 @@ namespace DlfNext20250310
       Models::ListProvidedSharesResponse listProvidedShares(const Models::ListProvidedSharesRequest &request);
 
       /**
-       * @summary Retrieves received shares.
+       * @summary Retrieves the list of accepted shares.
        *
        * @param request ListReceivedSharesRequest
        * @param headers map
@@ -1045,7 +1063,7 @@ namespace DlfNext20250310
       Models::ListReceivedSharesResponse listReceivedSharesWithOptions(const Models::ListReceivedSharesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves received shares.
+       * @summary Retrieves the list of accepted shares.
        *
        * @param request ListReceivedSharesRequest
        * @return ListReceivedSharesResponse
@@ -1053,7 +1071,7 @@ namespace DlfNext20250310
       Models::ListReceivedSharesResponse listReceivedShares(const Models::ListReceivedSharesRequest &request);
 
       /**
-       * @summary Queries a list of receivers.
+       * @summary Retrieves a list of recipients.
        *
        * @param request ListReceiversRequest
        * @param headers map
@@ -1063,7 +1081,7 @@ namespace DlfNext20250310
       Models::ListReceiversResponse listReceiversWithOptions(const Models::ListReceiversRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of receivers.
+       * @summary Retrieves a list of recipients.
        *
        * @param request ListReceiversRequest
        * @return ListReceiversResponse
@@ -1071,7 +1089,7 @@ namespace DlfNext20250310
       Models::ListReceiversResponse listReceivers(const Models::ListReceiversRequest &request);
 
       /**
-       * @summary Retrieves the users for a role.
+       * @summary Retrieves the list of users for a role.
        *
        * @param request ListRoleUsersRequest
        * @param headers map
@@ -1081,7 +1099,7 @@ namespace DlfNext20250310
       Models::ListRoleUsersResponse listRoleUsersWithOptions(const Models::ListRoleUsersRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the users for a role.
+       * @summary Retrieves the list of users for a role.
        *
        * @param request ListRoleUsersRequest
        * @return ListRoleUsersResponse
@@ -1089,7 +1107,7 @@ namespace DlfNext20250310
       Models::ListRoleUsersResponse listRoleUsers(const Models::ListRoleUsersRequest &request);
 
       /**
-       * @summary Retrieves roles.
+       * @summary Retrieves a list of roles.
        *
        * @param request ListRolesRequest
        * @param headers map
@@ -1099,7 +1117,7 @@ namespace DlfNext20250310
       Models::ListRolesResponse listRolesWithOptions(const Models::ListRolesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves roles.
+       * @summary Retrieves a list of roles.
        *
        * @param request ListRolesRequest
        * @return ListRolesResponse
@@ -1107,7 +1125,7 @@ namespace DlfNext20250310
       Models::ListRolesResponse listRoles(const Models::ListRolesRequest &request);
 
       /**
-       * @summary Gets the receivers of a share.
+       * @summary Retrieves the list of receivers in a share.
        *
        * @param request ListShareReceiversRequest
        * @param headers map
@@ -1117,7 +1135,7 @@ namespace DlfNext20250310
       Models::ListShareReceiversResponse listShareReceiversWithOptions(const string &share, const Models::ListShareReceiversRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Gets the receivers of a share.
+       * @summary Retrieves the list of receivers in a share.
        *
        * @param request ListShareReceiversRequest
        * @return ListShareReceiversResponse
@@ -1125,7 +1143,7 @@ namespace DlfNext20250310
       Models::ListShareReceiversResponse listShareReceivers(const string &share, const Models::ListShareReceiversRequest &request);
 
       /**
-       * @summary Retrieves shared resources.
+       * @summary Retrieves a list of shared resources.
        *
        * @param request ListShareResourcesRequest
        * @param headers map
@@ -1135,7 +1153,7 @@ namespace DlfNext20250310
       Models::ListShareResourcesResponse listShareResourcesWithOptions(const string &share, const Models::ListShareResourcesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves shared resources.
+       * @summary Retrieves a list of shared resources.
        *
        * @param request ListShareResourcesRequest
        * @return ListShareResourcesResponse
@@ -1143,7 +1161,7 @@ namespace DlfNext20250310
       Models::ListShareResourcesResponse listShareResources(const string &share, const Models::ListShareResourcesRequest &request);
 
       /**
-       * @summary Returns a list of table snapshots.
+       * @summary Lists the snapshots of a table.
        *
        * @param request ListSnapshotsRequest
        * @param headers map
@@ -1153,7 +1171,7 @@ namespace DlfNext20250310
       Models::ListSnapshotsResponse listSnapshotsWithOptions(const string &catalogId, const string &database, const string &table, const Models::ListSnapshotsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Returns a list of table snapshots.
+       * @summary Lists the snapshots of a table.
        *
        * @param request ListSnapshotsRequest
        * @return ListSnapshotsResponse
@@ -1161,7 +1179,7 @@ namespace DlfNext20250310
       Models::ListSnapshotsResponse listSnapshots(const string &catalogId, const string &database, const string &table, const Models::ListSnapshotsRequest &request);
 
       /**
-       * @summary Queries the details of tables.
+       * @summary Retrieves a list of table details.
        *
        * @param request ListTableDetailsRequest
        * @param headers map
@@ -1171,7 +1189,7 @@ namespace DlfNext20250310
       Models::ListTableDetailsResponse listTableDetailsWithOptions(const string &catalogId, const string &database, const Models::ListTableDetailsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of tables.
+       * @summary Retrieves a list of table details.
        *
        * @param request ListTableDetailsRequest
        * @return ListTableDetailsResponse
@@ -1179,7 +1197,7 @@ namespace DlfNext20250310
       Models::ListTableDetailsResponse listTableDetails(const string &catalogId, const string &database, const Models::ListTableDetailsRequest &request);
 
       /**
-       * @summary Retrieves a list of tables.
+       * @summary Retrieves a list of tables in the data lake.
        *
        * @param request ListTablesRequest
        * @param headers map
@@ -1189,7 +1207,7 @@ namespace DlfNext20250310
       Models::ListTablesResponse listTablesWithOptions(const string &catalogId, const string &database, const Models::ListTablesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of tables.
+       * @summary Retrieves a list of tables in the data lake.
        *
        * @param request ListTablesRequest
        * @return ListTablesResponse
@@ -1197,7 +1215,7 @@ namespace DlfNext20250310
       Models::ListTablesResponse listTables(const string &catalogId, const string &database, const Models::ListTablesRequest &request);
 
       /**
-       * @summary Retrieves the roles assigned to a user.
+       * @summary Retrieves a list of user roles.
        *
        * @param request ListUserRolesRequest
        * @param headers map
@@ -1207,7 +1225,7 @@ namespace DlfNext20250310
       Models::ListUserRolesResponse listUserRolesWithOptions(const Models::ListUserRolesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the roles assigned to a user.
+       * @summary Retrieves a list of user roles.
        *
        * @param request ListUserRolesRequest
        * @return ListUserRolesResponse
@@ -1233,7 +1251,7 @@ namespace DlfNext20250310
       Models::ListUsersResponse listUsers(const Models::ListUsersRequest &request);
 
       /**
-       * @summary Lists the details of one or more views.
+       * @summary Retrieves a list of view details.
        *
        * @param request ListViewDetailsRequest
        * @param headers map
@@ -1243,7 +1261,7 @@ namespace DlfNext20250310
       Models::ListViewDetailsResponse listViewDetailsWithOptions(const string &catalogId, const string &database, const Models::ListViewDetailsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists the details of one or more views.
+       * @summary Retrieves a list of view details.
        *
        * @param request ListViewDetailsRequest
        * @return ListViewDetailsResponse
@@ -1251,7 +1269,7 @@ namespace DlfNext20250310
       Models::ListViewDetailsResponse listViewDetails(const string &catalogId, const string &database, const Models::ListViewDetailsRequest &request);
 
       /**
-       * @summary Returns the names of views.
+       * @summary Retrieves the list of view names.
        *
        * @param request ListViewsRequest
        * @param headers map
@@ -1261,7 +1279,7 @@ namespace DlfNext20250310
       Models::ListViewsResponse listViewsWithOptions(const string &catalogId, const string &database, const Models::ListViewsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Returns the names of views.
+       * @summary Retrieves the list of view names.
        *
        * @param request ListViewsRequest
        * @return ListViewsResponse
@@ -1285,7 +1303,7 @@ namespace DlfNext20250310
       Models::RefreshUserSyncResponse refreshUserSync();
 
       /**
-       * @summary Revokes a role from one or more users.
+       * @summary Removes multiple users from a role.
        *
        * @param request RevokeRoleFromUsersRequest
        * @param headers map
@@ -1295,7 +1313,7 @@ namespace DlfNext20250310
       Models::RevokeRoleFromUsersResponse revokeRoleFromUsersWithOptions(const Models::RevokeRoleFromUsersRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Revokes a role from one or more users.
+       * @summary Removes multiple users from a role.
        *
        * @param request RevokeRoleFromUsersRequest
        * @return RevokeRoleFromUsersResponse
@@ -1373,7 +1391,25 @@ namespace DlfNext20250310
       Models::UntagResourcesResponse untagResources(const Models::UntagResourcesRequest &request);
 
       /**
-       * @summary Updates a DLF role.
+       * @summary Updates the tenant access control settings.
+       *
+       * @param request UpdateAccessControlSettingsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateAccessControlSettingsResponse
+       */
+      Models::UpdateAccessControlSettingsResponse updateAccessControlSettingsWithOptions(const Models::UpdateAccessControlSettingsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates the tenant access control settings.
+       *
+       * @param request UpdateAccessControlSettingsRequest
+       * @return UpdateAccessControlSettingsResponse
+       */
+      Models::UpdateAccessControlSettingsResponse updateAccessControlSettings(const Models::UpdateAccessControlSettingsRequest &request);
+
+      /**
+       * @summary Updates a role.
        *
        * @param request UpdateRoleRequest
        * @param headers map
@@ -1383,7 +1419,7 @@ namespace DlfNext20250310
       Models::UpdateRoleResponse updateRoleWithOptions(const Models::UpdateRoleRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates a DLF role.
+       * @summary Updates a role.
        *
        * @param request UpdateRoleRequest
        * @return UpdateRoleResponse
@@ -1391,7 +1427,7 @@ namespace DlfNext20250310
       Models::UpdateRoleResponse updateRole(const Models::UpdateRoleRequest &request);
 
       /**
-       * @summary Updates the users for a role.
+       * @summary Updates role users.
        *
        * @param request UpdateRoleUsersRequest
        * @param headers map
@@ -1401,7 +1437,7 @@ namespace DlfNext20250310
       Models::UpdateRoleUsersResponse updateRoleUsersWithOptions(const Models::UpdateRoleUsersRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the users for a role.
+       * @summary Updates role users.
        *
        * @param request UpdateRoleUsersRequest
        * @return UpdateRoleUsersResponse

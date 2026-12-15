@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The maximum number of records to return.
+    // The maximum number of results to return for the request.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Use this token to retrieve the next page of results. If this parameter is not returned, pass an empty string ("").
+    // The pagination token that is used to retrieve the next page of results. If the response does not include a token, pass an empty string ("") or an empty character (\"\").
     shared_ptr<string> pageToken_ {};
   };
 
