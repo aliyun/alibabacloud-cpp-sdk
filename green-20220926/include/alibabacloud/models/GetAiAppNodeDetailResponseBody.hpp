@@ -193,9 +193,9 @@ namespace Models
       shared_ptr<string> name_ {};
       // The risk level.
       shared_ptr<string> riskLevel_ {};
-      // The time when the event occurred. Specify the time in the yyyy-MM-dd HH:mm:ss format.
+      // The time when the event occurred, in the yyyy-MM-dd HH:mm:ss format.
       shared_ptr<string> time_ {};
-      // The trace ID, which is used to precisely query trace information.
+      // The trace ID, which is used to accurately query trace information.
       shared_ptr<string> traceId_ {};
       // The event type.
       shared_ptr<string> type_ {};
@@ -275,7 +275,7 @@ namespace Models
     shared_ptr<string> nodeName_ {};
     // The node type.
     shared_ptr<string> nodeType_ {};
-    // The request ID, which is assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
+    // The request ID provided by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // The risk level.
     shared_ptr<string> riskLevel_ {};

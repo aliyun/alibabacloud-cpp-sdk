@@ -528,9 +528,9 @@ namespace Green20220926
       Models::DescribeOnlineTestResultResponse describeOnlineTestResult(const Models::DescribeOnlineTestResultRequest &request);
 
       /**
-       * @summary Retrieves OSS results v2.
+       * @summary Retrieves OSS scan results V2.
        *
-       * @description This API operation must be used in conjunction with the Image Moderation Enhanced Edition API. After calling the Image Moderation Enhanced Edition API, you can call this operation to obtain more detection information. This API operation is free of charge.
+       * @description API operation must be used in conjunction with the Image Moderation Enhancement Edition API. After you call the Image Moderation Enhancement Edition API, you can call API operation to obtain more scan information. API operation is free of charge.
        *
        * @param request DescribeOssV2ResultRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -539,9 +539,9 @@ namespace Green20220926
       Models::DescribeOssV2ResultResponse describeOssV2ResultWithOptions(const Models::DescribeOssV2ResultRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves OSS results v2.
+       * @summary Retrieves OSS scan results V2.
        *
-       * @description This API operation must be used in conjunction with the Image Moderation Enhanced Edition API. After calling the Image Moderation Enhanced Edition API, you can call this operation to obtain more detection information. This API operation is free of charge.
+       * @description API operation must be used in conjunction with the Image Moderation Enhancement Edition API. After you call the Image Moderation Enhancement Edition API, you can call API operation to obtain more scan information. API operation is free of charge.
        *
        * @param request DescribeOssV2ResultRequest
        * @return DescribeOssV2ResultResponse
@@ -685,7 +685,7 @@ namespace Green20220926
       Models::GetAiAppDetailResponse getAiAppDetail(const Models::GetAiAppDetailRequest &request);
 
       /**
-       * @summary Retrieves the statistics of an AI application.
+       * @summary Retrieves the statistical data of an AI application.
        *
        * @param request GetAiAppDetailStatRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -694,7 +694,7 @@ namespace Green20220926
       Models::GetAiAppDetailStatResponse getAiAppDetailStatWithOptions(const Models::GetAiAppDetailStatRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the statistics of an AI application.
+       * @summary Retrieves the statistical data of an AI application.
        *
        * @param request GetAiAppDetailStatRequest
        * @return GetAiAppDetailStatResponse
@@ -721,7 +721,7 @@ namespace Green20220926
       /**
        * @summary Retrieves the details of an app node.
        *
-       * @description AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (to obtain the AppId) → GetAiAppDetailTopo (to obtain the NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.
+       * @description AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (obtain AppId) → GetAiAppDetailTopo (obtain NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.
        *
        * @param request GetAiAppNodeDetailRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -732,7 +732,7 @@ namespace Green20220926
       /**
        * @summary Retrieves the details of an app node.
        *
-       * @description AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (to obtain the AppId) → GetAiAppDetailTopo (to obtain the NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.
+       * @description AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (obtain AppId) → GetAiAppDetailTopo (obtain NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.
        *
        * @param request GetAiAppNodeDetailRequest
        * @return GetAiAppNodeDetailResponse
@@ -1120,7 +1120,7 @@ namespace Green20220926
       Models::GetOssCheckStatResponse getOssCheckStat(const Models::GetOssCheckStatRequest &request);
 
       /**
-       * @summary Retrieves the OSS detection user status.
+       * @summary Retrieves the user status for OSS detection.
        *
        * @param request GetOssCheckStatusRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1129,7 +1129,7 @@ namespace Green20220926
       Models::GetOssCheckStatusResponse getOssCheckStatusWithOptions(const Models::GetOssCheckStatusRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the OSS detection user status.
+       * @summary Retrieves the user status for OSS detection.
        *
        * @param request GetOssCheckStatusRequest
        * @return GetOssCheckStatusResponse
@@ -1785,7 +1785,7 @@ namespace Green20220926
       /**
        * @summary Saves the feature configuration.
        *
-       * @description Prerequisites: Before calling ModifyFeatureConfig, call GetFeatureConfig to query valid Type/Field combinations and their corresponding Config structures. Submit modifications based on the query results to avoid configuration update failures caused by invalid combinations.
+       * @description Prerequisites: Before you call ModifyFeatureConfig, call GetFeatureConfig to query valid Type and Field combinations and their corresponding Config structures. Submit modifications based on the query results to prevent configuration update failures caused by invalid combinations.
        *
        * @param request ModifyFeatureConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1796,7 +1796,7 @@ namespace Green20220926
       /**
        * @summary Saves the feature configuration.
        *
-       * @description Prerequisites: Before calling ModifyFeatureConfig, call GetFeatureConfig to query valid Type/Field combinations and their corresponding Config structures. Submit modifications based on the query results to avoid configuration update failures caused by invalid combinations.
+       * @description Prerequisites: Before you call ModifyFeatureConfig, call GetFeatureConfig to query valid Type and Field combinations and their corresponding Config structures. Submit modifications based on the query results to prevent configuration update failures caused by invalid combinations.
        *
        * @param request ModifyFeatureConfigRequest
        * @return ModifyFeatureConfigResponse
@@ -1838,7 +1838,7 @@ namespace Green20220926
       Models::OssCheckResultListResponse ossCheckResultList(const Models::OssCheckResultListRequest &request);
 
       /**
-       * @summary Saves and publishes the application configuration.
+       * @summary Saves and publishes the app configuration.
        *
        * @param request PublishAppConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1847,7 +1847,7 @@ namespace Green20220926
       Models::PublishAppConfigResponse publishAppConfigWithOptions(const Models::PublishAppConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Saves and publishes the application configuration.
+       * @summary Saves and publishes the app configuration.
        *
        * @param request PublishAppConfigRequest
        * @return PublishAppConfigResponse
@@ -1957,7 +1957,7 @@ namespace Green20220926
       Models::StopOnlineTestResponse stopOnlineTest(const Models::StopOnlineTestRequest &request);
 
       /**
-       * @summary Updates the scan status of an AI application.
+       * @summary Updates the scan status of AI applications.
        *
        * @param request UpdateAiAppScanStatusRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1966,7 +1966,7 @@ namespace Green20220926
       Models::UpdateAiAppScanStatusResponse updateAiAppScanStatusWithOptions(const Models::UpdateAiAppScanStatusRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the scan status of an AI application.
+       * @summary Updates the scan status of AI applications.
        *
        * @param request UpdateAiAppScanStatusRequest
        * @return UpdateAiAppScanStatusResponse

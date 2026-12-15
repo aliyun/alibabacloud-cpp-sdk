@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The ID of the AI application.
+    // The ID of the application, which is used to identify a specific AI application.
     // 
     // This parameter is required.
     shared_ptr<string> appId_ {};

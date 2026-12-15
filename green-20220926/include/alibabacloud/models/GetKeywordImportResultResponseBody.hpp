@@ -168,7 +168,7 @@ namespace Models
       shared_ptr<string> i18nKey_ {};
       // The list of keywords that are too long or too short.
       shared_ptr<vector<string>> illegalLengthKeywords_ {};
-      // The invalid count.
+      // The number of invalid keywords.
       shared_ptr<int32_t> invalidCount_ {};
       // The list of invalid keywords.
       shared_ptr<vector<string>> invalidKeywords_ {};
@@ -176,11 +176,11 @@ namespace Models
       shared_ptr<string> libId_ {};
       // The task progress percentage.
       shared_ptr<int32_t> progress_ {};
-      // The duplicate count.
+      // The number of duplicate keywords.
       shared_ptr<int32_t> repeatCount_ {};
       // The list of duplicate keywords.
       shared_ptr<vector<string>> repeatKeywords_ {};
-      // The success count.
+      // The number of successful keywords.
       shared_ptr<int32_t> successCount_ {};
       // The prompt message.
       shared_ptr<string> tips_ {};
@@ -234,9 +234,9 @@ namespace Models
     shared_ptr<GetKeywordImportResultResponseBody::Data> data_ {};
     // The detailed description of the error code.
     shared_ptr<string> msg_ {};
-    // The request ID assigned by the backend to uniquely identify the request. You can use this ID to troubleshoot issues.
+    // The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The success indicator.
+    // Indicates whether the request was successful.
     shared_ptr<bool> success_ {};
   };
 

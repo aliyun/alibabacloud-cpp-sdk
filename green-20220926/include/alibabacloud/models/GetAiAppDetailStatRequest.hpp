@@ -72,7 +72,7 @@ namespace Models
     shared_ptr<string> appId_ {};
     // The end time of the query. Specify the time in the YYYY-MM-DD HH:mm:ss format.
     shared_ptr<string> endTime_ {};
-    // The ID of the region where the application resides.
+    // The ID of the region to which the application belongs.
     shared_ptr<string> regionId_ {};
     // The start time of the query. Specify the time in the YYYY-MM-DD HH:mm:ss format.
     shared_ptr<string> startTime_ {};

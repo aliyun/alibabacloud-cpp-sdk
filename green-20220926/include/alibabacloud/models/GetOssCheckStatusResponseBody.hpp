@@ -94,17 +94,17 @@ namespace Models
 
 
   protected:
-    // Bid。
+    // The Alibaba Cloud account ID (Bid).
     shared_ptr<string> bid_ {};
     // Indicates whether the commodity is activated on Alibaba Cloud.
     shared_ptr<bool> buy_ {};
     // The commodity code.
     shared_ptr<string> commodityCode_ {};
-    // Indicates whether there is an overdue payment.
+    // Indicates whether the account has overdue payments.
     shared_ptr<bool> indebt_ {};
-    // Indicates whether Security Center is authorized.
+    // Indicates whether RAM authorization is granted.
     shared_ptr<string> ramStatus_ {};
-    // The ID assigned by the backend to uniquely identify a request. This ID can be used for troubleshooting.
+    // The ID assigned by the backend to uniquely identify a request. This ID can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the log analysis feature is authorized.
     shared_ptr<string> slsStatus_ {};

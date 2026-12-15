@@ -245,7 +245,7 @@ namespace Models
 
 
         protected:
-          // The confidence score. The value ranges from 0 to 100 and is rounded to two decimal places.
+          // The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.
           shared_ptr<string> confidence_ {};
           // The description of the Label field.
           shared_ptr<string> description_ {};
@@ -691,11 +691,11 @@ namespace Models
 
 
       protected:
-        // The AccountId parameter provided by the customer.
+        // The AccountId input parameter.
         shared_ptr<string> accountId_ {};
         // The machine-assisted moderation labels.
         shared_ptr<string> apiLabels_ {};
-        // The machine-assisted moderation time. The value is a UNIX/POSIX timestamp in milliseconds.
+        // The machine-assisted moderation time. The value is a UNIX timestamp in milliseconds.
         shared_ptr<string> apiRequestTime_ {};
         // The machine-assisted moderation risk level.
         shared_ptr<string> apiRiskLevel_ {};
@@ -705,13 +705,13 @@ namespace Models
         shared_ptr<string> apiTaskId_ {};
         // The application ID.
         shared_ptr<string> appId_ {};
-        // The attack level. The value is returned based on the configured high and low risk scores. Valid values:
+        // The attack level, which is returned based on the configured risk score thresholds. Valid values:
         // - high: High risk.
         // - medium: Medium risk.
         // - low: Low risk.
         // - none: No risk detected.
         shared_ptr<string> attackLevel_ {};
-        // The Model Studio request ID.
+        // The Model Studio RequestId.
         shared_ptr<string> bailianRequestId_ {};
         // The content.
         shared_ptr<string> content_ {};
@@ -723,7 +723,7 @@ namespace Models
         shared_ptr<string> ext_ {};
         // The feedback information.
         shared_ptr<string> extFeedback_ {};
-        // The reserved parameter.
+        // The reserved parameters.
         Darabonba::Json extra_ {};
         // The number of frames.
         shared_ptr<int64_t> frameCount_ {};
@@ -743,17 +743,17 @@ namespace Models
         shared_ptr<vector<string>> imageUrls_ {};
         // The labels.
         shared_ptr<string> labels_ {};
-        // The LiveId parameter provided by the customer.
+        // The LiveId input parameter.
         shared_ptr<string> liveId_ {};
         // The risk level of the malicious file.
         shared_ptr<string> maliciousFileLevel_ {};
         // The risk level of the malicious URL.
         shared_ptr<string> maliciousUrlLevel_ {};
-        // Specifies whether the task is exclusively manually reviewed.
+        // Specifies whether the moderation is exclusively manual.
         shared_ptr<bool> manualOnly_ {};
         // No labels.
         shared_ptr<vector<string>> noLabels_ {};
-        // The frame capture offset value.
+        // The frame capture offset.
         shared_ptr<int64_t> offset_ {};
         // The page number.
         shared_ptr<int64_t> pageNum_ {};
@@ -765,37 +765,37 @@ namespace Models
         shared_ptr<string> requestTime_ {};
         // The resource type.
         shared_ptr<string> resourceType_ {};
-        // The returned collection.
+        // The returned result set.
         shared_ptr<vector<Items::Result>> result_ {};
-        // The review labels.
+        // The manual review labels.
         shared_ptr<string> reviewLabels_ {};
-        // The review status.
+        // The manual review status.
         shared_ptr<string> reviewRiskLevel_ {};
-        // The review time. The value is a UNIX/POSIX timestamp in milliseconds.
+        // The manual review time. The value is a UNIX timestamp in milliseconds.
         shared_ptr<string> reviewTime_ {};
-        // The reviewer.
+        // The manual reviewer.
         shared_ptr<string> reviewUid_ {};
-        // Specifies whether the task has been reviewed.
+        // Specifies whether the task has been manually reviewed.
         shared_ptr<bool> reviewed_ {};
-        // The risk level. The value is returned based on the configured high and low risk scores. Valid values:
+        // The risk level, which is returned based on the configured risk score thresholds. Valid values:
         // - high: High risk.
         // - medium: Medium risk.
         // - low: Low risk.
         // - none: No risk detected.
         shared_ptr<string> riskLevel_ {};
-        // The details of the hit risk.
+        // The details of the matched risk.
         shared_ptr<string> riskTips_ {};
-        // The hit risk keywords.
+        // The matched risk keywords.
         shared_ptr<string> riskWords_ {};
         // The result details.
         shared_ptr<string> scanResult_ {};
         // The score.
         shared_ptr<float> score_ {};
-        // The sensitivity level. The value is returned based on the configured sensitivity scores. Valid values:
+        // The sensitivity level, which is returned based on the configured risk score thresholds. Valid values:
         // - **S1**: Low sensitivity.
         // - **S2**: Medium sensitivity.
-        // - **S3**: Relatively high sensitivity.
-        // - **S4**: High sensitivity.
+        // - **S3**: High sensitivity.
+        // - **S4**: Extremely high sensitivity.
         // - **S0**: Non-sensitive.
         shared_ptr<string> sensitiveLevel_ {};
         // The service code.
@@ -816,7 +816,7 @@ namespace Models
         shared_ptr<string> url_ {};
         // The audio labels.
         shared_ptr<vector<Darabonba::Json>> voiceLabels_ {};
-        // Specifies whether audio detection is enabled.
+        // Specifies whether audio scanning is enabled.
         shared_ptr<bool> voiceScanOpened_ {};
         // The audio service.
         shared_ptr<string> voiceService_ {};
@@ -920,7 +920,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The detailed description of the error code.
     shared_ptr<string> msg_ {};
-    // The ID assigned by the backend to uniquely identify the request. You can use this ID to troubleshoot issues.
+    // The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // The success flag.
     shared_ptr<bool> success_ {};

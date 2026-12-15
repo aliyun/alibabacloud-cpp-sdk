@@ -63,9 +63,7 @@ namespace Models
     shared_ptr<string> appIds_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};
-    // The status. Valid values:
-    // - enable: Enabled.
-    // - disable: Disabled.
+    // The status. Valid values: enable: Enabled. disable: Disabled.
     // 
     // This parameter is required.
     shared_ptr<string> status_ {};

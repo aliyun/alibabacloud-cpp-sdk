@@ -396,11 +396,11 @@ namespace Models
 
 
     protected:
-      // The bucket.
+      // The OSS bucket.
       shared_ptr<string> bucket_ {};
       // The error code.
       shared_ptr<string> code_ {};
-      // The detection modality type.
+      // The modality type.
       shared_ptr<string> contentType_ {};
       // Specifies whether automatic freezing is configured.
       shared_ptr<bool> freeze_ {};
@@ -408,7 +408,7 @@ namespace Models
       shared_ptr<string> freezeStatus_ {};
       // The freeze type.
       shared_ptr<string> freezeType_ {};
-      // The label details, which correspond to labels.
+      // The label details, which correspond to the labels.
       shared_ptr<vector<Items::LabelDetails>> labelDetails_ {};
       // The label 2 details, which correspond to labels2.
       shared_ptr<vector<Items::LabelDetails2>> labelDetails2_ {};
@@ -432,13 +432,13 @@ namespace Models
       shared_ptr<string> riskLevel_ {};
       // The overall risk level.
       shared_ptr<string> riskLevel0_ {};
-      // The audio and text risk levels.
+      // The audio and text risk level.
       shared_ptr<string> riskLevel2_ {};
-      // The result details.
+      // The scan result details.
       shared_ptr<string> scanResult_ {};
       // The service code.
       shared_ptr<string> serviceCode_ {};
-      // The automatic system freeze operation.
+      // The automatic freeze operation performed by the system.
       shared_ptr<string> sysDisposalStatus_ {};
       // The task ID.
       shared_ptr<string> taskId_ {};
@@ -490,7 +490,7 @@ namespace Models
     shared_ptr<int32_t> currentPage_ {};
     // The data on the current page.
     shared_ptr<vector<DescribeOssV2ResultResponseBody::Items>> items_ {};
-    // The page size.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
     // The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};

@@ -16,20 +16,26 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const ExportScanResultRequest& obj) { 
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(EndDate, endDate_);
+      DARABONBA_PTR_TO_JSON(ExportMode, exportMode_);
+      DARABONBA_PTR_TO_JSON(ExportName, exportName_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(Query, query_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(ResourceType, resourceType_);
+      DARABONBA_PTR_TO_JSON(Scene, scene_);
       DARABONBA_PTR_TO_JSON(Sort, sort_);
       DARABONBA_PTR_TO_JSON(StartDate, startDate_);
     };
     friend void from_json(const Darabonba::Json& j, ExportScanResultRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(EndDate, endDate_);
+      DARABONBA_PTR_FROM_JSON(ExportMode, exportMode_);
+      DARABONBA_PTR_FROM_JSON(ExportName, exportName_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(Query, query_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(ResourceType, resourceType_);
+      DARABONBA_PTR_FROM_JSON(Scene, scene_);
       DARABONBA_PTR_FROM_JSON(Sort, sort_);
       DARABONBA_PTR_FROM_JSON(StartDate, startDate_);
     };
@@ -45,8 +51,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
-        && this->endDate_ == nullptr && this->pageSize_ == nullptr && this->query_ == nullptr && this->regionId_ == nullptr && this->resourceType_ == nullptr
-        && this->sort_ == nullptr && this->startDate_ == nullptr; };
+        && this->endDate_ == nullptr && this->exportMode_ == nullptr && this->exportName_ == nullptr && this->pageSize_ == nullptr && this->query_ == nullptr
+        && this->regionId_ == nullptr && this->resourceType_ == nullptr && this->scene_ == nullptr && this->sort_ == nullptr && this->startDate_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -59,6 +65,20 @@ namespace Models
     void deleteEndDate() { this->endDate_ = nullptr;};
     inline string getEndDate() const { DARABONBA_PTR_GET_DEFAULT(endDate_, "") };
     inline ExportScanResultRequest& setEndDate(string endDate) { DARABONBA_PTR_SET_VALUE(endDate_, endDate) };
+
+
+    // exportMode Field Functions 
+    bool hasExportMode() const { return this->exportMode_ != nullptr;};
+    void deleteExportMode() { this->exportMode_ = nullptr;};
+    inline string getExportMode() const { DARABONBA_PTR_GET_DEFAULT(exportMode_, "") };
+    inline ExportScanResultRequest& setExportMode(string exportMode) { DARABONBA_PTR_SET_VALUE(exportMode_, exportMode) };
+
+
+    // exportName Field Functions 
+    bool hasExportName() const { return this->exportName_ != nullptr;};
+    void deleteExportName() { this->exportName_ = nullptr;};
+    inline string getExportName() const { DARABONBA_PTR_GET_DEFAULT(exportName_, "") };
+    inline ExportScanResultRequest& setExportName(string exportName) { DARABONBA_PTR_SET_VALUE(exportName_, exportName) };
 
 
     // pageSize Field Functions 
@@ -91,6 +111,13 @@ namespace Models
     inline ExportScanResultRequest& setResourceType(string resourceType) { DARABONBA_PTR_SET_VALUE(resourceType_, resourceType) };
 
 
+    // scene Field Functions 
+    bool hasScene() const { return this->scene_ != nullptr;};
+    void deleteScene() { this->scene_ = nullptr;};
+    inline string getScene() const { DARABONBA_PTR_GET_DEFAULT(scene_, "") };
+    inline ExportScanResultRequest& setScene(string scene) { DARABONBA_PTR_SET_VALUE(scene_, scene) };
+
+
     // sort Field Functions 
     bool hasSort() const { return this->sort_ != nullptr;};
     void deleteSort() { this->sort_ = nullptr;};
@@ -112,6 +139,10 @@ namespace Models
     shared_ptr<int32_t> currentPage_ {};
     // The end time of the query. Specify the time in the yyyy-MM-dd HH:mm:ss format.
     shared_ptr<string> endDate_ {};
+    // The export mode.
+    shared_ptr<string> exportMode_ {};
+    // The export name.
+    shared_ptr<string> exportName_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
     // The query content.
@@ -120,6 +151,8 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The resource type.
     shared_ptr<string> resourceType_ {};
+    // The export scenario.
+    shared_ptr<string> scene_ {};
     // The sort field.
     shared_ptr<map<string, string>> sort_ {};
     // The start time of the query. Specify the time in the yyyy-MM-dd HH:mm:ss format.

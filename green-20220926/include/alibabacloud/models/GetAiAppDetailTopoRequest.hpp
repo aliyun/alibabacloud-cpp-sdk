@@ -82,9 +82,9 @@ namespace Models
     protected:
       // The dimension.
       shared_ptr<string> dimension_ {};
-      // The end time. Format: YYYY-MM-DD HH:mm:ss.
+      // The end time. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> endTime_ {};
-      // The start time. Format: YYYY-MM-DD HH:mm:ss.
+      // The start time. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> startTime_ {};
     };
 
@@ -114,7 +114,7 @@ namespace Models
 
 
   protected:
-    // The ID of the AI application.
+    // The ID of the application, which is used to identify a specific AI application.
     // 
     // This parameter is required.
     shared_ptr<string> appId_ {};

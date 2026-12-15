@@ -122,13 +122,13 @@ namespace Models
     shared_ptr<int64_t> modelCount_ {};
     // The day-over-day comparison of the number of model invocations.
     shared_ptr<float> modelCountDau_ {};
-    // The request ID assigned by the backend to uniquely identify the request. You can use this ID to troubleshoot issues.
+    // The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // The number of risk events.
     shared_ptr<int64_t> riskEventCount_ {};
-    // The number of tokens consumed.
+    // The number of consumed tokens.
     shared_ptr<int64_t> tokenCount_ {};
-    // The day-over-day comparison of the number of tokens consumed.
+    // The day-over-day comparison of the number of consumed tokens.
     shared_ptr<float> tokenCountDau_ {};
   };
 

@@ -78,15 +78,15 @@ namespace Models
 
 
   protected:
-    // The end time in the `YYYY-MM-DD HH:mm:ss` format.
+    // The end time. The format is `YYYY-MM-DD HH:mm:ss`.
     shared_ptr<string> endDate_ {};
-    // The query conditions. This parameter is required and must be a valid JSON query condition, such as {"TaskId":"P_11TL5T"}. Before calling this operation, call GetStockOssCheckTasksList to obtain an available TaskId. If this parameter is not provided, the API returns a 400 error.
+    // The query conditions. This parameter is required. Specify a valid JSON string, such as {"TaskId":"P_11TL5T"}. Before calling this operation, call GetStockOssCheckTasksList to obtain an available TaskId. If this parameter is not provided, the API returns a 400 error.
     shared_ptr<string> query_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};
     // The sort field.
     shared_ptr<map<string, string>> sort_ {};
-    // The start time in the `YYYY-MM-DD HH:mm:ss` format.
+    // The start time. The format is `YYYY-MM-DD HH:mm:ss`.
     shared_ptr<string> startDate_ {};
   };
 
