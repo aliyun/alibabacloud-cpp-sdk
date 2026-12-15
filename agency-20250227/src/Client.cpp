@@ -855,6 +855,102 @@ GetSubPartnerOrderListResponse Client::getSubPartnerOrderList(const GetSubPartne
 }
 
 /**
+ * @summary 外呼-分页查询外呼记录列表
+ *
+ * @param request OutboundQueryRecordListRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return OutboundQueryRecordListResponse
+ */
+OutboundQueryRecordListResponse Client::outboundQueryRecordListWithOptions(const OutboundQueryRecordListRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCallStatus()) {
+    query["CallStatus"] = request.getCallStatus();
+  }
+
+  if (!!request.hasCallTimeEnd()) {
+    query["CallTimeEnd"] = request.getCallTimeEnd();
+  }
+
+  if (!!request.hasCallTimeStart()) {
+    query["CallTimeStart"] = request.getCallTimeStart();
+  }
+
+  if (!!request.hasCallerName()) {
+    query["CallerName"] = request.getCallerName();
+  }
+
+  if (!!request.hasCustomerName()) {
+    query["CustomerName"] = request.getCustomerName();
+  }
+
+  if (!!request.hasLanguage()) {
+    query["Language"] = request.getLanguage();
+  }
+
+  if (!!request.hasLeadName()) {
+    query["LeadName"] = request.getLeadName();
+  }
+
+  if (!!request.hasPageNum()) {
+    query["PageNum"] = request.getPageNum();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasPhoneLast4()) {
+    query["PhoneLast4"] = request.getPhoneLast4();
+  }
+
+  if (!!request.hasSortField()) {
+    query["SortField"] = request.getSortField();
+  }
+
+  if (!!request.hasSortOrder()) {
+    query["SortOrder"] = request.getSortOrder();
+  }
+
+  json body = {};
+  if (!!request.hasViewPartnerUid()) {
+    body["ViewPartnerUid"] = request.getViewPartnerUid();
+  }
+
+  if (!!request.hasViewRamUid()) {
+    body["ViewRamUid"] = request.getViewRamUid();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "OutboundQueryRecordList"},
+    {"version" , "2025-02-27"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<OutboundQueryRecordListResponse>();
+}
+
+/**
+ * @summary 外呼-分页查询外呼记录列表
+ *
+ * @param request OutboundQueryRecordListRequest
+ * @return OutboundQueryRecordListResponse
+ */
+OutboundQueryRecordListResponse Client::outboundQueryRecordList(const OutboundQueryRecordListRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return outboundQueryRecordListWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the details of a visit.
  *
  * @param request VisitDetailRequest

@@ -226,6 +226,23 @@ namespace Agency20250227
       Models::GetSubPartnerOrderListResponse getSubPartnerOrderList(const Models::GetSubPartnerOrderListRequest &request);
 
       /**
+       * @summary 外呼-分页查询外呼记录列表
+       *
+       * @param request OutboundQueryRecordListRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return OutboundQueryRecordListResponse
+       */
+      Models::OutboundQueryRecordListResponse outboundQueryRecordListWithOptions(const Models::OutboundQueryRecordListRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 外呼-分页查询外呼记录列表
+       *
+       * @param request OutboundQueryRecordListRequest
+       * @return OutboundQueryRecordListResponse
+       */
+      Models::OutboundQueryRecordListResponse outboundQueryRecordList(const Models::OutboundQueryRecordListRequest &request);
+
+      /**
        * @summary Queries the details of a visit.
        *
        * @param request VisitDetailRequest
