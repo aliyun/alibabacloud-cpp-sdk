@@ -140,9 +140,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
-    // The list of returned fields.
+    // The list of fields to return.
     shared_ptr<string> fieldsShrink_ {};
-    // The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. Split complex expressions into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
+    // The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. For complex expressions, split them into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
     shared_ptr<string> filterShrink_ {};
     // The maximum number of records to return in a single query. Valid values: 1 to 10000. Default value: 100. The actual number of records that can be returned is limited by the response size.
     shared_ptr<int32_t> maxResults_ {};
@@ -152,7 +152,7 @@ namespace Models
     shared_ptr<string> nodeId_ {};
     // The list of sorting rules.
     shared_ptr<string> orderByShrink_ {};
-    // The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.
+    // The ID of the region where the instance resides. The request uses the RDS endpoint of this region.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

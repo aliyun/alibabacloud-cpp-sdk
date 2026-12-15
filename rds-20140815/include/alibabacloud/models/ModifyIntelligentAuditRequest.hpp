@@ -75,11 +75,11 @@ namespace Models
 
 
   protected:
-    // The number of days to retain SQL asset details. If omitted, the existing configuration is retained. Default value when enabled for the first time: 7.
+    // The retention period of SQL analysis logs, in days. When you enable the feature through the API for the first time, the default value is 7 days. When you modify an existing configuration, omitting this parameter retains the original setting.
     shared_ptr<int32_t> auditRetentionDays_ {};
-    // The SQL asset switch. Valid values:
-    // - **enable**: Enables the SQL asset.
-    // - **disable**: Disables the SQL asset.
+    // The SQL analysis switch. Valid values:
+    // - **enable**: enables SQL analysis.
+    // - **disable**: disables SQL analysis.
     // 
     // This parameter is required.
     shared_ptr<string> auditSwitch_ {};
@@ -87,9 +87,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceName_ {};
-    // Specifies whether to retain legacy SLS SQL asset delivery. If omitted, the existing configuration is retained. Default value when enabled for the first time: **true**. Valid values:
-    // - **true**: Retains legacy SLS SQL asset delivery.
-    // - **false**: Does not retain legacy SLS SQL asset delivery.
+    // Specifies whether to retain the legacy Simple Log Service (SLS) audit log delivery. If this parameter is omitted, the existing configuration is retained. Default value for first-time enabling: **true**. Valid values:
+    // - **true**: retains the legacy SLS audit log delivery.
+    // - **false**: does not retain the legacy SLS audit log delivery.
     shared_ptr<bool> keepOldAudit_ {};
     // The region ID. You can call DescribeRegions to query the region ID.
     shared_ptr<string> regionId_ {};

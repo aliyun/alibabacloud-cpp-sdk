@@ -192,33 +192,33 @@ namespace Models
 
 
     protected:
-      // The SQL asset switch flag. This field is read separately from AuditStatus. Do not infer that the asset is enabled based on the success of the request.
+      // The SQL analysis switch flag. This field is read separately from AuditStatus. Do not infer that SQL analysis is enabled based solely on a successful request.
       shared_ptr<bool> auditEnabled_ {};
-      // The retention period of SQL asset details for the instance, in days. Valid values: 7, 30, 90, 180, and 365. If this parameter is omitted, the existing configuration is retained. The default value for the first time is 7.
+      // The retention period of SQL analysis details for the instance, in days. Valid values: 7, 30, 90, 180, and 365. If this parameter is omitted, the existing configuration is retained. The default value for the first configuration is 7.
       shared_ptr<int32_t> auditRetentionDays_ {};
-      // The current status of the SQL asset. Valid values: DISABLED, PENDING, ACTIVE, FAILED, UNKNOWN, and UNSUPPORTED. PENDING does not mean completed.
+      // The current status of SQL analysis. Valid values: DISABLED, PENDING, ACTIVE, FAILED, UNKNOWN, and UNSUPPORTED. PENDING indicates that the configuration is not complete.
       shared_ptr<string> auditStatus_ {};
-      // The configuration update time. The value is a UNIX timestamp in milliseconds.
+      // The time when the configuration was updated. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> configUpdatedAt_ {};
       // The ID of the ApsaraDB RDS instance. The instance must belong to the current caller account.
       shared_ptr<string> DBInstanceName_ {};
-      // The SQL asset delivery mode returned by the current service. The value is displayed based on the actual return. Do not infer billing or completeness based on the name.
+      // The SQL analysis delivery mode returned by the current service. The value is displayed as actually returned. Do not infer billing or completeness based on the name.
       shared_ptr<string> deliveryMode_ {};
-      // The database engine identifier, such as mysql. Do not infer the availability of a specific engine version based on this field.
+      // The database DPI engine identifier, such as mysql. Do not infer the availability of a specific DPI engine version based on this field.
       shared_ptr<string> engine_ {};
       // The error code of the current failed item or task. The actual returned value prevails.
       shared_ptr<string> errorCode_ {};
       // The error message of the current failed item or task. Retain the RequestId for troubleshooting.
       shared_ptr<string> errorMessage_ {};
-      // Specifies whether to retain the legacy SQL asset delivery. If this parameter is omitted, the existing configuration is retained. The default value for the first time is true.
+      // Specifies whether to retain the original audit log delivery configuration. If this parameter is omitted, the existing configuration is retained. The default value for the first configuration is true.
       shared_ptr<bool> keepOldAudit_ {};
-      // The ID of the most recent SQL asset change task for the instance. You can use this ID to query the task by calling the DescribeTaskInfo operation.
+      // The ID of the most recent SQL analysis change task for the instance. You can use this ID to query the task by calling the DescribeTaskInfo operation.
       shared_ptr<int64_t> lastTaskId_ {};
-      // The current pending or abnormal reason. An empty value alone does not prove that the task is completed.
+      // The current pending or exception reason. An empty value does not independently prove that the task is complete.
       shared_ptr<string> pendingReason_ {};
       // The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.
       shared_ptr<string> regionId_ {};
-      // The retention cleanup switch returned by the service. Do not infer that cleanup is enabled based solely on the retention days.
+      // The retention period cleanup switch returned by the service. Do not infer that cleanup is enabled based solely on the retention period.
       shared_ptr<bool> retentionCleanupEnabled_ {};
     };
 
@@ -284,17 +284,17 @@ namespace Models
 
 
   protected:
-    // The number of instances that have SQL assets enabled.
+    // The number of instances for which SQL analysis is enabled.
     shared_ptr<int32_t> enabledCount_ {};
     // The number of instances that failed to be queried or configured.
     shared_ptr<int32_t> failedCount_ {};
-    // The list of SQL asset configurations for instances.
+    // The list of SQL analysis configurations for instances.
     shared_ptr<vector<DescribeIntelligentAuditConfigsResponseBody::Items>> items_ {};
     // The cursor for the next page. An empty value indicates that the last page is reached.
     shared_ptr<string> nextToken_ {};
     // The number of instances returned on the current page.
     shared_ptr<int32_t> pageCount_ {};
-    // The number of instances with configuration changes in progress.
+    // The number of instances whose configurations are being changed.
     shared_ptr<int32_t> pendingCount_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

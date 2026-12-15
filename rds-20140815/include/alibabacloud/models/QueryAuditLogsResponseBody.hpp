@@ -116,9 +116,9 @@ namespace Models
       shared_ptr<int64_t> elapsedMillis_ {};
       // The number of rows returned in this response. This is not the total number of rows for the entire query or instance.
       shared_ptr<int64_t> returnedRows_ {};
-      // The number of bytes scanned by this query. This is not equal to the number of bytes returned or downloaded.
+      // The number of bytes scanned in this query. This value does not equal the number of bytes returned or downloaded.
       shared_ptr<int64_t> scannedBytes_ {};
-      // The number of rows scanned by this query. This is not equal to the number of rows returned.
+      // The number of rows scanned in this query. This value does not equal the number of rows returned.
       shared_ptr<int64_t> scannedRows_ {};
     };
 
@@ -178,13 +178,13 @@ namespace Models
 
 
     protected:
-      // The committed data watermark in ISO 8601 format. If this is earlier than the request end time, the entire window cannot be claimed as complete.
+      // The committed data watermark in ISO 8601 format. If this time is earlier than the request end time, the entire window cannot be considered complete.
       shared_ptr<string> completeThrough_ {};
       // The estimated data ingestion lag in seconds. A missing value indicates that the lag is unknown and is not defaulted to 0.
       shared_ptr<int64_t> ingestionLagSeconds_ {};
-      // The time of the most recent event in the currently visible data, in ISO 8601 format. This value may be empty.
+      // The time of the latest event in the currently visible data, in ISO 8601 format. This value may be null.
       shared_ptr<string> latestEventTime_ {};
-      // The current data completeness status. Combine this with CompleteThrough to determine window coverage. The status itself does not prove end-to-end zero loss.
+      // The current data completeness status. Combine this with CompleteThrough to determine window coverage. The status alone does not guarantee end-to-end zero data loss.
       shared_ptr<string> status_ {};
     };
 
@@ -283,21 +283,21 @@ namespace Models
 
 
     protected:
-      // The historical aggregation capability flag. Grouping is subject to Groupable, and aggregate functions are subject to the SupportedAggregateFunctions of the column.
+      // The legacy aggregation capability flag. Grouping is determined by Groupable, and aggregate functions are determined by SupportedAggregateFunctions for this column.
       shared_ptr<bool> aggregatable_ {};
       // The description of the field.
       shared_ptr<string> description_ {};
-      // Indicates whether the column can be used as a filter field. This is also subject to the limitations of SupportedOperators.
+      // Indicates whether the column can be used as a filter field. This is also constrained by SupportedOperators.
       shared_ptr<bool> filterable_ {};
-      // The name of the field. The original name returned by the current schema is used during the query.
+      // The field name. The original name defined in the current schema is used for queries.
       shared_ptr<string> name_ {};
       // Indicates whether the column allows null values. Missing values cannot be forcibly converted to zero or empty strings.
       shared_ptr<bool> nullable_ {};
       // Indicates whether the column can be used as an OrderBy field.
       shared_ptr<bool> sortable_ {};
-      // The filter operators supported by the field. Arbitrary operators cannot be used simply because the field is readable.
+      // The filter operators supported by this field. Not all operators can be used simply because the field is readable.
       shared_ptr<vector<string>> supportedOperators_ {};
-      // The logical type of the field. Values such as numbers, booleans, timestamps, and nulls are processed based on this type.
+      // The logical type of the field. Numerical, Boolean, time, and null values are processed based on this type.
       shared_ptr<string> type_ {};
     };
 
@@ -420,27 +420,27 @@ namespace Models
     shared_ptr<QueryAuditLogsResponseBody::DataCompleteness> dataCompleteness_ {};
     // Indicates whether the result is from a dry run.
     shared_ptr<bool> dryRun_ {};
-    // The estimated number of bytes to be scanned. This is returned during a dry run.
+    // The estimated number of bytes to scan. This is returned only during a dry run.
     shared_ptr<int64_t> estimatedScannedBytes_ {};
-    // The maximum number of records to return for this query.
+    // The maximum number of records returned for this query.
     shared_ptr<int32_t> maxResults_ {};
-    // The cursor for the next page. An empty value indicates that no more data is available.
+    // The token for the next page. An empty value indicates that no more data is available.
     shared_ptr<string> nextToken_ {};
     // The query ID.
     shared_ptr<string> queryId_ {};
-    // The list of SQL asset detail records. Each record is a dynamic key-value structure, and the field types are defined by the columns with the same names in Columns.
+    // The list of SQL analysis detail records. Each record uses a dynamic key-value structure, and field types are defined by the corresponding columns in Columns.
     shared_ptr<vector<Darabonba::Json>> records_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
     // The schema version.
     shared_ptr<string> schemaVersion_ {};
-    // The snapshot ID used for the detail pagination chain in this request. Subsequent pages maintain the same snapshot ID.
+    // The snapshot ID used for the detail pagination chain in this request. Subsequent pages use the same snapshot ID.
     shared_ptr<string> snapshotId_ {};
     // The query statistics information.
     shared_ptr<QueryAuditLogsResponseBody::Statistics> statistics_ {};
-    // Indicates whether the result is truncated.
+    // Indicates whether the results are truncated.
     shared_ptr<bool> truncated_ {};
-    // The list of warning messages.
+    // The list of warnings.
     shared_ptr<vector<string>> warnings_ {};
   };
 

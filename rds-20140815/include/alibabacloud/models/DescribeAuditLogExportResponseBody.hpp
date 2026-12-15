@@ -144,7 +144,7 @@ namespace Models
     shared_ptr<int64_t> exportedRows_ {};
     // The name of the exported file.
     shared_ptr<string> fileName_ {};
-    // The size of the exported file. Unit: bytes.
+    // The size of the exported file, in bytes.
     shared_ptr<int64_t> fileSize_ {};
     // The progress of the task. Valid values: 0 to 100.
     shared_ptr<int32_t> progress_ {};

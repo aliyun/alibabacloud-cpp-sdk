@@ -136,9 +136,9 @@ namespace Models
   protected:
     // The data integrity information.
     shared_ptr<DescribeAuditDataFreshnessResponseBody::DataCompleteness> dataCompleteness_ {};
-    // The last check time.
+    // The time of the last check.
     shared_ptr<string> lastCheckedTime_ {};
-    // The last successful data lake ingestion time.
+    // The time of the last successful data lake ingestion.
     shared_ptr<string> lastSuccessfulIngestionTime_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

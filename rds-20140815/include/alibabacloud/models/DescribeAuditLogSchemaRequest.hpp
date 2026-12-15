@@ -61,11 +61,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
-    // The region ID of the instance. The request uses the RDS endpoint of this region.
+    // The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The schema version. If not specified, the latest version is returned by default.
+    // The schema version. If you do not specify this parameter, the latest version is returned by default.
     shared_ptr<string> schemaVersion_ {};
   };
 

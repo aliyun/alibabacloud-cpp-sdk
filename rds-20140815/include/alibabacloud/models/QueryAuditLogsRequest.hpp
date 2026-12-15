@@ -90,7 +90,7 @@ namespace Models
     protected:
       // The sort direction. Valid values: asc and desc.
       shared_ptr<string> direction_ {};
-      // The sort field.
+      // The field by which to sort.
       shared_ptr<string> field_ {};
     };
 
@@ -168,11 +168,11 @@ namespace Models
 
 
       protected:
-        // The field name allowed by the current schema. This field is not used by logical filter operators.
+        // The field name allowed by the current schema. This field is not used by logical Filter operators.
         shared_ptr<string> field_ {};
-        // The filter operator. Use the SupportedOperators of this field in the current schema. Logical conditions only support one level of scalar subconditions.
+        // The filter operator. Use the SupportedOperators of the field in the current schema. Logical conditions support only one level of scalar subconditions.
         shared_ptr<string> operator_ {};
-        // The value used for single-value filtering, encoded as a string according to the field type. It is not used for IN, NOT_IN, or BETWEEN.
+        // The value used for single-value filtering, encoded as a string according to the field type. This is not used for IN, NOT_IN, or BETWEEN.
         shared_ptr<string> value_ {};
       };
 
@@ -327,9 +327,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
-    // The list of returned fields.
+    // The list of fields to return.
     shared_ptr<vector<string>> fields_ {};
-    // The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. Split complex expressions into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
+    // The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. For complex expressions, split them into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
     shared_ptr<QueryAuditLogsRequest::Filter> filter_ {};
     // The maximum number of records to return in a single query. Valid values: 1 to 10000. Default value: 100. The actual number of records that can be returned is limited by the response size.
     shared_ptr<int32_t> maxResults_ {};
@@ -339,7 +339,7 @@ namespace Models
     shared_ptr<string> nodeId_ {};
     // The list of sorting rules.
     shared_ptr<vector<QueryAuditLogsRequest::OrderBy>> orderBy_ {};
-    // The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.
+    // The ID of the region where the instance resides. The request uses the RDS endpoint of this region.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

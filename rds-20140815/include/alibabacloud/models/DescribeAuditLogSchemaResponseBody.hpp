@@ -224,7 +224,7 @@ namespace Models
       shared_ptr<string> description_ {};
       // Indicates whether the column can be used as a filter field. This is also subject to the limits of SupportedOperators.
       shared_ptr<bool> filterable_ {};
-      // Indicates whether the column can be used as a grouping dimension. This cannot be inferred from Aggregatable.
+      // Indicates whether the column can be used as a grouping dimension. You cannot infer this from Aggregatable.
       shared_ptr<bool> groupable_ {};
       // The maximum number of UTF-8 bytes for a single text keyword.
       shared_ptr<int32_t> maxKeywordBytes_ {};
@@ -238,9 +238,9 @@ namespace Models
       shared_ptr<bool> sensitive_ {};
       // Indicates whether the column can be used as an OrderBy field.
       shared_ptr<bool> sortable_ {};
-      // The aggregate functions allowed for the field. This cannot be inferred from the global function list.
+      // The aggregate functions allowed for the field. You cannot infer this from the global function list.
       shared_ptr<vector<string>> supportedAggregateFunctions_ {};
-      // The supported filter operators for the field. You cannot use arbitrary operators just because the field is readable.
+      // The filter operators supported by the field. You cannot use arbitrary operators just because the field is readable.
       shared_ptr<vector<string>> supportedOperators_ {};
       // The text match semantics.
       shared_ptr<string> textMatchMode_ {};
@@ -395,21 +395,21 @@ namespace Models
 
 
   protected:
-    // The summary of the service field policy and the current lake capability version. Re-obtain this information after it changes.
+    // The summary of the service field policy and the current data lake capability version. Re-obtain this value after it changes.
     shared_ptr<string> capabilityVersion_ {};
     // The list of audit fields.
     shared_ptr<vector<DescribeAuditLogSchemaResponseBody::Columns>> columns_ {};
-    // The logical table name of SQL asset details.
+    // The logical table name for SQL analysis details.
     shared_ptr<string> logicalTable_ {};
-    // The maximum number of aggregate metrics.
+    // The maximum number of aggregate measures.
     shared_ptr<int32_t> maxAggregateMeasures_ {};
-    // The maximum number of aggregate results.
+    // The maximum number of aggregate result rows.
     shared_ptr<int32_t> maxAggregateRows_ {};
     // The maximum depth of the filter tree.
     shared_ptr<int32_t> maxFilterDepth_ {};
     // The maximum number of nodes in the filter tree.
     shared_ptr<int32_t> maxFilterNodes_ {};
-    // The maximum total number of list filter values in the entire request.
+    // The maximum total number of filter values in the IN list for the entire request.
     shared_ptr<int32_t> maxInValues_ {};
     // The maximum page size.
     shared_ptr<int32_t> maxPageSize_ {};
@@ -425,13 +425,13 @@ namespace Models
     shared_ptr<string> schemaVersion_ {};
     // The list of supported aggregate functions.
     shared_ptr<vector<string>> supportedAggregateFunctions_ {};
-    // The aggregate functions that allow attached filters.
+    // The aggregate functions that allow an attached filter.
     shared_ptr<vector<string>> supportedFilteredAggregateFunctions_ {};
     // The list of supported time bucket granularities.
     shared_ptr<vector<string>> supportedTimeBuckets_ {};
-    // Indicates whether dry-run queries are supported.
+    // Indicates whether dry-run query estimation is supported.
     shared_ptr<bool> supportsDryRun_ {};
-    // Indicates whether the source fields required for NodeId queries in MySQL clusters are available. This applies only to QueryAuditLogs and AggregateAuditLogs.
+    // Indicates whether the source fields required for MySQL cluster NodeId queries are available. This applies only to QueryAuditLogs and AggregateAuditLogs.
     shared_ptr<bool> supportsNodeId_ {};
   };
 
