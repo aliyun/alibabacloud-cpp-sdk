@@ -68,7 +68,7 @@ namespace Models
   protected:
     // The cluster identifier.
     shared_ptr<string> clusterId_ {};
-    // The current page number (starting from 1).
+    // The current page number, starting from 1.
     shared_ptr<int64_t> current_ {};
     // The instance ID.
     shared_ptr<string> instance_ {};

@@ -43,13 +43,13 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Authorizes SysOM to diagnose ECS instances under the current account. You must call this operation to authorize diagnostics on a specific ECS instance before you can call the InvokeDiagnosis operation to initiate diagnostics on it.
+ * @summary Authorizes SysOM to diagnose ECS instances within the current account. You can call the InvokeDiagnosis operation to initiate a diagnosis for a specific ECS instance only after you call this operation to grant the authorization.
  *
- * @description >Notice: The diagnostics feature requires a service-linked role to be created under the Resource Access Management (RAM) user. Invoking this operation automatically checks whether the service-linked role exists and creates it if it does not. The RAM user that invokes this operation must have the ram:CreateServiceLinkedRole permission.</notice>
- * Note the following when you invoke this operation to authorize SysOM to diagnose ECS instances:
- * - Each authorization is valid for 7 days. After 7 days, the authorization expires and you must invoke this operation again to re-authorize.
- * - If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you invoke this operation, automatic creation is performed. The Resource Access Management (RAM) user that invokes this operation must have the `ram:CreateServiceLinkedRole` permission.
- * - When you invoke this operation to authorize diagnostics on a specific instance, the label `sysom:diagnosis` is automatically associated with the target ECS instance. SysOM only allows diagnostics on instances that have this label.
+ * @description >Notice: The diagnosis feature requires a service-linked role to be created for the Resource Access Management (RAM) user. When you call this operation, the system automatically checks whether the service-linked role is created. If the service-linked role does not exist, the system automatically creates it. This requires the RAM user that calls this operation to have the ram:CreateServiceLinkedRole permission.</notice>
+ * Take note of the following items when you call this operation to authorize SysOM to diagnose ECS instances:
+ * - Each authorization is valid for 7 days. After 7 days, the authorization expires, and you must call this operation again to grant the authorization.
+ * - If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you call this operation to grant the authorization, the system automatically creates it. This requires the RAM user that calls this operation to have the `ram:CreateServiceLinkedRole` permission.
+ * - When you call this operation to authorize the diagnosis for a specific instance, the system automatically adds the `sysom:diagnosis` tag to the destination ECS instance. SysOM can diagnose only instances that have this tag.
  *
  * @param request AuthDiagnosisRequest
  * @param headers map
@@ -90,13 +90,13 @@ AuthDiagnosisResponse Client::authDiagnosisWithOptions(const AuthDiagnosisReques
 }
 
 /**
- * @summary Authorizes SysOM to diagnose ECS instances under the current account. You must call this operation to authorize diagnostics on a specific ECS instance before you can call the InvokeDiagnosis operation to initiate diagnostics on it.
+ * @summary Authorizes SysOM to diagnose ECS instances within the current account. You can call the InvokeDiagnosis operation to initiate a diagnosis for a specific ECS instance only after you call this operation to grant the authorization.
  *
- * @description >Notice: The diagnostics feature requires a service-linked role to be created under the Resource Access Management (RAM) user. Invoking this operation automatically checks whether the service-linked role exists and creates it if it does not. The RAM user that invokes this operation must have the ram:CreateServiceLinkedRole permission.</notice>
- * Note the following when you invoke this operation to authorize SysOM to diagnose ECS instances:
- * - Each authorization is valid for 7 days. After 7 days, the authorization expires and you must invoke this operation again to re-authorize.
- * - If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you invoke this operation, automatic creation is performed. The Resource Access Management (RAM) user that invokes this operation must have the `ram:CreateServiceLinkedRole` permission.
- * - When you invoke this operation to authorize diagnostics on a specific instance, the label `sysom:diagnosis` is automatically associated with the target ECS instance. SysOM only allows diagnostics on instances that have this label.
+ * @description >Notice: The diagnosis feature requires a service-linked role to be created for the Resource Access Management (RAM) user. When you call this operation, the system automatically checks whether the service-linked role is created. If the service-linked role does not exist, the system automatically creates it. This requires the RAM user that calls this operation to have the ram:CreateServiceLinkedRole permission.</notice>
+ * Take note of the following items when you call this operation to authorize SysOM to diagnose ECS instances:
+ * - Each authorization is valid for 7 days. After 7 days, the authorization expires, and you must call this operation again to grant the authorization.
+ * - If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you call this operation to grant the authorization, the system automatically creates it. This requires the RAM user that calls this operation to have the `ram:CreateServiceLinkedRole` permission.
+ * - When you call this operation to authorize the diagnosis for a specific instance, the system automatically adds the `sysom:diagnosis` tag to the destination ECS instance. SysOM can diagnose only instances that have this tag.
  *
  * @param request AuthDiagnosisRequest
  * @return AuthDiagnosisResponse
@@ -108,7 +108,7 @@ AuthDiagnosisResponse Client::authDiagnosis(const AuthDiagnosisRequest &request)
 }
 
 /**
- * @summary Checks whether resources such as clusters and nodes support the current configuration.
+ * @summary Checks whether resources (clusters and nodes) support the current configuration.
  *
  * @description The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
  *
@@ -163,7 +163,7 @@ CheckAgentConfigSupportedResponse Client::checkAgentConfigSupportedWithOptions(c
 }
 
 /**
- * @summary Checks whether resources such as clusters and nodes support the current configuration.
+ * @summary Checks whether resources (clusters and nodes) support the current configuration.
  *
  * @description The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
  *
@@ -177,9 +177,9 @@ CheckAgentConfigSupportedResponse Client::checkAgentConfigSupported(const CheckA
 }
 
 /**
- * @summary Checks whether target instances are supported by SysOM.
+ * @summary Checks whether the target instance is supported by SysOM.
  *
- * @description The instance list returned by this operation contains only instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+ * @description The instance list obtained by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
  *
  * @param request CheckInstanceSupportRequest
  * @param headers map
@@ -216,9 +216,9 @@ CheckInstanceSupportResponse Client::checkInstanceSupportWithOptions(const Check
 }
 
 /**
- * @summary Checks whether target instances are supported by SysOM.
+ * @summary Checks whether the target instance is supported by SysOM.
  *
- * @description The instance list returned by this operation contains only instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+ * @description The instance list obtained by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
  *
  * @param request CheckInstanceSupportRequest
  * @return CheckInstanceSupportResponse
@@ -230,7 +230,7 @@ CheckInstanceSupportResponse Client::checkInstanceSupport(const CheckInstanceSup
 }
 
 /**
- * @summary Invokes the CPU high agent streaming SSE interface.
+ * @summary Streams responses from the high CPU agent.
  *
  * @param request CpuHighAgentStreamResponseRequest
  * @param headers map
@@ -277,7 +277,7 @@ return Darabonba::FutureGenerator<json>(__retrun);
 }
 
 /**
- * @summary Invokes the CPU high agent streaming SSE interface.
+ * @summary Streams responses from the high CPU agent.
  *
  * @param request CpuHighAgentStreamResponseRequest
  * @param headers map
@@ -310,7 +310,7 @@ CpuHighAgentStreamResponseResponse Client::cpuHighAgentStreamResponseWithOptions
 }
 
 /**
- * @summary Invokes the CPU high agent streaming SSE interface.
+ * @summary Streams responses from the high CPU agent.
  *
  * @param request CpuHighAgentStreamResponseRequest
  * @return CpuHighAgentStreamResponseResponse
@@ -507,8 +507,8 @@ CreateAlertStrategyResponse Client::createAlertStrategy(const CreateAlertStrateg
 /**
  * @summary Creates a VPC endpoint connection for a cluster.
  *
- * @description - Use this operation together with the call_sseapi operation in the aliyun-tea-openapi-inner package.
- * - Populate the parameters based on the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.
+ * @description - Must be used with the call_sseapi operation in the aliyun-tea-openapi-inner package.
+ * - Populate the parameters according to the input parameters of the general LLM service, convert the parameters to a string, and assign the string to llmParamString.
  * - Convert the returned string to a dictionary before use. Refer to the response format of the general LLM service.
  *
  * @param request CreateClusterVpcEndpointConnectionRequest
@@ -552,8 +552,8 @@ CreateClusterVpcEndpointConnectionResponse Client::createClusterVpcEndpointConne
 /**
  * @summary Creates a VPC endpoint connection for a cluster.
  *
- * @description - Use this operation together with the call_sseapi operation in the aliyun-tea-openapi-inner package.
- * - Populate the parameters based on the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.
+ * @description - Must be used with the call_sseapi operation in the aliyun-tea-openapi-inner package.
+ * - Populate the parameters according to the input parameters of the general LLM service, convert the parameters to a string, and assign the string to llmParamString.
  * - Convert the returned string to a dictionary before use. Refer to the response format of the general LLM service.
  *
  * @param request CreateClusterVpcEndpointConnectionRequest
@@ -682,7 +682,7 @@ CreateInstanceInspectionResponse Client::createInstanceInspection(const CreateIn
 }
 
 /**
- * @summary Creates an intelligent breakdown diagnostic node to diagnose the vmcore or dmesg log file specified in the input parameters.
+ * @summary Creates an intelligent breakdown diagnostic task to diagnose the vmcore or dmesg log files specified in the parameters.
  *
  * @param request CreateVmcoreDiagnosisTaskRequest
  * @param headers map
@@ -731,7 +731,7 @@ CreateVmcoreDiagnosisTaskResponse Client::createVmcoreDiagnosisTaskWithOptions(c
 }
 
 /**
- * @summary Creates an intelligent breakdown diagnostic node to diagnose the vmcore or dmesg log file specified in the input parameters.
+ * @summary Creates an intelligent breakdown diagnostic task to diagnose the vmcore or dmesg log files specified in the parameters.
  *
  * @param request CreateVmcoreDiagnosisTaskRequest
  * @return CreateVmcoreDiagnosisTaskResponse
@@ -837,7 +837,7 @@ DeleteAlertDestinationResponse Client::deleteAlertDestination(const DeleteAlertD
 }
 
 /**
- * @summary Deletes an alert policy for push alerting.
+ * @summary Deletes an alert push policy.
  *
  * @param request DeleteAlertStrategyRequest
  * @param headers map
@@ -870,7 +870,7 @@ DeleteAlertStrategyResponse Client::deleteAlertStrategyWithOptions(const DeleteA
 }
 
 /**
- * @summary Deletes an alert policy for push alerting.
+ * @summary Deletes an alert push policy.
  *
  * @param request DeleteAlertStrategyRequest
  * @return DeleteAlertStrategyResponse
@@ -884,11 +884,11 @@ DeleteAlertStrategyResponse Client::deleteAlertStrategy(const DeleteAlertStrateg
 /**
  * @summary Deletes a specified Copilot session.
  *
- * @description - You can delete only the sessions of the current user.
- * - You cannot delete a session that has an ongoing execution. Call the GenerateCopilotStreamResponse operation and send action=stop to stop the execution before you delete the session.
- * - After a session is deleted, you can no longer retrieve the session or its history by calling the session query operation.
- * - An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed if you repeatedly delete the same session.
- * - Deleting a session does not roll back executed operations or delete the scheduled task that created the session.
+ * @description - You can only delete sessions that belong to the current user.
+ * - You cannot delete a session if it has an ongoing execution. Send `action=stop` by calling the GenerateCopilotStreamResponse operation first, and delete the session after you confirm that the execution has ended.
+ * - After a session is deleted, you can no longer retrieve the session or its history by calling session query operations.
+ * - An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed for repeated deletions of the same session.
+ * - Deleting a session does not revoke executed operations or delete the scheduled task that created the session.
  *
  * @param request DeleteCopilotSessionRequest
  * @param headers map
@@ -927,11 +927,11 @@ DeleteCopilotSessionResponse Client::deleteCopilotSessionWithOptions(const Delet
 /**
  * @summary Deletes a specified Copilot session.
  *
- * @description - You can delete only the sessions of the current user.
- * - You cannot delete a session that has an ongoing execution. Call the GenerateCopilotStreamResponse operation and send action=stop to stop the execution before you delete the session.
- * - After a session is deleted, you can no longer retrieve the session or its history by calling the session query operation.
- * - An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed if you repeatedly delete the same session.
- * - Deleting a session does not roll back executed operations or delete the scheduled task that created the session.
+ * @description - You can only delete sessions that belong to the current user.
+ * - You cannot delete a session if it has an ongoing execution. Send `action=stop` by calling the GenerateCopilotStreamResponse operation first, and delete the session after you confirm that the execution has ended.
+ * - After a session is deleted, you can no longer retrieve the session or its history by calling session query operations.
+ * - An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed for repeated deletions of the same session.
+ * - Deleting a session does not revoke executed operations or delete the scheduled task that created the session.
  *
  * @param request DeleteCopilotSessionRequest
  * @return DeleteCopilotSessionResponse
@@ -943,9 +943,9 @@ DeleteCopilotSessionResponse Client::deleteCopilotSession(const DeleteCopilotSes
 }
 
 /**
- * @summary Queries metric data.
+ * @summary Queries metrics.
  *
- * @description The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+ * @description The instance list obtained by this API operation contains only the machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
  *
  * @param request DescribeMetricListRequest
  * @param headers map
@@ -990,9 +990,9 @@ DescribeMetricListResponse Client::describeMetricListWithOptions(const DescribeM
 }
 
 /**
- * @summary Queries metric data.
+ * @summary Queries metrics.
  *
- * @description The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+ * @description The instance list obtained by this API operation contains only the machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
  *
  * @param request DescribeMetricListRequest
  * @return DescribeMetricListResponse
@@ -1004,10 +1004,10 @@ DescribeMetricListResponse Client::describeMetricList(const DescribeMetricListRe
 }
 
 /**
- * @summary Retrieves the response result from the Copilot service.
+ * @summary Retrieves the response from the Copilot service.
  *
- * @description - Populate parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
- * - Convert the returned data from a string to a dict before use. Refer to the standard LLM service response format.
+ * @description - Populate the parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
+ * - Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.
  *
  * @param request GenerateCopilotResponseRequest
  * @param headers map
@@ -1040,10 +1040,10 @@ GenerateCopilotResponseResponse Client::generateCopilotResponseWithOptions(const
 }
 
 /**
- * @summary Retrieves the response result from the Copilot service.
+ * @summary Retrieves the response from the Copilot service.
  *
- * @description - Populate parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
- * - Convert the returned data from a string to a dict before use. Refer to the standard LLM service response format.
+ * @description - Populate the parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
+ * - Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.
  *
  * @param request GenerateCopilotResponseRequest
  * @return GenerateCopilotResponseResponse
@@ -1055,11 +1055,11 @@ GenerateCopilotResponseResponse Client::generateCopilotResponse(const GenerateCo
 }
 
 /**
- * @summary Provides a streaming SSE interface for the OS Copilot service.
+ * @summary Calls the streaming Copilot service API.
  *
- * @description - Use this operation together with the call_sseapi interface in the aliyun-tea-openapi-inner package.
+ * @description - Must be used in conjunction with the call_sseapi method of the aliyun-tea-openapi-inner package.
  * - Populate the parameters based on the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
- * - Convert the returned string data to a dict before use. Refer to the standard LLM service response format.
+ * - Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.
  *
  * @param request GenerateCopilotStreamResponseRequest
  * @param headers map
@@ -1106,11 +1106,11 @@ return Darabonba::FutureGenerator<json>(__retrun);
 }
 
 /**
- * @summary Provides a streaming SSE interface for the OS Copilot service.
+ * @summary Calls the streaming Copilot service API.
  *
- * @description - Use this operation together with the call_sseapi interface in the aliyun-tea-openapi-inner package.
+ * @description - Must be used in conjunction with the call_sseapi method of the aliyun-tea-openapi-inner package.
  * - Populate the parameters based on the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
- * - Convert the returned string data to a dict before use. Refer to the standard LLM service response format.
+ * - Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.
  *
  * @param request GenerateCopilotStreamResponseRequest
  * @param headers map
@@ -1143,11 +1143,11 @@ GenerateCopilotStreamResponseResponse Client::generateCopilotStreamResponseWithO
 }
 
 /**
- * @summary Provides a streaming SSE interface for the OS Copilot service.
+ * @summary Calls the streaming Copilot service API.
  *
- * @description - Use this operation together with the call_sseapi interface in the aliyun-tea-openapi-inner package.
+ * @description - Must be used in conjunction with the call_sseapi method of the aliyun-tea-openapi-inner package.
  * - Populate the parameters based on the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
- * - Convert the returned string data to a dict before use. Refer to the standard LLM service response format.
+ * - Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.
  *
  * @param request GenerateCopilotStreamResponseRequest
  * @return GenerateCopilotStreamResponseResponse
@@ -1159,7 +1159,7 @@ GenerateCopilotStreamResponseResponse Client::generateCopilotStreamResponse(cons
 }
 
 /**
- * @summary Queries AI Infra analysis results.
+ * @summary Retrieves the AI Infra analysis results.
  *
  * @param request GetAIQueryResultRequest
  * @param headers map
@@ -1192,7 +1192,7 @@ GetAIQueryResultResponse Client::getAIQueryResultWithOptions(const GetAIQueryRes
 }
 
 /**
- * @summary Queries AI Infra analysis results.
+ * @summary Retrieves the AI Infra analysis results.
  *
  * @param request GetAIQueryResultRequest
  * @return GetAIQueryResultResponse
@@ -1204,7 +1204,7 @@ GetAIQueryResultResponse Client::getAIQueryResult(const GetAIQueryResultRequest 
 }
 
 /**
- * @summary Retrieves the number of unprocessed (undiagnosed) abnormal events at different severity levels for a node or pod.
+ * @summary Retrieves the number of unhandled (undiagnosed) anomaly events at different levels for nodes or pods.
  *
  * @param request GetAbnormalEventsCountRequest
  * @param headers map
@@ -1265,7 +1265,7 @@ GetAbnormalEventsCountResponse Client::getAbnormalEventsCountWithOptions(const G
 }
 
 /**
- * @summary Retrieves the number of unprocessed (undiagnosed) abnormal events at different severity levels for a node or pod.
+ * @summary Retrieves the number of unhandled (undiagnosed) anomaly events at different levels for nodes or pods.
  *
  * @param request GetAbnormalEventsCountRequest
  * @return GetAbnormalEventsCountResponse
@@ -1481,9 +1481,9 @@ GetAifgResultResponse Client::getAifgResult(const GetAifgResultRequest &request)
 }
 
 /**
- * @summary Retrieves the URL for diagnostic results.
+ * @summary Retrieves the URL of the diagnostic result.
  *
- * @description The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the `data.status` field in the response to determine the status. If `data.status` is `Success`, the diagnosis is successful, and you can read the diagnostic results from `data.result`.
+ * @description The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the `data.status` field in the response to determine the status. If `data.status == Success`, the diagnosis is successful, and you can read the diagnostic result from `data.result`.
  *
  * @param request GetAifgUrlRequest
  * @param headers map
@@ -1516,9 +1516,9 @@ GetAifgUrlResponse Client::getAifgUrlWithOptions(const GetAifgUrlRequest &reques
 }
 
 /**
- * @summary Retrieves the URL for diagnostic results.
+ * @summary Retrieves the URL of the diagnostic result.
  *
- * @description The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the `data.status` field in the response to determine the status. If `data.status` is `Success`, the diagnosis is successful, and you can read the diagnostic results from `data.result`.
+ * @description The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the `data.status` field in the response to determine the status. If `data.status == Success`, the diagnosis is successful, and you can read the diagnostic result from `data.result`.
  *
  * @param request GetAifgUrlRequest
  * @return GetAifgUrlResponse
@@ -1530,7 +1530,7 @@ GetAifgUrlResponse Client::getAifgUrl(const GetAifgUrlRequest &request) {
 }
 
 /**
- * @summary Retrieves the information of a specified alert contact.
+ * @summary Retrieves the information about a specified alert contact.
  *
  * @param request GetAlertDestinationRequest
  * @param headers map
@@ -1563,7 +1563,7 @@ GetAlertDestinationResponse Client::getAlertDestinationWithOptions(const GetAler
 }
 
 /**
- * @summary Retrieves the information of a specified alert contact.
+ * @summary Retrieves the information about a specified alert contact.
  *
  * @param request GetAlertDestinationRequest
  * @return GetAlertDestinationResponse
@@ -1575,7 +1575,7 @@ GetAlertDestinationResponse Client::getAlertDestination(const GetAlertDestinatio
 }
 
 /**
- * @summary Retrieves a user alert based on the policy ID.
+ * @summary Retrieves an alert policy for a user based on the policy ID.
  *
  * @param request GetAlertStrategyRequest
  * @param headers map
@@ -1608,7 +1608,7 @@ GetAlertStrategyResponse Client::getAlertStrategyWithOptions(const GetAlertStrat
 }
 
 /**
- * @summary Retrieves a user alert based on the policy ID.
+ * @summary Retrieves an alert policy for a user based on the policy ID.
  *
  * @param request GetAlertStrategyRequest
  * @return GetAlertStrategyResponse
@@ -1620,7 +1620,7 @@ GetAlertStrategyResponse Client::getAlertStrategy(const GetAlertStrategyRequest 
 }
 
 /**
- * @summary Retrieves configuration information by configuration name.
+ * @summary Retrieves the configuration information based on the configuration name.
  *
  * @param request GetConfigByNameRequest
  * @param headers map
@@ -1669,7 +1669,7 @@ GetConfigByNameResponse Client::getConfigByNameWithOptions(const GetConfigByName
 }
 
 /**
- * @summary Retrieves configuration information by configuration name.
+ * @summary Retrieves the configuration information based on the configuration name.
  *
  * @param request GetConfigByNameRequest
  * @return GetConfigByNameResponse
@@ -1728,10 +1728,10 @@ GetCopilotHistoryResponse Client::getCopilotHistory(const GetCopilotHistoryReque
 /**
  * @summary Retrieves the Copilot session and execution status.
  *
- * @description - You can query only the sessions of the current user, one session at a time.
- * - Returns the session details and an execution summary, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.
- * - The status of the session indicates whether it is archived. To determine whether an execution is in progress, read activeTurn.
- * - lastTurn indicates the most recent execution turn, which may not have ended. During execution, activeTurn and lastTurn can point to the same execution turn.
+ * @description - You can only query sessions of the current user, one session at a time.
+ * - Returns session details and execution summaries, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.
+ * - The status of the session indicates whether it is archived. To determine whether it is being executed, read activeTurn.
+ * - lastTurn indicates the most recent execution, which may not have finished. During execution, activeTurn and lastTurn can point to the same execution turn.
  * - An error is returned if the session does not exist, has been deleted, or does not belong to the current user.
  *
  * @param request GetCopilotSessionRequest
@@ -1761,10 +1761,10 @@ GetCopilotSessionResponse Client::getCopilotSessionWithOptions(const string &ses
 /**
  * @summary Retrieves the Copilot session and execution status.
  *
- * @description - You can query only the sessions of the current user, one session at a time.
- * - Returns the session details and an execution summary, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.
- * - The status of the session indicates whether it is archived. To determine whether an execution is in progress, read activeTurn.
- * - lastTurn indicates the most recent execution turn, which may not have ended. During execution, activeTurn and lastTurn can point to the same execution turn.
+ * @description - You can only query sessions of the current user, one session at a time.
+ * - Returns session details and execution summaries, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.
+ * - The status of the session indicates whether it is archived. To determine whether it is being executed, read activeTurn.
+ * - lastTurn indicates the most recent execution, which may not have finished. During execution, activeTurn and lastTurn can point to the same execution turn.
  * - An error is returned if the session does not exist, has been deleted, or does not belong to the current user.
  *
  * @param request GetCopilotSessionRequest
@@ -1777,9 +1777,9 @@ GetCopilotSessionResponse Client::getCopilotSession(const string &sessionId, con
 }
 
 /**
- * @summary Queries hotfixes and compatible packages for CVEs.
+ * @summary Queries the hotfixes and compatible packages for CVEs.
  *
- * @description Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version number.
+ * @description Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version.
  *
  * @param request GetCveHotfixRequest
  * @param headers map
@@ -1816,9 +1816,9 @@ GetCveHotfixResponse Client::getCveHotfixWithOptions(const GetCveHotfixRequest &
 }
 
 /**
- * @summary Queries hotfixes and compatible packages for CVEs.
+ * @summary Queries the hotfixes and compatible packages for CVEs.
  *
- * @description Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version number.
+ * @description Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version.
  *
  * @param request GetCveHotfixRequest
  * @return GetCveHotfixResponse
@@ -1830,9 +1830,9 @@ GetCveHotfixResponse Client::getCveHotfix(const GetCveHotfixRequest &request) {
 }
 
 /**
- * @summary Retrieves diagnostic results.
+ * @summary Retrieves the diagnostic results.
  *
- * @description The diagnostic process is asynchronous. When you call this operation, the diagnosis may still be running. You can check the `data.status` field in the response to determine the status. When `data.status == Success`, the diagnosis is complete and you can read the diagnostic results from `data.result`.
+ * @description The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be running. You can check the data.status field in the response to determine the status. If data.status is Success, the diagnosis is successful, and you can read the diagnostic results from data.result.
  *
  * @param request GetDiagnosisResultRequest
  * @param headers map
@@ -1865,9 +1865,9 @@ GetDiagnosisResultResponse Client::getDiagnosisResultWithOptions(const GetDiagno
 }
 
 /**
- * @summary Retrieves diagnostic results.
+ * @summary Retrieves the diagnostic results.
  *
- * @description The diagnostic process is asynchronous. When you call this operation, the diagnosis may still be running. You can check the `data.status` field in the response to determine the status. When `data.status == Success`, the diagnosis is complete and you can read the diagnostic results from `data.result`.
+ * @description The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be running. You can check the data.status field in the response to determine the status. If data.status is Success, the diagnosis is successful, and you can read the diagnostic results from data.result.
  *
  * @param request GetDiagnosisResultRequest
  * @return GetDiagnosisResultResponse
@@ -1881,9 +1881,9 @@ GetDiagnosisResultResponse Client::getDiagnosisResult(const GetDiagnosisResultRe
 /**
  * @summary Retrieves the list of parameters for a GPU cluster.
  *
- * @description After you install the component for the target ACK cluster:
- * 1. When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
- * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
+ * @description After the component is installed for the target ACK cluster:
+ * 1. Upon initial management of the cluster, the component is installed on all ECS instances currently in the cluster. If the cluster contains more than 50 nodes, only 50 nodes are processed in the first batch.
+ * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.
  *
  * @param request GetGpuClusterArgsOptionsRequest
  * @param headers map
@@ -1922,9 +1922,9 @@ GetGpuClusterArgsOptionsResponse Client::getGpuClusterArgsOptionsWithOptions(con
 /**
  * @summary Retrieves the list of parameters for a GPU cluster.
  *
- * @description After you install the component for the target ACK cluster:
- * 1. When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
- * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
+ * @description After the component is installed for the target ACK cluster:
+ * 1. Upon initial management of the cluster, the component is installed on all ECS instances currently in the cluster. If the cluster contains more than 50 nodes, only 50 nodes are processed in the first batch.
+ * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.
  *
  * @param request GetGpuClusterArgsOptionsRequest
  * @return GetGpuClusterArgsOptionsResponse
@@ -1936,11 +1936,11 @@ GetGpuClusterArgsOptionsResponse Client::getGpuClusterArgsOptions(const GetGpuCl
 }
 
 /**
- * @summary Retrieves the list of GPU cluster alerts.
+ * @summary Retrieves a list of GPU cluster alerts.
  *
- * @description After you install the component for the target ACK cluster:
- * 1. When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
- * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on it without user intervention.
+ * @description After the component is installed for the target ACK cluster:
+ * 1. When the cluster is initially managed, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+ * 2. The operating system console periodically checks the scaling status of the managed cluster. When new ECS instances are added to the cluster, the console automatically installs the component on them without user intervention.
  *
  * @param request GetGpuClusterListAlarmRecordRequest
  * @param headers map
@@ -2001,11 +2001,11 @@ GetGpuClusterListAlarmRecordResponse Client::getGpuClusterListAlarmRecordWithOpt
 }
 
 /**
- * @summary Retrieves the list of GPU cluster alerts.
+ * @summary Retrieves a list of GPU cluster alerts.
  *
- * @description After you install the component for the target ACK cluster:
- * 1. When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
- * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on it without user intervention.
+ * @description After the component is installed for the target ACK cluster:
+ * 1. When the cluster is initially managed, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+ * 2. The operating system console periodically checks the scaling status of the managed cluster. When new ECS instances are added to the cluster, the console automatically installs the component on them without user intervention.
  *
  * @param request GetGpuClusterListAlarmRecordRequest
  * @return GetGpuClusterListAlarmRecordResponse
@@ -2020,7 +2020,7 @@ GetGpuClusterListAlarmRecordResponse Client::getGpuClusterListAlarmRecord(const 
  * @summary Retrieves the topology of a GPU cluster.
  *
  * @description After you install the component for the target ACK cluster:
- * 1. When the cluster is initially managed, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
+ * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
  * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
  *
  * @param request GetGpuClusterTopologyRequest
@@ -2085,7 +2085,7 @@ GetGpuClusterTopologyResponse Client::getGpuClusterTopologyWithOptions(const Get
  * @summary Retrieves the topology of a GPU cluster.
  *
  * @description After you install the component for the target ACK cluster:
- * 1. When the cluster is initially managed, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
+ * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
  * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
  *
  * @param request GetGpuClusterTopologyRequest
@@ -2098,7 +2098,7 @@ GetGpuClusterTopologyResponse Client::getGpuClusterTopology(const GetGpuClusterT
 }
 
 /**
- * @summary Retrieves the health status distribution of nodes or pods over a specified time period.
+ * @summary Retrieves the proportion of node and Pod health statuses over a specified period.
  *
  * @param request GetHealthPercentageRequest
  * @param headers map
@@ -2143,7 +2143,7 @@ GetHealthPercentageResponse Client::getHealthPercentageWithOptions(const GetHeal
 }
 
 /**
- * @summary Retrieves the health status distribution of nodes or pods over a specified time period.
+ * @summary Retrieves the proportion of node and Pod health statuses over a specified period.
  *
  * @param request GetHealthPercentageRequest
  * @return GetHealthPercentageResponse
@@ -2155,7 +2155,7 @@ GetHealthPercentageResponse Client::getHealthPercentage(const GetHealthPercentag
 }
 
 /**
- * @summary Retrieves the number of nodes or node Pods in a cluster.
+ * @summary Retrieves the number of nodes or pods in a cluster.
  *
  * @param request GetHostCountRequest
  * @param headers map
@@ -2200,7 +2200,7 @@ GetHostCountResponse Client::getHostCountWithOptions(const GetHostCountRequest &
 }
 
 /**
- * @summary Retrieves the number of nodes or node Pods in a cluster.
+ * @summary Retrieves the number of nodes or pods in a cluster.
  *
  * @param request GetHostCountRequest
  * @return GetHostCountResponse
@@ -2212,7 +2212,7 @@ GetHostCountResponse Client::getHostCount(const GetHostCountRequest &request) {
 }
 
 /**
- * @summary Retrieves the list of a specific field under an instance.
+ * @summary Retrieves a list of fields for an instance.
  *
  * @param request GetHotSpotUniqListRequest
  * @param headers map
@@ -2265,7 +2265,7 @@ GetHotSpotUniqListResponse Client::getHotSpotUniqListWithOptions(const GetHotSpo
 }
 
 /**
- * @summary Retrieves the list of a specific field under an instance.
+ * @summary Retrieves a list of fields for an instance.
  *
  * @param request GetHotSpotUniqListRequest
  * @return GetHotSpotUniqListResponse
@@ -2326,7 +2326,7 @@ GetHotfixTaskResponse Client::getHotfixTask(const GetHotfixTaskRequest &request)
 }
 
 /**
- * @summary Retrieves hot spot analysis results.
+ * @summary Retrieves hotspot analysis results.
  *
  * @param request GetHotspotAnalysisRequest
  * @param headers map
@@ -2379,7 +2379,7 @@ GetHotspotAnalysisResponse Client::getHotspotAnalysisWithOptions(const GetHotspo
 }
 
 /**
- * @summary Retrieves hot spot analysis results.
+ * @summary Retrieves hotspot analysis results.
  *
  * @param request GetHotspotAnalysisRequest
  * @return GetHotspotAnalysisResponse
@@ -2391,7 +2391,7 @@ GetHotspotAnalysisResponse Client::getHotspotAnalysis(const GetHotspotAnalysisRe
 }
 
 /**
- * @summary Retrieves the results of a hot spot comparison trace.
+ * @summary Retrieves the hot spot comparison tracking results.
  *
  * @param request GetHotspotCompareRequest
  * @param headers map
@@ -2460,7 +2460,7 @@ GetHotspotCompareResponse Client::getHotspotCompareWithOptions(const GetHotspotC
 }
 
 /**
- * @summary Retrieves the results of a hot spot comparison trace.
+ * @summary Retrieves the hot spot comparison tracking results.
  *
  * @param request GetHotspotCompareRequest
  * @return GetHotspotCompareResponse
@@ -2472,7 +2472,7 @@ GetHotspotCompareResponse Client::getHotspotCompare(const GetHotspotCompareReque
 }
 
 /**
- * @summary Retrieves the list of hot spot instances.
+ * @summary Retrieves a list of hot spot instances.
  *
  * @param request GetHotspotInstanceListRequest
  * @param headers map
@@ -2513,7 +2513,7 @@ GetHotspotInstanceListResponse Client::getHotspotInstanceListWithOptions(const G
 }
 
 /**
- * @summary Retrieves the list of hot spot instances.
+ * @summary Retrieves a list of hot spot instances.
  *
  * @param request GetHotspotInstanceListRequest
  * @return GetHotspotInstanceListResponse
@@ -2525,7 +2525,7 @@ GetHotspotInstanceListResponse Client::getHotspotInstanceList(const GetHotspotIn
 }
 
 /**
- * @summary Retrieves the PID list of a specified instance.
+ * @summary Retrieves the list of PIDs for an instance.
  *
  * @param request GetHotspotPidListRequest
  * @param headers map
@@ -2570,7 +2570,7 @@ GetHotspotPidListResponse Client::getHotspotPidListWithOptions(const GetHotspotP
 }
 
 /**
- * @summary Retrieves the PID list of a specified instance.
+ * @summary Retrieves the list of PIDs for an instance.
  *
  * @param request GetHotspotPidListRequest
  * @return GetHotspotPidListResponse
@@ -2647,7 +2647,7 @@ GetHotspotTrackingResponse Client::getHotspotTracking(const GetHotspotTrackingRe
 }
 
 /**
- * @summary Retrieves a SysOM inspection report.
+ * @summary Retrieves the SysOM inspection report.
  *
  * @param request GetInspectionReportRequest
  * @param headers map
@@ -2680,7 +2680,7 @@ GetInspectionReportResponse Client::getInspectionReportWithOptions(const GetInsp
 }
 
 /**
- * @summary Retrieves a SysOM inspection report.
+ * @summary Retrieves the SysOM inspection report.
  *
  * @param request GetInspectionReportRequest
  * @return GetInspectionReportResponse
@@ -2741,11 +2741,11 @@ GetInstantScoreResponse Client::getInstantScore(const GetInstantScoreRequest &re
 }
 
 /**
- * @summary Queries the list of GPU clusters.
+ * @summary Retrieves a list of GPU clusters.
  *
- * @description After you install components for the target ACK cluster:
- * 1. When the cluster is managed for the first time, the system installs components on all Elastic Compute Service (ECS) instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
- * 2. The Operating System console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the Operating System console automatically installs components without user intervention.
+ * @description After you install the component for the target ACK cluster:
+ * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+ * 2. The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
  *
  * @param request GetListGpuClusterRequest
  * @param headers map
@@ -2782,11 +2782,11 @@ GetListGpuClusterResponse Client::getListGpuClusterWithOptions(const GetListGpuC
 }
 
 /**
- * @summary Queries the list of GPU clusters.
+ * @summary Retrieves a list of GPU clusters.
  *
- * @description After you install components for the target ACK cluster:
- * 1. When the cluster is managed for the first time, the system installs components on all Elastic Compute Service (ECS) instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
- * 2. The Operating System console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the Operating System console automatically installs components without user intervention.
+ * @description After you install the component for the target ACK cluster:
+ * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+ * 2. The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
  *
  * @param request GetListGpuClusterRequest
  * @return GetListGpuClusterResponse
@@ -2799,6 +2799,10 @@ GetListGpuClusterResponse Client::getListGpuCluster(const GetListGpuClusterReque
 
 /**
  * @summary Retrieves a list of AI Infra analysis records.
+ *
+ * @description After you install the component for the target ACK cluster:
+ * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+ * 2. The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.
  *
  * @param request GetListRecordRequest
  * @param headers map
@@ -2849,6 +2853,10 @@ GetListRecordResponse Client::getListRecordWithOptions(const GetListRecordReques
 /**
  * @summary Retrieves a list of AI Infra analysis records.
  *
+ * @description After you install the component for the target ACK cluster:
+ * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+ * 2. The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.
+ *
  * @param request GetListRecordRequest
  * @return GetListRecordResponse
  */
@@ -2859,7 +2867,7 @@ GetListRecordResponse Client::getListRecord(const GetListRecordRequest &request)
 }
 
 /**
- * @summary Retrieves the proportion of anomaly issues for nodes in a cluster or pods in a node within a specified time range.
+ * @summary Queries the proportion of node or pod anomalies in a cluster within a specified time range.
  *
  * @param request GetProblemPercentageRequest
  * @param headers map
@@ -2904,7 +2912,7 @@ GetProblemPercentageResponse Client::getProblemPercentageWithOptions(const GetPr
 }
 
 /**
- * @summary Retrieves the proportion of anomaly issues for nodes in a cluster or pods in a node within a specified time range.
+ * @summary Queries the proportion of node or pod anomalies in a cluster within a specified time range.
  *
  * @param request GetProblemPercentageRequest
  * @return GetProblemPercentageResponse
@@ -3026,7 +3034,7 @@ GetResourcesResponse Client::getResources(const GetResourcesRequest &request) {
 }
 
 /**
- * @summary Retrieves the feature module configuration.
+ * @summary Retrieves the configuration of feature modules.
  *
  * @description This operation retrieves the service configuration status.
  *
@@ -3075,7 +3083,7 @@ GetServiceFuncStatusResponse Client::getServiceFuncStatusWithOptions(const GetSe
 }
 
 /**
- * @summary Retrieves the feature module configuration.
+ * @summary Retrieves the configuration of feature modules.
  *
  * @description This operation retrieves the service configuration status.
  *
@@ -3089,7 +3097,7 @@ GetServiceFuncStatusResponse Client::getServiceFuncStatus(const GetServiceFuncSt
 }
 
 /**
- * @summary Queries the execution status and diagnostic result of a diagnostic task by task ID.
+ * @summary Queries the execution status and diagnostic results of a task based on the task ID.
  *
  * @param request GetVmcoreDiagnosisTaskRequest
  * @param headers map
@@ -3122,7 +3130,7 @@ GetVmcoreDiagnosisTaskResponse Client::getVmcoreDiagnosisTaskWithOptions(const G
 }
 
 /**
- * @summary Queries the execution status and diagnostic result of a diagnostic task by task ID.
+ * @summary Queries the execution status and diagnostic results of a task based on the task ID.
  *
  * @param request GetVmcoreDiagnosisTaskRequest
  * @return GetVmcoreDiagnosisTaskResponse
@@ -3136,10 +3144,10 @@ GetVmcoreDiagnosisTaskResponse Client::getVmcoreDiagnosisTask(const GetVmcoreDia
 /**
  * @summary Initializes SysOM to ensure that the service-linked role exists.
  *
- * @description Some SysOM API operations require role assumption based on the `AliyunServiceRoleForSysom` service-linked role. Before using SysOM features, invoke this operation to perform initialization and ensure that the service-linked role has been created.
- * - `check_only`: If this parameter is set to True, only a check is performed to determine whether the service-linked role exists. The service-linked role is not created. If this parameter is set to False or left empty, automatic creation of the service-linked role is performed if it does not exist.
+ * @description Some SysOM API operations require role assumption based on the `AliyunServiceRoleForSysom` service-linked role. Therefore, you must call this operation to perform initialization and ensure that the service-linked role is created before you use SysOM features.
+ * - `check_only`: If this parameter is set to true, the operation only checks whether the service-linked role exists and does not create it. If this parameter is set to false or left empty, the operation performs automatic creation of the service-linked role if it does not exist.
  * > 
- * > Note: When you call this operation to initialize the role, you agree to the user agreement of the operating system console by default. For more information, see [Operating system console overview](https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview) and [Alibaba Cloud Service Trial Terms](https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html).
+ * > Note: When you initialize the role by calling the API operation, you are deemed to have agreed to the user agreement of the operating system console by default. For more information, refer to [Operating system console overview](https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview) and [Alibaba Cloud service trial terms](https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html).
  *
  * @param request InitialSysomRequest
  * @param headers map
@@ -3178,10 +3186,10 @@ InitialSysomResponse Client::initialSysomWithOptions(const InitialSysomRequest &
 /**
  * @summary Initializes SysOM to ensure that the service-linked role exists.
  *
- * @description Some SysOM API operations require role assumption based on the `AliyunServiceRoleForSysom` service-linked role. Before using SysOM features, invoke this operation to perform initialization and ensure that the service-linked role has been created.
- * - `check_only`: If this parameter is set to True, only a check is performed to determine whether the service-linked role exists. The service-linked role is not created. If this parameter is set to False or left empty, automatic creation of the service-linked role is performed if it does not exist.
+ * @description Some SysOM API operations require role assumption based on the `AliyunServiceRoleForSysom` service-linked role. Therefore, you must call this operation to perform initialization and ensure that the service-linked role is created before you use SysOM features.
+ * - `check_only`: If this parameter is set to true, the operation only checks whether the service-linked role exists and does not create it. If this parameter is set to false or left empty, the operation performs automatic creation of the service-linked role if it does not exist.
  * > 
- * > Note: When you call this operation to initialize the role, you agree to the user agreement of the operating system console by default. For more information, see [Operating system console overview](https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview) and [Alibaba Cloud Service Trial Terms](https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html).
+ * > Note: When you initialize the role by calling the API operation, you are deemed to have agreed to the user agreement of the operating system console by default. For more information, refer to [Operating system console overview](https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview) and [Alibaba Cloud service trial terms](https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html).
  *
  * @param request InitialSysomRequest
  * @return InitialSysomResponse
@@ -3193,9 +3201,9 @@ InitialSysomResponse Client::initialSysom(const InitialSysomRequest &request) {
 }
 
 /**
- * @summary Installs an agent on a specified instance.
+ * @summary Installs an agent on specified instances.
  *
- * @description Calling this operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.
+ * @description Calling this API operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
  *
  * @param request InstallAgentRequest
  * @param headers map
@@ -3240,9 +3248,9 @@ InstallAgentResponse Client::installAgentWithOptions(const InstallAgentRequest &
 }
 
 /**
- * @summary Installs an agent on a specified instance.
+ * @summary Installs an agent on specified instances.
  *
- * @description Calling this operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.
+ * @description Calling this API operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
  *
  * @param request InstallAgentRequest
  * @return InstallAgentResponse
@@ -3254,11 +3262,11 @@ InstallAgentResponse Client::installAgent(const InstallAgentRequest &request) {
 }
 
 /**
- * @summary Installs a component on an ACK cluster.
+ * @summary Installs a component for a cluster.
  *
- * @description After you install a component on the target ACK cluster:
- * 1. First, when the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, only 50 instances are included in the first batch.
- * 2. Then, the operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
+ * @description After you install a component for a target ACK cluster:
+ * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+ * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
  *
  * @param request InstallAgentForClusterRequest
  * @param headers map
@@ -3307,11 +3315,11 @@ InstallAgentForClusterResponse Client::installAgentForClusterWithOptions(const I
 }
 
 /**
- * @summary Installs a component on an ACK cluster.
+ * @summary Installs a component for a cluster.
  *
- * @description After you install a component on the target ACK cluster:
- * 1. First, when the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, only 50 instances are included in the first batch.
- * 2. Then, the operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
+ * @description After you install a component for a target ACK cluster:
+ * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+ * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
  *
  * @param request InstallAgentForClusterRequest
  * @return InstallAgentForClusterResponse
@@ -3325,7 +3333,7 @@ InstallAgentForClusterResponse Client::installAgentForCluster(const InstallAgent
 /**
  * @summary Installs an agent on a specified instance.
  *
- * @description Installs an agent asynchronously. After you call this operation, a task ID is returned. You can use the task ID to call the GetAgentTask operation to query the execution status of the task.
+ * @description Installs an agent asynchronously. After the operation is called, a task ID is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
  *
  * @param request InstallAgentWithTypeRequest
  * @param headers map
@@ -3380,7 +3388,7 @@ InstallAgentWithTypeResponse Client::installAgentWithTypeWithOptions(const Insta
 /**
  * @summary Installs an agent on a specified instance.
  *
- * @description Installs an agent asynchronously. After you call this operation, a task ID is returned. You can use the task ID to call the GetAgentTask operation to query the execution status of the task.
+ * @description Installs an agent asynchronously. After the operation is called, a task ID is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
  *
  * @param request InstallAgentWithTypeRequest
  * @return InstallAgentWithTypeResponse
@@ -3392,9 +3400,9 @@ InstallAgentWithTypeResponse Client::installAgentWithType(const InstallAgentWith
 }
 
 /**
- * @summary Installs CVE hotfixes asynchronously on the specified instances.
+ * @summary Installs CVE hotfixes asynchronously on specified instances.
  *
- * @description Calling this operation to install hotfixes is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
+ * @description The call to this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
  *
  * @param request InstallHotfixRequest
  * @param headers map
@@ -3431,9 +3439,9 @@ InstallHotfixResponse Client::installHotfixWithOptions(const InstallHotfixReques
 }
 
 /**
- * @summary Installs CVE hotfixes asynchronously on the specified instances.
+ * @summary Installs CVE hotfixes asynchronously on specified instances.
  *
- * @description Calling this operation to install hotfixes is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
+ * @description The call to this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
  *
  * @param request InstallHotfixRequest
  * @return InstallHotfixResponse
@@ -3445,7 +3453,7 @@ InstallHotfixResponse Client::installHotfix(const InstallHotfixRequest &request)
 }
 
 /**
- * @summary Initiates an anomaly diagnosis.
+ * @summary Initiates diagnostics for exception items.
  *
  * @param request InvokeAnomalyDiagnosisRequest
  * @param headers map
@@ -3478,7 +3486,7 @@ InvokeAnomalyDiagnosisResponse Client::invokeAnomalyDiagnosisWithOptions(const I
 }
 
 /**
- * @summary Initiates an anomaly diagnosis.
+ * @summary Initiates diagnostics for exception items.
  *
  * @param request InvokeAnomalyDiagnosisRequest
  * @return InvokeAnomalyDiagnosisResponse
@@ -3490,13 +3498,13 @@ InvokeAnomalyDiagnosisResponse Client::invokeAnomalyDiagnosis(const InvokeAnomal
 }
 
 /**
- * @summary Initiates a diagnostic task.
+ * @summary Initiates a diagnosis.
  *
- * @description The following requirements must be met to diagnose a target ECS instance:
- * - The target ECS instance status must be Running.
- * - Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to [Install the Cloud Assistant Agent](https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent) for installation.
- * - You must invoke the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.
- * - This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the service-linked role does not exist, first invoke AuthDiagnosis to associate the authorization. That operation creates the aforementioned service-linked role.
+ * @description The following requirements apply to diagnosing a target ECS instance:
+ * - The target ECS instance must be in the Running state.
+ * - Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to [Install the Cloud Assistant Agent](https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent) to install it.
+ * - You must call the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.
+ * - This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the role does not exist, you must first call AuthDiagnosis to grant authorization, which creates the service-linked role.
  *
  * @param request InvokeDiagnosisRequest
  * @param headers map
@@ -3537,13 +3545,13 @@ InvokeDiagnosisResponse Client::invokeDiagnosisWithOptions(const InvokeDiagnosis
 }
 
 /**
- * @summary Initiates a diagnostic task.
+ * @summary Initiates a diagnosis.
  *
- * @description The following requirements must be met to diagnose a target ECS instance:
- * - The target ECS instance status must be Running.
- * - Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to [Install the Cloud Assistant Agent](https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent) for installation.
- * - You must invoke the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.
- * - This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the service-linked role does not exist, first invoke AuthDiagnosis to associate the authorization. That operation creates the aforementioned service-linked role.
+ * @description The following requirements apply to diagnosing a target ECS instance:
+ * - The target ECS instance must be in the Running state.
+ * - Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to [Install the Cloud Assistant Agent](https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent) to install it.
+ * - You must call the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.
+ * - This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the role does not exist, you must first call AuthDiagnosis to grant authorization, which creates the service-linked role.
  *
  * @param request InvokeDiagnosisRequest
  * @return InvokeDiagnosisResponse
@@ -3555,7 +3563,7 @@ InvokeDiagnosisResponse Client::invokeDiagnosis(const InvokeDiagnosisRequest &re
 }
 
 /**
- * @summary Retrieves anomaly event information for a cluster, node, or pod within a specified time range.
+ * @summary Retrieves the anomaly event information of a cluster, node, or Pod within a specified time period.
  *
  * @param request ListAbnormalyEventsRequest
  * @param headers map
@@ -3628,7 +3636,7 @@ ListAbnormalyEventsResponse Client::listAbnormalyEventsWithOptions(const ListAbn
 }
 
 /**
- * @summary Retrieves anomaly event information for a cluster, node, or pod within a specified time range.
+ * @summary Retrieves the anomaly event information of a cluster, node, or Pod within a specified time period.
  *
  * @param request ListAbnormalyEventsRequest
  * @return ListAbnormalyEventsResponse
@@ -3640,7 +3648,7 @@ ListAbnormalyEventsResponse Client::listAbnormalyEvents(const ListAbnormalyEvent
 }
 
 /**
- * @summary Lists the installation records of an Agent.
+ * @summary Lists the installation records of agents.
  *
  * @param request ListAgentInstallRecordsRequest
  * @param headers map
@@ -3697,7 +3705,7 @@ ListAgentInstallRecordsResponse Client::listAgentInstallRecordsWithOptions(const
 }
 
 /**
- * @summary Lists the installation records of an Agent.
+ * @summary Lists the installation records of agents.
  *
  * @param request ListAgentInstallRecordsRequest
  * @return ListAgentInstallRecordsResponse
@@ -3709,7 +3717,7 @@ ListAgentInstallRecordsResponse Client::listAgentInstallRecords(const ListAgentI
 }
 
 /**
- * @summary Retrieves a list of Agents.
+ * @summary Retrieves a list of agents.
  *
  * @param request ListAgentsRequest
  * @param headers map
@@ -3754,7 +3762,7 @@ ListAgentsResponse Client::listAgentsWithOptions(const ListAgentsRequest &reques
 }
 
 /**
- * @summary Retrieves a list of Agents.
+ * @summary Retrieves a list of agents.
  *
  * @param request ListAgentsRequest
  * @return ListAgentsResponse
@@ -3766,9 +3774,9 @@ ListAgentsResponse Client::listAgents(const ListAgentsRequest &request) {
 }
 
 /**
- * @summary Retrieves the list of diagnostic tasks.
+ * @summary Queries a list of diagnostic tasks.
  *
- * @description This operation retrieves the list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.
+ * @description This operation retrieves a list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.
  *
  * @param request ListAifgJobsRequest
  * @param headers map
@@ -3821,9 +3829,9 @@ ListAifgJobsResponse Client::listAifgJobsWithOptions(const ListAifgJobsRequest &
 }
 
 /**
- * @summary Retrieves the list of diagnostic tasks.
+ * @summary Queries a list of diagnostic tasks.
  *
- * @description This operation retrieves the list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.
+ * @description This operation retrieves a list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.
  *
  * @param request ListAifgJobsRequest
  * @return ListAifgJobsResponse
@@ -3835,7 +3843,7 @@ ListAifgJobsResponse Client::listAifgJobs(const ListAifgJobsRequest &request) {
 }
 
 /**
- * @summary Retrieves a list of alert contacts.
+ * @summary Retrieves the list of alert contacts.
  *
  * @param request ListAlertDestinationsRequest
  * @param headers map
@@ -3884,7 +3892,7 @@ ListAlertDestinationsResponse Client::listAlertDestinationsWithOptions(const Lis
 }
 
 /**
- * @summary Retrieves a list of alert contacts.
+ * @summary Retrieves the list of alert contacts.
  *
  * @param request ListAlertDestinationsRequest
  * @return ListAlertDestinationsResponse
@@ -3932,7 +3940,7 @@ ListAlertItemsResponse Client::listAlertItems() {
 }
 
 /**
- * @summary Retrieves all alert policies for pushing alerts.
+ * @summary Retrieves all alert notification policies for the user.
  *
  * @param request ListAlertStrategiesRequest
  * @param headers map
@@ -3981,7 +3989,7 @@ ListAlertStrategiesResponse Client::listAlertStrategiesWithOptions(const ListAle
 }
 
 /**
- * @summary Retrieves all alert policies for pushing alerts.
+ * @summary Retrieves all alert notification policies for the user.
  *
  * @param request ListAlertStrategiesRequest
  * @return ListAlertStrategiesResponse
@@ -3993,7 +4001,7 @@ ListAlertStrategiesResponse Client::listAlertStrategies(const ListAlertStrategie
 }
 
 /**
- * @summary Queries a list of managed and unmanaged instances along with their details.
+ * @summary Retrieves a list of managed and unmanaged instances along with their details.
  *
  * @param request ListAllInstancesRequest
  * @param headers map
@@ -4058,7 +4066,7 @@ ListAllInstancesResponse Client::listAllInstancesWithOptions(const ListAllInstan
 }
 
 /**
- * @summary Queries a list of managed and unmanaged instances along with their details.
+ * @summary Retrieves a list of managed and unmanaged instances along with their details.
  *
  * @param request ListAllInstancesRequest
  * @return ListAllInstancesResponse
@@ -4135,7 +4143,7 @@ ListClusterAgentInstallRecordsResponse Client::listClusterAgentInstallRecords(co
 }
 
 /**
- * @summary Retrieves all managed clusters for the current user.
+ * @summary Queries all managed clusters of the current user.
  *
  * @param request ListClustersRequest
  * @param headers map
@@ -4192,7 +4200,7 @@ ListClustersResponse Client::listClustersWithOptions(const ListClustersRequest &
 }
 
 /**
- * @summary Retrieves all managed clusters for the current user.
+ * @summary Queries all managed clusters of the current user.
  *
  * @param request ListClustersRequest
  * @return ListClustersResponse
@@ -4204,10 +4212,10 @@ ListClustersResponse Client::listClusters(const ListClustersRequest &request) {
 }
 
 /**
- * @summary Performs a paged query on the persisted history messages and events in a specified session with paging.
+ * @summary Performs a paging query for the persisted historical messages and events in a specified session.
  *
- * @description - You can query only the sessions of the current user.
- * - History is returned in the chronological order of events. A record may be a user message, a text chunk, a thinking event, or a tool calling (invoke) event, and does not necessarily correspond to a complete chat message.
+ * @description - Only sessions of the current user are supported.
+ * - The history is returned in chronological order of events. A record may be a user message, text chunk, thought, or an event to invoke a tool, and does not necessarily correspond to a complete chat message.
  *
  * @param request ListCopilotSessionMessagesRequest
  * @param headers map
@@ -4260,10 +4268,10 @@ ListCopilotSessionMessagesResponse Client::listCopilotSessionMessagesWithOptions
 }
 
 /**
- * @summary Performs a paged query on the persisted history messages and events in a specified session with paging.
+ * @summary Performs a paging query for the persisted historical messages and events in a specified session.
  *
- * @description - You can query only the sessions of the current user.
- * - History is returned in the chronological order of events. A record may be a user message, a text chunk, a thinking event, or a tool calling (invoke) event, and does not necessarily correspond to a complete chat message.
+ * @description - Only sessions of the current user are supported.
+ * - The history is returned in chronological order of events. A record may be a user message, text chunk, thought, or an event to invoke a tool, and does not necessarily correspond to a complete chat message.
  *
  * @param request ListCopilotSessionMessagesRequest
  * @return ListCopilotSessionMessagesResponse
@@ -4275,13 +4283,13 @@ ListCopilotSessionMessagesResponse Client::listCopilotSessionMessages(const List
 }
 
 /**
- * @summary Queries the sessions of the current user and supports filtering by session source or scheduled task.
+ * @summary Queries the sessions of the current user, and supports filtering by session source or scheduled task.
  *
  * @description - Sessions are returned in descending order of update time. If the update time is the same, sessions are returned in descending order of session ID.
- * - If agentId is not specified, the aggregated session list of the current user is queried.
- * - Filter conditions take effect before pagination. When you change the filter conditions, you must clear nextToken and query the first page again.
- * - The status of a session indicates whether the session is archived. To determine whether a session has an active execution, read activeTurn.
- * - Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task and use scheduledTask.runId to distinguish each trigger.
+ * - If agentId is not specified, the system queries the aggregated sessions of the current user.
+ * - Filters are applied before pagination. When you change the filters, clear nextToken and query the first page again.
+ * - The status of a session indicates whether it is archived. To determine whether a session has an active execution, read activeTurn.
+ * - Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task, and use scheduledTask.runId to distinguish each trigger.
  *
  * @param request ListCopilotSessionsRequest
  * @param headers map
@@ -4330,13 +4338,13 @@ ListCopilotSessionsResponse Client::listCopilotSessionsWithOptions(const ListCop
 }
 
 /**
- * @summary Queries the sessions of the current user and supports filtering by session source or scheduled task.
+ * @summary Queries the sessions of the current user, and supports filtering by session source or scheduled task.
  *
  * @description - Sessions are returned in descending order of update time. If the update time is the same, sessions are returned in descending order of session ID.
- * - If agentId is not specified, the aggregated session list of the current user is queried.
- * - Filter conditions take effect before pagination. When you change the filter conditions, you must clear nextToken and query the first page again.
- * - The status of a session indicates whether the session is archived. To determine whether a session has an active execution, read activeTurn.
- * - Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task and use scheduledTask.runId to distinguish each trigger.
+ * - If agentId is not specified, the system queries the aggregated sessions of the current user.
+ * - Filters are applied before pagination. When you change the filters, clear nextToken and query the first page again.
+ * - The status of a session indicates whether it is archived. To determine whether a session has an active execution, read activeTurn.
+ * - Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task, and use scheduledTask.runId to distinguish each trigger.
  *
  * @param request ListCopilotSessionsRequest
  * @return ListCopilotSessionsResponse
@@ -4409,7 +4417,7 @@ ListDiagnosisResponse Client::listDiagnosis(const ListDiagnosisRequest &request)
 }
 
 /**
- * @summary Retrieves the health status list of cluster nodes or pods within a specified time range.
+ * @summary Retrieves the health status list of cluster nodes and pods within a specified time period.
  *
  * @param request ListInstanceHealthRequest
  * @param headers map
@@ -4462,7 +4470,7 @@ ListInstanceHealthResponse Client::listInstanceHealthWithOptions(const ListInsta
 }
 
 /**
- * @summary Retrieves the health status list of cluster nodes or pods within a specified time range.
+ * @summary Retrieves the health status list of cluster nodes and pods within a specified time period.
  *
  * @param request ListInstanceHealthRequest
  * @return ListInstanceHealthResponse
@@ -4474,7 +4482,7 @@ ListInstanceHealthResponse Client::listInstanceHealth(const ListInstanceHealthRe
 }
 
 /**
- * @summary Retrieves all values of a specific type of instance information.
+ * @summary Retrieves all values of a specified instance information type.
  *
  * @param request ListInstanceInfoRequest
  * @param headers map
@@ -4531,7 +4539,7 @@ ListInstanceInfoResponse Client::listInstanceInfoWithOptions(const ListInstanceI
 }
 
 /**
- * @summary Retrieves all values of a specific type of instance information.
+ * @summary Retrieves all values of a specified instance information type.
  *
  * @param request ListInstanceInfoRequest
  * @return ListInstanceInfoResponse
@@ -4545,7 +4553,7 @@ ListInstanceInfoResponse Client::listInstanceInfo(const ListInstanceInfoRequest 
 /**
  * @summary Retrieves the instance status.
  *
- * @description Retrieves the list of machines managed by SysOM.
+ * @description This operation retrieves the list of machines managed by SysOM.
  *
  * @param request ListInstanceStatusRequest
  * @param headers map
@@ -4596,7 +4604,7 @@ ListInstanceStatusResponse Client::listInstanceStatusWithOptions(const ListInsta
 /**
  * @summary Retrieves the instance status.
  *
- * @description Retrieves the list of machines managed by SysOM.
+ * @description This operation retrieves the list of machines managed by SysOM.
  *
  * @param request ListInstanceStatusRequest
  * @return ListInstanceStatusResponse
@@ -4608,9 +4616,9 @@ ListInstanceStatusResponse Client::listInstanceStatus(const ListInstanceStatusRe
 }
 
 /**
- * @summary Retrieves the list of managed instances.
+ * @summary Retrieves a list of instances.
  *
- * @description This operation retrieves the list of instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+ * @description The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
  *
  * @param request ListInstancesRequest
  * @param headers map
@@ -4663,9 +4671,9 @@ ListInstancesResponse Client::listInstancesWithOptions(const ListInstancesReques
 }
 
 /**
- * @summary Retrieves the list of managed instances.
+ * @summary Retrieves a list of instances.
  *
- * @description This operation retrieves the list of instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+ * @description The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
  *
  * @param request ListInstancesRequest
  * @return ListInstancesResponse
@@ -4677,9 +4685,9 @@ ListInstancesResponse Client::listInstances(const ListInstancesRequest &request)
 }
 
 /**
- * @summary Retrieves ECS information lists for instances, such as tag lists and public IP address lists.
+ * @summary Retrieves a list of ECS information, such as tags and public IP addresses.
  *
- * @description The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+ * @description The instance list retrieved by this API operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
  *
  * @param request ListInstancesEcsInfoListRequest
  * @param headers map
@@ -4728,9 +4736,9 @@ ListInstancesEcsInfoListResponse Client::listInstancesEcsInfoListWithOptions(con
 }
 
 /**
- * @summary Retrieves ECS information lists for instances, such as tag lists and public IP address lists.
+ * @summary Retrieves a list of ECS information, such as tags and public IP addresses.
  *
- * @description The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+ * @description The instance list retrieved by this API operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
  *
  * @param request ListInstancesEcsInfoListRequest
  * @return ListInstancesEcsInfoListResponse
@@ -4742,9 +4750,11 @@ ListInstancesEcsInfoListResponse Client::listInstancesEcsInfoList(const ListInst
 }
 
 /**
- * @summary Retrieves information about managed and unmanaged instances, including ECS information.
+ * @deprecated OpenAPI ListInstancesWithEcsInfo is deprecated
  *
- * @description The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+ * @summary Retrieves information about managed and unmanaged instances, including ECS instance details.
+ *
+ * @description The instance list retrieved by this API contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
  *
  * @param tmpReq ListInstancesWithEcsInfoRequest
  * @param headers map
@@ -4839,9 +4849,11 @@ ListInstancesWithEcsInfoResponse Client::listInstancesWithEcsInfoWithOptions(con
 }
 
 /**
- * @summary Retrieves information about managed and unmanaged instances, including ECS information.
+ * @deprecated OpenAPI ListInstancesWithEcsInfo is deprecated
  *
- * @description The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+ * @summary Retrieves information about managed and unmanaged instances, including ECS instance details.
+ *
+ * @description The instance list retrieved by this API contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
  *
  * @param request ListInstancesWithEcsInfoRequest
  * @return ListInstancesWithEcsInfoResponse
@@ -4853,9 +4865,9 @@ ListInstancesWithEcsInfoResponse Client::listInstancesWithEcsInfo(const ListInst
 }
 
 /**
- * @summary Retrieves the list of instances for plug-in installation, update, or uninstallation.
+ * @summary Queries the list of instances for plugin installation, update, or uninstallation.
  *
- * @description The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+ * @description The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
  *
  * @param request ListPluginsInstancesRequest
  * @param headers map
@@ -4912,9 +4924,9 @@ ListPluginsInstancesResponse Client::listPluginsInstancesWithOptions(const ListP
 }
 
 /**
- * @summary Retrieves the list of instances for plug-in installation, update, or uninstallation.
+ * @summary Queries the list of instances for plugin installation, update, or uninstallation.
  *
- * @description The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+ * @description The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
  *
  * @param request ListPluginsInstancesRequest
  * @return ListPluginsInstancesResponse
@@ -4926,7 +4938,7 @@ ListPluginsInstancesResponse Client::listPluginsInstances(const ListPluginsInsta
 }
 
 /**
- * @summary Retrieves the list of pods in a cluster or instance.
+ * @summary Queries the pods in a cluster or an instance.
  *
  * @param request ListPodsOfInstanceRequest
  * @param headers map
@@ -4971,7 +4983,7 @@ ListPodsOfInstanceResponse Client::listPodsOfInstanceWithOptions(const ListPodsO
 }
 
 /**
- * @summary Retrieves the list of pods in a cluster or instance.
+ * @summary Queries the pods in a cluster or an instance.
  *
  * @param request ListPodsOfInstanceRequest
  * @return ListPodsOfInstanceResponse
@@ -4985,7 +4997,7 @@ ListPodsOfInstanceResponse Client::listPodsOfInstance(const ListPodsOfInstanceRe
 /**
  * @summary Lists all regions with managed instances.
  *
- * @description This operation retrieves the list of regions where the current user has instances managed by SysOM. If you have ECS instances in a region but they are not managed by SysOM, the region is not included in the response.
+ * @description This operation retrieves a list of regions where the current user has instances managed by SysOM. If the user has ECS instances in a region but they are not managed by SysOM, the region is not included in the response.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -5012,7 +5024,7 @@ ListRegionsResponse Client::listRegionsWithOptions(const map<string, string> &he
 /**
  * @summary Lists all regions with managed instances.
  *
- * @description This operation retrieves the list of regions where the current user has instances managed by SysOM. If you have ECS instances in a region but they are not managed by SysOM, the region is not included in the response.
+ * @description This operation retrieves a list of regions where the current user has instances managed by SysOM. If the user has ECS instances in a region but they are not managed by SysOM, the region is not included in the response.
  *
  * @return ListRegionsResponse
  */
@@ -5023,7 +5035,7 @@ ListRegionsResponse Client::listRegions() {
 }
 
 /**
- * @summary Queries the list of historical down diagnosis tasks.
+ * @summary Queries the list of historical downtime diagnostics.
  *
  * @param request ListVmcoreDiagnosisTaskRequest
  * @param headers map
@@ -5056,7 +5068,7 @@ ListVmcoreDiagnosisTaskResponse Client::listVmcoreDiagnosisTaskWithOptions(const
 }
 
 /**
- * @summary Queries the list of historical down diagnosis tasks.
+ * @summary Queries the list of historical downtime diagnostics.
  *
  * @param request ListVmcoreDiagnosisTaskRequest
  * @return ListVmcoreDiagnosisTaskResponse
@@ -5070,7 +5082,7 @@ ListVmcoreDiagnosisTaskResponse Client::listVmcoreDiagnosisTask(const ListVmcore
 /**
  * @summary Asynchronously queries the CVE hotfix status on the specified instances.
  *
- * @description Calling this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
+ * @description Calling this API operation to install the agent is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
  *
  * @param request QueryHotfixStatusRequest
  * @param headers map
@@ -5109,7 +5121,7 @@ QueryHotfixStatusResponse Client::queryHotfixStatusWithOptions(const QueryHotfix
 /**
  * @summary Asynchronously queries the CVE hotfix status on the specified instances.
  *
- * @description Calling this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
+ * @description Calling this API operation to install the agent is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
  *
  * @param request QueryHotfixStatusRequest
  * @return QueryHotfixStatusResponse
@@ -5218,9 +5230,9 @@ StartAIAnalysisResponse Client::startAIAnalysis(const StartAIAnalysisRequest &re
 }
 
 /**
- * @summary Starts an AI Infra differential analysis.
+ * @summary Initiates AI Infra differential analysis.
  *
- * @description Currently, only comparative analysis of the same PID across different steps within the same AI Infra analysis record is supported.
+ * @description Currently supports comparative analysis of the same process ID across different steps within a single AI Infra analysis record.
  *
  * @param request StartAIDiffAnalysisRequest
  * @param headers map
@@ -5257,9 +5269,9 @@ StartAIDiffAnalysisResponse Client::startAIDiffAnalysisWithOptions(const StartAI
 }
 
 /**
- * @summary Starts an AI Infra differential analysis.
+ * @summary Initiates AI Infra differential analysis.
  *
- * @description Currently, only comparative analysis of the same PID across different steps within the same AI Infra analysis record is supported.
+ * @description Currently supports comparative analysis of the same process ID across different steps within a single AI Infra analysis record.
  *
  * @param request StartAIDiffAnalysisRequest
  * @return StartAIDiffAnalysisResponse
@@ -5332,9 +5344,9 @@ StartAifgAnalysisResponse Client::startAifgAnalysis(const StartAifgAnalysisReque
 }
 
 /**
- * @summary Uninstalls a specified version of a component.
+ * @summary Uninstalls a component of a specified version.
  *
- * @description Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+ * @description Calling this API operation to uninstall an agent is an asynchronous process. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
  *
  * @param request UninstallAgentRequest
  * @param headers map
@@ -5375,9 +5387,9 @@ UninstallAgentResponse Client::uninstallAgentWithOptions(const UninstallAgentReq
 }
 
 /**
- * @summary Uninstalls a specified version of a component.
+ * @summary Uninstalls a component of a specified version.
  *
- * @description Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+ * @description Calling this API operation to uninstall an agent is an asynchronous process. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
  *
  * @param request UninstallAgentRequest
  * @return UninstallAgentResponse
@@ -5442,9 +5454,9 @@ UninstallAgentForClusterResponse Client::uninstallAgentForCluster(const Uninstal
 }
 
 /**
- * @summary Uninstalls a specified version of a component.
+ * @summary Uninstalls the specified version of a component.
  *
- * @description Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+ * @description Uninstalling an agent by calling this operation is asynchronous. A task ID is returned after the call. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
  *
  * @param request UninstallAgentWithTypeRequest
  * @param headers map
@@ -5489,9 +5501,9 @@ UninstallAgentWithTypeResponse Client::uninstallAgentWithTypeWithOptions(const U
 }
 
 /**
- * @summary Uninstalls a specified version of a component.
+ * @summary Uninstalls the specified version of a component.
  *
- * @description Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+ * @description Uninstalling an agent by calling this operation is asynchronous. A task ID is returned after the call. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
  *
  * @param request UninstallAgentWithTypeRequest
  * @return UninstallAgentWithTypeResponse
@@ -5503,9 +5515,9 @@ UninstallAgentWithTypeResponse Client::uninstallAgentWithType(const UninstallAge
 }
 
 /**
- * @summary Asynchronously uninstalls a CVE hotfix from a specified instance.
+ * @summary Asynchronously uninstalls CVE hotfixes from specified instances.
  *
- * @description Calling this API to install the agent is asynchronous. After you call this API, a task_id is returned. You can use this ID to call the GetHotfixTask API to obtain the execution status of the task.
+ * @description Calls to this API operation to install the agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the task execution status.
  *
  * @param request UninstallHotfixRequest
  * @param headers map
@@ -5542,9 +5554,9 @@ UninstallHotfixResponse Client::uninstallHotfixWithOptions(const UninstallHotfix
 }
 
 /**
- * @summary Asynchronously uninstalls a CVE hotfix from a specified instance.
+ * @summary Asynchronously uninstalls CVE hotfixes from specified instances.
  *
- * @description Calling this API to install the agent is asynchronous. After you call this API, a task_id is returned. You can use this ID to call the GetHotfixTask API to obtain the execution status of the task.
+ * @description Calls to this API operation to install the agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the task execution status.
  *
  * @param request UninstallHotfixRequest
  * @return UninstallHotfixResponse
@@ -5556,9 +5568,9 @@ UninstallHotfixResponse Client::uninstallHotfix(const UninstallHotfixRequest &re
 }
 
 /**
- * @summary Updates the configuration of a component.
+ * @summary Updates the component configuration.
  *
- * @description After the configuration is updated, the new configuration is delivered to all resources to which the configuration is applied.
+ * @description After the configuration is updated, the new configuration is delivered to all resources that use this configuration.
  *
  * @param request UpdateAgentConfigRequest
  * @param headers map
@@ -5599,9 +5611,9 @@ UpdateAgentConfigResponse Client::updateAgentConfigWithOptions(const UpdateAgent
 }
 
 /**
- * @summary Updates the configuration of a component.
+ * @summary Updates the component configuration.
  *
- * @description After the configuration is updated, the new configuration is delivered to all resources to which the configuration is applied.
+ * @description After the configuration is updated, the new configuration is delivered to all resources that use this configuration.
  *
  * @param request UpdateAgentConfigRequest
  * @return UpdateAgentConfigResponse
@@ -5614,6 +5626,8 @@ UpdateAgentConfigResponse Client::updateAgentConfig(const UpdateAgentConfigReque
 
 /**
  * @summary Updates an alert contact.
+ *
+ * @description 、
  *
  * @param request UpdateAlertDestinationRequest
  * @param headers map
@@ -5680,6 +5694,8 @@ UpdateAlertDestinationResponse Client::updateAlertDestinationWithOptions(const U
 /**
  * @summary Updates an alert contact.
  *
+ * @description 、
+ *
  * @param request UpdateAlertDestinationRequest
  * @return UpdateAlertDestinationResponse
  */
@@ -5690,7 +5706,7 @@ UpdateAlertDestinationResponse Client::updateAlertDestination(const UpdateAlertD
 }
 
 /**
- * @summary Updates the status of a push alert policy.
+ * @summary Updates the status of an alert push policy.
  *
  * @param request UpdateAlertEnabledRequest
  * @param headers map
@@ -5727,7 +5743,7 @@ UpdateAlertEnabledResponse Client::updateAlertEnabledWithOptions(const UpdateAle
 }
 
 /**
- * @summary Updates the status of a push alert policy.
+ * @summary Updates the status of an alert push policy.
  *
  * @param request UpdateAlertEnabledRequest
  * @return UpdateAlertEnabledResponse
@@ -5856,7 +5872,7 @@ UpdateClusterAgentConfigResponse Client::updateClusterAgentConfig(const UpdateCl
  * @summary Updates the title or archive status of a specified session.
  *
  * @description - Only sessions of the current user can be modified.
- * - You must provide a non-null value for at least one of the name and status parameters. Unprovided fields remain unchanged.
+ * - You must provide a non-null value for at least one of the name and status parameters. Fields that are not provided remain unchanged.
  * - You can modify the title when an active execution is in progress, but you cannot modify the session status.
  * - Archiving retains the history. After a session is restored, you can continue to send messages.
  *
@@ -5898,7 +5914,7 @@ UpdateCopilotSessionResponse Client::updateCopilotSessionWithOptions(const strin
  * @summary Updates the title or archive status of a specified session.
  *
  * @description - Only sessions of the current user can be modified.
- * - You must provide a non-null value for at least one of the name and status parameters. Unprovided fields remain unchanged.
+ * - You must provide a non-null value for at least one of the name and status parameters. Fields that are not provided remain unchanged.
  * - You can modify the title when an active execution is in progress, but you cannot modify the session status.
  * - Archiving retains the history. After a session is restored, you can continue to send messages.
  *
@@ -5912,7 +5928,7 @@ UpdateCopilotSessionResponse Client::updateCopilotSession(const string &sessionI
 }
 
 /**
- * @summary Updates the attention level of an anomaly item. Adjusting the attention level affects the sensitivity of the anomaly detection algorithm.
+ * @summary Updates the attention level of an anomaly item to adjust the sensitivity of the anomaly detection algorithm.
  *
  * @param request UpdateEventsAttentionRequest
  * @param headers map
@@ -5953,7 +5969,7 @@ UpdateEventsAttentionResponse Client::updateEventsAttentionWithOptions(const Upd
 }
 
 /**
- * @summary Updates the attention level of an anomaly item. Adjusting the attention level affects the sensitivity of the anomaly detection algorithm.
+ * @summary Updates the attention level of an anomaly item to adjust the sensitivity of the anomaly detection algorithm.
  *
  * @param request UpdateEventsAttentionRequest
  * @return UpdateEventsAttentionResponse
@@ -5967,8 +5983,8 @@ UpdateEventsAttentionResponse Client::updateEventsAttention(const UpdateEventsAt
 /**
  * @summary Updates the configuration of a service feature module.
  *
- * @description - Populate parameters according to the general LLM service input parameters, convert them to a string, and assign the string to llmParamString.
- * - Convert the returned data from a string to a dict before use. Refer to the general LLM service response format.
+ * @description - Populate the parameters according to the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.
+ * - Convert the returned string data to a dictionary before use. Refer to the return format of the general LLM service.
  *
  * @param tmpReq UpdateFuncSwitchRecordRequest
  * @param headers map
@@ -6017,8 +6033,8 @@ UpdateFuncSwitchRecordResponse Client::updateFuncSwitchRecordWithOptions(const U
 /**
  * @summary Updates the configuration of a service feature module.
  *
- * @description - Populate parameters according to the general LLM service input parameters, convert them to a string, and assign the string to llmParamString.
- * - Convert the returned data from a string to a dict before use. Refer to the general LLM service response format.
+ * @description - Populate the parameters according to the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.
+ * - Convert the returned string data to a dictionary before use. Refer to the return format of the general LLM service.
  *
  * @param request UpdateFuncSwitchRecordRequest
  * @return UpdateFuncSwitchRecordResponse
@@ -6030,7 +6046,7 @@ UpdateFuncSwitchRecordResponse Client::updateFuncSwitchRecord(const UpdateFuncSw
 }
 
 /**
- * @summary Updates the component configurations of an instance.
+ * @summary Updates the component configuration of an instance.
  *
  * @param request UpdateInstanceAgentConfigRequest
  * @param headers map
@@ -6071,7 +6087,7 @@ UpdateInstanceAgentConfigResponse Client::updateInstanceAgentConfigWithOptions(c
 }
 
 /**
- * @summary Updates the component configurations of an instance.
+ * @summary Updates the component configuration of an instance.
  *
  * @param request UpdateInstanceAgentConfigRequest
  * @return UpdateInstanceAgentConfigResponse
@@ -6083,9 +6099,9 @@ UpdateInstanceAgentConfigResponse Client::updateInstanceAgentConfig(const Update
 }
 
 /**
- * @summary Updates an installed component to a specified version.
+ * @summary Updates the version of an installed component to a specified version.
  *
- * @description Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+ * @description Calls to this API operation to update an agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.
  *
  * @param request UpgradeAgentRequest
  * @param headers map
@@ -6126,9 +6142,9 @@ UpgradeAgentResponse Client::upgradeAgentWithOptions(const UpgradeAgentRequest &
 }
 
 /**
- * @summary Updates an installed component to a specified version.
+ * @summary Updates the version of an installed component to a specified version.
  *
- * @description Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+ * @description Calls to this API operation to update an agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.
  *
  * @param request UpgradeAgentRequest
  * @return UpgradeAgentResponse
@@ -6193,9 +6209,9 @@ UpgradeAgentForClusterResponse Client::upgradeAgentForCluster(const UpgradeAgent
 }
 
 /**
- * @summary Updates the version of an installed component to a specified version.
+ * @summary Updates the version of an installed component to the specified version.
  *
- * @description Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+ * @description This API operation updates an agent asynchronously. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
  *
  * @param request UpgradeAgentWithTypeRequest
  * @param headers map
@@ -6240,9 +6256,9 @@ UpgradeAgentWithTypeResponse Client::upgradeAgentWithTypeWithOptions(const Upgra
 }
 
 /**
- * @summary Updates the version of an installed component to a specified version.
+ * @summary Updates the version of an installed component to the specified version.
  *
- * @description Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+ * @description This API operation updates an agent asynchronously. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
  *
  * @param request UpgradeAgentWithTypeRequest
  * @return UpgradeAgentWithTypeResponse

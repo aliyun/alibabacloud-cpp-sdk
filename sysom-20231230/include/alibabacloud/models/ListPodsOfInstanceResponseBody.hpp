@@ -132,7 +132,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> message_ {};
-    // The maximum number of records returned in this request.
+    // The maximum number of records returned by this request.
     shared_ptr<int64_t> total_ {};
   };
 

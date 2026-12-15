@@ -89,7 +89,7 @@ namespace Models
       shared_ptr<string> cluster_ {};
       // The ECS instance ID.
       shared_ptr<string> instance_ {};
-      // The reason why the instance is not supported for management. This field is not empty when the success field is false.
+      // The reason why the resource is not supported for management. This field is not empty when success is false.
       shared_ptr<string> reason_ {};
     };
 
@@ -134,14 +134,14 @@ namespace Models
 
   protected:
     // The status code.
-    // - If the value is `Success`, the authorization is successful.
-    // - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault message.
+    // - If `code == Success`, the authorization is successful.
+    // - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
     shared_ptr<string> code_ {};
-    // The returned result.
+    // The returned results.
     shared_ptr<vector<CheckAgentConfigSupportedResponseBody::Data>> data_ {};
     // The error message.
-    // - If the value of `code` is `Success`, this field is empty.
-    // - Otherwise, this field contains the error message of the request.
+    // - If `code == Success`, this field is empty.
+    // - Otherwise, this field contains the request error message.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The current page number. Pages start from page 1.
+    // The current page number. Pages start from 1.
     shared_ptr<int64_t> current_ {};
-    // Filters plug-ins by plug-in name.
+    // Filters plugins by name.
     shared_ptr<string> name_ {};
     // The number of entries per page.
     shared_ptr<int64_t> pageSize_ {};
-    // Filters the list by Agent type. For example, set this parameter to control to retrieve all Agents of the control type.
+    // Filters the list by agent type. For example, set this parameter to control to retrieve all control agents.
     shared_ptr<string> type_ {};
   };
 

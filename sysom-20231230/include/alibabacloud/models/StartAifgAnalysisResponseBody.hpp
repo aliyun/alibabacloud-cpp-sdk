@@ -63,7 +63,7 @@ namespace Models
 
 
     protected:
-      // The identifier.
+      // The identifier ID.
       shared_ptr<string> taskId_ {};
     };
 

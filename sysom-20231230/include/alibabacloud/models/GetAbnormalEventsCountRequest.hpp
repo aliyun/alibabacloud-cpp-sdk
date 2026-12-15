@@ -109,13 +109,13 @@ namespace Models
     shared_ptr<float> end_ {};
     // The instance ID.
     shared_ptr<string> instance_ {};
-    // The severity level of the abnormal event.
+    // The level of the anomaly events.
     shared_ptr<string> level_ {};
-    // The namespace of the pod.
+    // The namespace where the pod resides.
     shared_ptr<string> namespace_ {};
     // The pod name.
     shared_ptr<string> pod_ {};
-    // Specifies whether to display abnormal events of the pod.
+    // Specifies whether to display anomaly events for pods.
     shared_ptr<int32_t> showPod_ {};
     // The start time.
     shared_ptr<float> start_ {};

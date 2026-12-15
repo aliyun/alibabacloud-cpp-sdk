@@ -69,14 +69,14 @@ namespace Models
 
   protected:
     // The status code.
-    // - `code == Success` indicates that the authorization is successful.
-    // - Other status codes indicate that the authorization failed. Check the `message` field for the detailed error message.
+    // - If `code == Success`, the authorization succeeded.
+    // - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
     shared_ptr<string> code_ {};
-    // The response result.
+    // The returned result.
     Darabonba::Json data_ {};
     // The error message.
-    // - If `code == Success`, this field is empty.
-    // - Otherwise, this field contains the request error information.
+    // - If `code` is `Success`, this field is empty.
+    // - Otherwise, this field contains the request error message.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

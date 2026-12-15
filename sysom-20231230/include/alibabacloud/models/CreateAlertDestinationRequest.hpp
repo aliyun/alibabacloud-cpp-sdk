@@ -104,9 +104,9 @@ namespace Models
       shared_ptr<string> email_ {};
       // The phone number.
       shared_ptr<string> phone_ {};
-      // The secret key of the bot.
+      // The secret key of the chatbot.
       shared_ptr<string> sec_ {};
-      // The webhook URL of the bot.
+      // The webhook URL of the chatbot.
       shared_ptr<string> webhook_ {};
     };
 
@@ -174,13 +174,13 @@ namespace Models
 
 
   protected:
-    // The ID of the IM bot.
+    // The ID of the IM chatbot.
     shared_ptr<string> appId_ {};
-    // The secret key of the IM bot.
+    // The secret key of the IM chatbot.
     shared_ptr<string> appSecret_ {};
-    // The ID of the group.
+    // The group ID.
     shared_ptr<vector<string>> groupId_ {};
-    // Specifies whether the IM bot is enabled.
+    // Specifies whether the IM chatbot is enabled.
     shared_ptr<bool> imbot_ {};
     // The name of the alert contact.
     shared_ptr<string> name_ {};
@@ -188,7 +188,7 @@ namespace Models
     shared_ptr<CreateAlertDestinationRequest::Params> params_ {};
     // The configuration source.
     shared_ptr<string> source_ {};
-    // The push target. Currently, only DingTalk bots are supported.
+    // The push target. Currently, only DingTalk chatbots are supported.
     shared_ptr<string> target_ {};
   };
 

@@ -80,7 +80,7 @@ namespace Models
   protected:
     // The instance ID.
     shared_ptr<string> instance_ {};
-    // The anomaly items.
+    // The exception items.
     shared_ptr<vector<string>> items_ {};
     // The metric source.
     shared_ptr<string> metricSource_ {};

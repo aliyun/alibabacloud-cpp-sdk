@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // Specifies whether the alert policy is enabled.
+    // Specifies whether the alert push policy is enabled.
     shared_ptr<bool> enabled_ {};
-    // The ID of the alert policy.
+    // The ID of the alert push policy.
     shared_ptr<int64_t> id_ {};
   };
 

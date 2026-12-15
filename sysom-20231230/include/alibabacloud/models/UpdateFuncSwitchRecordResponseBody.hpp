@@ -101,14 +101,14 @@ namespace Models
 
   protected:
     // The status code.
-    // - `code == Success` indicates that the authorization is successful.
-    // - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+    // - If `code == Success`, the authorization is successful.
+    // - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field to obtain the detailed fault message.
     shared_ptr<string> code_ {};
-    // The response data.
+    // The returned data.
     shared_ptr<UpdateFuncSwitchRecordResponseBody::Data> data_ {};
     // The error message.
-    // - If `code == Success`, this field is empty.
-    // - Otherwise, this field contains the request error information.
+    // - If code == Success, this field is empty.
+    // - Otherwise, this field contains the request error message.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

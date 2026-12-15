@@ -118,7 +118,7 @@ namespace Models
       shared_ptr<string> instanceId_ {};
       // The component ID.
       shared_ptr<string> pluginId_ {};
-      // The plug-in version.
+      // The plugin version.
       shared_ptr<string> pluginVersion_ {};
       // The component status.
       shared_ptr<string> status_ {};
@@ -169,14 +169,14 @@ namespace Models
     // The request ID, which can be used for end-to-end diagnostics.
     shared_ptr<string> requestId_ {};
     // The status code.
-    // - `code == Success` indicates that the authorization is successful.
-    // - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+    // - If `code == Success`, the authorization is successful.
+    // - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
     shared_ptr<string> code_ {};
-    // The returned result.
+    // The returned results.
     shared_ptr<vector<ListAgentInstallRecordsResponseBody::Data>> data_ {};
     // The error message.
     // - If `code == Success`, this field is empty.
-    // - Otherwise, this field contains the error information of the request.
+    // - Otherwise, this field contains the error message of the request.
     shared_ptr<string> message_ {};
     // The total number of records.
     shared_ptr<int64_t> total_ {};

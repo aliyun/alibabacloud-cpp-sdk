@@ -100,7 +100,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> instance_ {};
-    // The process PID.
+    // The process ID.
     shared_ptr<int64_t> pid_ {};
     // The name of the table to query.
     // 

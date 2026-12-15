@@ -132,7 +132,7 @@ namespace Models
   protected:
     // The cluster ID.
     shared_ptr<string> cluster_ {};
-    // The current page number. This field exists when pagination is used.
+    // The current page number. This parameter is required when pagination is used.
     shared_ptr<int32_t> current_ {};
     // The end time.
     shared_ptr<float> end_ {};
@@ -142,13 +142,13 @@ namespace Models
     shared_ptr<string> instance_ {};
     // The level of the anomaly event.
     shared_ptr<string> level_ {};
-    // The namespace of the pod.
+    // The namespace of the Pod.
     shared_ptr<string> namespace_ {};
-    // The number of entries per page. Default value: 5. Valid values: 1 to 100.
+    // The number of entries per page. Valid values: 1 to 100. Default value: 5.
     shared_ptr<int32_t> pageSize_ {};
-    // The pod name.
+    // The Pod name.
     shared_ptr<string> pod_ {};
-    // Specifies whether to display anomaly events of the pod.
+    // Specifies whether to display the anomaly events of the Pod.
     shared_ptr<int32_t> showPod_ {};
     // The start time.
     shared_ptr<float> start_ {};

@@ -102,7 +102,7 @@ namespace Models
   protected:
     // The return code.
     shared_ptr<string> code_ {};
-    // The response data.
+    // The returned data.
     shared_ptr<StartAIAnalysisResponseBody::Data> data_ {};
     // The error message.
     shared_ptr<string> message_ {};

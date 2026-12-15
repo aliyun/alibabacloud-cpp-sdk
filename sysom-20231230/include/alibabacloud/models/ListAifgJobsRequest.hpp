@@ -90,7 +90,9 @@ namespace Models
     shared_ptr<int64_t> current_ {};
     // The maximum number of records to retrieve at a time.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination cursor. A non-empty value indicates that more data is available.
+    // The pagination cursor.
+    // 
+    // > A non-empty value indicates that more data is available.
     shared_ptr<string> nextToken_ {};
     // The number of entries per page.
     // 

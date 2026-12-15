@@ -132,9 +132,9 @@ namespace Models
     protected:
       // The creation time.
       shared_ptr<string> createdAt_ {};
-      // The alert contact ID.
+      // The ID of the alert contact.
       shared_ptr<int32_t> id_ {};
-      // The alert contact name.
+      // The name of the alert contact.
       shared_ptr<string> name_ {};
       // The configuration parameters.
       Darabonba::Json params_ {};
@@ -142,7 +142,7 @@ namespace Models
       shared_ptr<string> source_ {};
       // The alert push target. Currently, only DingTalk chatbots are supported.
       shared_ptr<string> target_ {};
-      // The user ID.
+      // The ID of the user.
       shared_ptr<string> uid_ {};
       // The update time.
       shared_ptr<string> updatedAt_ {};
@@ -182,16 +182,16 @@ namespace Models
 
   protected:
     // The status code.
-    // - `code == Success` indicates that the authorization is successful.
-    // - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault message.
+    // - `code == Success`: Authorization succeeded.
+    // - Other status codes: Authorization failed. Check the `message` field for the detailed fault message.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<GetAlertDestinationResponseBody::Data> data_ {};
     // The error message.
     // - If `code == Success`, this field is empty.
-    // - Otherwise, this field contains the request error information.
+    // - Otherwise, this field contains the error message of the request.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

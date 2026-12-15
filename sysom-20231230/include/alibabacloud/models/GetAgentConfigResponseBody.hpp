@@ -172,7 +172,7 @@ namespace Models
       shared_ptr<string> configId_ {};
       // The name of the configuration.
       shared_ptr<string> configName_ {};
-      // The type of the configuration.
+      // The configuration type.
       shared_ptr<string> configType_ {};
       // The text of the chat content.
       shared_ptr<string> content_ {};
@@ -230,7 +230,7 @@ namespace Models
     shared_ptr<vector<GetAgentConfigResponseBody::Data>> data_ {};
     // The error message.
     // - If `code == Success`, this field is empty.
-    // - Otherwise, this field contains the error message of the request.
+    // - Otherwise, this field contains the request error message.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

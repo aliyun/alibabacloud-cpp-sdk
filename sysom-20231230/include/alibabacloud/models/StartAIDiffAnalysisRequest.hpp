@@ -94,15 +94,15 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> analysisId_ {};
-      // The PIDs of AI job processes. You can specify multiple PIDs separated by commas.
+      // The process IDs of the AI job. You can specify multiple IDs separated by commas.
       // 
       // This parameter is required.
       shared_ptr<vector<string>> pids_ {};
-      // The step end time, calculated based on the selected step number.
+      // The end time of the step, calculated based on the selected step number.
       // 
       // This parameter is required.
       shared_ptr<float> stepEnd_ {};
-      // The step start time, calculated based on the selected step number.
+      // The start time of the step, calculated based on the selected step number.
       // 
       // This parameter is required.
       shared_ptr<float> stepStart_ {};
@@ -168,11 +168,11 @@ namespace Models
     protected:
       // The AI analysis ID.
       shared_ptr<string> analysisId_ {};
-      // The PIDs of AI job processes. You can specify multiple PIDs separated by commas.
+      // The process IDs of the AI job. You can specify multiple IDs separated by commas.
       shared_ptr<vector<string>> pids_ {};
-      // The step end time, calculated based on the selected step number.
+      // The end time of the step, calculated based on the selected step number.
       shared_ptr<float> stepEnd_ {};
-      // The step start time, calculated based on the selected step number.
+      // The start time of the step, calculated based on the selected step number.
       shared_ptr<float> stepStart_ {};
     };
 

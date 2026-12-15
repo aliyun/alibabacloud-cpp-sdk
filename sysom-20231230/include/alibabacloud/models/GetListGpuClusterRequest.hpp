@@ -50,9 +50,9 @@ namespace Models
 
 
   protected:
-    // The ID of the region to query.
+    // The ID of the target region.
     shared_ptr<string> regionId_ {};
-    // The time range to query. Unit: milliseconds. Format: [start,end]. Example: [13254125000, 52451241000].
+    // The time range for the query, in milliseconds. Format: [start,end]. Example: [13254125000, 52451241000].
     Darabonba::Json timeRegion_ {};
   };
 

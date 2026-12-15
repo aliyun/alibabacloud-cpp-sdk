@@ -39,11 +39,17 @@ namespace Models
     class Data : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
+        DARABONBA_PTR_TO_JSON(cgroup, cgroup_);
         DARABONBA_PTR_TO_JSON(columns, columns_);
+        DARABONBA_PTR_TO_JSON(podScope, podScope_);
+        DARABONBA_PTR_TO_JSON(table, table_);
         DARABONBA_PTR_TO_JSON(values, values_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
+        DARABONBA_PTR_FROM_JSON(cgroup, cgroup_);
         DARABONBA_PTR_FROM_JSON(columns, columns_);
+        DARABONBA_PTR_FROM_JSON(podScope, podScope_);
+        DARABONBA_PTR_FROM_JSON(table, table_);
         DARABONBA_PTR_FROM_JSON(values, values_);
       };
       Data() = default ;
@@ -57,8 +63,15 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->columns_ == nullptr
-        && this->values_ == nullptr; };
+      virtual bool empty() const override { return this->cgroup_ == nullptr
+        && this->columns_ == nullptr && this->podScope_ == nullptr && this->table_ == nullptr && this->values_ == nullptr; };
+      // cgroup Field Functions 
+      bool hasCgroup() const { return this->cgroup_ != nullptr;};
+      void deleteCgroup() { this->cgroup_ = nullptr;};
+      inline string getCgroup() const { DARABONBA_PTR_GET_DEFAULT(cgroup_, "") };
+      inline Data& setCgroup(string cgroup) { DARABONBA_PTR_SET_VALUE(cgroup_, cgroup) };
+
+
       // columns Field Functions 
       bool hasColumns() const { return this->columns_ != nullptr;};
       void deleteColumns() { this->columns_ = nullptr;};
@@ -66,6 +79,20 @@ namespace Models
       inline vector<string> getColumns() { DARABONBA_PTR_GET(columns_, vector<string>) };
       inline Data& setColumns(const vector<string> & columns) { DARABONBA_PTR_SET_VALUE(columns_, columns) };
       inline Data& setColumns(vector<string> && columns) { DARABONBA_PTR_SET_RVALUE(columns_, columns) };
+
+
+      // podScope Field Functions 
+      bool hasPodScope() const { return this->podScope_ != nullptr;};
+      void deletePodScope() { this->podScope_ = nullptr;};
+      inline string getPodScope() const { DARABONBA_PTR_GET_DEFAULT(podScope_, "") };
+      inline Data& setPodScope(string podScope) { DARABONBA_PTR_SET_VALUE(podScope_, podScope) };
+
+
+      // table Field Functions 
+      bool hasTable() const { return this->table_ != nullptr;};
+      void deleteTable() { this->table_ = nullptr;};
+      inline string getTable() const { DARABONBA_PTR_GET_DEFAULT(table_, "") };
+      inline Data& setTable(string table) { DARABONBA_PTR_SET_VALUE(table_, table) };
 
 
       // values Field Functions 
@@ -78,8 +105,14 @@ namespace Models
 
 
     protected:
-      // The list of field names.
+      // The name of the pod to query.
+      shared_ptr<string> cgroup_ {};
+      // The list of column names.
       shared_ptr<vector<string>> columns_ {};
+      // The scope of the pod query.
+      shared_ptr<string> podScope_ {};
+      // The name of the table to query.
+      shared_ptr<string> table_ {};
       // The list of process information.
       shared_ptr<vector<vector<string>>> values_ {};
     };

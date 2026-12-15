@@ -67,12 +67,12 @@ namespace Models
 
   protected:
     // The status code.
-    // - If code is Success, the authorization is successful.
-    // - Other status codes indicate that the authorization has failed. Check the message field for the detailed fault information.
+    // - If `code == Success`, the authorization succeeds.
+    // - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
     shared_ptr<string> code_ {};
-    // The AI differential analysis result data.
+    // The result data of the AI differential analysis.
     shared_ptr<string> data_ {};
-    // The error code description. This field is empty if no error occurs.
+    // The error code description. This field is empty if no errors occur.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

@@ -367,8 +367,6 @@ namespace Models
       // - **Running**: The instance is running.
       // - **Offline**: The instance is offline.
       // 
-      // 
-      // 
       // > An instance in the Offline state indicates that the heartbeat from the node to the SysOM server is lost. It does not mean that the corresponding ECS instance is not running.
       shared_ptr<string> status_ {};
     };
@@ -436,11 +434,11 @@ namespace Models
     shared_ptr<int32_t> maxResults_ {};
     // The error message.
     // - If `code == Success`, this field is empty.
-    // - Otherwise, this field contains the request error message.
+    // - Otherwise, this field contains the error message of the request.
     shared_ptr<string> message_ {};
-    // The pagination cursor.
+    // The pagination token.
     // 
-    // > A non-empty value indicates that more data is available.
+    // > If this parameter is not empty, more data is available.
     shared_ptr<string> nextToken_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

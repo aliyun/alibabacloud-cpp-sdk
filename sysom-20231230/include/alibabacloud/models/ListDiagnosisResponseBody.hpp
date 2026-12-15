@@ -164,7 +164,7 @@ namespace Models
 
 
     protected:
-      // The diagnostic error code. A value of 0 indicates no error.
+      // The diagnostic error code. A value of 0 indicates no errors.
       shared_ptr<int32_t> code_ {};
       // The diagnostic command.
       Darabonba::Json command_ {};
@@ -178,9 +178,7 @@ namespace Models
       Darabonba::Json result_ {};
       // The diagnostic type.
       shared_ptr<string> serviceName_ {};
-      // The execution status of the diagnostic task.
-      // 
-      // Valid values:
+      // The execution status of the diagnostic task. Valid values:
       // - **Ready**: Ready.
       // - **Running**: Running.
       // - **Success**: Succeeded.
@@ -190,7 +188,7 @@ namespace Models
       shared_ptr<string> taskId_ {};
       // The update time.
       shared_ptr<string> updatedAt_ {};
-      // The URL of the diagnostic details.
+      // The URL for diagnostic details.
       shared_ptr<string> url_ {};
     };
 
@@ -234,21 +232,21 @@ namespace Models
 
 
   protected:
-    // The request ID, which can be used for end-to-end diagnostics.
+    // The request ID. It can be used for end-to-end diagnostics.
     shared_ptr<string> requestId_ {};
     // The status code.
-    // - `code == Success` indicates that the authorization is successful.
-    // - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+    // - If `code` is `Success`, the authorization is successful.
+    // - Any other status code indicates that the authorization failed. If the authorization failed, check the `message` field for the detailed error message.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<vector<ListDiagnosisResponseBody::Data>> data_ {};
     // The error message.
-    // - If `code == Success`, this field is empty.
-    // - Otherwise, this field contains the request error information.
+    // - If `code` is `Success`, this field is empty.
+    // - Otherwise, this field contains the request error message.
     // 
     // This parameter is required.
     shared_ptr<string> message_ {};
-    // The total number of records.
+    // The total count.
     shared_ptr<int64_t> total_ {};
   };
 

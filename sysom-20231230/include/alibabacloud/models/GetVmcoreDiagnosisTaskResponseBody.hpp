@@ -193,13 +193,13 @@ namespace Models
       shared_ptr<string> diagnoseResult_ {};
       // The diagnostic error message.
       shared_ptr<string> errorMsg_ {};
-      // The task ID.
+      // The ID of the task.
       shared_ptr<string> taskId_ {};
-      // The task status.
+      // The status of the task.
       shared_ptr<string> taskStatus_ {};
-      // The task type.
+      // The type of the task.
       shared_ptr<string> taskType_ {};
-      // The download links for files related to the task.
+      // The download links for the related files attached to the task.
       shared_ptr<Data::Urls> urls_ {};
     };
 
@@ -237,10 +237,10 @@ namespace Models
 
   protected:
     // The status code.
-    // - `code == Success` indicates that the authorization is successful.
-    // - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+    // - If `code == Success`, the authorization is successful.
+    // - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
     shared_ptr<string> code_ {};
-    // The returned result.
+    // The response data.
     shared_ptr<GetVmcoreDiagnosisTaskResponseBody::Data> data_ {};
     // The error message.
     // - If `code == Success`, this field is empty.

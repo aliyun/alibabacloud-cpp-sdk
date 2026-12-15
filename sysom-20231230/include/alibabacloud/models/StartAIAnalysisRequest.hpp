@@ -163,35 +163,33 @@ namespace Models
 
 
   protected:
-    // The analysis tool. This parameter does not need to be specified when you call this operation by using OpenAPI.
+    // The analysis tool. This parameter is not required when you call the operation by using OpenAPI.
     shared_ptr<string> analysisTool_ {};
-    // The data richness.
+    // The data enrichment.
     shared_ptr<vector<string>> analysisParams_ {};
     // The channel name.
     shared_ptr<string> channel_ {};
-    // The process name. This parameter is optional.
+    // The process names. This parameter is optional.
     shared_ptr<string> comms_ {};
-    // The creator. This parameter does not need to be specified when you call this operation by using OpenAPI.
+    // The creator. This parameter is not required when you call the operation by using OpenAPI.
     shared_ptr<string> createdBy_ {};
     // The instance ID.
     shared_ptr<string> instance_ {};
-    // The instance type. This parameter does not need to be specified when you call this operation by using OpenAPI.
+    // The instance type. This parameter is not required when you call the operation by using OpenAPI.
     shared_ptr<string> instanceType_ {};
     // The iteration entry function. This parameter is required only in iteration mode and can be left empty.
     shared_ptr<string> iterationFunc_ {};
     // The iteration entry module. This parameter is required only in iteration mode and can be left empty.
     shared_ptr<string> iterationMod_ {};
-    // The iteration range. The iteration count refers to the number of iterations when the data collection module is activated, which is independent of the AI job iteration count.
+    // The iteration range (the iteration count refers to the number of iterations when the data collection module is activated, which is independent of the iteration count of the AI job).
     shared_ptr<vector<int32_t>> iterationRange_ {};
-    // The process IDs (PIDs) of the AI job. Multiple PIDs are supported and separated by commas (,).
+    // The PIDs of the AI job processes. You can specify multiple PIDs separated by commas.
     shared_ptr<string> pids_ {};
     // The region ID.
     shared_ptr<string> region_ {};
-    // The AI Infra analysis duration.
-    // Unit: milliseconds.
-    // Default value: 2000.
+    // The AI infrastructure analysis duration. Unit: milliseconds. Default value: 2000.
     shared_ptr<int32_t> timeout_ {};
-    // The Alibaba Cloud account ID. This parameter does not need to be specified when you call this operation by using OpenAPI.
+    // The Alibaba Cloud user ID. This parameter is not required when you call the operation by using OpenAPI.
     shared_ptr<string> uid_ {};
   };
 

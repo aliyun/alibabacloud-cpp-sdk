@@ -81,11 +81,11 @@ namespace Models
     shared_ptr<string> agentVersion_ {};
     // The cluster ID.
     // 
-    // > Pass the ID of the ACK cluster for this parameter.
+    // > You must specify the ID of an ACK cluster.
     shared_ptr<string> clusterId_ {};
     // The component configuration ID.
     shared_ptr<string> configId_ {};
-    // The canary release environment.
+    // The grayscale configuration.
     shared_ptr<string> grayscaleConfig_ {};
   };
 

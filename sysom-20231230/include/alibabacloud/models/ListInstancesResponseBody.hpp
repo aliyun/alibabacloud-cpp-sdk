@@ -176,7 +176,7 @@ namespace Models
       shared_ptr<string> instance_ {};
       // The current kernel version of the instance.
       shared_ptr<string> kernelVersion_ {};
-      // The instance metadata.
+      // The metadata of the instance.
       Darabonba::Json meta_ {};
       // The architecture of the ECS instance.
       shared_ptr<string> osArch_ {};
@@ -238,13 +238,13 @@ namespace Models
   protected:
     // The status code.
     // - If `code == Success`, the authorization is successful.
-    // - Other status codes indicate authorization failed. Check the `message` field for the detailed fault information.
+    // - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault information.
     shared_ptr<string> code_ {};
-    // The returned result.
+    // The returned results.
     shared_ptr<vector<ListInstancesResponseBody::Data>> data_ {};
     // The error message.
     // - If `code == Success`, this field is empty.
-    // - Otherwise, this field contains the request error information.
+    // - Otherwise, this field contains the request error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

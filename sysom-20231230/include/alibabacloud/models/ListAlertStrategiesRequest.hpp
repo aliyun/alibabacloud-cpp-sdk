@@ -77,13 +77,13 @@ namespace Models
   protected:
     // The current page number, starting from 1.
     shared_ptr<int32_t> current_ {};
-    // The maximum number of records to return in a single request.
+    // The maximum number of records to return per request.
     shared_ptr<int32_t> maxResults_ {};
     // The alert policy name.
     shared_ptr<string> name_ {};
     // The pagination token for the next request.
     shared_ptr<string> nextToken_ {};
-    // The number of entries per page.
+    // The number of items per page.
     shared_ptr<int32_t> pageSize_ {};
   };
 

@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The UUID of the anomaly event.
+    // The UUID of the exception event.
     shared_ptr<string> uuid_ {};
   };
 

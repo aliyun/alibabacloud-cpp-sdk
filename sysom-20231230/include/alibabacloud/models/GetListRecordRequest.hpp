@@ -75,10 +75,11 @@ namespace Models
 
 
   protected:
-    // The ID of the specified analysis record.
+    // The ID of the analysis record.
     shared_ptr<string> analysisId_ {};
     // The current page number.
     shared_ptr<int64_t> current_ {};
+    // **[Deprecated]** This parameter is deprecated.
     shared_ptr<int64_t> customId_ {};
     // The number of entries per page.
     shared_ptr<int64_t> pageSize_ {};

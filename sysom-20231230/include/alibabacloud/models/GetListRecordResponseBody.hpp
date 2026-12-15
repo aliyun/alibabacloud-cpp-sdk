@@ -107,7 +107,7 @@ namespace Models
       shared_ptr<string> analysisId_ {};
       // The analysis time.
       shared_ptr<string> analysisTime_ {};
-      // The parameters for the AI job analysis.
+      // The analysis parameters for the AI job.
       shared_ptr<string> arguments_ {};
       // The analysis failure log.
       shared_ptr<string> failedLog_ {};
@@ -159,7 +159,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The response data.
     shared_ptr<vector<GetListRecordResponseBody::Data>> data_ {};
-    // The status code description.
+    // The description of the status code.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

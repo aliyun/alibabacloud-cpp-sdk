@@ -103,15 +103,15 @@ namespace Models
 
 
   protected:
-    // The cluster to query. Specify a cluster, such as "cluster1". To query multiple clusters, separate them with commas, such as "cluster1,cluster2,cluster3".
+    // The cluster to query, such as cluster1. To query multiple clusters, separate the cluster IDs with commas, such as cluster1,cluster2,cluster3.
     shared_ptr<string> alarmCluster_ {};
-    // The instance ID or container used to filter anomalies.
+    // Filters anomalies by instance ID or container.
     shared_ptr<string> alarmExtInfo_ {};
-    // The task to query. Specify a task, such as "task1". To query multiple tasks, separate them with commas, such as "task1,task2,task3".
+    // The task to query, such as task1. To query multiple tasks, separate the task IDs with commas, such as task1,task2,task3.
     shared_ptr<string> alarmTask_ {};
-    // The specific time or time range to query. Specify a specific time, such as "2025-08-22 18:16:25". To specify a time range, use the "start,end" format, such as "2025-08-22 18:16:25,2025-08-23 18:16:25".
+    // The specific time to query, such as 2025-08-22 18:16:25. To query a time range, use the start,end format, such as 2025-08-22 18:16:25,2025-08-23 18:16:25.
     shared_ptr<string> alarmTime_ {};
-    // The anomaly type used to filter results, such as GPU memory access out of bounds or task hang.
+    // The anomaly type used to filter results, such as GPU memory out-of-bounds access or task hang.
     shared_ptr<string> alarmType_ {};
     // The current page number for pagination.
     // 
@@ -121,7 +121,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> pageSize_ {};
-    // The task status used to filter results. Valid values: blocking, running, exited, and restart.
+    // The task status used to filter results, such as blocking, running, exited, and restart.
     shared_ptr<string> status_ {};
   };
 

@@ -77,11 +77,11 @@ namespace Models
 
 
   protected:
-    // The response code, which is Success or Sysom.ServerError.
+    // The response code. Valid values: Success and Sysom.ServerError.
     shared_ptr<string> code_ {};
-    // The result of the parameter retrieval.
+    // The returned data for the parameter query.
     Darabonba::Json data_ {};
-    // The error message returned when the code is not Success.
+    // The error message returned when the response code is not Success.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

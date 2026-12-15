@@ -237,9 +237,9 @@ namespace Models
     protected:
       // The differential flame graph data.
       shared_ptr<Data::Flame> flame_ {};
-      // The hot spot time series 1.
+      // The first hot spot time series.
       shared_ptr<Data::SeriesInstance1> seriesInstance1_ {};
-      // The hot spot time series 2.
+      // The second hot spot time series.
       shared_ptr<Data::SeriesInstance2> seriesInstance2_ {};
     };
 
@@ -291,9 +291,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call was successful. Valid values:
-    // - true: The API call was successful.
-    // - false: The API call failed.
+    // Indicates whether the API call is successful. Valid values: true: The API call is successful. false: The API call failed.
     shared_ptr<bool> success_ {};
   };
 

@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The alert contact ID.
+    // The ID of the alert contact.
     shared_ptr<int32_t> id_ {};
   };
 

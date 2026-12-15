@@ -156,14 +156,14 @@ namespace Models
 
   protected:
     // The status code.
-    // - `code == Success`: The authorization is successful.
-    // - Other status codes: The authorization failed. Check the `message` field for the detailed fault information.
+    // - `code == Success` indicates that the authorization is successful.
+    // - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<vector<ListVmcoreDiagnosisTaskResponseBody::Data>> data_ {};
     // The error message.
     // - If `code == Success`, this field is empty.
-    // - Otherwise, this field contains the request error information.
+    // - Otherwise, this field contains the request error message.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

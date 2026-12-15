@@ -111,7 +111,7 @@ namespace Models
 
 
     protected:
-      // The diagnostic results.
+      // The diagnostic result.
       Darabonba::Json result_ {};
       // The service name.
       shared_ptr<string> serviceName_ {};

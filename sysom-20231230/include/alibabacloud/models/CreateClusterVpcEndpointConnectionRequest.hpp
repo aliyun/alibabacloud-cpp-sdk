@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The ACK cluster ID.
+    // The ID of the ACK cluster.
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};

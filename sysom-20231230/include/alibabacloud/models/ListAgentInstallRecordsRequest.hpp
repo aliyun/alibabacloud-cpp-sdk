@@ -94,19 +94,19 @@ namespace Models
 
 
   protected:
-    // The current page number. Pages start from page 1.
+    // The current page number. Pages start from 1.
     shared_ptr<int64_t> current_ {};
-    // The instance ID. If you specify this parameter, only the Agent installation records for the specified instance are returned.
+    // Filters the installation records by instance ID.
     shared_ptr<string> instanceId_ {};
     // The number of entries per page.
     shared_ptr<int64_t> pageSize_ {};
-    // The Agent ID. If you specify this parameter, only the installation records for the specified Agent are returned. You can use this parameter together with the plugin_version parameter.
+    // Filters the installation records by agent ID. You can use this parameter together with the plugin_version parameter.
     shared_ptr<string> pluginId_ {};
-    // The Agent version. This parameter cannot be used alone. Use it together with the plugin_id parameter to filter the installation records for a specific version of the specified Agent.
+    // Filters the installation records by agent version. This parameter cannot be used alone and must be used together with the plugin_id parameter.
     shared_ptr<string> pluginVersion_ {};
     // The region ID.
     shared_ptr<string> region_ {};
-    // The status used to filter component installation records.
+    // Filters the component installation records by status.
     shared_ptr<string> status_ {};
   };
 

@@ -92,9 +92,9 @@ namespace Models
     shared_ptr<string> configId_ {};
     // The name of the configuration.
     shared_ptr<string> configName_ {};
-    // The current page number. This parameter is available only when pagination by page number is used.
+    // The current page number when page-based pagination is used.
     shared_ptr<string> current_ {};
-    // The number of entries to return on each page. Default value: 10.
+    // The number of entries to return per page. Default value: 10.
     shared_ptr<string> pageSize_ {};
     // The region ID.
     shared_ptr<string> region_ {};

@@ -104,11 +104,11 @@ namespace Models
 
 
   protected:
-    // The ID of the component whose configuration is to be updated.
+    // The ID of the agent corresponding to the configuration to update.
     // 
     // This parameter is required.
     shared_ptr<string> agentId_ {};
-    // The ID of the component configuration to be applied to the instance.
+    // The ID of the component configuration to apply to the instance.
     // 
     // This parameter is required.
     shared_ptr<string> configId_ {};

@@ -85,9 +85,9 @@ namespace Models
 
 
     protected:
-      // The metric labels.
+      // The labels of the metric.
       shared_ptr<string> labels_ {};
-      // The metric name.
+      // The name of the metric.
       shared_ptr<string> metricName_ {};
       // The metric data.
       shared_ptr<vector<vector<string>>> values_ {};
@@ -128,13 +128,13 @@ namespace Models
   protected:
     // The status code.
     // - If `code == Success`, the authorization is successful.
-    // - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+    // - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed error message.
     shared_ptr<string> code_ {};
     // The response data.
     shared_ptr<vector<DescribeMetricListResponseBody::Data>> data_ {};
     // The error message.
-    // - If `code == Success`, this field is empty.
-    // - Otherwise, this field contains the request error information.
+    // - If the value of code is Success, this field is empty.
+    // - Otherwise, this field contains the error message of the request.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

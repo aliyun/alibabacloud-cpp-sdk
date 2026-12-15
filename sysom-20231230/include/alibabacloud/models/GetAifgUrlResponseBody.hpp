@@ -61,7 +61,7 @@ namespace Models
 
 
     protected:
-      // The URL for diagnostic details.
+      // The URL of the diagnostic details.
       shared_ptr<string> url_ {};
     };
 
@@ -93,9 +93,9 @@ namespace Models
   protected:
     // Id of the request
     shared_ptr<string> code_ {};
-    // The response data.
+    // The returned data.
     shared_ptr<GetAifgUrlResponseBody::Data> data_ {};
-    // The status code description.
+    // The description of the status code.
     shared_ptr<string> message_ {};
   };
 

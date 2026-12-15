@@ -73,7 +73,7 @@ namespace Models
 
 
     protected:
-      // Indicates whether the session was deleted.
+      // Indicates whether the deletion was successful.
       shared_ptr<bool> deleted_ {};
       // The ID of the deleted session.
       shared_ptr<string> sessionId_ {};
@@ -112,9 +112,9 @@ namespace Models
 
 
   protected:
-    // The status code.
-    // - If `code` is `Success`, the authorization is successful.
-    // - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
+    // The status code. Valid values:
+    // - `Success`: The authorization is successful.
+    // - Other status codes: The authorization failed. If the authorization fails, check the `message` field for detailed fault information.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<DeleteCopilotSessionResponseBody::Data> data_ {};

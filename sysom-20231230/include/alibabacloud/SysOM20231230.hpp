@@ -21,13 +21,13 @@ namespace SysOM20231230
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Authorizes SysOM to diagnose ECS instances under the current account. You must call this operation to authorize diagnostics on a specific ECS instance before you can call the InvokeDiagnosis operation to initiate diagnostics on it.
+       * @summary Authorizes SysOM to diagnose ECS instances within the current account. You can call the InvokeDiagnosis operation to initiate a diagnosis for a specific ECS instance only after you call this operation to grant the authorization.
        *
-       * @description >Notice: The diagnostics feature requires a service-linked role to be created under the Resource Access Management (RAM) user. Invoking this operation automatically checks whether the service-linked role exists and creates it if it does not. The RAM user that invokes this operation must have the ram:CreateServiceLinkedRole permission.</notice>
-       * Note the following when you invoke this operation to authorize SysOM to diagnose ECS instances:
-       * - Each authorization is valid for 7 days. After 7 days, the authorization expires and you must invoke this operation again to re-authorize.
-       * - If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you invoke this operation, automatic creation is performed. The Resource Access Management (RAM) user that invokes this operation must have the `ram:CreateServiceLinkedRole` permission.
-       * - When you invoke this operation to authorize diagnostics on a specific instance, the label `sysom:diagnosis` is automatically associated with the target ECS instance. SysOM only allows diagnostics on instances that have this label.
+       * @description >Notice: The diagnosis feature requires a service-linked role to be created for the Resource Access Management (RAM) user. When you call this operation, the system automatically checks whether the service-linked role is created. If the service-linked role does not exist, the system automatically creates it. This requires the RAM user that calls this operation to have the ram:CreateServiceLinkedRole permission.</notice>
+       * Take note of the following items when you call this operation to authorize SysOM to diagnose ECS instances:
+       * - Each authorization is valid for 7 days. After 7 days, the authorization expires, and you must call this operation again to grant the authorization.
+       * - If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you call this operation to grant the authorization, the system automatically creates it. This requires the RAM user that calls this operation to have the `ram:CreateServiceLinkedRole` permission.
+       * - When you call this operation to authorize the diagnosis for a specific instance, the system automatically adds the `sysom:diagnosis` tag to the destination ECS instance. SysOM can diagnose only instances that have this tag.
        *
        * @param request AuthDiagnosisRequest
        * @param headers map
@@ -37,13 +37,13 @@ namespace SysOM20231230
       Models::AuthDiagnosisResponse authDiagnosisWithOptions(const Models::AuthDiagnosisRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Authorizes SysOM to diagnose ECS instances under the current account. You must call this operation to authorize diagnostics on a specific ECS instance before you can call the InvokeDiagnosis operation to initiate diagnostics on it.
+       * @summary Authorizes SysOM to diagnose ECS instances within the current account. You can call the InvokeDiagnosis operation to initiate a diagnosis for a specific ECS instance only after you call this operation to grant the authorization.
        *
-       * @description >Notice: The diagnostics feature requires a service-linked role to be created under the Resource Access Management (RAM) user. Invoking this operation automatically checks whether the service-linked role exists and creates it if it does not. The RAM user that invokes this operation must have the ram:CreateServiceLinkedRole permission.</notice>
-       * Note the following when you invoke this operation to authorize SysOM to diagnose ECS instances:
-       * - Each authorization is valid for 7 days. After 7 days, the authorization expires and you must invoke this operation again to re-authorize.
-       * - If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you invoke this operation, automatic creation is performed. The Resource Access Management (RAM) user that invokes this operation must have the `ram:CreateServiceLinkedRole` permission.
-       * - When you invoke this operation to authorize diagnostics on a specific instance, the label `sysom:diagnosis` is automatically associated with the target ECS instance. SysOM only allows diagnostics on instances that have this label.
+       * @description >Notice: The diagnosis feature requires a service-linked role to be created for the Resource Access Management (RAM) user. When you call this operation, the system automatically checks whether the service-linked role is created. If the service-linked role does not exist, the system automatically creates it. This requires the RAM user that calls this operation to have the ram:CreateServiceLinkedRole permission.</notice>
+       * Take note of the following items when you call this operation to authorize SysOM to diagnose ECS instances:
+       * - Each authorization is valid for 7 days. After 7 days, the authorization expires, and you must call this operation again to grant the authorization.
+       * - If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you call this operation to grant the authorization, the system automatically creates it. This requires the RAM user that calls this operation to have the `ram:CreateServiceLinkedRole` permission.
+       * - When you call this operation to authorize the diagnosis for a specific instance, the system automatically adds the `sysom:diagnosis` tag to the destination ECS instance. SysOM can diagnose only instances that have this tag.
        *
        * @param request AuthDiagnosisRequest
        * @return AuthDiagnosisResponse
@@ -51,7 +51,7 @@ namespace SysOM20231230
       Models::AuthDiagnosisResponse authDiagnosis(const Models::AuthDiagnosisRequest &request);
 
       /**
-       * @summary Checks whether resources such as clusters and nodes support the current configuration.
+       * @summary Checks whether resources (clusters and nodes) support the current configuration.
        *
        * @description The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
        *
@@ -63,7 +63,7 @@ namespace SysOM20231230
       Models::CheckAgentConfigSupportedResponse checkAgentConfigSupportedWithOptions(const Models::CheckAgentConfigSupportedRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Checks whether resources such as clusters and nodes support the current configuration.
+       * @summary Checks whether resources (clusters and nodes) support the current configuration.
        *
        * @description The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
        *
@@ -73,9 +73,9 @@ namespace SysOM20231230
       Models::CheckAgentConfigSupportedResponse checkAgentConfigSupported(const Models::CheckAgentConfigSupportedRequest &request);
 
       /**
-       * @summary Checks whether target instances are supported by SysOM.
+       * @summary Checks whether the target instance is supported by SysOM.
        *
-       * @description The instance list returned by this operation contains only instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+       * @description The instance list obtained by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
        *
        * @param request CheckInstanceSupportRequest
        * @param headers map
@@ -85,9 +85,9 @@ namespace SysOM20231230
       Models::CheckInstanceSupportResponse checkInstanceSupportWithOptions(const Models::CheckInstanceSupportRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Checks whether target instances are supported by SysOM.
+       * @summary Checks whether the target instance is supported by SysOM.
        *
-       * @description The instance list returned by this operation contains only instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+       * @description The instance list obtained by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
        *
        * @param request CheckInstanceSupportRequest
        * @return CheckInstanceSupportResponse
@@ -95,7 +95,7 @@ namespace SysOM20231230
       Models::CheckInstanceSupportResponse checkInstanceSupport(const Models::CheckInstanceSupportRequest &request);
 
       /**
-       * @summary Invokes the CPU high agent streaming SSE interface.
+       * @summary Streams responses from the high CPU agent.
        *
        * @param request CpuHighAgentStreamResponseRequest
        * @param headers map
@@ -105,7 +105,7 @@ namespace SysOM20231230
       FutureGenerator<Models::CpuHighAgentStreamResponseResponse> cpuHighAgentStreamResponseWithSSE(const Models::CpuHighAgentStreamResponseRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invokes the CPU high agent streaming SSE interface.
+       * @summary Streams responses from the high CPU agent.
        *
        * @param request CpuHighAgentStreamResponseRequest
        * @param headers map
@@ -115,7 +115,7 @@ namespace SysOM20231230
       Models::CpuHighAgentStreamResponseResponse cpuHighAgentStreamResponseWithOptions(const Models::CpuHighAgentStreamResponseRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invokes the CPU high agent streaming SSE interface.
+       * @summary Streams responses from the high CPU agent.
        *
        * @param request CpuHighAgentStreamResponseRequest
        * @return CpuHighAgentStreamResponseResponse
@@ -179,8 +179,8 @@ namespace SysOM20231230
       /**
        * @summary Creates a VPC endpoint connection for a cluster.
        *
-       * @description - Use this operation together with the call_sseapi operation in the aliyun-tea-openapi-inner package.
-       * - Populate the parameters based on the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.
+       * @description - Must be used with the call_sseapi operation in the aliyun-tea-openapi-inner package.
+       * - Populate the parameters according to the input parameters of the general LLM service, convert the parameters to a string, and assign the string to llmParamString.
        * - Convert the returned string to a dictionary before use. Refer to the response format of the general LLM service.
        *
        * @param request CreateClusterVpcEndpointConnectionRequest
@@ -193,8 +193,8 @@ namespace SysOM20231230
       /**
        * @summary Creates a VPC endpoint connection for a cluster.
        *
-       * @description - Use this operation together with the call_sseapi operation in the aliyun-tea-openapi-inner package.
-       * - Populate the parameters based on the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.
+       * @description - Must be used with the call_sseapi operation in the aliyun-tea-openapi-inner package.
+       * - Populate the parameters according to the input parameters of the general LLM service, convert the parameters to a string, and assign the string to llmParamString.
        * - Convert the returned string to a dictionary before use. Refer to the response format of the general LLM service.
        *
        * @param request CreateClusterVpcEndpointConnectionRequest
@@ -249,7 +249,7 @@ namespace SysOM20231230
       Models::CreateInstanceInspectionResponse createInstanceInspection(const Models::CreateInstanceInspectionRequest &request);
 
       /**
-       * @summary Creates an intelligent breakdown diagnostic node to diagnose the vmcore or dmesg log file specified in the input parameters.
+       * @summary Creates an intelligent breakdown diagnostic task to diagnose the vmcore or dmesg log files specified in the parameters.
        *
        * @param request CreateVmcoreDiagnosisTaskRequest
        * @param headers map
@@ -259,7 +259,7 @@ namespace SysOM20231230
       Models::CreateVmcoreDiagnosisTaskResponse createVmcoreDiagnosisTaskWithOptions(const Models::CreateVmcoreDiagnosisTaskRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates an intelligent breakdown diagnostic node to diagnose the vmcore or dmesg log file specified in the input parameters.
+       * @summary Creates an intelligent breakdown diagnostic task to diagnose the vmcore or dmesg log files specified in the parameters.
        *
        * @param request CreateVmcoreDiagnosisTaskRequest
        * @return CreateVmcoreDiagnosisTaskResponse
@@ -303,7 +303,7 @@ namespace SysOM20231230
       Models::DeleteAlertDestinationResponse deleteAlertDestination(const Models::DeleteAlertDestinationRequest &request);
 
       /**
-       * @summary Deletes an alert policy for push alerting.
+       * @summary Deletes an alert push policy.
        *
        * @param request DeleteAlertStrategyRequest
        * @param headers map
@@ -313,7 +313,7 @@ namespace SysOM20231230
       Models::DeleteAlertStrategyResponse deleteAlertStrategyWithOptions(const Models::DeleteAlertStrategyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes an alert policy for push alerting.
+       * @summary Deletes an alert push policy.
        *
        * @param request DeleteAlertStrategyRequest
        * @return DeleteAlertStrategyResponse
@@ -323,11 +323,11 @@ namespace SysOM20231230
       /**
        * @summary Deletes a specified Copilot session.
        *
-       * @description - You can delete only the sessions of the current user.
-       * - You cannot delete a session that has an ongoing execution. Call the GenerateCopilotStreamResponse operation and send action=stop to stop the execution before you delete the session.
-       * - After a session is deleted, you can no longer retrieve the session or its history by calling the session query operation.
-       * - An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed if you repeatedly delete the same session.
-       * - Deleting a session does not roll back executed operations or delete the scheduled task that created the session.
+       * @description - You can only delete sessions that belong to the current user.
+       * - You cannot delete a session if it has an ongoing execution. Send `action=stop` by calling the GenerateCopilotStreamResponse operation first, and delete the session after you confirm that the execution has ended.
+       * - After a session is deleted, you can no longer retrieve the session or its history by calling session query operations.
+       * - An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed for repeated deletions of the same session.
+       * - Deleting a session does not revoke executed operations or delete the scheduled task that created the session.
        *
        * @param request DeleteCopilotSessionRequest
        * @param headers map
@@ -339,11 +339,11 @@ namespace SysOM20231230
       /**
        * @summary Deletes a specified Copilot session.
        *
-       * @description - You can delete only the sessions of the current user.
-       * - You cannot delete a session that has an ongoing execution. Call the GenerateCopilotStreamResponse operation and send action=stop to stop the execution before you delete the session.
-       * - After a session is deleted, you can no longer retrieve the session or its history by calling the session query operation.
-       * - An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed if you repeatedly delete the same session.
-       * - Deleting a session does not roll back executed operations or delete the scheduled task that created the session.
+       * @description - You can only delete sessions that belong to the current user.
+       * - You cannot delete a session if it has an ongoing execution. Send `action=stop` by calling the GenerateCopilotStreamResponse operation first, and delete the session after you confirm that the execution has ended.
+       * - After a session is deleted, you can no longer retrieve the session or its history by calling session query operations.
+       * - An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed for repeated deletions of the same session.
+       * - Deleting a session does not revoke executed operations or delete the scheduled task that created the session.
        *
        * @param request DeleteCopilotSessionRequest
        * @return DeleteCopilotSessionResponse
@@ -351,9 +351,9 @@ namespace SysOM20231230
       Models::DeleteCopilotSessionResponse deleteCopilotSession(const Models::DeleteCopilotSessionRequest &request);
 
       /**
-       * @summary Queries metric data.
+       * @summary Queries metrics.
        *
-       * @description The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+       * @description The instance list obtained by this API operation contains only the machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
        *
        * @param request DescribeMetricListRequest
        * @param headers map
@@ -363,9 +363,9 @@ namespace SysOM20231230
       Models::DescribeMetricListResponse describeMetricListWithOptions(const Models::DescribeMetricListRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries metric data.
+       * @summary Queries metrics.
        *
-       * @description The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+       * @description The instance list obtained by this API operation contains only the machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
        *
        * @param request DescribeMetricListRequest
        * @return DescribeMetricListResponse
@@ -373,10 +373,10 @@ namespace SysOM20231230
       Models::DescribeMetricListResponse describeMetricList(const Models::DescribeMetricListRequest &request);
 
       /**
-       * @summary Retrieves the response result from the Copilot service.
+       * @summary Retrieves the response from the Copilot service.
        *
-       * @description - Populate parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
-       * - Convert the returned data from a string to a dict before use. Refer to the standard LLM service response format.
+       * @description - Populate the parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
+       * - Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.
        *
        * @param request GenerateCopilotResponseRequest
        * @param headers map
@@ -386,10 +386,10 @@ namespace SysOM20231230
       Models::GenerateCopilotResponseResponse generateCopilotResponseWithOptions(const Models::GenerateCopilotResponseRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the response result from the Copilot service.
+       * @summary Retrieves the response from the Copilot service.
        *
-       * @description - Populate parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
-       * - Convert the returned data from a string to a dict before use. Refer to the standard LLM service response format.
+       * @description - Populate the parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
+       * - Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.
        *
        * @param request GenerateCopilotResponseRequest
        * @return GenerateCopilotResponseResponse
@@ -397,11 +397,11 @@ namespace SysOM20231230
       Models::GenerateCopilotResponseResponse generateCopilotResponse(const Models::GenerateCopilotResponseRequest &request);
 
       /**
-       * @summary Provides a streaming SSE interface for the OS Copilot service.
+       * @summary Calls the streaming Copilot service API.
        *
-       * @description - Use this operation together with the call_sseapi interface in the aliyun-tea-openapi-inner package.
+       * @description - Must be used in conjunction with the call_sseapi method of the aliyun-tea-openapi-inner package.
        * - Populate the parameters based on the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
-       * - Convert the returned string data to a dict before use. Refer to the standard LLM service response format.
+       * - Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.
        *
        * @param request GenerateCopilotStreamResponseRequest
        * @param headers map
@@ -411,11 +411,11 @@ namespace SysOM20231230
       FutureGenerator<Models::GenerateCopilotStreamResponseResponse> generateCopilotStreamResponseWithSSE(const Models::GenerateCopilotStreamResponseRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Provides a streaming SSE interface for the OS Copilot service.
+       * @summary Calls the streaming Copilot service API.
        *
-       * @description - Use this operation together with the call_sseapi interface in the aliyun-tea-openapi-inner package.
+       * @description - Must be used in conjunction with the call_sseapi method of the aliyun-tea-openapi-inner package.
        * - Populate the parameters based on the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
-       * - Convert the returned string data to a dict before use. Refer to the standard LLM service response format.
+       * - Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.
        *
        * @param request GenerateCopilotStreamResponseRequest
        * @param headers map
@@ -425,11 +425,11 @@ namespace SysOM20231230
       Models::GenerateCopilotStreamResponseResponse generateCopilotStreamResponseWithOptions(const Models::GenerateCopilotStreamResponseRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Provides a streaming SSE interface for the OS Copilot service.
+       * @summary Calls the streaming Copilot service API.
        *
-       * @description - Use this operation together with the call_sseapi interface in the aliyun-tea-openapi-inner package.
+       * @description - Must be used in conjunction with the call_sseapi method of the aliyun-tea-openapi-inner package.
        * - Populate the parameters based on the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
-       * - Convert the returned string data to a dict before use. Refer to the standard LLM service response format.
+       * - Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.
        *
        * @param request GenerateCopilotStreamResponseRequest
        * @return GenerateCopilotStreamResponseResponse
@@ -437,7 +437,7 @@ namespace SysOM20231230
       Models::GenerateCopilotStreamResponseResponse generateCopilotStreamResponse(const Models::GenerateCopilotStreamResponseRequest &request);
 
       /**
-       * @summary Queries AI Infra analysis results.
+       * @summary Retrieves the AI Infra analysis results.
        *
        * @param request GetAIQueryResultRequest
        * @param headers map
@@ -447,7 +447,7 @@ namespace SysOM20231230
       Models::GetAIQueryResultResponse getAIQueryResultWithOptions(const Models::GetAIQueryResultRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries AI Infra analysis results.
+       * @summary Retrieves the AI Infra analysis results.
        *
        * @param request GetAIQueryResultRequest
        * @return GetAIQueryResultResponse
@@ -455,7 +455,7 @@ namespace SysOM20231230
       Models::GetAIQueryResultResponse getAIQueryResult(const Models::GetAIQueryResultRequest &request);
 
       /**
-       * @summary Retrieves the number of unprocessed (undiagnosed) abnormal events at different severity levels for a node or pod.
+       * @summary Retrieves the number of unhandled (undiagnosed) anomaly events at different levels for nodes or pods.
        *
        * @param request GetAbnormalEventsCountRequest
        * @param headers map
@@ -465,7 +465,7 @@ namespace SysOM20231230
       Models::GetAbnormalEventsCountResponse getAbnormalEventsCountWithOptions(const Models::GetAbnormalEventsCountRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the number of unprocessed (undiagnosed) abnormal events at different severity levels for a node or pod.
+       * @summary Retrieves the number of unhandled (undiagnosed) anomaly events at different levels for nodes or pods.
        *
        * @param request GetAbnormalEventsCountRequest
        * @return GetAbnormalEventsCountResponse
@@ -549,9 +549,9 @@ namespace SysOM20231230
       Models::GetAifgResultResponse getAifgResult(const Models::GetAifgResultRequest &request);
 
       /**
-       * @summary Retrieves the URL for diagnostic results.
+       * @summary Retrieves the URL of the diagnostic result.
        *
-       * @description The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the `data.status` field in the response to determine the status. If `data.status` is `Success`, the diagnosis is successful, and you can read the diagnostic results from `data.result`.
+       * @description The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the `data.status` field in the response to determine the status. If `data.status == Success`, the diagnosis is successful, and you can read the diagnostic result from `data.result`.
        *
        * @param request GetAifgUrlRequest
        * @param headers map
@@ -561,9 +561,9 @@ namespace SysOM20231230
       Models::GetAifgUrlResponse getAifgUrlWithOptions(const Models::GetAifgUrlRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the URL for diagnostic results.
+       * @summary Retrieves the URL of the diagnostic result.
        *
-       * @description The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the `data.status` field in the response to determine the status. If `data.status` is `Success`, the diagnosis is successful, and you can read the diagnostic results from `data.result`.
+       * @description The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the `data.status` field in the response to determine the status. If `data.status == Success`, the diagnosis is successful, and you can read the diagnostic result from `data.result`.
        *
        * @param request GetAifgUrlRequest
        * @return GetAifgUrlResponse
@@ -571,7 +571,7 @@ namespace SysOM20231230
       Models::GetAifgUrlResponse getAifgUrl(const Models::GetAifgUrlRequest &request);
 
       /**
-       * @summary Retrieves the information of a specified alert contact.
+       * @summary Retrieves the information about a specified alert contact.
        *
        * @param request GetAlertDestinationRequest
        * @param headers map
@@ -581,7 +581,7 @@ namespace SysOM20231230
       Models::GetAlertDestinationResponse getAlertDestinationWithOptions(const Models::GetAlertDestinationRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the information of a specified alert contact.
+       * @summary Retrieves the information about a specified alert contact.
        *
        * @param request GetAlertDestinationRequest
        * @return GetAlertDestinationResponse
@@ -589,7 +589,7 @@ namespace SysOM20231230
       Models::GetAlertDestinationResponse getAlertDestination(const Models::GetAlertDestinationRequest &request);
 
       /**
-       * @summary Retrieves a user alert based on the policy ID.
+       * @summary Retrieves an alert policy for a user based on the policy ID.
        *
        * @param request GetAlertStrategyRequest
        * @param headers map
@@ -599,7 +599,7 @@ namespace SysOM20231230
       Models::GetAlertStrategyResponse getAlertStrategyWithOptions(const Models::GetAlertStrategyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a user alert based on the policy ID.
+       * @summary Retrieves an alert policy for a user based on the policy ID.
        *
        * @param request GetAlertStrategyRequest
        * @return GetAlertStrategyResponse
@@ -607,7 +607,7 @@ namespace SysOM20231230
       Models::GetAlertStrategyResponse getAlertStrategy(const Models::GetAlertStrategyRequest &request);
 
       /**
-       * @summary Retrieves configuration information by configuration name.
+       * @summary Retrieves the configuration information based on the configuration name.
        *
        * @param request GetConfigByNameRequest
        * @param headers map
@@ -617,7 +617,7 @@ namespace SysOM20231230
       Models::GetConfigByNameResponse getConfigByNameWithOptions(const Models::GetConfigByNameRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves configuration information by configuration name.
+       * @summary Retrieves the configuration information based on the configuration name.
        *
        * @param request GetConfigByNameRequest
        * @return GetConfigByNameResponse
@@ -645,10 +645,10 @@ namespace SysOM20231230
       /**
        * @summary Retrieves the Copilot session and execution status.
        *
-       * @description - You can query only the sessions of the current user, one session at a time.
-       * - Returns the session details and an execution summary, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.
-       * - The status of the session indicates whether it is archived. To determine whether an execution is in progress, read activeTurn.
-       * - lastTurn indicates the most recent execution turn, which may not have ended. During execution, activeTurn and lastTurn can point to the same execution turn.
+       * @description - You can only query sessions of the current user, one session at a time.
+       * - Returns session details and execution summaries, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.
+       * - The status of the session indicates whether it is archived. To determine whether it is being executed, read activeTurn.
+       * - lastTurn indicates the most recent execution, which may not have finished. During execution, activeTurn and lastTurn can point to the same execution turn.
        * - An error is returned if the session does not exist, has been deleted, or does not belong to the current user.
        *
        * @param request GetCopilotSessionRequest
@@ -661,10 +661,10 @@ namespace SysOM20231230
       /**
        * @summary Retrieves the Copilot session and execution status.
        *
-       * @description - You can query only the sessions of the current user, one session at a time.
-       * - Returns the session details and an execution summary, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.
-       * - The status of the session indicates whether it is archived. To determine whether an execution is in progress, read activeTurn.
-       * - lastTurn indicates the most recent execution turn, which may not have ended. During execution, activeTurn and lastTurn can point to the same execution turn.
+       * @description - You can only query sessions of the current user, one session at a time.
+       * - Returns session details and execution summaries, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.
+       * - The status of the session indicates whether it is archived. To determine whether it is being executed, read activeTurn.
+       * - lastTurn indicates the most recent execution, which may not have finished. During execution, activeTurn and lastTurn can point to the same execution turn.
        * - An error is returned if the session does not exist, has been deleted, or does not belong to the current user.
        *
        * @param request GetCopilotSessionRequest
@@ -673,9 +673,9 @@ namespace SysOM20231230
       Models::GetCopilotSessionResponse getCopilotSession(const string &sessionId, const Models::GetCopilotSessionRequest &request);
 
       /**
-       * @summary Queries hotfixes and compatible packages for CVEs.
+       * @summary Queries the hotfixes and compatible packages for CVEs.
        *
-       * @description Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version number.
+       * @description Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version.
        *
        * @param request GetCveHotfixRequest
        * @param headers map
@@ -685,9 +685,9 @@ namespace SysOM20231230
       Models::GetCveHotfixResponse getCveHotfixWithOptions(const Models::GetCveHotfixRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries hotfixes and compatible packages for CVEs.
+       * @summary Queries the hotfixes and compatible packages for CVEs.
        *
-       * @description Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version number.
+       * @description Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version.
        *
        * @param request GetCveHotfixRequest
        * @return GetCveHotfixResponse
@@ -695,9 +695,9 @@ namespace SysOM20231230
       Models::GetCveHotfixResponse getCveHotfix(const Models::GetCveHotfixRequest &request);
 
       /**
-       * @summary Retrieves diagnostic results.
+       * @summary Retrieves the diagnostic results.
        *
-       * @description The diagnostic process is asynchronous. When you call this operation, the diagnosis may still be running. You can check the `data.status` field in the response to determine the status. When `data.status == Success`, the diagnosis is complete and you can read the diagnostic results from `data.result`.
+       * @description The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be running. You can check the data.status field in the response to determine the status. If data.status is Success, the diagnosis is successful, and you can read the diagnostic results from data.result.
        *
        * @param request GetDiagnosisResultRequest
        * @param headers map
@@ -707,9 +707,9 @@ namespace SysOM20231230
       Models::GetDiagnosisResultResponse getDiagnosisResultWithOptions(const Models::GetDiagnosisResultRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves diagnostic results.
+       * @summary Retrieves the diagnostic results.
        *
-       * @description The diagnostic process is asynchronous. When you call this operation, the diagnosis may still be running. You can check the `data.status` field in the response to determine the status. When `data.status == Success`, the diagnosis is complete and you can read the diagnostic results from `data.result`.
+       * @description The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be running. You can check the data.status field in the response to determine the status. If data.status is Success, the diagnosis is successful, and you can read the diagnostic results from data.result.
        *
        * @param request GetDiagnosisResultRequest
        * @return GetDiagnosisResultResponse
@@ -719,9 +719,9 @@ namespace SysOM20231230
       /**
        * @summary Retrieves the list of parameters for a GPU cluster.
        *
-       * @description After you install the component for the target ACK cluster:
-       * 1. When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
-       * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
+       * @description After the component is installed for the target ACK cluster:
+       * 1. Upon initial management of the cluster, the component is installed on all ECS instances currently in the cluster. If the cluster contains more than 50 nodes, only 50 nodes are processed in the first batch.
+       * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.
        *
        * @param request GetGpuClusterArgsOptionsRequest
        * @param headers map
@@ -733,9 +733,9 @@ namespace SysOM20231230
       /**
        * @summary Retrieves the list of parameters for a GPU cluster.
        *
-       * @description After you install the component for the target ACK cluster:
-       * 1. When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
-       * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
+       * @description After the component is installed for the target ACK cluster:
+       * 1. Upon initial management of the cluster, the component is installed on all ECS instances currently in the cluster. If the cluster contains more than 50 nodes, only 50 nodes are processed in the first batch.
+       * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.
        *
        * @param request GetGpuClusterArgsOptionsRequest
        * @return GetGpuClusterArgsOptionsResponse
@@ -743,11 +743,11 @@ namespace SysOM20231230
       Models::GetGpuClusterArgsOptionsResponse getGpuClusterArgsOptions(const Models::GetGpuClusterArgsOptionsRequest &request);
 
       /**
-       * @summary Retrieves the list of GPU cluster alerts.
+       * @summary Retrieves a list of GPU cluster alerts.
        *
-       * @description After you install the component for the target ACK cluster:
-       * 1. When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
-       * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on it without user intervention.
+       * @description After the component is installed for the target ACK cluster:
+       * 1. When the cluster is initially managed, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+       * 2. The operating system console periodically checks the scaling status of the managed cluster. When new ECS instances are added to the cluster, the console automatically installs the component on them without user intervention.
        *
        * @param request GetGpuClusterListAlarmRecordRequest
        * @param headers map
@@ -757,11 +757,11 @@ namespace SysOM20231230
       Models::GetGpuClusterListAlarmRecordResponse getGpuClusterListAlarmRecordWithOptions(const Models::GetGpuClusterListAlarmRecordRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the list of GPU cluster alerts.
+       * @summary Retrieves a list of GPU cluster alerts.
        *
-       * @description After you install the component for the target ACK cluster:
-       * 1. When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
-       * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on it without user intervention.
+       * @description After the component is installed for the target ACK cluster:
+       * 1. When the cluster is initially managed, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+       * 2. The operating system console periodically checks the scaling status of the managed cluster. When new ECS instances are added to the cluster, the console automatically installs the component on them without user intervention.
        *
        * @param request GetGpuClusterListAlarmRecordRequest
        * @return GetGpuClusterListAlarmRecordResponse
@@ -772,7 +772,7 @@ namespace SysOM20231230
        * @summary Retrieves the topology of a GPU cluster.
        *
        * @description After you install the component for the target ACK cluster:
-       * 1. When the cluster is initially managed, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
+       * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
        * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
        *
        * @param request GetGpuClusterTopologyRequest
@@ -786,7 +786,7 @@ namespace SysOM20231230
        * @summary Retrieves the topology of a GPU cluster.
        *
        * @description After you install the component for the target ACK cluster:
-       * 1. When the cluster is initially managed, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
+       * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
        * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
        *
        * @param request GetGpuClusterTopologyRequest
@@ -795,7 +795,7 @@ namespace SysOM20231230
       Models::GetGpuClusterTopologyResponse getGpuClusterTopology(const Models::GetGpuClusterTopologyRequest &request);
 
       /**
-       * @summary Retrieves the health status distribution of nodes or pods over a specified time period.
+       * @summary Retrieves the proportion of node and Pod health statuses over a specified period.
        *
        * @param request GetHealthPercentageRequest
        * @param headers map
@@ -805,7 +805,7 @@ namespace SysOM20231230
       Models::GetHealthPercentageResponse getHealthPercentageWithOptions(const Models::GetHealthPercentageRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the health status distribution of nodes or pods over a specified time period.
+       * @summary Retrieves the proportion of node and Pod health statuses over a specified period.
        *
        * @param request GetHealthPercentageRequest
        * @return GetHealthPercentageResponse
@@ -813,7 +813,7 @@ namespace SysOM20231230
       Models::GetHealthPercentageResponse getHealthPercentage(const Models::GetHealthPercentageRequest &request);
 
       /**
-       * @summary Retrieves the number of nodes or node Pods in a cluster.
+       * @summary Retrieves the number of nodes or pods in a cluster.
        *
        * @param request GetHostCountRequest
        * @param headers map
@@ -823,7 +823,7 @@ namespace SysOM20231230
       Models::GetHostCountResponse getHostCountWithOptions(const Models::GetHostCountRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the number of nodes or node Pods in a cluster.
+       * @summary Retrieves the number of nodes or pods in a cluster.
        *
        * @param request GetHostCountRequest
        * @return GetHostCountResponse
@@ -831,7 +831,7 @@ namespace SysOM20231230
       Models::GetHostCountResponse getHostCount(const Models::GetHostCountRequest &request);
 
       /**
-       * @summary Retrieves the list of a specific field under an instance.
+       * @summary Retrieves a list of fields for an instance.
        *
        * @param request GetHotSpotUniqListRequest
        * @param headers map
@@ -841,7 +841,7 @@ namespace SysOM20231230
       Models::GetHotSpotUniqListResponse getHotSpotUniqListWithOptions(const Models::GetHotSpotUniqListRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the list of a specific field under an instance.
+       * @summary Retrieves a list of fields for an instance.
        *
        * @param request GetHotSpotUniqListRequest
        * @return GetHotSpotUniqListResponse
@@ -871,7 +871,7 @@ namespace SysOM20231230
       Models::GetHotfixTaskResponse getHotfixTask(const Models::GetHotfixTaskRequest &request);
 
       /**
-       * @summary Retrieves hot spot analysis results.
+       * @summary Retrieves hotspot analysis results.
        *
        * @param request GetHotspotAnalysisRequest
        * @param headers map
@@ -881,7 +881,7 @@ namespace SysOM20231230
       Models::GetHotspotAnalysisResponse getHotspotAnalysisWithOptions(const Models::GetHotspotAnalysisRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves hot spot analysis results.
+       * @summary Retrieves hotspot analysis results.
        *
        * @param request GetHotspotAnalysisRequest
        * @return GetHotspotAnalysisResponse
@@ -889,7 +889,7 @@ namespace SysOM20231230
       Models::GetHotspotAnalysisResponse getHotspotAnalysis(const Models::GetHotspotAnalysisRequest &request);
 
       /**
-       * @summary Retrieves the results of a hot spot comparison trace.
+       * @summary Retrieves the hot spot comparison tracking results.
        *
        * @param request GetHotspotCompareRequest
        * @param headers map
@@ -899,7 +899,7 @@ namespace SysOM20231230
       Models::GetHotspotCompareResponse getHotspotCompareWithOptions(const Models::GetHotspotCompareRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the results of a hot spot comparison trace.
+       * @summary Retrieves the hot spot comparison tracking results.
        *
        * @param request GetHotspotCompareRequest
        * @return GetHotspotCompareResponse
@@ -907,7 +907,7 @@ namespace SysOM20231230
       Models::GetHotspotCompareResponse getHotspotCompare(const Models::GetHotspotCompareRequest &request);
 
       /**
-       * @summary Retrieves the list of hot spot instances.
+       * @summary Retrieves a list of hot spot instances.
        *
        * @param request GetHotspotInstanceListRequest
        * @param headers map
@@ -917,7 +917,7 @@ namespace SysOM20231230
       Models::GetHotspotInstanceListResponse getHotspotInstanceListWithOptions(const Models::GetHotspotInstanceListRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the list of hot spot instances.
+       * @summary Retrieves a list of hot spot instances.
        *
        * @param request GetHotspotInstanceListRequest
        * @return GetHotspotInstanceListResponse
@@ -925,7 +925,7 @@ namespace SysOM20231230
       Models::GetHotspotInstanceListResponse getHotspotInstanceList(const Models::GetHotspotInstanceListRequest &request);
 
       /**
-       * @summary Retrieves the PID list of a specified instance.
+       * @summary Retrieves the list of PIDs for an instance.
        *
        * @param request GetHotspotPidListRequest
        * @param headers map
@@ -935,7 +935,7 @@ namespace SysOM20231230
       Models::GetHotspotPidListResponse getHotspotPidListWithOptions(const Models::GetHotspotPidListRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the PID list of a specified instance.
+       * @summary Retrieves the list of PIDs for an instance.
        *
        * @param request GetHotspotPidListRequest
        * @return GetHotspotPidListResponse
@@ -961,7 +961,7 @@ namespace SysOM20231230
       Models::GetHotspotTrackingResponse getHotspotTracking(const Models::GetHotspotTrackingRequest &request);
 
       /**
-       * @summary Retrieves a SysOM inspection report.
+       * @summary Retrieves the SysOM inspection report.
        *
        * @param request GetInspectionReportRequest
        * @param headers map
@@ -971,7 +971,7 @@ namespace SysOM20231230
       Models::GetInspectionReportResponse getInspectionReportWithOptions(const Models::GetInspectionReportRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a SysOM inspection report.
+       * @summary Retrieves the SysOM inspection report.
        *
        * @param request GetInspectionReportRequest
        * @return GetInspectionReportResponse
@@ -997,11 +997,11 @@ namespace SysOM20231230
       Models::GetInstantScoreResponse getInstantScore(const Models::GetInstantScoreRequest &request);
 
       /**
-       * @summary Queries the list of GPU clusters.
+       * @summary Retrieves a list of GPU clusters.
        *
-       * @description After you install components for the target ACK cluster:
-       * 1. When the cluster is managed for the first time, the system installs components on all Elastic Compute Service (ECS) instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
-       * 2. The Operating System console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the Operating System console automatically installs components without user intervention.
+       * @description After you install the component for the target ACK cluster:
+       * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+       * 2. The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
        *
        * @param request GetListGpuClusterRequest
        * @param headers map
@@ -1011,11 +1011,11 @@ namespace SysOM20231230
       Models::GetListGpuClusterResponse getListGpuClusterWithOptions(const Models::GetListGpuClusterRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of GPU clusters.
+       * @summary Retrieves a list of GPU clusters.
        *
-       * @description After you install components for the target ACK cluster:
-       * 1. When the cluster is managed for the first time, the system installs components on all Elastic Compute Service (ECS) instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
-       * 2. The Operating System console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the Operating System console automatically installs components without user intervention.
+       * @description After you install the component for the target ACK cluster:
+       * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+       * 2. The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
        *
        * @param request GetListGpuClusterRequest
        * @return GetListGpuClusterResponse
@@ -1024,6 +1024,10 @@ namespace SysOM20231230
 
       /**
        * @summary Retrieves a list of AI Infra analysis records.
+       *
+       * @description After you install the component for the target ACK cluster:
+       * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+       * 2. The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.
        *
        * @param request GetListRecordRequest
        * @param headers map
@@ -1035,13 +1039,17 @@ namespace SysOM20231230
       /**
        * @summary Retrieves a list of AI Infra analysis records.
        *
+       * @description After you install the component for the target ACK cluster:
+       * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+       * 2. The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.
+       *
        * @param request GetListRecordRequest
        * @return GetListRecordResponse
        */
       Models::GetListRecordResponse getListRecord(const Models::GetListRecordRequest &request);
 
       /**
-       * @summary Retrieves the proportion of anomaly issues for nodes in a cluster or pods in a node within a specified time range.
+       * @summary Queries the proportion of node or pod anomalies in a cluster within a specified time range.
        *
        * @param request GetProblemPercentageRequest
        * @param headers map
@@ -1051,7 +1059,7 @@ namespace SysOM20231230
       Models::GetProblemPercentageResponse getProblemPercentageWithOptions(const Models::GetProblemPercentageRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the proportion of anomaly issues for nodes in a cluster or pods in a node within a specified time range.
+       * @summary Queries the proportion of node or pod anomalies in a cluster within a specified time range.
        *
        * @param request GetProblemPercentageRequest
        * @return GetProblemPercentageResponse
@@ -1095,7 +1103,7 @@ namespace SysOM20231230
       Models::GetResourcesResponse getResources(const Models::GetResourcesRequest &request);
 
       /**
-       * @summary Retrieves the feature module configuration.
+       * @summary Retrieves the configuration of feature modules.
        *
        * @description This operation retrieves the service configuration status.
        *
@@ -1107,7 +1115,7 @@ namespace SysOM20231230
       Models::GetServiceFuncStatusResponse getServiceFuncStatusWithOptions(const Models::GetServiceFuncStatusRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the feature module configuration.
+       * @summary Retrieves the configuration of feature modules.
        *
        * @description This operation retrieves the service configuration status.
        *
@@ -1117,7 +1125,7 @@ namespace SysOM20231230
       Models::GetServiceFuncStatusResponse getServiceFuncStatus(const Models::GetServiceFuncStatusRequest &request);
 
       /**
-       * @summary Queries the execution status and diagnostic result of a diagnostic task by task ID.
+       * @summary Queries the execution status and diagnostic results of a task based on the task ID.
        *
        * @param request GetVmcoreDiagnosisTaskRequest
        * @param headers map
@@ -1127,7 +1135,7 @@ namespace SysOM20231230
       Models::GetVmcoreDiagnosisTaskResponse getVmcoreDiagnosisTaskWithOptions(const Models::GetVmcoreDiagnosisTaskRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the execution status and diagnostic result of a diagnostic task by task ID.
+       * @summary Queries the execution status and diagnostic results of a task based on the task ID.
        *
        * @param request GetVmcoreDiagnosisTaskRequest
        * @return GetVmcoreDiagnosisTaskResponse
@@ -1137,10 +1145,10 @@ namespace SysOM20231230
       /**
        * @summary Initializes SysOM to ensure that the service-linked role exists.
        *
-       * @description Some SysOM API operations require role assumption based on the `AliyunServiceRoleForSysom` service-linked role. Before using SysOM features, invoke this operation to perform initialization and ensure that the service-linked role has been created.
-       * - `check_only`: If this parameter is set to True, only a check is performed to determine whether the service-linked role exists. The service-linked role is not created. If this parameter is set to False or left empty, automatic creation of the service-linked role is performed if it does not exist.
+       * @description Some SysOM API operations require role assumption based on the `AliyunServiceRoleForSysom` service-linked role. Therefore, you must call this operation to perform initialization and ensure that the service-linked role is created before you use SysOM features.
+       * - `check_only`: If this parameter is set to true, the operation only checks whether the service-linked role exists and does not create it. If this parameter is set to false or left empty, the operation performs automatic creation of the service-linked role if it does not exist.
        * > 
-       * > Note: When you call this operation to initialize the role, you agree to the user agreement of the operating system console by default. For more information, see [Operating system console overview](https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview) and [Alibaba Cloud Service Trial Terms](https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html).
+       * > Note: When you initialize the role by calling the API operation, you are deemed to have agreed to the user agreement of the operating system console by default. For more information, refer to [Operating system console overview](https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview) and [Alibaba Cloud service trial terms](https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html).
        *
        * @param request InitialSysomRequest
        * @param headers map
@@ -1152,10 +1160,10 @@ namespace SysOM20231230
       /**
        * @summary Initializes SysOM to ensure that the service-linked role exists.
        *
-       * @description Some SysOM API operations require role assumption based on the `AliyunServiceRoleForSysom` service-linked role. Before using SysOM features, invoke this operation to perform initialization and ensure that the service-linked role has been created.
-       * - `check_only`: If this parameter is set to True, only a check is performed to determine whether the service-linked role exists. The service-linked role is not created. If this parameter is set to False or left empty, automatic creation of the service-linked role is performed if it does not exist.
+       * @description Some SysOM API operations require role assumption based on the `AliyunServiceRoleForSysom` service-linked role. Therefore, you must call this operation to perform initialization and ensure that the service-linked role is created before you use SysOM features.
+       * - `check_only`: If this parameter is set to true, the operation only checks whether the service-linked role exists and does not create it. If this parameter is set to false or left empty, the operation performs automatic creation of the service-linked role if it does not exist.
        * > 
-       * > Note: When you call this operation to initialize the role, you agree to the user agreement of the operating system console by default. For more information, see [Operating system console overview](https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview) and [Alibaba Cloud Service Trial Terms](https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html).
+       * > Note: When you initialize the role by calling the API operation, you are deemed to have agreed to the user agreement of the operating system console by default. For more information, refer to [Operating system console overview](https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview) and [Alibaba Cloud service trial terms](https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html).
        *
        * @param request InitialSysomRequest
        * @return InitialSysomResponse
@@ -1163,9 +1171,9 @@ namespace SysOM20231230
       Models::InitialSysomResponse initialSysom(const Models::InitialSysomRequest &request);
 
       /**
-       * @summary Installs an agent on a specified instance.
+       * @summary Installs an agent on specified instances.
        *
-       * @description Calling this operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.
+       * @description Calling this API operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
        *
        * @param request InstallAgentRequest
        * @param headers map
@@ -1175,9 +1183,9 @@ namespace SysOM20231230
       Models::InstallAgentResponse installAgentWithOptions(const Models::InstallAgentRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Installs an agent on a specified instance.
+       * @summary Installs an agent on specified instances.
        *
-       * @description Calling this operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.
+       * @description Calling this API operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
        *
        * @param request InstallAgentRequest
        * @return InstallAgentResponse
@@ -1185,11 +1193,11 @@ namespace SysOM20231230
       Models::InstallAgentResponse installAgent(const Models::InstallAgentRequest &request);
 
       /**
-       * @summary Installs a component on an ACK cluster.
+       * @summary Installs a component for a cluster.
        *
-       * @description After you install a component on the target ACK cluster:
-       * 1. First, when the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, only 50 instances are included in the first batch.
-       * 2. Then, the operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
+       * @description After you install a component for a target ACK cluster:
+       * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+       * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
        *
        * @param request InstallAgentForClusterRequest
        * @param headers map
@@ -1199,11 +1207,11 @@ namespace SysOM20231230
       Models::InstallAgentForClusterResponse installAgentForClusterWithOptions(const Models::InstallAgentForClusterRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Installs a component on an ACK cluster.
+       * @summary Installs a component for a cluster.
        *
-       * @description After you install a component on the target ACK cluster:
-       * 1. First, when the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, only 50 instances are included in the first batch.
-       * 2. Then, the operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
+       * @description After you install a component for a target ACK cluster:
+       * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+       * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
        *
        * @param request InstallAgentForClusterRequest
        * @return InstallAgentForClusterResponse
@@ -1213,7 +1221,7 @@ namespace SysOM20231230
       /**
        * @summary Installs an agent on a specified instance.
        *
-       * @description Installs an agent asynchronously. After you call this operation, a task ID is returned. You can use the task ID to call the GetAgentTask operation to query the execution status of the task.
+       * @description Installs an agent asynchronously. After the operation is called, a task ID is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
        *
        * @param request InstallAgentWithTypeRequest
        * @param headers map
@@ -1225,7 +1233,7 @@ namespace SysOM20231230
       /**
        * @summary Installs an agent on a specified instance.
        *
-       * @description Installs an agent asynchronously. After you call this operation, a task ID is returned. You can use the task ID to call the GetAgentTask operation to query the execution status of the task.
+       * @description Installs an agent asynchronously. After the operation is called, a task ID is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
        *
        * @param request InstallAgentWithTypeRequest
        * @return InstallAgentWithTypeResponse
@@ -1233,9 +1241,9 @@ namespace SysOM20231230
       Models::InstallAgentWithTypeResponse installAgentWithType(const Models::InstallAgentWithTypeRequest &request);
 
       /**
-       * @summary Installs CVE hotfixes asynchronously on the specified instances.
+       * @summary Installs CVE hotfixes asynchronously on specified instances.
        *
-       * @description Calling this operation to install hotfixes is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
+       * @description The call to this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
        *
        * @param request InstallHotfixRequest
        * @param headers map
@@ -1245,9 +1253,9 @@ namespace SysOM20231230
       Models::InstallHotfixResponse installHotfixWithOptions(const Models::InstallHotfixRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Installs CVE hotfixes asynchronously on the specified instances.
+       * @summary Installs CVE hotfixes asynchronously on specified instances.
        *
-       * @description Calling this operation to install hotfixes is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
+       * @description The call to this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
        *
        * @param request InstallHotfixRequest
        * @return InstallHotfixResponse
@@ -1255,7 +1263,7 @@ namespace SysOM20231230
       Models::InstallHotfixResponse installHotfix(const Models::InstallHotfixRequest &request);
 
       /**
-       * @summary Initiates an anomaly diagnosis.
+       * @summary Initiates diagnostics for exception items.
        *
        * @param request InvokeAnomalyDiagnosisRequest
        * @param headers map
@@ -1265,7 +1273,7 @@ namespace SysOM20231230
       Models::InvokeAnomalyDiagnosisResponse invokeAnomalyDiagnosisWithOptions(const Models::InvokeAnomalyDiagnosisRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Initiates an anomaly diagnosis.
+       * @summary Initiates diagnostics for exception items.
        *
        * @param request InvokeAnomalyDiagnosisRequest
        * @return InvokeAnomalyDiagnosisResponse
@@ -1273,13 +1281,13 @@ namespace SysOM20231230
       Models::InvokeAnomalyDiagnosisResponse invokeAnomalyDiagnosis(const Models::InvokeAnomalyDiagnosisRequest &request);
 
       /**
-       * @summary Initiates a diagnostic task.
+       * @summary Initiates a diagnosis.
        *
-       * @description The following requirements must be met to diagnose a target ECS instance:
-       * - The target ECS instance status must be Running.
-       * - Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to [Install the Cloud Assistant Agent](https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent) for installation.
-       * - You must invoke the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.
-       * - This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the service-linked role does not exist, first invoke AuthDiagnosis to associate the authorization. That operation creates the aforementioned service-linked role.
+       * @description The following requirements apply to diagnosing a target ECS instance:
+       * - The target ECS instance must be in the Running state.
+       * - Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to [Install the Cloud Assistant Agent](https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent) to install it.
+       * - You must call the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.
+       * - This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the role does not exist, you must first call AuthDiagnosis to grant authorization, which creates the service-linked role.
        *
        * @param request InvokeDiagnosisRequest
        * @param headers map
@@ -1289,13 +1297,13 @@ namespace SysOM20231230
       Models::InvokeDiagnosisResponse invokeDiagnosisWithOptions(const Models::InvokeDiagnosisRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Initiates a diagnostic task.
+       * @summary Initiates a diagnosis.
        *
-       * @description The following requirements must be met to diagnose a target ECS instance:
-       * - The target ECS instance status must be Running.
-       * - Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to [Install the Cloud Assistant Agent](https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent) for installation.
-       * - You must invoke the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.
-       * - This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the service-linked role does not exist, first invoke AuthDiagnosis to associate the authorization. That operation creates the aforementioned service-linked role.
+       * @description The following requirements apply to diagnosing a target ECS instance:
+       * - The target ECS instance must be in the Running state.
+       * - Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to [Install the Cloud Assistant Agent](https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent) to install it.
+       * - You must call the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.
+       * - This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the role does not exist, you must first call AuthDiagnosis to grant authorization, which creates the service-linked role.
        *
        * @param request InvokeDiagnosisRequest
        * @return InvokeDiagnosisResponse
@@ -1303,7 +1311,7 @@ namespace SysOM20231230
       Models::InvokeDiagnosisResponse invokeDiagnosis(const Models::InvokeDiagnosisRequest &request);
 
       /**
-       * @summary Retrieves anomaly event information for a cluster, node, or pod within a specified time range.
+       * @summary Retrieves the anomaly event information of a cluster, node, or Pod within a specified time period.
        *
        * @param request ListAbnormalyEventsRequest
        * @param headers map
@@ -1313,7 +1321,7 @@ namespace SysOM20231230
       Models::ListAbnormalyEventsResponse listAbnormalyEventsWithOptions(const Models::ListAbnormalyEventsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves anomaly event information for a cluster, node, or pod within a specified time range.
+       * @summary Retrieves the anomaly event information of a cluster, node, or Pod within a specified time period.
        *
        * @param request ListAbnormalyEventsRequest
        * @return ListAbnormalyEventsResponse
@@ -1321,7 +1329,7 @@ namespace SysOM20231230
       Models::ListAbnormalyEventsResponse listAbnormalyEvents(const Models::ListAbnormalyEventsRequest &request);
 
       /**
-       * @summary Lists the installation records of an Agent.
+       * @summary Lists the installation records of agents.
        *
        * @param request ListAgentInstallRecordsRequest
        * @param headers map
@@ -1331,7 +1339,7 @@ namespace SysOM20231230
       Models::ListAgentInstallRecordsResponse listAgentInstallRecordsWithOptions(const Models::ListAgentInstallRecordsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists the installation records of an Agent.
+       * @summary Lists the installation records of agents.
        *
        * @param request ListAgentInstallRecordsRequest
        * @return ListAgentInstallRecordsResponse
@@ -1339,7 +1347,7 @@ namespace SysOM20231230
       Models::ListAgentInstallRecordsResponse listAgentInstallRecords(const Models::ListAgentInstallRecordsRequest &request);
 
       /**
-       * @summary Retrieves a list of Agents.
+       * @summary Retrieves a list of agents.
        *
        * @param request ListAgentsRequest
        * @param headers map
@@ -1349,7 +1357,7 @@ namespace SysOM20231230
       Models::ListAgentsResponse listAgentsWithOptions(const Models::ListAgentsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of Agents.
+       * @summary Retrieves a list of agents.
        *
        * @param request ListAgentsRequest
        * @return ListAgentsResponse
@@ -1357,9 +1365,9 @@ namespace SysOM20231230
       Models::ListAgentsResponse listAgents(const Models::ListAgentsRequest &request);
 
       /**
-       * @summary Retrieves the list of diagnostic tasks.
+       * @summary Queries a list of diagnostic tasks.
        *
-       * @description This operation retrieves the list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.
+       * @description This operation retrieves a list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.
        *
        * @param request ListAifgJobsRequest
        * @param headers map
@@ -1369,9 +1377,9 @@ namespace SysOM20231230
       Models::ListAifgJobsResponse listAifgJobsWithOptions(const Models::ListAifgJobsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the list of diagnostic tasks.
+       * @summary Queries a list of diagnostic tasks.
        *
-       * @description This operation retrieves the list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.
+       * @description This operation retrieves a list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.
        *
        * @param request ListAifgJobsRequest
        * @return ListAifgJobsResponse
@@ -1379,7 +1387,7 @@ namespace SysOM20231230
       Models::ListAifgJobsResponse listAifgJobs(const Models::ListAifgJobsRequest &request);
 
       /**
-       * @summary Retrieves a list of alert contacts.
+       * @summary Retrieves the list of alert contacts.
        *
        * @param request ListAlertDestinationsRequest
        * @param headers map
@@ -1389,7 +1397,7 @@ namespace SysOM20231230
       Models::ListAlertDestinationsResponse listAlertDestinationsWithOptions(const Models::ListAlertDestinationsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of alert contacts.
+       * @summary Retrieves the list of alert contacts.
        *
        * @param request ListAlertDestinationsRequest
        * @return ListAlertDestinationsResponse
@@ -1413,7 +1421,7 @@ namespace SysOM20231230
       Models::ListAlertItemsResponse listAlertItems();
 
       /**
-       * @summary Retrieves all alert policies for pushing alerts.
+       * @summary Retrieves all alert notification policies for the user.
        *
        * @param request ListAlertStrategiesRequest
        * @param headers map
@@ -1423,7 +1431,7 @@ namespace SysOM20231230
       Models::ListAlertStrategiesResponse listAlertStrategiesWithOptions(const Models::ListAlertStrategiesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves all alert policies for pushing alerts.
+       * @summary Retrieves all alert notification policies for the user.
        *
        * @param request ListAlertStrategiesRequest
        * @return ListAlertStrategiesResponse
@@ -1431,7 +1439,7 @@ namespace SysOM20231230
       Models::ListAlertStrategiesResponse listAlertStrategies(const Models::ListAlertStrategiesRequest &request);
 
       /**
-       * @summary Queries a list of managed and unmanaged instances along with their details.
+       * @summary Retrieves a list of managed and unmanaged instances along with their details.
        *
        * @param request ListAllInstancesRequest
        * @param headers map
@@ -1441,7 +1449,7 @@ namespace SysOM20231230
       Models::ListAllInstancesResponse listAllInstancesWithOptions(const Models::ListAllInstancesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of managed and unmanaged instances along with their details.
+       * @summary Retrieves a list of managed and unmanaged instances along with their details.
        *
        * @param request ListAllInstancesRequest
        * @return ListAllInstancesResponse
@@ -1467,7 +1475,7 @@ namespace SysOM20231230
       Models::ListClusterAgentInstallRecordsResponse listClusterAgentInstallRecords(const Models::ListClusterAgentInstallRecordsRequest &request);
 
       /**
-       * @summary Retrieves all managed clusters for the current user.
+       * @summary Queries all managed clusters of the current user.
        *
        * @param request ListClustersRequest
        * @param headers map
@@ -1477,7 +1485,7 @@ namespace SysOM20231230
       Models::ListClustersResponse listClustersWithOptions(const Models::ListClustersRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves all managed clusters for the current user.
+       * @summary Queries all managed clusters of the current user.
        *
        * @param request ListClustersRequest
        * @return ListClustersResponse
@@ -1485,10 +1493,10 @@ namespace SysOM20231230
       Models::ListClustersResponse listClusters(const Models::ListClustersRequest &request);
 
       /**
-       * @summary Performs a paged query on the persisted history messages and events in a specified session with paging.
+       * @summary Performs a paging query for the persisted historical messages and events in a specified session.
        *
-       * @description - You can query only the sessions of the current user.
-       * - History is returned in the chronological order of events. A record may be a user message, a text chunk, a thinking event, or a tool calling (invoke) event, and does not necessarily correspond to a complete chat message.
+       * @description - Only sessions of the current user are supported.
+       * - The history is returned in chronological order of events. A record may be a user message, text chunk, thought, or an event to invoke a tool, and does not necessarily correspond to a complete chat message.
        *
        * @param request ListCopilotSessionMessagesRequest
        * @param headers map
@@ -1498,10 +1506,10 @@ namespace SysOM20231230
       Models::ListCopilotSessionMessagesResponse listCopilotSessionMessagesWithOptions(const Models::ListCopilotSessionMessagesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paged query on the persisted history messages and events in a specified session with paging.
+       * @summary Performs a paging query for the persisted historical messages and events in a specified session.
        *
-       * @description - You can query only the sessions of the current user.
-       * - History is returned in the chronological order of events. A record may be a user message, a text chunk, a thinking event, or a tool calling (invoke) event, and does not necessarily correspond to a complete chat message.
+       * @description - Only sessions of the current user are supported.
+       * - The history is returned in chronological order of events. A record may be a user message, text chunk, thought, or an event to invoke a tool, and does not necessarily correspond to a complete chat message.
        *
        * @param request ListCopilotSessionMessagesRequest
        * @return ListCopilotSessionMessagesResponse
@@ -1509,13 +1517,13 @@ namespace SysOM20231230
       Models::ListCopilotSessionMessagesResponse listCopilotSessionMessages(const Models::ListCopilotSessionMessagesRequest &request);
 
       /**
-       * @summary Queries the sessions of the current user and supports filtering by session source or scheduled task.
+       * @summary Queries the sessions of the current user, and supports filtering by session source or scheduled task.
        *
        * @description - Sessions are returned in descending order of update time. If the update time is the same, sessions are returned in descending order of session ID.
-       * - If agentId is not specified, the aggregated session list of the current user is queried.
-       * - Filter conditions take effect before pagination. When you change the filter conditions, you must clear nextToken and query the first page again.
-       * - The status of a session indicates whether the session is archived. To determine whether a session has an active execution, read activeTurn.
-       * - Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task and use scheduledTask.runId to distinguish each trigger.
+       * - If agentId is not specified, the system queries the aggregated sessions of the current user.
+       * - Filters are applied before pagination. When you change the filters, clear nextToken and query the first page again.
+       * - The status of a session indicates whether it is archived. To determine whether a session has an active execution, read activeTurn.
+       * - Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task, and use scheduledTask.runId to distinguish each trigger.
        *
        * @param request ListCopilotSessionsRequest
        * @param headers map
@@ -1525,13 +1533,13 @@ namespace SysOM20231230
       Models::ListCopilotSessionsResponse listCopilotSessionsWithOptions(const Models::ListCopilotSessionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the sessions of the current user and supports filtering by session source or scheduled task.
+       * @summary Queries the sessions of the current user, and supports filtering by session source or scheduled task.
        *
        * @description - Sessions are returned in descending order of update time. If the update time is the same, sessions are returned in descending order of session ID.
-       * - If agentId is not specified, the aggregated session list of the current user is queried.
-       * - Filter conditions take effect before pagination. When you change the filter conditions, you must clear nextToken and query the first page again.
-       * - The status of a session indicates whether the session is archived. To determine whether a session has an active execution, read activeTurn.
-       * - Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task and use scheduledTask.runId to distinguish each trigger.
+       * - If agentId is not specified, the system queries the aggregated sessions of the current user.
+       * - Filters are applied before pagination. When you change the filters, clear nextToken and query the first page again.
+       * - The status of a session indicates whether it is archived. To determine whether a session has an active execution, read activeTurn.
+       * - Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task, and use scheduledTask.runId to distinguish each trigger.
        *
        * @param request ListCopilotSessionsRequest
        * @return ListCopilotSessionsResponse
@@ -1557,7 +1565,7 @@ namespace SysOM20231230
       Models::ListDiagnosisResponse listDiagnosis(const Models::ListDiagnosisRequest &request);
 
       /**
-       * @summary Retrieves the health status list of cluster nodes or pods within a specified time range.
+       * @summary Retrieves the health status list of cluster nodes and pods within a specified time period.
        *
        * @param request ListInstanceHealthRequest
        * @param headers map
@@ -1567,7 +1575,7 @@ namespace SysOM20231230
       Models::ListInstanceHealthResponse listInstanceHealthWithOptions(const Models::ListInstanceHealthRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the health status list of cluster nodes or pods within a specified time range.
+       * @summary Retrieves the health status list of cluster nodes and pods within a specified time period.
        *
        * @param request ListInstanceHealthRequest
        * @return ListInstanceHealthResponse
@@ -1575,7 +1583,7 @@ namespace SysOM20231230
       Models::ListInstanceHealthResponse listInstanceHealth(const Models::ListInstanceHealthRequest &request);
 
       /**
-       * @summary Retrieves all values of a specific type of instance information.
+       * @summary Retrieves all values of a specified instance information type.
        *
        * @param request ListInstanceInfoRequest
        * @param headers map
@@ -1585,7 +1593,7 @@ namespace SysOM20231230
       Models::ListInstanceInfoResponse listInstanceInfoWithOptions(const Models::ListInstanceInfoRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves all values of a specific type of instance information.
+       * @summary Retrieves all values of a specified instance information type.
        *
        * @param request ListInstanceInfoRequest
        * @return ListInstanceInfoResponse
@@ -1595,7 +1603,7 @@ namespace SysOM20231230
       /**
        * @summary Retrieves the instance status.
        *
-       * @description Retrieves the list of machines managed by SysOM.
+       * @description This operation retrieves the list of machines managed by SysOM.
        *
        * @param request ListInstanceStatusRequest
        * @param headers map
@@ -1607,7 +1615,7 @@ namespace SysOM20231230
       /**
        * @summary Retrieves the instance status.
        *
-       * @description Retrieves the list of machines managed by SysOM.
+       * @description This operation retrieves the list of machines managed by SysOM.
        *
        * @param request ListInstanceStatusRequest
        * @return ListInstanceStatusResponse
@@ -1615,9 +1623,9 @@ namespace SysOM20231230
       Models::ListInstanceStatusResponse listInstanceStatus(const Models::ListInstanceStatusRequest &request);
 
       /**
-       * @summary Retrieves the list of managed instances.
+       * @summary Retrieves a list of instances.
        *
-       * @description This operation retrieves the list of instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+       * @description The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
        *
        * @param request ListInstancesRequest
        * @param headers map
@@ -1627,9 +1635,9 @@ namespace SysOM20231230
       Models::ListInstancesResponse listInstancesWithOptions(const Models::ListInstancesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the list of managed instances.
+       * @summary Retrieves a list of instances.
        *
-       * @description This operation retrieves the list of instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+       * @description The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
        *
        * @param request ListInstancesRequest
        * @return ListInstancesResponse
@@ -1637,9 +1645,9 @@ namespace SysOM20231230
       Models::ListInstancesResponse listInstances(const Models::ListInstancesRequest &request);
 
       /**
-       * @summary Retrieves ECS information lists for instances, such as tag lists and public IP address lists.
+       * @summary Retrieves a list of ECS information, such as tags and public IP addresses.
        *
-       * @description The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+       * @description The instance list retrieved by this API operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
        *
        * @param request ListInstancesEcsInfoListRequest
        * @param headers map
@@ -1649,9 +1657,9 @@ namespace SysOM20231230
       Models::ListInstancesEcsInfoListResponse listInstancesEcsInfoListWithOptions(const Models::ListInstancesEcsInfoListRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves ECS information lists for instances, such as tag lists and public IP address lists.
+       * @summary Retrieves a list of ECS information, such as tags and public IP addresses.
        *
-       * @description The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+       * @description The instance list retrieved by this API operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
        *
        * @param request ListInstancesEcsInfoListRequest
        * @return ListInstancesEcsInfoListResponse
@@ -1659,9 +1667,11 @@ namespace SysOM20231230
       Models::ListInstancesEcsInfoListResponse listInstancesEcsInfoList(const Models::ListInstancesEcsInfoListRequest &request);
 
       /**
-       * @summary Retrieves information about managed and unmanaged instances, including ECS information.
+       * @deprecated OpenAPI ListInstancesWithEcsInfo is deprecated
        *
-       * @description The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+       * @summary Retrieves information about managed and unmanaged instances, including ECS instance details.
+       *
+       * @description The instance list retrieved by this API contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
        *
        * @param tmpReq ListInstancesWithEcsInfoRequest
        * @param headers map
@@ -1671,9 +1681,11 @@ namespace SysOM20231230
       Models::ListInstancesWithEcsInfoResponse listInstancesWithEcsInfoWithOptions(const Models::ListInstancesWithEcsInfoRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves information about managed and unmanaged instances, including ECS information.
+       * @deprecated OpenAPI ListInstancesWithEcsInfo is deprecated
        *
-       * @description The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+       * @summary Retrieves information about managed and unmanaged instances, including ECS instance details.
+       *
+       * @description The instance list retrieved by this API contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
        *
        * @param request ListInstancesWithEcsInfoRequest
        * @return ListInstancesWithEcsInfoResponse
@@ -1681,9 +1693,9 @@ namespace SysOM20231230
       Models::ListInstancesWithEcsInfoResponse listInstancesWithEcsInfo(const Models::ListInstancesWithEcsInfoRequest &request);
 
       /**
-       * @summary Retrieves the list of instances for plug-in installation, update, or uninstallation.
+       * @summary Queries the list of instances for plugin installation, update, or uninstallation.
        *
-       * @description The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+       * @description The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
        *
        * @param request ListPluginsInstancesRequest
        * @param headers map
@@ -1693,9 +1705,9 @@ namespace SysOM20231230
       Models::ListPluginsInstancesResponse listPluginsInstancesWithOptions(const Models::ListPluginsInstancesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the list of instances for plug-in installation, update, or uninstallation.
+       * @summary Queries the list of instances for plugin installation, update, or uninstallation.
        *
-       * @description The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+       * @description The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
        *
        * @param request ListPluginsInstancesRequest
        * @return ListPluginsInstancesResponse
@@ -1703,7 +1715,7 @@ namespace SysOM20231230
       Models::ListPluginsInstancesResponse listPluginsInstances(const Models::ListPluginsInstancesRequest &request);
 
       /**
-       * @summary Retrieves the list of pods in a cluster or instance.
+       * @summary Queries the pods in a cluster or an instance.
        *
        * @param request ListPodsOfInstanceRequest
        * @param headers map
@@ -1713,7 +1725,7 @@ namespace SysOM20231230
       Models::ListPodsOfInstanceResponse listPodsOfInstanceWithOptions(const Models::ListPodsOfInstanceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the list of pods in a cluster or instance.
+       * @summary Queries the pods in a cluster or an instance.
        *
        * @param request ListPodsOfInstanceRequest
        * @return ListPodsOfInstanceResponse
@@ -1723,7 +1735,7 @@ namespace SysOM20231230
       /**
        * @summary Lists all regions with managed instances.
        *
-       * @description This operation retrieves the list of regions where the current user has instances managed by SysOM. If you have ECS instances in a region but they are not managed by SysOM, the region is not included in the response.
+       * @description This operation retrieves a list of regions where the current user has instances managed by SysOM. If the user has ECS instances in a region but they are not managed by SysOM, the region is not included in the response.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -1734,14 +1746,14 @@ namespace SysOM20231230
       /**
        * @summary Lists all regions with managed instances.
        *
-       * @description This operation retrieves the list of regions where the current user has instances managed by SysOM. If you have ECS instances in a region but they are not managed by SysOM, the region is not included in the response.
+       * @description This operation retrieves a list of regions where the current user has instances managed by SysOM. If the user has ECS instances in a region but they are not managed by SysOM, the region is not included in the response.
        *
        * @return ListRegionsResponse
        */
       Models::ListRegionsResponse listRegions();
 
       /**
-       * @summary Queries the list of historical down diagnosis tasks.
+       * @summary Queries the list of historical downtime diagnostics.
        *
        * @param request ListVmcoreDiagnosisTaskRequest
        * @param headers map
@@ -1751,7 +1763,7 @@ namespace SysOM20231230
       Models::ListVmcoreDiagnosisTaskResponse listVmcoreDiagnosisTaskWithOptions(const Models::ListVmcoreDiagnosisTaskRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of historical down diagnosis tasks.
+       * @summary Queries the list of historical downtime diagnostics.
        *
        * @param request ListVmcoreDiagnosisTaskRequest
        * @return ListVmcoreDiagnosisTaskResponse
@@ -1761,7 +1773,7 @@ namespace SysOM20231230
       /**
        * @summary Asynchronously queries the CVE hotfix status on the specified instances.
        *
-       * @description Calling this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
+       * @description Calling this API operation to install the agent is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
        *
        * @param request QueryHotfixStatusRequest
        * @param headers map
@@ -1773,7 +1785,7 @@ namespace SysOM20231230
       /**
        * @summary Asynchronously queries the CVE hotfix status on the specified instances.
        *
-       * @description Calling this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
+       * @description Calling this API operation to install the agent is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
        *
        * @param request QueryHotfixStatusRequest
        * @return QueryHotfixStatusResponse
@@ -1799,9 +1811,9 @@ namespace SysOM20231230
       Models::StartAIAnalysisResponse startAIAnalysis(const Models::StartAIAnalysisRequest &request);
 
       /**
-       * @summary Starts an AI Infra differential analysis.
+       * @summary Initiates AI Infra differential analysis.
        *
-       * @description Currently, only comparative analysis of the same PID across different steps within the same AI Infra analysis record is supported.
+       * @description Currently supports comparative analysis of the same process ID across different steps within a single AI Infra analysis record.
        *
        * @param request StartAIDiffAnalysisRequest
        * @param headers map
@@ -1811,9 +1823,9 @@ namespace SysOM20231230
       Models::StartAIDiffAnalysisResponse startAIDiffAnalysisWithOptions(const Models::StartAIDiffAnalysisRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Starts an AI Infra differential analysis.
+       * @summary Initiates AI Infra differential analysis.
        *
-       * @description Currently, only comparative analysis of the same PID across different steps within the same AI Infra analysis record is supported.
+       * @description Currently supports comparative analysis of the same process ID across different steps within a single AI Infra analysis record.
        *
        * @param request StartAIDiffAnalysisRequest
        * @return StartAIDiffAnalysisResponse
@@ -1843,9 +1855,9 @@ namespace SysOM20231230
       Models::StartAifgAnalysisResponse startAifgAnalysis(const Models::StartAifgAnalysisRequest &request);
 
       /**
-       * @summary Uninstalls a specified version of a component.
+       * @summary Uninstalls a component of a specified version.
        *
-       * @description Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+       * @description Calling this API operation to uninstall an agent is an asynchronous process. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
        *
        * @param request UninstallAgentRequest
        * @param headers map
@@ -1855,9 +1867,9 @@ namespace SysOM20231230
       Models::UninstallAgentResponse uninstallAgentWithOptions(const Models::UninstallAgentRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Uninstalls a specified version of a component.
+       * @summary Uninstalls a component of a specified version.
        *
-       * @description Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+       * @description Calling this API operation to uninstall an agent is an asynchronous process. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
        *
        * @param request UninstallAgentRequest
        * @return UninstallAgentResponse
@@ -1883,9 +1895,9 @@ namespace SysOM20231230
       Models::UninstallAgentForClusterResponse uninstallAgentForCluster(const Models::UninstallAgentForClusterRequest &request);
 
       /**
-       * @summary Uninstalls a specified version of a component.
+       * @summary Uninstalls the specified version of a component.
        *
-       * @description Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+       * @description Uninstalling an agent by calling this operation is asynchronous. A task ID is returned after the call. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
        *
        * @param request UninstallAgentWithTypeRequest
        * @param headers map
@@ -1895,9 +1907,9 @@ namespace SysOM20231230
       Models::UninstallAgentWithTypeResponse uninstallAgentWithTypeWithOptions(const Models::UninstallAgentWithTypeRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Uninstalls a specified version of a component.
+       * @summary Uninstalls the specified version of a component.
        *
-       * @description Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+       * @description Uninstalling an agent by calling this operation is asynchronous. A task ID is returned after the call. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
        *
        * @param request UninstallAgentWithTypeRequest
        * @return UninstallAgentWithTypeResponse
@@ -1905,9 +1917,9 @@ namespace SysOM20231230
       Models::UninstallAgentWithTypeResponse uninstallAgentWithType(const Models::UninstallAgentWithTypeRequest &request);
 
       /**
-       * @summary Asynchronously uninstalls a CVE hotfix from a specified instance.
+       * @summary Asynchronously uninstalls CVE hotfixes from specified instances.
        *
-       * @description Calling this API to install the agent is asynchronous. After you call this API, a task_id is returned. You can use this ID to call the GetHotfixTask API to obtain the execution status of the task.
+       * @description Calls to this API operation to install the agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the task execution status.
        *
        * @param request UninstallHotfixRequest
        * @param headers map
@@ -1917,9 +1929,9 @@ namespace SysOM20231230
       Models::UninstallHotfixResponse uninstallHotfixWithOptions(const Models::UninstallHotfixRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Asynchronously uninstalls a CVE hotfix from a specified instance.
+       * @summary Asynchronously uninstalls CVE hotfixes from specified instances.
        *
-       * @description Calling this API to install the agent is asynchronous. After you call this API, a task_id is returned. You can use this ID to call the GetHotfixTask API to obtain the execution status of the task.
+       * @description Calls to this API operation to install the agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the task execution status.
        *
        * @param request UninstallHotfixRequest
        * @return UninstallHotfixResponse
@@ -1927,9 +1939,9 @@ namespace SysOM20231230
       Models::UninstallHotfixResponse uninstallHotfix(const Models::UninstallHotfixRequest &request);
 
       /**
-       * @summary Updates the configuration of a component.
+       * @summary Updates the component configuration.
        *
-       * @description After the configuration is updated, the new configuration is delivered to all resources to which the configuration is applied.
+       * @description After the configuration is updated, the new configuration is delivered to all resources that use this configuration.
        *
        * @param request UpdateAgentConfigRequest
        * @param headers map
@@ -1939,9 +1951,9 @@ namespace SysOM20231230
       Models::UpdateAgentConfigResponse updateAgentConfigWithOptions(const Models::UpdateAgentConfigRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the configuration of a component.
+       * @summary Updates the component configuration.
        *
-       * @description After the configuration is updated, the new configuration is delivered to all resources to which the configuration is applied.
+       * @description After the configuration is updated, the new configuration is delivered to all resources that use this configuration.
        *
        * @param request UpdateAgentConfigRequest
        * @return UpdateAgentConfigResponse
@@ -1950,6 +1962,8 @@ namespace SysOM20231230
 
       /**
        * @summary Updates an alert contact.
+       *
+       * @description 、
        *
        * @param request UpdateAlertDestinationRequest
        * @param headers map
@@ -1961,13 +1975,15 @@ namespace SysOM20231230
       /**
        * @summary Updates an alert contact.
        *
+       * @description 、
+       *
        * @param request UpdateAlertDestinationRequest
        * @return UpdateAlertDestinationResponse
        */
       Models::UpdateAlertDestinationResponse updateAlertDestination(const Models::UpdateAlertDestinationRequest &request);
 
       /**
-       * @summary Updates the status of a push alert policy.
+       * @summary Updates the status of an alert push policy.
        *
        * @param request UpdateAlertEnabledRequest
        * @param headers map
@@ -1977,7 +1993,7 @@ namespace SysOM20231230
       Models::UpdateAlertEnabledResponse updateAlertEnabledWithOptions(const Models::UpdateAlertEnabledRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the status of a push alert policy.
+       * @summary Updates the status of an alert push policy.
        *
        * @param request UpdateAlertEnabledRequest
        * @return UpdateAlertEnabledResponse
@@ -2024,7 +2040,7 @@ namespace SysOM20231230
        * @summary Updates the title or archive status of a specified session.
        *
        * @description - Only sessions of the current user can be modified.
-       * - You must provide a non-null value for at least one of the name and status parameters. Unprovided fields remain unchanged.
+       * - You must provide a non-null value for at least one of the name and status parameters. Fields that are not provided remain unchanged.
        * - You can modify the title when an active execution is in progress, but you cannot modify the session status.
        * - Archiving retains the history. After a session is restored, you can continue to send messages.
        *
@@ -2039,7 +2055,7 @@ namespace SysOM20231230
        * @summary Updates the title or archive status of a specified session.
        *
        * @description - Only sessions of the current user can be modified.
-       * - You must provide a non-null value for at least one of the name and status parameters. Unprovided fields remain unchanged.
+       * - You must provide a non-null value for at least one of the name and status parameters. Fields that are not provided remain unchanged.
        * - You can modify the title when an active execution is in progress, but you cannot modify the session status.
        * - Archiving retains the history. After a session is restored, you can continue to send messages.
        *
@@ -2049,7 +2065,7 @@ namespace SysOM20231230
       Models::UpdateCopilotSessionResponse updateCopilotSession(const string &sessionId, const Models::UpdateCopilotSessionRequest &request);
 
       /**
-       * @summary Updates the attention level of an anomaly item. Adjusting the attention level affects the sensitivity of the anomaly detection algorithm.
+       * @summary Updates the attention level of an anomaly item to adjust the sensitivity of the anomaly detection algorithm.
        *
        * @param request UpdateEventsAttentionRequest
        * @param headers map
@@ -2059,7 +2075,7 @@ namespace SysOM20231230
       Models::UpdateEventsAttentionResponse updateEventsAttentionWithOptions(const Models::UpdateEventsAttentionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the attention level of an anomaly item. Adjusting the attention level affects the sensitivity of the anomaly detection algorithm.
+       * @summary Updates the attention level of an anomaly item to adjust the sensitivity of the anomaly detection algorithm.
        *
        * @param request UpdateEventsAttentionRequest
        * @return UpdateEventsAttentionResponse
@@ -2069,8 +2085,8 @@ namespace SysOM20231230
       /**
        * @summary Updates the configuration of a service feature module.
        *
-       * @description - Populate parameters according to the general LLM service input parameters, convert them to a string, and assign the string to llmParamString.
-       * - Convert the returned data from a string to a dict before use. Refer to the general LLM service response format.
+       * @description - Populate the parameters according to the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.
+       * - Convert the returned string data to a dictionary before use. Refer to the return format of the general LLM service.
        *
        * @param tmpReq UpdateFuncSwitchRecordRequest
        * @param headers map
@@ -2082,8 +2098,8 @@ namespace SysOM20231230
       /**
        * @summary Updates the configuration of a service feature module.
        *
-       * @description - Populate parameters according to the general LLM service input parameters, convert them to a string, and assign the string to llmParamString.
-       * - Convert the returned data from a string to a dict before use. Refer to the general LLM service response format.
+       * @description - Populate the parameters according to the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.
+       * - Convert the returned string data to a dictionary before use. Refer to the return format of the general LLM service.
        *
        * @param request UpdateFuncSwitchRecordRequest
        * @return UpdateFuncSwitchRecordResponse
@@ -2091,7 +2107,7 @@ namespace SysOM20231230
       Models::UpdateFuncSwitchRecordResponse updateFuncSwitchRecord(const Models::UpdateFuncSwitchRecordRequest &request);
 
       /**
-       * @summary Updates the component configurations of an instance.
+       * @summary Updates the component configuration of an instance.
        *
        * @param request UpdateInstanceAgentConfigRequest
        * @param headers map
@@ -2101,7 +2117,7 @@ namespace SysOM20231230
       Models::UpdateInstanceAgentConfigResponse updateInstanceAgentConfigWithOptions(const Models::UpdateInstanceAgentConfigRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the component configurations of an instance.
+       * @summary Updates the component configuration of an instance.
        *
        * @param request UpdateInstanceAgentConfigRequest
        * @return UpdateInstanceAgentConfigResponse
@@ -2109,9 +2125,9 @@ namespace SysOM20231230
       Models::UpdateInstanceAgentConfigResponse updateInstanceAgentConfig(const Models::UpdateInstanceAgentConfigRequest &request);
 
       /**
-       * @summary Updates an installed component to a specified version.
+       * @summary Updates the version of an installed component to a specified version.
        *
-       * @description Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+       * @description Calls to this API operation to update an agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.
        *
        * @param request UpgradeAgentRequest
        * @param headers map
@@ -2121,9 +2137,9 @@ namespace SysOM20231230
       Models::UpgradeAgentResponse upgradeAgentWithOptions(const Models::UpgradeAgentRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates an installed component to a specified version.
+       * @summary Updates the version of an installed component to a specified version.
        *
-       * @description Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+       * @description Calls to this API operation to update an agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.
        *
        * @param request UpgradeAgentRequest
        * @return UpgradeAgentResponse
@@ -2149,9 +2165,9 @@ namespace SysOM20231230
       Models::UpgradeAgentForClusterResponse upgradeAgentForCluster(const Models::UpgradeAgentForClusterRequest &request);
 
       /**
-       * @summary Updates the version of an installed component to a specified version.
+       * @summary Updates the version of an installed component to the specified version.
        *
-       * @description Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+       * @description This API operation updates an agent asynchronously. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
        *
        * @param request UpgradeAgentWithTypeRequest
        * @param headers map
@@ -2161,9 +2177,9 @@ namespace SysOM20231230
       Models::UpgradeAgentWithTypeResponse upgradeAgentWithTypeWithOptions(const Models::UpgradeAgentWithTypeRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the version of an installed component to a specified version.
+       * @summary Updates the version of an installed component to the specified version.
        *
-       * @description Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+       * @description This API operation updates an agent asynchronously. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
        *
        * @param request UpgradeAgentWithTypeRequest
        * @return UpgradeAgentWithTypeResponse

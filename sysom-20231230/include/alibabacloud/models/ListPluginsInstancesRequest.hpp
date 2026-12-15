@@ -94,19 +94,19 @@ namespace Models
 
 
   protected:
-    // The page number for paginated queries. This field indicates the current page.
+    // The current page number. This field is available when page number-based pagination is used.
     shared_ptr<int64_t> current_ {};
     // Filters instances by instance ID or instance name. Fuzzy match is supported.
     shared_ptr<string> instanceIdName_ {};
     // Filters instances by instance tag.
     shared_ptr<string> instanceTag_ {};
-    // Filters instances by plug-in installation status.
+    // Filters instances by the plugin installation status.
     // 
     // This parameter is required.
     shared_ptr<string> operationType_ {};
     // The number of entries per page. Default value: 10.
     shared_ptr<int64_t> pageSize_ {};
-    // Specifies the agent ID to filter the instance list for the specified agent.
+    // Filters instances by the specified agent.
     // 
     // This parameter is required.
     shared_ptr<string> pluginId_ {};

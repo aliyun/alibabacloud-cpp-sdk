@@ -63,7 +63,7 @@ namespace Models
 
 
     protected:
-      // The updated attention level value.
+      // The updated attention level.
       shared_ptr<int32_t> mode_ {};
     };
 
@@ -103,8 +103,8 @@ namespace Models
     // The request ID, which can be used for end-to-end diagnostics.
     shared_ptr<string> requestId_ {};
     // The status code.
-    // - `code == Success` indicates that the authorization is successful.
-    // - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+    // - If `code == Success`, the authorization is successful.
+    // - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<UpdateEventsAttentionResponseBody::Data> data_ {};

@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The ID of the component to update. You can obtain the component ID from the ListAgents operation.
+    // The ID of the component to update. You can obtain the component ID from ListAgents.
     // 
     // This parameter is required.
     shared_ptr<string> agentId_ {};
@@ -98,7 +98,7 @@ namespace Models
     shared_ptr<string> configId_ {};
     // The configuration content.
     shared_ptr<string> content_ {};
-    // The list of instances. Separate multiple instance IDs with commas (,).
+    // The list of instances. Separate multiple instances with commas (,).
     shared_ptr<string> instances_ {};
   };
 

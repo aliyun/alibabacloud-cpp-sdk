@@ -85,7 +85,7 @@ namespace Models
 
 
     protected:
-      // The point in time.
+      // The timestamp.
       shared_ptr<int64_t> time_ {};
       // The metric type.
       shared_ptr<string> type_ {};
@@ -134,18 +134,18 @@ namespace Models
 
   protected:
     // The status code.
-    // - `code == Success` indicates that the authorization is successful.
-    // - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+    // - If `code == Success`, the authorization is successful.
+    // - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault message.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<vector<GetRangeScoreResponseBody::Data>> data_ {};
     // The error message.
     // - If `code == Success`, this field is empty.
-    // - Otherwise, this field contains the error message of the request.
+    // - Otherwise, this field contains the request error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total data volume.
+    // The total number of data entries.
     shared_ptr<float> total_ {};
   };
 

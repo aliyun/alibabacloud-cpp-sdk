@@ -61,7 +61,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> agentId_ {};
-    // The ID of the component configuration to update.
+    // The ID of the component configuration to be updated.
     // 
     // This parameter is required.
     shared_ptr<string> configId_ {};

@@ -79,13 +79,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> infoType_ {};
-    // Specifies the instance ID to filter the Agent installation status of the specified instance.
+    // Filters the agent installation status for the specified instance.
     shared_ptr<string> instanceId_ {};
     // The management status of the instance.
     shared_ptr<string> managedType_ {};
-    // Specifies the component ID to filter the instance information list for the corresponding component.
+    // Filters the list of instance information for the specified component.
     shared_ptr<string> pluginId_ {};
-    // The region used to filter instances.
+    // Filters instances by region.
     // 
     // This parameter is required.
     shared_ptr<string> region_ {};

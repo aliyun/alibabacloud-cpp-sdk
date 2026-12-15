@@ -78,9 +78,9 @@ namespace Models
 
 
     protected:
-      // The field names.
+      // The column names.
       shared_ptr<vector<string>> columns_ {};
-      // The instance list.
+      // The list of instances.
       shared_ptr<vector<string>> values_ {};
     };
 

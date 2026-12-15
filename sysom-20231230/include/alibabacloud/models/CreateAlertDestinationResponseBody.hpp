@@ -128,9 +128,9 @@ namespace Models
         shared_ptr<string> email_ {};
         // The phone number.
         shared_ptr<string> phone_ {};
-        // The secret key of the bot.
+        // The secret key of the chatbot.
         shared_ptr<string> sec_ {};
-        // The webhook URL of the bot.
+        // The webhook URL of the chatbot.
         shared_ptr<string> webhook_ {};
       };
 
@@ -206,7 +206,7 @@ namespace Models
       shared_ptr<Data::Params> params_ {};
       // The configuration source.
       shared_ptr<string> source_ {};
-      // The push target. Currently, only DingTalk bots are supported.
+      // The push target. Currently, only DingTalk chatbots are supported.
       shared_ptr<string> target_ {};
       // The user ID.
       shared_ptr<string> uid_ {};

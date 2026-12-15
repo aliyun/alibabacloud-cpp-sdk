@@ -121,35 +121,35 @@ namespace Models
 
 
   protected:
-    // The end time 1.
+    // The first end time.
     // 
     // This parameter is required.
     shared_ptr<int64_t> beg1End_ {};
-    // The start time 1.
+    // The first start time.
     // 
     // This parameter is required.
     shared_ptr<int64_t> beg1Start_ {};
-    // The end time 2.
+    // The second end time.
     // 
     // This parameter is required.
     shared_ptr<int64_t> beg2End_ {};
-    // The start time 2.
+    // The second start time.
     // 
     // This parameter is required.
     shared_ptr<int64_t> beg2Start_ {};
     // The hot spot type.
     shared_ptr<string> hotType_ {};
-    // The instance 1.
+    // The first instance.
     // 
     // This parameter is required.
     shared_ptr<string> instance1_ {};
-    // The instance 2.
+    // The second instance.
     // 
     // This parameter is required.
     shared_ptr<string> instance2_ {};
-    // The process of instance 1.
+    // The process of the first instance.
     shared_ptr<int64_t> pid1_ {};
-    // The process of instance 2.
+    // The process of the second instance.
     shared_ptr<int64_t> pid2_ {};
     // The name of the table to query.
     // 

@@ -39,12 +39,18 @@ namespace Models
     class Data : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
+        DARABONBA_PTR_TO_JSON(cgroup, cgroup_);
         DARABONBA_PTR_TO_JSON(flame, flame_);
+        DARABONBA_PTR_TO_JSON(podScope, podScope_);
         DARABONBA_PTR_TO_JSON(series, series_);
+        DARABONBA_PTR_TO_JSON(table, table_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
+        DARABONBA_PTR_FROM_JSON(cgroup, cgroup_);
         DARABONBA_PTR_FROM_JSON(flame, flame_);
+        DARABONBA_PTR_FROM_JSON(podScope, podScope_);
         DARABONBA_PTR_FROM_JSON(series, series_);
+        DARABONBA_PTR_FROM_JSON(table, table_);
       };
       Data() = default ;
       Data(const Data &) = default ;
@@ -99,7 +105,7 @@ namespace Models
 
 
       protected:
-        // The list of field names.
+        // The list of column names.
         shared_ptr<vector<string>> columns_ {};
         // The list of hot spot time series data.
         shared_ptr<vector<vector<string>>> values_ {};
@@ -147,14 +153,21 @@ namespace Models
 
 
       protected:
-        // The list of field names.
+        // The list of column names.
         shared_ptr<vector<string>> columns_ {};
         // The list of flame graph data.
         shared_ptr<vector<vector<string>>> values_ {};
       };
 
-      virtual bool empty() const override { return this->flame_ == nullptr
-        && this->series_ == nullptr; };
+      virtual bool empty() const override { return this->cgroup_ == nullptr
+        && this->flame_ == nullptr && this->podScope_ == nullptr && this->series_ == nullptr && this->table_ == nullptr; };
+      // cgroup Field Functions 
+      bool hasCgroup() const { return this->cgroup_ != nullptr;};
+      void deleteCgroup() { this->cgroup_ = nullptr;};
+      inline string getCgroup() const { DARABONBA_PTR_GET_DEFAULT(cgroup_, "") };
+      inline Data& setCgroup(string cgroup) { DARABONBA_PTR_SET_VALUE(cgroup_, cgroup) };
+
+
       // flame Field Functions 
       bool hasFlame() const { return this->flame_ != nullptr;};
       void deleteFlame() { this->flame_ = nullptr;};
@@ -162,6 +175,13 @@ namespace Models
       inline Data::Flame getFlame() { DARABONBA_PTR_GET(flame_, Data::Flame) };
       inline Data& setFlame(const Data::Flame & flame) { DARABONBA_PTR_SET_VALUE(flame_, flame) };
       inline Data& setFlame(Data::Flame && flame) { DARABONBA_PTR_SET_RVALUE(flame_, flame) };
+
+
+      // podScope Field Functions 
+      bool hasPodScope() const { return this->podScope_ != nullptr;};
+      void deletePodScope() { this->podScope_ = nullptr;};
+      inline string getPodScope() const { DARABONBA_PTR_GET_DEFAULT(podScope_, "") };
+      inline Data& setPodScope(string podScope) { DARABONBA_PTR_SET_VALUE(podScope_, podScope) };
 
 
       // series Field Functions 
@@ -173,11 +193,24 @@ namespace Models
       inline Data& setSeries(Data::Series && series) { DARABONBA_PTR_SET_RVALUE(series_, series) };
 
 
+      // table Field Functions 
+      bool hasTable() const { return this->table_ != nullptr;};
+      void deleteTable() { this->table_ = nullptr;};
+      inline string getTable() const { DARABONBA_PTR_GET_DEFAULT(table_, "") };
+      inline Data& setTable(string table) { DARABONBA_PTR_SET_VALUE(table_, table) };
+
+
     protected:
+      // The name of the pod to query.
+      shared_ptr<string> cgroup_ {};
       // The flame graph data.
       shared_ptr<Data::Flame> flame_ {};
-      // The data list.
+      // The pod scope for the query.
+      shared_ptr<string> podScope_ {};
+      // The list of data.
       shared_ptr<Data::Series> series_ {};
+      // The name of the table to query.
+      shared_ptr<string> table_ {};
     };
 
     virtual bool empty() const override { return this->code_ == nullptr
@@ -215,7 +248,7 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The returned data.
+    // The response data.
     shared_ptr<GetHotspotTrackingResponseBody::Data> data_ {};
     // The response message.
     shared_ptr<string> message_ {};

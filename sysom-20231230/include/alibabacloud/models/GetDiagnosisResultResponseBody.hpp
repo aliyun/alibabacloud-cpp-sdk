@@ -173,21 +173,19 @@ namespace Models
       Darabonba::Json params_ {};
       // The diagnostic results.
       Darabonba::Json result_ {};
-      // The diagnostic type.
+      // The diagnosis type.
       shared_ptr<string> serviceName_ {};
-      // The execution status of the diagnostic task.
-      // 
-      // Valid values:
-      // - **Ready**: Ready.
-      // - **Running**: Running.
-      // - **Success**: Succeeded.
-      // - **Fail**: Failed.
+      // The execution status of the diagnostic task. Valid values:
+      // - **Ready**: ready
+      // - **Running**: running
+      // - **Success**: successful
+      // - **Fail**: failed
       shared_ptr<string> status_ {};
-      // The task ID.
+      // The ID of the task.
       shared_ptr<string> taskId_ {};
       // The update time.
       shared_ptr<string> updatedAt_ {};
-      // The URL of the diagnostic details.
+      // The URL for diagnostic details.
       shared_ptr<string> url_ {};
     };
 
@@ -225,14 +223,14 @@ namespace Models
 
   protected:
     // The status code.
-    // - `code == Success` indicates that the authorization was successful.
-    // - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+    // - If `code` is `Success`, the authorization is successful.
+    // - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for detailed fault information.
     shared_ptr<string> code_ {};
-    // The response data.
+    // The returned data.
     shared_ptr<GetDiagnosisResultResponseBody::Data> data_ {};
     // The error message.
-    // - If `code == Success`, this field is empty.
-    // - Otherwise, this field contains the request error information.
+    // - If code is Success, this field is empty.
+    // - Otherwise, this field contains the error message of the request.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

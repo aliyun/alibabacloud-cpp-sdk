@@ -173,9 +173,9 @@ namespace Models
       shared_ptr<string> status_ {};
       // The sub-status of data item 0.
       shared_ptr<string> subStatus_ {};
-      // The time when the data was submitted.
+      // The data submission time.
       shared_ptr<string> submitTime_ {};
-      // The ID of the task.
+      // The task ID.
       shared_ptr<string> taskId_ {};
       // The unique identifier of the trace task.
       shared_ptr<string> traceTaskId_ {};
@@ -242,11 +242,13 @@ namespace Models
     shared_ptr<vector<ListAifgJobsResponseBody::Data>> data_ {};
     // The maximum number of records to retrieve at a time.
     shared_ptr<int32_t> maxResults_ {};
-    // Indicates the read position returned by the current call. An empty value indicates that all data has been read.
+    // The position returned by the current call. An empty value indicates that all data has been read.
     // 
     // This parameter is required.
     shared_ptr<string> message_ {};
-    // The pagination cursor. A non-empty value indicates that more data is available.
+    // The pagination cursor.
+    // 
+    // > A non-empty value indicates that more data is available.
     shared_ptr<string> nextToken_ {};
     // The unique identifier of the request.
     shared_ptr<string> requestId_ {};

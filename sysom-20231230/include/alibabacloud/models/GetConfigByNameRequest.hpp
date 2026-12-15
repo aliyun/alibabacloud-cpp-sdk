@@ -83,9 +83,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> configType_ {};
-    // The entity ID. Default value: "default".
+    // The entity ID. Default value: default.
     shared_ptr<string> entityId_ {};
-    // Specifies whether to use a global UID.
+    // Specifies whether to use the global UID.
     shared_ptr<bool> useGlobalUid_ {};
     // The version ID.
     shared_ptr<int64_t> versionId_ {};

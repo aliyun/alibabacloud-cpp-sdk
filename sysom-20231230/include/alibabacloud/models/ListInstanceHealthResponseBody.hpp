@@ -124,11 +124,11 @@ namespace Models
 
 
     protected:
-      // The list of container image names in the pod.
+      // The list of image names for containers in the pod.
       shared_ptr<vector<string>> images_ {};
       // The instance ID.
       shared_ptr<string> instance_ {};
-      // The namespace of the pod.
+      // The namespace where the pod resides.
       shared_ptr<string> namespace_ {};
       // The pod name.
       shared_ptr<string> pod_ {};
@@ -137,12 +137,12 @@ namespace Models
       // The health score.
       shared_ptr<float> score_ {};
       // The running status of the instance. Valid values:
-      // - **Running**: Running.
-      // - **Offline**: Offline.
+      // - **Running**: The instance is running.
+      // - **Offline**: The instance is offline.
       // 
       // 
       // 
-      // > An instance in the Offline status indicates that the heartbeat between the node and the SysOM server is lost. It does not mean that the corresponding ECS instance is not running.
+      // > An instance in the Offline state indicates that the heartbeat from the node to the SysOM server is lost. It does not mean that the corresponding ECS instance is not running.
       shared_ptr<string> status_ {};
     };
 
@@ -188,13 +188,13 @@ namespace Models
   protected:
     // The status code.
     // - If `code == Success`, the authorization is successful.
-    // - Other status codes indicate authorization failed. Check the `message` field for the detailed fault information.
+    // - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<vector<ListInstanceHealthResponseBody::Data>> data_ {};
     // The error message.
     // - If `code == Success`, this field is empty.
-    // - Otherwise, this field contains the request error information.
+    // - Otherwise, this field contains the request error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

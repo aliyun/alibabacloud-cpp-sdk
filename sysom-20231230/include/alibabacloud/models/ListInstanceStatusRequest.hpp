@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The current page number (starting from 1). This field is present when pagination is used.
+    // The current page number for pagination. Pages start from 1.
     shared_ptr<int64_t> current_ {};
     // The instance ID.
     shared_ptr<string> instance_ {};
-    // The number of entries per page. Default value: 10.
+    // The number of entries to return per page. Default value: 10.
     shared_ptr<int64_t> pageSize_ {};
     // The region ID.
     shared_ptr<string> region_ {};
-    // The instance status used to filter the instance list. If this parameter is specified, only instances in the specified status are returned.
+    // Filters the instance list by status. If this parameter is specified, only instances in the specified status are returned.
     shared_ptr<string> status_ {};
   };
 

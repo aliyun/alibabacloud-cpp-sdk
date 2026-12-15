@@ -63,9 +63,7 @@ namespace Models
 
 
     protected:
-      // The task ID.
-      // 
-      // You can use this task ID to call the GetAgentTask operation to query the execution status of the task.
+      // The task ID. You can use this task ID to call the GetAgentTask operation to query the execution status of the task.
       shared_ptr<string> taskId_ {};
     };
 
@@ -103,8 +101,8 @@ namespace Models
 
   protected:
     // The status code.
-    // - If `code == Success`, the authorization is successful.
-    // - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault message.
+    // - If `code` is `Success`, the authorization is successful.
+    // - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed error message to identify the fault.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<InstallAgentWithTypeResponseBody::Data> data_ {};

@@ -86,15 +86,15 @@ namespace Models
   protected:
     // The cluster ID.
     shared_ptr<string> clusterId_ {};
-    // The current page number. This field is present when pagination is used.
+    // The current page number for pagination.
     shared_ptr<int64_t> current_ {};
-    // The ECS instance ID used to filter results.
+    // The ECS instance ID used to filter instances.
     shared_ptr<string> instance_ {};
     // The number of entries per page. Default value: 20. Valid values: 1 to 100.
     shared_ptr<int64_t> pageSize_ {};
-    // Filters instances by region.
+    // The region used to filter instances.
     shared_ptr<string> region_ {};
-    // Filters instances by status.
+    // The instance status used to filter instances.
     shared_ptr<string> status_ {};
   };
 

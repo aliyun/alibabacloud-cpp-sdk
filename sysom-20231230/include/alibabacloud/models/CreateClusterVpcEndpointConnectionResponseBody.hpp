@@ -102,9 +102,9 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The returned data.
+    // The response data.
     shared_ptr<CreateClusterVpcEndpointConnectionResponseBody::Data> data_ {};
-    // The description of the error code. This parameter is empty if no error occurs.
+    // The error message. This parameter is empty if no error occurs.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

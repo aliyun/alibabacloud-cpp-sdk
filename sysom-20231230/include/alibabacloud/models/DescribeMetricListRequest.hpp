@@ -70,7 +70,7 @@ namespace Models
     shared_ptr<int64_t> endTime_ {};
     // The instance ID.
     shared_ptr<string> instance_ {};
-    // The metric name.
+    // The name of the metric.
     shared_ptr<string> metricName_ {};
     // The start time. The value is a UNIX timestamp in seconds.
     shared_ptr<int64_t> startTime_ {};

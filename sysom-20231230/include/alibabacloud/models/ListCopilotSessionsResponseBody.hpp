@@ -176,15 +176,15 @@ namespace Models
 
 
         protected:
-          // The ID of the current scheduled execution. Different runIds are used for multiple triggers of the same scheduled task.
+          // The ID of this scheduled execution. Different triggers of the same scheduled task use different runIds.
           shared_ptr<string> runId_ {};
-          // The scheduled trigger time, in ISO 8601 format with time zone. This field is empty when no record exists.
+          // The scheduled trigger time, in ISO 8601 format with a time zone. This field is empty if no record exists.
           shared_ptr<string> scheduledAt_ {};
-          // The time when Copilot started processing the current schedule, in ISO 8601 format with time zone. This is not the time when the model outputs the first token.
+          // The time when Copilot started processing this scheduled execution, in ISO 8601 format with a time zone. This is not the time when the model generates the first token.
           shared_ptr<string> startedAt_ {};
           // The ID of the associated scheduled task.
           shared_ptr<int64_t> taskId_ {};
-          // The name of the scheduled task at the time of this trigger.
+          // The name of the scheduled task when this trigger occurred.
           shared_ptr<string> taskName_ {};
           // The scheduling time zone of the scheduled task.
           shared_ptr<string> timezone_ {};
@@ -292,17 +292,17 @@ namespace Models
 
 
         protected:
-          // The Agent ID bound to the current execution round.
+          // The agent ID bound to the current execution turn.
           shared_ptr<string> agentId_ {};
-          // The time when the current execution round was created, in ISO 8601 format.
+          // The time when the current execution turn was created, in ISO 8601 format.
           shared_ptr<string> createdAt_ {};
           // The time when the execution ended, in ISO 8601 format. This field is empty if the execution has not ended.
           shared_ptr<string> finishedAt_ {};
-          // The cumulative number of input tokens in the current round, which is not the incremental usage of the current event.
+          // The cumulative number of input tokens for the current turn. This is not the incremental usage of the current event.
           shared_ptr<int64_t> inputTokens_ {};
-          // The cumulative number of output tokens in the current round.
+          // The cumulative number of output tokens for the current turn.
           shared_ptr<int64_t> outputTokens_ {};
-          // The ID of the form that is currently waiting for the user to fill out. This field is used when user input is submitted. This field is empty when no form needs to be filled out.
+          // The ID of the form that is waiting for user input. Use this ID when submitting user input. This field is empty if no form is pending.
           shared_ptr<string> pendingInputId_ {};
           // The execution status. Valid values:
           // - running: The execution is in progress.
@@ -311,11 +311,11 @@ namespace Models
           // - completed: The execution is completed.
           // - failed: The execution failed.
           // - cancelled: The execution is canceled.
-          // - outcome_unknown: The result is unknown, and the session may still be occupied. The execution should not be automatically rerun.
+          // - outcome_unknown: The outcome is unknown. The execution may still occupy the session and should not be automatically rerun.
           shared_ptr<string> status_ {};
-          // The ID of the current execution round, which is used to submit user input, reconnect, or stop the execution.
+          // The ID of the current execution turn. Use this ID to submit user input, reconnect, or stop the execution.
           shared_ptr<string> turnId_ {};
-          // The time when the current execution round was last updated, in ISO 8601 format.
+          // The time when the current execution turn was last updated, in ISO 8601 format.
           shared_ptr<string> updatedAt_ {};
         };
 
@@ -414,9 +414,9 @@ namespace Models
       protected:
         // The information about the execution that currently occupies the session.
         shared_ptr<Sessions::ActiveTurn> activeTurn_ {};
-        // The ID of the execution that currently occupies the session. This field is empty when no active execution exists.
+        // The ID of the execution that currently occupies the session. This field is empty if no active execution exists.
         shared_ptr<string> activeTurnId_ {};
-        // The Agent tag of the session. The current executor is subject to activeTurn.agentId.
+        // The agent ID of the session. For the current executor, refer to activeTurn.agentId.
         shared_ptr<string> agentId_ {};
         // The time when the session was created, in ISO 8601 format.
         shared_ptr<string> createdAt_ {};
@@ -424,17 +424,17 @@ namespace Models
         shared_ptr<string> id_ {};
         // The session title.
         shared_ptr<string> name_ {};
-        // The snapshot information when the scheduled task is triggered. This field is returned only for scheduled task sessions and is empty for sessions from other sources.
+        // The snapshot information when the scheduled task is triggered. This field is returned only for sessions created by scheduled tasks and is empty for sessions from other sources.
         shared_ptr<Sessions::ScheduledTask> scheduledTask_ {};
-        // The session ID. Use this value when you send questions, query history, and delete sessions later.
+        // The session ID. Use this value to send questions, query history, and delete the session in subsequent operations.
         shared_ptr<string> sessionId_ {};
-        // The source from which the session was created. Valid values:
+        // The source of the session. Valid values:
         // - openapi: API call.
         // - cron: Scheduled task.
         // - im_dingtalk: DingTalk.
         // - im_feishu: Lark.
         // - alert: Alert.
-        // This value is determined by the server and is not changed by subsequent follow-up questions.
+        // The server determines this value, and subsequent follow-up questions do not change the source.
         shared_ptr<string> sessionType_ {};
         // The session status. Valid values:
         // - active: Not archived.
@@ -443,7 +443,7 @@ namespace Models
         shared_ptr<string> status_ {};
         // The time when the session was last updated, in ISO 8601 format.
         shared_ptr<string> updatedAt_ {};
-        // The ID of the user to whom the session belongs. This value is determined by the server based on the caller identity and is not used as a parameter for the client to specify the identity.
+        // The ID of the user who owns the session. The server determines this value based on the caller identity. Do not use this parameter to specify the identity on the client side.
         shared_ptr<string> userId_ {};
       };
 
@@ -473,11 +473,11 @@ namespace Models
 
 
     protected:
-      // The page size used for the current request.
+      // The number of entries returned per page.
       shared_ptr<int64_t> maxResults_ {};
-      // The pagination token for the next page. Pass this value back as is in the next request. An empty value indicates that no more pages are available.
+      // The pagination token for the next page. Pass this token as is in the next request. If this field is empty, no more pages exist.
       shared_ptr<string> nextToken_ {};
-      // The session list.
+      // The sessions.
       shared_ptr<vector<Data::Sessions>> sessions_ {};
     };
 
@@ -521,11 +521,11 @@ namespace Models
 
 
   protected:
-    // The returned status code. Success indicates that the request is successful. Other values indicate that the request failed.
+    // The returned status code. A value of Success indicates that the request is successful. Other values indicate that the request failed.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<ListCopilotSessionsResponseBody::Data> data_ {};
-    // The page size used for the current request.
+    // The number of entries returned per page.
     shared_ptr<int32_t> maxResults_ {};
     // The error message. If code is Success, this field is empty. Otherwise, this field contains the request error message.
     shared_ptr<string> message_ {};

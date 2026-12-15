@@ -167,19 +167,19 @@ namespace Models
 
 
   protected:
-    // The page number for pagination. This field indicates the current page.
+    // The current page number for pagination.
     shared_ptr<int32_t> current_ {};
     // Filters instances by health status.
     shared_ptr<string> healthStatus_ {};
-    // Specifies the instance ID to filter the Agent installation status of the specified instance.
+    // Filters the Agent installation status of a specified instance.
     shared_ptr<string> instanceId_ {};
     // Filters instances by instance name or instance ID. Fuzzy match is supported.
     shared_ptr<string> instanceIdName_ {};
-    // The name of the component instance.
+    // The instance name.
     shared_ptr<string> instanceName_ {};
     // Filters instances by instance tag.
     shared_ptr<string> instanceTagShrink_ {};
-    // Filters instances by managed status.
+    // Filters instances by management status.
     shared_ptr<int32_t> isManaged_ {};
     // Filters instances by operating system name.
     shared_ptr<string> osName_ {};

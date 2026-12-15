@@ -145,7 +145,7 @@ namespace Models
         shared_ptr<string> errorCode_ {};
         // The error message.
         shared_ptr<string> errorMessage_ {};
-        // The hotfix status.
+        // The status of the hotfix.
         shared_ptr<string> hotfixStatus_ {};
         // The ID of the instance.
         shared_ptr<string> instance_ {};
@@ -218,7 +218,7 @@ namespace Models
       shared_ptr<string> finishedAt_ {};
       // The list of instance tasks.
       shared_ptr<vector<Data::Jobs>> jobs_ {};
-      // The operation type of the task.
+      // The type of the task operation.
       shared_ptr<string> operation_ {};
       // The status of the task.
       shared_ptr<string> status_ {};
@@ -260,8 +260,8 @@ namespace Models
 
   protected:
     // The status code.
-    // - If `code` is `Success`, the authorization is successful.
-    // - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
+    // - If `code` is `Success`, the authorization succeeds.
+    // - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed error message.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<GetHotfixTaskResponseBody::Data> data_ {};

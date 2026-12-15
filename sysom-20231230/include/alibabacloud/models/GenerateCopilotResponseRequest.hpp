@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The input parameter for the Copilot LLM service. Refer to the standard LLM API input parameter dict, convert it to a string, and pass it to llmParamString.
+    // Specifies the input parameters for the Copilot LLM service. Convert the standard LLM API input parameter dictionary to a string and assign it to llmParamString.
     shared_ptr<string> llmParamString_ {};
   };
 

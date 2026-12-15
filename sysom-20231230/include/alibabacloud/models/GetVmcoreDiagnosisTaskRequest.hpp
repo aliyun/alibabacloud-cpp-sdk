@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The task ID.
+    // The ID of the task.
     // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};

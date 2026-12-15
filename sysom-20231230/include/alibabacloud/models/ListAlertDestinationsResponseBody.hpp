@@ -97,22 +97,22 @@ namespace Models
 
   protected:
     // The status code.
-    // - `code == Success` indicates that the authorization was successful.
-    // - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+    // - If code is Success, the authorization succeeds.
+    // - Other status codes indicate that the authorization failed. If the authorization failed, check the message field for the detailed fault message.
     shared_ptr<string> code_ {};
     // The returned data.
     Darabonba::Json data_ {};
-    // The maximum number of records to retrieve in a single request.
+    // The maximum number of records to return in a single request.
     shared_ptr<int32_t> maxResults_ {};
     // The error message.
-    // - If `code == Success`, this field is empty.
-    // - Otherwise, this field contains the request error information.
+    // - If code is Success, this field is empty.
+    // - Otherwise, this field contains the error information of the request.
     shared_ptr<string> message_ {};
     // The pagination token for the next request.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The maximum number of records returned by MaxResults for this request.
+    // The maximum number of records returned in the current request.
     shared_ptr<int32_t> total_ {};
   };
 

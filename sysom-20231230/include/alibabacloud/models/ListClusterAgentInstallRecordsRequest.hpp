@@ -84,19 +84,19 @@ namespace Models
 
 
   protected:
-    // The component configuration ID.
+    // The ID of the component configuration.
     shared_ptr<string> agentConfigId_ {};
     // Filters by cluster ID.
     // 
-    // > This cluster ID is not the ACK cluster ID. It is the `cluster_id` field in the data returned by this operation, or the `id` field in the data returned by the ListCluster operation.
+    // > This cluster ID is not the ACK cluster ID. It is the value of the `cluster_id` field returned by this operation or the `id` field returned by the ListCluster operation.
     shared_ptr<string> clusterId_ {};
-    // The current page number, starting from 1.
+    // The current page number. Pages start from 1.
     shared_ptr<int64_t> current_ {};
     // The number of entries per page.
     shared_ptr<int64_t> pageSize_ {};
-    // Filters the installation list by the specified agent. You can use this parameter together with the plugin_version parameter.
+    // Filters the installation list by the specified agent. This parameter can be used together with the plugin_version parameter.
     shared_ptr<string> pluginId_ {};
-    // This parameter cannot be used alone and must be used together with the plugin_id parameter to filter the installation list by the specified agent and version.
+    // Cannot be used alone. This parameter must be used together with the plugin_id parameter to filter the installation list by the specified agent and version.
     shared_ptr<string> pluginVersion_ {};
   };
 

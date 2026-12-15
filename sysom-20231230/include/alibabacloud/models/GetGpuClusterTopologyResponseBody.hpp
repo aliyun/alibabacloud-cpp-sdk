@@ -100,7 +100,7 @@ namespace Models
       protected:
         // The edge data in the topology structure.
         Darabonba::Json edges_ {};
-        // The node data in the topology structure.
+        // The node data in the topology data.
         Darabonba::Json nodes_ {};
       };
 
@@ -162,7 +162,7 @@ namespace Models
 
 
   protected:
-    // The response code. Valid values: Success, Sysom.ServerError, and Sysom.InvalidParameter.
+    // The status code. Valid values: Success, Sysom.ServerError, and Sysom.InvalidParameter.
     shared_ptr<string> code_ {};
     // The data returned by the operation.
     shared_ptr<GetGpuClusterTopologyResponseBody::Data> data_ {};

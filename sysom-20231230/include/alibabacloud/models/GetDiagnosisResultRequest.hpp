@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The diagnostic task ID.
+    // The ID of the diagnostic task.
     // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};

@@ -63,7 +63,7 @@ namespace Models
     shared_ptr<string> agentVersion_ {};
     // The cluster ID.
     // 
-    // > Pass the ID of the ACK cluster for this parameter.
+    // > Specify the ID of an ACK cluster.
     shared_ptr<string> clusterId_ {};
   };
 

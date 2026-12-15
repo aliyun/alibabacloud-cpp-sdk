@@ -176,11 +176,11 @@ namespace Models
 
 
         protected:
-          // The ID of this scheduled execution. Different runIds are used for multiple triggers of the same scheduled task.
+          // The ID of this scheduled execution. Multiple triggers of the same scheduled task use different runIds.
           shared_ptr<string> runId_ {};
-          // The scheduled trigger time, in ISO 8601 format with time zone. This field is empty if there is no record.
+          // The scheduled trigger time, in ISO 8601 format with a time zone. This field is empty if there is no record.
           shared_ptr<string> scheduledAt_ {};
-          // The time when Copilot started processing this schedule, in ISO 8601 format with time zone. This is not the time when the model outputs the first token.
+          // The time when Copilot started processing this scheduled task, in ISO 8601 format with a time zone. This is not the time when the model generates the first token.
           shared_ptr<string> startedAt_ {};
           // The ID of the associated scheduled task.
           shared_ptr<int64_t> taskId_ {};
@@ -259,17 +259,17 @@ namespace Models
 
 
       protected:
-        // The agent identifier in the session summary, which does not represent the current executor. The current executor is subject to activeTurn.agentId.
+        // The agent identifier in the session summary. This does not represent the current executor. The current executor is determined by activeTurn.agentId.
         shared_ptr<string> agentId_ {};
         // The time when the session was created, in ISO 8601 format.
         shared_ptr<string> createdAt_ {};
-        // The session ID, which is the same as sessionId. We recommend using sessionId to initiate subsequent requests.
+        // The session ID, which is the same as sessionId. Use sessionId to initiate subsequent requests.
         shared_ptr<string> id_ {};
         // The session title.
         shared_ptr<string> name_ {};
-        // The snapshot information when the scheduled task is triggered. This field is returned only for scheduled task sessions and is empty for sessions from other sources. Subsequent renaming or deletion of the task does not change the historical snapshot.
+        // The snapshot information when the scheduled task is triggered. This is returned only for scheduled task sessions and is empty for sessions from other sources. Subsequent renaming or deletion of the task does not change the historical snapshot.
         shared_ptr<Session::ScheduledTask> scheduledTask_ {};
-        // The session ID. Use this value when you send follow-up questions, query history, or delete the session.
+        // The session ID. Use this value when sending subsequent questions, querying history, and deleting the session.
         shared_ptr<string> sessionId_ {};
         // The source from which the session was created. Valid values:
         // - openapi: Active call.
@@ -277,11 +277,11 @@ namespace Models
         // - im_dingtalk: DingTalk.
         // - im_feishu: Lark.
         // - alert: Alert.
-        // This value is determined by the server and is not changed by follow-up questions.
+        // This value is determined by the server and remains unchanged for subsequent follow-up questions.
         shared_ptr<string> sessionType_ {};
         // The time when the session was last updated, in ISO 8601 format.
         shared_ptr<string> updatedAt_ {};
-        // The ID of the user to whom the session belongs. This value is determined by the server based on the caller identity and is not used as a parameter for the client to specify the identity.
+        // The ID of the user to whom the session belongs. This value is determined by the server based on the calling identity and is not used as a parameter for the client to specify the identity.
         shared_ptr<string> userId_ {};
       };
 
@@ -446,23 +446,23 @@ namespace Models
 
 
       protected:
-        // The human-readable content summary of the event. To restore the complete interactive interface, use the original event in metadata.
+        // The human-readable content summary of the event. To restore the complete interactive interface, use the original event in the metadata.
         shared_ptr<vector<Messages::Content>> content_ {};
         // The time when the historical event record was created, in ISO 8601 format.
         shared_ptr<string> createdAt_ {};
         // The position of the event within the session, used for sorting and deduplication.
         shared_ptr<string> eventId_ {};
-        // Currently, an empty string is returned. This field is not used to determine whether the execution has finished.
+        // Currently returns an empty string. Do not use this field to determine whether the execution has finished.
         shared_ptr<string> finishedAt_ {};
         // The ID of the historical event record.
         shared_ptr<string> id_ {};
-        // The complete original event object. The internal fields retain their original protocol names, without recursive naming conversion or the need for further JSON string parsing.
+        // The complete original event object. The internal fields retain their original protocol names, without recursive naming conversion or the need for additional JSON string parsing.
         Darabonba::Json metadata_ {};
-        // Currently, an empty string is returned. This field is not used to identify the event type.
+        // Currently returns an empty string. Do not use this field to identify the event type.
         shared_ptr<string> name_ {};
-        // The role in the original event. An empty string is returned if the event does not contain a role.
+        // The role in the original event. Returns an empty string if the event does not contain a role.
         shared_ptr<string> role_ {};
-        // The ID of the associated execution. This field is empty if there is no associated execution.
+        // The ID of the associated turn. This field is empty if there is no associated turn.
         shared_ptr<string> turnId_ {};
         // The token usage per event. This data is not currently returned. To query the cumulative usage of an execution, call GetCopilotSession.
         Darabonba::Json usage_ {};
@@ -517,19 +517,19 @@ namespace Models
 
 
     protected:
-      // The cursor of the last event on the current page, returned as a decimal string. The value is 0 for an empty page. This is not the pagination nextToken and does not indicate that a round of execution has finished.
+      // The cursor of the last event on the current page, returned as a decimal string. The value is 0 for an empty page. This is not the pagination nextToken and does not indicate that a turn of execution has finished.
       shared_ptr<string> cursor_ {};
-      // Indicates whether there are subsequent historical events. Valid values:
+      // Indicates whether there are more historical events. Valid values:
       // - true: Yes.
       // - false: No.
       shared_ptr<bool> hasMore_ {};
       // The page size used for the current request.
       shared_ptr<int64_t> maxResults_ {};
-      // The history event records on the current page, sorted in ascending order by eventId. A record does not necessarily represent a complete chat message and may be a chunk of text or a tool calling (invoke) event.
+      // The historical event records on the current page, sorted in ascending order by eventId. A record does not necessarily represent a complete chat message and may be a text chunk or a fragment used to invoke a tool.
       shared_ptr<vector<Data::Messages>> messages_ {};
-      // The token for the next page. Pass this value back as is in the next request. An empty value indicates that there is no next page.
+      // The token for the next page. Pass this value back as-is in the next request. An empty value indicates that there are no more pages.
       shared_ptr<string> nextToken_ {};
-      // The session summary of the current user. This object does not contain the active execution summary. To query the execution status, call GetCopilotSession.
+      // The session summary of the current user. This object does not contain the active turn summary. To query the execution status, call GetCopilotSession.
       shared_ptr<Data::Session> session_ {};
     };
 
@@ -573,13 +573,13 @@ namespace Models
 
 
   protected:
-    // The returned status code. Success indicates that the request is successful. Other values indicate that the request failed.
+    // The returned status code. A value of Success indicates that the request was successful. Other values indicate that the request failed.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<ListCopilotSessionMessagesResponseBody::Data> data_ {};
-    // A field retained for historical compatibility, which may be omitted. Use data.maxResults instead.
+    // A backward-compatible field that may be omitted. Use data.maxResults instead.
     shared_ptr<int32_t> maxResults_ {};
-    // The error message. If the code is Success, this field is empty. Otherwise, this field contains the error message of the request.
+    // The error message. If the code is Success, this field is empty. Otherwise, this field contains the request error message.
     shared_ptr<string> message_ {};
     // The request ID, which can be used for end-to-end diagnostics.
     shared_ptr<string> requestId_ {};

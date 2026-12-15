@@ -63,9 +63,7 @@ namespace Models
 
 
     protected:
-      // The task ID.
-      // 
-      // You can use this task ID to call the GetAgentTask operation to check the task execution status.
+      // The task ID. You can call the GetAgentTask operation with this task ID to check the execution status of the task.
       shared_ptr<string> taskId_ {};
     };
 

@@ -164,21 +164,21 @@ namespace Models
 
 
       protected:
-        // The configuration process.
+        // The process to configure.
         shared_ptr<string> addCmd_ {};
-        // The ONCPU tracing switch.
+        // The on-CPU tracing switch.
         shared_ptr<string> cpu_ {};
-        // The start duration, in seconds (s).
+        // The duration, in seconds.
         shared_ptr<int32_t> duration_ {};
         // The storage path.
         shared_ptr<string> javaStorePath_ {};
         // The lock tracing switch.
         shared_ptr<string> locks_ {};
-        // The tracing cycle.
+        // The tracing period.
         shared_ptr<int32_t> loop_ {};
         // The memory tracing switch.
         shared_ptr<string> mem_ {};
-        // The process PID.
+        // The process ID.
         shared_ptr<int32_t> pid_ {};
         // The system tracing switch.
         shared_ptr<string> systemProfiling_ {};

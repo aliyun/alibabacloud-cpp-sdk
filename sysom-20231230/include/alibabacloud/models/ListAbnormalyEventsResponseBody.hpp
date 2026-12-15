@@ -201,7 +201,7 @@ namespace Models
         protected:
           // The diagnostic status.
           shared_ptr<string> status_ {};
-          // The URL of the diagnostic details.
+          // The URL for diagnostic details.
           shared_ptr<string> url_ {};
         };
 
@@ -348,9 +348,14 @@ namespace Models
     protected:
       // The creation time.
       shared_ptr<int64_t> createdAt_ {};
-      // The description of the anomaly item.
+      // The detailed description of the anomaly item.
       shared_ptr<string> description_ {};
-      // The diagnostic status. Valid values: 1: the diagnosis is ready. 2: the diagnosis is running. 3: the diagnosis is complete. 4: the item is not diagnosable. 5: the diagnosis failed.
+      // The diagnostic status. Valid values:
+      // - 1: Diagnostics ready.
+      // - 2: Diagnostics running.
+      // - 3: Diagnostics completed.
+      // - 4: Diagnostics unavailable.
+      // - 5: Diagnostics failed.
       shared_ptr<int32_t> diagStatus_ {};
       // The end time of the anomaly event.
       shared_ptr<int64_t> endAt_ {};
@@ -360,11 +365,11 @@ namespace Models
       shared_ptr<string> item_ {};
       // The level of the anomaly item.
       shared_ptr<string> level_ {};
-      // The namespace of the pod.
+      // The namespace of the Pod.
       shared_ptr<string> namespace_ {};
       // The list of operations for the anomaly item.
       shared_ptr<vector<Data::Opts>> opts_ {};
-      // The pod name.
+      // The Pod name.
       shared_ptr<string> pod_ {};
       // The raw metrics.
       shared_ptr<Data::RawMetrics> rawMetrics_ {};
@@ -410,12 +415,12 @@ namespace Models
 
   protected:
     // The status code.
-    // - `code == Success` indicates that the authorization is successful.
-    // - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+    // - If `code == Success`, the authorization is successful.
+    // - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for detailed fault information.
     shared_ptr<string> code_ {};
-    // The returned result.
+    // The response data.
     shared_ptr<vector<ListAbnormalyEventsResponseBody::Data>> data_ {};
-    // The error code description. This field is empty if no error occurs.
+    // The error message. If no error occurs, this field is empty.
     shared_ptr<string> message_ {};
     // The total number of records.
     shared_ptr<int32_t> total_ {};

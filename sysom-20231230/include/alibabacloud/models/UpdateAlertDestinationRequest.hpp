@@ -106,7 +106,7 @@ namespace Models
       shared_ptr<string> email_ {};
       // The phone number.
       shared_ptr<string> phone_ {};
-      // The secret of the chatbot.
+      // The chatbot secret.
       shared_ptr<string> sec_ {};
       // The webhook URL of the chatbot.
       shared_ptr<string> webhook_ {};
@@ -191,7 +191,7 @@ namespace Models
     shared_ptr<vector<string>> groupId_ {};
     // The ID of the alert contact.
     shared_ptr<string> id_ {};
-    // Specifies whether the contact is an IM chatbot.
+    // Specifies whether the chatbot is an IM chatbot.
     shared_ptr<bool> imbot_ {};
     // The name of the alert contact.
     shared_ptr<string> name_ {};

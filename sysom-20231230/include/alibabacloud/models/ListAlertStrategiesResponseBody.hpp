@@ -139,13 +139,13 @@ namespace Models
 
 
       protected:
-        // The list of clusters that receive alerts.
+        // The collection of clusters that receive alerts.
         shared_ptr<vector<string>> clusters_ {};
-        // The alert contacts and the list of policy destinations.
+        // The list of alert contacts and policy destinations.
         shared_ptr<vector<int32_t>> destinations_ {};
-        // The list of anomaly items that trigger alerts.
+        // The list of anomaly items that receive alerts.
         shared_ptr<vector<string>> items_ {};
-        // The list of alert levels.
+        // The collection of alert levels.
         shared_ptr<vector<string>> levels_ {};
       };
 
@@ -217,7 +217,7 @@ namespace Models
       shared_ptr<bool> enabled_ {};
       // The policy ID.
       shared_ptr<int64_t> id_ {};
-      // Specifies whether Kubernetes labels are required.
+      // Indicates whether Kubernetes labels are required.
       shared_ptr<bool> k8sLabel_ {};
       // The policy name.
       shared_ptr<string> name_ {};
@@ -286,15 +286,15 @@ namespace Models
   protected:
     // The status code.
     // - If `code == Success`, the authorization is successful.
-    // - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field to obtain the detailed fault message.
+    // - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
     shared_ptr<string> code_ {};
-    // The returned data.
+    // The returned results.
     shared_ptr<vector<ListAlertStrategiesResponseBody::Data>> data_ {};
-    // The maximum number of returned records.
+    // The maximum number of results returned.
     shared_ptr<int32_t> maxResults_ {};
     // The error message.
-    // - If the value of `code` is `Success`, this field is empty.
-    // - Otherwise, this field contains the error message of the request.
+    // - If `code == Success`, this field is empty.
+    // - Otherwise, this field contains the request error message.
     shared_ptr<string> message_ {};
     // The pagination token for the next request.
     shared_ptr<string> nextToken_ {};

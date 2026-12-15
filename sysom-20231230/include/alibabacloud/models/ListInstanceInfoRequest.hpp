@@ -100,7 +100,7 @@ namespace Models
     shared_ptr<string> instanceType_ {};
     // The managed type.
     shared_ptr<string> managedType_ {};
-    // The number of entries per page.
+    // The maximum number of results per page.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token.
     shared_ptr<string> nextToken_ {};

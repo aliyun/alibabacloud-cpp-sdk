@@ -83,11 +83,11 @@ namespace Models
 
 
     protected:
-      // The list of abnormal events.
+      // The list of anomaly events.
       shared_ptr<vector<string>> eventList_ {};
-      // The type of the abnormality.
+      // The anomaly type.
       shared_ptr<string> type_ {};
-      // The number of abnormalities of this type.
+      // The number of anomalies of the type.
       shared_ptr<int64_t> value_ {};
     };
 
@@ -121,7 +121,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<vector<GetAbnormalEventsCountResponseBody::Data>> data_ {};
-    // The business error message. This parameter is not empty when success is false.
+    // The business error message. This value is not empty when success is false.
     shared_ptr<string> message_ {};
   };
 

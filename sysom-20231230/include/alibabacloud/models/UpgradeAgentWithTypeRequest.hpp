@@ -121,13 +121,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> agentId_ {};
-    // The version to which the component is updated.
+    // The version of the component to update.
     // 
     // This parameter is required.
     shared_ptr<string> agentVersion_ {};
     // The instance type.
     shared_ptr<string> instanceType_ {};
-    // The list of instances on which to update the component.
+    // The list of instances for which you want to update the component.
     // 
     // This parameter is required.
     shared_ptr<vector<UpgradeAgentWithTypeRequest::Instances>> instances_ {};

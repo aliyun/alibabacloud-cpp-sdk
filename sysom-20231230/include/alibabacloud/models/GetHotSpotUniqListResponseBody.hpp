@@ -41,11 +41,17 @@ namespace Models
     class Data : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
+        DARABONBA_PTR_TO_JSON(cgroup, cgroup_);
         DARABONBA_PTR_TO_JSON(columns, columns_);
+        DARABONBA_PTR_TO_JSON(podScope, podScope_);
+        DARABONBA_PTR_TO_JSON(table, table_);
         DARABONBA_PTR_TO_JSON(values, values_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
+        DARABONBA_PTR_FROM_JSON(cgroup, cgroup_);
         DARABONBA_PTR_FROM_JSON(columns, columns_);
+        DARABONBA_PTR_FROM_JSON(podScope, podScope_);
+        DARABONBA_PTR_FROM_JSON(table, table_);
         DARABONBA_PTR_FROM_JSON(values, values_);
       };
       Data() = default ;
@@ -59,8 +65,15 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->columns_ == nullptr
-        && this->values_ == nullptr; };
+      virtual bool empty() const override { return this->cgroup_ == nullptr
+        && this->columns_ == nullptr && this->podScope_ == nullptr && this->table_ == nullptr && this->values_ == nullptr; };
+      // cgroup Field Functions 
+      bool hasCgroup() const { return this->cgroup_ != nullptr;};
+      void deleteCgroup() { this->cgroup_ = nullptr;};
+      inline string getCgroup() const { DARABONBA_PTR_GET_DEFAULT(cgroup_, "") };
+      inline Data& setCgroup(string cgroup) { DARABONBA_PTR_SET_VALUE(cgroup_, cgroup) };
+
+
       // columns Field Functions 
       bool hasColumns() const { return this->columns_ != nullptr;};
       void deleteColumns() { this->columns_ = nullptr;};
@@ -68,6 +81,20 @@ namespace Models
       inline vector<string> getColumns() { DARABONBA_PTR_GET(columns_, vector<string>) };
       inline Data& setColumns(const vector<string> & columns) { DARABONBA_PTR_SET_VALUE(columns_, columns) };
       inline Data& setColumns(vector<string> && columns) { DARABONBA_PTR_SET_RVALUE(columns_, columns) };
+
+
+      // podScope Field Functions 
+      bool hasPodScope() const { return this->podScope_ != nullptr;};
+      void deletePodScope() { this->podScope_ = nullptr;};
+      inline string getPodScope() const { DARABONBA_PTR_GET_DEFAULT(podScope_, "") };
+      inline Data& setPodScope(string podScope) { DARABONBA_PTR_SET_VALUE(podScope_, podScope) };
+
+
+      // table Field Functions 
+      bool hasTable() const { return this->table_ != nullptr;};
+      void deleteTable() { this->table_ = nullptr;};
+      inline string getTable() const { DARABONBA_PTR_GET_DEFAULT(table_, "") };
+      inline Data& setTable(string table) { DARABONBA_PTR_SET_VALUE(table_, table) };
 
 
       // values Field Functions 
@@ -80,8 +107,14 @@ namespace Models
 
 
     protected:
+      // The name of the queried pod.
+      shared_ptr<string> cgroup_ {};
       // The list of data names.
       shared_ptr<vector<string>> columns_ {};
+      // The scope of the queried pods.
+      shared_ptr<string> podScope_ {};
+      // The name of the queried table.
+      shared_ptr<string> table_ {};
       // The list of data values.
       shared_ptr<vector<string>> values_ {};
     };
@@ -127,18 +160,16 @@ namespace Models
 
   protected:
     // The status code.
-    // - `code == Success` indicates that the authorization is successful.
-    // - Other status codes indicate that the authorization failed. Check the `message` field for the detailed error message.
+    // - `code == Success`: The authorization is successful.
+    // - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
     shared_ptr<string> code_ {};
-    // The returned data.
+    // The response data.
     shared_ptr<GetHotSpotUniqListResponseBody::Data> data_ {};
-    // The returned message.
+    // The response message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call is successful. Valid values:
-    // - true: The API call is successful.
-    // - false: The API call failed.
+    // Indicates whether the API call is successful.
     shared_ptr<string> success_ {};
   };
 

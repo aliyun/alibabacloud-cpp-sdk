@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The session title. The length is 1 to 255 characters.
+    // The session title. The title must be 1 to 255 characters in length.
     shared_ptr<string> name_ {};
     // The session status.
     shared_ptr<string> status_ {};

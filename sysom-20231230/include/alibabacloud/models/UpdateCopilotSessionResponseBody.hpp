@@ -150,7 +150,7 @@ namespace Models
         shared_ptr<string> runId_ {};
         // The scheduled trigger time. The time is in the ISO 8601 format with a time zone. This field is empty when no record exists.
         shared_ptr<string> scheduledAt_ {};
-        // The time when Copilot starts processing this schedule. The time is in the ISO 8601 format with a time zone. This is not the time when the model outputs the first token.
+        // The time when Copilot started processing this schedule. The time is in the ISO 8601 format with a time zone. This is not the time when the model outputs the first token.
         shared_ptr<string> startedAt_ {};
         // The ID of the associated scheduled task.
         shared_ptr<int64_t> taskId_ {};
@@ -253,21 +253,21 @@ namespace Models
 
 
       protected:
-        // The creation time of the current execution turn. The time is in the ISO 8601 format.
+        // The time when the current execution turn was created. The time is in the ISO 8601 format.
         shared_ptr<string> createdAt_ {};
-        // The end time of the execution. The time is in the ISO 8601 format. This field is empty if the execution has not ended.
+        // The time when the execution ended. The time is in the ISO 8601 format. This field is empty if the execution has not ended.
         shared_ptr<string> finishedAt_ {};
         // The cumulative number of input tokens for the current turn. This is not the incremental usage for the current event.
         shared_ptr<int64_t> inputTokens_ {};
         // The cumulative number of output tokens for the current turn.
         shared_ptr<int64_t> outputTokens_ {};
-        // The ID of the form that is currently waiting for user input. It is used when submitting user input. This field is empty when no form is pending.
+        // The ID of the form that is currently waiting for user input. This ID is used when submitting user input. This field is empty when no form is pending.
         shared_ptr<string> pendingInputId_ {};
-        // The execution status. Valid values: running (in progress), waiting_input (waiting for user input), cancelling (cancelling), completed (completed), failed (failed), cancelled (cancelled), and outcome_unknown (outcome unknown, may still occupy the session, and should not be automatically rerun).
+        // The execution status. Valid values: running: The execution is in progress; waiting_input: waiting for user input; cancelling: The execution is being canceled; completed: The execution is completed; failed: The execution failed; cancelled: The execution is canceled; outcome_unknown: The outcome is unknown, and the execution may still occupy the session and should not be automatically rerun.
         shared_ptr<string> status_ {};
-        // The ID of the current execution turn. It is used to submit user input, reconnect, or stop the execution.
+        // The ID of the current execution turn. You can use this ID to submit user input, reconnect, or stop the execution.
         shared_ptr<string> turnId_ {};
-        // The last update time of the current execution turn. The time is in the ISO 8601 format.
+        // The time when the current execution turn was last updated. The time is in the ISO 8601 format.
         shared_ptr<string> updatedAt_ {};
       };
 
@@ -364,21 +364,21 @@ namespace Models
 
 
       protected:
-        // The creation time of the current execution turn. The time is in the ISO 8601 format.
+        // The time when the current execution turn was created. The time is in the ISO 8601 format.
         shared_ptr<string> createdAt_ {};
-        // The end time of the execution. The time is in the ISO 8601 format. This field is empty if the execution has not ended.
+        // The time when the execution ended. The time is in the ISO 8601 format. This field is empty if the execution has not ended.
         shared_ptr<string> finishedAt_ {};
         // The cumulative number of input tokens for the current turn. This is not the incremental usage for the current event.
         shared_ptr<int64_t> inputTokens_ {};
         // The cumulative number of output tokens for the current turn.
         shared_ptr<int64_t> outputTokens_ {};
-        // The ID of the form that is currently waiting for user input. It is used when submitting user input. This field is empty when no form is pending.
+        // The ID of the form that is currently waiting for user input. This ID is used when submitting user input. This field is empty when no form is pending.
         shared_ptr<string> pendingInputId_ {};
-        // The execution status. Valid values: running (in progress), waiting_input (waiting for user input), cancelling (cancelling), completed (completed), failed (failed), cancelled (cancelled), and outcome_unknown (outcome unknown, may still occupy the session, and should not be automatically rerun).
+        // The execution status. Valid values: running: The execution is in progress; waiting_input: waiting for user input; cancelling: The execution is being canceled; completed: The execution is completed; failed: The execution failed; cancelled: The execution is canceled; outcome_unknown: The outcome is unknown, and the execution may still occupy the session and should not be automatically rerun.
         shared_ptr<string> status_ {};
-        // The ID of the current execution turn. It is used to submit user input, reconnect, or stop the execution.
+        // The ID of the current execution turn. You can use this ID to submit user input, reconnect, or stop the execution.
         shared_ptr<string> turnId_ {};
-        // The last update time of the current execution turn. The time is in the ISO 8601 format.
+        // The time when the current execution turn was last updated. The time is in the ISO 8601 format.
         shared_ptr<string> updatedAt_ {};
       };
 
@@ -464,7 +464,7 @@ namespace Models
     protected:
       // The summary of the execution that currently occupies the session. This field is empty when no active execution is in progress. An execution with an unknown outcome may still occupy the session.
       shared_ptr<Data::ActiveTurn> activeTurn_ {};
-      // The creation time of the session. The time is in the ISO 8601 format.
+      // The time when the session was created. The time is in the ISO 8601 format.
       shared_ptr<string> createdAt_ {};
       // The latest persisted event cursor for the current session, returned as a decimal string. The value is 0 when no events exist. This value does not represent the position consumed by the client.
       shared_ptr<string> cursor_ {};
@@ -472,15 +472,15 @@ namespace Models
       shared_ptr<Data::LastTurn> lastTurn_ {};
       // The session title.
       shared_ptr<string> name_ {};
-      // The snapshot information when the scheduled task is triggered. This is returned only for scheduled task sessions and is empty for sessions from other sources. Subsequent renaming or deletion of the task does not change the historical snapshot.
+      // The snapshot information when the scheduled task is triggered. This field is returned only for scheduled task sessions and is empty for sessions from other sources. Subsequent renaming or deletion of the task does not change the historical snapshot.
       shared_ptr<Data::ScheduledTask> scheduledTask_ {};
       // The session ID.
       shared_ptr<string> sessionId_ {};
-      // The source of the session creation. Valid values: openapi (proactive call), cron (scheduled task), im_dingtalk (DingTalk), im_feishu (Lark), and alert (alert). This is determined by the server, and subsequent follow-up questions do not change the source.
+      // The source from which the session was created. Valid values: openapi: active call; cron: scheduled task; im_dingtalk: DingTalk; im_feishu: Lark; alert: alert. This value is determined by the server and is not changed by subsequent follow-up questions.
       shared_ptr<string> sessionType_ {};
-      // The session status. Valid values: active (not archived) and archived (archived). This field does not indicate whether the execution has ended.
+      // The session status. Valid values: active: not archived; archived: archived. This field does not indicate whether the execution has ended.
       shared_ptr<string> status_ {};
-      // The last update time of the session. The time is in the ISO 8601 format.
+      // The time when the session was last updated. The time is in the ISO 8601 format.
       shared_ptr<string> updatedAt_ {};
     };
 
@@ -517,13 +517,13 @@ namespace Models
 
 
   protected:
-    // The returned status code. Success indicates that the request is successful. Other values indicate that the request failed.
+    // The returned status code. A value of Success indicates that the request is successful. Other values indicate that the request failed.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<UpdateCopilotSessionResponseBody::Data> data_ {};
-    // The error message. If the code is Success, this field is empty. Otherwise, this field contains the request error message.
+    // The error message. If the code is Success, this field is empty. Otherwise, this field contains the error message of the request.
     shared_ptr<string> message_ {};
-    // The request ID. It can be used for end-to-end diagnostics.
+    // The request ID. You can use this ID for end-to-end diagnostics.
     shared_ptr<string> requestId_ {};
   };
 

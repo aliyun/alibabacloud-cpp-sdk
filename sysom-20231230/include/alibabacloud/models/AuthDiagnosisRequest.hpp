@@ -104,11 +104,11 @@ namespace Models
 
 
   protected:
-    // Specifies whether to enable automatic creation of the service-linked role.
+    // Specifies whether to automatically create the service-linked role.
     shared_ptr<bool> autoCreateRole_ {};
-    // Specifies whether to automatically install the latest version of the agent if it is not already installed.
+    // Specifies whether to automatically install the latest version of the agent if the agent is not installed.
     shared_ptr<bool> autoInstallAgent_ {};
-    // The list of instances authorized for diagnostics.
+    // The list of instances to authorize for diagnosis.
     shared_ptr<vector<AuthDiagnosisRequest::Instances>> instances_ {};
   };
 

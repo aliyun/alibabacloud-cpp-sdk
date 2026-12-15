@@ -65,7 +65,7 @@ namespace Models
     protected:
       // The task ID.
       // 
-      // You can use this task ID to call the GetAgentTask operation to check the execution status of the task.
+      // You can use this task ID to call the GetAgentTask operation to check the task execution status.
       shared_ptr<string> taskId_ {};
     };
 
@@ -105,10 +105,10 @@ namespace Models
     // The request ID, which can be used for end-to-end diagnostics.
     shared_ptr<string> requestId_ {};
     // The status code.
-    // - `code == Success` indicates that the authorization is successful.
-    // - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+    // - If `code == Success`, the authorization is successful.
+    // - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault information.
     shared_ptr<string> code_ {};
-    // The response data.
+    // The returned data.
     shared_ptr<UpgradeAgentForClusterResponseBody::Data> data_ {};
     // The error message.
     // - If `code == Success`, this field is empty.

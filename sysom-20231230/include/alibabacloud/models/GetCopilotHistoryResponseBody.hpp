@@ -83,13 +83,11 @@ namespace Models
 
 
     protected:
-      // The chat content text.
+      // The text content of the chat.
       shared_ptr<string> content_ {};
-      // The chat record time, of the string type.
+      // The time of the chat record. The value is a string.
       shared_ptr<string> time_ {};
-      // The role identifier. Valid values:
-      // - user: the user.
-      // - copilot: the bot.
+      // The sender of the message. Valid values: user (the user) and copilot (the chatbot).
       shared_ptr<string> user_ {};
     };
 
@@ -128,11 +126,9 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The list of chat records. The length equals the requested number. If the actual chat records are fewer than the requested number, the actual number is returned. Format: [{"user":"","content":"".question,"time":""},{...}]
+    // The list of chat records. The length of the list is equal to the requested number. If the actual number of chat records is less than the requested number, the list contains only the actual chat records. Format: [{"user":"","content":"","question":"","time":""},{...}].
     shared_ptr<vector<GetCopilotHistoryResponseBody::Data>> data_ {};
-    // The error message.
-    // - If `code == Success`, this field is empty.
-    // - Otherwise, this field contains the request error message.
+    // The error message. If code is Success, this field is empty. Otherwise, this field contains the error message of the request.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

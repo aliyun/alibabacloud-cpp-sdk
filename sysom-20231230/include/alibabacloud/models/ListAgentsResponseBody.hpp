@@ -149,13 +149,13 @@ namespace Models
         shared_ptr<string> createdAt_ {};
         // The installation script of the component.
         shared_ptr<string> installScript_ {};
-        // The uninstall script of the component.
+        // The uninstallation script of the component.
         shared_ptr<string> uninstallScript_ {};
-        // The time when the component version was last updated.
+        // The time when the component version was updated.
         shared_ptr<string> updatedAt_ {};
-        // The upgrade script of the component.
+        // The update script of the component.
         shared_ptr<string> upgradeScript_ {};
-        // The version number of the component.
+        // The component version number.
         shared_ptr<string> version_ {};
       };
 
@@ -231,11 +231,11 @@ namespace Models
       shared_ptr<string> name_ {};
       // The supported architectures. Multiple architectures are separated by commas.
       shared_ptr<string> supportArch_ {};
-      // The type of the component. Valid values:
-      // - Control: control-type component.
+      // The component type. Valid values:
+      // - Control: control component.
       // - AI: AI component.
       shared_ptr<string> type_ {};
-      // The time when the component was last updated.
+      // The time when the component was updated.
       shared_ptr<string> updatedAt_ {};
       // The list of component versions.
       shared_ptr<vector<Data::Versions>> versions_ {};
@@ -284,14 +284,14 @@ namespace Models
     // The request ID, which can be used for end-to-end diagnostics.
     shared_ptr<string> requestId_ {};
     // The status code.
-    // - `code == Success` indicates that the authorization is successful.
-    // - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+    // - If `code == Success`, the authorization is successful.
+    // - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<vector<ListAgentsResponseBody::Data>> data_ {};
     // The error message.
     // - If `code == Success`, this field is empty.
-    // - Otherwise, this field contains the request error information.
+    // - Otherwise, this field contains the error message of the request.
     shared_ptr<string> message_ {};
     // The total number of records.
     shared_ptr<int64_t> total_ {};

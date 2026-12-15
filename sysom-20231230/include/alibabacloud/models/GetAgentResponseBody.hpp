@@ -145,15 +145,15 @@ namespace Models
       protected:
         // The time when the agent version was created.
         shared_ptr<string> createdAt_ {};
-        // The installation script for this agent version.
+        // The installation script for the agent version.
         shared_ptr<string> installScript_ {};
-        // The uninstallation script for this agent version.
+        // The uninstallation script for the agent version.
         shared_ptr<string> uninstallScript_ {};
-        // The time when the agent version was last updated.
+        // The time when the agent version was updated.
         shared_ptr<string> updatedAt_ {};
-        // The upgrade script for this agent version.
+        // The update script for the agent version.
         shared_ptr<string> upgradeScript_ {};
-        // The version number of the agent.
+        // The agent version number.
         shared_ptr<string> version_ {};
       };
 
@@ -221,19 +221,19 @@ namespace Models
     protected:
       // The time when the component was created.
       shared_ptr<string> createdAt_ {};
-      // The description of the component.
+      // The component description.
       shared_ptr<string> description_ {};
       // The component ID.
       shared_ptr<string> id_ {};
-      // The name of the component.
+      // The component name.
       shared_ptr<string> name_ {};
-      // The supported architecture.
+      // The supported architectures.
       shared_ptr<string> supportArch_ {};
       // The agent type.
       shared_ptr<string> type_ {};
-      // The time when the component was last updated.
+      // The update time.
       shared_ptr<string> updatedAt_ {};
-      // The version information of the component.
+      // The component version information.
       shared_ptr<vector<Data::Versions>> versions_ {};
     };
 
@@ -270,17 +270,17 @@ namespace Models
 
 
   protected:
-    // The request ID, which can be used for end-to-end diagnostics.
+    // The request ID. You can use this ID for end-to-end diagnostics.
     shared_ptr<string> requestId_ {};
     // The status code.
-    // - `code == Success` indicates that the authorization is successful.
-    // - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+    // - If `code == Success`, the authorization is successful.
+    // - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<GetAgentResponseBody::Data> data_ {};
     // The error message.
     // - If `code == Success`, this field is empty.
-    // - Otherwise, this field contains the error information of the request.
+    // - Otherwise, this field contains the request error message.
     shared_ptr<string> message_ {};
   };
 

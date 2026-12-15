@@ -100,13 +100,13 @@ namespace Models
 
 
     protected:
-      // The list of clusters that receive alerts.
+      // The collection of clusters that receive alerts.
       shared_ptr<vector<string>> clusters_ {};
       // The alert contacts.
       shared_ptr<vector<int32_t>> destinations_ {};
-      // The list of exception items that receive alerts.
+      // The collection of anomaly metrics that trigger alerts.
       shared_ptr<vector<string>> items_ {};
-      // The list of alert levels.
+      // The collection of alert levels.
       shared_ptr<vector<string>> levels_ {};
     };
 
@@ -149,7 +149,7 @@ namespace Models
     shared_ptr<bool> enabled_ {};
     // The Kubernetes labels.
     shared_ptr<bool> k8sLabel_ {};
-    // The alert policy name.
+    // The Policy Name of the alerting policy.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};

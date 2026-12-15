@@ -77,15 +77,15 @@ namespace Models
 
 
   protected:
-    // The code. Valid values: Success and Sysom.ACKClusterNotFound.
+    // The response code. Valid values: Success, Sysom.ACKClusterNotFound.
     shared_ptr<string> code_ {};
-    // The list of clusters.
+    // The list of returned clusters.
     Darabonba::Json data_ {};
-    // The error message. If the code is not success, the message is the error information.
+    // The error message returned when the code is not Success.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // The total number of returned entries.
+    // The total number of returned items.
     shared_ptr<int32_t> total_ {};
   };
 

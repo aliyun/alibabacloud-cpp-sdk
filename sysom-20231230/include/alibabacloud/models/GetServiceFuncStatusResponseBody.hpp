@@ -140,13 +140,13 @@ namespace Models
       protected:
         // The configuration process.
         shared_ptr<string> addCmd_ {};
-        // The ONCPU tracing switch.
+        // The on-CPU tracing switch.
         shared_ptr<string> cpu_ {};
         // The storage path.
         shared_ptr<string> javaStorePath_ {};
         // The lock tracing switch.
         shared_ptr<string> locks_ {};
-        // The tracing interval.
+        // The tracing cycle.
         shared_ptr<int32_t> loop_ {};
         // The memory tracing switch.
         shared_ptr<string> mem_ {};
@@ -203,13 +203,13 @@ namespace Models
 
   protected:
     // The status code.
-    // - If `code == Success`, the authorization succeeds.
-    // - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
+    // - If `code == Success`, the authorization succeeded.
+    // - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault information.
     shared_ptr<string> code_ {};
-    // The returned results.
+    // The returned result.
     shared_ptr<GetServiceFuncStatusResponseBody::Data> data_ {};
     // The error message.
-    // - If code is Success, this field is empty.
+    // - If `code == Success`, this field is empty.
     // - Otherwise, this field contains the request error message.
     shared_ptr<string> message_ {};
     // Id of the request

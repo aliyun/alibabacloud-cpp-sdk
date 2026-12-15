@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The input parameter for the CPU high agent service. Refer to the standard LLM API input parameter dict. Convert it to a string and pass it in llmParamString.
+    // Specifies the input parameters for the high CPU agent service. Convert the standard LLM API input parameter dictionary to a string and pass it in the llmParamString parameter.
     shared_ptr<string> llmParamString_ {};
   };
 
