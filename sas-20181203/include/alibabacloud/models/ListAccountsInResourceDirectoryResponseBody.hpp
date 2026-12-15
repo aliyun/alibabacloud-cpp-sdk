@@ -48,6 +48,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(IsSiemControlAccount, isSiemControlAccount_);
         DARABONBA_PTR_TO_JSON(IsSiemDaAccount, isSiemDaAccount_);
         DARABONBA_PTR_TO_JSON(PostBasicService, postBasicService_);
+        DARABONBA_PTR_TO_JSON(PostPaidInstanceId, postPaidInstanceId_);
         DARABONBA_PTR_TO_JSON(PostPayModuleSwitch, postPayModuleSwitch_);
         DARABONBA_PTR_TO_JSON(SaleInstance, saleInstance_);
         DARABONBA_PTR_TO_JSON(SasVersion, sasVersion_);
@@ -66,6 +67,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(IsSiemControlAccount, isSiemControlAccount_);
         DARABONBA_PTR_FROM_JSON(IsSiemDaAccount, isSiemDaAccount_);
         DARABONBA_PTR_FROM_JSON(PostBasicService, postBasicService_);
+        DARABONBA_PTR_FROM_JSON(PostPaidInstanceId, postPaidInstanceId_);
         DARABONBA_PTR_FROM_JSON(PostPayModuleSwitch, postPayModuleSwitch_);
         DARABONBA_PTR_FROM_JSON(SaleInstance, saleInstance_);
         DARABONBA_PTR_FROM_JSON(SasVersion, sasVersion_);
@@ -84,7 +86,8 @@ namespace Models
       virtual bool empty() const override { return this->accountId_ == nullptr
         && this->buySas_ == nullptr && this->buySasNew_ == nullptr && this->chargeType_ == nullptr && this->displayName_ == nullptr && this->folderId_ == nullptr
         && this->instanceBuyType_ == nullptr && this->isMaAccount_ == nullptr && this->isMarked_ == nullptr && this->isSasDaAccount_ == nullptr && this->isSiemControlAccount_ == nullptr
-        && this->isSiemDaAccount_ == nullptr && this->postBasicService_ == nullptr && this->postPayModuleSwitch_ == nullptr && this->saleInstance_ == nullptr && this->sasVersion_ == nullptr; };
+        && this->isSiemDaAccount_ == nullptr && this->postBasicService_ == nullptr && this->postPaidInstanceId_ == nullptr && this->postPayModuleSwitch_ == nullptr && this->saleInstance_ == nullptr
+        && this->sasVersion_ == nullptr; };
       // accountId Field Functions 
       bool hasAccountId() const { return this->accountId_ != nullptr;};
       void deleteAccountId() { this->accountId_ = nullptr;};
@@ -176,6 +179,13 @@ namespace Models
       inline Accounts& setPostBasicService(int32_t postBasicService) { DARABONBA_PTR_SET_VALUE(postBasicService_, postBasicService) };
 
 
+      // postPaidInstanceId Field Functions 
+      bool hasPostPaidInstanceId() const { return this->postPaidInstanceId_ != nullptr;};
+      void deletePostPaidInstanceId() { this->postPaidInstanceId_ = nullptr;};
+      inline string getPostPaidInstanceId() const { DARABONBA_PTR_GET_DEFAULT(postPaidInstanceId_, "") };
+      inline Accounts& setPostPaidInstanceId(string postPaidInstanceId) { DARABONBA_PTR_SET_VALUE(postPaidInstanceId_, postPaidInstanceId) };
+
+
       // postPayModuleSwitch Field Functions 
       bool hasPostPayModuleSwitch() const { return this->postPayModuleSwitch_ != nullptr;};
       void deletePostPayModuleSwitch() { this->postPayModuleSwitch_ = nullptr;};
@@ -203,62 +213,64 @@ namespace Models
       // **[Deprecated]** This parameter is deprecated and can be ignored.
       shared_ptr<int32_t> buySas_ {};
       // Indicates whether a Security Center subscription instance is purchased. Valid values:
-      // - **true**: Yes.
-      // - **false**: No.
+      // - **true**: Yes
+      // - **false**: No
       shared_ptr<bool> buySasNew_ {};
-      // The billing method. Valid values:
-      // * **0**: Subscription
-      // * **1**: Pay-as-you-go
+      // The subscription billing method. Valid values:
+      // * **0**: upfront
+      // * **1**: pay-as-you-go
       shared_ptr<int32_t> chargeType_ {};
       // The name of the account.
       shared_ptr<string> displayName_ {};
       // The ID of the folder in the resource directory to which the account belongs.
       shared_ptr<string> folderId_ {};
       // The purchase type of the instance. Valid values:
-      // - **0**: Self-purchased
-      // - **1**: Allocated by multi-account
+      // - **0**: self-purchased
+      // - **1**: multi-account allocation
       shared_ptr<int32_t> instanceBuyType_ {};
       // Indicates whether the account is the management account of the resource directory. Valid values:
       // 
-      // - **yes**: Yes.
+      // - **yes**: Yes
       // 
-      // - **no**: No.
+      // - **no**: No
       shared_ptr<string> isMaAccount_ {};
       // Indicates whether the account is marked as followed.
       shared_ptr<string> isMarked_ {};
-      // Indicates whether the account is a delegated administrator account for Security Center. Valid values:
+      // Indicates whether the account is a delegated administrator account of Security Center. Valid values:
       // 
-      // - **yes**: Yes.
+      // - **yes**: Yes
       // 
-      // - **no**: No.
+      // - **no**: No
       shared_ptr<string> isSasDaAccount_ {};
-      // Indicates whether the account is a management account for Cloud Threat Detection and Response (CTDR). Valid values:
+      // Indicates whether the account is a management account of Cloud Threat Detection and Response (CTDR). Valid values:
       // 
-      // - **yes**: Yes.
+      // - **yes**: Yes
       // 
-      // - **no**: No.
+      // - **no**: No
       shared_ptr<string> isSiemControlAccount_ {};
-      // Indicates whether the account is a delegated administrator account for Cloud Threat Detection and Response (CTDR). Valid values:
+      // Indicates whether the account is a delegated administrator account of Cloud Threat Detection and Response (CTDR). Valid values:
       // 
-      // - **yes**: Yes.
+      // - **yes**: Yes
       // 
-      // - **no**: No.
+      // - **no**: No
       shared_ptr<string> isSiemDaAccount_ {};
-      // The status of the pay-as-you-go module switch. Valid values:
-      // - **0**: Disabled
-      // - **1**: Enabled
+      // The switch status of the pay-as-you-go module. Valid values:
+      // - **0**: disabled
+      // - **1**: enabled
       shared_ptr<int32_t> postBasicService_ {};
-      // The status of the pay-as-you-go module switch, in JSON string format. Valid values:
+      // The ID of the pay-as-you-go instance.
+      shared_ptr<string> postPaidInstanceId_ {};
+      // The switch status of the pay-as-you-go modules. The value is a JSON string. Valid values:
       // - Key:
-      //   - **VUL**: Vulnerability fixing module
+      //   - **VUL**: vulnerability fixing module
       //   - **CSPM**: Cloud Security Posture Management (CSPM) module
-      //   - **AGENTLESS**: Agentless detection module
+      //   - **AGENTLESS**: agentless detection module
       //   - **SERVERLESS**: Serverless asset module
       //   - **CTDR**: Cloud Threat Detection and Response (CTDR) module
-      //   - **RASP**: Runtime Application Self-Protection (RASP) module
-      //   - **SDK**: Malicious file detection SDK module
-      //   - **POST_HOST**: Host and container security module
-      // - Value: **0** indicates disabled. **1** indicates enabled.
+      //   - **RASP**: application protection module
+      //   - **SDK**: malicious file detection SDK module
+      //   - **POST_HOST**: host and container security module
+      // - Value: A value of 0 indicates that the module is disabled, and a value of 1 indicates that the module is enabled.
       shared_ptr<string> postPayModuleSwitch_ {};
       // The Security Center instance ID.
       shared_ptr<string> saleInstance_ {};
@@ -293,7 +305,7 @@ namespace Models
   protected:
     // The list of member accounts in the resource directory.
     shared_ptr<vector<ListAccountsInResourceDirectoryResponseBody::Accounts>> accounts_ {};
-    // The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
+    // The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
     shared_ptr<string> requestId_ {};
   };
 

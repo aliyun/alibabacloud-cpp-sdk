@@ -51,10 +51,10 @@ namespace Models
 
 
   protected:
-    // The list of plugin types.
+    // The list of plug-in types.
     shared_ptr<vector<string>> types_ {};
     // The UUID of the server.
-    // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+    // > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> uuid_ {};

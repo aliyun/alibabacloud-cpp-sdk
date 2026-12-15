@@ -17,12 +17,16 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(LogicalExp, logicalExp_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(SortField, sortField_);
+      DARABONBA_PTR_TO_JSON(SortOrder, sortOrder_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeImageRepoDetailListRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Criteria, criteria_);
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(LogicalExp, logicalExp_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(SortField, sortField_);
+      DARABONBA_PTR_FROM_JSON(SortOrder, sortOrder_);
     };
     DescribeImageRepoDetailListRequest() = default ;
     DescribeImageRepoDetailListRequest(const DescribeImageRepoDetailListRequest &) = default ;
@@ -36,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->criteria_ == nullptr
-        && this->currentPage_ == nullptr && this->logicalExp_ == nullptr && this->pageSize_ == nullptr; };
+        && this->currentPage_ == nullptr && this->logicalExp_ == nullptr && this->pageSize_ == nullptr && this->sortField_ == nullptr && this->sortOrder_ == nullptr; };
     // criteria Field Functions 
     bool hasCriteria() const { return this->criteria_ != nullptr;};
     void deleteCriteria() { this->criteria_ = nullptr;};
@@ -65,24 +69,42 @@ namespace Models
     inline DescribeImageRepoDetailListRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // sortField Field Functions 
+    bool hasSortField() const { return this->sortField_ != nullptr;};
+    void deleteSortField() { this->sortField_ = nullptr;};
+    inline string getSortField() const { DARABONBA_PTR_GET_DEFAULT(sortField_, "") };
+    inline DescribeImageRepoDetailListRequest& setSortField(string sortField) { DARABONBA_PTR_SET_VALUE(sortField_, sortField) };
+
+
+    // sortOrder Field Functions 
+    bool hasSortOrder() const { return this->sortOrder_ != nullptr;};
+    void deleteSortOrder() { this->sortOrder_ = nullptr;};
+    inline string getSortOrder() const { DARABONBA_PTR_GET_DEFAULT(sortOrder_, "") };
+    inline DescribeImageRepoDetailListRequest& setSortOrder(string sortOrder) { DARABONBA_PTR_SET_VALUE(sortOrder_, sortOrder) };
+
+
   protected:
-    // The search conditions for assets. This parameter is in JSON format and contains the following fields:
-    // - **name**: the search item.
-    // - **value**: the value of the search item.
-    // - **logicalExp**: the logical relationship among multiple search item values. Valid values:
-    //     - **OR**: The search item values are evaluated by using a logical OR.
-    //     - **AND**: The search item values are evaluated by using a logical AND.
-    // > Call the [DescribeImageRepoCriteria](~~DescribeImageRepoCriteria~~) operation to query the supported search conditions.
+    // Specifies the conditions for searching assets. This parameter is in JSON format and includes the following fields:
+    // - **name**: The search field.
+    // - **value**: The value of the search field.
+    // - **logicalExp**: The logical relationship among multiple search field values. Valid values:
+    //     - **OR**: Indicates an OR relationship among multiple search field values.
+    //     - **AND**: Indicates an AND relationship among multiple search field values.
+    // > You can call the [DescribeImageRepoCriteria](~~DescribeImageRepoCriteria~~) operation to query the supported search conditions.
     shared_ptr<string> criteria_ {};
-    // The page number of the first page to return. Default value: **1**.
+    // The page number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The logical relationship among multiple search conditions. Valid values:
-    // - **OR**: The conditions are evaluated by using a logical OR.
-    // - **AND**: The conditions are evaluated by using a logical AND.
+    // Specifies the logical relationship among multiple search conditions. Valid values:
+    // - **OR**: Indicates an OR relationship among multiple search conditions.
+    // - **AND**: Indicates an AND relationship among multiple search conditions.
     shared_ptr<string> logicalExp_ {};
-    // The maximum number of entries per page when using paging. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
-    // > Do not leave PageSize empty.
+    // The maximum number of entries to return on each page in paging. The default number of entries per page is 20. If this parameter is left empty, 20 entries are returned by default.
+    // > Specify a value for this parameter.
     shared_ptr<int32_t> pageSize_ {};
+    // The sort field. Valid values: HAS_RISK_IMAGE_COUNT, VUL_COUNT, and HC_COUNT. If this parameter is not specified, the repositories are sorted in descending order of repository name.
+    shared_ptr<string> sortField_ {};
+    // The sort order. Valid values: ASC and DESC. Default value: DESC when SortField is specified.
+    shared_ptr<string> sortOrder_ {};
   };
 
   } // namespace Models

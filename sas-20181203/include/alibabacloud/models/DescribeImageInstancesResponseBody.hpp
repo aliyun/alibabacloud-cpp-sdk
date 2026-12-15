@@ -116,6 +116,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ImageUpdate, imageUpdate_);
         DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
         DARABONBA_PTR_TO_JSON(LastScanTime, lastScanTime_);
+        DARABONBA_PTR_TO_JSON(LastSuccessfulScanTime, lastSuccessfulScanTime_);
         DARABONBA_PTR_TO_JSON(RegionId, regionId_);
         DARABONBA_PTR_TO_JSON(RegistryType, registryType_);
         DARABONBA_PTR_TO_JSON(RepoId, repoId_);
@@ -147,6 +148,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(ImageUpdate, imageUpdate_);
         DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
         DARABONBA_PTR_FROM_JSON(LastScanTime, lastScanTime_);
+        DARABONBA_PTR_FROM_JSON(LastSuccessfulScanTime, lastSuccessfulScanTime_);
         DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
         DARABONBA_PTR_FROM_JSON(RegistryType, registryType_);
         DARABONBA_PTR_FROM_JSON(RepoId, repoId_);
@@ -178,10 +180,10 @@ namespace Models
       virtual bool empty() const override { return this->alarmCount_ == nullptr
         && this->alarmStatus_ == nullptr && this->deployed_ == nullptr && this->digest_ == nullptr && this->endpoints_ == nullptr && this->hcCount_ == nullptr
         && this->hcStatus_ == nullptr && this->imageCreate_ == nullptr && this->imageId_ == nullptr && this->imageSize_ == nullptr && this->imageUpdate_ == nullptr
-        && this->instanceId_ == nullptr && this->lastScanTime_ == nullptr && this->regionId_ == nullptr && this->registryType_ == nullptr && this->repoId_ == nullptr
-        && this->repoName_ == nullptr && this->repoNamespace_ == nullptr && this->repoType_ == nullptr && this->riskStatus_ == nullptr && this->scaProgress_ == nullptr
-        && this->scaResult_ == nullptr && this->scaStatus_ == nullptr && this->sourceBizTag_ == nullptr && this->status_ == nullptr && this->tag_ == nullptr
-        && this->uuid_ == nullptr && this->vulCount_ == nullptr && this->vulStatus_ == nullptr; };
+        && this->instanceId_ == nullptr && this->lastScanTime_ == nullptr && this->lastSuccessfulScanTime_ == nullptr && this->regionId_ == nullptr && this->registryType_ == nullptr
+        && this->repoId_ == nullptr && this->repoName_ == nullptr && this->repoNamespace_ == nullptr && this->repoType_ == nullptr && this->riskStatus_ == nullptr
+        && this->scaProgress_ == nullptr && this->scaResult_ == nullptr && this->scaStatus_ == nullptr && this->sourceBizTag_ == nullptr && this->status_ == nullptr
+        && this->tag_ == nullptr && this->uuid_ == nullptr && this->vulCount_ == nullptr && this->vulStatus_ == nullptr; };
       // alarmCount Field Functions 
       bool hasAlarmCount() const { return this->alarmCount_ != nullptr;};
       void deleteAlarmCount() { this->alarmCount_ = nullptr;};
@@ -271,6 +273,13 @@ namespace Models
       void deleteLastScanTime() { this->lastScanTime_ = nullptr;};
       inline int64_t getLastScanTime() const { DARABONBA_PTR_GET_DEFAULT(lastScanTime_, 0L) };
       inline ImageInstanceList& setLastScanTime(int64_t lastScanTime) { DARABONBA_PTR_SET_VALUE(lastScanTime_, lastScanTime) };
+
+
+      // lastSuccessfulScanTime Field Functions 
+      bool hasLastSuccessfulScanTime() const { return this->lastSuccessfulScanTime_ != nullptr;};
+      void deleteLastSuccessfulScanTime() { this->lastSuccessfulScanTime_ = nullptr;};
+      inline int64_t getLastSuccessfulScanTime() const { DARABONBA_PTR_GET_DEFAULT(lastSuccessfulScanTime_, 0L) };
+      inline ImageInstanceList& setLastSuccessfulScanTime(int64_t lastSuccessfulScanTime) { DARABONBA_PTR_SET_VALUE(lastSuccessfulScanTime_, lastSuccessfulScanTime) };
 
 
       // regionId Field Functions 
@@ -393,16 +402,16 @@ namespace Models
       // - **NO**: No security alerts exist.
       shared_ptr<string> alarmStatus_ {};
       // Specifies whether the image is deployed. Valid values:
-      // - **0**: The image is not deployed.
-      // - **1**: The image is deployed.
+      // - **0**: Not deployed.
+      // - **1**: Deployed.
       shared_ptr<int32_t> deployed_ {};
-      // The digest of the image.
+      // The digest value of the image.
       shared_ptr<string> digest_ {};
       // The endpoint of the image resource.
       shared_ptr<string> endpoints_ {};
       // The number of baseline risks.
       shared_ptr<int32_t> hcCount_ {};
-      // Specifies whether baseline risks exist. Valid values:
+      // The baseline risk status. Valid values:
       // 
       // - **NO**: No baseline risks exist.
       // - **YES**: Baseline risks exist.
@@ -419,12 +428,14 @@ namespace Models
       shared_ptr<string> instanceId_ {};
       // The timestamp of the latest scan. Unit: milliseconds.
       shared_ptr<int64_t> lastScanTime_ {};
+      // The timestamp of the last successful scan. The value is a UNIX timestamp in milliseconds. If no successful scan records exist, this parameter is empty.
+      shared_ptr<int64_t> lastSuccessfulScanTime_ {};
       // The region ID of the image.
       shared_ptr<string> regionId_ {};
       // The type of the image registry. Valid values:
-      // - **acr**: acr.
-      // - **harbor**: harbor.
-      // - **quay**: quay.
+      // - **acr**: ACR.
+      // - **harbor**: Harbor.
+      // - **quay**: Quay.
       // - **CI/CD**: CI/CD repository.
       shared_ptr<string> registryType_ {};
       // The ID of the image repository.
@@ -453,21 +464,21 @@ namespace Models
       shared_ptr<string> scaResult_ {};
       // The scan status of the image. Valid values:
       // - **INIT**: The image scan is pending.
-      // - **START**: The image scan has started.
-      // - **MESSAGE_SEND**: The image scan message has been sent.
-      // - **START_RUN**: The image analysis task has started.
-      // - **DOWNLOAD**: The image has been downloaded for scanning.
-      // - **PRE_ANALYZER**: The image pre-analysis has started.
-      // - **WEB_SHELL_ANALYZER**: The image WebShell analysis is complete.
-      // - **CVE_ANALYZER**: The image CVE analysis is complete.
-      // - **BIN_ANALYZER**: The image binary analysis is complete.
-      // - **OTHER_ANALYZER**: The image extended analysis is complete.
-      // - **SUCCESS**: The image scan is complete.
-      // - **PRE_ANALYZER_SUCCESS**: The image pre-analysis is complete.
+      // - **START**: The image scan is started.
+      // - **MESSAGE_SEND**: The image scan message is sent.
+      // - **START_RUN**: The image analysis task is started.
+      // - **DOWNLOAD**: The image is downloaded for scanning.
+      // - **PRE_ANALYZER**: The image pre-analysis is started.
+      // - **WEB_SHELL_ANALYZER**: The image webshell analysis is completed.
+      // - **CVE_ANALYZER**: The image CVE analysis is completed.
+      // - **BIN_ANALYZER**: The image binary analysis is completed.
+      // - **OTHER_ANALYZER**: The image extended analysis is completed.
+      // - **SUCCESS**: The image scan is completed.
+      // - **PRE_ANALYZER_SUCCESS**: The image pre-analysis is completed.
       // - **FAIL**: The image scan failed.
       // - **TIMEOUT**: The image scan timed out.
       shared_ptr<string> scaStatus_ {};
-      // The tag for the business purpose of the image.
+      // The business purpose tag of the image.
       shared_ptr<string> sourceBizTag_ {};
       // The status of the image. Valid values:
       // - **NORMAL**: Normal.
@@ -516,7 +527,7 @@ namespace Models
     shared_ptr<vector<DescribeImageInstancesResponseBody::ImageInstanceList>> imageInstanceList_ {};
     // The pagination information of the query results.
     shared_ptr<DescribeImageInstancesResponseBody::PageInfo> pageInfo_ {};
-    // The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
+    // The ID of the request, which is generated by Alibaba Cloud to uniquely identify the request. You can use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

@@ -5501,7 +5501,7 @@ namespace Sas20181203
       Models::DescribeImageBuildRiskListResponse describeImageBuildRiskList(const Models::DescribeImageBuildRiskListRequest &request);
 
       /**
-       * @summary Retrieves the image search criteria.
+       * @summary Retrieves image search criteria.
        *
        * @param request DescribeImageCriteriaRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5510,7 +5510,7 @@ namespace Sas20181203
       Models::DescribeImageCriteriaResponse describeImageCriteriaWithOptions(const Models::DescribeImageCriteriaRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the image search criteria.
+       * @summary Retrieves image search criteria.
        *
        * @param request DescribeImageCriteriaRequest
        * @return DescribeImageCriteriaResponse
@@ -5620,7 +5620,7 @@ namespace Sas20181203
       Models::DescribeImageInfoListResponse describeImageInfoList(const Models::DescribeImageInfoListRequest &request);
 
       /**
-       * @summary Retrieves a list of images.
+       * @summary Queries the list of images.
        *
        * @param request DescribeImageInstancesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5629,7 +5629,7 @@ namespace Sas20181203
       Models::DescribeImageInstancesResponse describeImageInstancesWithOptions(const Models::DescribeImageInstancesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of images.
+       * @summary Queries the list of images.
        *
        * @param request DescribeImageInstancesRequest
        * @return DescribeImageInstancesResponse
@@ -9799,7 +9799,7 @@ namespace Sas20181203
       Models::GetCommonSwitchConfigResponse getCommonSwitchConfig(const Models::GetCommonSwitchConfigRequest &request);
 
       /**
-       * @summary Retrieves the grayscale status of console feature modules.
+       * @summary Retrieves the canary release status of console feature modules.
        *
        * @param request GetConsoleFuncGrayStatusRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -9808,7 +9808,7 @@ namespace Sas20181203
       Models::GetConsoleFuncGrayStatusResponse getConsoleFuncGrayStatusWithOptions(const Models::GetConsoleFuncGrayStatusRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the grayscale status of console feature modules.
+       * @summary Retrieves the canary release status of console feature modules.
        *
        * @param request GetConsoleFuncGrayStatusRequest
        * @return GetConsoleFuncGrayStatusResponse
@@ -13132,7 +13132,7 @@ namespace Sas20181203
       Models::ListOssScanConfigResponse listOssScanConfig(const Models::ListOssScanConfigRequest &request);
 
       /**
-       * @summary Query plugin information of an asset.
+       * @summary Queries the plug-in information of an asset.
        *
        * @param tmpReq ListPluginForUuidRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -13141,7 +13141,7 @@ namespace Sas20181203
       Models::ListPluginForUuidResponse listPluginForUuidWithOptions(const Models::ListPluginForUuidRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Query plugin information of an asset.
+       * @summary Queries the plug-in information of an asset.
        *
        * @param request ListPluginForUuidRequest
        * @return ListPluginForUuidResponse

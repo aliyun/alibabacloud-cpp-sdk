@@ -40,6 +40,7 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const AegisUuidTargetPluginConfigList& obj) { 
         DARABONBA_PTR_TO_JSON(AegisSuspiciousConfigList, aegisSuspiciousConfigList_);
+        DARABONBA_PTR_TO_JSON(IsEbpf, isEbpf_);
         DARABONBA_PTR_TO_JSON(PluginInstallCode, pluginInstallCode_);
         DARABONBA_PTR_TO_JSON(PluginName, pluginName_);
         DARABONBA_PTR_TO_JSON(PluginOnlineInstalled, pluginOnlineInstalled_);
@@ -48,6 +49,7 @@ namespace Models
       };
       friend void from_json(const Darabonba::Json& j, AegisUuidTargetPluginConfigList& obj) { 
         DARABONBA_PTR_FROM_JSON(AegisSuspiciousConfigList, aegisSuspiciousConfigList_);
+        DARABONBA_PTR_FROM_JSON(IsEbpf, isEbpf_);
         DARABONBA_PTR_FROM_JSON(PluginInstallCode, pluginInstallCode_);
         DARABONBA_PTR_FROM_JSON(PluginName, pluginName_);
         DARABONBA_PTR_FROM_JSON(PluginOnlineInstalled, pluginOnlineInstalled_);
@@ -121,31 +123,32 @@ namespace Models
 
 
       protected:
-        // Indicates whether the plugin is enabled. Valid values:
-        // - **true**: enabled
-        // - **false**: disabled
+        // Indicates whether the plug-in is enabled. Valid values:
+        // - **true**: Enabled.
+        // - **false**: Disabled.
         shared_ptr<bool> config_ {};
-        // The authorization binding information of the plugin. Valid values:
+        // The authorization and binding information of the plug-in. Valid values:
         // 
-        // - **authorized**: authorized
-        // - **unauthorized**: unauthorized
-        // - **unbind**: unbound
-        // - **nonsupport**: not supported
+        // - **authorized**: Authorized.
+        // - **unauthorized**: Unauthorized.
+        // - **unbind**: Unbound.
+        // - **nonsupport**: Not supported.
         shared_ptr<string> msg_ {};
-        // Indicates whether this is a global configuration. Valid values:
-        // - **true**: yes
-        // - **false**: no
+        // Indicates whether the configuration is global. Valid values:
+        // - **true**: Yes.
+        // - **false**: No.
         shared_ptr<bool> overallConfig_ {};
         // The name of the plugin type. Valid values:
         // 
-        // - **alihips**: performs virus and trojan protection
-        // - **alisecguard**: performs attack protection
-        // - **alinet**: protects against network-side attacks on the server
+        // - **alihips**: Executes the virus and trojan protection feature.
+        // - **alisecguard**: Executes the attack prevention feature.
+        // - **alinet**: Protects servers against network-side attacks.
         shared_ptr<string> type_ {};
       };
 
       virtual bool empty() const override { return this->aegisSuspiciousConfigList_ == nullptr
-        && this->pluginInstallCode_ == nullptr && this->pluginName_ == nullptr && this->pluginOnlineInstalled_ == nullptr && this->pluginOnlineStatus_ == nullptr && this->pluginVersion_ == nullptr; };
+        && this->isEbpf_ == nullptr && this->pluginInstallCode_ == nullptr && this->pluginName_ == nullptr && this->pluginOnlineInstalled_ == nullptr && this->pluginOnlineStatus_ == nullptr
+        && this->pluginVersion_ == nullptr; };
       // aegisSuspiciousConfigList Field Functions 
       bool hasAegisSuspiciousConfigList() const { return this->aegisSuspiciousConfigList_ != nullptr;};
       void deleteAegisSuspiciousConfigList() { this->aegisSuspiciousConfigList_ = nullptr;};
@@ -153,6 +156,13 @@ namespace Models
       inline vector<AegisUuidTargetPluginConfigList::AegisSuspiciousConfigList> getAegisSuspiciousConfigList() { DARABONBA_PTR_GET(aegisSuspiciousConfigList_, vector<AegisUuidTargetPluginConfigList::AegisSuspiciousConfigList>) };
       inline AegisUuidTargetPluginConfigList& setAegisSuspiciousConfigList(const vector<AegisUuidTargetPluginConfigList::AegisSuspiciousConfigList> & aegisSuspiciousConfigList) { DARABONBA_PTR_SET_VALUE(aegisSuspiciousConfigList_, aegisSuspiciousConfigList) };
       inline AegisUuidTargetPluginConfigList& setAegisSuspiciousConfigList(vector<AegisUuidTargetPluginConfigList::AegisSuspiciousConfigList> && aegisSuspiciousConfigList) { DARABONBA_PTR_SET_RVALUE(aegisSuspiciousConfigList_, aegisSuspiciousConfigList) };
+
+
+      // isEbpf Field Functions 
+      bool hasIsEbpf() const { return this->isEbpf_ != nullptr;};
+      void deleteIsEbpf() { this->isEbpf_ = nullptr;};
+      inline int32_t getIsEbpf() const { DARABONBA_PTR_GET_DEFAULT(isEbpf_, 0) };
+      inline AegisUuidTargetPluginConfigList& setIsEbpf(int32_t isEbpf) { DARABONBA_PTR_SET_VALUE(isEbpf_, isEbpf) };
 
 
       // pluginInstallCode Field Functions 
@@ -191,25 +201,31 @@ namespace Models
 
 
     protected:
-      // The list of plugin configuration information.
+      // The list of plug-in configuration information.
       shared_ptr<vector<AegisUuidTargetPluginConfigList::AegisSuspiciousConfigList>> aegisSuspiciousConfigList_ {};
-      // The installation code of the plugin instance.
+      // The runtime mode last reported by the plug-in. Valid values:
+      // - **1**: eBPF mode.
+      // - **0**: Kernel driver mode.
+      // 
+      // If this field is not returned, the runtime mode has not been reported.
+      shared_ptr<int32_t> isEbpf_ {};
+      // The installation code of the plug-in instance.
       shared_ptr<string> pluginInstallCode_ {};
       // The name of the plugin type. Valid values:
       // 
-      // - **alihips**: performs virus and trojan protection
-      // - **alisecguard**: performs attack protection
-      // - **alinet**: protects against network-side attacks on the server
+      // - **alihips**: Executes the virus and trojan protection feature.
+      // - **alisecguard**: Executes the attack prevention feature.
+      // - **alinet**: Protects servers against network-side attacks.
       shared_ptr<string> pluginName_ {};
-      // Indicates whether the plugin is installed. Valid values:
-      // - **true**: installed
-      // - **false**: not installed
+      // Indicates whether the plug-in is installed. Valid values:
+      // - **true**: Installed.
+      // - **false**: Not installed.
       shared_ptr<bool> pluginOnlineInstalled_ {};
-      // Indicates whether the plugin is online. Valid values:
-      // - **true**: online
-      // - **false**: offline
+      // Indicates whether the plug-in is online. Valid values:
+      // - **true**: Online.
+      // - **false**: Offline.
       shared_ptr<bool> pluginOnlineStatus_ {};
-      // The plugin version.
+      // The version of the plug-in.
       shared_ptr<string> pluginVersion_ {};
     };
 
@@ -246,13 +262,13 @@ namespace Models
 
 
   protected:
-    // The list of plugin information.
+    // The list of plug-in information.
     shared_ptr<vector<ListPluginForUuidResponseBody::AegisUuidTargetPluginConfigList>> aegisUuidTargetPluginConfigList_ {};
-    // The result code. A value of **200** indicates success. Other values indicate failure. You can use this field to determine the cause of the failure.
+    // The result code. A value of **200** indicates success, while other values indicate failure. You can use this field to determine the cause of the failure.
     shared_ptr<int32_t> code_ {};
-    // The detailed information of the error code.
+    // The error message.
     shared_ptr<string> message_ {};
-    // The ID of this request, which is a unique identifier generated by Alibaba Cloud for the request. It can be used for troubleshooting and problem locating.
+    // The ID of the request. This is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
     shared_ptr<string> requestId_ {};
   };
 

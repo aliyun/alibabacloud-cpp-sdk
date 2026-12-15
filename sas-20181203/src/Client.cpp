@@ -17397,7 +17397,7 @@ DescribeImageBuildRiskListResponse Client::describeImageBuildRiskList(const Desc
 }
 
 /**
- * @summary Retrieves the image search criteria.
+ * @summary Retrieves image search criteria.
  *
  * @param request DescribeImageCriteriaRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17406,6 +17406,10 @@ DescribeImageBuildRiskListResponse Client::describeImageBuildRiskList(const Desc
 DescribeImageCriteriaResponse Client::describeImageCriteriaWithOptions(const DescribeImageCriteriaRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasCriteriaScene()) {
+    query["CriteriaScene"] = request.getCriteriaScene();
+  }
+
   if (!!request.hasValue()) {
     query["Value"] = request.getValue();
   }
@@ -17428,7 +17432,7 @@ DescribeImageCriteriaResponse Client::describeImageCriteriaWithOptions(const Des
 }
 
 /**
- * @summary Retrieves the image search criteria.
+ * @summary Retrieves image search criteria.
  *
  * @param request DescribeImageCriteriaRequest
  * @return DescribeImageCriteriaResponse
@@ -17835,7 +17839,7 @@ DescribeImageInfoListResponse Client::describeImageInfoList(const DescribeImageI
 }
 
 /**
- * @summary Retrieves a list of images.
+ * @summary Queries the list of images.
  *
  * @param request DescribeImageInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17864,6 +17868,14 @@ DescribeImageInstancesResponse Client::describeImageInstancesWithOptions(const D
     query["Scanned"] = request.getScanned();
   }
 
+  if (!!request.hasSortField()) {
+    query["SortField"] = request.getSortField();
+  }
+
+  if (!!request.hasSortOrder()) {
+    query["SortOrder"] = request.getSortOrder();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -17882,7 +17894,7 @@ DescribeImageInstancesResponse Client::describeImageInstancesWithOptions(const D
 }
 
 /**
- * @summary Retrieves a list of images.
+ * @summary Queries the list of images.
  *
  * @param request DescribeImageInstancesRequest
  * @return DescribeImageInstancesResponse
@@ -18264,6 +18276,14 @@ DescribeImageRepoDetailListResponse Client::describeImageRepoDetailListWithOptio
 
   if (!!request.hasPageSize()) {
     query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasSortField()) {
+    query["SortField"] = request.getSortField();
+  }
+
+  if (!!request.hasSortOrder()) {
+    query["SortOrder"] = request.getSortOrder();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -30953,7 +30973,7 @@ GetCommonSwitchConfigResponse Client::getCommonSwitchConfig(const GetCommonSwitc
 }
 
 /**
- * @summary Retrieves the grayscale status of console feature modules.
+ * @summary Retrieves the canary release status of console feature modules.
  *
  * @param request GetConsoleFuncGrayStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -30968,6 +30988,10 @@ GetConsoleFuncGrayStatusResponse Client::getConsoleFuncGrayStatusWithOptions(con
 
   if (!!request.hasLang()) {
     query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -30988,7 +31012,7 @@ GetConsoleFuncGrayStatusResponse Client::getConsoleFuncGrayStatusWithOptions(con
 }
 
 /**
- * @summary Retrieves the grayscale status of console feature modules.
+ * @summary Retrieves the canary release status of console feature modules.
  *
  * @param request GetConsoleFuncGrayStatusRequest
  * @return GetConsoleFuncGrayStatusResponse
@@ -41052,7 +41076,7 @@ ListOssScanConfigResponse Client::listOssScanConfig(const ListOssScanConfigReque
 }
 
 /**
- * @summary Query plugin information of an asset.
+ * @summary Queries the plug-in information of an asset.
  *
  * @param tmpReq ListPluginForUuidRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -41093,7 +41117,7 @@ ListPluginForUuidResponse Client::listPluginForUuidWithOptions(const ListPluginF
 }
 
 /**
- * @summary Query plugin information of an asset.
+ * @summary Queries the plug-in information of an asset.
  *
  * @param request ListPluginForUuidRequest
  * @return ListPluginForUuidResponse
