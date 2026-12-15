@@ -16,6 +16,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const DescribeAppInstanceAttributeResponseBody& obj) { 
       DARABONBA_PTR_TO_JSON(AppName, appName_);
       DARABONBA_PTR_TO_JSON(AppType, appType_);
+      DARABONBA_PTR_TO_JSON(Archived, archived_);
       DARABONBA_PTR_TO_JSON(BranchName, branchName_);
       DARABONBA_PTR_TO_JSON(BranchingEnabled, branchingEnabled_);
       DARABONBA_PTR_TO_JSON(Components, components_);
@@ -47,6 +48,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, DescribeAppInstanceAttributeResponseBody& obj) { 
       DARABONBA_PTR_FROM_JSON(AppName, appName_);
       DARABONBA_PTR_FROM_JSON(AppType, appType_);
+      DARABONBA_PTR_FROM_JSON(Archived, archived_);
       DARABONBA_PTR_FROM_JSON(BranchName, branchName_);
       DARABONBA_PTR_FROM_JSON(BranchingEnabled, branchingEnabled_);
       DARABONBA_PTR_FROM_JSON(Components, components_);
@@ -208,12 +210,12 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->appName_ == nullptr
-        && this->appType_ == nullptr && this->branchName_ == nullptr && this->branchingEnabled_ == nullptr && this->components_ == nullptr && this->DBInstanceName_ == nullptr
-        && this->eipId_ == nullptr && this->eipStatus_ == nullptr && this->instanceClass_ == nullptr && this->instanceLatestVersion_ == nullptr && this->instanceMinorVersion_ == nullptr
-        && this->instanceName_ == nullptr && this->loginToken_ == nullptr && this->minorVersionDetail_ == nullptr && this->minorVersionReleaseNotes_ == nullptr && this->natCreatedBy_ == nullptr
-        && this->natGatewayId_ == nullptr && this->natStatus_ == nullptr && this->publicConnectionString_ == nullptr && this->regionId_ == nullptr && this->requestId_ == nullptr
-        && this->retentionHours_ == nullptr && this->sqlExtendMoInstanceId_ == nullptr && this->status_ == nullptr && this->uploadKey_ == nullptr && this->uploadKeyList_ == nullptr
-        && this->vSwitchId_ == nullptr && this->vpcConnectionString_ == nullptr && this->zoneId_ == nullptr; };
+        && this->appType_ == nullptr && this->archived_ == nullptr && this->branchName_ == nullptr && this->branchingEnabled_ == nullptr && this->components_ == nullptr
+        && this->DBInstanceName_ == nullptr && this->eipId_ == nullptr && this->eipStatus_ == nullptr && this->instanceClass_ == nullptr && this->instanceLatestVersion_ == nullptr
+        && this->instanceMinorVersion_ == nullptr && this->instanceName_ == nullptr && this->loginToken_ == nullptr && this->minorVersionDetail_ == nullptr && this->minorVersionReleaseNotes_ == nullptr
+        && this->natCreatedBy_ == nullptr && this->natGatewayId_ == nullptr && this->natStatus_ == nullptr && this->publicConnectionString_ == nullptr && this->regionId_ == nullptr
+        && this->requestId_ == nullptr && this->retentionHours_ == nullptr && this->sqlExtendMoInstanceId_ == nullptr && this->status_ == nullptr && this->uploadKey_ == nullptr
+        && this->uploadKeyList_ == nullptr && this->vSwitchId_ == nullptr && this->vpcConnectionString_ == nullptr && this->zoneId_ == nullptr; };
     // appName Field Functions 
     bool hasAppName() const { return this->appName_ != nullptr;};
     void deleteAppName() { this->appName_ = nullptr;};
@@ -226,6 +228,13 @@ namespace Models
     void deleteAppType() { this->appType_ = nullptr;};
     inline string getAppType() const { DARABONBA_PTR_GET_DEFAULT(appType_, "") };
     inline DescribeAppInstanceAttributeResponseBody& setAppType(string appType) { DARABONBA_PTR_SET_VALUE(appType_, appType) };
+
+
+    // archived Field Functions 
+    bool hasArchived() const { return this->archived_ != nullptr;};
+    void deleteArchived() { this->archived_ = nullptr;};
+    inline bool getArchived() const { DARABONBA_PTR_GET_DEFAULT(archived_, false) };
+    inline DescribeAppInstanceAttributeResponseBody& setArchived(bool archived) { DARABONBA_PTR_SET_VALUE(archived_, archived) };
 
 
     // branchName Field Functions 
@@ -427,14 +436,16 @@ namespace Models
     // The application type. Currently, only **supabase** is supported, which indicates [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html).
     shared_ptr<string> appType_ {};
     // The reserved parameter.
+    shared_ptr<bool> archived_ {};
+    // The reserved parameter.
     shared_ptr<string> branchName_ {};
     // The reserved parameter.
     shared_ptr<string> branchingEnabled_ {};
     // The component list.
     shared_ptr<vector<DescribeAppInstanceAttributeResponseBody::Components>> components_ {};
-    // The instance ID of the RDS PostgreSQL database instance associated with the AI application.
+    // The instance ID of the RDS PostgreSQL database connected to the AI application.
     shared_ptr<string> DBInstanceName_ {};
-    // The EIP instance ID.
+    // The instance ID of the EIP.
     shared_ptr<string> eipId_ {};
     // The activation status of the EIP.
     shared_ptr<string> eipStatus_ {};

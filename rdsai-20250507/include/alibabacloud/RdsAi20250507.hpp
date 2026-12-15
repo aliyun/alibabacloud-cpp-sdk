@@ -1634,7 +1634,7 @@ namespace RdsAi20250507
       Models::GetStandAloneReportsResponse getStandAloneReports(const Models::GetStandAloneReportsRequest &request);
 
       /**
-       * @summary Queries the settled Credit usage aggregated by session with paging. Inspection and alert analysis are aggregated by each task execution.
+       * @summary Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.
        *
        * @param request ListAgentUsageConversationsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1643,7 +1643,7 @@ namespace RdsAi20250507
       Models::ListAgentUsageConversationsResponse listAgentUsageConversationsWithOptions(const Models::ListAgentUsageConversationsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the settled Credit usage aggregated by session with paging. Inspection and alert analysis are aggregated by each task execution.
+       * @summary Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.
        *
        * @param request ListAgentUsageConversationsRequest
        * @return ListAgentUsageConversationsResponse
@@ -1867,7 +1867,7 @@ namespace RdsAi20250507
       /**
        * @summary Lists the run records.
        *
-       * @description The list API returns paginated results by default. The Page and PageSize parameters are optional. Run records are a list of RunItems that show the processing results of each document in each import run.
+       * @description By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
        * The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.
        *
        * @param request ListContextDatabaseSyncRunItemsRequest
@@ -1879,7 +1879,7 @@ namespace RdsAi20250507
       /**
        * @summary Lists the run records.
        *
-       * @description The list API returns paginated results by default. The Page and PageSize parameters are optional. Run records are a list of RunItems that show the processing results of each document in each import run.
+       * @description By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
        * The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.
        *
        * @param request ListContextDatabaseSyncRunItemsRequest

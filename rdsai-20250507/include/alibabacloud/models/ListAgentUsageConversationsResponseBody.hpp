@@ -37,10 +37,12 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
         DARABONBA_PTR_TO_JSON(Items, items_);
         DARABONBA_PTR_TO_JSON(NextCursor, nextCursor_);
+        DARABONBA_PTR_TO_JSON(TotalCount, totalCount_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(Items, items_);
         DARABONBA_PTR_FROM_JSON(NextCursor, nextCursor_);
+        DARABONBA_PTR_FROM_JSON(TotalCount, totalCount_);
       };
       Data() = default ;
       Data(const Data &) = default ;
@@ -242,17 +244,17 @@ namespace Models
       protected:
         // The time when the alert occurred, in UTC ISO 8601 format. You can use this time to set the filter range for alert records.
         shared_ptr<string> alertTime_ {};
-        // The UUID of the associated IM channel. This field can be empty if there is no association with an IM channel or if the channel is invisible to the caller.
+        // The UUID of the associated IM channel. This field can be empty if there is no associated IM channel or if the channel is invisible to the caller.
         shared_ptr<string> channelId_ {};
-        // The type of the visible IM channel. Valid values: dingtalk (DingTalk), feishu (Lark), and wechat (WeCom). This field is empty if the type is unknown.
+        // The type of the visible IM channel. Valid values: dingtalk (DingTalk), feishu (Lark), and wechat (WeCom). This field is empty when the type is unknown.
         shared_ptr<string> channelType_ {};
         // The UUID of the session. Inspection or alert analysis records are identified by TaskId.
         shared_ptr<string> conversationId_ {};
-        // The ID of the associated flow. This field can be empty if there is no visible association.
+        // The ID of the associated connection flow. This field can be empty when there is no visible association.
         shared_ptr<string> flowId_ {};
         // Indicates whether the associated scheduled task or IM channel is deleted. If deleted, you can still view the usage details, but the related redirect fields are empty. This field is not returned for other sources or when the association is missing.
         shared_ptr<bool> isDeleted_ {};
-        // The execution completion time corresponding to the most recent usage settlement of the record. The time is recorded in UTC, with the date and time separated by T. Fractional seconds are allowed, and the time zone suffix is omitted.
+        // The execution completion time corresponding to the most recent usage settlement for this record. The time is recorded in UTC, with the date and time separated by T. Fractional seconds are allowed, and the time zone suffix is omitted.
         shared_ptr<string> lastUsedAt_ {};
         // The list of model IDs that generated the usage.
         shared_ptr<vector<string>> models_ {};
@@ -262,24 +264,24 @@ namespace Models
         shared_ptr<string> recordType_ {};
         // The ID of the scheduled task associated with the current session. You can use this ID together with ConversationId to open the task run records.
         shared_ptr<string> scheduleId_ {};
-        // The name of the scheduled task. This field is returned only for scheduled task sessions that are associated with tasks under the same Alibaba Cloud account and application.
+        // The name of the scheduled task. This field is returned only for scheduled task sessions and when the task is associated with the same Alibaba Cloud account and application.
         shared_ptr<string> scheduleName_ {};
-        // The ID of the scheduled inspection plan. You can use this ID to go to the inspection report list of the plan. This field is empty for manual inspections.
+        // The ID of the scheduled inspection plan. You can use this ID to access the inspection report list of the plan. This field is empty for manual inspections.
         shared_ptr<string> scheduledId_ {};
-        // The usage source. Valid values: chat (normal conversation), im (IM), scheduled_task (scheduled task), and ai_post (inspection or alert analysis).
+        // The usage source. A value of chat indicates a normal conversation, im indicates an IM channel, scheduled_task indicates a scheduled task, and ai_post indicates inspection or alert analysis.
         shared_ptr<string> source_ {};
         // The time when the inspection record was generated, in UTC ISO 8601 format. You can use this time to locate the inspection report.
         shared_ptr<string> startedAt_ {};
         // The ID of the task executed by intelligent O&M.
         shared_ptr<string> taskId_ {};
-        // The settled usage of the record, in Credits. The value is rounded to one decimal place.
+        // The settled usage for this record, in credits, rounded to one decimal place.
         shared_ptr<string> totalCredits_ {};
-        // The usage type. Valid values: free (free quota), postpay (pay-as-you-go), included (usage within a plan), and mixed (multiple usage types).
+        // The usage type. A value of free indicates free quota, postpay indicates pay-as-you-go, included indicates usage within a plan, and mixed indicates a combination of multiple usage types.
         shared_ptr<string> usageType_ {};
       };
 
       virtual bool empty() const override { return this->items_ == nullptr
-        && this->nextCursor_ == nullptr; };
+        && this->nextCursor_ == nullptr && this->totalCount_ == nullptr; };
       // items Field Functions 
       bool hasItems() const { return this->items_ != nullptr;};
       void deleteItems() { this->items_ = nullptr;};
@@ -296,11 +298,20 @@ namespace Models
       inline Data& setNextCursor(string nextCursor) { DARABONBA_PTR_SET_VALUE(nextCursor_, nextCursor) };
 
 
+      // totalCount Field Functions 
+      bool hasTotalCount() const { return this->totalCount_ != nullptr;};
+      void deleteTotalCount() { this->totalCount_ = nullptr;};
+      inline int64_t getTotalCount() const { DARABONBA_PTR_GET_DEFAULT(totalCount_, 0L) };
+      inline Data& setTotalCount(int64_t totalCount) { DARABONBA_PTR_SET_VALUE(totalCount_, totalCount) };
+
+
     protected:
       // The session, inspection, or alert analysis usage records on the current page.
       shared_ptr<vector<Data::Items>> items_ {};
-      // The cursor for the next page. This field is empty when the list ends.
+      // The cursor for the next page. This field is empty when the end of the list is reached.
       shared_ptr<string> nextCursor_ {};
+      // The total number of sessions and tasks that meet the filter conditions. Intelligent O&M records are aggregated by executed tasks, while records from other sources are aggregated by session. The total count is not affected by the page size or cursor.
+      shared_ptr<int64_t> totalCount_ {};
     };
 
     virtual bool empty() const override { return this->data_ == nullptr
@@ -322,7 +333,7 @@ namespace Models
 
 
   protected:
-    // The settled usage. Intelligent O&M usage is aggregated by TaskId, and usage from other sources is aggregated by session. The usage type can be free, postpay, included, or mixed.
+    // The settled usage. Intelligent O&M records are aggregated by TaskId, while records from other sources are aggregated by session. The usage type can be free, postpay, included, or mixed.
     shared_ptr<ListAgentUsageConversationsResponseBody::Data> data_ {};
     // The unique identifier of the API request.
     shared_ptr<string> requestId_ {};

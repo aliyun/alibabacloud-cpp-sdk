@@ -72,6 +72,8 @@ namespace Models
           DARABONBA_PTR_TO_JSON(CtxdbDocumentId, ctxdbDocumentId_);
           DARABONBA_PTR_TO_JSON(Decision, decision_);
           DARABONBA_PTR_TO_JSON(DecisionCategory, decisionCategory_);
+          DARABONBA_PTR_TO_JSON(LinkHop, linkHop_);
+          DARABONBA_PTR_TO_JSON(LinkParentProviderDocumentId, linkParentProviderDocumentId_);
           DARABONBA_PTR_TO_JSON(ProviderDocumentId, providerDocumentId_);
           DARABONBA_PTR_TO_JSON(Reason, reason_);
           DARABONBA_PTR_TO_JSON(SizeBytes, sizeBytes_);
@@ -85,6 +87,8 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(CtxdbDocumentId, ctxdbDocumentId_);
           DARABONBA_PTR_FROM_JSON(Decision, decision_);
           DARABONBA_PTR_FROM_JSON(DecisionCategory, decisionCategory_);
+          DARABONBA_PTR_FROM_JSON(LinkHop, linkHop_);
+          DARABONBA_PTR_FROM_JSON(LinkParentProviderDocumentId, linkParentProviderDocumentId_);
           DARABONBA_PTR_FROM_JSON(ProviderDocumentId, providerDocumentId_);
           DARABONBA_PTR_FROM_JSON(Reason, reason_);
           DARABONBA_PTR_FROM_JSON(SizeBytes, sizeBytes_);
@@ -105,8 +109,9 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->artifactIndex_ == nullptr
-        && this->ctxdbDocumentId_ == nullptr && this->decision_ == nullptr && this->decisionCategory_ == nullptr && this->providerDocumentId_ == nullptr && this->reason_ == nullptr
-        && this->sizeBytes_ == nullptr && this->sourcePath_ == nullptr && this->sourceRecordId_ == nullptr && this->title_ == nullptr && this->updatedAt_ == nullptr; };
+        && this->ctxdbDocumentId_ == nullptr && this->decision_ == nullptr && this->decisionCategory_ == nullptr && this->linkHop_ == nullptr && this->linkParentProviderDocumentId_ == nullptr
+        && this->providerDocumentId_ == nullptr && this->reason_ == nullptr && this->sizeBytes_ == nullptr && this->sourcePath_ == nullptr && this->sourceRecordId_ == nullptr
+        && this->title_ == nullptr && this->updatedAt_ == nullptr; };
         // artifactIndex Field Functions 
         bool hasArtifactIndex() const { return this->artifactIndex_ != nullptr;};
         void deleteArtifactIndex() { this->artifactIndex_ = nullptr;};
@@ -133,6 +138,20 @@ namespace Models
         void deleteDecisionCategory() { this->decisionCategory_ = nullptr;};
         inline string getDecisionCategory() const { DARABONBA_PTR_GET_DEFAULT(decisionCategory_, "") };
         inline Items& setDecisionCategory(string decisionCategory) { DARABONBA_PTR_SET_VALUE(decisionCategory_, decisionCategory) };
+
+
+        // linkHop Field Functions 
+        bool hasLinkHop() const { return this->linkHop_ != nullptr;};
+        void deleteLinkHop() { this->linkHop_ = nullptr;};
+        inline int32_t getLinkHop() const { DARABONBA_PTR_GET_DEFAULT(linkHop_, 0) };
+        inline Items& setLinkHop(int32_t linkHop) { DARABONBA_PTR_SET_VALUE(linkHop_, linkHop) };
+
+
+        // linkParentProviderDocumentId Field Functions 
+        bool hasLinkParentProviderDocumentId() const { return this->linkParentProviderDocumentId_ != nullptr;};
+        void deleteLinkParentProviderDocumentId() { this->linkParentProviderDocumentId_ = nullptr;};
+        inline string getLinkParentProviderDocumentId() const { DARABONBA_PTR_GET_DEFAULT(linkParentProviderDocumentId_, "") };
+        inline Items& setLinkParentProviderDocumentId(string linkParentProviderDocumentId) { DARABONBA_PTR_SET_VALUE(linkParentProviderDocumentId_, linkParentProviderDocumentId) };
 
 
         // providerDocumentId Field Functions 
@@ -189,10 +208,14 @@ namespace Models
         shared_ptr<int32_t> artifactIndex_ {};
         // The ContextDB document ID.
         shared_ptr<string> ctxdbDocumentId_ {};
-        // The fine-grained execution status of the current synchronization item, which indicates the processing result of a single document in the current run. Common valid values include uploaded, uploaded-pending-review, upload-accepted, upload-busy, metadata-updating, metadata-updated, migrated, failed, source-failed, replace, warning, deferred, resume, skip, skipped, unsupported, and cancelled.
+        // The fine-grained execution status of the current synchronization item, which indicates the processing result of a single document in this run. Common valid values include uploaded, uploaded-pending-review, upload-accepted, upload-busy, metadata-updating, metadata-updated, migrated, failed, source-failed, replace, warning, deferred, resume, skip, skipped, unsupported, and cancelled.
         shared_ptr<string> decision_ {};
         // The aggregated display status of the current synchronization item. Known mappings include success, failure, processing, and skipped. Unknown Decision values are passed through as-is.
         shared_ptr<string> decisionCategory_ {};
+        // The number of link hops, which indicates how many levels of intra-document links the document has traversed from the user\"s selected scope to be brought into this synchronization. The value starts from 1, and the upper limit is determined by the link follow-up depth (linkDepth) in the datasource config. If the same document is linked by multiple paths, the minimum number of hops is used. Documents within the user\"s selected scope (including subdocuments expanded along the folder) are not brought in by links, and null is returned.
+        shared_ptr<int32_t> linkHop_ {};
+        // The document ID of the source parent document on the source side. This is the previous-hop document whose body contains the link that brought the current document into this synchronization. This field is returned together with LinkHop. For documents within the user\"s selected scope, null is returned.
+        shared_ptr<string> linkParentProviderDocumentId_ {};
         // The source document ID.
         shared_ptr<string> providerDocumentId_ {};
         // The processing reason or failure reason.
@@ -244,7 +267,7 @@ namespace Models
     protected:
       // The data list.
       shared_ptr<vector<Data::Items>> items_ {};
-      // The page number. Pages start from 1.
+      // The page number, starting from 1.
       shared_ptr<int32_t> page_ {};
       // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
@@ -309,7 +332,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request succeeded.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

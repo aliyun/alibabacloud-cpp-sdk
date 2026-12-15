@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The page number. Pages start from 1.
+    // The page number, starting from 1.
     shared_ptr<int32_t> page_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
