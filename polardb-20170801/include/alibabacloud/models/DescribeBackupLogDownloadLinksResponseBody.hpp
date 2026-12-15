@@ -106,15 +106,15 @@ namespace Models
 
 
     protected:
-      // The physical backup log ID.
+      // The redo log backup ID.
       shared_ptr<string> backupLogId_ {};
-      // The Internet download link for the physical backup log.
+      // The public download URL of the redo log backup.
       shared_ptr<string> downloadLink_ {};
       // The error code for a single record. This parameter is empty if the call is successful.
       shared_ptr<string> errorCode_ {};
-      // The internal network download link for the physical backup log.
+      // The internal network download URL of the redo log backup.
       shared_ptr<string> intranetDownloadLink_ {};
-      // The expiration time of the download link. The time is displayed in UTC.
+      // The expiration time of the download URL. The time is displayed in UTC.
       shared_ptr<string> linkExpiredTime_ {};
       // The error message for a single record. This parameter is empty if the call is successful.
       shared_ptr<string> message_ {};
@@ -139,7 +139,7 @@ namespace Models
 
 
   protected:
-    // The physical log backup details.
+    // The redo log backup details.
     shared_ptr<vector<DescribeBackupLogDownloadLinksResponseBody::BackupLogDownloadLinkItem>> backupLogDownloadLinkItem_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

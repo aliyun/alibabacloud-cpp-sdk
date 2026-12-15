@@ -705,6 +705,9 @@
 #include <alibabacloud/models/DescribeDBClusterAvailableResourcesRequest.hpp>
 #include <alibabacloud/models/DescribeDBClusterAvailableResourcesResponseBody.hpp>
 #include <alibabacloud/models/DescribeDBClusterAvailableResourcesResponse.hpp>
+#include <alibabacloud/models/DescribeDBClusterBranchesRequest.hpp>
+#include <alibabacloud/models/DescribeDBClusterBranchesResponseBody.hpp>
+#include <alibabacloud/models/DescribeDBClusterBranchesResponse.hpp>
 #include <alibabacloud/models/DescribeDBClusterConnectivityRequest.hpp>
 #include <alibabacloud/models/DescribeDBClusterConnectivityResponseBody.hpp>
 #include <alibabacloud/models/DescribeDBClusterConnectivityResponse.hpp>

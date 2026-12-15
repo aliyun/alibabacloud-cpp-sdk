@@ -12114,7 +12114,7 @@ DescribeAccountsResponse Client::describeAccounts(const DescribeAccountsRequest 
 }
 
 /**
- * @summary Queries the list of PolarDB edge clusters.
+ * @summary Queries the list of PolarDB on ENS clusters.
  *
  * @param request DescribeAccountsZonalRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12185,7 +12185,7 @@ DescribeAccountsZonalResponse Client::describeAccountsZonalWithOptions(const Des
 }
 
 /**
- * @summary Queries the list of PolarDB edge clusters.
+ * @summary Queries the list of PolarDB on ENS clusters.
  *
  * @param request DescribeAccountsZonalRequest
  * @return DescribeAccountsZonalResponse
@@ -14612,9 +14612,9 @@ DescribeAvailableModelsResponse Client::describeAvailableModels(const DescribeAv
 }
 
 /**
- * @summary Queries the download links for physical log backups.
+ * @summary Queries the download URLs for redo log backups.
  *
- * @description Before you begin: Log backup is enabled for the target cluster, and the required physical logs are archived. Invoke DescribeBackupLogs to query valid physical log backup IDs, and then invoke this operation with the cluster ID and log backup ID.
+ * @description Before you begin: Log backup must be enabled for the target cluster, and the required physical logs must be archived. First, call DescribeBackupLogs to query valid redo log backup IDs. Then, call this operation by using the cluster ID and the redo log backup IDs.
  *
  * @param request DescribeBackupLogDownloadLinksRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -14653,9 +14653,9 @@ DescribeBackupLogDownloadLinksResponse Client::describeBackupLogDownloadLinksWit
 }
 
 /**
- * @summary Queries the download links for physical log backups.
+ * @summary Queries the download URLs for redo log backups.
  *
- * @description Before you begin: Log backup is enabled for the target cluster, and the required physical logs are archived. Invoke DescribeBackupLogs to query valid physical log backup IDs, and then invoke this operation with the cluster ID and log backup ID.
+ * @description Before you begin: Log backup must be enabled for the target cluster, and the required physical logs must be archived. First, call DescribeBackupLogs to query valid redo log backup IDs. Then, call this operation by using the cluster ID and the redo log backup IDs.
  *
  * @param request DescribeBackupLogDownloadLinksRequest
  * @return DescribeBackupLogDownloadLinksResponse
@@ -16179,6 +16179,60 @@ DescribeDBClusterAvailableResourcesResponse Client::describeDBClusterAvailableRe
 DescribeDBClusterAvailableResourcesResponse Client::describeDBClusterAvailableResources(const DescribeDBClusterAvailableResourcesRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return describeDBClusterAvailableResourcesWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the branch status and branch list of a PolarDB for MySQL cluster.
+ *
+ * @param request DescribeDBClusterBranchesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeDBClusterBranchesResponse
+ */
+DescribeDBClusterBranchesResponse Client::describeDBClusterBranchesWithOptions(const DescribeDBClusterBranchesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDBClusterId()) {
+    query["DBClusterId"] = request.getDBClusterId();
+  }
+
+  if (!!request.hasPageNumber()) {
+    query["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasStatusOnly()) {
+    query["StatusOnly"] = request.getStatusOnly();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeDBClusterBranches"},
+    {"version" , "2017-08-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeDBClusterBranchesResponse>();
+}
+
+/**
+ * @summary Queries the branch status and branch list of a PolarDB for MySQL cluster.
+ *
+ * @param request DescribeDBClusterBranchesRequest
+ * @return DescribeDBClusterBranchesResponse
+ */
+DescribeDBClusterBranchesResponse Client::describeDBClusterBranches(const DescribeDBClusterBranchesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeDBClusterBranchesWithOptions(request, runtime);
 }
 
 /**

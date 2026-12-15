@@ -66,17 +66,16 @@ namespace Models
 
 
   protected:
-    // The cluster ID.
+    // The ID of the cluster.
     shared_ptr<string> DBClusterId_ {};
     // The message returned for the request.
-    // 
-    // > If the request is successful, `Successful` is returned. If the request fails, an error message is returned, such as an error code.
+    // > If the request succeeds, this parameter returns `Successful`. If the request fails, an error message is returned, such as an error code.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // Id of the request
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
+    // Indicates whether the request succeeded. Valid values:
     // 
-    // - **true**: The request was successful.
+    // - **true**: The request succeeded.
     // 
     // - **false**: The request failed.
     shared_ptr<bool> success_ {};

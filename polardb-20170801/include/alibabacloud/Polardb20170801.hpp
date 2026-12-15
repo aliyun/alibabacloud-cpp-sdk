@@ -3307,7 +3307,7 @@ namespace Polardb20170801
       Models::DescribeAccountsResponse describeAccounts(const Models::DescribeAccountsRequest &request);
 
       /**
-       * @summary Queries the list of PolarDB edge clusters.
+       * @summary Queries the list of PolarDB on ENS clusters.
        *
        * @param request DescribeAccountsZonalRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3316,7 +3316,7 @@ namespace Polardb20170801
       Models::DescribeAccountsZonalResponse describeAccountsZonalWithOptions(const Models::DescribeAccountsZonalRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of PolarDB edge clusters.
+       * @summary Queries the list of PolarDB on ENS clusters.
        *
        * @param request DescribeAccountsZonalRequest
        * @return DescribeAccountsZonalResponse
@@ -3989,9 +3989,9 @@ namespace Polardb20170801
       Models::DescribeAvailableModelsResponse describeAvailableModels(const Models::DescribeAvailableModelsRequest &request);
 
       /**
-       * @summary Queries the download links for physical log backups.
+       * @summary Queries the download URLs for redo log backups.
        *
-       * @description Before you begin: Log backup is enabled for the target cluster, and the required physical logs are archived. Invoke DescribeBackupLogs to query valid physical log backup IDs, and then invoke this operation with the cluster ID and log backup ID.
+       * @description Before you begin: Log backup must be enabled for the target cluster, and the required physical logs must be archived. First, call DescribeBackupLogs to query valid redo log backup IDs. Then, call this operation by using the cluster ID and the redo log backup IDs.
        *
        * @param request DescribeBackupLogDownloadLinksRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4000,9 +4000,9 @@ namespace Polardb20170801
       Models::DescribeBackupLogDownloadLinksResponse describeBackupLogDownloadLinksWithOptions(const Models::DescribeBackupLogDownloadLinksRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the download links for physical log backups.
+       * @summary Queries the download URLs for redo log backups.
        *
-       * @description Before you begin: Log backup is enabled for the target cluster, and the required physical logs are archived. Invoke DescribeBackupLogs to query valid physical log backup IDs, and then invoke this operation with the cluster ID and log backup ID.
+       * @description Before you begin: Log backup must be enabled for the target cluster, and the required physical logs must be archived. First, call DescribeBackupLogs to query valid redo log backup IDs. Then, call this operation by using the cluster ID and the redo log backup IDs.
        *
        * @param request DescribeBackupLogDownloadLinksRequest
        * @return DescribeBackupLogDownloadLinksResponse
@@ -4399,6 +4399,23 @@ namespace Polardb20170801
        * @return DescribeDBClusterAvailableResourcesResponse
        */
       Models::DescribeDBClusterAvailableResourcesResponse describeDBClusterAvailableResources(const Models::DescribeDBClusterAvailableResourcesRequest &request);
+
+      /**
+       * @summary Queries the branch status and branch list of a PolarDB for MySQL cluster.
+       *
+       * @param request DescribeDBClusterBranchesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeDBClusterBranchesResponse
+       */
+      Models::DescribeDBClusterBranchesResponse describeDBClusterBranchesWithOptions(const Models::DescribeDBClusterBranchesRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the branch status and branch list of a PolarDB for MySQL cluster.
+       *
+       * @param request DescribeDBClusterBranchesRequest
+       * @return DescribeDBClusterBranchesResponse
+       */
+      Models::DescribeDBClusterBranchesResponse describeDBClusterBranches(const Models::DescribeDBClusterBranchesRequest &request);
 
       /**
        * @summary Checks whether a database cluster is accessible from a source IP address.
