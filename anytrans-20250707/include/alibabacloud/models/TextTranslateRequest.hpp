@@ -126,11 +126,11 @@ namespace Models
 
 
       protected:
-        // Convert to lowercase
+        // Specifies whether to convert the text to lowercase.
         shared_ptr<bool> toLower_ {};
-        // First letter capitalized
+        // Specifies whether to capitalize the first letter of each word.
         shared_ptr<bool> toTitle_ {};
-        // Convert to uppercase
+        // Specifies whether to convert the text to uppercase.
         shared_ptr<bool> toUpper_ {};
       };
 
@@ -172,9 +172,9 @@ namespace Models
 
 
       protected:
-        // Source text
+        // The source text.
         shared_ptr<string> src_ {};
-        // Target text
+        // The target text.
         shared_ptr<string> tgt_ {};
       };
 
@@ -216,9 +216,9 @@ namespace Models
 
 
       protected:
-        // Source text
+        // The source text.
         shared_ptr<string> src_ {};
-        // Target text
+        // The target text.
         shared_ptr<string> tgt_ {};
       };
 
@@ -250,7 +250,7 @@ namespace Models
 
 
       protected:
-        // Whether to skip the Green Web check. (To use this option, you must first complete the process to disable Green Web before making the API call.)
+        // Specifies whether to skip the content moderation check. To skip the check, you must complete the process of disabling content moderation before you call the operation.
         shared_ptr<bool> skipCsiCheck_ {};
       };
 
@@ -340,24 +340,25 @@ namespace Models
 
 
     protected:
-      // Expert agent
+      // The expert agent. Add the agent to the whitelist before use.
       shared_ptr<string> agent_ {};
-      // Translation Behavior Control
+      // The configuration for translation behavior.
       shared_ptr<Ext::Config> config_ {};
-      // Domain hint
+      // The domain hint.
       shared_ptr<string> domainHint_ {};
-      // List of Translation Examples
+      // The list of translation examples.
       shared_ptr<vector<Ext::Examples>> examples_ {};
+      // Specifies whether to enable automatic detection of the source language. If this parameter is set to true, the sourceLanguage parameter does not take effect.
       shared_ptr<bool> langDetect_ {};
-      // Extended parameter configuration (bizUserld: A business-level user ID that distinguishes between different business users. It implements "user-based isolation" for terminology intervention so that interventions for one user do not affect others. bizType: A business scenario type or identifier that distinguishes between different scenarios. It implements "scenario-based isolation" for terminology intervention so that interventions for one scenario do not affect others.)
+      // The extension parameter settings. bizUserId: the user ID at the business level, which is used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, which is used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference.
       Darabonba::Json paramMap_ {};
-      // Prefix Configuration
+      // The prefix configuration.
       shared_ptr<string> prefix_ {};
-      // Sensitive word list
+      // The list of sensitive words.
       shared_ptr<vector<string>> sensitives_ {};
-      // Translation terminology
+      // The translation terminology library.
       shared_ptr<vector<Ext::Terminologies>> terminologies_ {};
-      // Translated Text Conversion
+      // The text transformation for the translated text.
       shared_ptr<Ext::TextTransform> textTransform_ {};
     };
 
@@ -416,25 +417,25 @@ namespace Models
 
 
   protected:
-    // Extended parameters to control translation behavior
+    // The extended parameters that control translation behavior.
     shared_ptr<TextTranslateRequest::Ext> ext_ {};
-    // text format
+    // The text format.
     shared_ptr<string> format_ {};
-    // Model type
+    // The model type.
     shared_ptr<string> scene_ {};
-    // Source language code
+    // The source language code.
     // 
     // This parameter is required.
     shared_ptr<string> sourceLanguage_ {};
-    // Target Language Code
+    // The target language code.
     // 
     // This parameter is required.
     shared_ptr<string> targetLanguage_ {};
-    // Text to be translated
+    // The text to be translated.
     // 
     // This parameter is required.
     shared_ptr<string> text_ {};
-    // Workspace ID
+    // The workspace ID.
     // 
     // This parameter is required.
     shared_ptr<string> workspaceId_ {};

@@ -86,11 +86,11 @@ namespace Models
 
 
     protected:
-      // The status of the translation task.
+      // The translation status.
       shared_ptr<string> status_ {};
       // The ID of the long-text translation task.
       shared_ptr<string> taskId_ {};
-      // A custom string passed from the request to the response unmodified. This is useful for tracking or correlating API calls.
+      // The user-defined pass-through data. The translation service does not process this data and returns it as is for scenarios such as instrumentation.
       shared_ptr<string> trackingData_ {};
     };
 
@@ -141,15 +141,15 @@ namespace Models
 
 
   protected:
-    // The result code of the API call.
+    // The response status code.
     shared_ptr<string> code_ {};
-    // The object that contains the returned data.
+    // The returned data.
     shared_ptr<SubmitLongTextTranslateTaskResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<string> httpStatusCode_ {};
-    // A message that corresponds to the code.
+    // The response message.
     shared_ptr<string> message_ {};
-    // The unique ID for the API request, used for tracing.
+    // The request ID used to trace the API call chain.
     shared_ptr<string> requestId_ {};
     // Indicates whether the API call was successful.
     shared_ptr<bool> success_ {};

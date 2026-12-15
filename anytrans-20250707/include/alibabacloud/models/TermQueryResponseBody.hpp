@@ -108,11 +108,11 @@ namespace Models
 
 
       protected:
-        // The term in the source language.
+        // The source text.
         shared_ptr<string> src_ {};
-        // The ID of the intervention term.
+        // The ID of the intervened term.
         shared_ptr<string> termId_ {};
-        // The translated term in the target language.
+        // The translated text after intervention.
         shared_ptr<string> tgt_ {};
       };
 
@@ -135,9 +135,9 @@ namespace Models
 
 
     protected:
-      // The number of items that failed processing.
+      // The number of failures.
       shared_ptr<int64_t> failCount_ {};
-      // A list of identified intervention terms.
+      // The list of intervened terms.
       shared_ptr<vector<Data::Terms>> terms_ {};
     };
 
@@ -198,7 +198,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates if the API call succeeded.
+    // Indicates whether the call was successful.
     shared_ptr<bool> success_ {};
   };
 

@@ -251,7 +251,7 @@ namespace Models
 
 
           protected:
-            // An array of coordinates defining the cell\\"s bounding box.
+            // An array of coordinates defining the cell\"s bounding box.
             shared_ptr<vector<CellInfos::Pos>> pos_ {};
             // The cell ID.
             shared_ptr<int64_t> tableCellId_ {};

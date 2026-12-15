@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The action type.
+    // The operation type.
     // 
     // This parameter is required.
     shared_ptr<string> action_ {};
@@ -96,15 +96,15 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> scene_ {};
-    // The source language. The value must be a valid BCP-47 language code.
+    // The source language.
     // 
     // This parameter is required.
     shared_ptr<string> sourceLanguage_ {};
-    // The target language. The value must be a valid BCP-47 language code.
+    // The target language.
     // 
     // This parameter is required.
     shared_ptr<string> targetLanguage_ {};
-    // The ID of the Model Studio workspace.
+    // The ID of the Model Studio workspace used for the current request.
     // 
     // This parameter is required.
     shared_ptr<string> workspaceId_ {};

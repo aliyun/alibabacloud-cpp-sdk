@@ -94,25 +94,25 @@ namespace Models
 
 
   protected:
-    // Extended parameters to control translation behavior
+    // The extended parameters that control translation behavior.
     shared_ptr<string> extShrink_ {};
-    // text format
+    // The text format.
     shared_ptr<string> format_ {};
-    // Model type
+    // The model type.
     shared_ptr<string> scene_ {};
-    // Source language code
+    // The source language code.
     // 
     // This parameter is required.
     shared_ptr<string> sourceLanguage_ {};
-    // Target Language Code
+    // The target language code.
     // 
     // This parameter is required.
     shared_ptr<string> targetLanguage_ {};
-    // Text to be translated
+    // The text to be translated.
     // 
     // This parameter is required.
     shared_ptr<string> text_ {};
-    // Workspace ID
+    // The workspace ID.
     // 
     // This parameter is required.
     shared_ptr<string> workspaceId_ {};

@@ -69,7 +69,7 @@ namespace Models
 
 
     protected:
-      // Specifies extended parameters to isolate term interventions.
+      // The extension parameter settings. bizUserId: the user ID at the business level, which is used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, which is used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference.
       Darabonba::Json paramMap_ {};
     };
 
@@ -120,7 +120,7 @@ namespace Models
 
 
   protected:
-    // Extended parameters.
+    // The extended parameters.
     shared_ptr<TermQueryRequest::Ext> ext_ {};
     // The translation model.
     // 
@@ -134,9 +134,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> targetLanguage_ {};
-    // The source text to search for intervention terms.
+    // The input sentence that contains terms for intervention.
     shared_ptr<string> text_ {};
-    // The ID of the Model Studio workspace used for the request.
+    // The ID of the Model Studio workspace used for the current request.
     // 
     // This parameter is required.
     shared_ptr<string> workspaceId_ {};

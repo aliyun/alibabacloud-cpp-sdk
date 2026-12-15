@@ -110,7 +110,7 @@ namespace Models
       protected:
         // The source text.
         shared_ptr<string> src_ {};
-        // The term ID.
+        // The ID of the term.
         shared_ptr<string> termId_ {};
         // The target text.
         shared_ptr<string> tgt_ {};
@@ -135,9 +135,9 @@ namespace Models
 
 
     protected:
-      // The number of items that failed to be processed.
+      // The number of failures.
       shared_ptr<int64_t> failCount_ {};
-      // An array of intervention term objects.
+      // The list of intervention terms.
       shared_ptr<vector<Data::Terms>> terms_ {};
     };
 
@@ -188,13 +188,13 @@ namespace Models
 
 
   protected:
-    // The status code.
+    // The response status code.
     shared_ptr<string> code_ {};
-    // The response data.
+    // The returned data.
     shared_ptr<TermEditResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<string> httpStatusCode_ {};
-    // The message.
+    // The response message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

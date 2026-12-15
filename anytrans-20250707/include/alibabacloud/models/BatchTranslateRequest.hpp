@@ -124,11 +124,11 @@ namespace Models
 
 
       protected:
-        // Specifies whether to convert the entire translated text to lowercase.
+        // Specifies whether to convert all translated text to lowercase.
         shared_ptr<bool> toLower_ {};
-        // Specifies whether to convert the entire translated text to title case.
+        // Specifies whether to convert the translated text to title case.
         shared_ptr<bool> toTitle_ {};
-        // Specifies whether to convert the entire translated text to uppercase.
+        // Specifies whether to convert all translated text to uppercase.
         shared_ptr<bool> toUpper_ {};
       };
 
@@ -170,9 +170,9 @@ namespace Models
 
 
       protected:
-        // The source text to be overridden.
+        // The source text.
         shared_ptr<string> src_ {};
-        // The target text to use for the override.
+        // The target text after intervention.
         shared_ptr<string> tgt_ {};
       };
 
@@ -248,7 +248,7 @@ namespace Models
 
 
       protected:
-        // Specifies whether to skip the Content Moderation check. To set this to true, you must first complete the required process to disable Content Moderation.
+        // Specifies whether to skip the Content Moderation check. To skip the check, you must complete the process of disabling Content Moderation before making the call.
         shared_ptr<bool> skipCsiCheck_ {};
       };
 
@@ -324,21 +324,21 @@ namespace Models
 
 
     protected:
-      // Controls the translation behavior.
+      // The configurations used to control translation behavior.
       shared_ptr<Ext::Config> config_ {};
-      // A natural language instruction in English that guides the model\\"s translation style.
+      // The domain hint, which is a natural language text in English used to specify the translation style of the large language model.
       shared_ptr<string> domainHint_ {};
-      // A list of translation examples.
+      // The list of translation examples.
       shared_ptr<vector<Ext::Examples>> examples_ {};
-      // Specifies whether to enable automatic detection of the source language. If set to true, the `sourceLanguage` parameter is ignored.
+      // Specifies whether to enable automatic detection of the source language. If this parameter is set to true, the sourceLanguage parameter does not take effect.
       shared_ptr<bool> langDetect_ {};
-      // Extended parameters for applying custom terminology that is isolated by user or business scenario.
+      // The extension parameter settings. bizUserId: the user ID at the business level, used to distinguish different business users and achieve user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, used to distinguish different scenarios and achieve scenario-isolated glossary intervention without mutual interference.
       Darabonba::Json paramMap_ {};
-      // A list of sensitive terms.
+      // The sensitive word library.
       shared_ptr<vector<string>> sensitives_ {};
-      // A list of custom terminology for overriding translations.
+      // The translation terminology library.
       shared_ptr<vector<Ext::Terminologies>> terminologies_ {};
-      // Specifies case transformations for the translated text.
+      // The text transformation applied to the translated text.
       shared_ptr<Ext::TextTransform> textTransform_ {};
     };
 
@@ -406,9 +406,9 @@ namespace Models
 
 
   protected:
-    // The name of the calling application.
+    // The call source.
     shared_ptr<string> appName_ {};
-    // The extended parameters that control translation features.
+    // The extended parameters used to control the translation feature.
     shared_ptr<BatchTranslateRequest::Ext> ext_ {};
     // The translation format.
     shared_ptr<string> format_ {};
@@ -422,11 +422,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> targetLanguage_ {};
-    // A map of texts to translate, in which the key is a custom identifier and the value is the source text.
+    // The text to be translated in batches.
     // 
     // This parameter is required.
     Darabonba::Json text_ {};
-    // The ID of the Model Studio workspace used for this request.
+    // The ID of the Model Studio workspace used for the current request.
     // 
     // This parameter is required.
     shared_ptr<string> workspaceId_ {};

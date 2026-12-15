@@ -135,11 +135,11 @@ namespace Models
 
 
         protected:
-          // The number of tokens in the source text.
+          // The number of input tokens.
           shared_ptr<int64_t> inputTokens_ {};
-          // The number of tokens in the generated translation.
+          // The number of output tokens.
           shared_ptr<int64_t> outputTokens_ {};
-          // The total number of tokens processed for the translation (the sum of `inputTokens` and `outputTokens`).
+          // The total number of tokens.
           shared_ptr<int64_t> totalTokens_ {};
         };
 
@@ -190,17 +190,17 @@ namespace Models
 
 
       protected:
-        // The status code for the individual translation within the batch.
+        // The response status code.
         shared_ptr<int64_t> code_ {};
-        // The language code of the detected source language.
+        // The automatically detected source language code.
         shared_ptr<string> detectedLang_ {};
-        // The zero-based index of this result, which corresponds to the order of the source text in the original request.
+        // The index of the translation result.
         shared_ptr<string> index_ {};
-        // The status message for the individual translation.
+        // The response message.
         shared_ptr<string> message_ {};
-        // The translated text.
+        // The translation result corresponding to the index.
         shared_ptr<string> translation_ {};
-        // An object detailing the token usage for this translation.
+        // The token usage.
         shared_ptr<TranslationList::Usage> usage_ {};
       };
 
@@ -215,7 +215,7 @@ namespace Models
 
 
     protected:
-      // An array of translation results, one for each text provided in the request.
+      // The batch translation results.
       shared_ptr<vector<Data::TranslationList>> translationList_ {};
     };
 
@@ -266,15 +266,15 @@ namespace Models
 
 
   protected:
-    // The status code for the overall API call.
+    // The response status code.
     shared_ptr<string> code_ {};
-    // The response payload that contains the translation results.
+    // The returned data.
     shared_ptr<BatchTranslateResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<string> httpStatusCode_ {};
     // The response message.
     shared_ptr<string> message_ {};
-    // The unique identifier for the request. Use this ID for tracing and troubleshooting.
+    // The request ID used to trace the API call.
     shared_ptr<string> requestId_ {};
     // Indicates whether the API call was successful.
     shared_ptr<bool> success_ {};

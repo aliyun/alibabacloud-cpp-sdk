@@ -2,11 +2,13 @@
 #include <alibabacloud/AnyTrans20250707.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
 using namespace AlibabaCloud::OpenApi::Utils::Models;
@@ -17,10 +19,10 @@ namespace AnyTrans20250707
 {
 
 AlibabaCloud::AnyTrans20250707::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "AnyTrans";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
-  this->_endpointMap = json({
-    {"cn-beijing" , "anytrans.cn-beijing.aliyuncs.com"}
-  }).get<map<string, string>>();
   checkConfig(config);
   this->_endpoint = getEndpoint("anytrans", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
 }
@@ -39,7 +41,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Tongyi Multimodal Translation: Batch Translation
+ * @summary Translates text in batches by using the Qwen multimodal translation model.
  *
  * @param tmpReq BatchTranslateRequest
  * @param headers map
@@ -110,7 +112,7 @@ BatchTranslateResponse Client::batchTranslateWithOptions(const BatchTranslateReq
 }
 
 /**
- * @summary Tongyi Multimodal Translation: Batch Translation
+ * @summary Translates text in batches by using the Qwen multimodal translation model.
  *
  * @param request BatchTranslateRequest
  * @return BatchTranslateResponse
@@ -202,6 +204,71 @@ BatchTranslateForHtmlResponse Client::batchTranslateForHtml(const BatchTranslate
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return batchTranslateForHtmlWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary 翻译结果缓存
+ *
+ * @param request CacheTranslateRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CacheTranslateResponse
+ */
+CacheTranslateResponse Client::cacheTranslateWithOptions(const CacheTranslateRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasModel()) {
+    body["model"] = request.getModel();
+  }
+
+  if (!!request.hasOperation()) {
+    body["operation"] = request.getOperation();
+  }
+
+  if (!!request.hasSrcText()) {
+    body["srcText"] = request.getSrcText();
+  }
+
+  if (!!request.hasTgtLang()) {
+    body["tgtLang"] = request.getTgtLang();
+  }
+
+  if (!!request.hasTgtText()) {
+    body["tgtText"] = request.getTgtText();
+  }
+
+  if (!!request.hasWorkspaceId()) {
+    body["workspaceId"] = request.getWorkspaceId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CacheTranslate"},
+    {"version" , "2025-07-07"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/pop/anytrans/translate/cache")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CacheTranslateResponse>();
+}
+
+/**
+ * @summary 翻译结果缓存
+ *
+ * @param request CacheTranslateRequest
+ * @return CacheTranslateResponse
+ */
+CacheTranslateResponse Client::cacheTranslate(const CacheTranslateRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return cacheTranslateWithOptions(request, headers, runtime);
 }
 
 /**
@@ -405,7 +472,7 @@ GetLongTextTranslateTaskResponse Client::getLongTextTranslateTask(const GetLongT
 }
 
 /**
- * @summary Submit a document translation task to Tongyi Multimodal Translation.
+ * @summary Submits a document translation task.
  *
  * @param tmpReq SubmitDocTranslateTaskRequest
  * @param headers map
@@ -468,7 +535,7 @@ SubmitDocTranslateTaskResponse Client::submitDocTranslateTaskWithOptions(const S
 }
 
 /**
- * @summary Submit a document translation task to Tongyi Multimodal Translation.
+ * @summary Submits a document translation task.
  *
  * @param request SubmitDocTranslateTaskRequest
  * @return SubmitDocTranslateTaskResponse
@@ -634,7 +701,7 @@ SubmitImageTranslateTaskResponse Client::submitImageTranslateTask(const SubmitIm
 }
 
 /**
- * @summary Submitting a long text translation task using Translate Multimodal.
+ * @summary Submits a long text translation task.
  *
  * @param tmpReq SubmitLongTextTranslateTaskRequest
  * @param headers map
@@ -697,7 +764,7 @@ SubmitLongTextTranslateTaskResponse Client::submitLongTextTranslateTaskWithOptio
 }
 
 /**
- * @summary Submitting a long text translation task using Translate Multimodal.
+ * @summary Submits a long text translation task.
  *
  * @param request SubmitLongTextTranslateTaskRequest
  * @return SubmitLongTextTranslateTaskResponse
@@ -709,7 +776,7 @@ SubmitLongTextTranslateTaskResponse Client::submitLongTextTranslateTask(const Su
 }
 
 /**
- * @summary Editing the Tongyi Multimodal Translation termbase
+ * @summary Edits the glossary for Tongyi multimodal translation.
  *
  * @param tmpReq TermEditRequest
  * @param headers map
@@ -768,7 +835,7 @@ TermEditResponse Client::termEditWithOptions(const TermEditRequest &tmpReq, cons
 }
 
 /**
- * @summary Editing the Tongyi Multimodal Translation termbase
+ * @summary Edits the glossary for Tongyi multimodal translation.
  *
  * @param request TermEditRequest
  * @return TermEditResponse
@@ -780,7 +847,7 @@ TermEditResponse Client::termEdit(const TermEditRequest &request) {
 }
 
 /**
- * @summary Queries the Tongyi Multimodal Translation termbase for intervention terms.
+ * @summary Queries the glossary for Tongyi multimodal translation.
  *
  * @param tmpReq TermQueryRequest
  * @param headers map
@@ -839,7 +906,7 @@ TermQueryResponse Client::termQueryWithOptions(const TermQueryRequest &tmpReq, c
 }
 
 /**
- * @summary Queries the Tongyi Multimodal Translation termbase for intervention terms.
+ * @summary Queries the glossary for Tongyi multimodal translation.
  *
  * @param request TermQueryRequest
  * @return TermQueryResponse
@@ -851,7 +918,7 @@ TermQueryResponse Client::termQuery(const TermQueryRequest &request) {
 }
 
 /**
- * @summary Tongyi Multimodal Translation: Text Translation
+ * @summary Translates text by using the Tongyi multimodal translation model.
  *
  * @param tmpReq TextTranslateRequest
  * @param headers map
@@ -914,7 +981,7 @@ TextTranslateResponse Client::textTranslateWithOptions(const TextTranslateReques
 }
 
 /**
- * @summary Tongyi Multimodal Translation: Text Translation
+ * @summary Translates text by using the Tongyi multimodal translation model.
  *
  * @param request TextTranslateRequest
  * @return TextTranslateResponse

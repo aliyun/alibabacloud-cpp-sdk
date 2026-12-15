@@ -107,9 +107,9 @@ namespace Models
 
 
       protected:
-        // The source text that the custom translation will replace.
+        // The source text.
         shared_ptr<string> src_ {};
-        // The custom translation for the corresponding source term.
+        // The translated text after intervention.
         shared_ptr<string> tgt_ {};
       };
 
@@ -151,9 +151,9 @@ namespace Models
 
 
       protected:
-        // Specifies whether to generate a bilingual document containing both the source and target text.
+        // Specifies whether to display the document translation results bilingually.
         shared_ptr<bool> isBilingual_ {};
-        // Specifies whether to translate images in PDF documents.
+        // Specifies whether to translate images in the PDF document.
         shared_ptr<bool> skipImgTrans_ {};
       };
 
@@ -201,15 +201,15 @@ namespace Models
 
 
     protected:
-      // Configuration settings for the translation job.
+      // The translation behavior configuration.
       shared_ptr<Ext::Config> config_ {};
-      // A prompt that tailors the translation style to a specific domain.
+      // The domain style prompt, which makes the translation conform to the expression characteristics of a specific domain.
       shared_ptr<string> domainHint_ {};
-      // A map for advanced configuration. Use `bizUserId` to apply terminologies on a per-user basis and `bizType` to apply them on a per-scenario basis. This prevents terminology conflicts between different users or scenarios.
+      // The extension parameter settings (bizUserId: the user ID at the business level, used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference).
       Darabonba::Json paramMap_ {};
-      // The glossary to apply to the translation.
+      // The translation terminology library.
       shared_ptr<vector<Ext::Terminologies>> terminologies_ {};
-      // User-defined pass-through data. The service does not process this data and returns it as-is in the response. This is useful for scenarios such as tracking.
+      // The custom pass-through data defined by the user. The translation service does not process the data and returns it as is. This is used for scenarios such as instrumentation.
       shared_ptr<string> trackingData_ {};
     };
 
@@ -268,25 +268,25 @@ namespace Models
 
 
   protected:
-    // Extension parameters that control translation features.
+    // The extended parameters that control the translation feature.
     shared_ptr<SubmitDocTranslateTaskRequest::Ext> ext_ {};
-    // The format for the translation.
+    // The translation format.
     shared_ptr<string> format_ {};
     // The translation model.
     // 
     // This parameter is required.
     shared_ptr<string> scene_ {};
-    // The source language code.
+    // The source language.
     // 
     // This parameter is required.
     shared_ptr<string> sourceLanguage_ {};
-    // The target language code.
+    // The target language.
     shared_ptr<string> targetLanguage_ {};
-    // The URL of the document to translate.
+    // The URL of the file to be translated.
     // 
     // This parameter is required.
     shared_ptr<string> text_ {};
-    // The ID of the Model Studio workspace for the current request.
+    // The ID of the Model Studio workspace used for the current request.
     // 
     // This parameter is required.
     shared_ptr<string> workspaceId_ {};

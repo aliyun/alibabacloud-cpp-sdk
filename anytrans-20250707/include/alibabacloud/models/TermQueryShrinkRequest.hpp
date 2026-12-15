@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // Extended parameters.
+    // The extended parameters.
     shared_ptr<string> extShrink_ {};
     // The translation model.
     // 
@@ -98,9 +98,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> targetLanguage_ {};
-    // The source text to search for intervention terms.
+    // The input sentence that contains terms for intervention.
     shared_ptr<string> text_ {};
-    // The ID of the Model Studio workspace used for the request.
+    // The ID of the Model Studio workspace used for the current request.
     // 
     // This parameter is required.
     shared_ptr<string> workspaceId_ {};

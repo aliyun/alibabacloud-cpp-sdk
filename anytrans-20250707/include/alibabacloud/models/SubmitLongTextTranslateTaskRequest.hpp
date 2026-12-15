@@ -122,11 +122,11 @@ namespace Models
 
 
       protected:
-        // Specifies whether to convert the target text to lowercase.
+        // Specifies whether to convert all translated text to lowercase.
         shared_ptr<bool> toLower_ {};
-        // Specifies whether to convert the target text to title case.
+        // Specifies whether to capitalize the first letter of each word in the translated text.
         shared_ptr<bool> toTitle_ {};
-        // Specifies whether to convert the target text to uppercase.
+        // Specifies whether to convert all translated text to uppercase.
         shared_ptr<bool> toUpper_ {};
       };
 
@@ -168,9 +168,9 @@ namespace Models
 
 
       protected:
-        // The source text of the term pair.
+        // The source text.
         shared_ptr<string> src_ {};
-        // The custom target text.
+        // The translated text after intervention.
         shared_ptr<string> tgt_ {};
       };
 
@@ -212,9 +212,9 @@ namespace Models
 
 
       protected:
-        // The source text in the example.
+        // The source text.
         shared_ptr<string> src_ {};
-        // The target text in the example.
+        // The target text.
         shared_ptr<string> tgt_ {};
       };
 
@@ -246,7 +246,7 @@ namespace Models
 
 
       protected:
-        // Specifies whether to skip the Content Moderation check. (To skip the check, you must first complete the process to disable Content Moderation and then call the operation.)
+        // Specifies whether to skip the content moderation check. To skip the check, you must complete the process of disabling content moderation before calling this operation.
         shared_ptr<bool> skipCsiCheck_ {};
       };
 
@@ -322,21 +322,21 @@ namespace Models
 
 
     protected:
-      // Translation Behavior Control
+      // The translation behavior control.
       shared_ptr<Ext::Config> config_ {};
-      // A natural language string in English that guides the model toward a specific translation style.
+      // The domain hint. This is a natural language text in English used to indicate the translation style of the large language model.
       shared_ptr<string> domainHint_ {};
-      // A list of translation examples to provide context to the model.
+      // The list of translation examples.
       shared_ptr<vector<Ext::Examples>> examples_ {};
-      // Extended parameter configuration (bizUserId: A user ID at the business level, used to differentiate between business users and apply terminology interventions that are isolated on a per-user basis. bizType: A business scenario type or identifier, used to differentiate between scenarios and apply terminology interventions that are isolated on a per-scenario basis.)
+      // The extension parameter settings. bizUserId: the user ID at the business level, used to distinguish different business users and achieve user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, used to distinguish different scenarios and achieve scenario-isolated glossary intervention without mutual interference.
       Darabonba::Json paramMap_ {};
-      // A list of sensitive words to filter from the translation result.
+      // The sensitive word dictionary.
       shared_ptr<vector<string>> sensitives_ {};
-      // A list of term pairs to customize the translation.
+      // The translation terminology dictionary.
       shared_ptr<vector<Ext::Terminologies>> terminologies_ {};
-      // Specifies case conversion rules for the target text.
+      // The case conversion for the translated text.
       shared_ptr<Ext::TextTransform> textTransform_ {};
-      // User-defined passthrough data is not processed by the translation service and is returned as is for use in scenarios such as tracking.
+      // The user-defined pass-through data. The translation service does not process this data and returns it as is for scenarios such as instrumentation.
       shared_ptr<string> trackingData_ {};
     };
 
@@ -395,19 +395,19 @@ namespace Models
 
 
   protected:
-    // A container for extended parameters that control translation features.
+    // The extended parameters that control the translation feature.
     shared_ptr<SubmitLongTextTranslateTaskRequest::Ext> ext_ {};
-    // The format of the source text.
+    // The translation format.
     shared_ptr<string> format_ {};
     // The translation model.
     shared_ptr<string> scene_ {};
-    // The language code of the source language.
+    // The source language.
     shared_ptr<string> sourceLanguage_ {};
-    // The language code of the target language.
+    // The target language.
     shared_ptr<string> targetLanguage_ {};
-    // The long source text to translate.
+    // The long text to be translated.
     shared_ptr<string> text_ {};
-    // The ID of the Model Studio workspace.
+    // The ID of the Model Studio workspace used for the current request.
     // 
     // This parameter is required.
     shared_ptr<string> workspaceId_ {};

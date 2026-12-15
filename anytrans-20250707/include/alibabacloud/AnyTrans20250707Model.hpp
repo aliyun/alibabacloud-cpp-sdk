@@ -10,6 +10,9 @@
 #include <alibabacloud/models/BatchTranslateForHtmlShrinkRequest.hpp>
 #include <alibabacloud/models/BatchTranslateForHtmlResponseBody.hpp>
 #include <alibabacloud/models/BatchTranslateForHtmlResponse.hpp>
+#include <alibabacloud/models/CacheTranslateRequest.hpp>
+#include <alibabacloud/models/CacheTranslateResponseBody.hpp>
+#include <alibabacloud/models/CacheTranslateResponse.hpp>
 #include <alibabacloud/models/GetDocTranslateTaskRequest.hpp>
 #include <alibabacloud/models/GetDocTranslateTaskResponseBody.hpp>
 #include <alibabacloud/models/GetDocTranslateTaskResponse.hpp>

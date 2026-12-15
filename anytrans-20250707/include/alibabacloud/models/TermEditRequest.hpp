@@ -112,9 +112,9 @@ namespace Models
         // 
         // This parameter is required.
         shared_ptr<string> src_ {};
-        // The intervention term ID.
+        // The ID of the intervention term.
         shared_ptr<string> termId_ {};
-        // The post-intervention translation.
+        // The translated text after intervention.
         // 
         // This parameter is required.
         shared_ptr<string> tgt_ {};
@@ -141,9 +141,9 @@ namespace Models
 
 
     protected:
-      // The extended parameter configuration.
+      // The extension parameter settings. bizUserId: the user ID at the business level, used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference.
       Darabonba::Json paramMap_ {};
-      // The intervention term list.
+      // The list of intervention terms.
       // 
       // This parameter is required.
       shared_ptr<vector<Ext::Terms>> terms_ {};
@@ -196,7 +196,7 @@ namespace Models
 
 
   protected:
-    // The action type.
+    // The operation type.
     // 
     // This parameter is required.
     shared_ptr<string> action_ {};
@@ -208,15 +208,15 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> scene_ {};
-    // The source language. The value must be a valid BCP-47 language code.
+    // The source language.
     // 
     // This parameter is required.
     shared_ptr<string> sourceLanguage_ {};
-    // The target language. The value must be a valid BCP-47 language code.
+    // The target language.
     // 
     // This parameter is required.
     shared_ptr<string> targetLanguage_ {};
-    // The ID of the Model Studio workspace.
+    // The ID of the Model Studio workspace used for the current request.
     // 
     // This parameter is required.
     shared_ptr<string> workspaceId_ {};

@@ -21,7 +21,7 @@ namespace AnyTrans20250707
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Tongyi Multimodal Translation: Batch Translation
+       * @summary Translates text in batches by using the Qwen multimodal translation model.
        *
        * @param tmpReq BatchTranslateRequest
        * @param headers map
@@ -31,7 +31,7 @@ namespace AnyTrans20250707
       Models::BatchTranslateResponse batchTranslateWithOptions(const Models::BatchTranslateRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Tongyi Multimodal Translation: Batch Translation
+       * @summary Translates text in batches by using the Qwen multimodal translation model.
        *
        * @param request BatchTranslateRequest
        * @return BatchTranslateResponse
@@ -55,6 +55,24 @@ namespace AnyTrans20250707
        * @return BatchTranslateForHtmlResponse
        */
       Models::BatchTranslateForHtmlResponse batchTranslateForHtml(const Models::BatchTranslateForHtmlRequest &request);
+
+      /**
+       * @summary 翻译结果缓存
+       *
+       * @param request CacheTranslateRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CacheTranslateResponse
+       */
+      Models::CacheTranslateResponse cacheTranslateWithOptions(const Models::CacheTranslateRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 翻译结果缓存
+       *
+       * @param request CacheTranslateRequest
+       * @return CacheTranslateResponse
+       */
+      Models::CacheTranslateResponse cacheTranslate(const Models::CacheTranslateRequest &request);
 
       /**
        * @summary Gets the results of a document translation task from Tongyi Multimodal Translation.
@@ -133,7 +151,7 @@ namespace AnyTrans20250707
       Models::GetLongTextTranslateTaskResponse getLongTextTranslateTask(const Models::GetLongTextTranslateTaskRequest &request);
 
       /**
-       * @summary Submit a document translation task to Tongyi Multimodal Translation.
+       * @summary Submits a document translation task.
        *
        * @param tmpReq SubmitDocTranslateTaskRequest
        * @param headers map
@@ -143,7 +161,7 @@ namespace AnyTrans20250707
       Models::SubmitDocTranslateTaskResponse submitDocTranslateTaskWithOptions(const Models::SubmitDocTranslateTaskRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Submit a document translation task to Tongyi Multimodal Translation.
+       * @summary Submits a document translation task.
        *
        * @param request SubmitDocTranslateTaskRequest
        * @return SubmitDocTranslateTaskResponse
@@ -187,7 +205,7 @@ namespace AnyTrans20250707
       Models::SubmitImageTranslateTaskResponse submitImageTranslateTask(const Models::SubmitImageTranslateTaskRequest &request);
 
       /**
-       * @summary Submitting a long text translation task using Translate Multimodal.
+       * @summary Submits a long text translation task.
        *
        * @param tmpReq SubmitLongTextTranslateTaskRequest
        * @param headers map
@@ -197,7 +215,7 @@ namespace AnyTrans20250707
       Models::SubmitLongTextTranslateTaskResponse submitLongTextTranslateTaskWithOptions(const Models::SubmitLongTextTranslateTaskRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Submitting a long text translation task using Translate Multimodal.
+       * @summary Submits a long text translation task.
        *
        * @param request SubmitLongTextTranslateTaskRequest
        * @return SubmitLongTextTranslateTaskResponse
@@ -205,7 +223,7 @@ namespace AnyTrans20250707
       Models::SubmitLongTextTranslateTaskResponse submitLongTextTranslateTask(const Models::SubmitLongTextTranslateTaskRequest &request);
 
       /**
-       * @summary Editing the Tongyi Multimodal Translation termbase
+       * @summary Edits the glossary for Tongyi multimodal translation.
        *
        * @param tmpReq TermEditRequest
        * @param headers map
@@ -215,7 +233,7 @@ namespace AnyTrans20250707
       Models::TermEditResponse termEditWithOptions(const Models::TermEditRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Editing the Tongyi Multimodal Translation termbase
+       * @summary Edits the glossary for Tongyi multimodal translation.
        *
        * @param request TermEditRequest
        * @return TermEditResponse
@@ -223,7 +241,7 @@ namespace AnyTrans20250707
       Models::TermEditResponse termEdit(const Models::TermEditRequest &request);
 
       /**
-       * @summary Queries the Tongyi Multimodal Translation termbase for intervention terms.
+       * @summary Queries the glossary for Tongyi multimodal translation.
        *
        * @param tmpReq TermQueryRequest
        * @param headers map
@@ -233,7 +251,7 @@ namespace AnyTrans20250707
       Models::TermQueryResponse termQueryWithOptions(const Models::TermQueryRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the Tongyi Multimodal Translation termbase for intervention terms.
+       * @summary Queries the glossary for Tongyi multimodal translation.
        *
        * @param request TermQueryRequest
        * @return TermQueryResponse
@@ -241,7 +259,7 @@ namespace AnyTrans20250707
       Models::TermQueryResponse termQuery(const Models::TermQueryRequest &request);
 
       /**
-       * @summary Tongyi Multimodal Translation: Text Translation
+       * @summary Translates text by using the Tongyi multimodal translation model.
        *
        * @param tmpReq TextTranslateRequest
        * @param headers map
@@ -251,7 +269,7 @@ namespace AnyTrans20250707
       Models::TextTranslateResponse textTranslateWithOptions(const Models::TextTranslateRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Tongyi Multimodal Translation: Text Translation
+       * @summary Translates text by using the Tongyi multimodal translation model.
        *
        * @param request TextTranslateRequest
        * @return TextTranslateResponse

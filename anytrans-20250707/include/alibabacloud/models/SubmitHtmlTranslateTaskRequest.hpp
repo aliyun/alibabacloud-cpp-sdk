@@ -336,7 +336,7 @@ namespace Models
     protected:
       // Provides specific configuration settings for the translation task.
       shared_ptr<Ext::Config> config_ {};
-      // A natural language prompt in English to guide the model\\"s translation style.
+      // A natural language prompt in English to guide the model\"s translation style.
       shared_ptr<string> domainHint_ {};
       // A list of translation examples.
       shared_ptr<vector<Ext::Examples>> examples_ {};

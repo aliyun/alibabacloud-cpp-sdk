@@ -88,9 +88,9 @@ namespace Models
     protected:
       // The task status.
       shared_ptr<string> status_ {};
-      // The document translation task ID.
+      // The ID of the document translation task.
       shared_ptr<string> taskId_ {};
-      // User-defined passthrough data. The translation service returns this data without processing it. This is useful for analytics tracking.
+      // The custom pass-through data defined by the user. The translation service does not process the data and returns it as is. This is used for scenarios such as instrumentation.
       shared_ptr<string> trackingData_ {};
     };
 
@@ -143,15 +143,15 @@ namespace Models
   protected:
     // The response status code.
     shared_ptr<string> code_ {};
-    // The response data.
+    // The returned data.
     shared_ptr<SubmitDocTranslateTaskResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<string> httpStatusCode_ {};
     // The response message.
     shared_ptr<string> message_ {};
-    // The request ID, used to trace the API call.
+    // The request ID, which is used to trace the API call chain.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful.
+    // Indicates whether the call is successful.
     shared_ptr<bool> success_ {};
   };
 

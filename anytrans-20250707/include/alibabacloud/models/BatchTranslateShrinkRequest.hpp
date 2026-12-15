@@ -103,9 +103,9 @@ namespace Models
 
 
   protected:
-    // The name of the calling application.
+    // The call source.
     shared_ptr<string> appName_ {};
-    // The extended parameters that control translation features.
+    // The extended parameters used to control the translation feature.
     shared_ptr<string> extShrink_ {};
     // The translation format.
     shared_ptr<string> format_ {};
@@ -119,11 +119,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> targetLanguage_ {};
-    // A map of texts to translate, in which the key is a custom identifier and the value is the source text.
+    // The text to be translated in batches.
     // 
     // This parameter is required.
     shared_ptr<string> textShrink_ {};
-    // The ID of the Model Studio workspace used for this request.
+    // The ID of the Model Studio workspace used for the current request.
     // 
     // This parameter is required.
     shared_ptr<string> workspaceId_ {};
