@@ -411,6 +411,28 @@ namespace Cms20240330
       Models::CreateDeliveryTaskResponse createDeliveryTask(const Models::CreateDeliveryTaskRequest &request);
 
       /**
+       * @summary Creates a skill.
+       *
+       * @description Creates a skill.
+       *
+       * @param request CreateDigitalEmployeeSkillRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateDigitalEmployeeSkillResponse
+       */
+      Models::CreateDigitalEmployeeSkillResponse createDigitalEmployeeSkillWithOptions(const string &name, const Models::CreateDigitalEmployeeSkillRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a skill.
+       *
+       * @description Creates a skill.
+       *
+       * @param request CreateDigitalEmployeeSkillRequest
+       * @return CreateDigitalEmployeeSkillResponse
+       */
+      Models::CreateDigitalEmployeeSkillResponse createDigitalEmployeeSkill(const string &name, const Models::CreateDigitalEmployeeSkillRequest &request);
+
+      /**
        * @summary Creates storage for EntityStore.
        *
        * @param request CreateEntityStoreRequest
@@ -535,6 +557,24 @@ namespace Cms20240330
        * @return CreateNotifyPolicyResponse
        */
       Models::CreateNotifyPolicyResponse createNotifyPolicy(const Models::CreateNotifyPolicyRequest &request);
+
+      /**
+       * @summary Creates a notification policy.
+       *
+       * @param request CreateNotifyStrategyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateNotifyStrategyResponse
+       */
+      Models::CreateNotifyStrategyResponse createNotifyStrategyWithOptions(const Models::CreateNotifyStrategyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a notification policy.
+       *
+       * @param request CreateNotifyStrategyRequest
+       * @return CreateNotifyStrategyResponse
+       */
+      Models::CreateNotifyStrategyResponse createNotifyStrategy(const Models::CreateNotifyStrategyRequest &request);
 
       /**
        * @summary Creates an on-call schedule.
@@ -761,6 +801,24 @@ namespace Cms20240330
        * @return CreateTicketResponse
        */
       Models::CreateTicketResponse createTicket(const Models::CreateTicketRequest &request);
+
+      /**
+       * @summary Creates an event processing flow.
+       *
+       * @param request CreateTransformerRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateTransformerResponse
+       */
+      Models::CreateTransformerResponse createTransformerWithOptions(const Models::CreateTransformerRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates an event processing flow.
+       *
+       * @param request CreateTransformerRequest
+       * @return CreateTransformerResponse
+       */
+      Models::CreateTransformerResponse createTransformer(const Models::CreateTransformerRequest &request);
 
       /**
        * @summary Creates a Umodel configuration.
@@ -1117,6 +1175,50 @@ namespace Cms20240330
        * @return DeleteDeliveryTaskResponse
        */
       Models::DeleteDeliveryTaskResponse deleteDeliveryTask(const string &taskId, const Models::DeleteDeliveryTaskRequest &request);
+
+      /**
+       * @summary Deletes a digital employee.
+       *
+       * @description Deletes a digital employee.
+       *
+       * @param request DeleteDigitalEmployeeRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteDigitalEmployeeResponse
+       */
+      Models::DeleteDigitalEmployeeResponse deleteDigitalEmployeeWithOptions(const string &name, const Models::DeleteDigitalEmployeeRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a digital employee.
+       *
+       * @description Deletes a digital employee.
+       *
+       * @param request DeleteDigitalEmployeeRequest
+       * @return DeleteDigitalEmployeeResponse
+       */
+      Models::DeleteDigitalEmployeeResponse deleteDigitalEmployee(const string &name, const Models::DeleteDigitalEmployeeRequest &request);
+
+      /**
+       * @summary Deletes a skill.
+       *
+       * @description Deletes a skill.
+       *
+       * @param request DeleteDigitalEmployeeSkillRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteDigitalEmployeeSkillResponse
+       */
+      Models::DeleteDigitalEmployeeSkillResponse deleteDigitalEmployeeSkillWithOptions(const string &name, const string &skillName, const Models::DeleteDigitalEmployeeSkillRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a skill.
+       *
+       * @description Deletes a skill.
+       *
+       * @param request DeleteDigitalEmployeeSkillRequest
+       * @return DeleteDigitalEmployeeSkillResponse
+       */
+      Models::DeleteDigitalEmployeeSkillResponse deleteDigitalEmployeeSkill(const string &name, const string &skillName, const Models::DeleteDigitalEmployeeSkillRequest &request);
 
       /**
        * @summary Deletes an architecture document from the entity portrait.
@@ -1501,6 +1603,50 @@ namespace Cms20240330
       Models::DeleteSubscriptionResponse deleteSubscription(const string &subscriptionId, const Models::DeleteSubscriptionRequest &request);
 
       /**
+       * @summary Deletes a session.
+       *
+       * @description Deletes a session.
+       *
+       * @param request DeleteThreadRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteThreadResponse
+       */
+      Models::DeleteThreadResponse deleteThreadWithOptions(const string &name, const string &threadId, const Models::DeleteThreadRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a session.
+       *
+       * @description Deletes a session.
+       *
+       * @param request DeleteThreadRequest
+       * @return DeleteThreadResponse
+       */
+      Models::DeleteThreadResponse deleteThread(const string &name, const string &threadId, const Models::DeleteThreadRequest &request);
+
+      /**
+       * @summary Deletes an event processing flow.
+       *
+       * @description Deletes an event processing flow by ID.
+       *
+       * @param request DeleteTransformerRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteTransformerResponse
+       */
+      Models::DeleteTransformerResponse deleteTransformerWithOptions(const string &transformerId, const Models::DeleteTransformerRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes an event processing flow.
+       *
+       * @description Deletes an event processing flow by ID.
+       *
+       * @param request DeleteTransformerRequest
+       * @return DeleteTransformerResponse
+       */
+      Models::DeleteTransformerResponse deleteTransformer(const string &transformerId, const Models::DeleteTransformerRequest &request);
+
+      /**
        * @summary Deletes a Umodel configuration.
        *
        * @description Deletes a Umodel from a specified workspace.
@@ -1621,6 +1767,28 @@ namespace Cms20240330
       Models::DescribeRegionsResponse describeRegions(const Models::DescribeRegionsRequest &request);
 
       /**
+       * @summary Pauses an integration.
+       *
+       * @description Pauses the integration feature based on the specified integration UUID.
+       *
+       * @param request DisableAlertEventIntegrationPolicyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DisableAlertEventIntegrationPolicyResponse
+       */
+      Models::DisableAlertEventIntegrationPolicyResponse disableAlertEventIntegrationPolicyWithOptions(const string &alertEventIntegrationPolicyId, const Models::DisableAlertEventIntegrationPolicyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Pauses an integration.
+       *
+       * @description Pauses the integration feature based on the specified integration UUID.
+       *
+       * @param request DisableAlertEventIntegrationPolicyRequest
+       * @return DisableAlertEventIntegrationPolicyResponse
+       */
+      Models::DisableAlertEventIntegrationPolicyResponse disableAlertEventIntegrationPolicy(const string &alertEventIntegrationPolicyId, const Models::DisableAlertEventIntegrationPolicyRequest &request);
+
+      /**
        * @summary Pauses a silence policy.
        *
        * @description Pauses a specified silence policy. After the pause succeeds, the service refreshes the runtime cache through asynchronous messages. After the refresh is complete, the policy no longer participates in event silencing evaluation, but events may still be processed based on the pre-pause state for a short period. If the specified silence policy does not exist, ResourceNotFound is returned.
@@ -1665,6 +1833,24 @@ namespace Cms20240330
       Models::DisableNotifyPolicyResponse disableNotifyPolicy(const string &uuid, const Models::DisableNotifyPolicyRequest &request);
 
       /**
+       * @summary Pauses a notification policy.
+       *
+       * @param request DisableNotifyStrategyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DisableNotifyStrategyResponse
+       */
+      Models::DisableNotifyStrategyResponse disableNotifyStrategyWithOptions(const string &notifyStrategyId, const Models::DisableNotifyStrategyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Pauses a notification policy.
+       *
+       * @param request DisableNotifyStrategyRequest
+       * @return DisableNotifyStrategyResponse
+       */
+      Models::DisableNotifyStrategyResponse disableNotifyStrategy(const string &notifyStrategyId, const Models::DisableNotifyStrategyRequest &request);
+
+      /**
        * @summary Disables a subscription.
        *
        * @param request DisableSubscriptionRequest
@@ -1681,6 +1867,46 @@ namespace Cms20240330
        * @return DisableSubscriptionResponse
        */
       Models::DisableSubscriptionResponse disableSubscription(const string &subscriptionId, const Models::DisableSubscriptionRequest &request);
+
+      /**
+       * @summary Disables an event processing flow.
+       *
+       * @param request DisableTransformerRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DisableTransformerResponse
+       */
+      Models::DisableTransformerResponse disableTransformerWithOptions(const string &transformerId, const Models::DisableTransformerRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Disables an event processing flow.
+       *
+       * @param request DisableTransformerRequest
+       * @return DisableTransformerResponse
+       */
+      Models::DisableTransformerResponse disableTransformer(const string &transformerId, const Models::DisableTransformerRequest &request);
+
+      /**
+       * @summary Starts the integration.
+       *
+       * @description Starts an integration based on the specified ID.
+       *
+       * @param request EnableAlertEventIntegrationPolicyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return EnableAlertEventIntegrationPolicyResponse
+       */
+      Models::EnableAlertEventIntegrationPolicyResponse enableAlertEventIntegrationPolicyWithOptions(const string &alertEventIntegrationPolicyId, const Models::EnableAlertEventIntegrationPolicyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Starts the integration.
+       *
+       * @description Starts an integration based on the specified ID.
+       *
+       * @param request EnableAlertEventIntegrationPolicyRequest
+       * @return EnableAlertEventIntegrationPolicyResponse
+       */
+      Models::EnableAlertEventIntegrationPolicyResponse enableAlertEventIntegrationPolicy(const string &alertEventIntegrationPolicyId, const Models::EnableAlertEventIntegrationPolicyRequest &request);
 
       /**
        * @summary Enables a silence policy.
@@ -1725,6 +1951,24 @@ namespace Cms20240330
        * @return EnableNotifyPolicyResponse
        */
       Models::EnableNotifyPolicyResponse enableNotifyPolicy(const string &uuid, const Models::EnableNotifyPolicyRequest &request);
+
+      /**
+       * @summary Enables a notification policy.
+       *
+       * @param request EnableNotifyStrategyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return EnableNotifyStrategyResponse
+       */
+      Models::EnableNotifyStrategyResponse enableNotifyStrategyWithOptions(const string &notifyStrategyId, const Models::EnableNotifyStrategyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Enables a notification policy.
+       *
+       * @param request EnableNotifyStrategyRequest
+       * @return EnableNotifyStrategyResponse
+       */
+      Models::EnableNotifyStrategyResponse enableNotifyStrategy(const string &notifyStrategyId, const Models::EnableNotifyStrategyRequest &request);
 
       /**
        * @summary Starts a subscription.
@@ -1903,6 +2147,28 @@ namespace Cms20240330
        * @return GetAlertActionResponse
        */
       Models::GetAlertActionResponse getAlertAction(const string &alertActionId, const Models::GetAlertActionRequest &request);
+
+      /**
+       * @summary Retrieves an integration.
+       *
+       * @description Retrieves an integration based on the specified ID.
+       *
+       * @param request GetAlertEventIntegrationPolicyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetAlertEventIntegrationPolicyResponse
+       */
+      Models::GetAlertEventIntegrationPolicyResponse getAlertEventIntegrationPolicyWithOptions(const string &alertEventIntegrationPolicyId, const Models::GetAlertEventIntegrationPolicyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves an integration.
+       *
+       * @description Retrieves an integration based on the specified ID.
+       *
+       * @param request GetAlertEventIntegrationPolicyRequest
+       * @return GetAlertEventIntegrationPolicyResponse
+       */
+      Models::GetAlertEventIntegrationPolicyResponse getAlertEventIntegrationPolicy(const string &alertEventIntegrationPolicyId, const Models::GetAlertEventIntegrationPolicyRequest &request);
 
       /**
        * @summary Queries the business trace.
@@ -2427,6 +2693,24 @@ namespace Cms20240330
        * @return GetNotifyPolicyResponse
        */
       Models::GetNotifyPolicyResponse getNotifyPolicy(const Models::GetNotifyPolicyRequest &request);
+
+      /**
+       * @summary Retrieves the notification policy.
+       *
+       * @param request GetNotifyStrategyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetNotifyStrategyResponse
+       */
+      Models::GetNotifyStrategyResponse getNotifyStrategyWithOptions(const string &notifyStrategyId, const Models::GetNotifyStrategyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the notification policy.
+       *
+       * @param request GetNotifyStrategyRequest
+       * @return GetNotifyStrategyResponse
+       */
+      Models::GetNotifyStrategyResponse getNotifyStrategy(const string &notifyStrategyId, const Models::GetNotifyStrategyRequest &request);
 
       /**
        * @summary Retrieves the on-call schedule.
@@ -3129,6 +3413,28 @@ namespace Cms20240330
        * @return ListDeliveryTasksResponse
        */
       Models::ListDeliveryTasksResponse listDeliveryTasks(const Models::ListDeliveryTasksRequest &request);
+
+      /**
+       * @summary Lists skill versions.
+       *
+       * @description Lists historical skill versions.
+       *
+       * @param request ListDigitalEmployeeSkillVersionsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListDigitalEmployeeSkillVersionsResponse
+       */
+      Models::ListDigitalEmployeeSkillVersionsResponse listDigitalEmployeeSkillVersionsWithOptions(const string &name, const string &skillName, const Models::ListDigitalEmployeeSkillVersionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Lists skill versions.
+       *
+       * @description Lists historical skill versions.
+       *
+       * @param request ListDigitalEmployeeSkillVersionsRequest
+       * @return ListDigitalEmployeeSkillVersionsResponse
+       */
+      Models::ListDigitalEmployeeSkillVersionsResponse listDigitalEmployeeSkillVersions(const string &name, const string &skillName, const Models::ListDigitalEmployeeSkillVersionsRequest &request);
 
       /**
        * @summary Lists skills.
@@ -4007,6 +4313,28 @@ namespace Cms20240330
       Models::ResendVerifyActivateResponse resendVerifyActivate(const string &contactId, const Models::ResendVerifyActivateRequest &request);
 
       /**
+       * @summary Resolves an incident.
+       *
+       * @description Resolves a specified incident and marks it as resolved.
+       *
+       * @param request ResolveIncidentRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ResolveIncidentResponse
+       */
+      Models::ResolveIncidentResponse resolveIncidentWithOptions(const string &uuid, const Models::ResolveIncidentRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Resolves an incident.
+       *
+       * @description Resolves a specified incident and marks it as resolved.
+       *
+       * @param request ResolveIncidentRequest
+       * @return ResolveIncidentResponse
+       */
+      Models::ResolveIncidentResponse resolveIncident(const string &uuid, const Models::ResolveIncidentRequest &request);
+
+      /**
        * @summary Searches the context.
        *
        * @param request SearchContextRequest
@@ -4155,6 +4483,50 @@ namespace Cms20240330
        * @return UpdateAlertActionResponse
        */
       Models::UpdateAlertActionResponse updateAlertAction(const string &alertActionId, const Models::UpdateAlertActionRequest &request);
+
+      /**
+       * @summary Updates the integration.
+       *
+       * @description Updates the integration configuration.
+       *
+       * @param request UpdateAlertEventIntegrationPolicyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateAlertEventIntegrationPolicyResponse
+       */
+      Models::UpdateAlertEventIntegrationPolicyResponse updateAlertEventIntegrationPolicyWithOptions(const string &alertEventIntegrationPolicyId, const Models::UpdateAlertEventIntegrationPolicyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates the integration.
+       *
+       * @description Updates the integration configuration.
+       *
+       * @param request UpdateAlertEventIntegrationPolicyRequest
+       * @return UpdateAlertEventIntegrationPolicyResponse
+       */
+      Models::UpdateAlertEventIntegrationPolicyResponse updateAlertEventIntegrationPolicy(const string &alertEventIntegrationPolicyId, const Models::UpdateAlertEventIntegrationPolicyRequest &request);
+
+      /**
+       * @summary Updates the integration key.
+       *
+       * @description Updates the integration key.
+       *
+       * @param request UpdateAlertEventIntegrationPolicyTokenRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateAlertEventIntegrationPolicyTokenResponse
+       */
+      Models::UpdateAlertEventIntegrationPolicyTokenResponse updateAlertEventIntegrationPolicyTokenWithOptions(const string &alertEventIntegrationPolicyId, const Models::UpdateAlertEventIntegrationPolicyTokenRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates the integration key.
+       *
+       * @description Updates the integration key.
+       *
+       * @param request UpdateAlertEventIntegrationPolicyTokenRequest
+       * @return UpdateAlertEventIntegrationPolicyTokenResponse
+       */
+      Models::UpdateAlertEventIntegrationPolicyTokenResponse updateAlertEventIntegrationPolicyToken(const string &alertEventIntegrationPolicyId, const Models::UpdateAlertEventIntegrationPolicyTokenRequest &request);
 
       /**
        * @summary Updates a notification template.
@@ -4363,6 +4735,28 @@ namespace Cms20240330
        * @return UpdateDeliveryTaskResponse
        */
       Models::UpdateDeliveryTaskResponse updateDeliveryTask(const string &taskId, const Models::UpdateDeliveryTaskRequest &request);
+
+      /**
+       * @summary Updates a skill.
+       *
+       * @description Updates a skill.
+       *
+       * @param request UpdateDigitalEmployeeSkillRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateDigitalEmployeeSkillResponse
+       */
+      Models::UpdateDigitalEmployeeSkillResponse updateDigitalEmployeeSkillWithOptions(const string &name, const string &skillName, const Models::UpdateDigitalEmployeeSkillRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates a skill.
+       *
+       * @description Updates a skill.
+       *
+       * @param request UpdateDigitalEmployeeSkillRequest
+       * @return UpdateDigitalEmployeeSkillResponse
+       */
+      Models::UpdateDigitalEmployeeSkillResponse updateDigitalEmployeeSkill(const string &name, const string &skillName, const Models::UpdateDigitalEmployeeSkillRequest &request);
 
       /**
        * @summary Updates the specified policy.
@@ -4663,6 +5057,24 @@ namespace Cms20240330
        * @return UpdateSubscriptionResponse
        */
       Models::UpdateSubscriptionResponse updateSubscription(const string &subscriptionId, const Models::UpdateSubscriptionRequest &request);
+
+      /**
+       * @summary Updates an event processing flow.
+       *
+       * @param request UpdateTransformerRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateTransformerResponse
+       */
+      Models::UpdateTransformerResponse updateTransformerWithOptions(const string &transformerId, const Models::UpdateTransformerRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates an event processing flow.
+       *
+       * @param request UpdateTransformerRequest
+       * @return UpdateTransformerResponse
+       */
+      Models::UpdateTransformerResponse updateTransformer(const string &transformerId, const Models::UpdateTransformerRequest &request);
 
       /**
        * @summary Updates the configuration of a Umodel.
