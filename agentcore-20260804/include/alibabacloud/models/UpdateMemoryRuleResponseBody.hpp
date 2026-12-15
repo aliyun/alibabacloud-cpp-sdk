@@ -110,7 +110,7 @@ namespace Models
 
 
       protected:
-        // The strategy-level instruction. It takes effect together with the store-level instruction. In case of a conflict, this field takes precedence.
+        // The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.
         shared_ptr<string> instruction_ {};
         // type
         // 

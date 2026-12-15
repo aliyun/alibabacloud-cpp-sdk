@@ -157,7 +157,7 @@ namespace Models
 
 
         protected:
-          // The purpose description of the current API path.
+          // The description of the purpose of the current API path.
           shared_ptr<string> description_ {};
           // The API path corresponding to the current protocol.
           // 
@@ -193,14 +193,14 @@ namespace Models
 
 
       protected:
-        // The request header configuration for the current protocol. The key is the header name and the value is a string.
+        // The request header configuration for the current protocol, where the key is the header name and the value is a string.
         shared_ptr<map<string, string>> headers_ {};
         // The list of API paths corresponding to the current protocol.
         shared_ptr<vector<Protocol::Paths>> paths_ {};
         // The invoke Protocol Type. Valid values:
-        // - agui: AG-UI protocol.
-        // - openai-chat-completion: OpenAI Chat Completions compatible protocol.
-        // - custom: Custom protocol.
+        // - agui: The AG-UI protocol.
+        // - openai-chat-completion: The OpenAI Chat Completions compatible protocol.
+        // - custom: A custom protocol.
         // 
         // This parameter is required.
         shared_ptr<string> type_ {};
@@ -275,7 +275,7 @@ namespace Models
         shared_ptr<string> crc64_ {};
         // The ETag of the code package object.
         shared_ptr<string> etag_ {};
-        // The original code package file name.
+        // The name of the original code package file.
         shared_ptr<string> fileName_ {};
         // The compressed size of the code package.
         shared_ptr<int64_t> fileSize_ {};
@@ -401,9 +401,9 @@ namespace Models
         protected:
           // The account to which the ACR image belongs. By default, this is processed as current. For cross-account access, use other.
           shared_ptr<string> accountType_ {};
-          // The custom container startup command and parameters. If not specified, the default startup method of the image is used.
+          // The custom container startup command and parameters. If not configured, the default startup method of the image is used.
           shared_ptr<string> entrypoint_ {};
-          // The original image address for cross-account ACR. This parameter is required when explicitly submitting the source. Specify registry/namespace/repo:tag or registry/namespace/repo@sha256:<64-bit lowercase hexadecimal>, omitting the protocol prefix. Both address formats support direct pulling and caching.
+          // The original image address for cross-account ACR. This parameter is required when explicitly submitting the source. Specify the address in the registry/namespace/repo:tag or registry/namespace/repo@sha256:<64-bit lowercase hexadecimal> format, omitting the protocol prefix. Both address formats support direct pulling and caching.
           shared_ptr<string> image_ {};
           // The ACR Enterprise instance ID.
           shared_ptr<string> instanceId_ {};
@@ -413,10 +413,7 @@ namespace Models
           shared_ptr<string> repo_ {};
           // The image tag.
           shared_ptr<string> tag_ {};
-          // The source type of the image. Valid values:
-          // - acr: ACR image.
-          // - custom: Custom image source.
-          // For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.
+          // The source type of the image. A value of acr indicates an ACR image, and a value of custom indicates a custom image source. For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.
           // 
           // This parameter is required.
           shared_ptr<string> type_ {};
@@ -469,15 +466,15 @@ namespace Models
 
 
         protected:
-          // The startup command for the code package. This parameter is required in code package mode. The working directory is the root directory of the extracted code, which is /code. Example: python main.py. Quotes and escapes are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use a script within the package.
+          // The startup command for the code package. This parameter is required in code package mode. The working directory is the root directory of the extracted code, which is /code. Example: python main.py. Quotes and escape characters are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use a script within the package.
           // 
           // This parameter is required.
           shared_ptr<string> entrypoint_ {};
-          // The identifier of the code runtime environment for the current saved configuration. The runtime image uses a saved snapshot. Adding a new version to the directory does not automatically change the existing configuration.
+          // The identifier of the code runtime environment for the current saved configuration. The runtime image uses a saved snapshot. Adding a new version to the catalog does not automatically change the existing configuration.
           // 
           // This parameter is required.
           shared_ptr<string> languageRuntime_ {};
-          // The fixed oss:// address of the platform code package referenced by the current saved configuration. This address does not include the signature parameters of the source HTTPS link. You can use this address to reuse an existing code package. To download the content, call GetAgentCodePackageDownloadUrl.
+          // The fixed oss:// address of the platform code package referenced by the current saved configuration, excluding the signature parameters of the source HTTPS link. You can use this address to reuse an existing code package. To download the content, call the GetAgentCodePackageDownloadUrl operation.
           // 
           // This parameter is required.
           shared_ptr<string> sourceUri_ {};
@@ -511,7 +508,7 @@ namespace Models
 
 
       protected:
-        // The code package deployment configuration. This parameter is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies are packaged by the user. The platform does not install dependencies or perform online builds.
+        // The code package deployment configuration, which is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies are packaged by the user. The platform does not install dependencies or perform online builds.
         shared_ptr<Artifact::Code> code_ {};
         // The container image deployment configuration.
         shared_ptr<Artifact::Container> container_ {};
@@ -644,23 +641,23 @@ namespace Models
 
 
     protected:
-      // The inbound access method.
+      // The inbound access mode.
       shared_ptr<string> accessMode_ {};
       // The user access scope.
       shared_ptr<string> accessScope_ {};
-      // The unique identifier of the custom code or image agent. You can obtain this ID from the response of CreateCustomAgent or ListCustomAgents.
+      // The unique identifier of the custom code or image agent. You can obtain this ID from the response of the CreateCustomAgent or ListCustomAgents operation.
       shared_ptr<string> agentId_ {};
       // The agent artifact.
       shared_ptr<Items::Artifact> artifact_ {};
       // The current saved code package information.
       shared_ptr<Items::CodePackageInfo> codePackageInfo_ {};
-      // The agent creation method. CUSTOM is returned for custom code or image agents.
+      // The creation method of the agent. Returns CUSTOM for custom code or image agents.
       shared_ptr<string> createMode_ {};
-      // The time when the agent was created. The time follows the ISO 8601 format. A trailing Z indicates the UTC time zone, and fractional seconds may be included.
+      // The time when the agent was created, in ISO 8601 format. The trailing Z indicates the UTC time zone, and fractional seconds may be included.
       shared_ptr<string> createdAt_ {};
-      // The agent deployment method. MANAGED is returned for custom code or image agents deployed and managed by the platform.
+      // The deployment method of the agent. Returns MANAGED for custom code or image agents that are deployed and managed by the platform.
       shared_ptr<string> deployType_ {};
-      // The description of the agent\"s purpose.
+      // The description of the agent.
       shared_ptr<string> description_ {};
       // The latest configuration version number. Updates with the same configuration may retain the original version number. This field does not indicate that the configuration has taken effect.
       shared_ptr<int64_t> latestSpecVersion_ {};
@@ -677,9 +674,9 @@ namespace Models
       // - Updating: The agent is being updated.
       // - Deleting: The agent is being deleted.
       // - Deleted: The agent is deleted.
-      // To query the execution progress of the latest configuration, call GetCustomAgent.
+      // To query the execution progress of the latest configuration, call the GetCustomAgent operation.
       shared_ptr<string> status_ {};
-      // The time when the agent was last updated. The time follows the ISO 8601 format. A trailing Z indicates the UTC time zone, and fractional seconds may be included.
+      // The time when the agent was last updated, in ISO 8601 format. The trailing Z indicates the UTC time zone, and fractional seconds may be included.
       shared_ptr<string> updatedAt_ {};
       // The ID of the workspace to which the custom code or image agent belongs.
       shared_ptr<string> workspaceId_ {};
@@ -758,17 +755,17 @@ namespace Models
     shared_ptr<string> code_ {};
     // The HTTP status code of the request. The value is 200 if the request is successful.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The summary list of custom code or image agents on the current page. To query the complete configuration and the execution results of the latest version, call GetCustomAgent.
+    // The summary list of custom code or image agents on the current page. To query the complete configuration and the execution results of the latest version, call the GetCustomAgent operation.
     shared_ptr<vector<ListCustomAgentsResponseBody::Items>> items_ {};
     // The maximum number of entries returned per page for this query.
     shared_ptr<int32_t> maxResults_ {};
-    // The message that describes the processing result of the request. The value is success when the request succeeds.
+    // The message that describes the processing result of the request. The value is success if the request is successful.
     shared_ptr<string> message_ {};
     // The opaque token used to query the next page. An empty value indicates that no more pages exist. Pass this token as-is in subsequent requests.
     shared_ptr<string> nextToken_ {};
-    // The unique identifier of the request, used to locate and troubleshoot issues.
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
-    // Specifies whether the request was processed successfully. A value of true indicates that the request was processed successfully. A successful creation, update, or deletion does not mean that the background operation is complete.
+    // Indicates whether the request was processed successfully. A value of true indicates that the request was processed successfully. However, a successful creation, update, or deletion does not mean that the background operation is complete.
     shared_ptr<bool> success_ {};
     // The total number of custom code or image agents that meet the query conditions in the specified workspace.
     shared_ptr<int64_t> totalCount_ {};

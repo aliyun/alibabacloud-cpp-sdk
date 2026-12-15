@@ -163,7 +163,7 @@ namespace Models
       shared_ptr<string> agentCoreUserId_ {};
       // The authentication method of the user. A value of password indicates that local password authentication in the workspace is used. A value of dingtalk or feishu indicates that the user is synchronized and authenticated by the corresponding external identity provider.
       shared_ptr<string> authMethod_ {};
-      // The creation time in UTC format based on RFC 3339.
+      // The time when the user was created. The time is displayed in UTC and follows the RFC 3339 format.
       shared_ptr<string> createdAt_ {};
       // The display name of the user. It must be 1 to 32 characters in length.
       shared_ptr<string> displayName_ {};
@@ -171,13 +171,13 @@ namespace Models
       shared_ptr<string> email_ {};
       // The username. It must be unique within the workspace, contain only lowercase letters, digits, and hyphens, start and end with a lowercase letter or digit, and be 1 to 32 characters in length.
       shared_ptr<string> name_ {};
-      // The note for the user. It can be up to 1,024 characters in length.
+      // The remarks for the user. It can be up to 1,024 characters in length.
       shared_ptr<string> note_ {};
       // The region ID of the resource.
       shared_ptr<string> regionId_ {};
       // The user status. Valid values: Creating, Active, Updating, Deleting, Failed, and DeleteFailed.
       shared_ptr<string> status_ {};
-      // The last update time in UTC format based on RFC 3339.
+      // The time when the user was last modified. The time is displayed in UTC and follows the RFC 3339 format.
       shared_ptr<string> updatedAt_ {};
       // The workspace ID.
       shared_ptr<string> workspaceId_ {};

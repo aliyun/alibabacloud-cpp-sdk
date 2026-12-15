@@ -240,7 +240,7 @@ namespace Models
       shared_ptr<string> createdAt_ {};
       // The team description.
       shared_ptr<string> description_ {};
-      // The team name. It can only contain lowercase letters, digits, and hyphens, must start and end with a lowercase letter or digit, and must be 1 to 128 characters in length.
+      // The team name. It can only contain lowercase letters, digits, and hyphens, must start and end with a lowercase letter or a digit, and must be 1 to 128 characters in length.
       shared_ptr<string> name_ {};
       // The team status. Valid values: Creating, Active, Updating, Deleting, Failed, Deleted.
       shared_ptr<string> status_ {};

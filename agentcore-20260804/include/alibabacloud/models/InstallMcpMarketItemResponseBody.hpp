@@ -163,7 +163,7 @@ namespace Models
         shared_ptr<string> schemaVersion_ {};
         // The template input schema, represented as a JSON Schema string.
         shared_ptr<string> templateInputSchema_ {};
-        // Indicates whether an updated template version is available.
+        // Specifies whether an update is available for the template version.
         shared_ptr<bool> updateAvailable_ {};
       };
 
@@ -195,7 +195,7 @@ namespace Models
 
 
       protected:
-        // The ID of the MCP marketplace template.
+        // The MCP marketplace template ID.
         shared_ptr<string> marketItemId_ {};
       };
 
@@ -339,21 +339,21 @@ namespace Models
 
 
         protected:
-          // The CPU specifications. Unit: cores. Default value: 0.25.
+          // The CPU specification, in cores. Default value: 0.25.
           shared_ptr<double> cpu_ {};
-          // The size of the temporary disk. Unit: MB. Valid values: 512 and 10240.
+          // The size of the temporary disk, in MB. Valid values: 512 and 10240.
           shared_ptr<int32_t> diskSize_ {};
           // The environment variables.
           shared_ptr<map<string, string>> environmentVariables_ {};
-          // The ARN of the RAM role used by user code to access downstream Alibaba Cloud resources.
+          // The ARN of the RAM role used when user code accesses downstream Alibaba Cloud resources.
           shared_ptr<string> executionRoleArn_ {};
           // The maximum number of concurrent requests per instance. Default value: 200.
           shared_ptr<int32_t> instanceConcurrency_ {};
-          // The memory specifications. Unit: MB. Default value: 512.
+          // The memory size, in MB. Default value: 512.
           shared_ptr<int32_t> memory_ {};
           // Default value: 9000.
           shared_ptr<int32_t> port_ {};
-          // The timeout period of the function. Unit: seconds. Default value: 300.
+          // The function timeout period, in seconds. Default value: 300.
           shared_ptr<int32_t> timeout_ {};
         };
 
@@ -438,9 +438,9 @@ namespace Models
         protected:
           // Specifies whether to enable parameter transformation and result enhancement.
           shared_ptr<bool> enabled_ {};
-          // The reserved reference for the parameter transformation and result enhancement rule set.
+          // The reserved reference to the parameter transformation and result enhancement rule set.
           shared_ptr<string> ruleSetId_ {};
-          // The transformation rule version.
+          // The version of the transformation rule.
           shared_ptr<string> version_ {};
         };
 
@@ -532,7 +532,7 @@ namespace Models
             shared_ptr<string> bucketName_ {};
             // The path in the OSS bucket.
             shared_ptr<string> bucketPath_ {};
-            // The OSS endpoint.
+            // The OSS service endpoint.
             shared_ptr<string> endpoint_ {};
             // The local mount directory.
             shared_ptr<string> mountDir_ {};
@@ -615,11 +615,11 @@ namespace Models
         protected:
           // The network mode.
           shared_ptr<string> networkMode_ {};
-          // The security group ID.
+          // The ID of the security group.
           shared_ptr<string> securityGroupId_ {};
           // The list of vSwitch IDs.
           shared_ptr<vector<string>> vSwitchIds_ {};
-          // The VPC ID.
+          // The ID of the virtual private cloud (VPC).
           shared_ptr<string> vpcId_ {};
         };
 
@@ -800,15 +800,15 @@ namespace Models
 
 
         protected:
-          // The endpoint path, such as /mcp or /sse.
+          // For example, /mcp or /sse.
           shared_ptr<string> endpointPath_ {};
-          // The session concurrency per instance. Currently fixed at 1.
+          // Currently fixed at 1.
           shared_ptr<int32_t> sessionConcurrencyPerInstance_ {};
-          // The session idle timeout in seconds. Default value: 1800.
+          // Unit: seconds. Default value: 1800.
           shared_ptr<int32_t> sessionIdleTimeoutSeconds_ {};
-          // The maximum session lifetime in seconds. Default value: 21600.
+          // Unit: seconds. Default value: 21600.
           shared_ptr<int32_t> sessionMaxLifetimeSeconds_ {};
-          // Applicable only to StreamableHTTP. The default value is STATEFUL upon creation. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP.
+          // Only applicable to StreamableHTTP. The default value is STATEFUL when created. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP themselves.
           shared_ptr<string> sessionMode_ {};
         };
 
@@ -881,7 +881,7 @@ namespace Models
           shared_ptr<bool> enableInstanceMetrics_ {};
           // Specifies whether to collect request metrics.
           shared_ptr<bool> enableRequestMetrics_ {};
-          // The Function Compute log splitting start rule.
+          // The start rule for Function Compute log splitting.
           shared_ptr<string> logBeginRule_ {};
           // The name of the Logstore.
           shared_ptr<string> logstore_ {};
@@ -994,19 +994,19 @@ namespace Models
 
 
           protected:
-            // The hook API version.
+            // The API version of the hook.
             shared_ptr<string> apiVersion_ {};
-            // The hook description.
+            // The description of the hook.
             shared_ptr<string> description_ {};
             // Specifies whether to enable the hook.
             shared_ptr<bool> enabled_ {};
             // The hook event.
             shared_ptr<string> event_ {};
-            // The hook request headers.
+            // The request headers of the hook.
             shared_ptr<map<string, string>> headers_ {};
             // The timeout period in milliseconds.
             shared_ptr<int32_t> timeout_ {};
-            // The hook callback URL.
+            // The callback URL of the hook.
             shared_ptr<string> url_ {};
           };
 
@@ -1132,7 +1132,7 @@ namespace Models
               shared_ptr<string> securityGroupId_ {};
               // The ID of the vSwitch used to pull images.
               shared_ptr<string> vSwitchId_ {};
-              // The ID of the VPC where the image registry is located.
+              // The ID of the VPC where the image registry resides.
               shared_ptr<string> vpcId_ {};
             };
 
@@ -1175,8 +1175,8 @@ namespace Models
 
             protected:
               // Specifies whether to skip the verification of the TLS certificate for the image registry. Valid values:
-              // - true: Skips the verification.
-              // - false: Verifies the certificate.
+              // - true: The verification is skipped.
+              // - false: The verification is performed.
               // Default value: false.
               shared_ptr<bool> insecure_ {};
               // The Base64-encoded root CA certificate of the image registry, which is used to verify self-signed certificates.
@@ -1221,7 +1221,7 @@ namespace Models
 
 
             protected:
-              // The password for the image registry. The password is encrypted and stored on the server, and is not returned during queries. If you omit this field during an update, the existing password is retained.
+              // The password for the image registry. The password is encrypted and stored on the server, and is not returned in query responses. If you omit this parameter during an update, the existing password is retained.
               shared_ptr<string> password_ {};
               // The username for the image registry.
               shared_ptr<string> userName_ {};
@@ -1261,7 +1261,7 @@ namespace Models
             shared_ptr<RegistryConfig::AuthConfig> authConfig_ {};
             // The TLS certificate verification configuration for the image registry.
             shared_ptr<RegistryConfig::CertConfig> certConfig_ {};
-            // The network configuration for pulling images. Specify this parameter when the image registry is accessible only within a VPC. Function Compute pulls images through this network.
+            // The network configuration for image pulling. Specify this parameter when the image registry is accessible only within a VPC. Function Compute pulls images through this network.
             shared_ptr<RegistryConfig::NetworkConfig> networkConfig_ {};
           };
 
@@ -1335,17 +1335,17 @@ namespace Models
           shared_ptr<string> acrInstanceId_ {};
           // The startup command.
           shared_ptr<vector<string>> command_ {};
-          // The entrypoint parameters of the container.
+          // The entrypoint arguments for the container.
           shared_ptr<vector<string>> entrypoint_ {};
           // The URL of the container image.
           shared_ptr<string> image_ {};
           // The type of the image registry.
           shared_ptr<string> imageRegistryType_ {};
-          // The MCP runtime mode for custom containers. Currently, custom containers must expose the standard MCP themselves. Set this parameter to SELF_HOSTED.
+          // The MCP runtime mode. Custom containers must currently expose the standard MCP themselves. Set this parameter to SELF_HOSTED.
           shared_ptr<string> mcpRuntimeMode_ {};
-          // The configuration of the custom image registry. This parameter takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for pulling images.
+          // The custom image registry configuration. This parameter takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for image pulling.
           shared_ptr<ContainerConfiguration::RegistryConfig> registryConfig_ {};
-          // The source type of the container. Currently, this parameter is fixed to CONTAINER_IMAGE.
+          // The container source type. Currently, this parameter is fixed to CONTAINER_IMAGE.
           shared_ptr<string> sourceType_ {};
         };
 
@@ -1398,7 +1398,7 @@ namespace Models
 
 
         protected:
-          // The temporary code package token returned by GetMcpCodePackageUploadUrl, which is used to create or update a code deployment after the presigned upload is completed.
+          // The temporary code package token returned by GetMcpCodePackageUploadUrl. It is used to create or update a code deployment after the presigned upload is complete.
           shared_ptr<string> codePackageToken_ {};
           // The complete startup command, passed sequentially by parameter boundaries. For example, when using supergateway to start a stdio MCP, pass supergateway, --stdio, the complete subcommand, and the remaining parameters.
           shared_ptr<vector<string>> command_ {};
@@ -1464,11 +1464,11 @@ namespace Models
         protected:
           // Specifies whether to enable authorization.
           shared_ptr<bool> authorizationEnabled_ {};
-          // The credential provider ARN.
+          // The ARN of the credential provider.
           shared_ptr<string> credentialProviderArn_ {};
-          // The credential provider type.
+          // The type of the credential provider.
           shared_ptr<string> credentialProviderType_ {};
-          // Specifies whether to enable Agent Identity.
+          // Specifies whether to enable agent identity.
           shared_ptr<bool> enabled_ {};
         };
 
@@ -1519,9 +1519,9 @@ namespace Models
 
 
         protected:
-          // References an AgentCore credential when mode is set to CREDENTIAL.
+          // References an AgentCore credential when the mode is CREDENTIAL.
           shared_ptr<string> credentialId_ {};
-          // Specifies whether to enable ingress access control.
+          // Specifies whether to enable entry access control.
           shared_ptr<bool> enabled_ {};
           // ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.
           shared_ptr<string> mode_ {};
@@ -1656,9 +1656,9 @@ namespace Models
 
 
       protected:
-        // The MCP ingress access control.
+        // The MCP entry access control.
         shared_ptr<DeploymentConfig::AccessControl> accessControl_ {};
-        // The Agent Identity configuration.
+        // The agent identity configuration.
         shared_ptr<DeploymentConfig::AgentIdentityConfiguration> agentIdentityConfiguration_ {};
         // The artifact type. Code indicates a ZIP code package, and Container indicates a custom container.
         shared_ptr<string> artifactType_ {};
@@ -1823,27 +1823,27 @@ namespace Models
       shared_ptr<string> description_ {};
       // The MCP service endpoint.
       shared_ptr<string> endpoint_ {};
-      // The name of the Function Compute function corresponding to the code-deployed MCP.
+      // The Function Compute function name for the code-deployed MCP.
       shared_ptr<string> functionName_ {};
-      // The marketplace template source of the MCP.
+      // The MCP source marketplace template.
       shared_ptr<Data::MarketSource> marketSource_ {};
       // The MCP service ID.
       shared_ptr<string> mcpServerId_ {};
       // The MCP service name.
       shared_ptr<string> name_ {};
-      // The official usage tag managed by the server.
+      // The official usage tag, which is managed by the server.
       shared_ptr<string> officialTag_ {};
       // The MCP protocol.
       shared_ptr<string> protocol_ {};
       // The MCP service status.
       shared_ptr<string> status_ {};
-      // The reason for the current status of the MCP service.
+      // The reason why the MCP service is in the current status.
       shared_ptr<string> statusReason_ {};
       // The template version and input schema bound to the MCP.
       shared_ptr<Data::Template> template_ {};
-      // The type of the MCP service. Valid values: DIRECT_PROXY (direct proxy), HTTP_TO_MCP (HTTP to MCP), and CODE_PACKAGE (code deployment).
+      // The type of the MCP service. Valid values: DIRECT_PROXY (direct proxy), HTTP_TO_MCP (HTTP-to-MCP), and CODE_PACKAGE (code deployment).
       shared_ptr<string> type_ {};
-      // Indicates whether the MCP is still subject to the usage constraints of the official template.
+      // Specifies whether the MCP is still subject to the usage constraints of the official template.
       shared_ptr<bool> usageActive_ {};
     };
 

@@ -135,7 +135,7 @@ namespace Models
 
 
           protected:
-            // The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit.
+            // The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit for this item.
             shared_ptr<int32_t> seconds_ {};
           };
 
@@ -160,7 +160,7 @@ namespace Models
         protected:
           // The request timeout parameters. When provided, the parameters completely replace the existing ones. Null values are not accepted.
           shared_ptr<Timeout::Config> config_ {};
-          // Specifies whether the timeout policy is enabled. If this parameter is missing, the original value is retained.
+          // The switch. If this parameter is missing, the original value is retained.
           shared_ptr<bool> enabled_ {};
         };
 
@@ -213,7 +213,7 @@ namespace Models
 
 
           protected:
-            // The maximum number of retries. Valid values: 1 to 10. This number does not include the initial call.
+            // The number of retries. Valid values: 1 to 10. This number does not include the initial call.
             shared_ptr<int32_t> maxRetries_ {};
           };
 
@@ -238,7 +238,7 @@ namespace Models
         protected:
           // The basic retry parameters. When provided, the parameters completely replace the existing ones. Null values are not accepted.
           shared_ptr<Retry::Config> config_ {};
-          // Specifies whether the timeout policy is enabled. If this parameter is missing, the original value is retained.
+          // The switch. If this parameter is missing, the original value is retained.
           shared_ptr<bool> enabled_ {};
         };
 
@@ -324,7 +324,7 @@ namespace Models
             protected:
               // The ID of the fallback connection in the same workspace.
               shared_ptr<string> connectionId_ {};
-              // The model ID in the fallback connection.
+              // The ID of the model in the fallback connection.
               shared_ptr<string> modelId_ {};
             };
 
@@ -347,7 +347,7 @@ namespace Models
 
 
           protected:
-            // The fallback target. A value of null clears the target but retains the switch status.
+            // The fallback target. A value of null indicates that the target is cleared, but the switch is retained.
             shared_ptr<Config::Target> target_ {};
             // The trigger scope. UPSTREAM_ONLY indicates upstream errors only. GATEWAY_AND_UPSTREAM indicates both gateway and upstream errors.
             shared_ptr<string> triggerScope_ {};
@@ -374,7 +374,7 @@ namespace Models
         protected:
           // The fallback parameters. When provided, the parameters completely replace the existing ones. Null values are not accepted.
           shared_ptr<Fallback::Config> config_ {};
-          // Specifies whether the fallback policy is enabled. If disabled, the parameters are retained. If enabled and the target is empty, the fallback is not executed.
+          // The enablement switch. If disabled, the parameters are retained. If enabled and the target is empty, the fallback is not executed.
           shared_ptr<bool> enabled_ {};
         };
 
@@ -473,19 +473,19 @@ namespace Models
 
 
     protected:
-      // The list of API keys used to access the upstream model service. The list must contain at least one non-empty value. When submitted, the provided list completely replaces all existing keys. If omitted or set to null, the original key list is retained.
+      // The list of API keys used to access the upstream model service. The list must contain at least one non-empty value. When submitted, the provided list completely replaces all existing keys. If this parameter is omitted or set to null, the original key list is retained.
       shared_ptr<vector<string>> apiKeys_ {};
       // The description of the model connection. The maximum length is 255 characters.
       shared_ptr<string> description_ {};
       // The absolute HTTP or HTTPS URL of the upstream model service. The maximum length is 1,024 characters.
       shared_ptr<string> endpoint_ {};
-      // The model governance configurations. Only the policies provided in this request are updated. Omitted policies remain unchanged. The enabled parameter of each policy controls whether the policy is enabled or disabled. When config is provided, it completely replaces the parameters of the policy.
+      // The model governance configurations. Only the policies provided in this request are updated. Omitted policies remain unchanged. The enabled property of each policy controls whether it is started or stopped. When the config property is provided, it completely replaces the parameters of the policy.
       shared_ptr<Body::Governance> governance_ {};
-      // The name of the model connection. The length is 1 to 128 non-whitespace characters.
+      // The name of the model connection, which must be 1 to 128 non-whitespace characters in length.
       shared_ptr<string> name_ {};
-      // The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not provided during model creation for the connection, this default value is used.
+      // The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.
       shared_ptr<string> protocol_ {};
-      // The model provider type. You can query predefined providers by calling [ListPredefinedModelProviders](https://api.aliyun.com/document/AgentCore/2026-08-04/ListPredefinedModelProviders). Custom, anthropic, and gemini are also supported.
+      // The type of the model provider. You can query predefined providers by calling [ListPredefinedModelProviders](https://api.aliyun.com/document/AgentCore/2026-08-04/ListPredefinedModelProviders). The custom, anthropic, and gemini types are also supported.
       shared_ptr<string> providerType_ {};
     };
 

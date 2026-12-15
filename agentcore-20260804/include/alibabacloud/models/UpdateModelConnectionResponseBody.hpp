@@ -190,15 +190,15 @@ namespace Models
       shared_ptr<string> description_ {};
       // The absolute HTTP or HTTPS URL of the upstream model service. The maximum length is 1,024 characters.
       shared_ptr<string> endpoint_ {};
-      // The name of the model connection. The length is 1 to 128 non-whitespace characters.
+      // The name of the model connection, which must be 1 to 128 non-whitespace characters in length.
       shared_ptr<string> name_ {};
-      // The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not provided during model creation for the connection, this default value is used.
+      // The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.
       shared_ptr<string> protocol_ {};
-      // The model provider type.
+      // The type of the model provider.
       shared_ptr<string> providerType_ {};
       // The resource status.
       shared_ptr<string> status_ {};
-      // The failure summary returned when the model connection fails to be published, or when deletion fails but the connection remains in the deleting state. This field is empty for other states.
+      // The failure summary returned when the model connection fails to be published, or when deletion fails but the connection remains in the deleting state. This field is empty in other states.
       shared_ptr<string> statusReason_ {};
       // The time when the resource was last updated. The time is in RFC 3339 UTC format.
       shared_ptr<string> updatedAt_ {};

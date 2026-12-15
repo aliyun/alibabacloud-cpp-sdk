@@ -424,7 +424,7 @@ namespace Models
 
 
         protected:
-          // The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.
+          // The type of the version selector. LABEL indicates selection by tag. VERSION indicates selection by specific version.
           shared_ptr<string> type_ {};
           // The value of the selector. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.
           shared_ptr<string> value_ {};
@@ -485,17 +485,17 @@ namespace Models
 
 
       protected:
-        // The effective version at runtime. This field is read-only.
+        // The effective runtime version. This field is read-only.
         shared_ptr<string> appliedVersion_ {};
-        // Indicates whether the item is from a fixed template. This field is read-only. Template items cannot be removed.
+        // Indicates whether the skill is from a fixed template. This field is read-only. Template items cannot be removed.
         shared_ptr<bool> fromTemplate_ {};
         // The name of the skill.
         shared_ptr<string> name_ {};
         // The current target version. This field is read-only.
         shared_ptr<string> resolvedVersion_ {};
-        // The source type of the skill. REFERENCE indicates that the skill references the AI Registry. STATIC indicates that the skill is statically provided with the package.
+        // The source type of the skill.
         shared_ptr<string> sourceType_ {};
-        // The current target version for compatibility with legacy clients. New clients use resolvedVersion and determine the runtime effective version based on appliedVersion.
+        // The current target version compatible with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.
         shared_ptr<string> version_ {};
         // The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
         shared_ptr<Skills::VersionSelector> versionSelector_ {};
@@ -562,7 +562,7 @@ namespace Models
 
 
         protected:
-          // The HTTP header name used for session affinity. This field takes effect when sessionPolicy.type is ISOLATED_HEADER_FIELD.
+          // The HTTP header name used for session affinity. This field takes effect when sessionPolicy.type is set to ISOLATED_HEADER_FIELD.
           shared_ptr<string> headerName_ {};
           // The type of the session policy.
           // 
@@ -834,11 +834,11 @@ namespace Models
 
 
       protected:
-        // The name of the OSS bucket. This parameter is required and validated by the backend for each mount item.
+        // The name of the OSS bucket. This parameter is required for each mount item and is validated by the backend.
         shared_ptr<string> bucketName_ {};
-        // The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform-reserved directories.
+        // The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform reserved directories.
         shared_ptr<string> mountPath_ {};
-        // The non-empty relative directory prefix in the currently configured bucket.
+        // The non-empty relative directory prefix within the currently configured bucket.
         shared_ptr<string> path_ {};
         // Specifies whether the mount is read-only. Default value: false.
         shared_ptr<bool> readOnly_ {};
@@ -1069,13 +1069,13 @@ namespace Models
           shared_ptr<bool> enabled_ {};
           // The quota limit type. Currently, only token is supported.
           shared_ptr<string> limitType_ {};
-          // Specifies whether the quota is exceeded in the current period. This field is read-only and returned by the backend.
+          // Specifies whether the quota has been exceeded in the current period. This field is read-only and returned by the backend.
           shared_ptr<bool> overLimit_ {};
-          // The quota statistical period. A value of day indicates daily, and month indicates monthly.
+          // The quota statistical period. A value of day indicates daily, and a value of month indicates monthly.
           shared_ptr<string> periodType_ {};
           // The gateway quota rule status. This field is read-only and returned by the backend.
           shared_ptr<string> ruleStatus_ {};
-          // The maximum number of tokens allowed to be consumed in a single period.
+          // The maximum number of tokens allowed to be consumed within a single period.
           shared_ptr<int64_t> usageLimit_ {};
           // The number of tokens consumed in the current period. This field is read-only and returned by the backend.
           shared_ptr<int64_t> usedAmount_ {};
@@ -1118,9 +1118,9 @@ namespace Models
         shared_ptr<string> modelConnectionId_ {};
         // The upstream model name.
         shared_ptr<string> modelName_ {};
-        // The model token quota configuration and usage status for the current period. This field is empty if no quota is configured.
+        // The model token quota configuration and the quota usage status for the current period. This field is empty if no quota is configured.
         shared_ptr<Model::Quota> quota_ {};
-        // If not configured, the value defaults to default. Empty strings, null, or omitted values are handled according to the default behavior of the model and Harness. Valid values: off, low, medium, high, xhigh, and max. If this parameter is not passed or is null during creation, default is used. When updating and submitting the model configuration, if the thinking level is not passed or is null, it reverts to default. Except for off, which is converted to none, the value is passed to the runtime framework as-is without validating model support or automatically downgrading. If the model does not support the specified level, adjust the level.
+        // The thinking level. If not configured, the value defaults to default. Empty strings, null, or omitted values are handled according to the default behavior of the model and Harness. Valid values: off, low, medium, high, xhigh, and max. If this parameter is not passed or is null during creation, default is used. When updating and submitting the model configuration, if the thinking level is not passed or is null, it reverts to default. Except for off, which is converted to none, the value is passed to the runtime framework as-is without validating model support or automatically downgrading. If the model does not support the specified level, adjust the level accordingly.
         shared_ptr<string> thinkingLevel_ {};
       };
 
@@ -1171,7 +1171,7 @@ namespace Models
 
 
         protected:
-          // Specifies whether to allow the Agent to confirm details or collect required information through forms when executing tasks. A value of true indicates enabled, and false indicates explicitly disabled. Omitting the field or setting it to null indicates unspecified, and it cannot be automatically converted to false.
+          // Specifies whether to allow the agent to confirm details or collect required information through forms when executing tasks. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. Omitting the field or setting it to null indicates that the value is unspecified and cannot be automatically converted to false.
           shared_ptr<bool> enabled_ {};
         };
 
@@ -1294,11 +1294,11 @@ namespace Models
       protected:
         // The runtime framework configuration.
         shared_ptr<Harness::Configuration> configuration_ {};
-        // Returned only in queries. The server calculates statistics based on the complete instance distribution, which is not affected by the pagination and filtering of the instance list. It is empty when the image tag is missing, pagination is incomplete, or it cannot be confirmed, which is not equivalent to 0.
+        // Returned only for queries. The server calculates statistics based on the complete instance distribution, which is not affected by the pagination and filtering of the instance list. It is empty when the image tag is missing, pagination is incomplete, or it cannot be confirmed, which is not equivalent to 0.
         shared_ptr<int64_t> outdatedInstanceCount_ {};
         // The type of the runtime framework.
         shared_ptr<string> type_ {};
-        // Returned only in queries. Currently returns the tag of the pool target image. It is empty when it cannot be parsed and cannot be replaced by the agent configuration version.
+        // Returned only for queries. Currently returns the tag of the pool target image. It is empty when it cannot be parsed and cannot be replaced by the agent configuration version.
         shared_ptr<string> version_ {};
       };
 
@@ -1399,7 +1399,7 @@ namespace Models
 
 
         protected:
-          // The ID of the credential.
+          // The credential ID.
           // 
           // This parameter is required.
           shared_ptr<string> credentialId_ {};
@@ -1493,7 +1493,7 @@ namespace Models
         protected:
           // The ID of the context resource in the current workspace.
           shared_ptr<string> resourceId_ {};
-          // Read-only string. The currently known types are KNOWLEDGE_BASE and DATA_CONNECTOR. The response may include new types. The client should retain unknown values and should not fail to parse the entire response due to unknown types. New request types are subject to the actual support scope of the server.
+          // Read-only string. The currently known types are KNOWLEDGE_BASE (knowledge base) and DATA_CONNECTOR (data connector). The response may include new types. The client should retain unknown values and should not fail to parse the entire response due to unknown types. New request types are subject to the actual support scope of the server.
           shared_ptr<string> type_ {};
         };
 
@@ -1583,7 +1583,7 @@ namespace Models
         protected:
           // The ID of the context resource in the current workspace.
           shared_ptr<string> resourceId_ {};
-          // Read-only string. The currently known types are KNOWLEDGE_BASE and DATA_CONNECTOR. The response may include new types. The client should retain unknown values and should not fail to parse the entire response due to unknown types. New request types are subject to the actual support scope of the server.
+          // Read-only string. The currently known types are KNOWLEDGE_BASE (knowledge base) and DATA_CONNECTOR (data connector). The response may include new types. The client should retain unknown values and should not fail to parse the entire response due to unknown types. New request types are subject to the actual support scope of the server.
           shared_ptr<string> type_ {};
         };
 
@@ -1675,7 +1675,7 @@ namespace Models
 
 
         protected:
-          // The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.
+          // The type of the version selector. LABEL indicates selection by tag. VERSION indicates selection by specific version.
           shared_ptr<string> type_ {};
           // The value of the selector. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.
           shared_ptr<string> value_ {};
@@ -1718,9 +1718,9 @@ namespace Models
         // 
         // This parameter is required.
         shared_ptr<string> name_ {};
-        // The source type of the skill. REFERENCE indicates that the skill references the AI Registry. STATIC indicates that the skill is statically provided with the package.
+        // The source type of the skill.
         shared_ptr<string> sourceType_ {};
-        // The legacy compatibility field. Use sourceType and versionSelector for new requests.
+        // The legacy-compatible field. New requests use sourceType and versionSelector.
         shared_ptr<string> version_ {};
         // The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
         shared_ptr<ConfiguredSkills::VersionSelector> versionSelector_ {};
@@ -1782,13 +1782,13 @@ namespace Models
 
 
       protected:
-        // The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform-reserved directories.
+        // The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform reserved directories.
         shared_ptr<string> mountPath_ {};
-        // The existing non-empty relative directory under the AccessPoint. Required and validated by the backend for each mount item. Root directories, absolute paths, or parent directory segments are not allowed.
+        // The existing non-empty relative directory under the AccessPoint. Each mount item is verified as required by the backend. Root directories, absolute paths, or parent directory segments are not allowed.
         shared_ptr<string> path_ {};
-        // Specifies whether the mount is read-only. The default value is false if omitted. This is not a RAM role read-only policy.
+        // Specifies whether to mount as read-only. If omitted, the default value is false. This is not a RAM role read-only policy.
         shared_ptr<bool> readOnly_ {};
-        // The AccessPoint domain name. Required and validated by the backend for each mount item. It does not contain a protocol, port, or path. Use the DomainName from the NAS ListAccessPoints response.
+        // The AccessPoint domain name. Each mount item is verified as required by the backend. It does not contain a protocol, port, or path. Use the DomainName from the NAS ListAccessPoints response.
         shared_ptr<string> server_ {};
       };
 
@@ -2069,7 +2069,7 @@ namespace Models
       shared_ptr<vector<Data::AgenticFsMounts>> agenticFsMounts_ {};
       // The explicitly configured skills.
       shared_ptr<vector<Data::ConfiguredSkills>> configuredSkills_ {};
-      // The accepted target configuration of the managed agent, which does not indicate that it has taken effect at runtime. The detail responses of CreateManagedAgent, UpdateManagedAgent, and GetManagedAgent use this field. In the configuration of a fixed version, it represents the saved configuration snapshot of that version. A returned object with enabled:false indicates that it is disabled. A missing entire object indicates that the response does not provide the configuration.
+      // The target configuration accepted by the managed agent, which does not indicate that it has taken effect at runtime. The detail responses of CreateManagedAgent, UpdateManagedAgent, and GetManagedAgent use this field. In the configuration of a fixed version, it represents the saved configuration snapshot for that version. A returned object with enabled:false indicates that it is disabled. A missing entire object indicates that the response does not provide the configuration.
       shared_ptr<Data::ContextConfiguration> contextConfiguration_ {};
       // The creation mode.
       shared_ptr<string> createMode_ {};
@@ -2079,15 +2079,15 @@ namespace Models
       shared_ptr<string> deployType_ {};
       // The description of the managed Harness agent.
       shared_ptr<string> description_ {};
-      // Read-only. This field is provided only by GetManagedAgent when an effective version exists, corresponding to the configuration snapshot of effectiveSpecVersion. It remains the original effective configuration when a new version is being prepared or fails to be published. It is not returned before the first time it takes effect, or in CreateManagedAgent, UpdateManagedAgent, and the configuration of a fixed version. Omission does not indicate that it is disabled, and the client must not automatically fill it with enabled:false.
+      // Read-only. This field is provided only by GetManagedAgent when an effective version exists, corresponding to the configuration snapshot of effectiveSpecVersion. It remains the original effective configuration when a new version is being prepared or fails to be published. It is not returned before it takes effect for the first time, or in CreateManagedAgent, UpdateManagedAgent, and the configuration of a fixed version. Omission does not indicate that it is disabled, and the client must not automatically fill it with enabled:false.
       shared_ptr<Data::EffectiveContextConfiguration> effectiveContextConfiguration_ {};
       // The environment configuration information.
       shared_ptr<Data::Environment> environment_ {};
       // The agent runtime framework.
       shared_ptr<Data::Harness> harness_ {};
-      // The saved human-in-the-loop (HITL) configuration of the managed agent. CreateManagedAgent, UpdateManagedAgent, and GetManagedAgent return askUser.enabled through this field. A missing object or null value does not mean it is explicitly disabled. This field does not indicate that the runtime configuration has taken effect.
+      // The saved human-in-the-loop (HITL) configuration for the managed agent. The CreateManagedAgent, UpdateManagedAgent, and GetManagedAgent operations return askUser.enabled through this field. A missing object or null value does not mean it is explicitly disabled. This field does not indicate that the runtime configuration has taken effect.
       shared_ptr<Data::Hitl> hitl_ {};
-      // The agent instructions, used to guide the behavior of the agent.
+      // The agent instructions used to guide the behavior of the agent.
       shared_ptr<string> instruction_ {};
       // The latest specification version number.
       shared_ptr<int64_t> latestSpecVersion_ {};
@@ -2099,7 +2099,7 @@ namespace Models
       shared_ptr<string> name_ {};
       // The network configuration information.
       shared_ptr<Data::Network> network_ {};
-      // The OSS mount list, containing up to 10 items.
+      // The OSS mount list. A maximum of 10 items are supported.
       shared_ptr<vector<Data::OssMounts>> ossMounts_ {};
       // The prompt variable declarations.
       shared_ptr<vector<Data::PromptVariables>> promptVariables_ {};
@@ -2107,7 +2107,7 @@ namespace Models
       shared_ptr<string> regionId_ {};
       // The runtime configuration information.
       shared_ptr<Data::Runtime> runtime_ {};
-      // The instance counts of managed Harness agents by sandbox phase. Current keys: PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed at runtime). Only phases that actually occur are returned, and missing keys are treated as 0. This field is a dynamic mapping and new keys may be added in the future. The frontend can use FAILED > 0 to determine whether abnormal instances exist.
+      // The number of managed Harness Agent instances grouped by sandbox phase. Current keys include PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed at runtime). Only phases that actually occur are returned, and missing keys are treated as 0. This field is a dynamic mapping and new keys may be added in the future. The frontend can use FAILED > 0 to determine whether abnormal instances exist.
       shared_ptr<map<string, int64_t>> sandboxPhaseCounts_ {};
       // The list of skill configurations.
       shared_ptr<vector<Data::Skills>> skills_ {};

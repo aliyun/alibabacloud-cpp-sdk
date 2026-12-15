@@ -112,7 +112,7 @@ namespace Models
       protected:
         // Indicates whether the access network is available.
         shared_ptr<bool> available_ {};
-        // The access network type. Valid values: INTRANET (internal network) and INTERNET (Internet)
+        // The access network type. Valid values: INTRANET (internal network) and INTERNET (public network).
         shared_ptr<string> networkType_ {};
         // The CMS reason code when the network is unavailable.
         shared_ptr<string> unavailableReasonCode_ {};
@@ -205,7 +205,7 @@ namespace Models
     shared_ptr<GetExternalAgentBootstrapOptionsResponseBody::Data> data_ {};
     // The HTTP status code. The value is 200 if the request is successful.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The message about the request result.
+    // The message about the request processing result.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

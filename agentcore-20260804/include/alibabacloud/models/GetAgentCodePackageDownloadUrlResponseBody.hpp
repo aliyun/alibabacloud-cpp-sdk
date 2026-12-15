@@ -134,7 +134,7 @@ namespace Models
     protected:
       // The CRC64 value of the code package object.
       shared_ptr<string> crc64_ {};
-      // The time-limited read-only download URL for the code package.
+      // The time-limited read-only download URL of the code package.
       shared_ptr<string> downloadUrl_ {};
       // The ETag of the code package object.
       shared_ptr<string> etag_ {};
@@ -146,7 +146,7 @@ namespace Models
       shared_ptr<int64_t> fileSize_ {};
       // The format of the code package.
       shared_ptr<string> format_ {};
-      // The resource version ID corresponding to the currently saved configuration.
+      // The resource version ID that corresponds to the currently saved configuration.
       shared_ptr<string> resourceVersionId_ {};
     };
 

@@ -154,7 +154,7 @@ namespace Models
 
 
         protected:
-          // The ID of the connector account key record bound to qodercli, which is not the original service account key.
+          // The ID of the connector account key record bound to qodercli, not the original service account key.
           shared_ptr<string> connectorServiceAccountKey_ {};
           // The name of the connector account bound to qodercli.
           shared_ptr<string> connectorServiceAccountName_ {};
@@ -308,7 +308,7 @@ namespace Models
 
 
     protected:
-      // The inbound access method.
+      // The inbound access mode.
       shared_ptr<string> accessMode_ {};
       // The user access scope.
       shared_ptr<string> accessScope_ {};
@@ -407,9 +407,9 @@ namespace Models
 
 
   protected:
-    // The business status code. The value is SUCCESS if the request is successful.
+    // The business status code. A value of SUCCESS indicates success.
     shared_ptr<string> code_ {};
-    // The HTTP status code. The value is 200 if the request is successful.
+    // The HTTP status code. A value of 200 indicates success.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The list of managed Harness agents.
     shared_ptr<vector<ListManagedAgentsResponseBody::Items>> items_ {};
@@ -417,7 +417,7 @@ namespace Models
     shared_ptr<int32_t> maxResults_ {};
     // The message about the request processing result.
     shared_ptr<string> message_ {};
-    // The token for the next page. An empty value indicates that the last page is reached.
+    // The token for the next page. An empty value indicates that the end of the list is reached.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

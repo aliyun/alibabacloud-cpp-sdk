@@ -56,6 +56,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(inputMessageCount, inputMessageCount_);
         DARABONBA_PTR_TO_JSON(inputTokenCount, inputTokenCount_);
         DARABONBA_PTR_TO_JSON(memories, memories_);
+        DARABONBA_PTR_TO_JSON(retryOf, retryOf_);
         DARABONBA_PTR_TO_JSON(startedAt, startedAt_);
         DARABONBA_PTR_TO_JSON(status, status_);
         DARABONBA_PTR_TO_JSON(strategyConfig, strategyConfig_);
@@ -70,6 +71,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(inputMessageCount, inputMessageCount_);
         DARABONBA_PTR_FROM_JSON(inputTokenCount, inputTokenCount_);
         DARABONBA_PTR_FROM_JSON(memories, memories_);
+        DARABONBA_PTR_FROM_JSON(retryOf, retryOf_);
         DARABONBA_PTR_FROM_JSON(startedAt, startedAt_);
         DARABONBA_PTR_FROM_JSON(status, status_);
         DARABONBA_PTR_FROM_JSON(strategyConfig, strategyConfig_);
@@ -125,7 +127,7 @@ namespace Models
 
 
       protected:
-        // The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.
+        // Strategy-level instructions. These take effect together with store-level instructions. In case of a conflict, this field takes precedence.
         shared_ptr<string> instruction_ {};
         // type
         // 
@@ -265,8 +267,8 @@ namespace Models
 
       virtual bool empty() const override { return this->changes_ == nullptr
         && this->createdAt_ == nullptr && this->error_ == nullptr && this->finishedAt_ == nullptr && this->inputMessageCount_ == nullptr && this->inputTokenCount_ == nullptr
-        && this->memories_ == nullptr && this->startedAt_ == nullptr && this->status_ == nullptr && this->strategyConfig_ == nullptr && this->taskId_ == nullptr
-        && this->triggerType_ == nullptr; };
+        && this->memories_ == nullptr && this->retryOf_ == nullptr && this->startedAt_ == nullptr && this->status_ == nullptr && this->strategyConfig_ == nullptr
+        && this->taskId_ == nullptr && this->triggerType_ == nullptr; };
       // changes Field Functions 
       bool hasChanges() const { return this->changes_ != nullptr;};
       void deleteChanges() { this->changes_ = nullptr;};
@@ -320,6 +322,13 @@ namespace Models
       inline vector<Items::Memories> getMemories() { DARABONBA_PTR_GET(memories_, vector<Items::Memories>) };
       inline Items& setMemories(const vector<Items::Memories> & memories) { DARABONBA_PTR_SET_VALUE(memories_, memories) };
       inline Items& setMemories(vector<Items::Memories> && memories) { DARABONBA_PTR_SET_RVALUE(memories_, memories) };
+
+
+      // retryOf Field Functions 
+      bool hasRetryOf() const { return this->retryOf_ != nullptr;};
+      void deleteRetryOf() { this->retryOf_ = nullptr;};
+      inline string getRetryOf() const { DARABONBA_PTR_GET_DEFAULT(retryOf_, "") };
+      inline Items& setRetryOf(string retryOf) { DARABONBA_PTR_SET_VALUE(retryOf_, retryOf) };
 
 
       // startedAt Field Functions 
@@ -382,6 +391,8 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<vector<Items::Memories>> memories_ {};
+      // When a retry occurs, retryOf points to the original failed task, and taskId identifies the new task created for this retry.
+      shared_ptr<string> retryOf_ {};
       // startedAt
       shared_ptr<string> startedAt_ {};
       // status

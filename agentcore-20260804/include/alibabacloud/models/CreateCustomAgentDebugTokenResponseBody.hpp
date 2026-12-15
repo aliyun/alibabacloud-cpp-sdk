@@ -110,7 +110,7 @@ namespace Models
       shared_ptr<string> bootstrapToken_ {};
       // The network type used by the token, which is the same as the networkType parameter in the request.
       shared_ptr<string> networkType_ {};
-      // The fingerprint used to identify the issued token. You can use the fingerprint to troubleshoot issuance records.
+      // The fingerprint used to identify the issued token, which can be used to troubleshoot issuance records.
       shared_ptr<string> tokenFingerprint_ {};
       // The ID of the workspace corresponding to the token.
       shared_ptr<string> workspaceId_ {};
@@ -163,17 +163,17 @@ namespace Models
 
 
   protected:
-    // The business status code. SUCCESS is returned if the call succeeds.
+    // The business status code. SUCCESS is returned if the call is successful.
     shared_ptr<string> code_ {};
     // The debugging token, token fingerprint, and the corresponding resource and network information issued in this request.
     shared_ptr<CreateCustomAgentDebugTokenResponseBody::Data> data_ {};
     // The HTTP status code of the request.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The description of the request result.
+    // The description of the request processing result.
     shared_ptr<string> message_ {};
-    // The unique identifier of the request. You can use the ID to troubleshoot issues.
+    // The unique identifier of the request, which can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

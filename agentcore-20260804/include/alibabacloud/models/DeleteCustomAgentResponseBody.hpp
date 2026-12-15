@@ -184,23 +184,23 @@ namespace Models
       shared_ptr<string> accessScope_ {};
       // The unique identifier of the custom code or image agent. You can obtain this value from the response of CreateCustomAgent or ListCustomAgents.
       shared_ptr<string> agentId_ {};
-      // The creation method of the agent. The value is CUSTOM for custom code or image agents.
+      // The creation method of the agent. The value is CUSTOM for a custom code or image agent.
       shared_ptr<string> createMode_ {};
-      // The time when the agent was created. The time is in ISO 8601 format. A trailing Z indicates the UTC time zone. Fractional seconds may be included.
+      // The time when the agent was created. The time is in ISO 8601 format. The trailing Z indicates the UTC time zone. Fractional seconds may be included.
       shared_ptr<string> createdAt_ {};
-      // The deployment method of the agent. Custom code or image agents are deployed and managed by the platform, and the value is MANAGED.
+      // The deployment method of the agent. The value is MANAGED for a custom code or image agent because it is deployed and managed by the platform.
       shared_ptr<string> deployType_ {};
       // The description of the agent.
       shared_ptr<string> description_ {};
-      // The current latest configuration version number. Updates with the same configuration may retain the original version number. This field does not indicate that the configuration has taken effect.
+      // The latest configuration version number. Updates with the same configuration may retain the original version number. This field does not indicate that the configuration has taken effect.
       shared_ptr<int64_t> latestSpecVersion_ {};
       // The name of the custom code or image agent.
       shared_ptr<string> name_ {};
       // The compute specifications of the agent. Valid values: INTERACTIVE, STANDARD, and HEAVY.
       shared_ptr<string> runtime_ {};
-      // The overall status of the agent. Valid values: Creating (the agent is being created), Running (the agent is running), Failed (the agent failed), Updating (the agent is being updated), Deleting (the agent is being deleted), and Deleted (the agent is deleted). Call GetCustomAgent to query the execution progress of the latest configuration.
+      // The overall status of the agent. Valid values: Creating: The agent is being created. Running: The agent is running. Failed: The agent failed. Updating: The agent is being updated. Deleting: The agent is being deleted. Deleted: The agent is deleted. Call GetCustomAgent to query the execution progress of the latest configuration.
       shared_ptr<string> status_ {};
-      // The time when the agent was last updated. The time is in ISO 8601 format. A trailing Z indicates the UTC time zone. Fractional seconds may be included.
+      // The time when the agent was last updated. The time is in ISO 8601 format. The trailing Z indicates the UTC time zone. Fractional seconds may be included.
       shared_ptr<string> updatedAt_ {};
       // The ID of the workspace to which the custom code or image agent belongs.
       shared_ptr<string> workspaceId_ {};
@@ -259,11 +259,11 @@ namespace Models
     shared_ptr<DeleteCustomAgentResponseBody::Data> data_ {};
     // The HTTP status code of the request. The value is 200 if the request is successful.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The processing result description of the request. The value is success if the request is successful.
+    // The message that indicates the processing result of the request. The value is success if the request is successful.
     shared_ptr<string> message_ {};
-    // The unique identifier of the request. It is used to locate and troubleshoot issues.
+    // The unique identifier of the request, which is used to locate and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. A value of true indicates that the request was successful. A successful creation, update, or deletion does not mean that the background operations are complete.
+    // Indicates whether the request was successful. A value of true indicates that the request was successful. A successful creation, update, or deletion does not mean that the background operation is complete.
     shared_ptr<bool> success_ {};
   };
 

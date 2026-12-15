@@ -132,7 +132,7 @@ namespace Models
         shared_ptr<string> resourceId_ {};
         // The resource name. This field is empty if the resource has been deleted.
         shared_ptr<string> resourceName_ {};
-        // The resource type. Currently, the value is mcpServer, which indicates an MCP service.
+        // The resource type. The current value is mcpServer, which indicates an MCP service.
         shared_ptr<string> resourceType_ {};
       };
 
@@ -275,25 +275,25 @@ namespace Models
     protected:
       // The list of agents bound to the credential.
       shared_ptr<vector<Data::BoundAgents>> boundAgents_ {};
-      // The creation time in UTC format based on RFC 3339.
+      // The creation time. The time is in UTC and follows the RFC 3339 format.
       shared_ptr<string> createdAt_ {};
       // The credential ID.
       shared_ptr<string> credentialId_ {};
-      // The masked credential content. For the apiKey type, the masked key is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.
+      // The masked result of the credential content. For the apiKey type, the key mask is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.
       shared_ptr<string> credentialMetadata_ {};
       // The credential type. Valid values: apiKey (API key) and mcpHeader (MCP request header).
       shared_ptr<string> credentialType_ {};
-      // The credential description. It can be up to 256 characters in length.
+      // The credential description. The length cannot exceed 256 characters.
       shared_ptr<string> description_ {};
-      // The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names are not allowed.
+      // The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
       shared_ptr<string> name_ {};
       // The region ID of the resource.
       shared_ptr<string> regionId_ {};
-      // The list of MCP services applicable to the credential.
+      // The list of MCP services to which the credential applies.
       shared_ptr<vector<Data::ResourceRefs>> resourceRefs_ {};
-      // The application scope of the credential. ALL indicates all scopes, and SPECIFIED indicates specific MCP services.
+      // The applicable scope of the credential. ALL indicates the entire scope, and SPECIFIED indicates specified MCP services.
       shared_ptr<string> resourceScope_ {};
-      // The last modification time in UTC format based on RFC 3339.
+      // The time of the last modification. The time is in UTC and follows the RFC 3339 format.
       shared_ptr<string> updatedAt_ {};
       // The workspace ID.
       shared_ptr<string> workspaceId_ {};
@@ -352,7 +352,7 @@ namespace Models
     shared_ptr<GetCredentialResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The response message. An error description is returned if the request fails.
+    // The response message. An error description is returned when the request fails.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

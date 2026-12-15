@@ -112,7 +112,7 @@ namespace Models
 
 
   protected:
-    // The maximum number of results to return per page.
+    // The maximum number of entries to return per page.
     shared_ptr<int32_t> maxResults_ {};
     // The token used to retrieve the next page.
     shared_ptr<string> nextToken_ {};

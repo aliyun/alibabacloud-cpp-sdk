@@ -216,7 +216,7 @@ namespace Models
       shared_ptr<string> resourceType_ {};
       // The rule source.
       shared_ptr<string> source_ {};
-      // The rule source details.
+      // The details of the rule source.
       shared_ptr<string> sourceDetail_ {};
       // The target scope.
       shared_ptr<string> targetScope_ {};
@@ -301,7 +301,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The list of permission rules.
     shared_ptr<vector<ListPermissionRulesResponseBody::Items>> items_ {};
-    // The maximum number of results returned in this response.
+    // The maximum number of entries returned in the current request.
     shared_ptr<int32_t> maxResults_ {};
     // The request processing result message.
     shared_ptr<string> message_ {};
@@ -311,7 +311,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
-    // The total number of rules that match the criteria.
+    // The total number of rules that meet the conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

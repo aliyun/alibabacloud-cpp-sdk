@@ -144,11 +144,11 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> eligibilityStatus_ {};
-      // The stable reason code for unauthorized or ineligible status. This field is omitted when there is no reason.
+      // The stable reason code for unauthorized or unmet conditions. Omitted when there is no reason.
       shared_ptr<string> reasonCode_ {};
-      // The user-readable reason. This field is omitted when there is no reason.
+      // The user-readable reason. Omitted when there is no reason.
       shared_ptr<string> reasonMessage_ {};
-      // The shared role name selected by the backend. This field is not editable on the frontend.
+      // The name of the shared role selected by the backend. This field is not editable on the frontend.
       // 
       // This parameter is required.
       shared_ptr<string> roleName_ {};

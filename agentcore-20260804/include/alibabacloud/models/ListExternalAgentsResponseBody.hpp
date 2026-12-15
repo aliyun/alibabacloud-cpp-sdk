@@ -187,7 +187,7 @@ namespace Models
     protected:
       // The runtime selected during adoption. This field may be omitted in historical records.
       shared_ptr<string> adoptRuntime_ {};
-      // The adoption mode, which is determined by the server. Valid values: CONNECTED and COLLECTION_ONLY.
+      // The adoption mode. Valid values: CONNECTED and COLLECTION_ONLY. This value is determined by the server.
       shared_ptr<string> adoptionMode_ {};
       // The ID of the managed agent.
       shared_ptr<string> agentId_ {};
@@ -290,7 +290,7 @@ namespace Models
     shared_ptr<vector<ListExternalAgentsResponseBody::Items>> items_ {};
     // The maximum number of entries returned per page for the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The message about the request processing result.
+    // The request processing result message.
     shared_ptr<string> message_ {};
     // The token for the next page. An empty value indicates that the last page is reached.
     shared_ptr<string> nextToken_ {};

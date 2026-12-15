@@ -424,9 +424,9 @@ namespace Models
 
 
         protected:
-          // The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.
+          // The type of the version selector.
           shared_ptr<string> type_ {};
-          // The value of the selector. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.
+          // The value of the selector. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.
           shared_ptr<string> value_ {};
         };
 
@@ -493,9 +493,9 @@ namespace Models
         shared_ptr<string> name_ {};
         // The current target version. This field is read-only.
         shared_ptr<string> resolvedVersion_ {};
-        // The source type of the skill. REFERENCE references the AI Registry, and STATIC is provided statically with the package.
+        // The source type of the skill.
         shared_ptr<string> sourceType_ {};
-        // The current target version compatible with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.
+        // The current target version compatible with legacy clients. New clients use resolvedVersion and determine the runtime effective version based on appliedVersion.
         shared_ptr<string> version_ {};
         // The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
         shared_ptr<Skills::VersionSelector> versionSelector_ {};
@@ -635,7 +635,7 @@ namespace Models
 
 
         protected:
-          // Specifies whether elastic auto-scaling is enabled in the current configuration.
+          // Specifies whether elastic scaling is enabled in the current configuration.
           shared_ptr<bool> enabled_ {};
           // The maximum number of concurrent sessions per instance in the current configuration.
           shared_ptr<int32_t> maxConcurrentSessionsPerSandbox_ {};
@@ -1171,7 +1171,7 @@ namespace Models
 
 
         protected:
-          // Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, it indicates that the feature is not specified, which is not equivalent to false.
+          // Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, the value is unspecified, which is not equivalent to false.
           shared_ptr<bool> enabled_ {};
         };
 
@@ -1186,7 +1186,7 @@ namespace Models
 
 
       protected:
-        // The saved configuration for the agent to ask questions. If the object is missing, empty, or null, the enabled field must not be automatically treated as false.
+        // The saved agent questioning configuration. If the object is missing, empty, or null, the enabled field should not be automatically treated as false.
         shared_ptr<Hitl::AskUser> askUser_ {};
       };
 
@@ -1675,9 +1675,9 @@ namespace Models
 
 
         protected:
-          // The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.
+          // The type of the version selector.
           shared_ptr<string> type_ {};
-          // The value of the selector. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.
+          // The value of the selector. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.
           shared_ptr<string> value_ {};
         };
 
@@ -1718,9 +1718,9 @@ namespace Models
         // 
         // This parameter is required.
         shared_ptr<string> name_ {};
-        // The source type of the skill. REFERENCE references the AI Registry, and STATIC is provided statically with the package.
+        // The source type of the skill.
         shared_ptr<string> sourceType_ {};
-        // The legacy-compatible field. New requests use sourceType and versionSelector.
+        // The legacy compatibility field. New requests use sourceType and versionSelector.
         shared_ptr<string> version_ {};
         // The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
         shared_ptr<ConfiguredSkills::VersionSelector> versionSelector_ {};
@@ -1784,11 +1784,11 @@ namespace Models
       protected:
         // The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.
         shared_ptr<string> mountPath_ {};
-        // The existing non-empty relative directory under the access point. This parameter is required and verified by the backend for each mount item. The root directory, absolute paths, or parent directory segments are not allowed.
+        // The existing non-empty relative directory under the access point. This parameter is required and validated by the backend for each mount item. The root directory, absolute paths, and parent directory segments are not allowed.
         shared_ptr<string> path_ {};
-        // Specifies whether the mount is read-only. If this parameter is omitted, the default value is false. This parameter does not represent a read-only policy for a RAM role.
+        // Specifies whether the mount is read-only. If this parameter is omitted, the default value is false. This parameter does not represent the read-only policy of a RAM role.
         shared_ptr<bool> readOnly_ {};
-        // The domain name of the access point. This parameter is required and verified by the backend for each mount item. It must not contain a protocol, port, or path. Set this parameter to the DomainName value in the response of the NAS ListAccessPoints operation.
+        // The access point domain name. This parameter is required and validated by the backend for each mount item. The value cannot contain a protocol, port, or path. Set this parameter to the DomainName value in the response of the NAS ListAccessPoints operation.
         shared_ptr<string> server_ {};
       };
 
@@ -2085,7 +2085,7 @@ namespace Models
       shared_ptr<Data::Environment> environment_ {};
       // The agent runtime framework.
       shared_ptr<Data::Harness> harness_ {};
-      // The saved Human-in-the-Loop (HITL) configuration of the managed agent. The askUser.enabled field indicates whether the agent is allowed to ask questions. A missing or null object does not mean the feature is explicitly disabled. This field does not indicate that the runtime configuration has taken effect.
+      // The saved Human-in-the-Loop (HITL) configuration for the managed agent. The askUser.enabled field indicates whether the agent is allowed to ask questions. A missing or null object does not mean it is explicitly disabled. This field does not indicate that the runtime configuration has taken effect.
       shared_ptr<Data::Hitl> hitl_ {};
       // The agent instruction, which is used to guide the behavior of the agent.
       shared_ptr<string> instruction_ {};
@@ -2107,7 +2107,7 @@ namespace Models
       shared_ptr<string> regionId_ {};
       // The runtime configuration information.
       shared_ptr<Data::Runtime> runtime_ {};
-      // The number of managed Harness Agent instances grouped by sandbox phase. Current keys: PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed during runtime). Only phases that actually occur are returned, and missing keys are treated as 0. This field is a dynamic mapping and new keys may be added in the future. The frontend can use FAILED > 0 to determine whether abnormal instances exist.
+      // The instance counts of managed Harness agents by sandbox phase. Valid values for the current keys: PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed at runtime). Only phases that actually occur are returned, and missing keys are treated as 0. This field is a dynamic mapping and new keys may be added in the future. The frontend can use FAILED > 0 to determine whether abnormal instances exist.
       shared_ptr<map<string, int64_t>> sandboxPhaseCounts_ {};
       // The list of skill configurations.
       shared_ptr<vector<Data::Skills>> skills_ {};
@@ -2174,7 +2174,7 @@ namespace Models
   protected:
     // The business status code. The value is SUCCESS if the request succeeds.
     shared_ptr<string> code_ {};
-    // The information about the created managed Harness agent.
+    // The managed Harness agent information after creation.
     shared_ptr<CreateManagedAgentResponseBody::Data> data_ {};
     // The HTTP status code. The value is 200 if the request succeeds.
     shared_ptr<int32_t> httpStatusCode_ {};
@@ -2182,7 +2182,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful.
+    // Indicates whether the request succeeded.
     shared_ptr<bool> success_ {};
   };
 

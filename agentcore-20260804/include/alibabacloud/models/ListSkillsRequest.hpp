@@ -112,23 +112,23 @@ namespace Models
 
 
   protected:
-    // The maximum number of items to return per page.
+    // The maximum number of entries to return per page.
     shared_ptr<int32_t> maxResults_ {};
     // The token for the next page.
     shared_ptr<string> nextToken_ {};
-    // The field used for sorting. Supported value: download_count. Default value: gmt_modified.
+    // The field used to sort the results. Valid value: download_count. Default value: gmt_modified.
     shared_ptr<string> orderBy_ {};
-    // The owner used to filter results.
+    // The owner used to filter skills.
     shared_ptr<string> owner_ {};
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
-    // The number of items per page. Default value: 10. Maximum value: 50.
+    // The number of entries per page. Default value: 10. Maximum value: 50.
     shared_ptr<int32_t> pageSize_ {};
-    // The visibility used to filter results. Valid values: PUBLIC and PRIVATE.
+    // The visibility used to filter skills. Valid values: PUBLIC and PRIVATE.
     shared_ptr<string> scope_ {};
     // The search mode. Valid values: accurate (exact match) and blur (fuzzy match).
     shared_ptr<string> search_ {};
-    // The filter keyword.
+    // The keyword used to filter skills.
     shared_ptr<string> skillName_ {};
   };
 

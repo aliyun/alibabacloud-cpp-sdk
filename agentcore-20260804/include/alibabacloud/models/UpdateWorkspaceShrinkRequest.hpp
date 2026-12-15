@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // 工作空间所在的地域 ID。
+    // The ID of the region where the workspace resides.
     shared_ptr<string> regionId_ {};
-    // The update workspace request body.
+    // The request body for updating a workspace.
     shared_ptr<string> bodyShrink_ {};
-    // The client idempotency token.
+    // The client token used to ensure idempotence.
     shared_ptr<string> clientToken_ {};
   };
 

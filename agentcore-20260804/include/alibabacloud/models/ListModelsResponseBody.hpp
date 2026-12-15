@@ -186,7 +186,7 @@ namespace Models
         shared_ptr<bool> multiToolCall_ {};
         // Specifies whether the model supports reasoning capabilities.
         shared_ptr<bool> reasoning_ {};
-        // Specifies whether the model is able to invoke tool calling in a streaming manner.
+        // Specifies whether the model is able to invoke streaming tool calling.
         shared_ptr<bool> streamToolCall_ {};
         // Specifies whether the model supports tool calling.
         shared_ptr<bool> toolCall_ {};
@@ -297,7 +297,7 @@ namespace Models
       shared_ptr<string> modelId_ {};
       // The upstream model name.
       shared_ptr<string> modelName_ {};
-      // The explicit thinking levels supported by the model. An empty list indicates that only the default setting is supported. If this field is omitted, no level information is available.
+      // The explicit thinking levels supported by the model. An empty list indicates that only the default setting is supported. A missing field indicates that no level information is available.
       shared_ptr<vector<string>> supportedThinkingLevels_ {};
       // The time when the resource was last updated. The time is in RFC 3339 UTC format.
       shared_ptr<string> updatedAt_ {};
@@ -380,11 +380,11 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The list of models.
     shared_ptr<vector<ListModelsResponseBody::Items>> items_ {};
-    // The maximum number of entries to return per page. Valid values: 0 to 100. If this parameter is not specified or is set to 0, the default value is 10.
+    // The maximum number of entries to return on each page. Valid values: 0 to 100. If this parameter is not specified or is set to 0, the default value 10 is used.
     shared_ptr<int32_t> maxResults_ {};
     // The message about the request processing result.
     shared_ptr<string> message_ {};
-    // The pagination token. Pass the token returned by the previous query in the request. An empty value in the response indicates that no more pages are available.
+    // The pagination token. Pass the token returned from the previous query in the request. An empty response indicates that no more pages are available.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

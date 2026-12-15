@@ -145,7 +145,7 @@ namespace Models
 
 
       protected:
-        // The tool name.
+        // The name of the tool.
         // 
         // This parameter is required.
         shared_ptr<string> name_ {};
@@ -212,11 +212,11 @@ namespace Models
 
 
         protected:
-          // The name of the template in the AI Registry.
+          // The name of the template in the AI registry.
           // 
           // This parameter is required.
           shared_ptr<string> name_ {};
-          // The version of the template in the AI Registry.
+          // The version of the template in the AI registry.
           // 
           // This parameter is required.
           shared_ptr<string> version_ {};
@@ -233,7 +233,7 @@ namespace Models
 
 
       protected:
-        // The AI Registry template configuration.
+        // The AI registry template configuration.
         shared_ptr<Template::AiRegistry> aiRegistry_ {};
       };
 
@@ -306,9 +306,9 @@ namespace Models
 
 
         protected:
-          // The type of the version selector.
+          // The version selector type. LABEL selects by tag, and VERSION selects by specific version.
           shared_ptr<string> type_ {};
-          // The value of the version selector. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.
+          // The selector value. For LABEL, it is the tag name (such as latest). For VERSION, it is the specific version number.
           shared_ptr<string> value_ {};
         };
 
@@ -367,17 +367,17 @@ namespace Models
 
 
       protected:
-        // The effective version at runtime. This field is read-only.
+        // The version applied at runtime. This field is read-only.
         shared_ptr<string> appliedVersion_ {};
-        // Indicates whether the skill originates from a fixed template. This field is read-only. Items from templates cannot be removed.
+        // Indicates whether the skill is from a fixed template. This field is read-only. Template items cannot be removed.
         shared_ptr<bool> fromTemplate_ {};
-        // The skill name.
+        // The name of the skill.
         shared_ptr<string> name_ {};
         // The current target version. This field is read-only.
         shared_ptr<string> resolvedVersion_ {};
-        // The skill source type. REFERENCE indicates referencing AI Registry assets. STATIC indicates static provision with the package. Valid values: REFERENCE and STATIC.
+        // The skill source type. REFERENCE indicates referencing the AI Registry, and STATIC indicates static provision with the package.
         shared_ptr<string> sourceType_ {};
-        // The current target version for compatibility with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.
+        // The current target version compatible with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.
         shared_ptr<string> version_ {};
         // The version selector referenced by the skill. Supports LABEL for tags and VERSION for specific versions. Defaults to LABEL/latest when omitted. Selectors are not provided for STATIC sources.
         shared_ptr<Skills::VersionSelector> versionSelector_ {};
@@ -496,7 +496,7 @@ namespace Models
           shared_ptr<string> limitType_ {};
           // Indicates whether the quota is exceeded in the current cycle. This field is read-only and returned by the backend.
           shared_ptr<bool> overLimit_ {};
-          // The quota statistical period. Valid values: day and month.
+          // The quota statistical period. day indicates daily, and month indicates monthly.
           shared_ptr<string> periodType_ {};
           // The gateway quota rule status. This field is read-only and returned by the backend.
           shared_ptr<string> ruleStatus_ {};
@@ -534,7 +534,7 @@ namespace Models
       protected:
         // The model connection ID.
         shared_ptr<string> modelConnectionId_ {};
-        // The upstream model name.
+        // The name of the upstream model.
         shared_ptr<string> modelName_ {};
         // The model token quota configuration and the quota usage status in the current cycle. This field is empty if no quota is configured.
         shared_ptr<Model::Quota> quota_ {};
@@ -605,11 +605,11 @@ namespace Models
 
 
       protected:
-        // The heartbeat status. ONLINE indicates that the latest heartbeat is within the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values: ONLINE, STALE, and UNKNOWN.
+        // The heartbeat status. ONLINE indicates that the most recent heartbeat has not exceeded the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values: ONLINE, STALE, and UNKNOWN.
         shared_ptr<string> heartbeatStatus_ {};
         // The time when the managed agent was last active, in RFC 3339 format.
         shared_ptr<string> lastActiveAt_ {};
-        // The time of the last heartbeat from the managed agent, in RFC 3339 format.
+        // The time of the most recent heartbeat from the managed agent, in RFC 3339 format.
         shared_ptr<string> lastHeartbeat_ {};
         // The local IP address reported by the managed agent.
         shared_ptr<string> localIP_ {};
@@ -679,7 +679,7 @@ namespace Models
 
 
       protected:
-        // This list must be explicitly provided when the environment object is passed and cannot be null. The entire list is replaced during updates. If the environment object is omitted during an update, the original bindings are retained. If an empty list is passed or the environment object is null, the bindings are cleared. Only the credential ID is passed, not the actual secret.
+        // This list must be explicitly provided and cannot be null when the environment object is passed. The list is replaced as a whole. If environment is not passed during an update, the original bindings are retained. If an empty list is passed or environment is null, the bindings are cleared. Pass only the credential ID, not the actual secret.
         shared_ptr<vector<Environment::CredentialReferences>> credentialReferences_ {};
       };
 
@@ -746,9 +746,9 @@ namespace Models
 
 
         protected:
-          // The type of the version selector.
+          // The version selector type. LABEL selects by tag, and VERSION selects by specific version.
           shared_ptr<string> type_ {};
-          // The value of the version selector. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.
+          // The selector value. For LABEL, it is the tag name (such as latest). For VERSION, it is the specific version number.
           shared_ptr<string> value_ {};
         };
 
@@ -785,13 +785,13 @@ namespace Models
 
 
       protected:
-        // The name of the skill in the Workspace AI Registry.
+        // The name of the skill in the workspace AI registry.
         // 
         // This parameter is required.
         shared_ptr<string> name_ {};
-        // The skill source type. REFERENCE indicates referencing AI Registry assets. STATIC indicates static provision with the package. Valid values: REFERENCE and STATIC.
+        // The skill source type. REFERENCE indicates referencing the AI Registry, and STATIC indicates static provision with the package.
         shared_ptr<string> sourceType_ {};
-        // A legacy compatibility field. For new requests, use sourceType and versionSelector.
+        // A legacy compatibility field. Use sourceType and versionSelector for new requests.
         shared_ptr<string> version_ {};
         // The version selector referenced by the skill. Supports LABEL for tags and VERSION for specific versions. Defaults to LABEL/latest when omitted. Selectors are not provided for STATIC sources.
         shared_ptr<ConfiguredSkills::VersionSelector> versionSelector_ {};
@@ -995,9 +995,9 @@ namespace Models
     protected:
       // The runtime selected during adoption. This field may be omitted in historical records.
       shared_ptr<string> adoptRuntime_ {};
-      // The adoption mode, which is determined by the server. Valid values: CONNECTED and COLLECTION_ONLY.
+      // The adoption mode, such as CONNECTED or COLLECTION_ONLY. This mode is determined by the server.
       shared_ptr<string> adoptionMode_ {};
-      // The managed agent ID.
+      // The ID of the managed agent.
       shared_ptr<string> agentId_ {};
       // The explicitly configured skills.
       shared_ptr<vector<Data::ConfiguredSkills>> configuredSkills_ {};
@@ -1092,13 +1092,13 @@ namespace Models
 
 
   protected:
-    // The business status code. The value is SUCCESS for a successful request.
+    // The business status code. The value is SUCCESS if the request is successful.
     shared_ptr<string> code_ {};
     // The details of the managed agent.
     shared_ptr<GetExternalAgentResponseBody::Data> data_ {};
-    // The HTTP status code. The value is 200 for a successful request.
+    // The HTTP status code. The value is 200 if the request is successful.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The request processing result message.
+    // The message indicating the request processing result.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

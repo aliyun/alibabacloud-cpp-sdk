@@ -106,7 +106,7 @@ namespace Models
       protected:
         // The business error code for image preparation. It is used to identify the failure type. For the specific cause, see message.
         shared_ptr<string> code_ {};
-        // The specific cause of the failure. It may include underlying errors such as image not found, authentication failure, network timeout, or certificate verification error. Passwords, tokens, or authentication headers are not returned. If the underlying system does not provide a cause, a general description is returned.
+        // The specific cause of the current failure. It may include underlying errors such as image not found, authentication failure, network timeout, or certificate verification error. Passwords, tokens, or authentication headers are not returned. If the underlying system does not provide a cause, a general description is returned.
         shared_ptr<string> message_ {};
       };
 
@@ -152,13 +152,13 @@ namespace Models
     protected:
       // The target agent ID.
       shared_ptr<string> agentId_ {};
-      // The error details. This parameter is returned only when the task fails. Otherwise, the value is null.
+      // The security error. This parameter is returned only when the task fails. Otherwise, the value is null.
       shared_ptr<Data::Error> error_ {};
       // The phase where the failure occurred. This parameter is returned only when the phase is FAILED. Otherwise, the value is null.
       shared_ptr<string> failedPhase_ {};
-      // The current phase. Only SUCCEEDED indicates that the target version is deployed successfully.
+      // The current phase. Only SUCCEEDED indicates that the target version is deployed successfully in this submission.
       shared_ptr<string> phase_ {};
-      // The console task ID for the current submission.
+      // The Console task ID of the current submission.
       shared_ptr<string> preparationId_ {};
     };
 

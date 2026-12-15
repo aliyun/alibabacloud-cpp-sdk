@@ -163,23 +163,23 @@ namespace Models
       shared_ptr<string> assetId_ {};
       // The 1-based logical sequence number within the published asset. Re-chunking may change the sequence number. You must pass back the chunkToken of this item when editing.
       shared_ptr<int32_t> chunkSeq_ {};
-      // The number of UTF-16 code units in the chunk content, following the EB ChunkSize metric.
+      // The number of UTF-16 code units in the chunk content, following the ChunkSize metric of EB.
       shared_ptr<int32_t> chunkSize_ {};
-      // The opaque token to be passed back as-is during updates. It is verified against the current published result at the beginning of the request. An error is reported if the token has expired. After a pure enable or disable operation starts, the token does not follow new results of concurrent publishing. Do not parse or generate the token manually.
+      // The opaque token to be passed back as-is during updates. It is verified against the current published result at the beginning of the request. An error is reported if it has expired. After a simple enable or disable operation starts, it does not follow new results from concurrent publishing. Do not parse or generate it manually.
       shared_ptr<string> chunkToken_ {};
       // The content of the currently published chunk.
       shared_ptr<string> content_ {};
-      // The creation time in ISO 8601 UTC format.
+      // The time in ISO 8601 UTC format.
       shared_ptr<string> createdAt_ {};
-      // Indicates whether the chunk is enabled. Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&M queries.
+      // Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&M queries.
       shared_ptr<bool> enabled_ {};
       // The name of the original file corresponding to the published chunk.
       shared_ptr<string> fileName_ {};
-      // The location in the original file, following the EB positioning format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The previous location is not returned when manual editing invalidates the mapping.
+      // The location in the original file, following the EB format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for tables. The old location is not returned if manual editing invalidates the mapping.
       shared_ptr<string> sourceLocation_ {};
-      // The hierarchical title path where the chunk is located. This parameter is not returned if the location cannot be determined.
+      // The hierarchical title path where the chunk is located. This field is not returned if the location cannot be determined.
       shared_ptr<string> titlePath_ {};
-      // The creation time in ISO 8601 UTC format.
+      // The time in ISO 8601 UTC format.
       shared_ptr<string> updatedAt_ {};
     };
 
@@ -236,7 +236,7 @@ namespace Models
     shared_ptr<GetChunkResponseBody::Data> data_ {};
     // The actual HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The description of the data masking result.
+    // The description of the desensitization result.
     shared_ptr<string> message_ {};
     // The request tracking ID.
     shared_ptr<string> requestId_ {};

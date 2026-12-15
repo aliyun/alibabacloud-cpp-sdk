@@ -66,9 +66,9 @@ namespace Models
 
 
   protected:
-    // Filters by the enabled status.
+    // Filters the rules by enabled status.
     shared_ptr<bool> enabled_ {};
-    // The maximum number of entries per page.
+    // The maximum number of records per page.
     shared_ptr<int32_t> maxResults_ {};
     // nameLike
     shared_ptr<string> nameLike_ {};

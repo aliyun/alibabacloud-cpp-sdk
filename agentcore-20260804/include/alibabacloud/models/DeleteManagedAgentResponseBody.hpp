@@ -253,13 +253,13 @@ namespace Models
 
 
   protected:
-    // The business status code. The value is SUCCESS for a successful request.
+    // The business status code. The value is SUCCESS if the request succeeds.
     shared_ptr<string> code_ {};
     // The summary information of the managed Harness agent after deletion.
     shared_ptr<DeleteManagedAgentResponseBody::Data> data_ {};
-    // The HTTP status code. The value is 200 for a successful request.
+    // The HTTP status code. The value is 200 if the request succeeds.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The message about the request processing result.
+    // The request processing result message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

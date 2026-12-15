@@ -97,11 +97,11 @@ namespace Models
     protected:
       // Indicates whether the component is enabled.
       shared_ptr<bool> enabled_ {};
-      // The component name.
+      // The name of the component.
       shared_ptr<string> pluginName_ {};
-      // The component status. Valid values: DISABLED, ENABLING, ENABLED, ENABLE_FAILED, DISABLING, and DISABLE_FAILED.
+      // The status of the component. Valid values: DISABLED, ENABLING, ENABLED, ENABLE_FAILED, DISABLING, and DISABLE_FAILED.
       shared_ptr<string> status_ {};
-      // The workspace ID.
+      // The ID of the workspace.
       shared_ptr<string> workspaceId_ {};
     };
 
@@ -160,7 +160,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The response message. An error description is returned if the request fails.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

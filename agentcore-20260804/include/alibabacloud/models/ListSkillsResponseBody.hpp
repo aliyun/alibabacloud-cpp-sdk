@@ -246,11 +246,11 @@ namespace Models
         shared_ptr<string> description_ {};
         // The total number of downloads.
         shared_ptr<int64_t> downloadCount_ {};
-        // The draft mode. Valid values: HEAD (the skill has a persistent draft) and VERSIONED (a versioned draft is created for each edit). This value is determined by the server and used by the caller to render the status column.
+        // The draft mode. A value of HEAD indicates that the skill has a persistent draft. A value of VERSIONED indicates that a versioned draft is created for each edit. This is determined by the server, and the caller renders the status column accordingly.
         shared_ptr<string> draftMode_ {};
         // Specifies whether the page item is editable.
         shared_ptr<bool> editable_ {};
-        // The version being edited. The value is HEAD in HEAD draft mode.
+        // The version being edited. In HEAD draft mode, the value is HEAD.
         shared_ptr<string> editingVersion_ {};
         // Specifies whether the skill is enabled.
         shared_ptr<bool> enable_ {};
@@ -262,15 +262,15 @@ namespace Models
         shared_ptr<string> name_ {};
         // The number of online versions.
         shared_ptr<int32_t> onlineCnt_ {};
-        // The resource owner.
+        // The owner of the resource.
         shared_ptr<string> owner_ {};
-        // The version under review. The value is HEAD in HEAD draft mode.
+        // The version under review. In HEAD draft mode, the value is HEAD.
         shared_ptr<string> reviewingVersion_ {};
         // The visibility scope.
         shared_ptr<string> scope_ {};
         // The update time. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> updateTime_ {};
-        // The workspace ID.
+        // The ID of the workspace.
         shared_ptr<string> workspaceId_ {};
         // Specifies whether the current user has write permissions.
         shared_ptr<bool> writeable_ {};
@@ -354,7 +354,7 @@ namespace Models
   protected:
     // The returned data.
     shared_ptr<ListSkillsResponseBody::Data> data_ {};
-    // The maximum number of items to return per page.
+    // The maximum number of entries to return per page.
     shared_ptr<int32_t> maxResults_ {};
     // The token for the next page.
     shared_ptr<string> nextToken_ {};

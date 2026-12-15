@@ -48,6 +48,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(description, description_);
         DARABONBA_PTR_TO_JSON(embeddingDimension, embeddingDimension_);
         DARABONBA_PTR_TO_JSON(embeddingModel, embeddingModel_);
+        DARABONBA_PTR_TO_JSON(encryption, encryption_);
         DARABONBA_PTR_TO_JSON(knowledgeBaseId, knowledgeBaseId_);
         DARABONBA_PTR_TO_JSON(lastError, lastError_);
         DARABONBA_PTR_TO_JSON(metadataSchema, metadataSchema_);
@@ -65,6 +66,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(description, description_);
         DARABONBA_PTR_FROM_JSON(embeddingDimension, embeddingDimension_);
         DARABONBA_PTR_FROM_JSON(embeddingModel, embeddingModel_);
+        DARABONBA_PTR_FROM_JSON(encryption, encryption_);
         DARABONBA_PTR_FROM_JSON(knowledgeBaseId, knowledgeBaseId_);
         DARABONBA_PTR_FROM_JSON(lastError, lastError_);
         DARABONBA_PTR_FROM_JSON(metadataSchema, metadataSchema_);
@@ -171,19 +173,19 @@ namespace Models
 
 
       protected:
-        // KEYWORD indicates keyword retrieve, VECTOR indicates AISearch retrieve, and HYBRID indicates hybrid retrieve. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.
+        // KEYWORD indicates keyword retrieval, VECTOR indicates vector retrieval, and HYBRID indicates hybrid retrieval. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.
         shared_ptr<string> mode_ {};
-        // RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. Takes effect only for HYBRID. Default value: RRF.
+        // RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. Takes effect only for HYBRID. The system default is RRF.
         shared_ptr<string> rankAlgorithm_ {};
-        // Applies to all three search modes. The request configuration overrides this setting when explicitly specified. If neither is configured, the value is false.
+        // Applies to all three search modes. This configuration is overridden when explicitly specified in the request. If neither is configured, the value is false.
         shared_ptr<bool> rerankEnabled_ {};
-        // Supports qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request configuration takes precedence over this setting. If neither is configured, qwen3-rerank is used.
+        // Supports qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request configuration takes precedence over this configuration. If neither is configured, qwen3-rerank is used.
         shared_ptr<string> rerankModel_ {};
-        // The k parameter for RRF. Default value: 60. The value must be greater than 0.
+        // The k parameter for RRF. The system default is 60, and it must be greater than 0.
         shared_ptr<int32_t> rrfK_ {};
-        // A maximum of 100 results are returned. The request configuration takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after permission and release version filtering.
+        // Returns a maximum of 100 results. The request configuration takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after permission and published version filtering.
         shared_ptr<int32_t> topK_ {};
-        // The vector path weight for WEIGHTED. Default value: 0.7. The keyword path weight is 1 minus this value.
+        // The vector path weight for WEIGHTED. The system default is 0.7. The keyword path weight is 1 minus this value.
         shared_ptr<double> vectorWeight_ {};
       };
 
@@ -243,17 +245,17 @@ namespace Models
 
 
       protected:
-        // The name of the metadata field for the knowledge base within the workspace. The name must be unique within the same schema and must not conflict with system-reserved fields.
+        // The name of the metadata field for the knowledge base in the workspace. It must be unique within the same schema and cannot occupy system control fields.
         // 
         // This parameter is required.
         shared_ptr<string> name_ {};
-        // The field type, such as STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. String values in upload and update requests are parsed by the backend based on this type. Nested objects are not accepted.
+        // The field type, which can be STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. Uploaded and updated string values are parsed by the backend based on this type. Nested objects are not accepted.
         // 
         // This parameter is required.
         shared_ptr<string> type_ {};
-        // A fixed value or the name of a system variable. The following system variables are supported: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. In this API operation, DOCUMENT_* refers to the original asset. These variable names are retained for backward compatibility with EB.
+        // The fixed value or system variable name. The following variables are retained: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. DOCUMENT_* refers to the original asset in this API operation, and the variable names are retained for EB compatibility.
         shared_ptr<string> value_ {};
-        // CONSTANT indicates a constant. If the value is not empty, a fixed value is used. If no value is configured, the value is assigned during upload. SYSTEM_VARIABLE indicates that the value is generated by the system and must not be overwritten by users. The value mode cannot be modified after the schema is created.
+        // The value mode. CONSTANT indicates a constant: a fixed value is used when the value is not empty, and the value is assigned during upload when no value is configured. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overwritten by the customer. The schema cannot be modified after creation.
         // 
         // This parameter is required.
         shared_ptr<string> valueMode_ {};
@@ -297,10 +299,110 @@ namespace Models
 
 
       protected:
-        // A stable product error code. Internal task identifiers, stack traces, and storage addresses are not returned.
+        // The stable product error code. Internal task identifiers, stacks, or storage addresses are not returned.
         shared_ptr<string> code_ {};
-        // The sanitized error summary that can be displayed to users.
+        // The masked error summary that can be displayed to the user.
         shared_ptr<string> message_ {};
+      };
+
+      class Encryption : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const Encryption& obj) { 
+          DARABONBA_PTR_TO_JSON(coverageVersion, coverageVersion_);
+          DARABONBA_PTR_TO_JSON(keyStatus, keyStatus_);
+          DARABONBA_PTR_TO_JSON(maskedKeyId, maskedKeyId_);
+          DARABONBA_PTR_TO_JSON(mode, mode_);
+          DARABONBA_PTR_TO_JSON(protectedProcessingEnabled, protectedProcessingEnabled_);
+          DARABONBA_PTR_TO_JSON(protectedSearchEnabled, protectedSearchEnabled_);
+          DARABONBA_PTR_TO_JSON(scope, scope_);
+        };
+        friend void from_json(const Darabonba::Json& j, Encryption& obj) { 
+          DARABONBA_PTR_FROM_JSON(coverageVersion, coverageVersion_);
+          DARABONBA_PTR_FROM_JSON(keyStatus, keyStatus_);
+          DARABONBA_PTR_FROM_JSON(maskedKeyId, maskedKeyId_);
+          DARABONBA_PTR_FROM_JSON(mode, mode_);
+          DARABONBA_PTR_FROM_JSON(protectedProcessingEnabled, protectedProcessingEnabled_);
+          DARABONBA_PTR_FROM_JSON(protectedSearchEnabled, protectedSearchEnabled_);
+          DARABONBA_PTR_FROM_JSON(scope, scope_);
+        };
+        Encryption() = default ;
+        Encryption(const Encryption &) = default ;
+        Encryption(Encryption &&) = default ;
+        Encryption(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~Encryption() = default ;
+        Encryption& operator=(const Encryption &) = default ;
+        Encryption& operator=(Encryption &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->coverageVersion_ == nullptr
+        && this->keyStatus_ == nullptr && this->maskedKeyId_ == nullptr && this->mode_ == nullptr && this->protectedProcessingEnabled_ == nullptr && this->protectedSearchEnabled_ == nullptr
+        && this->scope_ == nullptr; };
+        // coverageVersion Field Functions 
+        bool hasCoverageVersion() const { return this->coverageVersion_ != nullptr;};
+        void deleteCoverageVersion() { this->coverageVersion_ = nullptr;};
+        inline string getCoverageVersion() const { DARABONBA_PTR_GET_DEFAULT(coverageVersion_, "") };
+        inline Encryption& setCoverageVersion(string coverageVersion) { DARABONBA_PTR_SET_VALUE(coverageVersion_, coverageVersion) };
+
+
+        // keyStatus Field Functions 
+        bool hasKeyStatus() const { return this->keyStatus_ != nullptr;};
+        void deleteKeyStatus() { this->keyStatus_ = nullptr;};
+        inline string getKeyStatus() const { DARABONBA_PTR_GET_DEFAULT(keyStatus_, "") };
+        inline Encryption& setKeyStatus(string keyStatus) { DARABONBA_PTR_SET_VALUE(keyStatus_, keyStatus) };
+
+
+        // maskedKeyId Field Functions 
+        bool hasMaskedKeyId() const { return this->maskedKeyId_ != nullptr;};
+        void deleteMaskedKeyId() { this->maskedKeyId_ = nullptr;};
+        inline string getMaskedKeyId() const { DARABONBA_PTR_GET_DEFAULT(maskedKeyId_, "") };
+        inline Encryption& setMaskedKeyId(string maskedKeyId) { DARABONBA_PTR_SET_VALUE(maskedKeyId_, maskedKeyId) };
+
+
+        // mode Field Functions 
+        bool hasMode() const { return this->mode_ != nullptr;};
+        void deleteMode() { this->mode_ = nullptr;};
+        inline string getMode() const { DARABONBA_PTR_GET_DEFAULT(mode_, "") };
+        inline Encryption& setMode(string mode) { DARABONBA_PTR_SET_VALUE(mode_, mode) };
+
+
+        // protectedProcessingEnabled Field Functions 
+        bool hasProtectedProcessingEnabled() const { return this->protectedProcessingEnabled_ != nullptr;};
+        void deleteProtectedProcessingEnabled() { this->protectedProcessingEnabled_ = nullptr;};
+        inline bool getProtectedProcessingEnabled() const { DARABONBA_PTR_GET_DEFAULT(protectedProcessingEnabled_, false) };
+        inline Encryption& setProtectedProcessingEnabled(bool protectedProcessingEnabled) { DARABONBA_PTR_SET_VALUE(protectedProcessingEnabled_, protectedProcessingEnabled) };
+
+
+        // protectedSearchEnabled Field Functions 
+        bool hasProtectedSearchEnabled() const { return this->protectedSearchEnabled_ != nullptr;};
+        void deleteProtectedSearchEnabled() { this->protectedSearchEnabled_ = nullptr;};
+        inline bool getProtectedSearchEnabled() const { DARABONBA_PTR_GET_DEFAULT(protectedSearchEnabled_, false) };
+        inline Encryption& setProtectedSearchEnabled(bool protectedSearchEnabled) { DARABONBA_PTR_SET_VALUE(protectedSearchEnabled_, protectedSearchEnabled) };
+
+
+        // scope Field Functions 
+        bool hasScope() const { return this->scope_ != nullptr;};
+        void deleteScope() { this->scope_ = nullptr;};
+        inline string getScope() const { DARABONBA_PTR_GET_DEFAULT(scope_, "") };
+        inline Encryption& setScope(string scope) { DARABONBA_PTR_SET_VALUE(scope_, scope) };
+
+
+      protected:
+        // The version of the verified coverage inventory.
+        shared_ptr<string> coverageVersion_ {};
+        // The current key probe returns AVAILABLE, ACCESS_DENIED, KEY_DISABLED, KEY_PENDING_DELETION, KEY_NOT_FOUND, or DEPENDENCY_UNAVAILABLE. If real-time probing is not performed, PENDING_VERIFICATION is returned.
+        shared_ptr<string> keyStatus_ {};
+        // The masked key ID returned for identification purposes only.
+        shared_ptr<string> maskedKeyId_ {};
+        // NONE indicates that resource-level KMS encryption is disabled. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed keys.
+        shared_ptr<string> mode_ {};
+        // Specifies whether protected processing is enabled for the resource. The key is still verified before processing.
+        shared_ptr<bool> protectedProcessingEnabled_ {};
+        // Specifies whether the published version of the knowledge base can be queried through the existing search entry. This is independent of the verification status of the physical encryption of the index replica.
+        shared_ptr<bool> protectedSearchEnabled_ {};
+        // This field is omitted in NONE mode. UNVERIFIED indicates that the coverage is pending verification. ORIGINALS_ONLY indicates original files. ORIGINALS_AND_PROCESSING indicates original files and processed artifacts. OTS_BASE_TABLES_AND_OSS_BUCKET indicates the default encryption configuration for OTS base tables and OSS buckets.
+        shared_ptr<string> scope_ {};
       };
 
       class ChunkConfiguration : public Darabonba::Model {
@@ -423,15 +525,15 @@ namespace Models
 
 
       protected:
-        // Required when the strategy is BY_HEADING. Valid values: 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. Ignored for other strategies and verified by the backend based on the strategy.
+        // Required when the strategy is BY_HEADING, with a range of 1 to 6. Headings at or below this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. Ignored for other strategies and validated by the backend based on the strategy.
         shared_ptr<int32_t> headingLevel_ {};
-        // 1 to 6,000 characters. It follows the character length metric of EB and is not the number of tokens. If omitted, the server-side default value is used.
+        // 1 to 6,000 characters. It follows the character length metric of EB and is not the token count. If omitted, the server-side default value is used.
         shared_ptr<int32_t> maxChunkSize_ {};
-        // Takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. A valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping must not exceed the maximum chunk length. Ignored for other strategies and verified by the backend based on the strategy.
+        // Takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping must not exceed the maximum chunk length. Ignored for other strategies and validated by the backend based on the strategy.
         shared_ptr<int32_t> overlapSize_ {};
         // The text preprocessing rules before splitting.
         shared_ptr<ChunkConfiguration::PreprocessRules> preprocessRules_ {};
-        // Required and non-empty when the strategy is BY_SEPARATOR. It matches the entire literal string without using regular expressions. Ignored for other strategies.
+        // Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. Ignored for other strategies.
         shared_ptr<string> separator_ {};
         // Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when you create or update a configuration in the first phase.
         // 
@@ -440,9 +542,9 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->chunkConfiguration_ == nullptr
-        && this->createdAt_ == nullptr && this->description_ == nullptr && this->embeddingDimension_ == nullptr && this->embeddingModel_ == nullptr && this->knowledgeBaseId_ == nullptr
-        && this->lastError_ == nullptr && this->metadataSchema_ == nullptr && this->name_ == nullptr && this->regionId_ == nullptr && this->searchConfiguration_ == nullptr
-        && this->status_ == nullptr && this->tenantId_ == nullptr && this->updatedAt_ == nullptr && this->workspaceId_ == nullptr; };
+        && this->createdAt_ == nullptr && this->description_ == nullptr && this->embeddingDimension_ == nullptr && this->embeddingModel_ == nullptr && this->encryption_ == nullptr
+        && this->knowledgeBaseId_ == nullptr && this->lastError_ == nullptr && this->metadataSchema_ == nullptr && this->name_ == nullptr && this->regionId_ == nullptr
+        && this->searchConfiguration_ == nullptr && this->status_ == nullptr && this->tenantId_ == nullptr && this->updatedAt_ == nullptr && this->workspaceId_ == nullptr; };
       // chunkConfiguration Field Functions 
       bool hasChunkConfiguration() const { return this->chunkConfiguration_ != nullptr;};
       void deleteChunkConfiguration() { this->chunkConfiguration_ = nullptr;};
@@ -478,6 +580,15 @@ namespace Models
       void deleteEmbeddingModel() { this->embeddingModel_ = nullptr;};
       inline string getEmbeddingModel() const { DARABONBA_PTR_GET_DEFAULT(embeddingModel_, "") };
       inline Data& setEmbeddingModel(string embeddingModel) { DARABONBA_PTR_SET_VALUE(embeddingModel_, embeddingModel) };
+
+
+      // encryption Field Functions 
+      bool hasEncryption() const { return this->encryption_ != nullptr;};
+      void deleteEncryption() { this->encryption_ = nullptr;};
+      inline const Data::Encryption & getEncryption() const { DARABONBA_PTR_GET_CONST(encryption_, Data::Encryption) };
+      inline Data::Encryption getEncryption() { DARABONBA_PTR_GET(encryption_, Data::Encryption) };
+      inline Data& setEncryption(const Data::Encryption & encryption) { DARABONBA_PTR_SET_VALUE(encryption_, encryption) };
+      inline Data& setEncryption(Data::Encryption && encryption) { DARABONBA_PTR_SET_RVALUE(encryption_, encryption) };
 
 
       // knowledgeBaseId Field Functions 
@@ -557,33 +668,35 @@ namespace Models
 
 
     protected:
-      // The valid configuration with parsed default values. It only affects subsequently uploaded or explicitly reprocessed assets.
+      // The valid configuration with default values resolved. It only affects subsequently uploaded or explicitly reprocessed assets.
       shared_ptr<Data::ChunkConfiguration> chunkConfiguration_ {};
       // The creation time in ISO 8601 UTC format.
       shared_ptr<string> createdAt_ {};
       // The description.
       shared_ptr<string> description_ {};
-      // The vector dimensions that actually take effect. Default value: 1024. It cannot be modified after creation.
+      // The actual effective vector dimensions. Default value: 1024. It cannot be modified after creation.
       shared_ptr<int32_t> embeddingDimension_ {};
-      // The name of the model that actually takes effect. It cannot be modified after creation. Default value: text-embedding-v4.
+      // The actual effective model name. It cannot be modified after creation. Default value: text-embedding-v4.
       shared_ptr<string> embeddingModel_ {};
+      // The masking configuration and status of the knowledge base with customer-managed keys.
+      shared_ptr<Data::Encryption> encryption_ {};
       // The stable knowledge base ID generated by the platform. It is persistently bound to the tenantId and workspaceId. Queries and modifications must verify all three identifiers simultaneously. Access based solely on the ID is not allowed.
       shared_ptr<string> knowledgeBaseId_ {};
-      // The sanitized error summary returned when a lifecycle operation fails.
+      // The masked error summary when a lifecycle operation fails.
       shared_ptr<Data::LastError> lastError_ {};
-      // The metadata schema is determined during creation and cannot be modified afterward. It includes configurations for constants or system variables.
+      // The metadata schema. It is determined upon creation and cannot be modified afterward. It includes constant or system variable configurations.
       shared_ptr<vector<Data::MetadataSchema>> metadataSchema_ {};
       // The display name of the knowledge base.
       shared_ptr<string> name_ {};
-      // The region where the knowledge base resides. This region matches the region of the associated workspace and is maintained by the server.
+      // The region where the knowledge base is located. This is consistent with the workspace to which it belongs and is maintained by the server.
       shared_ptr<string> regionId_ {};
-      // The valid search configuration with parsed platform default values. It can be overridden by a single search request.
+      // The valid search configuration with platform default values resolved. It can be overridden by a single search request.
       shared_ptr<Data::SearchConfiguration> searchConfiguration_ {};
       // You can use GetKnowledgeBase and ListKnowledgeBases to query the creation progress. Creating indicates that the creation is in progress, Active indicates that the creation is successful, and CreateFailed indicates that the creation failed. A deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After a deletion request is accepted, GetKnowledgeBase returns a resource not found error, ListKnowledgeBases no longer displays the resource, and the backend continues the cleanup process. For the cause of a creation failure, see lastError.
       shared_ptr<string> status_ {};
       // The read-only tenant ownership. It is resolved by Magic based on the trusted gateway call identity and bound during creation. It is consistent with the tenant of the workspace to which the resource belongs. Client-specified or modified values are not accepted.
       shared_ptr<string> tenantId_ {};
-      // The update time in ISO 8601 UTC format.
+      // The creation time in ISO 8601 UTC format.
       shared_ptr<string> updatedAt_ {};
       // The AgentCore workspace to which the resource belongs.
       shared_ptr<string> workspaceId_ {};
@@ -638,11 +751,11 @@ namespace Models
   protected:
     // The stable result code.
     shared_ptr<string> code_ {};
-    // Returns the knowledge base details when a deletion request is accepted. If you repeatedly delete a resource that is in the Deleting or Deleted state, the current state is returned without initiating the cleanup process again. GetKnowledgeBase returns a resource not found error for deleted resources, and ListKnowledgeBases excludes the resource. The backend continues asynchronous cleanup. A successful response does not indicate that the physical data has been completely cleaned up.
+    // Returns the knowledge base details when a deletion request is accepted. If you repeatedly delete a resource that is in the Deleting or Deleted state, the current state is returned without initiating the cleanup process again. GetKnowledgeBase returns a resource not found error for deleted resources, and ListKnowledgeBases excludes the resource. The backend continues asynchronous cleanup. A successful response does not indicate that physical data cleanup is complete.
     shared_ptr<DeleteKnowledgeBaseResponseBody::Data> data_ {};
     // The actual HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The description of the data masking result.
+    // The data masking result description.
     shared_ptr<string> message_ {};
     // The request trace ID.
     shared_ptr<string> requestId_ {};

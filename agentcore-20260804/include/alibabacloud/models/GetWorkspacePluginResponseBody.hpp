@@ -158,7 +158,7 @@ namespace Models
 
 
           protected:
-            // Indicates whether the VPC network is currently enabled for the collaboration component.
+            // Indicates whether VPC network access is enabled for the collaboration component.
             shared_ptr<bool> enabled_ {};
             // The list of vSwitch IDs used for component deployment.
             shared_ptr<vector<string>> vSwitchIds_ {};
@@ -412,7 +412,7 @@ namespace Models
     shared_ptr<GetWorkspacePluginResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The response message. An error description is returned if the request fails.
+    // The response message. Returns an error description when the request fails.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

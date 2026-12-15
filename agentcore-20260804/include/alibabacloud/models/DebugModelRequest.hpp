@@ -57,7 +57,7 @@ namespace Models
 
 
     protected:
-      // The prompt used to verify the model invocation pipeline.
+      // The prompt used to verify the model invocation link.
       // 
       // This parameter is required.
       shared_ptr<string> prompt_ {};

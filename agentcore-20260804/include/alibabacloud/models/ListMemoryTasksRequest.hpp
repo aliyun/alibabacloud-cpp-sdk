@@ -66,9 +66,9 @@ namespace Models
 
 
   protected:
-    // The maximum number of results per page.
+    // The page size.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token returned for the same resource and filter conditions.
+    // The cursor returned for the same resource and filter conditions.
     shared_ptr<string> nextToken_ {};
     // ruleId
     // 

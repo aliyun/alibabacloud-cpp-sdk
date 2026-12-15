@@ -42,10 +42,12 @@ namespace Models
     class Data : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
+        DARABONBA_PTR_TO_JSON(retryOf, retryOf_);
         DARABONBA_PTR_TO_JSON(status, status_);
         DARABONBA_PTR_TO_JSON(taskId, taskId_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
+        DARABONBA_PTR_FROM_JSON(retryOf, retryOf_);
         DARABONBA_PTR_FROM_JSON(status, status_);
         DARABONBA_PTR_FROM_JSON(taskId, taskId_);
       };
@@ -60,8 +62,15 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->status_ == nullptr
-        && this->taskId_ == nullptr; };
+      virtual bool empty() const override { return this->retryOf_ == nullptr
+        && this->status_ == nullptr && this->taskId_ == nullptr; };
+      // retryOf Field Functions 
+      bool hasRetryOf() const { return this->retryOf_ != nullptr;};
+      void deleteRetryOf() { this->retryOf_ = nullptr;};
+      inline string getRetryOf() const { DARABONBA_PTR_GET_DEFAULT(retryOf_, "") };
+      inline Data& setRetryOf(string retryOf) { DARABONBA_PTR_SET_VALUE(retryOf_, retryOf) };
+
+
       // status Field Functions 
       bool hasStatus() const { return this->status_ != nullptr;};
       void deleteStatus() { this->status_ = nullptr;};
@@ -77,6 +86,8 @@ namespace Models
 
 
     protected:
+      // During a retry, retryOf points to the original failed task, and taskId identifies the new task created for this retry.
+      shared_ptr<string> retryOf_ {};
       // status
       // 
       // This parameter is required.

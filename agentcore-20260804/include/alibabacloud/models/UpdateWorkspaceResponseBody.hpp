@@ -190,13 +190,13 @@ namespace Models
 
 
       protected:
-        // The configuration value of the private ingress switch.
+        // The configuration value for the private ingress switch.
         shared_ptr<bool> privateIngressEnabled_ {};
-        // Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
+        // Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the current change failed. This parameter only controls the use of the platform public egress for the latest versions of managed and custom agents. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
         shared_ptr<bool> publicEgressEnabled_ {};
-        // Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this parameter is disabled, the public ingress of all agent endpoints in the workspace is disabled. After it is re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
+        // Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed. When re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
         shared_ptr<bool> publicIngressEnabled_ {};
-        // The user VPC network configuration.
+        // The VPC network configuration of the user.
         shared_ptr<NetworkConfiguration::Vpc> vpc_ {};
       };
 
@@ -269,23 +269,23 @@ namespace Models
 
 
     protected:
-      // The OSS storage authorization status.
+      // The authorization status of OSS storage.
       shared_ptr<string> authorizationStatus_ {};
       // The name of the private OSS bucket.
       shared_ptr<string> bucketName_ {};
       // The workspace name.
       shared_ptr<string> name_ {};
-      // The workspace network configuration.
+      // The network configuration of the workspace.
       shared_ptr<Data::NetworkConfiguration> networkConfiguration_ {};
-      // The region ID of the workspace.
+      // The ID of the region where the workspace resides.
       shared_ptr<string> regionId_ {};
       // The workspace status. Valid values: Initializing, Initialized, Deleting, and Deleted.
       shared_ptr<string> status_ {};
-      // The workspace storage type.
+      // The storage type of the workspace.
       shared_ptr<string> storageType_ {};
-      // The ID of the tenant.
+      // The tenant ID.
       shared_ptr<string> tenantId_ {};
-      // The workspace ID.
+      // The ID of the workspace.
       shared_ptr<string> workspaceId_ {};
     };
 
@@ -346,7 +346,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful.
+    // Indicates whether the request was successful.
     shared_ptr<bool> success_ {};
   };
 

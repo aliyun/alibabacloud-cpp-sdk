@@ -106,9 +106,9 @@ namespace Models
       protected:
         // The ID of the applicable MCP service.
         shared_ptr<string> resourceId_ {};
-        // The resource name. This field is empty if the resource is deleted.
+        // The resource name. This field is empty if the resource has been deleted.
         shared_ptr<string> resourceName_ {};
-        // The resource type. The current value is mcpServer, which indicates an MCP service.
+        // The resource type. Currently, only mcpServer is supported, which indicates an MCP service.
         shared_ptr<string> resourceType_ {};
       };
 
@@ -147,11 +147,11 @@ namespace Models
     protected:
       // The credential content, submitted as a JSON string. For the apiKey type, it only contains a non-empty apiKey. For the mcpHeader type, it contains a non-empty headers array, where each item includes a name and a value.
       shared_ptr<string> credentialMetadata_ {};
-      // The new credential description. The description can be up to 256 characters in length. If omitted, the original description is retained. It can be updated separately from the credential content or application scope.
+      // The new description of the credential. The description can be up to 256 characters in length. If omitted, the original description is retained. You can update the description independently of the credential content or application scope.
       shared_ptr<string> description_ {};
-      // The list of applicable resources for the MCP header credential. If submitted, resourceScope must also be submitted. An empty array [] is allowed when the value is SPECIFIED. Omit this field when the value is ALL.
+      // The list of applicable resources for the MCP header credential. If you submit this field, you must also submit resourceScope. An empty array [] is allowed when the scope is SPECIFIED. Omit this field when the scope is ALL.
       shared_ptr<vector<Body::ResourceRefs>> resourceRefs_ {};
-      // The application scope of the MCP header credential. Only the mcpHeader type is supported. ALL indicates all MCP services, and SPECIFIED indicates the MCP services specified in resourceRefs. Do not submit this field for the apiKey type.
+      // The application scope of the MCP header credential. This is supported only for the mcpHeader type. ALL indicates all MCP services, and SPECIFIED indicates the MCP services specified in resourceRefs. Do not submit this field for the apiKey type.
       shared_ptr<string> resourceScope_ {};
     };
 

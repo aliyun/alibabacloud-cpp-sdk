@@ -170,21 +170,21 @@ namespace Models
       shared_ptr<string> agentCoreUserId_ {};
       // The authentication method of the user. A value of password indicates that the local password authentication of the workspace is used. A value of dingtalk or feishu indicates that the user is synchronized and authenticated by the corresponding external identity provider.
       shared_ptr<string> authMethod_ {};
-      // The time when the user was created. The time is displayed in UTC and follows the RFC 3339 format.
+      // The creation time. The time is displayed in UTC and follows the RFC 3339 format.
       shared_ptr<string> createdAt_ {};
       // The display name of the user. The name must be 1 to 32 characters in length.
       shared_ptr<string> displayName_ {};
-      // The email address of the user. The address can be up to 256 characters in length.
+      // The email address of the user. The value can be up to 256 characters in length.
       shared_ptr<string> email_ {};
-      // The username. The name must be unique within the workspace, can contain only lowercase letters, digits, and hyphens, must start and end with a lowercase letter or digit, and must be 1 to 32 characters in length.
+      // The username. The name must be unique within the workspace, contain only lowercase letters, digits, and hyphens, start and end with a lowercase letter or digit, and be 1 to 32 characters in length.
       shared_ptr<string> name_ {};
-      // The remarks of the user. The remarks can be up to 1,024 characters in length.
+      // The user note. The value can be up to 1,024 characters in length.
       shared_ptr<string> note_ {};
       // The region ID of the resource.
       shared_ptr<string> regionId_ {};
-      // The status of the user. Valid values: Creating, Active, Updating, Deleting, Failed, and DeleteFailed.
+      // The user status. Valid values: Creating, Active, Updating, Deleting, Failed, and DeleteFailed.
       shared_ptr<string> status_ {};
-      // The time when the user was last modified. The time is displayed in UTC and follows the RFC 3339 format.
+      // The last update time. The time is displayed in UTC and follows the RFC 3339 format.
       shared_ptr<string> updatedAt_ {};
       // The workspace ID.
       shared_ptr<string> workspaceId_ {};
@@ -265,7 +265,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The user list.
     shared_ptr<vector<ListUsersResponseBody::Items>> items_ {};
-    // The maximum number of records per page that takes effect in this query.
+    // The maximum number of records per page that takes effect for the current query.
     shared_ptr<int32_t> maxResults_ {};
     // The response message. An error description is returned if the request fails.
     shared_ptr<string> message_ {};

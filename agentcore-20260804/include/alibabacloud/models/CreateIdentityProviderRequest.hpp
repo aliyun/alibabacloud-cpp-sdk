@@ -99,12 +99,9 @@ namespace Models
 
 
       protected:
-        // When the mode is SelectedDepartments, this parameter must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.
+        // When set to SelectedDepartments, it must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When set to AllAuthorized, pass an empty array or omit this parameter.
         shared_ptr<vector<string>> departmentIds_ {};
-        // Valid values:
-        // - AllAuthorized: the entire authorized scope, which is limited by the application address book authorization.
-        // - SelectedDepartments: the selected departments and all their sub-departments.
-        // When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.
+        // AllAuthorized: the full authorized scope, subject to the application address book authorization limits. SelectedDepartments: the selected departments and all their sub-departments. When explicitly submitting syncScope, a valid mode must be provided and is verified by the backend.
         shared_ptr<string> mode_ {};
       };
 
@@ -182,17 +179,17 @@ namespace Models
 
 
       protected:
-        // The App ID of the Lark application. This parameter is required when the binding type is Feishu.
+        // The App ID of the Lark application. Required when the binding type is Feishu.
         shared_ptr<string> appId_ {};
-        // The AppKey of the DingTalk application. This parameter is required when the binding type is DingTalk.
+        // The AppKey of the DingTalk application. Required when the binding type is DingTalk.
         shared_ptr<string> appKey_ {};
-        // Required. The secret of the external identity provider application. This parameter is used only for writing and is not returned by query APIs.
+        // Required. The secret of the external identity provider application. Used only for writing. This field is not returned by query operations.
         shared_ptr<string> appSecret_ {};
-        // The CorpId of the DingTalk enterprise. This parameter is required when the binding type is DingTalk.
+        // The CorpId of the DingTalk enterprise. Required when the binding type is DingTalk.
         shared_ptr<string> corpId_ {};
-        // The data encryption key for event subscription. The value must be the same as the one configured in the external identity provider application. This parameter is used only for writing and is not returned by query APIs.
+        // The data encryption key for event subscription. The value must be the same as that configured in the external identity provider application. Used only for writing. This field is not returned by query operations.
         shared_ptr<string> encryptKey_ {};
-        // The verification token for event subscription. The value must be the same as the one configured in the external identity provider application. This parameter is used only for writing and is not returned by query APIs.
+        // The verification token for event subscription. The value must be the same as that configured in the external identity provider application. Used only for writing. This field is not returned by query operations.
         shared_ptr<string> verificationToken_ {};
       };
 
@@ -249,15 +246,15 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> identityProviderType_ {};
-      // Specifies whether to allow workspace users to log on through the external identity provider.
+      // Specifies whether to allow workspace users to log on through this external identity provider.
       shared_ptr<bool> loginEnabled_ {};
-      // The application configuration of the external identity provider. When binding DingTalk, you must provide appKey, appSecret, and corpId. When binding Feishu, you must provide appId and appSecret.
+      // The application configuration of the external identity provider. When binding DingTalk, you must provide appKey, appSecret, and corpId. When binding Lark, you must provide appId and appSecret.
       shared_ptr<Body::Metadata> metadata_ {};
-      // Specifies whether to enable organization member synchronization. When enabled, organization members are synchronized as workspace users by the external identity provider.
+      // Specifies whether to enable organization member synchronization. When enabled, organization members are synchronized as workspace users by this external identity provider.
       shared_ptr<bool> syncEnabled_ {};
-      // Controls the initial synchronization when DingTalk or Feishu is bound. If omitted or set to null, the default value is true. If set to false, only the configuration is saved, and synchronization must be explicitly triggered later. CustomSSO does not use the vendor pull pipeline.
+      // Controls the initial synchronization when binding DingTalk or Lark. If omitted or set to null, the default value is true. If set to false, only the configuration is saved, and synchronization is explicitly triggered later. CustomSSO does not use the vendor pull pipeline.
       shared_ptr<bool> syncOnBind_ {};
-      // Uses the department-based synchronization scope definition. If omitted during creation, the default value is AllAuthorized, and the initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger full synchronization.
+      // Follows the department-based synchronization scope definition. If omitted during creation, the default value is AllAuthorized, and the initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically perform full synchronization.
       shared_ptr<Body::SyncScope> syncScope_ {};
     };
 
@@ -272,7 +269,7 @@ namespace Models
 
 
   protected:
-    // The request body for binding an external identity provider.
+    // The request content for binding an external identity provider.
     shared_ptr<CreateIdentityProviderRequest::Body> body_ {};
   };
 

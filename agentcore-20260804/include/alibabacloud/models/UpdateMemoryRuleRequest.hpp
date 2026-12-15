@@ -92,7 +92,7 @@ namespace Models
 
 
       protected:
-        // The custom extraction instruction. If omitted, the original value is retained. An empty string clears the value.
+        // If omitted, the original value is retained. An empty string clears the value.
         shared_ptr<string> instruction_ {};
         // type
         shared_ptr<string> type_ {};
@@ -137,7 +137,7 @@ namespace Models
       shared_ptr<bool> enabled_ {};
       // name
       shared_ptr<string> name_ {};
-      // The extraction strategy. Uses partial merging, where omitted fields retain their original values.
+      // Performs a partial merge. Omitted fields retain their original values.
       shared_ptr<Body::Strategy> strategy_ {};
     };
 

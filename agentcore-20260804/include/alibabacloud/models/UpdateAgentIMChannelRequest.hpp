@@ -36,11 +36,13 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const Body& obj) { 
         DARABONBA_PTR_TO_JSON(channelConfig, channelConfig_);
         DARABONBA_PTR_TO_JSON(enabled, enabled_);
+        DARABONBA_PTR_TO_JSON(protocolType, protocolType_);
         DARABONBA_PTR_TO_JSON(serviceEndpointId, serviceEndpointId_);
       };
       friend void from_json(const Darabonba::Json& j, Body& obj) { 
         DARABONBA_PTR_FROM_JSON(channelConfig, channelConfig_);
         DARABONBA_PTR_FROM_JSON(enabled, enabled_);
+        DARABONBA_PTR_FROM_JSON(protocolType, protocolType_);
         DARABONBA_PTR_FROM_JSON(serviceEndpointId, serviceEndpointId_);
       };
       Body() = default ;
@@ -99,7 +101,7 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->channelConfig_ == nullptr
-        && this->enabled_ == nullptr && this->serviceEndpointId_ == nullptr; };
+        && this->enabled_ == nullptr && this->protocolType_ == nullptr && this->serviceEndpointId_ == nullptr; };
       // channelConfig Field Functions 
       bool hasChannelConfig() const { return this->channelConfig_ != nullptr;};
       void deleteChannelConfig() { this->channelConfig_ = nullptr;};
@@ -116,6 +118,13 @@ namespace Models
       inline Body& setEnabled(bool enabled) { DARABONBA_PTR_SET_VALUE(enabled_, enabled) };
 
 
+      // protocolType Field Functions 
+      bool hasProtocolType() const { return this->protocolType_ != nullptr;};
+      void deleteProtocolType() { this->protocolType_ = nullptr;};
+      inline string getProtocolType() const { DARABONBA_PTR_GET_DEFAULT(protocolType_, "") };
+      inline Body& setProtocolType(string protocolType) { DARABONBA_PTR_SET_VALUE(protocolType_, protocolType) };
+
+
       // serviceEndpointId Field Functions 
       bool hasServiceEndpointId() const { return this->serviceEndpointId_ != nullptr;};
       void deleteServiceEndpointId() { this->serviceEndpointId_ = nullptr;};
@@ -124,10 +133,12 @@ namespace Models
 
 
     protected:
-      // The channel behavior configuration. This configuration is fully replaced when passed. An empty object indicates that the default values are restored.
+      // The channel behavior configuration. If provided, it fully replaces the existing configuration. An empty object restores the default values.
       shared_ptr<Body::ChannelConfig> channelConfig_ {};
       // Specifies whether to enable the IM channel. Default value: true.
       shared_ptr<bool> enabled_ {};
+      // Optional. If omitted, the original protocol is retained. If provided, the service verifies whether the current active version of the bound endpoint supports the protocol after saving.
+      shared_ptr<string> protocolType_ {};
       // The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.
       shared_ptr<string> serviceEndpointId_ {};
     };

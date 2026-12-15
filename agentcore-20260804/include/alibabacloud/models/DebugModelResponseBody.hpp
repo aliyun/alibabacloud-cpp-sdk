@@ -152,23 +152,23 @@ namespace Models
     protected:
       // The model connection ID.
       shared_ptr<string> connectionId_ {};
-      // Indicates whether the model test is successful.
+      // Indicates whether the model debugging is successful.
       shared_ptr<bool> debugSuccess_ {};
-      // The error code for a test failure.
+      // The error code for debugging failure.
       shared_ptr<string> errorCode_ {};
-      // The error description for a test failure.
+      // The error description for debugging failure.
       shared_ptr<string> errorMessage_ {};
-      // The number of input tokens consumed by the model test request.
+      // The number of input tokens consumed by this model debugging request.
       shared_ptr<int64_t> inputTokens_ {};
-      // The duration of the model test call, in milliseconds.
+      // The duration of this model debugging call, in milliseconds.
       shared_ptr<int64_t> latencyMs_ {};
       // The model ID.
       shared_ptr<string> modelId_ {};
-      // The number of output tokens consumed by the model test response.
+      // The number of output tokens consumed by this model debugging response.
       shared_ptr<int64_t> outputTokens_ {};
-      // The text response returned by the model when the model test succeeds. This field is empty if the test fails.
+      // The text response returned by the model when model debugging succeeds. This field is empty if debugging fails.
       shared_ptr<string> response_ {};
-      // The test result status.
+      // The debugging result status.
       shared_ptr<string> status_ {};
     };
 
@@ -221,11 +221,11 @@ namespace Models
   protected:
     // The business status code. The value is SUCCESS if the request is successful.
     shared_ptr<string> code_ {};
-    // The model test result.
+    // The model debugging result.
     shared_ptr<DebugModelResponseBody::Data> data_ {};
     // The HTTP status code. The value is 200 if the request is successful.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The request processing result message.
+    // The message about the request processing result.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

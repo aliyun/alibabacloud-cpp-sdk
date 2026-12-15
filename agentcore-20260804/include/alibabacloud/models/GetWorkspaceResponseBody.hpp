@@ -157,9 +157,9 @@ namespace Models
 
 
         protected:
-          // Indicates whether the VPC network is enabled.
+          // Specifies whether the VPC network is enabled.
           shared_ptr<bool> enabled_ {};
-          // The list of vSwitch IDs.
+          // The vSwitch IDs.
           shared_ptr<vector<string>> vSwitchIds_ {};
           // The ID of the user VPC.
           shared_ptr<string> vpcId_ {};
@@ -205,15 +205,15 @@ namespace Models
 
 
       protected:
-        // The private ingress access switch for the workspace. A value of true indicates that it is enabled, and a value of false indicates that it is disabled. This switch is independent of the enabled field in the user VPC network configuration.
+        // The private ingress access switch for the workspace. A value of true indicates that it is enabled, and false indicates that it is disabled. This switch is independent of the enabled field in the user VPC network configuration.
         shared_ptr<bool> privateIngressEnabled_ {};
-        // Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the change failed in the current round. This parameter only controls the use of the platform public egress by the latest versions of managed and custom agents. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
+        // Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. This setting only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
         shared_ptr<bool> publicEgressEnabled_ {};
         // The public egress IP address of the workspace.
         shared_ptr<string> publicEgressIp_ {};
-        // Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this feature is disabled, the public ingress of all agent endpoints in the workspace is disabled. After this feature is re-enabled, the original public ingress is restored. The INNER_DIRECT and user VPC ingress are not affected. The collaboration and Element Web ingress are not controlled by this parameter.
+        // Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed. When re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this setting.
         shared_ptr<bool> publicIngressEnabled_ {};
-        // The network configuration of the user VPC.
+        // The user VPC network configuration.
         shared_ptr<NetworkConfiguration::Vpc> vpc_ {};
       };
 
@@ -320,6 +320,7 @@ namespace Models
       shared_ptr<Data::NetworkConfiguration> networkConfiguration_ {};
       // The region ID of the workspace.
       shared_ptr<string> regionId_ {};
+      // The ID of the resource group to which the workspace belongs.
       shared_ptr<string> resourceGroupId_ {};
       // The workspace status. Valid values: Initializing, InitializationFailed, Initialized, Deleting, and Deleted.
       shared_ptr<string> status_ {};
@@ -327,7 +328,7 @@ namespace Models
       shared_ptr<string> statusReason_ {};
       // The storage type of the workspace.
       shared_ptr<string> storageType_ {};
-      // The ID of the tenant to which the workspace belongs.
+      // The tenant ID.
       shared_ptr<string> tenantId_ {};
       // The workspace ID.
       shared_ptr<string> workspaceId_ {};
@@ -390,7 +391,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

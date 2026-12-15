@@ -128,9 +128,9 @@ namespace Models
       protected:
         // The ID of the applicable MCP service.
         shared_ptr<string> resourceId_ {};
-        // The resource name. This field is empty if the resource is deleted.
+        // The resource name. This field is empty if the resource has been deleted.
         shared_ptr<string> resourceName_ {};
-        // The resource type. The current value is mcpServer, which indicates an MCP service.
+        // The resource type. Currently, only mcpServer is supported, which indicates an MCP service.
         shared_ptr<string> resourceType_ {};
       };
 
@@ -217,7 +217,7 @@ namespace Models
 
 
     protected:
-      // The creation time in UTC format compliant with RFC 3339.
+      // The creation time, in UTC format compliant with RFC 3339.
       shared_ptr<string> createdAt_ {};
       // The credential ID.
       shared_ptr<string> credentialId_ {};
@@ -235,7 +235,7 @@ namespace Models
       shared_ptr<vector<Data::ResourceRefs>> resourceRefs_ {};
       // The application scope of the credential. ALL indicates all scopes, and SPECIFIED indicates the specified MCP services.
       shared_ptr<string> resourceScope_ {};
-      // The time of the last modification in UTC format compliant with RFC 3339.
+      // The time of the last modification, in UTC format compliant with RFC 3339.
       shared_ptr<string> updatedAt_ {};
       // The workspace ID.
       shared_ptr<string> workspaceId_ {};

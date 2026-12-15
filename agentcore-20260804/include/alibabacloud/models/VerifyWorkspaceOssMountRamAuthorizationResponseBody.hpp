@@ -67,7 +67,7 @@ namespace Models
 
 
     protected:
-      // The OSS storage authorization status.
+      // The authorization status of the OSS storage.
       shared_ptr<string> authorizationStatus_ {};
     };
 

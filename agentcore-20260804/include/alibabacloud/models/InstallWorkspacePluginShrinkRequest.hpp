@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The request body for installing the component.
     shared_ptr<string> bodyShrink_ {};
-    // The client idempotency token.
+    // The client token.
     shared_ptr<string> clientToken_ {};
   };
 

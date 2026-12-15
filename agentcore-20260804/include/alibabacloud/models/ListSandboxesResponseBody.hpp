@@ -176,7 +176,7 @@ namespace Models
       shared_ptr<string> lastActiveAt_ {};
       // The time of the last heartbeat of the sandbox, in RFC 3339 UTC format.
       shared_ptr<string> lastHeartbeatAt_ {};
-      // Used to continue calling GetSandboxRebuildOperation to query the overall result after a page refresh. This parameter is empty if there is no historical rebuild. Do not use the ID of a subsequently created task instead.
+      // Used to continue calling GetSandboxRebuildOperation to query the overall result after the page is refreshed. This parameter is empty if there is no historical rebuild. Do not use the ID of a subsequently created task instead.
       shared_ptr<string> lastRebuildOperationId_ {};
       // The maximum number of concurrent sessions allowed for the sandbox, which is obtained from the effective auto-scaling configuration at runtime. This parameter is empty if auto-scaling is disabled or the configuration is unavailable.
       shared_ptr<int32_t> maxConcurrentSessions_ {};

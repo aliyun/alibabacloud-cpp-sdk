@@ -198,7 +198,7 @@ namespace Models
 
 
   protected:
-    // The request body for updating a team.
+    // The request body for updating the team.
     shared_ptr<UpdateTeamRequest::Body> body_ {};
     // Not supported.
     shared_ptr<string> clientToken_ {};
