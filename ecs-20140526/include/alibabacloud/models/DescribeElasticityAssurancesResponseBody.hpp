@@ -726,13 +726,13 @@ namespace Models
 
   protected:
     shared_ptr<DescribeElasticityAssurancesResponseBody::ElasticityAssuranceSet> elasticityAssuranceSet_ {};
-    // The maximum number of entries per page for the elasticity assurance.
+    // The number of entries returned per page for the elasticity assurance query.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next query.
+    // The pagination token for the next query of elasticity assurances.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries that match the query conditions.
+    // The total number of entries that meet the query conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

@@ -108,7 +108,7 @@ namespace Models
 
 
   protected:
-    // The IPv4 prefixes to delete.
+    // The IPv4 prefixes to be removed.
     shared_ptr<vector<string>> ipv4Prefix_ {};
     // The ID of the Elastic Network Interface (ENI) (network interface controller (NIC)).
     // 
@@ -116,9 +116,9 @@ namespace Models
     shared_ptr<string> networkInterfaceId_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The secondary private IP addresses to delete.
+    // The secondary private IP addresses to be removed.
     shared_ptr<vector<string>> privateIpAddress_ {};
-    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the latest Alibaba Cloud regions.
+    // The region ID of the resource. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

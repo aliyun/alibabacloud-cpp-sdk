@@ -80,7 +80,7 @@ namespace Models
 
 
     protected:
-      // The tag key. It cannot be empty or an empty string. It can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+      // The tag key. It cannot be empty or an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.
       // 
       // This parameter is required.
       shared_ptr<string> key_ {};
@@ -149,7 +149,7 @@ namespace Models
   protected:
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The region ID of the resource. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+    // The region ID of the resource. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to view the latest list of Alibaba Cloud regions.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
@@ -167,7 +167,7 @@ namespace Models
     // - securitygroup: security group.
     // - volume: storage volume.
     // - eni: Elastic Network Interface (ENI).
-    // - ddh: ECS dedicated host.
+    // - ddh: dedicated host.
     // - ddhcluster: dedicated host cluster.
     // - keypair: SSH key pair.
     // - launchtemplate: launch template.
@@ -177,7 +177,7 @@ namespace Models
     // - capacityreservation: capacity reservation.
     // - command: Cloud Assistant command.
     // - invocation: Cloud Assistant command execution or file delivery result.
-    // - activation: Cloud Assistant managed instance activation code.
+    // - activation: activation code for a Cloud Assistant managed instance.
     // - managedinstance: Cloud Assistant managed instance.
     // 
     // This parameter is required.

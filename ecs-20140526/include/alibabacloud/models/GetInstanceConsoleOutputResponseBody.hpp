@@ -66,11 +66,11 @@ namespace Models
 
 
   protected:
-    // The Base64-encoded system command line output of the instance.
+    // The system command-line output of the instance, encoded in Base64.
     shared_ptr<string> consoleOutput_ {};
     // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // The time recorded when the last kernel logs entry was printed, in UTC+8. Format: yyyy-MM-dd HH:mm:ss.
+    // The time when the instance was most recently started, restarted, or shut down. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO8601](https://help.aliyun.com/document_detail/25696.html) standard and in UTC.
     shared_ptr<string> lastUpdateTime_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

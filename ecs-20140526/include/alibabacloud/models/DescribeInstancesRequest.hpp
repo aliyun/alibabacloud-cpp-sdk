@@ -152,7 +152,7 @@ namespace Models
     protected:
       // The tag key of the instance. Valid values of N: 1 to 20.
       // 
-      // When you use a single tag to filter resources, the resource count under the tag cannot exceed 1,000. When you use multiple tags to filter resources, the resource count of queried resources that are attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, use the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query resources.
+      // If you use a single tag to filter resources, the resource count under this tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources attached with all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, use the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query resources.
       shared_ptr<string> key_ {};
       // The tag value of the instance. Valid values of N: 1 to 20.
       shared_ptr<string> value_ {};
@@ -196,9 +196,9 @@ namespace Models
 
 
     protected:
-      // The filter key used when querying resources. The value must be `CreationStartTime`. If you specify both `Filter.1.Key` and `Filter.1.Value`, you can query resources created after a specified point in time.
+      // The filter key used to query resources. The value must be `CreationStartTime`. If you specify both `Filter.1.Key` and `Filter.1.Value`, you can query resources created after a specified point in time.
       shared_ptr<string> key_ {};
-      // The filter value used when querying resources. If you specify this parameter, you must also specify the `Filter.1.Key` parameter. The value must be in the `yyyy-MM-ddTHH:mmZ` format and use the UTC+0 time zone.
+      // The filter value used to query resources. If you specify this parameter, you must also specify the `Filter.1.Key` parameter. The value must be in the `yyyy-MM-ddTHH:mmZ` format and use the UTC+0 time zone.
       shared_ptr<string> value_ {};
     };
 
@@ -516,14 +516,14 @@ namespace Models
 
   protected:
     shared_ptr<vector<DescribeInstancesRequest::Filter>> filter_ {};
-    // The list of additional attributes of the instance.
+    // The additional attributes of the instance.
     shared_ptr<vector<string>> additionalAttributes_ {};
     // > This parameter is in invitational preview and is not supported.
     shared_ptr<bool> deviceAvailable_ {};
     // Specifies whether to perform only a dry run on the request. Valid values:
     // 
-    // - true: performs a dry run and does not query resources. The system checks whether your AccessKey pair is valid, whether the Resource Access Management (RAM) user has the required authorization, and whether required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.  
-    // - false: sends a normal request. If the request passes the dry run, a 2xx HTTP status code is returned and resources are queried. 
+    // - true: sends a check request and does not query resources. The system checks whether your AccessKey pair is valid, the authorization status of the RAM user, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.  
+    // - false: sends a normal request. If the request passes the check, a 2xx HTTP status code is returned and resources are directly queried. 
     // 
     // Default value: false.
     shared_ptr<bool> dryRun_ {};
@@ -540,18 +540,18 @@ namespace Models
     shared_ptr<string> httpEndpoint_ {};
     // > This parameter is not available.
     shared_ptr<int32_t> httpPutResponseHopLimit_ {};
-    // Specifies whether to forcibly use the security access mode (IMDSv2) to access instance metadata. Valid values:
-    // - optional: does not forcibly use the security access mode.
-    // - required: forcibly uses the security access mode. After you set this value, you cannot access instance metadata in normal mode.
+    // Specifies whether to forcibly use the security hardening mode (IMDSv2) to access instance metadata. Valid values:
+    // - optional: does not forcibly use the security hardening mode.
+    // - required: forcibly uses the security hardening mode. After you set this parameter to required, you cannot access instance metadata in normal mode.
     // 
     // Default value: optional.
-    // > For more information about the modes of accessing instance metadata, see [Modes of accessing instance metadata](https://help.aliyun.com/document_detail/150575.html).
+    // > For more information about the modes of accessing instance metadata, see [Access modes of instance metadata](https://help.aliyun.com/document_detail/150575.html).
     shared_ptr<string> httpTokens_ {};
     // The image ID.
     shared_ptr<string> imageId_ {};
-    // The internal IP addresses of instances in the classic network. This parameter takes effect only when InstanceNetworkType is set to classic. The value can be a JSON array that consists of up to 100 IP addresses. Separate multiple IP addresses with commas (,). 
+    // The internal IP addresses of classic network-connected instances. This parameter takes effect only when InstanceNetworkType is set to classic. The value can be a JSON array that consists of up to 100 IP addresses. Separate multiple IP addresses with commas (,). 
     // 
-    // > - The classic network feature is retired. For more information, see [retirement announcement](https://help.aliyun.com/document_detail/2833134.html).
+    // > - The classic network feature is retired. For more information, see [Retirement announcement](https://help.aliyun.com/document_detail/2833134.html).
     shared_ptr<string> innerIpAddresses_ {};
     // The billing method of the instance. Valid values: 
     //          
@@ -565,7 +565,7 @@ namespace Models
     // The network type of the instance. Valid values:
     // 
     // - vpc: VPC.
-    // - classic: classic network. The classic network feature is retired. For more information, see [retirement announcement](https://help.aliyun.com/document_detail/2833134.html).
+    // - classic: classic network. The classic network feature is retired. For more information, see [Retirement announcement](https://help.aliyun.com/document_detail/2833134.html).
     shared_ptr<string> instanceNetworkType_ {};
     // The instance type.
     shared_ptr<string> instanceType_ {};
@@ -576,12 +576,12 @@ namespace Models
     // - PayByBandwidth: pay-by-bandwidth.
     // - PayByTraffic: pay-by-traffic.
     // 
-    // > In the **pay-by-traffic** mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed service level indicators. When resource contention occurs, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** mode.
+    // > In the **pay-by-traffic** mode, the peak inbound and outbound bandwidth values are the upper limits of bandwidth and are not guaranteed. When resource contention occurs, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** mode.
     shared_ptr<string> internetChargeType_ {};
     // Specifies whether the instance is I/O optimized. Valid values:
     // 
-    // - true: yes.
-    // - false: no.
+    // - true: Yes.
+    // - false: No.
     shared_ptr<bool> ioOptimized_ {};
     // The IPv6 address specified for the Elastic Network Interface (ENI).
     shared_ptr<vector<string>> ipv6Address_ {};
@@ -591,7 +591,7 @@ namespace Models
     // 
     // - financial: The resource is locked due to overdue payments.
     // 
-    // - security: The resource is locked due to security reasons.
+    // - security: The resource is locked for security reasons.
     // 
     // - Recycling: The spot instance is locked and pending release.
     // 
@@ -599,7 +599,7 @@ namespace Models
     // 
     // - refunded: The resource is locked due to a refund.
     shared_ptr<string> lockReason_ {};
-    // The number of entries per page for a paged query. Maximum value: 100.
+    // The number of entries per page in a paged query. Maximum value: 100.
     // 
     // Default values:
     // 
@@ -608,15 +608,15 @@ namespace Models
     shared_ptr<int32_t> maxResults_ {};
     // > This parameter is in invitational preview and is not supported.
     shared_ptr<bool> needSaleCycle_ {};
-    // The query token. The value is the `NextToken` parameter value returned by the previous API call.
+    // The pagination token. The value is the `NextToken` parameter value returned from the previous API call.
     shared_ptr<string> nextToken_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // > This parameter will be retired soon. We recommend that you use NextToken and MaxResults to perform paged query operations.
+    // > This parameter will soon be retired. We recommend that you use NextToken and MaxResults to complete paged query operations.
     shared_ptr<int32_t> pageNumber_ {};
-    // > This parameter will be retired soon. We recommend that you use NextToken and MaxResults to perform paged query operations.
+    // > This parameter will soon be retired. We recommend that you use NextToken and MaxResults to complete paged query operations.
     shared_ptr<int32_t> pageSize_ {};
-    // The private IP addresses of instances in a VPC. This parameter takes effect only when InstanceNetworkType is set to vpc. The value can be a JSON array that consists of up to 100 IP addresses. Separate multiple IP addresses with commas (,).
+    // The private IP addresses of VPC-connected instances. This parameter takes effect only when InstanceNetworkType is set to vpc. The value can be a JSON array that consists of up to 100 IP addresses. Separate multiple IP addresses with commas (,).
     shared_ptr<string> privateIpAddresses_ {};
     // The public IP addresses of the instance. The value can be a JSON array that consists of up to 100 IP addresses. Separate multiple IP addresses with commas (,).
     shared_ptr<string> publicIpAddresses_ {};
@@ -626,7 +626,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the enterprise resource group to which the instance belongs. When you use this parameter to filter resources, the resource count cannot exceed 1,000.
+    // The ID of the resource group to which the instance belongs. When you use this parameter to filter resources, the resource count cannot exceed 1,000.
     // 
     // > Filtering by the default resource group is not supported.
     shared_ptr<string> resourceGroupId_ {};
@@ -636,17 +636,17 @@ namespace Models
     shared_ptr<string> securityGroupId_ {};
     // The instance status. Valid values: 
     // 
-    // - Pending: creating.
-    // - Running: running.
-    // - Starting: starting.
-    // - Stopping: stopping.
-    // - Stopped: stopped.
+    // - Pending: The instance is being created.
+    // - Running: The instance is running.
+    // - Starting: The instance is starting.
+    // - Stopping: The instance is being stopped.
+    // - Stopped: The instance is stopped.
     shared_ptr<string> status_ {};
     // The tags.
     shared_ptr<vector<DescribeInstancesRequest::Tag>> tag_ {};
-    // The vSwitch ID.
+    // The ID of the vSwitch.
     shared_ptr<string> vSwitchId_ {};
-    // The VPC ID.
+    // The ID of the virtual private cloud (VPC).
     shared_ptr<string> vpcId_ {};
     // The zone ID.
     shared_ptr<string> zoneId_ {};

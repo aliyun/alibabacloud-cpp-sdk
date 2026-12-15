@@ -92,13 +92,13 @@ namespace Models
 
 
     protected:
-      // The time when the disk was successfully attached, in ISO 8601 format (UTC).
+      // The time when the cloud disk was successfully attached, in ISO 8601 UTC format.
       shared_ptr<string> attachedTime_ {};
       // The device name on the instance.
       shared_ptr<string> device_ {};
-      // The disk ID.
+      // The cloud disk ID.
       shared_ptr<string> diskId_ {};
-      // The ID of the instance to which the disk is attached.
+      // The ID of the instance to which the cloud disk is attached.
       shared_ptr<string> instanceId_ {};
     };
 
@@ -135,9 +135,9 @@ namespace Models
 
 
   protected:
-    // The list of disk attachments.
+    // The list of attachments for the cloud disk.
     shared_ptr<vector<DescribeDiskAttachmentsResponseBody::DiskAttachments>> diskAttachments_ {};
-    // The maximum number of attachments returned in a single request.
+    // The maximum number of attachments returned per request.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token for the next page. An empty value indicates that all attachments have been returned.
     shared_ptr<string> nextToken_ {};

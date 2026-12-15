@@ -100,8 +100,8 @@ namespace Models
     shared_ptr<string> diskId_ {};
     // Specifies whether to perform a dry run on the request. Valid values:
     // 
-    // - true: performs a dry run without rolling back the disk. The system checks the required parameters, request format, and resource status. If the request fails the dry run, the corresponding error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
-    // - false: performs a normal request. If the request passes the check, the disk is rolled back.
+    // - true: performs a dry run without rolling back the disk. The system checks whether required parameters are specified, the request format, and resource status limits. If the request fails the check, the corresponding error message is returned. If the request passes the check, the `DryRunOperation` error code is returned.
+    // - false: performs a normal request. If the request passes the check, the disk rollback operation is initiated.
     // 
     // Default value: false.
     shared_ptr<bool> dryRun_ {};
@@ -109,7 +109,7 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The ID of the historical snapshot to which the disk is rolled back.
+    // The ID of the historical snapshot used to roll back the disk.
     // 
     // This parameter is required.
     shared_ptr<string> snapshotId_ {};

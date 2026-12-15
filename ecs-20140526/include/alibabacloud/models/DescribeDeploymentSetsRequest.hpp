@@ -158,31 +158,31 @@ namespace Models
 
 
   protected:
-    // The IDs of deployment sets. The value can be a JSON array that consists of multiple deployment set IDs in the format of `["ds-xxxxxxxxx", "ds-yyyyyyyyy", … "ds-zzzzzzzzz"]`. A maximum of 100 IDs are supported. Separate multiple IDs with commas (,).
+    // The IDs of the deployment sets. The value can be a JSON array that consists of multiple deployment set IDs, in the format of `["ds-xxxxxxxxx", "ds-yyyyyyyyy", … "ds-zzzzzzzzz"]`. You can specify up to 100 IDs. Separate multiple IDs with commas (,).
     shared_ptr<string> deploymentSetIds_ {};
-    // The name of the deployment set. The name must be 2 to 128 characters in length and can contain characters that are categorized as letter in Unicode, including English letters, Chinese characters, and digits. The name can also contain colons (:), underscores (_), periods (.), or hyphens (-).
+    // The name of the deployment set. The name must be 2 to 128 characters in length and can contain letters in the Unicode Letter category, including English letters, Chinese characters, and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
     shared_ptr<string> deploymentSetName_ {};
-    // > This parameter is deprecated.
+    // > **[Deprecated]** This parameter is deprecated.
     shared_ptr<string> domain_ {};
-    // > This parameter is deprecated.
+    // > **[Deprecated]** This parameter is deprecated.
     shared_ptr<string> granularity_ {};
-    // > This parameter is deprecated.
+    // > **[Deprecated]** This parameter is deprecated.
     shared_ptr<string> networkType_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The page number of the deployment set list.
     // 
-    // Minimum value: 1.
+    // Pages start from 1.
     // 
     // Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page for the paged query.
+    // The Settings for the number of entries per page during paging in a paged query.
     // 
     // Maximum value: 50.
     // 
     // Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The region ID of the deployment set. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+    // The region ID of the deployment set. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
@@ -191,13 +191,13 @@ namespace Models
     // The deployment strategy. Valid values:
     // 
     // - Availability: high availability strategy.
-    // - AvailabilityGroup: high availability group strategy.
+    // - AvailabilityGroup: high availability strategy for deployment set groups.
     // - LowLatency: low network latency strategy.
     shared_ptr<string> strategy_ {};
     // The deployment type. Valid values:
-    // - host: physical machine
-    // - sw: vSwitch
-    // - rack: rack
+    // - host: physical host.
+    // - sw: switch.
+    // - rack: rack.
     // 
     // Default value: host.
     shared_ptr<string> type_ {};

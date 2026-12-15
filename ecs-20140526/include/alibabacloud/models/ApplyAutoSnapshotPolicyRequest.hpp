@@ -87,15 +87,15 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The ID of the target automatic snapshot policy.
+    // The ID of the automatic snapshot policy.
     // 
     // This parameter is required.
     shared_ptr<string> autoSnapshotPolicyId_ {};
-    // The IDs of one or more cloud disks. The value is a JSON array. Separate multiple cloud disk IDs with commas (,).
+    // The IDs of one or more disks. Specify the value as a JSON array. Separate multiple disk IDs with commas (,).
     // 
     // This parameter is required.
     shared_ptr<string> diskIds_ {};
-    // The region ID of the automatic snapshot policy and the cloud disks. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+    // The region ID of the automatic snapshot policy and the disk. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

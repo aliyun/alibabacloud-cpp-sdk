@@ -1264,11 +1264,11 @@ namespace Models
 
   protected:
     shared_ptr<DescribeDedicatedHostsResponseBody::DedicatedHosts> dedicatedHosts_ {};
-    // The pagination token returned by the current call. If you use MaxResults and NextToken for pagination and this value is empty, no more data is available.
+    // The query token returned when you invoke the operation. If you use the MaxResults and NextToken parameters for a paged query and this parameter is empty, no more data is returned.
     shared_ptr<string> nextToken_ {};
-    // The page number of the dedicated host list.
+    // The page number of the dedicated hosts.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page specified in the request.
+    // The number of entries returned per page.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

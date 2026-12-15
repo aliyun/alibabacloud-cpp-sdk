@@ -176,9 +176,9 @@ namespace Models
 
 
     protected:
-      // The tag key of the launch template. Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+      // The tag key of the launch template. Valid values of N: 1 to 20. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
       shared_ptr<string> key_ {};
-      // The tag value of the launch template. Valid values of N: 1 to 20. The tag value can be an empty string. It can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+      // The tag value of the launch template. Valid values of N: 1 to 20. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
       shared_ptr<string> value_ {};
     };
 
@@ -220,9 +220,9 @@ namespace Models
 
 
     protected:
-      // The tag key of the instances, disks, and primary ENIs created by using this template version. Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+      // The tag key of the instances, cloud disks, and primary ENIs created by using this version of the template. Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
-      // The tag value of the instances, disks, and primary ENIs created by using this template version. Valid values of N: 1 to 20. The tag value can be an empty string. It can be up to 128 characters in length and cannot contain `http://` or `https://`.
+      // The tag value of the instances, cloud disks, and primary ENIs created by using this version of the template. Valid values of N: 1 to 20. The tag value can be an empty string. It can be up to 128 characters in length and cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
     };
 
@@ -264,24 +264,24 @@ namespace Models
 
 
     protected:
-      // Specifies whether to enable or disable UEFI Secure Boot. Valid values:
-      // - true: UEFI Secure Boot is enabled.
-      // - false: UEFI Secure Boot is disabled.
+      // Enables or disables UEFI secure boot. Valid values:
+      // - true: enables UEFI secure boot.
+      // - false: disables UEFI secure boot.
       // 
       // Default value: false.
       shared_ptr<bool> enableSecureBoot_ {};
-      // The trusted system mode. Valid value: vTPM.
+      // The trusted system pattern. Valid value: vTPM.
       // 
-      // Currently, the trusted system mode supports the following instance types and instance families:
+      // Currently, the trusted system pattern supports the following instance families:
       // - g7, c7, and r7.
-      // - Security-enhanced enhanced instance families (g7t, c7t, and r7t).
+      // - security-enhanced instance family (g7t, c7t, and r7t).
       // 
-      // When you create an ECS instance of the preceding instance families, you must specify this parameter. Take note of the following items:
+      // When you create an ECS instance of the preceding instance families, you must set this parameter. Details:
       // 
-      // - If you use the Alibaba Cloud trusted system, configure this parameter as vTPM. This allows the Alibaba Cloud trusted system to perform trusted verification when the instance starts.
-      // - If you do not use the Alibaba Cloud trusted system, you can leave this parameter empty. However, if the ECS instance you create uses the Enclave-based confidential computing mode (`SecurityOptions.ConfidentialComputingMode=Enclave`), the trusted system is also enabled for the instance.
-      // - To create a trusted ECS instance by calling an API operation, you can only invoke the `RunInstances` operation. The `CreateInstance` operation does not support specifying the `SecurityOptions.TrustedSystemMode` parameter.
-      // > If you specify an instance as a trusted instance when you create it, you can only use an image that supports the trusted system when you replace the system disk.
+      // - If you use the Alibaba Cloud trusted system, set this parameter to vTPM. This allows the Alibaba Cloud trusted system to perform trusted verification when the instance starts.
+      // - If you do not use the Alibaba Cloud trusted system, you can leave this parameter empty. However, if the ECS instance you create uses the Enclave-based confidential computing pattern (`SecurityOptions.ConfidentialComputingMode=Enclave`), the trusted system is also enabled for the instance.
+      // - To create a trusted ECS instance by invoking an API operation, you can only invoke the `RunInstances` operation. The `CreateInstance` operation does not support the `SecurityOptions.TrustedSystemMode` parameter.
+      // > If you specify an instance as a trusted instance when you create it, you can only use images that support the trusted system when you replace the system disk.
       // 
       // For more information about the trusted system, see [Overview of the trusted feature for security-enhanced instance families](https://help.aliyun.com/document_detail/201394.html).
       shared_ptr<string> trustedSystemMode_ {};
@@ -403,72 +403,72 @@ namespace Models
       shared_ptr<bool> deleteOnRelease_ {};
       // The description of the secondary ENI. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`. The value of N in `NetworkInterface.N` cannot be greater than 1.
       shared_ptr<string> description_ {};
-      // The type of the elastic network interface controller (NIC). Valid values of N: 1 and 2. When configuring one elastic network interface controller (NIC), you can configure one primary ENI or one secondary ENI. When configuring two elastic network interface controllers (NICs), you can configure only one primary ENI and one secondary ENI at the same time.
+      // The type of the ENI. Valid values of N: 1 to 2. When you set one ENI, you can set one primary ENI or one secondary ENI. When you set two ENIs, you can set only one primary ENI and one secondary ENI at the same time.
       // 
       // Valid values of the parameter:
       // 
-      // - Primary: primary ENI.
-      // - Secondary: secondary ENI.
+      // - Primary: the primary ENI.
+      // - Secondary: the secondary ENI.
       // 
       // Default value: Secondary.
       shared_ptr<string> instanceType_ {};
-      // The name of the elastic network interface controller (NIC).
+      // The name of the ENI.
       // 
-      // Take note of the following items:
+      // Note:
       // 
-      // - Valid values of N: 1 and 2. When configuring one elastic network interface controller (NIC), you can configure one primary ENI or one secondary ENI. When configuring two elastic network interface controllers (NICs), you can configure only one primary ENI and one secondary ENI at the same time.
+      // - Valid values of N: 1 to 2. When you set one ENI, you can set one primary ENI or one secondary ENI. When you set two ENIs, you can set only one primary ENI and one secondary ENI at the same time.
       // 
-      // - If `NetworkInterface.N.InstanceType` is set to `Primary`, you do not need to specify this parameter.
+      // - If `NetworkInterface.N.InstanceType` is set to `Primary`, you do not need to set this parameter.
       shared_ptr<string> networkInterfaceName_ {};
       // The communication mode of the primary ENI. Valid values:
       // 
-      // - Standard: TCP communication mode.
+      // - Standard: uses the TCP communication mode.
       // - HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication mode.
       shared_ptr<string> networkInterfaceTrafficMode_ {};
-      // Adds one elastic network interface controller (NIC) and specifies the primary IP address.
+      // Adds an ENI and sets the primary IP address.
       // 
-      // Take note of the following items:
+      // Note:
       // 
-      // - Valid values of N: 1 and 2.
-      //     - When configuring one elastic network interface controller (NIC), you can configure one primary ENI or one secondary ENI. If the `Amount` parameter is set to a value greater than 1, and you configure a primary ENI and specify this parameter, consecutive primary IP addresses are allocated to multiple ECS instances starting from the specified primary IP address when the instances are created in batches. Note that you cannot bind a secondary ENI to the instances in this case.
-      //     - When configuring two elastic network interface controllers (NICs), you can configure only one primary ENI and one secondary ENI at the same time. Note that if the `Amount` parameter is set to a value greater than 1 and you have specified this parameter for the primary ENI, you cannot configure a secondary ENI. This means you cannot set `NetworkInterface.2.InstanceType` to `Secondary`.
+      // - Valid values of N: 1 to 2:
+      //     - When you set one ENI, you can set one primary ENI or one secondary ENI. If the `Amount` parameter is set to a value greater than 1, and you set a primary ENI and specify this parameter, consecutive primary IP addresses are allocated to multiple ECS instances starting from the specified primary IP address when you batch create ECS instances. Note that you cannot bind secondary ENIs to the instances in this case.
+      //     - When you set two ENIs, you can set only one primary ENI and one secondary ENI at the same time. Note that if the `Amount` parameter is set to a value greater than 1 and you have specified this parameter for the primary ENI, you cannot set a secondary ENI. This means you cannot set `NetworkInterface.2.InstanceType` to `Secondary`.
       // 
-      // - If `NetworkInterface.N.InstanceType` is set to `Primary`, this parameter serves the same purpose as `PrivateIpAddress`, but you cannot specify both this parameter and `PrivateIpAddress` at the same time.
+      // - If `NetworkInterface.N.InstanceType` is set to `Primary`, this parameter serves the same purpose as `PrivateIpAddress`, but you cannot specify both `PrivateIpAddress` and this parameter at the same time.
       // 
       // - If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, this parameter specifies the primary IP address for the secondary ENI. By default, an IP address is randomly selected from the vSwitch CIDR block to which the network interface controller (NIC) belongs.
       // 
-      // > When you create an ECS instance, you can add only one secondary ENI. After the instance is created, you can invoke the [CreateNetworkInterface](https://help.aliyun.com/document_detail/58504.html) and [AttachNetworkInterface](https://help.aliyun.com/document_detail/58515.html) operations to add more secondary ENIs.
+      // > When you create an ECS instance, you can add at most one secondary ENI. After the instance is created, you can invoke the [CreateNetworkInterface](https://help.aliyun.com/document_detail/58504.html) and [AttachNetworkInterface](https://help.aliyun.com/document_detail/58515.html) operations to add more secondary ENIs.
       shared_ptr<string> primaryIpAddress_ {};
-      // The ID of the security group to which the elastic network interface controller (NIC) belongs.
+      // The ID of the security group to which the ENI belongs.
       // 
-      // Take note of the following items:
+      // Note:
       // 
-      // - Valid values of N: 1 and 2. When configuring one elastic network interface controller (NIC), you can configure one primary ENI or one secondary ENI. When configuring two elastic network interface controllers (NICs), you can configure only one primary ENI and one secondary ENI at the same time.
+      // - Valid values of N: 1 to 2. When you set one ENI, you can set one primary ENI or one secondary ENI. When you set two ENIs, you can set only one primary ENI and one secondary ENI at the same time.
       // 
-      // - If `NetworkInterface.N.InstanceType` is set to `Primary`, you must specify this parameter. In this case, this parameter serves the same purpose as `SecurityGroupId`, but you cannot specify `SecurityGroupId`, `SecurityGroupIds.N`, or `NetworkInterface.N.SecurityGroupIds.N` at the same time.
+      // - If `NetworkInterface.N.InstanceType` is set to `Primary`, this parameter is required. In this case, this parameter serves the same purpose as `SecurityGroupId`, but you cannot specify `SecurityGroupId`, `SecurityGroupIds.N`, or `NetworkInterface.N.SecurityGroupIds.N` at the same time.
       // 
-      // - If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, this parameter is optional. The default value is the ID of the security group to which the ECS instance belongs.
+      // - If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, this parameter is optional. The default value is the security group to which the ECS instance belongs.
       shared_ptr<string> securityGroupId_ {};
-      // The IDs of one or more security groups to which the elastic network interface controller (NIC) belongs.
+      // The IDs of one or more security groups to which the ENI belongs.
       // 
-      // - Valid values of the first N: 1 and 2. When configuring one elastic network interface controller (NIC), you can configure one primary ENI or one secondary ENI. When configuring two elastic network interface controllers (NICs), you can configure only one primary ENI and one secondary ENI at the same time.
-      // - The second N specifies one or more security group IDs. The valid values of N depend on the quota of security groups to which the instance can be added. For more information, see [Security group limits](~~25412#SecurityGroupQuota1~~).
+      // - Valid values of the first N: 1 to 2. When you set one ENI, you can set one primary ENI or one secondary ENI. When you set two ENIs, you can set only one primary ENI and one secondary ENI at the same time.
+      // - The second N specifies one or more security group IDs. The valid values of N depend on the quota of security groups that an instance can join. For more information, see [Security group limits](~~25412#SecurityGroupQuota1~~).
       // 
-      // Take note of the following items:
+      // Note:
       // 
-      // - If `NetworkInterface.N.InstanceType` is set to `Primary`, you must specify this parameter or `NetworkInterface.N.SecurityGroupId`. In this case, this parameter serves the same purpose as `SecurityGroupIds.N`, but you cannot specify `SecurityGroupId`, `SecurityGroupIds.N`, or `NetworkInterface.N.SecurityGroupId` at the same time.
+      // - If `NetworkInterface.N.InstanceType` is set to `Primary`, you must set this parameter or `NetworkInterface.N.SecurityGroupId`. In this case, this parameter serves the same purpose as `SecurityGroupIds.N`, but you cannot specify `SecurityGroupId`, `SecurityGroupIds.N`, or `NetworkInterface.N.SecurityGroupId` at the same time.
       // 
-      // - If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, this parameter is optional. The default value is the ID of the security group to which the ECS instance belongs.
+      // - If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, this parameter is optional. The default value is the security group to which the ECS instance belongs.
       shared_ptr<vector<string>> securityGroupIds_ {};
-      // The ID of the vSwitch to which the elastic network interface controller (NIC) belongs.
+      // The ID of the vSwitch to which the ENI belongs.
       // 
-      // Take note of the following items:
+      // Note:
       // 
-      // - Valid values of N: 1 and 2. When configuring one elastic network interface controller (NIC), you can configure one primary ENI or one secondary ENI. When configuring two elastic network interface controllers (NICs), you can configure only one primary ENI and one secondary ENI at the same time.
+      // - Valid values of N: 1 to 2. When you set one ENI, you can set one primary ENI or one secondary ENI. When you set two ENIs, you can set only one primary ENI and one secondary ENI at the same time.
       // 
-      // - If `NetworkInterface.N.InstanceType` is set to `Primary`, you must specify this parameter. In this case, this parameter serves the same purpose as `VSwitchId`, but you cannot specify both this parameter and `VSwitchId` at the same time.
+      // - If `NetworkInterface.N.InstanceType` is set to `Primary`, this parameter is required. In this case, this parameter serves the same purpose as `VSwitchId`, but you cannot specify both `VSwitchId` and this parameter at the same time.
       // 
-      // - If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, this parameter is optional. The default value is the ID of the vSwitch to which the ECS instance belongs.
+      // - If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, this parameter is optional. The default value is the vSwitch to which the ECS instance belongs.
       shared_ptr<string> vSwitchId_ {};
     };
 
@@ -500,10 +500,9 @@ namespace Models
 
 
     protected:
-      // Specifies whether the instance that uses this image supports logon as the ecs-user user.
-      // Valid values:
-      // - true: Yes.
-      // - false: No.
+      // Specifies whether instances that use this image support logon as the `ecs-user` user. Valid values:
+      // - true: yes.
+      // - false: no.
       shared_ptr<bool> loginAsNonRoot_ {};
     };
 
@@ -650,71 +649,71 @@ namespace Models
       shared_ptr<string> autoSnapshotPolicyId_ {};
       // Specifies whether to enable the performance burst feature. Valid values:
       // 
-      // - true: enables the feature.
-      // - false: disables the feature.
+      // - true: Yes.
+      // - false: No.
       shared_ptr<bool> burstingEnabled_ {};
       // The category of data disk N. Valid values:
       // 
       // - cloud_efficiency: ultra disk.
       // - cloud_ssd: standard SSD.
-      // - cloud_essd: ESSD.
+      // - cloud_essd: enterprise SSD.
       // - cloud: basic disk.
       // - cloud_auto: ESSD AutoPL disk.
       // - cloud_regional_disk_auto: regional ESSD.
       // - cloud_essd_entry: ESSD Entry disk.
-      //   > This parameter can be set to `cloud_essd_entry` only when `InstanceType` is set to an instance type in the `ecs.u1` or `ecs.e` instance family.
+      //   > This parameter supports cloud_essd_entry only when InstanceType is specified as the ecs.u1 or ecs.e instance family.
       // - elastic_ephemeral_disk_standard: standard elastic ephemeral disk.
-      // - elastic_ephemeral_disk_premium: Premium Edition elastic ephemeral disk.
+      // - elastic_ephemeral_disk_premium: elastic ephemeral disk - Premium Edition.
       // 
       // For I/O optimized instances, the default value is cloud_efficiency. For non-I/O optimized instances, the default value is cloud.
       // Default value description:
       // 
-      // - If the instance type is retired and not I/O optimized, the default value is `cloud`.
-      // - In other cases, the default value is `cloud_efficiency`. <props="china">After January 30, 2026, if the I/O optimized instance type does not support cloud_auto, the default value is cloud_efficiency. Otherwise, the default value is cloud_auto, and the performance burst feature is enabled by default (which incurs additional fees. For more details, see [Billing examples](~~368372#p_75k_2hp_7gp~~)). For more details, see [Announcement](https://www.aliyun.com/notice/117844).
+      // - If the instance type is retired and not I/O optimized, the default value is cloud.
+      // - In other cases, the default value is cloud_efficiency.<props="china">After January 30, 2026, if the I/O optimized instance type does not support cloud_auto, the default value is cloud_efficiency. Otherwise, the default value is cloud_auto, and the performance burst feature is enabled by default (which incurs additional fees. For more details, see [Billing examples](~~368372#p_75k_2hp_7gp~~)). For more details, see [Announcement](https://www.aliyun.com/notice/117844).
       shared_ptr<string> category_ {};
       // Specifies whether to release the data disk when the instance is released. Valid values:
       // 
-      // - true: releases the data disk when the instance is released.
-      // - false: does not release the data disk when the instance is released.
+      // - true: Release the data disk when the instance is released.
+      // - false: Do not release the data disk when the instance is released.
       // 
       // Default value: true.
       shared_ptr<bool> deleteWithInstance_ {};
-      // The description of the data disk. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
+      // The description of the data disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
       shared_ptr<string> description_ {};
-      // The mount point of the data disk. The naming conventions for mount points vary based on the number of attached data disks:
-      // - 1 to 25 data disks: /dev/xvd`[b-z]`.
+      // The mount point of the data disk. The naming convention for mount points varies based on the number of attached data disks:
+      // - 1 to 25 data disks: /dev/xvd[b-z].
       // 
-      // - More than 25 data disks: /dev/xvd`[aa-zz]`. For example, the 26th data disk is named /dev/xvdaa, and the 27th data disk is named /dev/xvdab.
+      // - More than 25 data disks: /dev/xvd[aa-zz]. For example, the 26th data disk is named /dev/xvdaa, and the 27th data disk is named /dev/xvdab.
       // 
-      // > This parameter is applicable only to full images. You can set this parameter to the mount point of the data disk in the full image, and modify the `DataDisk.N.Size` and `DataDisk.N.Category` parameters to change the category and size of the data disk in the full image.
+      // > This parameter is applicable only to full images. You can set this parameter to the mount point of the data disk in the full image, and modify the DataDisk.N.Size and DataDisk.N.Category parameters to change the category and size of the data disk in the full image.
       shared_ptr<string> device_ {};
-      // The name of the data disk. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
+      // The name of the data disk. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-).
       shared_ptr<string> diskName_ {};
       // Specifies whether to encrypt the data disk.
       shared_ptr<string> encrypted_ {};
       // The ID of the KMS key that is used to encrypt the data disk.
       shared_ptr<string> KMSKeyId_ {};
-      // The performance level of the ESSD that is used as the data disk. The value of N must be the same as the value of N in `DataDisk.N.Category=cloud_essd`. Valid values:
+      // When you create an ESSD as the data disk, use this parameter to configure the performance level of the disk. The value of N must be the same as the value of N in DataDisk.N.Category=cloud_essd. Valid values:
       // 
       // - PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.
       // - PL1 (default): A single ESSD can deliver up to 50,000 random read/write IOPS.
       // - PL2: A single ESSD can deliver up to 100,000 random read/write IOPS.
       // - PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.
       // 
-      // For more information about how to select the performance level of an ESSD, see [ESSD](https://help.aliyun.com/document_detail/122389.html).
+      // For more information about how to select the performance level of an ESSD, see [ESSDs](https://help.aliyun.com/document_detail/122389.html).
       shared_ptr<string> performanceLevel_ {};
       // The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50000, 1000 × Capacity - Baseline performance}.
       // 
-      // Baseline performance = min{1800 + 50 × Capacity, 50000}.
+      // Baseline performance = min{1,800 + 50 × Capacity, 50,000}.
       // 
-      // > This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html) and [Modify the provisioned performance of an ESSD AutoPL disk](https://help.aliyun.com/document_detail/413275.html).
+      // > This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html) and [Modify the provisioned information of an ESSD AutoPL disk](https://help.aliyun.com/document_detail/413275.html).
       shared_ptr<int64_t> provisionedIops_ {};
       // The size of data disk N. Valid values of N: 1 to 16. Unit: GiB. Valid values:
       // 
       // - cloud: 5 to 2000.
       // - cloud_efficiency: 20 to 32768.
       // - cloud_ssd: 20 to 32768.
-      // - cloud_essd: The valid values are subject to the value of `DataDisk.N.PerformanceLevel`.
+      // - cloud_essd: The valid values depend on the value of DataDisk.N.PerformanceLevel.
       //     - PL0: 1 to 32768.
       //     - PL1: 20 to 32768.
       //     - PL2: 461 to 32768.
@@ -722,9 +721,9 @@ namespace Models
       // - cloud_auto: 1 to 32768.
       // - cloud_essd_entry: 10 to 32768.
       // 
-      // The value of this parameter must be greater than or equal to the size of the snapshot specified by the `SnapshotId` parameter.
+      // The value of this parameter must be greater than or equal to the size of the snapshot specified by the SnapshotId parameter.
       shared_ptr<int32_t> size_ {};
-      // The ID of the snapshot used to create data disk N. Valid values of N: 1 to 16. If you specify `DataDisk.N.SnapshotId`, the `DataDisk.N.Size` parameter is ignored. The actual size of the created disk is the size of the specified snapshot.
+      // The ID of the snapshot used to create data disk N. Valid values of N: 1 to 16. If the DataDisk.N.SnapshotId parameter is specified, the DataDisk.N.Size parameter is ignored, and the size of the created disk is the same as the size of the specified snapshot.
       // 
       // > You cannot use snapshots created on or before July 15, 2013. Otherwise, the request is rejected.
       shared_ptr<string> snapshotId_ {};
@@ -864,30 +863,30 @@ namespace Models
       shared_ptr<string> autoSnapshotPolicyId_ {};
       // Specifies whether to enable the performance burst feature. Valid values:
       // 
-      // - true: enables the feature.
-      // - false: disables the feature.
+      // - true: Yes.
+      // - false: No.
       shared_ptr<bool> burstingEnabled_ {};
       // The category of the system disk. Valid values:
       // 
       // - cloud: basic disk.
       // - cloud_efficiency: ultra disk.
       // - cloud_ssd: standard SSD.
-      // - cloud_essd: ESSD. You can use the `SystemDisk.PerformanceLevel` parameter to set the performance level of the disk.
+      // - cloud_essd: enterprise SSD. You can use the SystemDisk.PerformanceLevel parameter to configure the performance level of the disk.
       // - cloud_auto: ESSD AutoPL disk.
       // - cloud_essd_entry: ESSD Entry disk.
       // 
-      // For retired instance types and non-I/O optimization instances, the default value is cloud. Otherwise, the default value is cloud_efficiency.
+      // For retired instance types and non-I/O optimized instances, the default value is cloud. Otherwise, the default value is cloud_efficiency.
       shared_ptr<string> category_ {};
       // Specifies whether to release the system disk when the instance is released. Valid values:
       // 
-      // - true: releases the system disk when the instance is released.
-      // - false: does not release the system disk when the instance is released.
+      // - true: Release the system disk when the instance is released.
+      // - false: Do not release the system disk when the instance is released.
       // 
       // Default value: true.
       shared_ptr<bool> deleteWithInstance_ {};
-      // The description of the system disk. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
+      // The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
       shared_ptr<string> description_ {};
-      // The name of the system disk. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
+      // The name of the system disk. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-).
       shared_ptr<string> diskName_ {};
       // Specifies whether to encrypt the system disk. Valid values:
       // 
@@ -898,24 +897,24 @@ namespace Models
       // 
       // > You cannot encrypt the system disk when you create an instance in Hong Kong (China) Zone D or Singapore Zone A.
       shared_ptr<string> encrypted_ {};
-      // > This parameter is in invitational preview and is not available.
+      // > This parameter is in invitational preview and is not available for public use.
       shared_ptr<int32_t> iops_ {};
       // The KMS key ID of the system disk.
       shared_ptr<string> KMSKeyId_ {};
-      // The performance level of the ESSD that is used as the system disk. Valid values:
+      // When you create an ESSD as the system disk, use this parameter to configure the performance level of the disk. Valid values:
       // 
       // - PL0 (default): A single ESSD can deliver up to 10,000 random read/write IOPS.
       // - PL1: A single ESSD can deliver up to 50,000 random read/write IOPS.
       // - PL2: A single ESSD can deliver up to 100,000 random read/write IOPS.
       // - PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.
       // 
-      // For more information about how to select the performance level of an ESSD, see [ESSD](https://help.aliyun.com/document_detail/122389.html).
+      // For more information about how to select the performance level of an ESSD, see [ESSDs](https://help.aliyun.com/document_detail/122389.html).
       shared_ptr<string> performanceLevel_ {};
       // The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50000, 1000 × Capacity - Baseline performance}.
       // 
-      // Baseline performance = min{1800 + 50 × Capacity, 50000}.
+      // Baseline performance = min{1,800 + 50 × Capacity, 50,000}.
       // 
-      // > This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html) and [Modify the provisioned performance of an ESSD AutoPL disk](https://help.aliyun.com/document_detail/413275.html).
+      // > This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html) and [Modify the provisioned information of an ESSD AutoPL disk](https://help.aliyun.com/document_detail/413275.html).
       shared_ptr<int64_t> provisionedIops_ {};
       // The size of the system disk. Unit: GiB. Valid values:
       // 
@@ -1343,17 +1342,17 @@ namespace Models
     shared_ptr<CreateLaunchTemplateRequest::SystemDisk> systemDisk_ {};
     // The automatic release time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
     // 
-    // - If the `ss` value is not `00`, the time is automatically rounded down to the current minute (`mm`).
+    // - If the value of seconds (ss) is not 00, the time is automatically rounded down to the current minute (mm).
     // 
-    // - The earliest release time is half an hour after the current time.
+    // - The shortest release time is half an hour after the current time.
     // 
-    // - The latest release time cannot be more than three years after the current time.
+    // - The longest release time cannot exceed three years from the current time.
     // [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
     shared_ptr<string> autoReleaseTime_ {};
     // Specifies whether to enable auto-renewal. Valid values:
     // 
-    // - true: Auto-renewal is enabled.
-    // - false: Auto-renewal is disabled.
+    // - true: enables auto-renewal.
+    // - false: disables auto-renewal.
     // 
     // Default value: false.
     // 
@@ -1362,48 +1361,48 @@ namespace Models
     // The auto-renewal duration. Valid values: 
     //          
     // <props="china">
-    // - If `PeriodUnit` is set to `Week`: 1, 2, and 3.
-    // - If `PeriodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60.
+    // - When `PeriodUnit` is set to `Week`: 1, 2, and 3.
+    // - When `PeriodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60.
     // 
     // 
     // 
-    // <props="intl">If `PeriodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60.
+    // <props="intl">When `PeriodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60.
     // 
     // Default value: 1.
     shared_ptr<int32_t> autoRenewPeriod_ {};
-    // The running mode of the burstable instance. Valid values:
+    // The operating mode of the burstable instance. Valid values:
     // 
     // - Standard: standard mode. For more information about the instance performance, see the "Standard mode" section in [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
     // - Unlimited: unlimited mode. For more information about the instance performance, see the "Unlimited mode" section in [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
     shared_ptr<string> creditSpecification_ {};
-    // The data disks.
+    // The list of data disks.
     shared_ptr<vector<CreateLaunchTemplateRequest::DataDisk>> dataDisk_ {};
     // The release protection attribute of the instance. It specifies whether the instance can be released by using the console or by calling the [DeleteInstance](https://help.aliyun.com/document_detail/25507.html) operation. Valid values:
-    // - true: Release protection is enabled.
+    // - true: enables release protection for the instance.
     // 
-    // - false: Release protection is disabled.
+    // - false: disables release protection for the instance.
     // 
     // Default value: false.
     // 
-    // > This attribute applies only to pay-as-you-go instances. It restricts only manual release operations and does not take effect for system release operations.
+    // > This attribute applies only to pay-as-you-go instances. It restricts only manual release operations and does not take effect on system release operations.
     shared_ptr<bool> deletionProtection_ {};
     // The ID of the deployment set.
     shared_ptr<string> deploymentSetId_ {};
-    // The instance description. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
+    // The instance description. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
     shared_ptr<string> description_ {};
     // Specifies whether to enable the operating system configuration of the instance.
-    // > This parameter is about to be deprecated. To improve compatibility, we recommend that you use other parameters.
+    // > This parameter is about to be deprecated. To improve compatibility, use other parameters instead.
     shared_ptr<bool> enableVmOsConfig_ {};
-    // The hostname of the Elastic Compute Service server.
+    // The hostname of the ECS instance.
     // 
-    // - The hostname cannot start or end with a period (.) or a hyphen (-). It cannot contain consecutive periods (.) or hyphens (-).
-    // - For Windows instances, the hostname must be 2 to 15 characters in length. It cannot contain periods (.) and cannot contain only digits. It can contain letters, digits, and hyphens (-).
-    // - For other instances such as Linux instances, the hostname must be 2 to 64 characters in length. It can contain multiple periods (.). The characters between two consecutive periods form a segment. Each segment can contain letters, digits, and hyphens (-).
+    // - The hostname cannot start or end with a period (.) or a hyphen (-), and cannot contain consecutive periods (.) or hyphens (-).
+    // - For Windows instances, the hostname must be 2 to 15 characters in length, cannot contain periods (.), and cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).
+    // - For other operating systems such as Linux, the hostname must be 2 to 64 characters in length. It can contain multiple periods (.), and the characters between two consecutive periods (.) can be uppercase and lowercase letters, digits, and hyphens (-).
     shared_ptr<string> hostName_ {};
     // Specifies whether to enable the access channel for instance metadata. Valid values:
     // 
-    // - enabled: The access channel is enabled.
-    // - disabled: The access channel is disabled.
+    // - enabled: enables the access channel.
+    // - disabled: disables the access channel.
     // 
     // Default value: enabled.
     // 
@@ -1411,36 +1410,36 @@ namespace Models
     shared_ptr<string> httpEndpoint_ {};
     // > This parameter is not available.
     shared_ptr<int32_t> httpPutResponseHopLimit_ {};
-    // Specifies whether to forcibly use the security hardening mode (IMDSv2) to access instance metadata. Valid values:
+    // Specifies whether to forcibly use the security hardening mode (IMDSv2) when you access instance metadata. Valid values:
     // 
-    // - optional: The security hardening mode is not forcibly used.
-    // - required: The security hardening mode is forcibly used. If you set this parameter to `required`, you cannot access instance metadata in normal mode.
+    // - optional: does not forcibly use the security hardening mode.
+    // - required: forcibly uses the security hardening mode. After this value is set, you cannot access instance metadata in normal mode.
     // 
     // Default value: optional.
     // 
     // > For more information about the modes for accessing instance metadata, see [Overview of instance metadata](https://help.aliyun.com/document_detail/108460.html).
     shared_ptr<string> httpTokens_ {};
-    // The image ID. You can call the [DescribeImages](https://help.aliyun.com/document_detail/25534.html) operation to query the available images.
+    // The image ID. This is the image resource selected when the instance is started. You can call the [DescribeImages](https://help.aliyun.com/document_detail/25534.html) operation to query the available image resources.
     shared_ptr<string> imageId_ {};
-    // The image attribute information.
+    // The image-related attribute information.
     shared_ptr<CreateLaunchTemplateRequest::ImageOptions> imageOptions_ {};
     // The source of the image. Valid values:
     // 
     // - system: public images provided by Alibaba Cloud.
-    // - self: custom images that you create.
+    // - self: custom images that you created.
     // - others: shared images from other Alibaba Cloud accounts.
-    // - marketplace: images from <props="china"><ph>[Alibaba Cloud Marketplace](https://market.aliyun.com/)</ph><props="intl"><ph>[Alibaba Cloud Marketplace](https://marketplace.alibabacloud.com/)</ph>. You can directly use the Alibaba Cloud Marketplace images that you find without the need to subscribe in advance. You must pay attention to the billing details of the images.
+    // - marketplace: images provided by <props="china"><ph>[Alibaba Cloud Marketplace](https://market.aliyun.com/)</ph><props="intl"><ph>[Alibaba Cloud Marketplace](https://marketplace.alibabacloud.com/)</ph>. You can use the Alibaba Cloud Marketplace image that you find directly without the need to subscribe in advance. You must pay attention to the billing details of the Alibaba Cloud Marketplace image.
     shared_ptr<string> imageOwnerAlias_ {};
     // The billing method of the instance. Valid values:
     // 
-    // - PrePaid: subscription. If you select this billing method, <props="china"><ph>you must confirm that your account supports balance payment and credit payment</ph><props="intl"><ph>you must confirm that your account supports credit payment</ph>. Otherwise, an `InvalidPayMethod` fault is returned.
+    // - PrePaid: subscription. If you select this billing method, <props="china"><ph>you must confirm that your account supports balance payment and credit payment</ph><props="intl"><ph>you must confirm that your account supports credit payment</ph>. Otherwise, an InvalidPayMethod fault is returned.
     // - PostPaid: pay-as-you-go.
     shared_ptr<string> instanceChargeType_ {};
-    // The instance name. The name must be 2 to 128 characters in length. It can contain letters, digits, colons (:), underscores (_), periods (.), and hyphens (-). The default value is the `InstanceId` of the instance.
+    // The instance name. The name must be 2 to 128 characters in length and can contain Unicode letters, including English letters, Chinese characters, and digits. It can contain colons (:), underscores (_), periods (.), and hyphens (-). The default value is the InstanceId of the instance.
     // 
-    // When you create multiple ECS instances, you can batch specify sequential instance names, which can contain square brackets ([]) and commas (,). For more information, see [Specify sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
+    // When you create multiple ECS instances, you can batch specify sequential instance names, which can include brackets ([]) and commas (,). For more information, see [Specify sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
     shared_ptr<string> instanceName_ {};
-    // The instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html). You can also invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the most recent instance type list.
+    // The instance type. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html). You can also call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to obtain the most recent instance type list.
     shared_ptr<string> instanceType_ {};
     // The billing method for network usage. Valid values:
     // 
@@ -1452,46 +1451,46 @@ namespace Models
     // The maximum inbound public bandwidth. Unit: Mbit/s. Valid values:
     // 
     // - When the purchased outbound public bandwidth is less than or equal to 10 Mbit/s: 1 to 10. Default value: 10.
-    // - When the purchased outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of `InternetMaxBandwidthOut`. Default value: the value of `InternetMaxBandwidthOut`.
+    // - When the purchased outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of InternetMaxBandwidthOut. Default value: the value of InternetMaxBandwidthOut.
     shared_ptr<int32_t> internetMaxBandwidthIn_ {};
     // The maximum outbound public bandwidth. Unit: Mbit/s. Valid values: 0 to 100.
     shared_ptr<int32_t> internetMaxBandwidthOut_ {};
-    // Specifies whether the instance is an I/O optimization instance. Valid values:
+    // Specifies whether the instance is an I/O optimized instance. Valid values:
     // 
-    // - none: The instance is not an I/O optimization instance.
-    // - optimized: The instance is an I/O optimization instance.
+    // - none: The instance is not I/O optimized.
+    // - optimized: The instance is I/O optimized.
     shared_ptr<string> ioOptimized_ {};
     // The number of IPv6 addresses to be randomly generated for the primary ENI. Valid values: 1 to 10.
     shared_ptr<int32_t> ipv6AddressCount_ {};
     // The name of the key pair.
     // 
-    // - For Windows instances, this parameter is ignored. Even if you specify this parameter, only the `Password` parameter takes effect.
+    // - For Windows instances, this parameter is ignored. Even if this parameter is specified, only the Password parameter takes effect.
     // - For Linux instances, password logon is disabled by default.
     shared_ptr<string> keyPairName_ {};
-    // The name of the launch template. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
+    // The name of the launch template. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-).
     // 
     // This parameter is required.
     shared_ptr<string> launchTemplateName_ {};
-    // The elastic network interface controller (NIC) information.
+    // The Elastic Network Interface (ENI) information.
     shared_ptr<vector<CreateLaunchTemplateRequest::NetworkInterface>> networkInterface_ {};
     // The network type of the instance. Valid values:
     // 
-    // - classic: classic network. This network type is phased out. For more information, see [Phasing-out notice](https://help.aliyun.com/document_detail/2833134.html).
+    // - classic: classic network. This feature is offline. For more information, see [Offline announcement](https://help.aliyun.com/document_detail/2833134.html).
     // - vpc: VPC.
     shared_ptr<string> networkType_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // Specifies whether to use the password preset in the image.
+    // Specifies whether to use the preset password of the image.
     // 
-    // > When you specify this parameter, leave the Password parameter empty and make sure that a password is preset in the image.
+    // > When you use this parameter, leave the Password parameter empty and make sure that a password is preset for the image.
     shared_ptr<bool> passwordInherit_ {};
-    // The subscription period of the instance. Unit: months. This parameter is required and takes effect only when `InstanceChargeType` is set to `PrePaid`. Valid values: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
+    // The subscription period of the resource. Unit: months. This parameter is valid and required only when the InstanceChargeType parameter is set to PrePaid. Valid values: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
     shared_ptr<int32_t> period_ {};
-    // The unit of the subscription billing method. Valid values: 
+    // The unit of the subscription Billable methods. Valid values: 
     // 
     // <props="china">
-    // - Week
-    // - Month (default)
+    // - Week.
+    // - Month (default).
     // 
     // 
     // 
@@ -1499,15 +1498,15 @@ namespace Models
     shared_ptr<string> periodUnit_ {};
     // The private IP address of the instance.
     // 
-    // When you assign a private IP address to an ECS instance in a VPC, the IP address must be selected from the idle CIDR block of the vSwitch specified by `VSwitchId`.
+    // When you specify a private IP address for a VPC-type ECS instance, the IP address must be selected from the idle CIDR block of the vSwitch specified by VSwitchId.
     shared_ptr<string> privateIpAddress_ {};
-    // The name of the instance RAM role. You can call the [ListRoles](https://help.aliyun.com/document_detail/28713.html) operation provided by RAM to query the instance RAM roles that you have created.
+    // The name of the instance RAM role. You can use the RAM API operation [ListRoles](https://help.aliyun.com/document_detail/28713.html) to query the instance RAM roles that you have created.
     shared_ptr<string> ramRoleName_ {};
     // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the enterprise resource group to which the instance, block storage, and ENIs belong.
+    // The ID of the enterprise resource group to which the instance, block storage, and Elastic Network Interface (ENI) belong.
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
@@ -1516,37 +1515,37 @@ namespace Models
     // - Active: enables security hardening. This value is applicable only to public images.
     // - Deactive: disables security hardening. This value is applicable to all image types.
     shared_ptr<string> securityEnhancementStrategy_ {};
-    // The ID of the security group to which to assign the new instance. Instances in the same security group can access each other. A security group can manage up to 1,000 instances.
+    // The ID of the security group to which the new instance belongs. Instances in the same security group can access each other. A security group can manage up to 1,000 instances.
     // 
-    // > You cannot specify both `SecurityGroupId` and `SecurityGroupIds.N`.
+    // > You cannot specify both SecurityGroupId and SecurityGroupIds.N at the same time.
     shared_ptr<string> securityGroupId_ {};
-    // The IDs of one or more security groups to which the instance belongs. The valid values of N depend on the quota of security groups to which the instance can be added. For more information, see [Limits](https://help.aliyun.com/document_detail/25412.html).
+    // The IDs of one or more security groups to which the instance belongs. The valid values of N depend on the quota of security groups that an instance can join. For more information, see [Limits](https://help.aliyun.com/document_detail/25412.html).
     // 
     // > You cannot specify both `SecurityGroupId` and `SecurityGroupIds.N` at the same time.
     shared_ptr<vector<string>> securityGroupIds_ {};
     // The security options.
     shared_ptr<CreateLaunchTemplateRequest::SecurityOptions> securityOptions_ {};
     // The protection period of the preemptible instance. Unit: hours. Default value: 1. Valid values:
-    // - 1: Alibaba Cloud guarantees that the spot instance will not undergo automatic release within 1 hour after it is created. After 1 hour, the system automatically compares the bid price with the marketplace price and checks the resource inventory to determine whether to retain or revoke the spot instance.
+    // - 1: Alibaba Cloud guarantees that the spot instance is not subject to automatic release within 1 hour after it is created. After 1 hour, the system automatically compares the bid price with the marketplace price and checks the resource inventory to determine whether to retain or revoke the spot instance.
     // - 0: Alibaba Cloud does not guarantee that the spot instance is retained for 1 hour after it is created. The system automatically compares the bid price with the marketplace price and checks the resource inventory to determine whether to retain or revoke the spot instance.
     // 
-    // Alibaba Cloud sends you a notification by using an ECS system event 5 minutes before the spot instance is revoked. Preemptible instances use billing by second. We recommend that you select an appropriate protection period based on the execution duration of your tasks.
+    // Alibaba Cloud sends you a notification by using an ECS system event 5 minutes before the spot instance is revoked. Preemptible instances use billing by second. We recommend that you select an appropriate protection period based on the execution duration of your specific tasks.
     // 
-    // > This parameter takes effect when SpotStrategy is set to SpotWithPriceLimit or SpotAsPriceGo.
+    // > This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit or SpotAsPriceGo.
     shared_ptr<int32_t> spotDuration_ {};
-    // The maximum hourly price of the instance. The value can be accurate to three decimal places. This parameter takes effect when `SpotStrategy` is set to `SpotWithPriceLimit`.
+    // The maximum hourly price of the instance. The value can be accurate to three decimal places. This parameter takes effect only when the SpotStrategy parameter is set to SpotWithPriceLimit.
     shared_ptr<float> spotPriceLimit_ {};
-    // The preemption policy for the pay-as-you-go instance. This parameter takes effect when `InstanceChargeType` is set to `PostPaid`. Valid values:
+    // The preemption policy for the pay-as-you-go instance. This parameter takes effect only when the InstanceChargeType parameter is set to PostPaid. Valid values:
     // 
     // - NoSpot: Spot instance is a regular pay-as-you-go instance.
-    // - SpotWithPriceLimit: Spot instance is a preemptible instance with a user-defined maximum hourly price.
+    // - SpotWithPriceLimit: Spot instance is a preemptible instance with a maximum hourly price.
     // - SpotAsPriceGo: Spot instance is a preemptible instance for which the market price is automatically used as the bid price.
     shared_ptr<string> spotStrategy_ {};
-    // The tag information of the instances, disks, and primary ENIs created by using this template version.
+    // The tag information of the instances, cloud disks, and primary ENIs created by using this version of the template.
     // 
     // <details>
     // <summary>Scenarios</summary>
-    // After you create a template by calling the CreateLaunchTemplate operation and use the automatically generated default version to create instances, these tags are used to tag the instances, disks, and primary ENIs.
+    // After you call the CreateLaunchTemplate operation to create a template and use the automatically generated default version to create instances, these tags are used to tag the instances, cloud disks, and primary ENIs.
     // </details>
     shared_ptr<vector<CreateLaunchTemplateRequest::Tag>> tag_ {};
     // The ID of the enterprise resource group to which the launch template belongs.
@@ -1557,9 +1556,9 @@ namespace Models
     shared_ptr<vector<CreateLaunchTemplateRequest::TemplateTag>> templateTag_ {};
     // Instance user data of the instance. Instance user data must be encoded in Base64. The maximum size of the raw data is 32 KB.
     shared_ptr<string> userData_ {};
-    // The ID of the vSwitch. This parameter is required when you create a VPC instance.
+    // The ID of the vSwitch. This parameter is required when you create a VPC-type instance.
     shared_ptr<string> vSwitchId_ {};
-    // The description of the instance launch template version. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
+    // The description of the launch template version. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
     shared_ptr<string> versionDescription_ {};
     // The ID of the virtual private cloud (VPC).
     shared_ptr<string> vpcId_ {};

@@ -222,7 +222,7 @@ namespace Models
     // - Build
     // - Test
     shared_ptr<string> componentType_ {};
-    // The component version number in the major.minor.patch format. Each part must be a non-negative integer. You can also use the wildcard character (\\*) to replace one part for fuzzy matching.
+    // The component version number in the major.minor.patch format. Each part must be a non-negative integer. You can also use the wildcard character (\*) to replace one part for fuzzy matching.
     // >This parameter takes effect only when Name is specified.
     shared_ptr<string> componentVersion_ {};
     // The ID of the image component to query. Valid values of N: 1 to 20.

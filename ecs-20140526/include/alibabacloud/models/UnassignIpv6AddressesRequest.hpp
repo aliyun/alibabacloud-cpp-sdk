@@ -108,17 +108,17 @@ namespace Models
 
 
   protected:
-    // The IPv6 addresses to be revoked. Valid values of N: 1 to 10.
+    // The IPv6 addresses to be unassigned. Valid values of N: 1 to 10.
     shared_ptr<vector<string>> ipv6Address_ {};
-    // The IPv6 prefixes to be revoked. Valid values of N: 1 to 10.
+    // The IPv6 prefixes to be reclaimed. Valid values of N: 1 to 10.
     shared_ptr<vector<string>> ipv6Prefix_ {};
-    // The ID of the elastic network interface controller (NIC).
+    // The ID of the network interface controller (NIC).
     // 
     // This parameter is required.
     shared_ptr<string> networkInterfaceId_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The region ID of the elastic network interface controller (NIC). You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+    // The region ID of the network interface controller (NIC). You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

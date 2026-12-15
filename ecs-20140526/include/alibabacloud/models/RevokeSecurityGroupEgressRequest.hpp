@@ -244,34 +244,34 @@ namespace Models
     protected:
       // The description of the security group rule. The description must be 1 to 512 characters in length.
       shared_ptr<string> description_ {};
-      // The destination IPv4 Classless Inter-Domain Routing for which you want to revoke access permissions. Supports Classless Inter-Domain Routing format and IPv4 format IP address ranges.
+      // The destination IPv4 Classless Inter-Domain Routing for which you want to revoke access permissions. The CIDR format and IPv4 format IP address range are supported.
       shared_ptr<string> destCidrIp_ {};
       // The ID of the destination security group for which you want to revoke access permissions.
       // 
-      // - You must configure the Settings for at least one of the following parameters: DestGroupId, DestCidrIp, Ipv6DestCidrIp, and DestPrefixListId.
-      // - If you specify DestGroupId but do not specify DestCidrIp, you must set NicType to intranet.
-      // - If you specify both DestGroupId and DestCidrIp, DestCidrIp takes precedence by default.
+      // - You must specify at least one of the following parameters: `DestGroupId`, `DestCidrIp`, `Ipv6DestCidrIp`, and `DestPrefixListId`.
+      // - If you specify `DestGroupId` but do not specify `DestCidrIp`, you must set the `NicType` parameter to intranet.
+      // - If you specify both `DestGroupId` and `DestCidrIp`, `DestCidrIp` takes precedence by default.
       // 
       // Take note of the following items:
       // 
       // - Advanced security groups do not support authorization between security groups.
       // - A basic security group can be authorized to access up to 20 other security groups.
       shared_ptr<string> destGroupId_ {};
-      // The Alibaba Cloud account to which the destination security group belongs when you revoke a cross-account authorization security group rule.
+      // The Alibaba Cloud account to which the destination security group belongs when you revoke a cross-account security group rule.
       // 
-      // - If the Settings for neither DestGroupOwnerAccount nor DestGroupOwnerId are configured, it is considered as revoking the access permissions of your other security groups. 
-      // - If the Settings for the DestCidrIp parameter are configured, the DestGroupOwnerAccount parameter is invalid.
+      // - If neither `DestGroupOwnerAccount` nor `DestGroupOwnerId` is specified, the operation revokes access permissions from your other security groups. 
+      // - If `DestCidrIp` is specified, the `DestGroupOwnerAccount` parameter is invalid.
       shared_ptr<string> destGroupOwnerAccount_ {};
-      // The ID of the Alibaba Cloud account to which the destination security group belongs when you revoke a cross-account authorization security group rule.
+      // The ID of the Alibaba Cloud account to which the destination security group belongs when you revoke a cross-account security group rule.
       // 
-      // - If the Settings for neither DestGroupOwnerId nor DestGroupOwnerAccount are configured, it is considered as revoking the access permissions of your other security groups.  
-      // - If you have configured the Settings for the DestCidrIp parameter, the DestGroupOwnerId parameter is invalid.
+      // - If neither `DestGroupOwnerId` nor `DestGroupOwnerAccount` is specified, the operation revokes access permissions from your other security groups.  
+      // - If `DestCidrIp` is specified, the `DestGroupOwnerId` parameter is invalid.
       shared_ptr<string> destGroupOwnerId_ {};
-      // The destination prefix list for which you want to revoke access permissions. You can invoke the [DescribePrefixLists](https://help.aliyun.com/document_detail/205046.html) operation to query the IDs of available prefix lists.
+      // The destination prefix list for which you want to revoke access permissions. You can call the [DescribePrefixLists](https://help.aliyun.com/document_detail/205046.html) operation to query the IDs of available prefix lists.
       // 
       // Precautions:
       // 
-      // If you specify one of the DestCidrIp, Ipv6DestCidrIp, and DestGroupId parameters, this parameter is ignored.
+      // If you specify one of the `DestCidrIp`, `Ipv6DestCidrIp`, and `DestGroupId` parameters, this parameter is ignored.
       // 
       // For more information, see [Security group limits](~~25412#SecurityGroupQuota1~~).
       shared_ptr<string> destPrefixListId_ {};
@@ -284,40 +284,41 @@ namespace Models
       // - GRE
       // - ALL: all protocols.
       shared_ptr<string> ipProtocol_ {};
-      // The destination IPv6 Classless Inter-Domain Routing for which you want to revoke access permissions. Supports Classless Inter-Domain Routing format and IPv6 format IP address ranges.
+      // The destination IPv6 Classless Inter-Domain Routing for which you want to revoke access permissions. The CIDR format and IPv6 format IP address range are supported.
       // 
-      // > This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot configure the Settings for both this parameter and the DestCidrIp parameter at the same time.
+      // > This parameter is valid only for VPC-connected ECS instances that support IPv6, and the Settings for this parameter and the `DestCidrIp` parameter cannot be configured at the same time.
       shared_ptr<string> ipv6DestCidrIp_ {};
-      // The source IPv6 CIDR block. CIDR blocks and IPv6 address ranges are supported.
+      // The source IPv6 CIDR block. The CIDR format and IPv6 format IP address range are supported.
       // 
       // This parameter is used to support quintuple rules. For more information, see [Quintuple rules for security groups](https://help.aliyun.com/document_detail/97439.html). 
       // 
-      // > This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot specify both this parameter and the DestCidrIp parameter.
-      shared_ptr<string> ipv6SourceCidrIp_ {};
-      // The network interface controller (NIC) type of the security group rule. You do not need to configure the Settings for the NIC type for security group rules in a VPC. The default value is intranet, and only intranet is supported.
       // 
-      // > The classic network feature is offline. For details, see [Offline announcement](https://help.aliyun.com/document_detail/2833134.html). The NIC type for classic network type security group rules. Valid values:
+      // > This parameter is valid only for VPC-connected ECS instances that support IPv6, and the Settings for this parameter and the `DestCidrIp` parameter cannot be configured at the same time.
+      shared_ptr<string> ipv6SourceCidrIp_ {};
+      // The network interface controller (NIC) type of the security group rule. For security group rules in a VPC, no Settings for the NIC type are required. The default value is intranet, and only intranet is supported.
+      // 
+      // > The classic network feature is offline. For details, see [Offline announcement](https://help.aliyun.com/document_detail/2833134.html). The NIC type for security group rules in the classic network type. Valid values:
       // > - internet: public NIC.
       // > - intranet: internal network NIC.
       shared_ptr<string> nicType_ {};
       // The access permissions. Valid values: 
       //          
-      // - accept: allows access.
-      // - drop: deny access without returning a rejection message. This manifests as a request timeout or connection failure on the initiator side.
+      // - accept: Allows access.
+      // - drop: Denies access without returning a denial message. This manifests as a request timeout or connection failure on the initiator side.
       // 
       // Default value: accept.
       shared_ptr<string> policy_ {};
-      // The destination port range for the protocols opened in the security group. Valid values: 
+      // The destination port range for the protocols enabled in the security group. Valid values: 
       //          
-      // - TCP or UDP: 1 to 65535. Use a forward slash (/) to separate the start port and the end port. Example: 1/200.
+      // - TCP or UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.
       // - ICMP: -1/-1.
       // - GRE: -1/-1.
       // - ALL: -1/-1.
       shared_ptr<string> portRange_ {};
-      // The ID of the port list.
-      // You can call the DescribePortRangeLists operation to query the IDs of available port lists.
+      // The port range list ID.
+      // You can call the `DescribePortRangeLists` operation to query the IDs of available port range lists.
       // 
-      // If you specify the Permissions.N.PortRange parameter, this parameter is ignored.
+      // If you specify the `Permissions.N.PortRange` parameter, this parameter is ignored.
       // 
       // For more information, see [Security group limits](~~25412#SecurityGroupQuota1~~).
       shared_ptr<string> portRangeListId_ {};
@@ -325,13 +326,13 @@ namespace Models
       // 
       // Default value: 1.
       shared_ptr<string> priority_ {};
-      // The source IPv4 CIDR block. CIDR blocks and IPv4 address ranges are supported.
+      // The source IPv4 CIDR block. The CIDR format and IPv4 format IP address range are supported.
       // 
       // This parameter is used to support quintuple rules. For more information, see [Quintuple rules for security groups](https://help.aliyun.com/document_detail/97439.html).
       shared_ptr<string> sourceCidrIp_ {};
-      // The source port range for the protocols opened in the security group. Valid values:
+      // The source port range for the protocols enabled in the security group. Valid values:
       //          
-      // - TCP or UDP: 1 to 65535. Use a forward slash (/) to separate the start port and the end port. Example: 1/200.
+      // - TCP or UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.
       // - ICMP: -1/-1.
       // - GRE: -1/-1.
       // - ALL: -1/-1.
@@ -519,37 +520,37 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among multiple requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must ensure that the value is unique among different requests. The **ClientToken** parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
     shared_ptr<string> clientToken_ {};
-    // **[Deprecated]** Use Permissions.N.Description to specify the rule description.
+    // **[Deprecated]** Use `Permissions.N.Description` to specify the description of the rule.
     shared_ptr<string> description_ {};
-    // **[Deprecated]** Use Permissions.N.DestCidrIp to specify the destination IPv4 Classless Inter-Domain Routing.
+    // **[Deprecated]** Use `Permissions.N.DestCidrIp` to specify the destination IPv4 Classless Inter-Domain Routing.
     shared_ptr<string> destCidrIp_ {};
-    // **[Deprecated]** Use Permissions.N.DestGroupId to specify the destination security group ID.
+    // **[Deprecated]** Use `Permissions.N.DestGroupId` to specify the destination security group ID.
     shared_ptr<string> destGroupId_ {};
-    // **[Deprecated]** Use Permissions.N.DestGroupOwnerAccount to specify the Alibaba Cloud account to which the destination security group belongs.
+    // **[Deprecated]** Use `Permissions.N.DestGroupOwnerAccount` to specify the Alibaba Cloud account to which the destination security group belongs.
     shared_ptr<string> destGroupOwnerAccount_ {};
-    // **[Deprecated]** Use Permissions.N.DestGroupOwnerId to specify the ID of the Alibaba Cloud account to which the destination security group belongs.
+    // **[Deprecated]** Use `Permissions.N.DestGroupOwnerId` to specify the ID of the Alibaba Cloud account to which the destination security group belongs.
     shared_ptr<int64_t> destGroupOwnerId_ {};
-    // **[Deprecated]** Use Permissions.N.DestPrefixListId to specify the destination prefix list ID.
+    // **[Deprecated]** Use `Permissions.N.DestPrefixListId` to specify the destination prefix list ID.
     shared_ptr<string> destPrefixListId_ {};
-    // **[Deprecated]** Use Permissions.N.IpProtocol to specify the protocol type.
+    // **[Deprecated]** Use `Permissions.N.IpProtocol` to specify the protocol type.
     shared_ptr<string> ipProtocol_ {};
-    // **[Deprecated]** Use Permissions.N.Ipv6DestCidrIp to specify the destination IPv6 Classless Inter-Domain Routing.
+    // **[Deprecated]** Use `Permissions.N.Ipv6DestCidrIp` to specify the destination IPv6 Classless Inter-Domain Routing.
     shared_ptr<string> ipv6DestCidrIp_ {};
-    // **[Deprecated]** Use Permissions.N.Ipv6SourceCidrIp to specify the source IPv6 CIDR block.
+    // **[Deprecated]** Use `Permissions.N.Ipv6SourceCidrIp` to specify the source IPv6 CIDR block.
     shared_ptr<string> ipv6SourceCidrIp_ {};
-    // **[Deprecated]** Use Permissions.N.NicType to specify the NIC type.
+    // **[Deprecated]** Use `Permissions.N.NicType` to specify the NIC type.
     shared_ptr<string> nicType_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The array of security group rules. Array length: 0 to 100.
     shared_ptr<vector<RevokeSecurityGroupEgressRequest::Permissions>> permissions_ {};
-    // **[Deprecated]** Use Permissions.N.Policy to configure the Settings for access permissions.
+    // **[Deprecated]** Use `Permissions.N.Policy` to configure the Settings for access permissions.
     shared_ptr<string> policy_ {};
-    // **[Deprecated]** Use Permissions.N.PortRange to specify the port range.
+    // **[Deprecated]** Use `Permissions.N.PortRange` to specify the port range.
     shared_ptr<string> portRange_ {};
-    // **[Deprecated]** Use Permissions.N.Priority to specify the rule priority.
+    // **[Deprecated]** Use `Permissions.N.Priority` to specify the rule priority.
     shared_ptr<string> priority_ {};
     // The region ID of the security group. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
     // 
@@ -557,15 +558,15 @@ namespace Models
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The ID of the security group.
+    // The security group ID.
     // 
     // This parameter is required.
     shared_ptr<string> securityGroupId_ {};
     // The array of security group rule IDs. Array length: 0 to 100.
     shared_ptr<vector<string>> securityGroupRuleId_ {};
-    // **[Deprecated]** Use Permissions.N.SourceCidrIp to specify the source IPv4 CIDR block.
+    // **[Deprecated]** Use `Permissions.N.SourceCidrIp` to specify the source IPv4 CIDR block.
     shared_ptr<string> sourceCidrIp_ {};
-    // **[Deprecated]** Use Permissions.N.SourcePortRange to specify the source port range.
+    // **[Deprecated]** Use `Permissions.N.SourcePortRange` to specify the source port range.
     shared_ptr<string> sourcePortRange_ {};
   };
 

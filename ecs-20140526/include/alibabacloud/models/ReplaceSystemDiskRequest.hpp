@@ -153,16 +153,16 @@ namespace Models
     protected:
       // The new capacity of the system disk. Unit: GiB. Valid values:
       // 
-      // - Basic disk: Max{20, Image size specified by the ImageId parameter} to 500.
-      // - standard SSD:
-      //   - PL0: Max{1, Image size specified by the ImageId parameter} to 2048.
-      //   - PL1: Max{20, Image size specified by the ImageId parameter} to 2048.
-      //   - PL2: Max{461, Image size specified by the ImageId parameter} to 2048.
-      //   - PL3: Max{1261, Image size specified by the ImageId parameter} to 2048.
-      // - ESSD AutoPL disk: Max{1, Image size specified by the ImageId parameter} to 2048.
-      // - Other disks: Max{20, Image size specified by the ImageId parameter} to 2048.
+      // - basic disk: Max{20, size of the image specified by the ImageId parameter} to 500.
+      // - ESSD:
+      //   - PL0: Max{1, size of the image specified by the ImageId parameter} to 2048.
+      //   - PL1: Max{20, size of the image specified by the ImageId parameter} to 2048.
+      //   - PL2: Max{461, size of the image specified by the ImageId parameter} to 2048.
+      //   - PL3: Max{1261, size of the image specified by the ImageId parameter} to 2048.
+      // - ESSD AutoPL disk: Max{1, size of the image specified by the ImageId parameter} to 2048.
+      // - Other disks: Max{20, size of the image specified by the ImageId parameter} to 2048.
       // 
-      // Default value: Max{40, Image size specified by the ImageId parameter}.
+      // Default value: Max{40, size of the image specified by the ImageId parameter}.
       // 
       // > You are charged extra for the disk capacity that exceeds `Max{20, Capacity of the system disk before replacement}`.
       shared_ptr<int32_t> size_ {};
@@ -323,55 +323,56 @@ namespace Models
     shared_ptr<string> architecture_ {};
     // This parameter is not available.
     shared_ptr<vector<ReplaceSystemDiskRequest::Arn>> arn_ {};
-    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that it is unique among different requests. The **ClientToken** value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [Ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [Ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
     shared_ptr<string> clientToken_ {};
-    // > **[Deprecated]** This parameter is deprecated. To improve compatibility, use ImageId.
+    // > **[Deprecated]** This parameter is deprecated. To improve compatibility, we recommend that you use `ImageId`.
     shared_ptr<string> diskId_ {};
     // > This parameter is not available.
     shared_ptr<string> encryptAlgorithm_ {};
-    // Specifies whether to encrypt the disk. Valid values:
+    // Specifies whether to encrypt the cloud disk. Valid values:
     // 
-    // - true: yes.
+    // - true: Yes.
     // 
-    // - false: no.
+    // - false: No.
+    // 
     // 
     // Default value: false.
     // 
-    // >Notice: When you use a shared encrypted image to create a disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true to ensure that the created disk uses the key of the image sharer.
+    // >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter of the cloud disk to true. This ensures that the created cloud disk uses the key of the account that shares the image.
     shared_ptr<bool> encrypted_ {};
     // The ID of the image used to replace the system disk. This parameter is required.
     shared_ptr<string> imageId_ {};
     // The ID of the instance.
     // 
-    // > Before you initiate the request, make sure that the target instance status is `Stopped`.
+    // > Before you initiate the request, make sure that the instance status of the target instance is `Stopped`.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
     // The KMS key ID of the system disk.
     shared_ptr<string> KMSKeyId_ {};
-    // The name of the key pair. 
+    // The name of the SSH key pair. 
     // 
-    // > This parameter takes effect only on Linux ECS instances. You can bind an SSH key pair to the ECS instance as the logon credential. After an SSH key pair is used, the username and password logon method is disabled.
+    // > This parameter is applicable only to Linux ECS instances. You can bind an SSH key pair to the ECS instance as a logon credential. After you bind an SSH key pair, the username and password logon method is disabled.
     shared_ptr<string> keyPairName_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The password used to reset the logon password of the ECS instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The special characters can be:
+    // Specifies whether to reset the logon password of the ECS instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Valid special characters include:
     // 
     // ```
-    // ()`~!@#$%^&*-_+=|{}[]:;\\"<>,.?/
+    // ()`~!@#$%^&*-_+=|{}[]:;\"<>,.?/
     // ```
     // 
     // For Windows instances, the password cannot start with a forward slash (/).
     // 
-    // Default value: The original password is retained.
+    // Default value: The password remains unchanged.
     // 
-    // > If you specify the Password parameter, send the request over HTTPS to prevent password leaks.
+    // > If you specify the `Password` parameter, use HTTPS to send the request to prevent password leaks.
     shared_ptr<string> password_ {};
     // Specifies whether to use the preset password of the image.
     // 
     // Default value: false.
     // 
-    // > If you specify this parameter, you must leave the Password parameter empty and make sure that a password is preset for the image.
+    // > When you use this parameter, the Password parameter must be empty. You must also ensure that the image you use has a preset password.
     shared_ptr<bool> passwordInherit_ {};
     // > **[Deprecated]**
     shared_ptr<string> platform_ {};
@@ -379,9 +380,9 @@ namespace Models
     shared_ptr<int64_t> resourceOwnerId_ {};
     // Specifies whether to use Security Center for free after the system disk is replaced. Valid values: 
     // 
-    // - Active: uses Security Center. This value is supported only for public images.
+    // - Active: Uses Security Center. This value is applicable only to public images.
     // 
-    // - Deactive: does not use Security Center. This value is supported for all images.
+    // - Deactive: Does not use Security Center. This value is applicable to all images.
     // 
     // Default value: Deactive.
     shared_ptr<string> securityEnhancementStrategy_ {};

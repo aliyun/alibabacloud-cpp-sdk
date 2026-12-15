@@ -207,7 +207,7 @@ namespace Models
         protected:
           // The currency unit.
           // 
-          // China site: CNY.
+          // Chinese site: CNY.
           // 
           // International site: USD.
           shared_ptr<string> currency_ {};
@@ -230,7 +230,7 @@ namespace Models
 
 
       protected:
-        // The Alibaba Cloud Marketplace image price.
+        // The price of the Alibaba Cloud Marketplace image.
         shared_ptr<RelatedPrice::MarketplaceImagePrice> marketplaceImagePrice_ {};
       };
 
@@ -494,7 +494,7 @@ namespace Models
       protected:
         // The currency unit.
         // 
-        // China site: CNY.
+        // Chinese site: CNY.
         // 
         // International site: USD.
         shared_ptr<string> currency_ {};
@@ -565,7 +565,7 @@ namespace Models
 
 
   protected:
-    // The price information, including the price and discount rules.
+    // The price information, including prices and discount rules.
     shared_ptr<DescribePriceResponseBody::PriceInfo> priceInfo_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

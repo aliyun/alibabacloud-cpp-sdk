@@ -129,7 +129,7 @@ namespace Models
     // 
     // > The valid values of NetworkCardIndex depend on the instance family. If the instance type does not support NetworkCard, this parameter cannot be specified. If it is supported, see [Instance families](https://help.aliyun.com/document_detail/25378.html) for valid values.
     shared_ptr<int32_t> networkCardIndex_ {};
-    // The ID of the Elastic Network Interface (ENI) network interface controller (NIC).
+    // The ID of the Elastic Network Interface (ENI).
     // 
     // This parameter is required.
     shared_ptr<string> networkInterfaceId_ {};
@@ -142,7 +142,7 @@ namespace Models
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The ID of the trunk ENI.
-    // > This parameter is not available.
+    // > This parameter is not yet available and is not supported.
     shared_ptr<string> trunkNetworkInstanceId_ {};
     // > **[Deprecated]**
     shared_ptr<bool> waitForNetworkConfigurationReady_ {};

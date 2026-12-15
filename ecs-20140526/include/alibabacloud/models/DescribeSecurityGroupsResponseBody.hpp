@@ -371,22 +371,22 @@ namespace Models
 
 
   protected:
-    // The pagination token returned in this invoke. If this value is empty when you use MaxResults and NextToken for paged query with paging, no more data is available.
+    // The pagination token returned by the current call. If you use the MaxResults and NextToken parameters for a paged query and this parameter is empty in the response, no more data is returned.
     shared_ptr<string> nextToken_ {};
     // The current page number.
     // 
-    // > This parameter will be offline soon. Use NextToken and MaxResults for paged query and paging operations.
+    // > **[Deprecated]** This parameter will be offline soon. We recommend that you use NextToken and MaxResults for paging and paged query operations.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page.
     // 
-    // > This parameter will be offline soon. Use NextToken and MaxResults for paged query and paging operations.
+    // > **[Deprecated]** This parameter will be offline soon. We recommend that you use NextToken and MaxResults for paging and paged query operations.
     shared_ptr<int32_t> pageSize_ {};
     // The region ID of the security group.
     shared_ptr<string> regionId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     shared_ptr<DescribeSecurityGroupsResponseBody::SecurityGroups> securityGroups_ {};
-    // The total number of security groups. This parameter is not returned when you use `MaxResults` and `NextToken` parameter query.
+    // The total number of security groups. This parameter is not returned when you use the `MaxResults` and `NextToken` parameter query.
     shared_ptr<int32_t> totalCount_ {};
   };
 

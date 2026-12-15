@@ -425,7 +425,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of queried deployment sets.
+    // The total number of deployment sets returned.
     shared_ptr<int32_t> totalCount_ {};
   };
 

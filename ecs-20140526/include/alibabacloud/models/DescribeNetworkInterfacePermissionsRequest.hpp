@@ -115,25 +115,25 @@ namespace Models
 
 
   protected:
-    // The ID of the network interface controller (NIC). You must specify NetworkInterfaceId or NetworkInterfacePermissionId.N to determine the query scope.
+    // The Elastic Network Interface (ENI) ID. You must specify NetworkInterfaceId or NetworkInterfacePermissionId.N to determine the query scope.
     shared_ptr<string> networkInterfaceId_ {};
-    // The list of network interface controller (NIC) permission IDs. Number of elements: 1 to 100.
+    // The list of Elastic Network Interface (ENI) permission IDs. Number of elements in the list: 1 to 100.
     shared_ptr<vector<string>> networkInterfacePermissionId_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The page number of the network interface controller (NIC) permission list.
+    // The page number of the Elastic Network Interface (ENI) permission list.
     // 
     // Starting value: 1
     // 
     // Default value: 1
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page in a paged query.
+    // The number of entries per page for paging.
     // 
     // Maximum value: 100
     // 
     // Default value: 10
     shared_ptr<int32_t> pageSize_ {};
-    // The region ID of the network interface controller (NIC) permission. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+    // The region of the Elastic Network Interface (ENI) permission. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

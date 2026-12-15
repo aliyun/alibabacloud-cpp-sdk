@@ -508,7 +508,7 @@ namespace Models
 
 
   protected:
-    // The pagination token for the next query.
+    // The token for the next query.
     // 
     // > If this value is empty, no more data is returned.
     shared_ptr<string> nextToken_ {};

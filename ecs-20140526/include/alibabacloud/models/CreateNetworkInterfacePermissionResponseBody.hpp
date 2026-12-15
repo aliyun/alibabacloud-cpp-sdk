@@ -109,14 +109,14 @@ namespace Models
       shared_ptr<int64_t> accountId_ {};
       // The ID of the Elastic Network Interface (ENI).
       shared_ptr<string> networkInterfaceId_ {};
-      // The ID of the elastic network interface controller (NIC) permission.
+      // The ID of the Elastic Network Interface (ENI) authorization.
       shared_ptr<string> networkInterfacePermissionId_ {};
-      // The elastic network interface controller (NIC) permission.
+      // The Elastic Network Interface (ENI) authorization.
       shared_ptr<string> permission_ {};
-      // The state of the elastic network interface controller (NIC) permission. Valid values:
+      // The state of the Elastic Network Interface (ENI) authorization. Valid values:
       // 
       // - Pending: The authorization is in progress.
-      // - Granted: The authorization is granted.
+      // - Granted: Authorized.
       // - Revoking: The authorization is being revoked.
       // - Revoked: The authorization is revoked.
       shared_ptr<string> permissionState_ {};
@@ -143,7 +143,7 @@ namespace Models
 
 
   protected:
-    // The collection of elastic network interface controller (NIC) permissions.
+    // The collection of information consisting of the Elastic Network Interface (ENI) authorization list.
     shared_ptr<CreateNetworkInterfacePermissionResponseBody::NetworkInterfacePermission> networkInterfacePermission_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

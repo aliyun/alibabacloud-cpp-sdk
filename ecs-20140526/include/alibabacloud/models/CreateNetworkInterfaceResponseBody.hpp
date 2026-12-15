@@ -631,20 +631,20 @@ namespace Models
 
 
   protected:
-    // The description of the Elastic Network Interface (ENI).
+    // The description of the ENI.
     shared_ptr<string> description_ {};
     shared_ptr<CreateNetworkInterfaceResponseBody::Ipv4PrefixSets> ipv4PrefixSets_ {};
     shared_ptr<CreateNetworkInterfaceResponseBody::Ipv6PrefixSets> ipv6PrefixSets_ {};
     shared_ptr<CreateNetworkInterfaceResponseBody::Ipv6Sets> ipv6Sets_ {};
-    // The MAC address of the Elastic Network Interface (ENI).
+    // The MAC address of the ENI.
     shared_ptr<string> macAddress_ {};
-    // The ID of the Elastic Network Interface (ENI).
+    // The ID of the ENI.
     shared_ptr<string> networkInterfaceId_ {};
-    // The name of the Elastic Network Interface (ENI).
+    // The name of the ENI.
     shared_ptr<string> networkInterfaceName_ {};
-    // The ID of the account to which the Elastic Network Interface (ENI) belongs.
+    // The ID of the account that owns the ENI.
     shared_ptr<string> ownerId_ {};
-    // The private IP address of the Elastic Network Interface (ENI).
+    // The private IP address of the ENI.
     shared_ptr<string> privateIpAddress_ {};
     shared_ptr<CreateNetworkInterfaceResponseBody::PrivateIpSets> privateIpSets_ {};
     // The request ID.
@@ -652,20 +652,20 @@ namespace Models
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<CreateNetworkInterfaceResponseBody::SecurityGroupIds> securityGroupIds_ {};
-    // The ID of the Virtual Network Operator (VNO) corresponding to the Elastic Network Interface (ENI).
+    // The ID of the virtual network operator (VNO) associated with the ENI.
     shared_ptr<int64_t> serviceID_ {};
-    // Indicates whether the user of the Elastic Network Interface (ENI) is a cloud service or a VNO.
+    // Specifies whether the ENI is used by a cloud service or a virtual network operator (VNO).
     shared_ptr<bool> serviceManaged_ {};
-    // > This parameter is in invitational preview and is not yet available.
+    // > This parameter is in invitational preview and is not available.
     shared_ptr<bool> sourceDestCheck_ {};
-    // The status of the elastic network interface (ENI).
+    // The status of the Elastic Network Interface (ENI).
     shared_ptr<string> status_ {};
     shared_ptr<CreateNetworkInterfaceResponseBody::Tags> tags_ {};
-    // The type of the Elastic Network Interface (ENI).
+    // The type of the ENI.
     shared_ptr<string> type_ {};
     // The ID of the vSwitch in the VPC.
     shared_ptr<string> vSwitchId_ {};
-    // The ID of the VPC to which the ENI belongs.
+    // The ID of the virtual private cloud (VPC) to which the ENI belongs.
     shared_ptr<string> vpcId_ {};
     // The zone ID.
     shared_ptr<string> zoneId_ {};

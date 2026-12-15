@@ -94,11 +94,11 @@ namespace Models
 
 
   protected:
-    // The ID of the EIP.
+    // The ID of the EIP that you want to modify.
     // 
     // This parameter is required.
     shared_ptr<string> allocationId_ {};
-    // The maximum bandwidth of the EIP. Unit: Mbit/s.
+    // The peak bandwidth of the EIP that you want to modify. Unit: Mbit/s.
     // 
     // This parameter is required.
     shared_ptr<string> bandwidth_ {};

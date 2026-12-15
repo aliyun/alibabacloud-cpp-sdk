@@ -2329,7 +2329,7 @@ namespace Models
 
   protected:
     shared_ptr<DescribeInstancesResponseBody::Instances> instances_ {};
-    // The pagination token returned by this call.
+    // The query token returned by the current call.
     shared_ptr<string> nextToken_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
@@ -2337,9 +2337,9 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of instances returned.
+    // The total number of instances queried.
     // 
-    // > When you use the `MaxResults` and `NextToken` parameters for paging in a paged query, the returned value of the `TotalCount` parameter is meaningless.
+    // > When you use the MaxResults and NextToken parameters for paging, the returned value of the TotalCount parameter is meaningless.
     shared_ptr<int32_t> totalCount_ {};
   };
 

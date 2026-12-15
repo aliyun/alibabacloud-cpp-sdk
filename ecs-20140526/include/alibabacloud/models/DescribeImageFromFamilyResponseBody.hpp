@@ -468,11 +468,11 @@ namespace Models
 
 
     protected:
-      // The system architecture type of the image. Valid values:
+      // The system architecture of the image. Valid values:
       // - i386
       // - x86_64
       shared_ptr<string> architecture_ {};
-      // The time when the image was created. The time follows the ISO 8601 standard in UTC.
+      // The time when the image was created. The time follows the ISO 8601 standard and is displayed in UTC.
       shared_ptr<string> creationTime_ {};
       // The description of the image.
       shared_ptr<string> description_ {};
@@ -484,26 +484,26 @@ namespace Models
       // The name of the image.
       shared_ptr<string> imageName_ {};
       // The alias of the image owner. Valid values:
-      // - system: public image.
-      // - self: your custom image.
-      // - others: public image of another user.
-      // - marketplace: Alibaba Cloud Marketplace image.
+      // - system: public images.
+      // - self: your custom images.
+      // - others: images shared by other users.
+      // - marketplace: Alibaba Cloud Marketplace images.
       shared_ptr<string> imageOwnerAlias_ {};
       // The image version.
       shared_ptr<string> imageVersion_ {};
-      // Indicates whether the image is a copy of another image.
+      // Indicates whether the image is a copied image.
       shared_ptr<bool> isCopied_ {};
-      // Indicates whether the custom image has been shared with other users.
+      // Indicates whether the custom image was shared with other users.
       shared_ptr<string> isSelfShared_ {};
-      // Indicates whether you have subscribed to the Terms of Service for the image product that corresponds to the product code.
+      // Indicates whether you have subscribed to the terms of service for the image product associated with the product code.
       shared_ptr<bool> isSubscribed_ {};
-      // Indicates whether cloud-init is supported.
+      // Indicates whether the image supports cloud-init.
       shared_ptr<bool> isSupportCloudinit_ {};
-      // Indicates whether the image can be used on I/O optimized instances.
+      // Indicates whether the image can run on I/O optimized instances.
       shared_ptr<bool> isSupportIoOptimized_ {};
-      // The China-locale display name of the operating system.
+      // The Chinese display name of the operating system.
       shared_ptr<string> OSName_ {};
-      // The type of the operating system. Valid values:
+      // The operating system type. Valid values:
       // - windows
       // - linux
       shared_ptr<string> OSType_ {};
@@ -511,20 +511,20 @@ namespace Models
       shared_ptr<string> platform_ {};
       // The product code of the Alibaba Cloud Marketplace image.
       shared_ptr<string> productCode_ {};
-      // The image creation progress, in percent.
+      // The image creation progress, in percentage.
       shared_ptr<string> progress_ {};
       // The size of the image. Unit: GiB.
       shared_ptr<int32_t> size_ {};
       // The status of the image. Valid values:
-      // - UnAvailable: unavailable
-      // - Available: available
-      // - Creating: being created
-      // - CreateFailed: failed to be created
+      // - UnAvailable: The image is unavailable.
+      // - Available: The image is available.
+      // - Creating: The image is being created.
+      // - CreateFailed: The image failed to be created.
       shared_ptr<string> status_ {};
       shared_ptr<Image::Tags> tags_ {};
-      // The type of resource to which the image is associated. Valid values:
-      // - instance: one or more ECS instances have been created from the image.
-      // - none: no ECS instances have been created from the image.
+      // The type of the resource that references the image. Valid values:
+      // - instance: One or more ECS instances were created from the image.
+      // - none: No ECS instances were created from the image.
       shared_ptr<string> usage_ {};
     };
 

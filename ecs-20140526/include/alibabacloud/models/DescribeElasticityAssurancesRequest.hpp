@@ -98,11 +98,11 @@ namespace Models
 
 
     protected:
-      // The tag key. N indicates that you can set multiple tag keys for filtering. Valid values of N: 1 to 20.
+      // The tag key. N specifies the Settings for multiple tag keys for filtering. Valid values of N: 1 to 20.
       // 
-      // If you use a single tag to filter resources, the resource count with this tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources that have all specified tags attached cannot exceed 1,000. If the resource count exceeds 1,000, call the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query resources.
+      // When you use a single tag to filter resources, the returned resource count cannot exceed 1,000. When you use multiple tags to filter resources, the resource count for resources attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, call the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query the resources.
       shared_ptr<string> key_ {};
-      // The tag value. N indicates that you can specify multiple tag keys for filtering. Valid values of N: 1 to 20.
+      // The tag value. N specifies that you can set multiple tag values for filtering. Valid values of N: 1 to 20.
       shared_ptr<string> value_ {};
     };
 
@@ -260,54 +260,54 @@ namespace Models
 
   protected:
     shared_ptr<DescribeElasticityAssurancesRequest::PrivatePoolOptions> privatePoolOptions_ {};
-    // The billing method of the instance. Valid values: PostPaid. Only pay-as-you-go is supported.
+    // The billing method of the instance. Valid values: PostPaid. Currently, only pay-as-you-go is supported.
     // 
     // Default value: PostPaid.
     shared_ptr<string> instanceChargeType_ {};
-    // The instance type. You can use the instance type to query only active elasticity assurances. Released elasticity assurances can be queried only by using `PrivatePoolOptions.Ids`.
+    // The instance type. You can use the instance type to query only active elasticity assurances. To query released elasticity assurances, use PrivatePoolOptions.Ids.
     shared_ptr<string> instanceType_ {};
-    // The maximum number of entries per page for a paged query.
+    // The number of entries per page for paging.
     // 
     // Maximum value: 100.
     // 
     // Default value: 10.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the elasticity assurance query. Obtain the value from the result of the previous request.
+    // The pagination token for querying elasticity assurances. You can obtain the token from the response of the previous request.
     shared_ptr<string> nextToken_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The type of the elasticity assurance. Valid values:
     // 
-    // - ElasticityAssurance: standard elasticity assurance. This is the type when RecurrenceRules is not specified.
+    // - ElasticityAssurance: regular elasticity assurance. If RecurrenceRules is not specified, the elasticity assurance is a regular elasticity assurance.
     // 
-    // - TimeDivisionElasticityAssurance: time-division elasticity assurance. This is the type when RecurrenceRules is specified.
+    // - TimeDivisionElasticityAssurance: time-based elasticity assurance. If RecurrenceRules is specified, the elasticity assurance is a time-based elasticity assurance.
     shared_ptr<string> packageType_ {};
-    // > This parameter is deprecated.
+    // **[Deprecated]** This parameter is deprecated.
     shared_ptr<string> platform_ {};
-    // The ID of the region to which the elasticity assurance belongs. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+    // The region ID of the elasticity assurance. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the resource group. When you use this parameter to filter resources, the resource count cannot exceed 1,000.
+    // The resource group ID. When you use this parameter to filter resources, the resource count cannot exceed 1,000.
     // 
-    // >Filtering by the default resource group is not supported.
+    // > Filtering by the default resource group is not supported.
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The status of the elasticity assurance. Valid values:
     // 
-    // - All: all states.
-    // - Deactived: to be activated. This state is in invitational preview.
-    // - Preparing: being prepared.
-    // - Prepared: to take effect.
-    // - Active: in effect.
+    // - All: all statuses.
+    // - Deactived: pending activation. This status is in invitational preview.
+    // - Preparing: preparing.
+    // - Prepared: pending effectiveness.
+    // - Active: active.
     // - Released: released.
     // 
-    // If you do not specify this parameter, elasticity assurances in all states except Pending and Released are queried.
+    // If you do not specify this parameter, elasticity assurances in all statuses except Pending and Released are queried.
     shared_ptr<string> status_ {};
     // The list of tag key-value pairs bound to the elasticity assurance.
     shared_ptr<vector<DescribeElasticityAssurancesRequest::Tag>> tag_ {};
-    // The zone ID in the region to which the elasticity assurance belongs.
+    // The zone ID of the region to which the elasticity assurance belongs.
     shared_ptr<string> zoneId_ {};
   };
 

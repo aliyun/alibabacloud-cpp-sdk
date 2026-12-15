@@ -68,7 +68,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The security token that is attached to the request header of the WebSocket and used by the system to verify the request.
+    // The security token that is appended to the WebSocket request header and used by the system to verify the request.
     shared_ptr<string> securityToken_ {};
     // The session ID.
     shared_ptr<string> sessionId_ {};

@@ -304,11 +304,11 @@ namespace Models
     shared_ptr<DescribeLaunchTemplatesResponseBody::LaunchTemplateSets> launchTemplateSets_ {};
     // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page set for the paged query. This is the paging settings value.
+    // The Settings for the number of entries returned per page during paging in a paged query.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of launch templates.
+    // The total number of instance launch templates.
     shared_ptr<int32_t> totalCount_ {};
   };
 

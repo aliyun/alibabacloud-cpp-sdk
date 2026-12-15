@@ -102,9 +102,9 @@ namespace Models
 
 
     protected:
-      // The tag key of the capacity reservation. Valid values of N: 1 to 20. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, or contain http:// or https://.
+      // The tag key of the capacity reservation. Valid values of N: 1 to 20. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
-      // The tag value of the capacity reservation. Valid values of N: 1 to 20. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length. It cannot start with acs:, or contain http:// or https://.
+      // The tag value of the capacity reservation. Valid values of N: 1 to 20. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length. It cannot start with `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
     };
 
@@ -148,12 +148,12 @@ namespace Models
     protected:
       // The type of the private pool generated after the capacity reservation takes effect. Valid values:
       // 
-      // - Open: open mode. When an instance is started, the system automatically matches the capacity of an open private pool. If no eligible private pool capacity is available, the instance is started by using public pool resources.
-      // - Target: targeted mode. The instance is started by using the capacity of the specified private pool. If the capacity of the private pool is unavailable, the instance fails to be started.
+      // - Open: open mode. When you start an instance, the system automatically matches the capacity of an open private pool. If no eligible private pool capacity is available, the instance uses public pool resources.
+      // - Target: targeted mode. The instance uses the capacity of a specified private pool. If the specified private pool capacity is unavailable, the instance fails to start.
       // 
       // Default value: Open.
       shared_ptr<string> matchCriteria_ {};
-      // The name of the capacity reservation. The name must be 2 to 128 characters in length, and can contain letters and Chinese characters. It must start with a letter or a Chinese character, and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).
+      // The name of the capacity reservation. The name must be 2 to 128 characters in length and start with a letter or a Chinese character. It cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
       shared_ptr<string> name_ {};
     };
 
@@ -296,32 +296,32 @@ namespace Models
 
   protected:
     shared_ptr<CreateCapacityReservationRequest::PrivatePoolOptions> privatePoolOptions_ {};
-    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must make sure that the value is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see [Ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
     shared_ptr<string> clientToken_ {};
-    // The description of the capacity reservation. The description must be 2 to 256 characters in length, and can contain letters and Chinese characters. It cannot start with http:// or https://.
+    // The description of the capacity reservation. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
     // 
     // Default value: empty.
     shared_ptr<string> description_ {};
-    // The expiration time of the capacity reservation. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be displayed in UTC+0. For more information, see [ISO 8601](https://help.aliyun.com/document_detail/25696.html).
+    // The expiration time of the capacity reservation. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. For more information, see [ISO 8601](https://help.aliyun.com/document_detail/25696.html).
     shared_ptr<string> endTime_ {};
     // The expiration pattern of the capacity reservation. Valid values:
     // 
-    // - Limited: releases the reservation at a specified time. You must also specify the EndTime parameter.
-    // - Unlimited: manual release. The expiration time is not limited.
+    // - Limited: releases the reservation at a specified time. You must also specify the `EndTime` parameter.
+    // - Unlimited: manual release. No time limit is imposed.
     shared_ptr<string> endTimeType_ {};
-    // The total number of instances to be reserved for the instance type.
+    // The total number of instances to be reserved for a single instance type.
     // 
     // This parameter is required.
     shared_ptr<int32_t> instanceAmount_ {};
-    // The billing method for the instance. Currently, only PostPaid (pay-as-you-go) is supported. Default value: PostPaid.
+    // The billing method of the instance. Only PostPaid (pay-as-you-go) is supported. Default value: PostPaid.
     shared_ptr<string> instanceChargeType_ {};
-    // The instance type. Currently, you can configure the settings for a capacity reservation for only one instance type. You can invoke [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) to query the instance types of servers provided by Elastic Compute Service (ECS).
+    // The instance type. Currently, you can configure a capacity reservation for only one instance type. You can invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the instance types provided by Elastic Compute Service.
     // 
     // This parameter is required.
     shared_ptr<string> instanceType_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The operating system type of the image used by the instance. This parameter corresponds to the Platform parameter of a regional reserved instance. If the operating system type of the capacity reservation matches that of the regional reserved instance, you can use the regional reserved instance to offset the bills for the unused capacity of the capacity reservation. Valid values:
+    // The operating system type of the image used by the instance. This parameter corresponds to the `Platform` parameter of a regional reserved instance. If the operating system type of the capacity reservation matches that of the regional reserved instance, you can use the regional reserved instance to offset the bills for the unused capacity of the capacity reservation. Valid values:
     // 
     // - Windows: Windows Server operating systems.
     // - Linux: Linux and Unix-like operating systems.
@@ -330,7 +330,7 @@ namespace Models
     // 
     // > This parameter is not available.
     shared_ptr<string> platform_ {};
-    // The region ID of the capacity reservation. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+    // The region ID of the capacity reservation. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
@@ -338,9 +338,9 @@ namespace Models
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The effective mode of the capacity reservation. Currently, calling this API operation only supports setting the reservation to take effect immediately. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be displayed in UTC.
+    // The activation mode of the capacity reservation. Currently, calling this API operation only supports setting this parameter to take effect immediately. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
     // 
-    // > If this parameter is not specified, the capacity reservation takes effect immediately.
+    // > If you do not specify this parameter, the capacity reservation takes effect immediately.
     shared_ptr<string> startTime_ {};
     // The list of tags bound to the capacity reservation.
     shared_ptr<vector<CreateCapacityReservationRequest::Tag>> tag_ {};

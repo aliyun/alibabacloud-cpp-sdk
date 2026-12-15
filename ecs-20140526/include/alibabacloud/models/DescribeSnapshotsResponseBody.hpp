@@ -526,16 +526,16 @@ namespace Models
   protected:
     // The pagination token for the next query.
     shared_ptr<string> nextToken_ {};
-    // > This parameter will soon be deprecated. Use NextToken and MaxResults for pagination.
+    // > This parameter will soon be deprecated. Use NextToken and MaxResults to perform paged queries.
     shared_ptr<int32_t> pageNumber_ {};
-    // > This parameter will soon be deprecated. Use NextToken and MaxResults for pagination.
+    // > This parameter will soon be deprecated. Use NextToken and MaxResults to perform paged queries.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     shared_ptr<DescribeSnapshotsResponseBody::Snapshots> snapshots_ {};
     // The total number of snapshots.
     // 
-    // > When you use the MaxResults and NextToken parameters for pagination, the returned TotalCount value is invalid.
+    // > When you use the MaxResults and NextToken parameters for paged queries, the returned TotalCount value is invalid.
     shared_ptr<int32_t> totalCount_ {};
   };
 

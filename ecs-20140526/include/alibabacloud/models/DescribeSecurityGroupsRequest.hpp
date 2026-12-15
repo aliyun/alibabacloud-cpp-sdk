@@ -110,7 +110,7 @@ namespace Models
     protected:
       // The tag key of the security group. Valid values of N: 1 to 20.
       // 
-      // If you use a single tag to filter resources, the resource count with the specified tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count that have all specified tags attached cannot exceed 1,000. If the resource count exceeds 1,000, call [ListTagResources](https://help.aliyun.com/document_detail/110425.html) to query resources.
+      // If you use a single tag to filter resources, the resource count returned cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources that are attached with multiple tags cannot exceed 1,000. If the resource count exceeds 1,000, use the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query the resources.
       shared_ptr<string> key_ {};
       // The tag value of the security group. Valid values of N: 1 to 20.
       shared_ptr<string> value_ {};
@@ -271,19 +271,18 @@ namespace Models
 
 
   protected:
-    // Specifies whether to perform only a dry run. Valid values:
+    // Specifies whether to only perform a dry run for this request. Valid values:
     //          
-    // - true: performs only a dry run. The system checks the request for potential issues, including invalid AccessKey pairs, unauthorized Resource Access Management (RAM) users, and missing parameter values. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
-    // - false: performs a dry run and sends the Normal request. If the request passes the dry run, a 2XX HTTP status code is returned and the authorization is verified.
+    // - true: Sends a check request and does not query resources. The check items include whether the AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether required parameters are specified. If the request fails the dry run, an error is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+    // - false: Sends a Normal request. If the request passes the check, a 2XX HTTP status code is returned and resources are queried.
     // 
     // Default value: false.
     shared_ptr<bool> dryRun_ {};
-    // > This parameter is deprecated.
+    // **[Deprecated]**
     shared_ptr<bool> fuzzyQuery_ {};
-    // Specifies whether to query the capacity information of the security group. If you set this parameter to True, the `EcsCount` and `AvailableInstanceAmount` values in the response are valid.
-    // > This parameter is deprecated.
+    // **[Deprecated]** Specifies whether to query the capacity information of the security group. If you set this parameter to True, the EcsCount and AvailableInstanceAmount parameters in the response are valid.
     shared_ptr<bool> isQueryEcsCount_ {};
-    // The maximum number of entries per page for a paged query. Settings this parameter indicates that the `MaxResults` and `NextToken` combination is used for paging.
+    // The maximum number of entries per page for a paged query. If you specify this parameter, the query is performed by using the combination of the MaxResults and NextToken parameters.
     // 
     // Maximum value: 100.
     // 
@@ -291,43 +290,43 @@ namespace Models
     shared_ptr<int32_t> maxResults_ {};
     // The network type of the security group. Valid values:
     // 
-    // - vpc: VPC.
-    // - classic: classic network. The classic network is deprecated. For more information, see [Deprecation notice](https://help.aliyun.com/document_detail/2833134.html).
+    // - vpc: VPC
+    // - classic: classic network. The classic network feature is discontinued. For more information, see [Discontinuation notice](https://help.aliyun.com/document_detail/2833134.html).
     shared_ptr<string> networkType_ {};
-    // The pagination token. Set this parameter to the NextToken value returned in the previous call. You do not need to set this parameter for the first request.
+    // The pagination token. Set the value to the NextToken value returned from the previous call. You do not need to specify this parameter when you call this operation for the first time.
     shared_ptr<string> nextToken_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // > This parameter will be offline soon. Use NextToken and MaxResults for paged query and paging operations.
+    // **[Deprecated]** This parameter will be offline soon. We recommend that you use NextToken and MaxResults for paging and paged query operations.
     shared_ptr<int32_t> pageNumber_ {};
-    // > This parameter will be offline soon. Use NextToken and MaxResults for paged query and paging operations.
+    // **[Deprecated]** This parameter will be offline soon. We recommend that you use NextToken and MaxResults for paging and paged query operations.
     shared_ptr<int32_t> pageSize_ {};
-    // The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the resource group to which the security group belongs. When you use this parameter to filter resources, the resource count cannot exceed 1,000. You can invoke [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) to query resource groups.
+    // The ID of the resource group to which the security group belongs. When you use this parameter to filter resources, the resource count cannot exceed 1,000. You can invoke the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query the resource group list.
     // 
     // > Filtering by the default resource group is not supported.
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The security group ID.
+    // The ID of the security group.
     shared_ptr<string> securityGroupId_ {};
-    // The IDs of security groups. You can specify up to 100 security group IDs. Separate multiple IDs with commas (,) in a JSON array format.
+    // The IDs of the security groups. You can specify up to 100 security group IDs at a time. Separate multiple IDs with commas (,). The value must be a JSON array.
     shared_ptr<string> securityGroupIds_ {};
     // The name of the security group.
     shared_ptr<string> securityGroupName_ {};
-    // The type of the security group. Valid values:
-    // - normal: basic security group.
-    // - enterprise: advanced security group.
+    // The security group type. Valid values:
+    // - normal: basic security group
+    // - enterprise: advanced security group
     // 
     // > If you do not specify this parameter, security groups of all types are queried.
     shared_ptr<string> securityGroupType_ {};
-    // Specifies whether managed security group is managed. Valid values:
+    // Specifies whether the security group is a managed security group. Valid values:
     // 
-    // - true: Managed security group is managed.
-    // - false: Managed security group is not managed.
+    // - true: The security group is a managed security group.
+    // - false: The security group is not a managed security group.
     shared_ptr<bool> serviceManaged_ {};
     // The tags.
     shared_ptr<vector<DescribeSecurityGroupsRequest::Tag>> tag_ {};

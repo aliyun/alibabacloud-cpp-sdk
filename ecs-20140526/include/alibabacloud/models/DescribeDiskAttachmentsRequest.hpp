@@ -84,16 +84,16 @@ namespace Models
 
 
   protected:
-    // The disk ID.
+    // The cloud disk ID.
     // 
     // This parameter is required.
     shared_ptr<string> diskId_ {};
     // The maximum number of attachments to return in a single request. Valid values: 10 to 500.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Obtain the value from the NextToken response parameter of the previous call. Do not specify this parameter in the first call.
+    // The pagination token. Obtain the value from the NextToken response parameter of the previous call. Do not specify this parameter for the first call.
     shared_ptr<string> nextToken_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The region ID.
+    // The region ID of the cloud disk.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

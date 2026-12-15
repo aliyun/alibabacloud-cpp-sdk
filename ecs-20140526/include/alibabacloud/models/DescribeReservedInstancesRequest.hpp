@@ -102,11 +102,11 @@ namespace Models
 
 
     protected:
-      // The tag key of the reserved instance. The tag key cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+      // The tag key of the reserved instance. The tag key cannot be an empty string and can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.
       // 
-      // > If you use a single tag to filter resources, the resource count of resources under this tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources that have multiple tags attached cannot exceed 1,000. If the resource count exceeds 1,000, call the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query the resources.
+      // > If you use a single tag to filter resources, the resource count under this tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources that have multiple tags attached cannot exceed 1,000. If the resource count exceeds 1,000, call the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query the resources.
       shared_ptr<string> key_ {};
-      // The tag value of the reserved instance. The tag value cannot be an empty string. It can be up to 128 characters in length, and cannot start with `acs:`. It cannot contain `http://` or `https://`.
+      // The tag value of the reserved instance. The tag value cannot be an empty string and can be up to 128 characters in length. It cannot start with `acs:` and cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
     };
 
@@ -250,16 +250,16 @@ namespace Models
   protected:
     // The allocation type. Valid values:
     // 
-    // - Normal: Queries the reserved instances within the current account.
-    // - Shared: Queries the reserved instances that are shared between the main account and linked accounts within the current account.
+    // - Normal: Queries the reserved instances under the current account.
+    // - Shared: Queries the reserved instances that are shared between the main account and linked accounts under the current account.
     // 
     // Default value: Normal.
     shared_ptr<string> allocationType_ {};
     // The instance type that matches the reserved instance. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html). 
     // 
-    // > This is the instance type that you selected when you purchased the reserved instance. When the reserved instance is applied to offset the bills of pay-as-you-go instances, regional reserved instances support size flexibility within the same instance family.
+    // > The instance type selected when you purchase the reserved instance. When the reserved instance is applied to offset bills, regional reserved instances support size flexibility for different instance types within the same instance family.
     shared_ptr<string> instanceType_ {};
-    // The instance type family that matches the reserved instance. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
+    // The instance family of the instance type that matches the reserved instance. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
     shared_ptr<string> instanceTypeFamily_ {};
     // The lock type. Valid values:
     // 
@@ -268,17 +268,17 @@ namespace Models
     shared_ptr<string> lockReason_ {};
     // The payment type of the reserved instance. Valid values:
     // 
-    // - No Upfront: no upfront
-    // - Partial Upfront: partial upfront
-    // - All Upfront: all upfront
+    // - No Upfront: no upfront.
+    // - Partial Upfront: partial upfront.
+    // - All Upfront: all upfront.
     shared_ptr<string> offeringType_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The page number of the reserved instance list. Pages start from 1.
+    // The page number of the reserved instance list. Pages start from page 1.
     // 
     // Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page in a paging query. Maximum value: 100.
+    // The number of entries per page for a paging query. Maximum value: 100.
     // 
     // Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
@@ -286,7 +286,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The IDs of the reserved instances. Array length: 1 to 100.
+    // The reserved instance IDs. Array length: 1 to 100.
     shared_ptr<vector<string>> reservedInstanceId_ {};
     // The name of the reserved instance.
     // 
@@ -296,8 +296,8 @@ namespace Models
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The scope of the reserved instance. Valid values:
     //          
-    // - Region: regional
-    // - Zone: zonal
+    // - Region: regional.
+    // - Zone: zonal.
     shared_ptr<string> scope_ {};
     // The statuses of the reserved instances.
     shared_ptr<vector<string>> status_ {};

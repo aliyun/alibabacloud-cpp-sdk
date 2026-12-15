@@ -106,19 +106,19 @@ namespace Models
 
 
   protected:
-    // The list of instance IDs. You can specify up to 100 instance IDs.
+    // The IDs of the instances. You can specify up to 100 instance IDs.
     shared_ptr<vector<string>> instanceId_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The page number of the maintenance attribute list.
     // 
-    // Minimum value: 1
+    // Starting value: 1.
     // 
-    // Default value: 1
+    // Default value: 1.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of entries per page. Valid values: 1 to 100.
+    // The number of entries returned per page. Valid values: 1 to 100.
     // 
-    // Default value: 10
+    // Default value: 10.
     shared_ptr<int64_t> pageSize_ {};
     // The region ID of the instance. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
     // 

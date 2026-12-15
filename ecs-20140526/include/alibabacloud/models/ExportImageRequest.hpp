@@ -121,9 +121,7 @@ namespace Models
 
 
   protected:
-    // Specifies whether to only precheck the request. Valid values:
-    // - true: The request is checked, but the image is not exported.
-    // - false: The image is exported.
+    // Specifies whether to only precheck the request. A value of true indicates that only the request is prechecked and the image is not exported. A value of false indicates that the image is exported.
     shared_ptr<bool> dryRun_ {};
     // The export format of the image file. Valid values:
     // - raw

@@ -98,9 +98,9 @@ namespace Models
 
 
     protected:
-      // The key of tag N of the snapshot-consistent group. Valid values of N: 1 to 20. The tag key cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+      // The key of tag N of the snapshot-consistent group. Valid values of N: 1 to 20. The tag key cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
-      // The value of tag N of the snapshot-consistent group. Valid values of N: 1 to 20. The tag value can be an empty string. The tag value can be up to 128 characters in length. It cannot start with `acs:` and cannot contain `http://` or `https://`.
+      // The value of tag N of the snapshot-consistent group. Valid values of N: 1 to 20. The tag value can be an empty string. The tag value can be up to 128 characters in length and cannot start with `acs:`. It cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
     };
 
@@ -227,43 +227,43 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
     shared_ptr<string> clientToken_ {};
-    // The description of the snapshot-consistent group. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
+    // The description. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
     shared_ptr<string> description_ {};
-    // The ID of the disk for which you want to create a snapshot-consistent group. You can specify multiple disk IDs across instances in the same zone. Valid values of N: 1 to 128. A single snapshot-consistent group can contain up to 128 disks, and the total capacity cannot exceed 256 TiB.
+    // The ID of the disk for which you want to create a snapshot-consistent group. You can specify multiple disk IDs across instances in the same zone. Valid values of N: 1 to 128. A single snapshot-consistent group can contain up to 128 disks with a total capacity of up to 256 TiB.
     // 
     // Take note of the following items:
     // 
-    // - This parameter and ExcludeDiskId.N cannot be set at the same time.
-    // - If you set InstanceId, you can set this parameter only to the IDs of disks attached to the specified instance. Setting multiple cross-instance disk IDs is no longer supported.
+    // - This parameter and `ExcludeDiskId.N` cannot be set at the same time.
+    // - If you set `InstanceId`, you can only specify the IDs of disks attached to the specified instance. Specifying multiple disk IDs across instances is no longer supported.
     shared_ptr<vector<string>> diskId_ {};
-    // The ID of the disk for which you do not want to create a snapshot in the instance. After you specify a disk ID, the created snapshot-consistent group does not contain the snapshot of the disk. Valid values of N: 1 to 128.
+    // The ID of the disk for which you do not want to create a snapshot in the instance. After you specify a disk ID, the created snapshot-consistent group will not contain the snapshot of the disk. Valid values of N: 1 to 128.
     // 
     // Default value: empty, which indicates that snapshots are created for all disks in the instance.
     // 
-    // > This parameter and DiskId.N cannot be set at the same time.
+    // > This parameter and `DiskId.N` cannot be set at the same time.
     shared_ptr<vector<string>> excludeDiskId_ {};
     // The instance ID.
     shared_ptr<string> instanceId_ {};
     // Specifies whether to enable snapshot instant access. Valid values:
     // 
-    // - true: enabled.
-    // - false: disabled.
+    // - true: Enabled.
+    // - false: Disabled.
     // 
     // Default value: false.
     // 
-    // > This parameter is deprecated. Standard snapshots of ESSDs are upgraded to [instant access by default](https://help.aliyun.com/document_detail/193667.html). You do not need to perform additional configurations, and no additional fees are incurred.
+    // > This parameter is deprecated. Standard snapshots of enterprise SSDs have been upgraded to [instant access by default](https://help.aliyun.com/document_detail/193667.html). You do not need to configure this parameter, and no additional fees are incurred.
     shared_ptr<bool> instantAccess_ {};
-    // The retention period of snapshot instant access. Unit: days. Valid values: 1 to 65535.
+    // The retention period of the snapshot instant access feature. Unit: days. Valid values: 1 to 65535.
     // 
-    // This parameter takes effect only when `InstantAccess` is set to true. The snapshot instant access feature is automatically disabled when the specified period expires.
+    // This parameter takes effect only when `InstantAccess` is set to `true`. The instant access feature is automatically disabled when the specified period expires.
     // 
-    // Default value: empty, which indicates that the retention period is the same as the snapshot release time.
+    // Default value: empty, which indicates that the retention period of the instant access feature is the same as the deletion time of the snapshot.
     // 
-    // > This parameter is deprecated. Standard snapshots of ESSDs are upgraded to [instant access by default](https://help.aliyun.com/document_detail/193667.html). You do not need to perform additional configurations, and no additional fees are incurred.
+    // > This parameter is deprecated. Standard snapshots of enterprise SSDs have been upgraded to [instant access by default](https://help.aliyun.com/document_detail/193667.html). You do not need to configure this parameter, and no additional fees are incurred.
     shared_ptr<int32_t> instantAccessRetentionDays_ {};
-    // The name of the snapshot consistency group. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. It can contain digits, periods (.), underscores (_), hyphens (-), and colons (:).
+    // The name of the snapshot-consistent group. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. It can contain digits, periods (.), underscores (_), hyphens (-), and colons (:).
     shared_ptr<string> name_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
@@ -277,7 +277,7 @@ namespace Models
     shared_ptr<int64_t> resourceOwnerId_ {};
     // > This parameter is not available.
     shared_ptr<string> storageLocationArn_ {};
-    // The list of tags.
+    // The tags.
     shared_ptr<vector<CreateSnapshotGroupRequest::Tag>> tag_ {};
   };
 

@@ -51,11 +51,11 @@ namespace Models
 
 
   protected:
-    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the latest Alibaba Cloud regions.
+    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to view the latest Alibaba Cloud region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The IDs of the diagnostic reports. A maximum of 100 IDs are supported.
+    // The IDs of the diagnostic reports. You can specify up to 100 IDs.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> reportIds_ {};

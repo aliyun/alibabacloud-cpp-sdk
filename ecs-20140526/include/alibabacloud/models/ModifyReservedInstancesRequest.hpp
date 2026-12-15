@@ -107,28 +107,28 @@ namespace Models
 
 
     protected:
-      // The number of pay-as-you-go instances of the same instance type that the reserved instance can match simultaneously. Valid values: ≥ 1.
+      // The number of pay-as-you-go instances of the same instance type that the reserved instance can match at the same time. Valid values: integers greater than or equal to 1.
       shared_ptr<int32_t> instanceAmount_ {};
       // The instance type that the reserved instance can match.
       // 
-      // > Applicable instance types are continuously updated. For more information, see [Reserved instance overview](~~100370#3c1b682051vt4~~).
+      // > The applicable instance types are continuously updated. For more information, see [Overview of reserved instances](~~100370#3c1b682051vt4~~).
       shared_ptr<string> instanceType_ {};
       // The name of the reserved instance.
       // 
-      // The name must be 2 to 128 characters in length. It must start with a letter or Chinese character and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), or hyphens (-).
+      // The name must be 2 to 128 characters in length. It must start with a letter or Chinese character and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-).
       shared_ptr<string> reservedInstanceName_ {};
       // The scope of the reserved instance. Valid values: 
       // 
-      // - Region: regional.
-      // - Zone: zonal.
+      // - Region: region level.
+      // - Zone: zone level.
       // 
       // Default value: Region.
       shared_ptr<string> scope_ {};
       // The zone ID of the reserved instance.
       // 
-      // This parameter is required when the `Scope` parameter is set to `Zone`.
+      // This parameter is required when the Scope parameter is set to Zone.
       // 
-      // You can call [DescribeZones](https://help.aliyun.com/document_detail/25609.html) to query the zone list.
+      // You can call the [DescribeZones](https://help.aliyun.com/document_detail/25609.html) operation to query the zone list.
       shared_ptr<string> zoneId_ {};
     };
 
@@ -195,7 +195,7 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     // The region ID of the reserved instance.
     // 
-    // You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

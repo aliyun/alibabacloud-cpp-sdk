@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The command execution ID.
+    // The ID of the command execution.
     shared_ptr<string> invokeId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

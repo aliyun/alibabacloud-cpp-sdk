@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The ID of the task group for cloud disk cloning. You can call the [DescribeTasks](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describetasks) operation to query the task execution result.
+    // The task group ID for cloud disk cloning. You can call the [DescribeTasks](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describetasks) operation to query the task execution result.
     shared_ptr<string> taskGroupId_ {};
   };
 

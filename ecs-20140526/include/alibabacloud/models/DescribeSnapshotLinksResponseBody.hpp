@@ -264,7 +264,7 @@ namespace Models
 
 
   protected:
-    // The pagination token returned by this call.
+    // The pagination token returned by the current call.
     shared_ptr<string> nextToken_ {};
     // The page number of the snapshot chain list.
     shared_ptr<int32_t> pageNumber_ {};
@@ -274,7 +274,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     shared_ptr<DescribeSnapshotLinksResponseBody::SnapshotLinks> snapshotLinks_ {};
     // The total number of snapshot chains.
-    // > If you use the `MaxResults` and `NextToken` parameters for paged queries, the returned `TotalCount` value is invalid.
+    // > When you use the `MaxResults` and `NextToken` parameters for paging in a paged query, the returned `TotalCount` value is invalid.
     shared_ptr<int32_t> totalCount_ {};
   };
 

@@ -223,7 +223,7 @@ namespace Models
 
 
   protected:
-    // The number of SCUs that you want to purchase. Valid values: 1 to 20.
+    // The number of SCUs to purchase. Valid values: 1 to 20.
     // 
     // Default value: 1.
     shared_ptr<int32_t> amount_ {};
@@ -235,9 +235,9 @@ namespace Models
     shared_ptr<string> clientToken_ {};
     // The description of the SCU. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
     shared_ptr<string> description_ {};
-    // The source of the request. Default value: OpenAPI. You do not need to specify this parameter.
+    // The source of the request. Default value: OpenAPI. You do not need to manually set this parameter.
     shared_ptr<string> fromApp_ {};
-    // The name of the SCU. The name must be 2 to 128 characters in length, and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter or a Chinese character, and cannot start with `http://` or `https://`.
+    // The name of the storage capacity unit (SCU). The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
     shared_ptr<string> name_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
@@ -265,7 +265,7 @@ namespace Models
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The effective period of the SCU. The effective period cannot be more than 180 days after the creation time. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHHZ format. The time must be in UTC.
     // 
-    // Default value: none, which indicates that the SCU takes effect from the creation time.
+    // Default value: none, which indicates that the effective period of the SCU starts from the creation time.
     shared_ptr<string> startTime_ {};
     // The tags. Array length: 1 to 20.
     shared_ptr<vector<PurchaseStorageCapacityUnitRequest::Tag>> tag_ {};

@@ -106,7 +106,7 @@ namespace Models
 
 
   protected:
-    // The version numbers of the template to be deleted.
+    // The version numbers of the launch template to delete.
     // 
     // This parameter is required.
     shared_ptr<vector<int64_t>> deleteVersion_ {};

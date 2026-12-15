@@ -96,11 +96,9 @@ namespace Models
 
 
     protected:
-      // The end time of the scheduled execution time of the event. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-      // [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
+      // The end time of the scheduled execution time of the event. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
       shared_ptr<string> end_ {};
-      // The start time of the scheduled execution time of the event. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-      // [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
+      // The start time of the scheduled execution time of the event. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
       shared_ptr<string> start_ {};
     };
 
@@ -142,11 +140,9 @@ namespace Models
 
 
     protected:
-      // The end time of the event publication time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-      // [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
+      // The end time of the event publish time. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
       shared_ptr<string> end_ {};
-      // The start time of the event publication time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-      // [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
+      // The start time of the event publish time. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
       shared_ptr<string> start_ {};
     };
 
@@ -286,7 +282,7 @@ namespace Models
     shared_ptr<string> eventType_ {};
     // The health status of the instance. Valid values: 
     // 
-    // - Impaired: The service is damaged. 
+    // - Impaired: The service is impaired. 
     // - Warning: A warning is issued. Instance performance may be degraded due to maintenance.
     // - Maintaining: The instance is being maintained.
     // - Initializing: The instance is being initialized. 

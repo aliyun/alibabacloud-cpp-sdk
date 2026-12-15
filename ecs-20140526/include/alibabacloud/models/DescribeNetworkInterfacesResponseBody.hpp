@@ -1008,18 +1008,20 @@ namespace Models
 
   protected:
     shared_ptr<DescribeNetworkInterfacesResponseBody::NetworkInterfaceSets> networkInterfaceSets_ {};
-    // The pagination token returned by the current request.
+    // The pagination token returned by this call.
     shared_ptr<string> nextToken_ {};
-    // The page number for paged queries.
-    // > This parameter will be deprecated soon. Use NextToken and MaxResults for pagination.
+    // The paging query parameter.
+    // 
+    // > This parameter will be taken offline soon. Use NextToken and MaxResults to complete the paging query.
     shared_ptr<int32_t> pageNumber_ {};
-    // The page size for paged queries.
-    // > This parameter will be deprecated soon. Use NextToken and MaxResults for pagination.
+    // The paging query parameter.
+    // 
+    // > This parameter will be taken offline soon. Use NextToken and MaxResults to complete the paging query.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of returned ENIs.
-    // > When you use the `MaxResults` and `NextToken` parameters for pagination, the returned value of the `TotalCount` parameter is meaningless.
+    // The total number of elastic network interface controllers (NIC) returned.
+    // > When you use the `MaxResults` and `NextToken` parameters for a paging query, the returned value of the `TotalCount` parameter is meaningless.
     shared_ptr<int32_t> totalCount_ {};
   };
 

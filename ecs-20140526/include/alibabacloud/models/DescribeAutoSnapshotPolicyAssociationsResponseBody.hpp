@@ -136,7 +136,7 @@ namespace Models
 
   protected:
     shared_ptr<DescribeAutoSnapshotPolicyAssociationsResponseBody::AutoSnapshotPolicyAssociations> autoSnapshotPolicyAssociations_ {};
-    // The query token returned by the current call.
+    // The pagination token returned from this call.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

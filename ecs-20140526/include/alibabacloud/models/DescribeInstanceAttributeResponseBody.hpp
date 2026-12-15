@@ -191,7 +191,7 @@ namespace Models
 
 
     protected:
-      // The IP address of the cloud service, which is used for network communication between cloud services in the VPC.
+      // The IP address of the cloud service, which is used for network connectivity between cloud services in the VPC.
       shared_ptr<string> natIpAddress_ {};
       shared_ptr<VpcAttributes::PrivateIpAddress> privateIpAddress_ {};
       // The vSwitch ID.
@@ -228,7 +228,7 @@ namespace Models
 
 
     protected:
-      // Indicates whether UEFI Secure Boot is enabled.
+      // Specifies whether UEFI Secure Boot is enabled.
       shared_ptr<bool> enableSecureBoot_ {};
     };
 
@@ -411,20 +411,20 @@ namespace Models
     protected:
       // The bandwidth weight.
       // 
-      // The supported values vary by instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the supported bandwidth weight values for the current instance type.
+      // The supported values vary by instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the supported bandwidth weights for the current instance type.
       shared_ptr<string> bandwidthWeighting_ {};
-      // Indicates whether the jumbo frame feature is enabled for the instance. Valid values:
+      // Specifies whether the jumbo frame feature is enabled for the instance. Valid values:
       // 
-      // - true: The feature is enabled.
+      // - true: Enabled.
       // 
-      // - false: The feature is disabled.
+      // - false: Disabled.
       // 
       // For more information, see [ECS instance MTU](https://help.aliyun.com/document_detail/200512.html).
       shared_ptr<bool> enableJumboFrame_ {};
-      // Indicates whether VPC network traffic encryption is enabled for the instance. Valid values:
+      // Specifies whether VPC network traffic encryption is enabled for the instance. Valid values:
       // 
-      // - true: The feature is enabled.
-      // - false: The feature is disabled.
+      // - true: Enabled.
+      // - false: Disabled.
       shared_ptr<bool> enableNetworkEncryption_ {};
     };
 
@@ -517,16 +517,16 @@ namespace Models
 
 
     protected:
-      // The ID of the EIP.
+      // The EIP ID.
       shared_ptr<string> allocationId_ {};
-      // The Internet bandwidth limit of the EIP. Unit: Mbit/s.
+      // The public bandwidth limit of the EIP. Unit: Mbit/s.
       shared_ptr<int32_t> bandwidth_ {};
       // The billing method for public bandwidth. Valid values:
       // 
-      // - PayByBandwidth: pay-by-bandwidth.
-      // - PayByTraffic: pay-by-traffic.
+      // - PayByBandwidth: Pay-by-bandwidth.
+      // - PayByTraffic: Pay-by-traffic.
       // 
-      // > In the **pay-by-traffic** mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** mode.
+      // > In the **pay-by-traffic** pattern, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** pattern.
       shared_ptr<string> internetChargeType_ {};
       // The EIP.
       shared_ptr<string> ipAddress_ {};
@@ -570,7 +570,7 @@ namespace Models
 
 
     protected:
-      // The ID of the dedicated host.
+      // The dedicated host ID.
       shared_ptr<string> dedicatedHostId_ {};
       // The name of the dedicated host.
       shared_ptr<string> dedicatedHostName_ {};
@@ -856,35 +856,35 @@ namespace Models
 
   protected:
     // The ID of the cluster to which the instance belongs.
-    // > This parameter will be deprecated. To improve compatibility, use other parameters.
+    // > This parameter will be deprecated. To improve compatibility, use other parameters instead.
     shared_ptr<string> clusterId_ {};
     // The number of vCPU cores.
     shared_ptr<int32_t> cpu_ {};
     // The time when the instance was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. For more information, see [ISO 8601](https://help.aliyun.com/document_detail/25696.html).
     shared_ptr<string> creationTime_ {};
-    // The running mode of the burstable instance. Valid values:
+    // The operating pattern of the burstable instance. Valid values:
     // 
-    // - Standard: standard mode. For more information about instance performance, see [Performance modes](~~59977#section-svb-w9d-dju~~). 
-    // - Unlimited: unlimited mode. For more information about instance performance, see [Performance modes](~~59977#section-svb-w9d-dju~~).
+    // - Standard: Standard pattern. For more information about instance performance, see [performance schema](~~59977#section-svb-w9d-dju~~). 
+    // - Unlimited: Unlimited pattern. For more information about instance performance, see [performance schema](~~59977#section-svb-w9d-dju~~).
     shared_ptr<string> creditSpecification_ {};
     // The dedicated host attributes, which include the dedicated host cluster ID (DedicatedHostClusterId), dedicated host ID (DedicatedHostId), and dedicated host name (DedicatedHostName).
     shared_ptr<DescribeInstanceAttributeResponseBody::DedicatedHostAttribute> dedicatedHostAttribute_ {};
     // The description of the instance.
     shared_ptr<string> description_ {};
-    // The Elastic IP Address (EIP) information.
+    // The Elastic IP Address (EIP) binding information.
     shared_ptr<DescribeInstanceAttributeResponseBody::EipAddress> eipAddress_ {};
-    // Indicates whether the jumbo frame feature is enabled for the ECS instance. Valid values:
+    // Specifies whether the jumbo frame feature is enabled for the ECS instance. Valid values:
     // 
-    // - true: The feature is enabled.
+    // - true: Enabled.
     // 
-    // - false: The feature is disabled.
+    // - false: Disabled.
     // 
     // For more information, see [ECS instance MTU](https://help.aliyun.com/document_detail/200512.html).
     shared_ptr<bool> enableJumboFrame_ {};
-    // Indicates whether VPC network traffic encryption is enabled for the instance. Valid values:
+    // Specifies whether VPC network traffic encryption is enabled for the instance. Valid values:
     // 
-    // - true: The feature is enabled.
-    // - false: The feature is disabled.
+    // - true: Enabled.
+    // - false: Disabled.
     // > This parameter is in invitational preview and is not available for public use.
     shared_ptr<bool> enableNetworkEncryption_ {};
     // The expiration time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. For more information, see [ISO 8601](https://help.aliyun.com/document_detail/25696.html).
@@ -895,8 +895,8 @@ namespace Models
     shared_ptr<string> imageId_ {};
     shared_ptr<DescribeInstanceAttributeResponseBody::InnerIpAddress> innerIpAddress_ {};
     // The billing method of the instance. Valid values:
-    // - PrePaid: subscription.
-    // - PostPaid: pay-as-you-go.
+    // - PrePaid: Subscription.
+    // - PostPaid: Pay-as-you-go.
     shared_ptr<string> instanceChargeType_ {};
     // The instance ID.
     shared_ptr<string> instanceId_ {};
@@ -905,22 +905,22 @@ namespace Models
     // The network type of the instance. Valid values: 
     //          
     // - vpc: Virtual Private Cloud (VPC).
-    // - classic: classic network. The classic network is retired. For more information, see [Retirement notice](https://help.aliyun.com/document_detail/2833134.html).
+    // - classic: Classic network. The classic network feature is retired. For more information, see [Retirement notice](https://help.aliyun.com/document_detail/2833134.html).
     shared_ptr<string> instanceNetworkType_ {};
     // The instance type.
     shared_ptr<string> instanceType_ {};
     // The billing method for public bandwidth. Valid values:
     // 
-    // - PayByBandwidth: pay-by-bandwidth.
-    // - PayByTraffic: pay-by-traffic.
+    // - PayByBandwidth: Pay-by-bandwidth.
+    // - PayByTraffic: Pay-by-traffic.
     // 
-    // > In the **pay-by-traffic** mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** mode.
+    // > In the **pay-by-traffic** pattern, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** pattern.
     shared_ptr<string> internetChargeType_ {};
     // The maximum inbound public bandwidth. Unit: Mbit/s.
     shared_ptr<int32_t> internetMaxBandwidthIn_ {};
     // The maximum outbound public bandwidth. Unit: Mbit/s.
     shared_ptr<int32_t> internetMaxBandwidthOut_ {};
-    // Indicates whether the instance is I/O optimized. Valid values:
+    // Specifies whether the instance is I/O optimized. Valid values:
     // 
     // - optimized: The instance is I/O optimized.
     // 
@@ -937,6 +937,7 @@ namespace Models
     // The request ID.
     shared_ptr<string> requestId_ {};
     shared_ptr<DescribeInstanceAttributeResponseBody::SecurityGroupIds> securityGroupIds_ {};
+    // The security configuration options of the instance.
     shared_ptr<DescribeInstanceAttributeResponseBody::SecurityOptions> securityOptions_ {};
     // The serial number of the instance.
     shared_ptr<string> serialNumber_ {};
@@ -945,21 +946,21 @@ namespace Models
     // - Pending: The instance is being created.
     // - Running: The instance is running.
     // - Starting: The instance is starting.
-    // - Stopping: The instance is being stopped.
+    // - Stopping: The instance is stopping.
     // - Stopped: The instance is stopped.
     shared_ptr<string> status_ {};
-    // Indicates whether the instance continues to be billed after it is stopped. Valid values:
+    // Specifies whether the instance continues to be billed after it is stopped. Valid values:
     // 
-    // - KeepCharging: The instance continues to be billed after it is stopped, and inventory resources are reserved.
-    // - StopCharging: The instance is not billed after it is stopped. After the instance is stopped, resources such as vCPUs, memory, and public IP addresses are released. Whether the instance can be restarted depends on the availability of resources in the current region.
+    // - KeepCharging: The instance continues to be billed after it is stopped, and inventory resources are reserved for you.
+    // - StopCharging: The instance is not billed after it is stopped. After the instance is stopped, resources such as vCPUs, memory, and public IP addresses are released. Whether the instance can be successfully restarted depends on the availability of resources in the current region.
     // - Not-applicable: The instance does not support the economical mode.
     shared_ptr<string> stoppedMode_ {};
     // The VLAN ID of the instance.
-    // > This parameter will be deprecated. To improve compatibility, use other parameters.
+    // > This parameter will be deprecated. To improve compatibility, use other parameters instead.
     shared_ptr<string> vlanId_ {};
     // The VPC attributes.
     shared_ptr<DescribeInstanceAttributeResponseBody::VpcAttributes> vpcAttributes_ {};
-    // The zone of the instance.
+    // The zone to which the instance belongs.
     shared_ptr<string> zoneId_ {};
   };
 

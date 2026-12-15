@@ -215,7 +215,7 @@ namespace Models
     shared_ptr<vector<string>> additionalAttributes_ {};
     // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // The number of entries to return per page in a paging query.
+    // The number of entries to return per page for paging in a paged query.
     // 
     // Maximum value: 100.
     // 
@@ -223,7 +223,7 @@ namespace Models
     shared_ptr<int32_t> maxResults_ {};
     // The name of the snapshot-consistent group.
     shared_ptr<string> name_ {};
-    // The query token. The value is the NextToken value returned from the previous API call.
+    // The query token. Set the value to the NextToken value returned in the last API call.
     shared_ptr<string> nextToken_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
@@ -243,7 +243,7 @@ namespace Models
     // 
     // - accomplished: The snapshot-consistent group is created.
     // 
-    // - failed: The snapshot-consistent group fails to be created.
+    // - failed: The snapshot-consistent group failed to be created.
     shared_ptr<vector<string>> status_ {};
     // The tags of the snapshot-consistent group.
     shared_ptr<vector<DescribeSnapshotGroupsRequest::Tag>> tag_ {};

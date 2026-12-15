@@ -117,9 +117,10 @@ namespace Models
 
 
   protected:
-    // Specifies whether to remove all tags from the resources. This parameter takes effect only when TagKey.N is not specified in the request. Valid values:
-    // - true
-    // - false
+    // Specifies whether to remove all tags from the resource. This parameter is valid only when TagKey.N is not specified in the request. Valid values:
+    // 
+    // - true: Removes all tags.
+    // - false: Does not remove all tags.
     // 
     // Default value: false.
     shared_ptr<bool> all_ {};
@@ -157,7 +158,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};
-    // The list of tag keys of the resources. You can specify up to 20 tag keys.
+    // The list of tag keys of the resource. You can specify up to 20 tag keys.
     shared_ptr<vector<string>> tagKey_ {};
   };
 

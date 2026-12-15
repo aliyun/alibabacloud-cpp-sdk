@@ -75,12 +75,15 @@ namespace Models
           DARABONBA_PTR_TO_JSON(ImageSecurityOptions, imageSecurityOptions_);
           DARABONBA_PTR_TO_JSON(ImportImageOptions, importImageOptions_);
           DARABONBA_PTR_TO_JSON(InstanceType, instanceType_);
+          DARABONBA_PTR_TO_JSON(InstanceTypeFamilyOptions, instanceTypeFamilyOptions_);
           DARABONBA_PTR_TO_JSON(InternetMaxBandwidthOut, internetMaxBandwidthOut_);
           DARABONBA_PTR_TO_JSON(Name, name_);
           DARABONBA_PTR_TO_JSON(NvmeSupport, nvmeSupport_);
           DARABONBA_PTR_TO_JSON(RepairItems, repairItems_);
           DARABONBA_PTR_TO_JSON(RepairMode, repairMode_);
           DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
+          DARABONBA_PTR_TO_JSON(ResourceRetentionOptions, resourceRetentionOptions_);
+          DARABONBA_PTR_TO_JSON(SecurityGroupId, securityGroupId_);
           DARABONBA_PTR_TO_JSON(SystemDiskSize, systemDiskSize_);
           DARABONBA_PTR_TO_JSON(Tags, tags_);
           DARABONBA_PTR_TO_JSON(TestContent, testContent_);
@@ -103,12 +106,15 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(ImageSecurityOptions, imageSecurityOptions_);
           DARABONBA_PTR_FROM_JSON(ImportImageOptions, importImageOptions_);
           DARABONBA_PTR_FROM_JSON(InstanceType, instanceType_);
+          DARABONBA_PTR_FROM_JSON(InstanceTypeFamilyOptions, instanceTypeFamilyOptions_);
           DARABONBA_PTR_FROM_JSON(InternetMaxBandwidthOut, internetMaxBandwidthOut_);
           DARABONBA_PTR_FROM_JSON(Name, name_);
           DARABONBA_PTR_FROM_JSON(NvmeSupport, nvmeSupport_);
           DARABONBA_PTR_FROM_JSON(RepairItems, repairItems_);
           DARABONBA_PTR_FROM_JSON(RepairMode, repairMode_);
           DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
+          DARABONBA_PTR_FROM_JSON(ResourceRetentionOptions, resourceRetentionOptions_);
+          DARABONBA_PTR_FROM_JSON(SecurityGroupId, securityGroupId_);
           DARABONBA_PTR_FROM_JSON(SystemDiskSize, systemDiskSize_);
           DARABONBA_PTR_FROM_JSON(Tags, tags_);
           DARABONBA_PTR_FROM_JSON(TestContent, testContent_);
@@ -234,6 +240,37 @@ namespace Models
           shared_ptr<vector<Tags::Tag>> tag_ {};
         };
 
+        class ResourceRetentionOptions : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const ResourceRetentionOptions& obj) { 
+            DARABONBA_PTR_TO_JSON(ImportImageRetentionStrategy, importImageRetentionStrategy_);
+          };
+          friend void from_json(const Darabonba::Json& j, ResourceRetentionOptions& obj) { 
+            DARABONBA_PTR_FROM_JSON(ImportImageRetentionStrategy, importImageRetentionStrategy_);
+          };
+          ResourceRetentionOptions() = default ;
+          ResourceRetentionOptions(const ResourceRetentionOptions &) = default ;
+          ResourceRetentionOptions(ResourceRetentionOptions &&) = default ;
+          ResourceRetentionOptions(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~ResourceRetentionOptions() = default ;
+          ResourceRetentionOptions& operator=(const ResourceRetentionOptions &) = default ;
+          ResourceRetentionOptions& operator=(ResourceRetentionOptions &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->importImageRetentionStrategy_ == nullptr; };
+          // importImageRetentionStrategy Field Functions 
+          bool hasImportImageRetentionStrategy() const { return this->importImageRetentionStrategy_ != nullptr;};
+          void deleteImportImageRetentionStrategy() { this->importImageRetentionStrategy_ = nullptr;};
+          inline string getImportImageRetentionStrategy() const { DARABONBA_PTR_GET_DEFAULT(importImageRetentionStrategy_, "") };
+          inline ResourceRetentionOptions& setImportImageRetentionStrategy(string importImageRetentionStrategy) { DARABONBA_PTR_SET_VALUE(importImageRetentionStrategy_, importImageRetentionStrategy) };
+
+
+        protected:
+          shared_ptr<string> importImageRetentionStrategy_ {};
+        };
+
         class RepairItems : public Darabonba::Model {
         public:
           friend void to_json(Darabonba::Json& j, const RepairItems& obj) { 
@@ -265,6 +302,163 @@ namespace Models
 
         protected:
           shared_ptr<vector<string>> repairItem_ {};
+        };
+
+        class InstanceTypeFamilyOptions : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const InstanceTypeFamilyOptions& obj) { 
+            DARABONBA_PTR_TO_JSON(CpuCores, cpuCores_);
+            DARABONBA_PTR_TO_JSON(InstanceTypeFamilies, instanceTypeFamilies_);
+            DARABONBA_PTR_TO_JSON(MemorySizes, memorySizes_);
+          };
+          friend void from_json(const Darabonba::Json& j, InstanceTypeFamilyOptions& obj) { 
+            DARABONBA_PTR_FROM_JSON(CpuCores, cpuCores_);
+            DARABONBA_PTR_FROM_JSON(InstanceTypeFamilies, instanceTypeFamilies_);
+            DARABONBA_PTR_FROM_JSON(MemorySizes, memorySizes_);
+          };
+          InstanceTypeFamilyOptions() = default ;
+          InstanceTypeFamilyOptions(const InstanceTypeFamilyOptions &) = default ;
+          InstanceTypeFamilyOptions(InstanceTypeFamilyOptions &&) = default ;
+          InstanceTypeFamilyOptions(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~InstanceTypeFamilyOptions() = default ;
+          InstanceTypeFamilyOptions& operator=(const InstanceTypeFamilyOptions &) = default ;
+          InstanceTypeFamilyOptions& operator=(InstanceTypeFamilyOptions &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          class MemorySizes : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const MemorySizes& obj) { 
+              DARABONBA_PTR_TO_JSON(MemorySize, memorySize_);
+            };
+            friend void from_json(const Darabonba::Json& j, MemorySizes& obj) { 
+              DARABONBA_PTR_FROM_JSON(MemorySize, memorySize_);
+            };
+            MemorySizes() = default ;
+            MemorySizes(const MemorySizes &) = default ;
+            MemorySizes(MemorySizes &&) = default ;
+            MemorySizes(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~MemorySizes() = default ;
+            MemorySizes& operator=(const MemorySizes &) = default ;
+            MemorySizes& operator=(MemorySizes &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            virtual bool empty() const override { return this->memorySize_ == nullptr; };
+            // memorySize Field Functions 
+            bool hasMemorySize() const { return this->memorySize_ != nullptr;};
+            void deleteMemorySize() { this->memorySize_ = nullptr;};
+            inline const vector<float> & getMemorySize() const { DARABONBA_PTR_GET_CONST(memorySize_, vector<float>) };
+            inline vector<float> getMemorySize() { DARABONBA_PTR_GET(memorySize_, vector<float>) };
+            inline MemorySizes& setMemorySize(const vector<float> & memorySize) { DARABONBA_PTR_SET_VALUE(memorySize_, memorySize) };
+            inline MemorySizes& setMemorySize(vector<float> && memorySize) { DARABONBA_PTR_SET_RVALUE(memorySize_, memorySize) };
+
+
+          protected:
+            shared_ptr<vector<float>> memorySize_ {};
+          };
+
+          class InstanceTypeFamilies : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const InstanceTypeFamilies& obj) { 
+              DARABONBA_PTR_TO_JSON(InstanceTypeFamily, instanceTypeFamily_);
+            };
+            friend void from_json(const Darabonba::Json& j, InstanceTypeFamilies& obj) { 
+              DARABONBA_PTR_FROM_JSON(InstanceTypeFamily, instanceTypeFamily_);
+            };
+            InstanceTypeFamilies() = default ;
+            InstanceTypeFamilies(const InstanceTypeFamilies &) = default ;
+            InstanceTypeFamilies(InstanceTypeFamilies &&) = default ;
+            InstanceTypeFamilies(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~InstanceTypeFamilies() = default ;
+            InstanceTypeFamilies& operator=(const InstanceTypeFamilies &) = default ;
+            InstanceTypeFamilies& operator=(InstanceTypeFamilies &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            virtual bool empty() const override { return this->instanceTypeFamily_ == nullptr; };
+            // instanceTypeFamily Field Functions 
+            bool hasInstanceTypeFamily() const { return this->instanceTypeFamily_ != nullptr;};
+            void deleteInstanceTypeFamily() { this->instanceTypeFamily_ = nullptr;};
+            inline const vector<string> & getInstanceTypeFamily() const { DARABONBA_PTR_GET_CONST(instanceTypeFamily_, vector<string>) };
+            inline vector<string> getInstanceTypeFamily() { DARABONBA_PTR_GET(instanceTypeFamily_, vector<string>) };
+            inline InstanceTypeFamilies& setInstanceTypeFamily(const vector<string> & instanceTypeFamily) { DARABONBA_PTR_SET_VALUE(instanceTypeFamily_, instanceTypeFamily) };
+            inline InstanceTypeFamilies& setInstanceTypeFamily(vector<string> && instanceTypeFamily) { DARABONBA_PTR_SET_RVALUE(instanceTypeFamily_, instanceTypeFamily) };
+
+
+          protected:
+            shared_ptr<vector<string>> instanceTypeFamily_ {};
+          };
+
+          class CpuCores : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const CpuCores& obj) { 
+              DARABONBA_PTR_TO_JSON(CpuCore, cpuCore_);
+            };
+            friend void from_json(const Darabonba::Json& j, CpuCores& obj) { 
+              DARABONBA_PTR_FROM_JSON(CpuCore, cpuCore_);
+            };
+            CpuCores() = default ;
+            CpuCores(const CpuCores &) = default ;
+            CpuCores(CpuCores &&) = default ;
+            CpuCores(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~CpuCores() = default ;
+            CpuCores& operator=(const CpuCores &) = default ;
+            CpuCores& operator=(CpuCores &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            virtual bool empty() const override { return this->cpuCore_ == nullptr; };
+            // cpuCore Field Functions 
+            bool hasCpuCore() const { return this->cpuCore_ != nullptr;};
+            void deleteCpuCore() { this->cpuCore_ = nullptr;};
+            inline const vector<int32_t> & getCpuCore() const { DARABONBA_PTR_GET_CONST(cpuCore_, vector<int32_t>) };
+            inline vector<int32_t> getCpuCore() { DARABONBA_PTR_GET(cpuCore_, vector<int32_t>) };
+            inline CpuCores& setCpuCore(const vector<int32_t> & cpuCore) { DARABONBA_PTR_SET_VALUE(cpuCore_, cpuCore) };
+            inline CpuCores& setCpuCore(vector<int32_t> && cpuCore) { DARABONBA_PTR_SET_RVALUE(cpuCore_, cpuCore) };
+
+
+          protected:
+            shared_ptr<vector<int32_t>> cpuCore_ {};
+          };
+
+          virtual bool empty() const override { return this->cpuCores_ == nullptr
+        && this->instanceTypeFamilies_ == nullptr && this->memorySizes_ == nullptr; };
+          // cpuCores Field Functions 
+          bool hasCpuCores() const { return this->cpuCores_ != nullptr;};
+          void deleteCpuCores() { this->cpuCores_ = nullptr;};
+          inline const InstanceTypeFamilyOptions::CpuCores & getCpuCores() const { DARABONBA_PTR_GET_CONST(cpuCores_, InstanceTypeFamilyOptions::CpuCores) };
+          inline InstanceTypeFamilyOptions::CpuCores getCpuCores() { DARABONBA_PTR_GET(cpuCores_, InstanceTypeFamilyOptions::CpuCores) };
+          inline InstanceTypeFamilyOptions& setCpuCores(const InstanceTypeFamilyOptions::CpuCores & cpuCores) { DARABONBA_PTR_SET_VALUE(cpuCores_, cpuCores) };
+          inline InstanceTypeFamilyOptions& setCpuCores(InstanceTypeFamilyOptions::CpuCores && cpuCores) { DARABONBA_PTR_SET_RVALUE(cpuCores_, cpuCores) };
+
+
+          // instanceTypeFamilies Field Functions 
+          bool hasInstanceTypeFamilies() const { return this->instanceTypeFamilies_ != nullptr;};
+          void deleteInstanceTypeFamilies() { this->instanceTypeFamilies_ = nullptr;};
+          inline const InstanceTypeFamilyOptions::InstanceTypeFamilies & getInstanceTypeFamilies() const { DARABONBA_PTR_GET_CONST(instanceTypeFamilies_, InstanceTypeFamilyOptions::InstanceTypeFamilies) };
+          inline InstanceTypeFamilyOptions::InstanceTypeFamilies getInstanceTypeFamilies() { DARABONBA_PTR_GET(instanceTypeFamilies_, InstanceTypeFamilyOptions::InstanceTypeFamilies) };
+          inline InstanceTypeFamilyOptions& setInstanceTypeFamilies(const InstanceTypeFamilyOptions::InstanceTypeFamilies & instanceTypeFamilies) { DARABONBA_PTR_SET_VALUE(instanceTypeFamilies_, instanceTypeFamilies) };
+          inline InstanceTypeFamilyOptions& setInstanceTypeFamilies(InstanceTypeFamilyOptions::InstanceTypeFamilies && instanceTypeFamilies) { DARABONBA_PTR_SET_RVALUE(instanceTypeFamilies_, instanceTypeFamilies) };
+
+
+          // memorySizes Field Functions 
+          bool hasMemorySizes() const { return this->memorySizes_ != nullptr;};
+          void deleteMemorySizes() { this->memorySizes_ = nullptr;};
+          inline const InstanceTypeFamilyOptions::MemorySizes & getMemorySizes() const { DARABONBA_PTR_GET_CONST(memorySizes_, InstanceTypeFamilyOptions::MemorySizes) };
+          inline InstanceTypeFamilyOptions::MemorySizes getMemorySizes() { DARABONBA_PTR_GET(memorySizes_, InstanceTypeFamilyOptions::MemorySizes) };
+          inline InstanceTypeFamilyOptions& setMemorySizes(const InstanceTypeFamilyOptions::MemorySizes & memorySizes) { DARABONBA_PTR_SET_VALUE(memorySizes_, memorySizes) };
+          inline InstanceTypeFamilyOptions& setMemorySizes(InstanceTypeFamilyOptions::MemorySizes && memorySizes) { DARABONBA_PTR_SET_RVALUE(memorySizes_, memorySizes) };
+
+
+        protected:
+          shared_ptr<InstanceTypeFamilyOptions::CpuCores> cpuCores_ {};
+          shared_ptr<InstanceTypeFamilyOptions::InstanceTypeFamilies> instanceTypeFamilies_ {};
+          shared_ptr<InstanceTypeFamilyOptions::MemorySizes> memorySizes_ {};
         };
 
         class ImportImageOptions : public Darabonba::Model {
@@ -855,10 +1049,12 @@ namespace Models
         class AdvancedOptions : public Darabonba::Model {
         public:
           friend void to_json(Darabonba::Json& j, const AdvancedOptions& obj) { 
+            DARABONBA_PTR_TO_JSON(CompleteOnImageInstantAccess, completeOnImageInstantAccess_);
             DARABONBA_PTR_TO_JSON(ImageNameSuffix, imageNameSuffix_);
             DARABONBA_PTR_TO_JSON(RetainCloudAssistant, retainCloudAssistant_);
           };
           friend void from_json(const Darabonba::Json& j, AdvancedOptions& obj) { 
+            DARABONBA_PTR_FROM_JSON(CompleteOnImageInstantAccess, completeOnImageInstantAccess_);
             DARABONBA_PTR_FROM_JSON(ImageNameSuffix, imageNameSuffix_);
             DARABONBA_PTR_FROM_JSON(RetainCloudAssistant, retainCloudAssistant_);
           };
@@ -873,8 +1069,15 @@ namespace Models
           };
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-          virtual bool empty() const override { return this->imageNameSuffix_ == nullptr
-        && this->retainCloudAssistant_ == nullptr; };
+          virtual bool empty() const override { return this->completeOnImageInstantAccess_ == nullptr
+        && this->imageNameSuffix_ == nullptr && this->retainCloudAssistant_ == nullptr; };
+          // completeOnImageInstantAccess Field Functions 
+          bool hasCompleteOnImageInstantAccess() const { return this->completeOnImageInstantAccess_ != nullptr;};
+          void deleteCompleteOnImageInstantAccess() { this->completeOnImageInstantAccess_ = nullptr;};
+          inline bool getCompleteOnImageInstantAccess() const { DARABONBA_PTR_GET_DEFAULT(completeOnImageInstantAccess_, false) };
+          inline AdvancedOptions& setCompleteOnImageInstantAccess(bool completeOnImageInstantAccess) { DARABONBA_PTR_SET_VALUE(completeOnImageInstantAccess_, completeOnImageInstantAccess) };
+
+
           // imageNameSuffix Field Functions 
           bool hasImageNameSuffix() const { return this->imageNameSuffix_ != nullptr;};
           void deleteImageNameSuffix() { this->imageNameSuffix_ = nullptr;};
@@ -890,6 +1093,7 @@ namespace Models
 
 
         protected:
+          shared_ptr<bool> completeOnImageInstantAccess_ {};
           shared_ptr<string> imageNameSuffix_ {};
           shared_ptr<bool> retainCloudAssistant_ {};
         };
@@ -930,9 +1134,10 @@ namespace Models
         virtual bool empty() const override { return this->addAccounts_ == nullptr
         && this->advancedOptions_ == nullptr && this->baseImage_ == nullptr && this->baseImageType_ == nullptr && this->buildContent_ == nullptr && this->creationTime_ == nullptr
         && this->deleteInstanceOnFailure_ == nullptr && this->description_ == nullptr && this->imageFamily_ == nullptr && this->imageName_ == nullptr && this->imageOptions_ == nullptr
-        && this->imagePipelineId_ == nullptr && this->imageSecurityOptions_ == nullptr && this->importImageOptions_ == nullptr && this->instanceType_ == nullptr && this->internetMaxBandwidthOut_ == nullptr
-        && this->name_ == nullptr && this->nvmeSupport_ == nullptr && this->repairItems_ == nullptr && this->repairMode_ == nullptr && this->resourceGroupId_ == nullptr
-        && this->systemDiskSize_ == nullptr && this->tags_ == nullptr && this->testContent_ == nullptr && this->toRegionIds_ == nullptr && this->vSwitchId_ == nullptr; };
+        && this->imagePipelineId_ == nullptr && this->imageSecurityOptions_ == nullptr && this->importImageOptions_ == nullptr && this->instanceType_ == nullptr && this->instanceTypeFamilyOptions_ == nullptr
+        && this->internetMaxBandwidthOut_ == nullptr && this->name_ == nullptr && this->nvmeSupport_ == nullptr && this->repairItems_ == nullptr && this->repairMode_ == nullptr
+        && this->resourceGroupId_ == nullptr && this->resourceRetentionOptions_ == nullptr && this->securityGroupId_ == nullptr && this->systemDiskSize_ == nullptr && this->tags_ == nullptr
+        && this->testContent_ == nullptr && this->toRegionIds_ == nullptr && this->vSwitchId_ == nullptr; };
         // addAccounts Field Functions 
         bool hasAddAccounts() const { return this->addAccounts_ != nullptr;};
         void deleteAddAccounts() { this->addAccounts_ = nullptr;};
@@ -1048,6 +1253,15 @@ namespace Models
         inline ImagePipelineSet& setInstanceType(string instanceType) { DARABONBA_PTR_SET_VALUE(instanceType_, instanceType) };
 
 
+        // instanceTypeFamilyOptions Field Functions 
+        bool hasInstanceTypeFamilyOptions() const { return this->instanceTypeFamilyOptions_ != nullptr;};
+        void deleteInstanceTypeFamilyOptions() { this->instanceTypeFamilyOptions_ = nullptr;};
+        inline const ImagePipelineSet::InstanceTypeFamilyOptions & getInstanceTypeFamilyOptions() const { DARABONBA_PTR_GET_CONST(instanceTypeFamilyOptions_, ImagePipelineSet::InstanceTypeFamilyOptions) };
+        inline ImagePipelineSet::InstanceTypeFamilyOptions getInstanceTypeFamilyOptions() { DARABONBA_PTR_GET(instanceTypeFamilyOptions_, ImagePipelineSet::InstanceTypeFamilyOptions) };
+        inline ImagePipelineSet& setInstanceTypeFamilyOptions(const ImagePipelineSet::InstanceTypeFamilyOptions & instanceTypeFamilyOptions) { DARABONBA_PTR_SET_VALUE(instanceTypeFamilyOptions_, instanceTypeFamilyOptions) };
+        inline ImagePipelineSet& setInstanceTypeFamilyOptions(ImagePipelineSet::InstanceTypeFamilyOptions && instanceTypeFamilyOptions) { DARABONBA_PTR_SET_RVALUE(instanceTypeFamilyOptions_, instanceTypeFamilyOptions) };
+
+
         // internetMaxBandwidthOut Field Functions 
         bool hasInternetMaxBandwidthOut() const { return this->internetMaxBandwidthOut_ != nullptr;};
         void deleteInternetMaxBandwidthOut() { this->internetMaxBandwidthOut_ = nullptr;};
@@ -1090,6 +1304,22 @@ namespace Models
         void deleteResourceGroupId() { this->resourceGroupId_ = nullptr;};
         inline string getResourceGroupId() const { DARABONBA_PTR_GET_DEFAULT(resourceGroupId_, "") };
         inline ImagePipelineSet& setResourceGroupId(string resourceGroupId) { DARABONBA_PTR_SET_VALUE(resourceGroupId_, resourceGroupId) };
+
+
+        // resourceRetentionOptions Field Functions 
+        bool hasResourceRetentionOptions() const { return this->resourceRetentionOptions_ != nullptr;};
+        void deleteResourceRetentionOptions() { this->resourceRetentionOptions_ = nullptr;};
+        inline const ImagePipelineSet::ResourceRetentionOptions & getResourceRetentionOptions() const { DARABONBA_PTR_GET_CONST(resourceRetentionOptions_, ImagePipelineSet::ResourceRetentionOptions) };
+        inline ImagePipelineSet::ResourceRetentionOptions getResourceRetentionOptions() { DARABONBA_PTR_GET(resourceRetentionOptions_, ImagePipelineSet::ResourceRetentionOptions) };
+        inline ImagePipelineSet& setResourceRetentionOptions(const ImagePipelineSet::ResourceRetentionOptions & resourceRetentionOptions) { DARABONBA_PTR_SET_VALUE(resourceRetentionOptions_, resourceRetentionOptions) };
+        inline ImagePipelineSet& setResourceRetentionOptions(ImagePipelineSet::ResourceRetentionOptions && resourceRetentionOptions) { DARABONBA_PTR_SET_RVALUE(resourceRetentionOptions_, resourceRetentionOptions) };
+
+
+        // securityGroupId Field Functions 
+        bool hasSecurityGroupId() const { return this->securityGroupId_ != nullptr;};
+        void deleteSecurityGroupId() { this->securityGroupId_ = nullptr;};
+        inline string getSecurityGroupId() const { DARABONBA_PTR_GET_DEFAULT(securityGroupId_, "") };
+        inline ImagePipelineSet& setSecurityGroupId(string securityGroupId) { DARABONBA_PTR_SET_VALUE(securityGroupId_, securityGroupId) };
 
 
         // systemDiskSize Field Functions 
@@ -1147,12 +1377,15 @@ namespace Models
         shared_ptr<ImagePipelineSet::ImageSecurityOptions> imageSecurityOptions_ {};
         shared_ptr<ImagePipelineSet::ImportImageOptions> importImageOptions_ {};
         shared_ptr<string> instanceType_ {};
+        shared_ptr<ImagePipelineSet::InstanceTypeFamilyOptions> instanceTypeFamilyOptions_ {};
         shared_ptr<int32_t> internetMaxBandwidthOut_ {};
         shared_ptr<string> name_ {};
         shared_ptr<string> nvmeSupport_ {};
         shared_ptr<ImagePipelineSet::RepairItems> repairItems_ {};
         shared_ptr<string> repairMode_ {};
         shared_ptr<string> resourceGroupId_ {};
+        shared_ptr<ImagePipelineSet::ResourceRetentionOptions> resourceRetentionOptions_ {};
+        shared_ptr<string> securityGroupId_ {};
         shared_ptr<int32_t> systemDiskSize_ {};
         shared_ptr<ImagePipelineSet::Tags> tags_ {};
         shared_ptr<string> testContent_ {};
@@ -1215,9 +1448,9 @@ namespace Models
 
   protected:
     shared_ptr<DescribeImagePipelinesResponseBody::ImagePipeline> imagePipeline_ {};
-    // The number of rows returned per page during paging in a paged query.
+    // The number of entries returned per page in a paging query.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token returned by the current request. For more information, see the operation description.
+    // The query token returned by this call. For more information, see the operation description.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

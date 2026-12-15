@@ -651,7 +651,7 @@ namespace Models
     shared_ptr<DescribeCapacityReservationsResponseBody::CapacityReservationSet> capacityReservationSet_ {};
     // The number of entries returned per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next capacity reservation query.
+    // The pagination token for the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

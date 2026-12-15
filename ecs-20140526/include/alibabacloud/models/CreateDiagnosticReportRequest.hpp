@@ -87,13 +87,13 @@ namespace Models
 
 
   protected:
-    // The extended parameters in JSON format.
+    // The additional options in JSON format.
     shared_ptr<map<string, string>> additionalOptions_ {};
-    // The end time. The time follows the ISO 8601 standard and is displayed in UTC. This parameter takes effect only for diagnostic metrics that do not require Cloud Assistant commands to be executed in the guest OS.
+    // The end time in ISO 8601 format. The time zone is UTC. This parameter takes effect only for diagnostic metrics that do not require Cloud Assistant commands to be executed in the guest OS.
     shared_ptr<string> endTime_ {};
     // The metric set ID. If this parameter is left empty, the default metric set dms-instancedefault for ECS instances is used.
     shared_ptr<string> metricSetId_ {};
-    // The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to view the latest list of Alibaba Cloud regions.
+    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
@@ -101,7 +101,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> resourceId_ {};
-    // The start time. The time follows the ISO 8601 standard and is displayed in UTC. This parameter takes effect only for diagnostic metrics that do not require Cloud Assistant commands to be executed in the guest OS.
+    // The start time in ISO 8601 format. The time zone is UTC. This parameter takes effect only for diagnostic metrics that do not require Cloud Assistant commands to be executed in the guest OS.
     shared_ptr<string> startTime_ {};
   };
 

@@ -63,9 +63,9 @@ namespace Models
     shared_ptr<string> orderId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The ID of the disk specification change task.
+    // The task ID of the disk specification change.
     // 
-    // > This parameter is not returned if you only modify the performance level (PL) of an ESSD.
+    // > This parameter is not returned if you only modify the performance level (PL) of an enterprise SSD disk (not a standard SSD).
     shared_ptr<string> taskId_ {};
   };
 

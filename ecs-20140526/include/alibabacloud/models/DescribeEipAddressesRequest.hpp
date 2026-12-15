@@ -98,7 +98,7 @@ namespace Models
 
 
     protected:
-      // The first filter key. Valid value: CreationStartTime, which specifies the start time of resource creation.
+      // The first filter key. Set the value to CreationStartTime, which specifies the start time of resource creation.
       shared_ptr<string> key_ {};
       // The first filter value. Specify the time in UTC in the YYYY-MM-DDThh:mmZ format.
       shared_ptr<string> value_ {};
@@ -228,23 +228,23 @@ namespace Models
     shared_ptr<string> allocationId_ {};
     // The ID of the associated cloud service instance.
     shared_ptr<string> associatedInstanceId_ {};
-    // The type of the associated cloud service instance, such as EcsInstance, SlbInstance, Nat, HaVip, NetworkInterface, or IpAddress.
+    // The type of the associated cloud service instance. Valid values include EcsInstance, SlbInstance, Nat, HaVip, NetworkInterface, and IpAddress.
     shared_ptr<string> associatedInstanceType_ {};
-    // The billing method of the EIP. A value of PostPaid indicates pay-as-you-go, and a value of PrePaid indicates subscription.
+    // The billing method of the EIP. A value of PostPaid indicates pay-as-you-go. A value of PrePaid indicates subscription.
     shared_ptr<string> chargeType_ {};
     // The EIP address to query. You can enter up to 50 addresses. Separate multiple addresses with commas.
     shared_ptr<string> eipAddress_ {};
-    // The line type. Valid values include BGP and BGP_PRO.
+    // The line type. Common valid values include BGP and BGP_PRO.
     shared_ptr<string> ISP_ {};
-    // The lock type. A value of financial indicates a lock due to an overdue payment, and a value of security indicates a lock due to security reasons.
+    // The lock type. A value of financial indicates that the resource is locked due to an overdue payment. A value of security indicates that the resource is locked due to security reasons.
     shared_ptr<string> lockReason_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The page number for the paging query. Starting value: 1. Default value: 1.
+    // The page number. Starting value: 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page for the paging query. Valid values: 1 to 100. Default value: 10.
+    // The number of entries per page. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of the region where the elastic IP address (EIP) resides. You can call the DescribeRegions operation to query region IDs.
+    // The ID of the region where the EIP resides. You can call DescribeRegions to query the region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

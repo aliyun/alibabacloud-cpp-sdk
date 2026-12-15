@@ -138,9 +138,9 @@ namespace Models
 
 
     protected:
-      // The tag key of the Elastic Network Interface (ENI). Valid values of N: 1 to 20. The tag key cannot be an empty string. The tag key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. The tag key cannot contain `http://` or `https://`.
+      // The tag key of the Elastic Network Interface (ENI). Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
-      // The tag value of the Elastic Network Interface (ENI). Valid values of N: 1 to 20. The tag value can be an empty string. The tag value can be up to 128 characters in length, and cannot contain `http://` or `https://`.
+      // The tag value of the Elastic Network Interface (ENI). Valid values of N: 1 to 20. The tag value can be an empty string. It can be up to 128 characters in length and cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
     };
 
@@ -209,7 +209,7 @@ namespace Models
 
 
     protected:
-      // The communication mode of the Elastic Network Interface (ENI).
+      // The communication pattern of the Elastic Network Interface (ENI).
       shared_ptr<string> networkInterfaceTrafficMode_ {};
       // The number of queues for the Elastic Network Interface (ENI).
       shared_ptr<int32_t> queueNumber_ {};
@@ -220,7 +220,7 @@ namespace Models
       // 
       // <props="china">
       // 
-      // > This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex) to apply for whitelist access.
+      // > This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex) to apply for the whitelist.
       // 
       // 
       // 
@@ -229,13 +229,13 @@ namespace Models
       // 
       // <props="intl">
       // 
-      // > This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket-intl) to apply for whitelist access.
+      // > This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket-intl) to apply for the whitelist.
       // 
       // 
       // 
       // When you use this parameter, take note of the following items:
       // 
-      // - This parameter applies only to ECS instance families of Generation 7 and later.
+      // - This parameter applies only to seventh-generation and later ECS instance types.
       // 
       // - This parameter applies only to Linux images.
       // 
@@ -246,7 +246,7 @@ namespace Models
       // 
       // <props="china">
       // 
-      // > This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex) to apply for whitelist access.
+      // > This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex) to apply for the whitelist.
       // 
       // 
       // 
@@ -255,13 +255,13 @@ namespace Models
       // 
       // <props="intl">
       // 
-      // > This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket-intl) to apply for whitelist access.
+      // > This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket-intl) to apply for the whitelist.
       // 
       // 
       // 
       // When you use this parameter, take note of the following items:
       // 
-      // - This parameter applies only to ECS instance families of Generation 7 and later.
+      // - This parameter applies only to seventh-generation and later ECS instance types.
       // 
       // - This parameter applies only to Linux images.
       // 
@@ -399,7 +399,7 @@ namespace Models
       // 
       // > If your ECS instance is used together with an NLB or CLB instance, the default timeout period for connections in the TIME_WAIT state is 15 seconds.
       shared_ptr<int32_t> tcpClosedAndTimeWaitTimeout_ {};
-      // The timeout period for established TCP connections. Unit: seconds. Valid values: 30, 60, 80, 100, 200, 300, 500, 700, and 910.
+      // The timeout period for TCP connections in the ESTABLISHED state. Unit: seconds. Valid values: 30, 60, 80, 100, 200, 300, 500, 700, and 910.
       // 
       // Default value: 910.
       shared_ptr<int32_t> tcpEstablishedTimeout_ {};
@@ -692,7 +692,7 @@ namespace Models
   protected:
     // > **[Deprecated]**
     shared_ptr<string> businessType_ {};
-    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The **ClientToken** parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [Ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
     shared_ptr<string> clientToken_ {};
     // The network connectivity tracking configurations.
     // 
@@ -700,9 +700,9 @@ namespace Models
     shared_ptr<CreateNetworkInterfaceRequest::ConnectionTrackingConfiguration> connectionTrackingConfiguration_ {};
     // Specifies whether to retain the ENI when the instance is released. Valid values:
     // 
-    // - true: does not retain the ENI.
+    // - true: The ENI is not retained.
     // 
-    // - false: retains the ENI.
+    // - false: The ENI is retained.
     shared_ptr<bool> deleteOnRelease_ {};
     // The description of the Elastic Network Interface (ENI). The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
     // 
@@ -720,39 +720,39 @@ namespace Models
     // Default value: Secondary.
     shared_ptr<string> instanceType_ {};
     // One or more IPv4 prefixes that are allocated to the Elastic Network Interface (ENI). Valid values of N: 1 to 10.
-    // > If you want to configure IPv4 prefixes for the Elastic Network Interface (ENI), you must specify either the Ipv4Prefix.N parameter or the Ipv4PrefixCount parameter, but you cannot specify both parameters.
+    // > If you want to allocate IPv4 prefixes to the Elastic Network Interface (ENI), you must specify the Settings for the Ipv4Prefix.N parameter or the Ipv4PrefixCount parameter, but you cannot specify both parameters.
     shared_ptr<vector<string>> ipv4Prefix_ {};
     // The number of IPv4 prefixes that are allocated to the Elastic Network Interface (ENI). Valid values: 1 to 10.
-    // > If you want to configure IPv4 prefixes for the Elastic Network Interface (ENI), you must specify either the Ipv4Prefix.N parameter or the Ipv4PrefixCount parameter, but you cannot specify both parameters.
+    // > If you want to allocate IPv4 prefixes to the Elastic Network Interface (ENI), you must specify the Settings for the Ipv4Prefix.N parameter or the Ipv4PrefixCount parameter, but you cannot specify both parameters.
     shared_ptr<int32_t> ipv4PrefixCount_ {};
-    // One or more IPv6 addresses that are allocated to the Elastic Network Interface (ENI). You can specify up to 10 IPv6 addresses. Valid values of N: 1 to 10.
+    // One or more IPv6 addresses that are allocated to the Elastic Network Interface (ENI). You can specify the Settings for up to 10 IPv6 addresses. Valid values of N: 1 to 10.
     // 
-    // Example: Ipv6Address.1=2001:db8:1234:1a00::\\*\\*\\*\\*
+    // Example: Ipv6Address.1=2001:db8:1234:1a00::\*\*\*\*
     // 
-    // > If you want to configure IPv6 addresses for the Elastic Network Interface (ENI), you must specify either the Ipv6Addresses.N parameter or the Ipv6AddressCount parameter, but you cannot specify both parameters.
+    // > If you want to allocate IPv6 addresses to the Elastic Network Interface (ENI), you must specify the Settings for the `Ipv6Addresses.N` parameter or the `Ipv6AddressCount` parameter, but you cannot specify both parameters.
     shared_ptr<vector<string>> ipv6Address_ {};
     // The number of IPv6 addresses that are randomly generated for the Elastic Network Interface (ENI). Valid values: 1 to 10.
     // 
-    // > If you want to configure IPv6 addresses for the Elastic Network Interface (ENI), you must specify either the Ipv6Addresses.N parameter or the Ipv6AddressCount parameter, but you cannot specify both parameters.
+    // > If you want to allocate IPv6 addresses to the Elastic Network Interface (ENI), you must specify the Settings for the `Ipv6Addresses.N` parameter or the `Ipv6AddressCount` parameter, but you cannot specify both parameters.
     shared_ptr<int32_t> ipv6AddressCount_ {};
     // One or more IPv6 prefixes that are allocated to the Elastic Network Interface (ENI). Valid values of N: 1 to 10.
-    // > If you want to configure IPv6 prefixes for the Elastic Network Interface (ENI), you must specify either the Ipv6Prefix.N parameter or the Ipv6PrefixCount parameter, but you cannot specify both parameters.
+    // > If you want to allocate IPv6 prefixes to the Elastic Network Interface (ENI), you must specify the Settings for the Ipv6Prefix.N parameter or the Ipv6PrefixCount parameter, but you cannot specify both parameters.
     shared_ptr<vector<string>> ipv6Prefix_ {};
     // The number of IPv6 prefixes that are allocated to the Elastic Network Interface (ENI). Valid values: 1 to 10.
-    // > If you want to configure IPv6 prefixes for the Elastic Network Interface (ENI), you must specify either the Ipv6Prefix.N parameter or the Ipv6PrefixCount parameter, but you cannot specify both parameters.
+    // > If you want to allocate IPv6 prefixes to the Elastic Network Interface (ENI), you must specify the Settings for the Ipv6Prefix.N parameter or the Ipv6PrefixCount parameter, but you cannot specify both parameters.
     shared_ptr<int32_t> ipv6PrefixCount_ {};
-    // The name of the Elastic Network Interface (ENI). The name must be 2 to 128 characters in length and can contain Unicode letters (including English and Chinese characters), ASCII digits (0-9), colons (:), underscores (_), periods (.), and hyphens (-).
+    // The name of the Elastic Network Interface (ENI). The name must be 2 to 128 characters in length and can contain letters in the Unicode letter category, such as English and Chinese characters, and ASCII digits (0 to 9). It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
     // 
     // Default value: empty.
     shared_ptr<string> networkInterfaceName_ {};
     // The communication parameters of the Elastic Network Interface (ENI).
     shared_ptr<CreateNetworkInterfaceRequest::NetworkInterfaceTrafficConfig> networkInterfaceTrafficConfig_ {};
-    // The communication mode of the Elastic Network Interface (ENI). Valid values:
+    // The communication pattern of the Elastic Network Interface (ENI). Valid values:
     // 
-    // - Standard: uses the TCP communication mode.
-    // - HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication mode.
+    // - Standard: TCP communication pattern.
+    // - HighPerformance: Remote Direct Memory Access (RDMA) communication pattern with the Elastic RDMA Interface (ERI) enabled.
     // 
-    // > An Elastic Network Interface (ENI) that uses the RDMA communication mode can be attached only to an instance of an instance type that supports ERI. The number of Elastic Network Interfaces (ENIs) that use the RDMA mode cannot exceed the limit of the instance family. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html) and [Configure eRDMA on enterprise-level instances](https://help.aliyun.com/document_detail/336853.html)<props="china"> and [Configure eRDMA on GPU-accelerated instances](https://help.aliyun.com/document_detail/2248432.html).
+    // > An Elastic Network Interface (ENI) that uses the RDMA communication pattern can only be attached to an instance whose instance type supports ERI. The number of Elastic Network Interface (ENI)s that use the RDMA pattern cannot exceed the limit of the instance family. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html) and [Configure eRDMA on enterprise-level instances](https://help.aliyun.com/document_detail/336853.html)<props="china"> and [Configure eRDMA on GPU-accelerated instances](https://help.aliyun.com/document_detail/2248432.html).
     // 
     // Default value: Standard.
     shared_ptr<string> networkInterfaceTrafficMode_ {};
@@ -760,29 +760,29 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     // The primary private IP address of the Elastic Network Interface (ENI).
     // 
-    // The specified IP address must be an idle IP address in the CIDR block of the vSwitch. If you do not specify this parameter, by default, an idle IP address in the vSwitch is randomly allocated.
+    // The specified IP address must be an idle IP address in the CIDR block of the vSwitch. If you do not specify this parameter, an idle IP address in the vSwitch is randomly allocated by default.
     shared_ptr<string> primaryIpAddress_ {};
     // One or more secondary private IP addresses that are selected from the idle IP addresses in the CIDR block of the vSwitch to which the Elastic Network Interface (ENI) belongs. Valid values of N: 0 to 10.
     // 
-    // > When you allocate secondary private IP addresses, you cannot specify both the PrivateIpAddress.N parameter and the SecondaryPrivateIpAddressCount parameter.
+    // > When you allocate secondary private IP addresses, you cannot specify both the `PrivateIpAddress.N` parameter and the `SecondaryPrivateIpAddressCount` parameter.
     shared_ptr<vector<string>> privateIpAddress_ {};
     // The number of queues for the Elastic Network Interface (ENI). Valid values: 1 to 2048.
     // 
-    // When you attach the Elastic Network Interface (ENI), this value must be less than the maximum number of queues per network interface controller (NIC) supported by the instance type. You can invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the MaximumQueueNumberPerEni field for the maximum number of queues per network interface controller (NIC) supported by the instance type.
+    // When you attach the Elastic Network Interface (ENI), this value must be less than the maximum number of queues per network interface controller (NIC) supported by the instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the `MaximumQueueNumberPerEni` field for the maximum number of queues per network interface controller (NIC) supported by the instance type.
     // 
-    // Default value: empty. When you attach the Elastic Network Interface (ENI), the default number of queues for the Elastic Network Interface (ENI) supported by the instance type is used. You can invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the SecondaryEniQueueNumber field for the default number of queues for the Elastic Network Interface (ENI) supported by the instance type.
+    // Default value: empty. When you attach the Elastic Network Interface (ENI), the default number of queues for the Elastic Network Interface (ENI) of the instance type is used. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the `SecondaryEniQueueNumber` field for the default number of queues for the Elastic Network Interface (ENI) of the instance type.
     shared_ptr<int32_t> queueNumber_ {};
     // The number of queues for the RDMA ENI.
     // 
-    // If you want to attach multiple RDMA ENIs to an instance, we recommend that you manually specify the QueuePairNumber for each ENI based on the upper limit of QueuePairNumber for RDMA ENIs supported by the instance type and the number of ENIs that you plan to use. Make sure that the total number of QueuePairNumber for all ENIs does not exceed the maximum value allowed by the instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to view the upper limit of the instance type.
+    // If you want to attach multiple RDMA ENIs to an instance, we recommend that you manually specify the QueuePairNumber for each ENI based on the upper limit of QueuePairNumber for RDMA ENIs supported by the instance type and the number of ENIs you plan to use. Make sure that the total number of QueuePairNumber for all ENIs does not exceed the maximum value allowed by the instance type. Call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to view the upper limit for the instance type.
     // 
     // >Notice: If you do not specify QueuePairNumber for an RDMA ENI, the upper limit of QueuePairNumber for all RDMA ENIs supported by the instance type is used by default. Therefore, after you attach an RDMA ENI for which QueuePairNumber is not specified, you cannot attach more RDMA ENIs. This limit does not apply to standard ENIs.</notice>
     shared_ptr<int32_t> queuePairNumber_ {};
-    // The ID of the region where you want to create the Elastic Network Interface (ENI). You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+    // The ID of the region where you want to create the Elastic Network Interface (ENI). You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the resource group. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
+    // The resource group ID. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
@@ -798,19 +798,19 @@ namespace Models
     shared_ptr<int32_t> rxQueueSize_ {};
     // The number of private IP addresses for automatic creation by ECS. Valid values: 1 to 49.
     shared_ptr<int32_t> secondaryPrivateIpAddressCount_ {};
-    // The ID of the security group to which you want to add the Elastic Network Interface (ENI). The security group and the Elastic Network Interface (ENI) must belong to the same VPC.
+    // The ID of the security group to which you want to add the Elastic Network Interface (ENI). The security group and the Elastic Network Interface (ENI) must belong to the same virtual private cloud (VPC).
     // 
-    // > When you invoke this operation, you must specify either SecurityGroupId or SecurityGroupIds.N, but you cannot specify both.
+    // > When you call this operation, you must specify the Settings for `SecurityGroupId` or `SecurityGroupIds.N`, but you cannot specify both.
     shared_ptr<string> securityGroupId_ {};
-    // The IDs of one or more security groups to which you want to add the Elastic Network Interface (ENI). The security groups and the Elastic Network Interface (ENI) must belong to the same VPC. The valid values of N depend on the quota of security groups to which an Elastic Network Interface (ENI) can be added. For more information, see [Limits](https://help.aliyun.com/document_detail/25412.html).
+    // The IDs of one or more security groups to which you want to add the Elastic Network Interface (ENI). The security groups and the Elastic Network Interface (ENI) must belong to the same VPC. The valid values of N depend on the quota of security groups to which the Elastic Network Interface (ENI) can be added. For more information, see [Limits](https://help.aliyun.com/document_detail/25412.html).
     // 
-    // > When you invoke this operation, you must specify either SecurityGroupId or SecurityGroupIds.N, but you cannot specify both.
+    // > When you call this operation, you must specify the Settings for `SecurityGroupId` or `SecurityGroupIds.N`, but you cannot specify both.
     shared_ptr<vector<string>> securityGroupIds_ {};
     // Specifies whether to enable the source/destination checking feature. We recommend that you enable this feature to improve network security. Valid values:
     // 
-    // - true: enables the feature.
+    // - true: Enables the feature.
     // 
-    // - false: disables the feature.
+    // - false: Disables the feature.
     // 
     // Default value: false.
     // 
@@ -828,7 +828,7 @@ namespace Models
     // 
     // > This parameter is not available.
     shared_ptr<int32_t> txQueueSize_ {};
-    // The ID of the vSwitch to which the Elastic Network Interface (ENI) belongs. The private IP address of the Elastic Network Interface (ENI) is selected from the idle IP addresses in the CIDR block of the vSwitch.
+    // The vSwitch ID of the Elastic Network Interface (ENI). The private IP address of the Elastic Network Interface (ENI) is allocated from the idle IP addresses in the CIDR block of the vSwitch.
     // 
     // >Notice: The Elastic Network Interface (ENI) and the instance to which you want to attach the Elastic Network Interface (ENI) must belong to the same zone, but they can belong to different vSwitches.</notice>
     // 

@@ -90,7 +90,7 @@ namespace Models
     protected:
       // The tag key of the launch template. Valid values of N: 1 to 20.
       // 
-      // If you use a single tag to filter resources, the resource count with the specified tag cannot exceed 1000. If you use multiple tags to filter resources, the resource count of resources that have all specified tags attached cannot exceed 1000. If the resource count exceeds 1000, call the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query resources.
+      // If you use a single tag to filter resources, the resource count for that tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count for resources to which you attach multiple tags cannot exceed 1,000. If the resource count exceeds 1,000, call the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query the resources.
       shared_ptr<string> key_ {};
       // The tag value of the launch template. Valid values of N: 1 to 20.
       shared_ptr<string> value_ {};
@@ -183,40 +183,40 @@ namespace Models
 
 
   protected:
-    // The IDs of one or more launch templates.
+    // The IDs of one or more instance launch templates.
     // 
     // - You can query up to 100 launch templates at a time.
     // 
-    // - You must specify LaunchTemplateId or LaunchTemplateName to determine the template.
+    // - You must specify LaunchTemplateId or LaunchTemplateName to identify the template.
     shared_ptr<vector<string>> launchTemplateId_ {};
-    // The names of one or more launch templates.
+    // The names of one or more instance launch templates.
     // 
     // - You can query up to 100 launch templates at a time.
     // 
-    // - You must specify LaunchTemplateId or LaunchTemplateName to determine the template.
+    // - You must specify LaunchTemplateId or LaunchTemplateName to identify the template.
     shared_ptr<vector<string>> launchTemplateName_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The page number of the launch template list. Minimum value: 1.
+    // The page number of the instance launch template list. Pages start from page 1.
     // 
     // Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page for a paged query.
+    // The Settings for the number of entries to return on each page during paging in a paged query.
     // 
     // Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to view the latest list of Alibaba Cloud regions.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The ID of the resource group to which the launch template belongs. When you use this parameter to filter resources, the resource count cannot exceed 1000.
+    // The ID of the resource group to which the launch template belongs. If you use this parameter to filter resources, the resource count cannot exceed 1,000.
     // 
-    // > Filtering by the default resource group is not supported.
+    // > You cannot use the default resource group to filter resources.
     shared_ptr<string> templateResourceGroupId_ {};
-    // The list of tag key-value pairs of the launch template itself.
-    // > Currently, you can create and query tags of launch templates only by calling API operations. You cannot create or view tags in the console.
+    // The tags of the launch template.
+    // > You can only create and query tags for launch templates by calling API operations. You cannot create or view tags in the console.
     shared_ptr<vector<DescribeLaunchTemplatesRequest::TemplateTag>> templateTag_ {};
   };
 

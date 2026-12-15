@@ -135,31 +135,31 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The **ClientToken** parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. **ClientToken** supports only ASCII characters and cannot exceed 64 characters in length. For more information, see [Ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
     shared_ptr<string> clientToken_ {};
-    // The IPv6 addresses to be allocated to the Elastic network interface controller (NIC). You can specify a maximum of 10 IPv6 addresses. Valid values of N: 1 to 10.
+    // The IPv6 addresses to allocate to the Elastic Network Interface (ENI) (network interface controller (NIC)). You can specify up to 10 IPv6 addresses. Valid values of N: 1 to 10.
     // 
-    // Example: Ipv6Address.1=2001:db8:1234:1a00::\\*\\*\\*\\*
+    // Example: Ipv6Address.1=2001:db8:1234:1a00::\*\*\*\*
     // 
-    // > When you invoke this operation, you must configure the Settings for either the Ipv6Addresses.N parameter or the Ipv6AddressCount parameter, but you cannot configure both.
+    // > When you invoke this operation, you must specify either the `Ipv6Addresses.N` parameter or the `Ipv6AddressCount` parameter, but you cannot specify both parameters at the same time.
     shared_ptr<vector<string>> ipv6Address_ {};
-    // The number of randomly generated IPv6 addresses to be allocated to the Elastic network interface controller (NIC). Valid values: 1 to 10.
+    // The number of randomly generated IPv6 addresses to allocate to the Elastic Network Interface (ENI) (network interface controller (NIC)). Valid values: 1 to 10.
     // 
-    // > When you invoke this operation, you must configure the Settings for either the Ipv6Addresses.N parameter or the Ipv6AddressCount parameter, but you cannot configure both.
+    // > When you invoke this operation, you must specify either the `Ipv6Addresses.N` parameter or the `Ipv6AddressCount` parameter, but you cannot specify both parameters at the same time.
     shared_ptr<int32_t> ipv6AddressCount_ {};
-    // The IPv6 prefixes to be allocated to the Elastic network interface controller (NIC). Valid values of N: 1 to 10.
-    // > If you want to allocate IPv6 prefixes to the Elastic network interface controller (NIC), you must configure the Settings for either the Ipv6Prefix.N parameter or the Ipv6PrefixCount parameter, but you cannot configure both.
+    // The IPv6 prefixes to allocate to the Elastic Network Interface (ENI) (network interface controller (NIC)). Valid values of N: 1 to 10.
+    // > If you want to specify IPv6 prefixes for the Elastic Network Interface (ENI) (network interface controller (NIC)), you must specify either Ipv6Prefix.N or Ipv6PrefixCount, but you cannot specify both parameters at the same time.
     shared_ptr<vector<string>> ipv6Prefix_ {};
-    // The number of IPv6 prefixes to be allocated to the Elastic network interface controller (NIC). Valid values: 1 to 10.
-    // > If you want to allocate IPv6 prefixes to the Elastic network interface controller (NIC), you must configure the Settings for either the Ipv6Prefix.N parameter or the Ipv6PrefixCount parameter, but you cannot configure both.
+    // The number of IPv6 prefixes to allocate to the Elastic Network Interface (ENI) (network interface controller (NIC)). Valid values: 1 to 10.
+    // > If you want to specify IPv6 prefixes for the Elastic Network Interface (ENI) (network interface controller (NIC)), you must specify either Ipv6Prefix.N or Ipv6PrefixCount, but you cannot specify both parameters at the same time.
     shared_ptr<int32_t> ipv6PrefixCount_ {};
-    // The ID of the Elastic network interface controller (NIC).
+    // The ID of the Elastic Network Interface (ENI) (network interface controller (NIC)).
     // 
     // This parameter is required.
     shared_ptr<string> networkInterfaceId_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The region ID of the Elastic network interface controller (NIC). You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+    // The ID of the region where the Elastic Network Interface (ENI) (network interface controller (NIC)) resides. You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

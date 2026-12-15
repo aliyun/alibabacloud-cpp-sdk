@@ -433,7 +433,7 @@ namespace Models
 
   protected:
     shared_ptr<DescribeDisksFullStatusResponseBody::DiskFullStatusSet> diskFullStatusSet_ {};
-    // The page number.
+    // The page number of the returned list.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};

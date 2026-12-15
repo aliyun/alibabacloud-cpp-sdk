@@ -181,17 +181,17 @@ namespace Models
   protected:
     // The ID of the image template. Valid values of N: 1 to 20.
     shared_ptr<vector<string>> imagePipelineId_ {};
-    // The maximum number of entries to return per page in a paging query. Valid values: 1 to 500.
+    // The number of entries per page for paging. Valid values: 1 to 500.
     // 
     // Default value: 50.
     shared_ptr<int32_t> maxResults_ {};
     // The name of the template.
     shared_ptr<string> name_ {};
-    // The query token. The value is the `NextToken` parameter value returned by the previous call to this operation. You do not need to specify this parameter for the first call.
+    // The query token. Set the value to the `NextToken` value returned by the previous call to this operation. You do not need to specify this parameter when you call this operation for the first time.
     shared_ptr<string> nextToken_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the latest Alibaba Cloud region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

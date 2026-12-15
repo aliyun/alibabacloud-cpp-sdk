@@ -28,6 +28,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ImageSecurityOptions, imageSecurityOptions_);
       DARABONBA_PTR_TO_JSON(ImportImageOptions, importImageOptions_);
       DARABONBA_PTR_TO_JSON(InstanceType, instanceType_);
+      DARABONBA_PTR_TO_JSON(InstanceTypeFamilyOptions, instanceTypeFamilyOptions_);
       DARABONBA_PTR_TO_JSON(InternetMaxBandwidthOut, internetMaxBandwidthOut_);
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(NvmeSupport, nvmeSupport_);
@@ -39,6 +40,8 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerId, resourceOwnerId_);
+      DARABONBA_PTR_TO_JSON(ResourceRetentionOptions, resourceRetentionOptions_);
+      DARABONBA_PTR_TO_JSON(SecurityGroupId, securityGroupId_);
       DARABONBA_PTR_TO_JSON(SystemDiskSize, systemDiskSize_);
       DARABONBA_PTR_TO_JSON(Tag, tag_);
       DARABONBA_PTR_TO_JSON(TestContent, testContent_);
@@ -60,6 +63,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ImageSecurityOptions, imageSecurityOptions_);
       DARABONBA_PTR_FROM_JSON(ImportImageOptions, importImageOptions_);
       DARABONBA_PTR_FROM_JSON(InstanceType, instanceType_);
+      DARABONBA_PTR_FROM_JSON(InstanceTypeFamilyOptions, instanceTypeFamilyOptions_);
       DARABONBA_PTR_FROM_JSON(InternetMaxBandwidthOut, internetMaxBandwidthOut_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(NvmeSupport, nvmeSupport_);
@@ -71,6 +75,8 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerId, resourceOwnerId_);
+      DARABONBA_PTR_FROM_JSON(ResourceRetentionOptions, resourceRetentionOptions_);
+      DARABONBA_PTR_FROM_JSON(SecurityGroupId, securityGroupId_);
       DARABONBA_PTR_FROM_JSON(SystemDiskSize, systemDiskSize_);
       DARABONBA_PTR_FROM_JSON(Tag, tag_);
       DARABONBA_PTR_FROM_JSON(TestContent, testContent_);
@@ -126,10 +132,103 @@ namespace Models
 
 
     protected:
-      // The tag key. Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+      // The tag key. Valid values of N: 1 to 20. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
       shared_ptr<string> key_ {};
-      // The tag value. Valid values of N: 1 to 20. The tag value can be an empty string. It can be up to 128 characters in length and cannot start with acs:. It cannot contain http:// or https://.
+      // The tag value. Valid values of N: 1 to 20. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length. It cannot start with acs:, and cannot contain http:// or https://.
       shared_ptr<string> value_ {};
+    };
+
+    class ResourceRetentionOptions : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const ResourceRetentionOptions& obj) { 
+        DARABONBA_PTR_TO_JSON(ImportImageRetentionStrategy, importImageRetentionStrategy_);
+      };
+      friend void from_json(const Darabonba::Json& j, ResourceRetentionOptions& obj) { 
+        DARABONBA_PTR_FROM_JSON(ImportImageRetentionStrategy, importImageRetentionStrategy_);
+      };
+      ResourceRetentionOptions() = default ;
+      ResourceRetentionOptions(const ResourceRetentionOptions &) = default ;
+      ResourceRetentionOptions(ResourceRetentionOptions &&) = default ;
+      ResourceRetentionOptions(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~ResourceRetentionOptions() = default ;
+      ResourceRetentionOptions& operator=(const ResourceRetentionOptions &) = default ;
+      ResourceRetentionOptions& operator=(ResourceRetentionOptions &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->importImageRetentionStrategy_ == nullptr; };
+      // importImageRetentionStrategy Field Functions 
+      bool hasImportImageRetentionStrategy() const { return this->importImageRetentionStrategy_ != nullptr;};
+      void deleteImportImageRetentionStrategy() { this->importImageRetentionStrategy_ = nullptr;};
+      inline string getImportImageRetentionStrategy() const { DARABONBA_PTR_GET_DEFAULT(importImageRetentionStrategy_, "") };
+      inline ResourceRetentionOptions& setImportImageRetentionStrategy(string importImageRetentionStrategy) { DARABONBA_PTR_SET_VALUE(importImageRetentionStrategy_, importImageRetentionStrategy) };
+
+
+    protected:
+      // The data retention policy for the imported image.
+      shared_ptr<string> importImageRetentionStrategy_ {};
+    };
+
+    class InstanceTypeFamilyOptions : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const InstanceTypeFamilyOptions& obj) { 
+        DARABONBA_PTR_TO_JSON(CpuCores, cpuCores_);
+        DARABONBA_PTR_TO_JSON(InstanceTypeFamilies, instanceTypeFamilies_);
+        DARABONBA_PTR_TO_JSON(MemorySizes, memorySizes_);
+      };
+      friend void from_json(const Darabonba::Json& j, InstanceTypeFamilyOptions& obj) { 
+        DARABONBA_PTR_FROM_JSON(CpuCores, cpuCores_);
+        DARABONBA_PTR_FROM_JSON(InstanceTypeFamilies, instanceTypeFamilies_);
+        DARABONBA_PTR_FROM_JSON(MemorySizes, memorySizes_);
+      };
+      InstanceTypeFamilyOptions() = default ;
+      InstanceTypeFamilyOptions(const InstanceTypeFamilyOptions &) = default ;
+      InstanceTypeFamilyOptions(InstanceTypeFamilyOptions &&) = default ;
+      InstanceTypeFamilyOptions(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~InstanceTypeFamilyOptions() = default ;
+      InstanceTypeFamilyOptions& operator=(const InstanceTypeFamilyOptions &) = default ;
+      InstanceTypeFamilyOptions& operator=(InstanceTypeFamilyOptions &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->cpuCores_ == nullptr
+        && this->instanceTypeFamilies_ == nullptr && this->memorySizes_ == nullptr; };
+      // cpuCores Field Functions 
+      bool hasCpuCores() const { return this->cpuCores_ != nullptr;};
+      void deleteCpuCores() { this->cpuCores_ = nullptr;};
+      inline const vector<int32_t> & getCpuCores() const { DARABONBA_PTR_GET_CONST(cpuCores_, vector<int32_t>) };
+      inline vector<int32_t> getCpuCores() { DARABONBA_PTR_GET(cpuCores_, vector<int32_t>) };
+      inline InstanceTypeFamilyOptions& setCpuCores(const vector<int32_t> & cpuCores) { DARABONBA_PTR_SET_VALUE(cpuCores_, cpuCores) };
+      inline InstanceTypeFamilyOptions& setCpuCores(vector<int32_t> && cpuCores) { DARABONBA_PTR_SET_RVALUE(cpuCores_, cpuCores) };
+
+
+      // instanceTypeFamilies Field Functions 
+      bool hasInstanceTypeFamilies() const { return this->instanceTypeFamilies_ != nullptr;};
+      void deleteInstanceTypeFamilies() { this->instanceTypeFamilies_ = nullptr;};
+      inline const vector<string> & getInstanceTypeFamilies() const { DARABONBA_PTR_GET_CONST(instanceTypeFamilies_, vector<string>) };
+      inline vector<string> getInstanceTypeFamilies() { DARABONBA_PTR_GET(instanceTypeFamilies_, vector<string>) };
+      inline InstanceTypeFamilyOptions& setInstanceTypeFamilies(const vector<string> & instanceTypeFamilies) { DARABONBA_PTR_SET_VALUE(instanceTypeFamilies_, instanceTypeFamilies) };
+      inline InstanceTypeFamilyOptions& setInstanceTypeFamilies(vector<string> && instanceTypeFamilies) { DARABONBA_PTR_SET_RVALUE(instanceTypeFamilies_, instanceTypeFamilies) };
+
+
+      // memorySizes Field Functions 
+      bool hasMemorySizes() const { return this->memorySizes_ != nullptr;};
+      void deleteMemorySizes() { this->memorySizes_ = nullptr;};
+      inline const vector<float> & getMemorySizes() const { DARABONBA_PTR_GET_CONST(memorySizes_, vector<float>) };
+      inline vector<float> getMemorySizes() { DARABONBA_PTR_GET(memorySizes_, vector<float>) };
+      inline InstanceTypeFamilyOptions& setMemorySizes(const vector<float> & memorySizes) { DARABONBA_PTR_SET_VALUE(memorySizes_, memorySizes) };
+      inline InstanceTypeFamilyOptions& setMemorySizes(vector<float> && memorySizes) { DARABONBA_PTR_SET_RVALUE(memorySizes_, memorySizes) };
+
+
+    protected:
+      // The list of vCPU core counts for the instance types used in the build.
+      shared_ptr<vector<int32_t>> cpuCores_ {};
+      // The list of instance families used for the build.
+      shared_ptr<vector<string>> instanceTypeFamilies_ {};
+      // The list of memory sizes for the instance types used in the build. Unit: GiB.
+      shared_ptr<vector<float>> memorySizes_ {};
     };
 
     class ImportImageOptions : public Darabonba::Model {
@@ -259,15 +358,15 @@ namespace Models
       protected:
         // The metadata access mode of the image. Valid values:
         // 
-        // - v1: When you create an ECS instance by using this image, you cannot set the metadata access mode to "Reinforced mode only".
+        // - v1: When you create an ECS instance from this image, you cannot set the metadata access mode to "Enforced".
         // 
-        // - v2: When you create an ECS instance by using this image, you can set the metadata access mode to "Reinforced mode only".
+        // - v2: When you create an ECS instance from this image, you can set the metadata access mode to "Enforced".
         // 
         // Default value: v1.
         shared_ptr<string> imdsSupport_ {};
         // Specifies whether the imported original image supports NVMe. Valid values:
-        // - supported: supported. This indicates that instances created by using this image support the NVMe protocol.
-        // - unsupported: not supported. This indicates that instances created by using this image do not support the NVMe protocol.
+        // - supported: supported. This indicates that instances created from this image support the NVMe protocol.
+        // - unsupported: not supported. This indicates that instances created from this image do not support the NVMe protocol.
         // 
         // Default value: unsupported.
         shared_ptr<string> nvmeSupport_ {};
@@ -333,8 +432,8 @@ namespace Models
         // 
         // The space consists of the system disk and data disks. You must ensure that the system disk size is greater than or equal to the size of the imported image file. Valid values:
         // 
-        // - If N is set to 1, the disk is a system disk. Valid values: 1 to 2048. Unit: GiB.
-        // - If N ranges from 2 to 17, the disk is a data disk. Valid values: 1 to 2048. Unit: GiB.
+        // - If N is set to 1, it indicates the system disk. Valid values: 1 to 2048. Unit: GiB.
+        // - If N is set to 2 to 17, it indicates data disks. Valid values: 1 to 2048. Unit: GiB.
         // 
         // After you upload the source image file to OSS, you can view the size of the image file in the OSS bucket.
         shared_ptr<int32_t> diskImageSize_ {};
@@ -454,7 +553,7 @@ namespace Models
 
 
     protected:
-      // The system architecture of the system disk. This parameter is required when you specify a data disk snapshot as the system disk of the image. Valid values:
+      // The system architecture of the system disk. After you specify a data disk snapshot to create a system disk, you must use Architecture to determine the system architecture of the system disk. Valid values:
       // 
       // - x86_64
       // - arm64
@@ -466,7 +565,7 @@ namespace Models
       // - BIOS: BIOS boot mode.
       // - UEFI: UEFI boot mode.
       // 
-      // Default value: BIOS. If Architecture is set to arm64, the default value is UEFI, and only UEFI is supported.
+      // Default value: BIOS. If Architecture is set to arm64, the default value is UEFI, and only UEFI can be set.
       // 
       // <notice>
       // 
@@ -476,9 +575,9 @@ namespace Models
       shared_ptr<string> bootMode_ {};
       // The description of the imported image.
       shared_ptr<string> description_ {};
-      // The list of custom image information.
-      // - If N is set to 1, the disk is a system disk.
-      // - If N ranges from 2 to 17, the disk is a data disk.
+      // The list of custom image information to be created.
+      // - If N is set to 1, it indicates the system disk.
+      // - If N is set to 2 to 17, it indicates data disks.
       shared_ptr<vector<ImportImageOptions::DiskDeviceMappings>> diskDeviceMappings_ {};
       // The properties related to image features.
       shared_ptr<ImportImageOptions::Features> features_ {};
@@ -488,9 +587,9 @@ namespace Models
       shared_ptr<vector<ImportImageOptions::ImportImageTags>> importImageTags_ {};
       // The license type used to activate the operating system after the image is imported. Valid values:
       // 
-      // - Auto: Alibaba Cloud detects the source operating system and assigns a license. In Auto mode, the system first checks whether the Platform you specified has a license from Alibaba Cloud official channels and assigns it to the imported image. If no such license is available, the system switches to the Bring Your Own License (BYOL) mode.
-      // - Aliyun: uses a license from Alibaba Cloud official channels based on the Platform you specified.
-      // - BYOL: uses the license provided by the source operating system. If you use BYOL, you must ensure that your license key is supported on Alibaba Cloud.
+      // - Auto: Alibaba Cloud detects the source operating system and assigns a license. In Auto mode, the system first checks whether the Platform you specified has a license from an official Alibaba Cloud channel and assigns it to the imported image. If such a license is unavailable, the system switches to the BYOL (Bring Your Own License) mode.
+      // - Aliyun: uses a license from an official Alibaba Cloud channel based on the Platform you specified.
+      // - BYOL: uses the license provided with the source operating system. If you use BYOL, you must ensure that your license key is supported on Alibaba Cloud.
       // 
       // Default value: Auto.
       shared_ptr<string> licenseType_ {};
@@ -530,7 +629,7 @@ namespace Models
       // - Windows Server 2003
       // - Other Windows
       // 
-      // Default value: Others Linux if the operating system type is Linux, or Other Windows if the operating system type is Windows.
+      // Default value: Others Linux if the operating system type is Linux, or Other Windows otherwise.
       shared_ptr<string> platform_ {};
       // <notice>
       // This parameter is deprecated. Use ImportImageOptions.RetentionStrategy instead.
@@ -539,13 +638,16 @@ namespace Models
       // The data retention policy for the imported image. Valid values:
       // 
       // - RetainOnlySuccessful: retains the image only if the build succeeds.
+      // 
       // - RetainOnlyFailed: retains the image only if the build fails.
+      // 
       // - RetainAlways: always retains the image regardless of the build result.
+      // 
       // - RetainNever: never retains the image regardless of the build result.
       // 
       // Default value: RetainNever.
       shared_ptr<string> retentionStrategy_ {};
-      // The name of the RAM role used to import the image.
+      // The name of the RAM role used when importing the image.
       shared_ptr<string> roleName_ {};
     };
 
@@ -648,9 +750,9 @@ namespace Models
 
 
       protected:
-        // The tag key. Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+        // The tag key. Valid values of N: 1 to 20. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
         shared_ptr<string> key_ {};
-        // The tag value. Valid values of N: 1 to 20. The tag value can be an empty string. It can be up to 128 characters in length and cannot start with acs:. It cannot contain http:// or https://.
+        // The tag value of the resource. Valid values of N: 1 to 20. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length. It cannot start with acs:, and cannot contain http:// or https://.
         shared_ptr<string> value_ {};
       };
 
@@ -682,10 +784,10 @@ namespace Models
 
 
       protected:
-        // Specifies whether the destination image to be built supports NVMe. Valid values:
-        // - supported: supported. This indicates that instances created by using this image support the NVMe protocol.
-        // - unsupported: not supported. This indicates that instances created by using this image do not support the NVMe protocol.
-        // - auto: automatic detection. The system automatically detects whether the NVMe driver is installed in your image. This detection occurs before the build phase. If you install or uninstall the NVMe driver during the build, the detection result may be inaccurate. We recommend that you set this parameter to supported or unsupported based on the build content.
+        // Specifies whether the built destination image supports NVMe. Valid values:
+        // - supported: supported. This indicates that instances created from this image support the NVMe protocol.
+        // - unsupported: not supported. This indicates that instances created from this image do not support the NVMe protocol.
+        // - auto: automatic detection. The system automatically detects whether the NVMe driver is installed in your image. This detection occurs before the build phase. If you install or uninstall the NVMe driver during the build, the result may be inaccurate. We recommend that you set this parameter to supported or unsupported based on the build content.
         shared_ptr<string> nvmeSupport_ {};
       };
 
@@ -737,9 +839,9 @@ namespace Models
       shared_ptr<string> imageFamily_ {};
       // The properties related to destination image features.
       shared_ptr<ImageOptions::ImageFeatures> imageFeatures_ {};
-      // The prefix of the target image name. It must be 2 to 64 characters in length, start with a letter or a Chinese character, and cannot start with `http://` or `https://`. It can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
+      // The prefix of the target image name. The prefix must be 2 to 64 characters in length and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`. It can contain letters, digits, Chinese characters, colons (:), underscores (_), periods (.), and hyphens (-).
       // 
-      // The final image name is automatically generated by the system by concatenating the prefix and the build task ID (`ExecutionId`) in the format of `{ImageName}_{ExecutionId}`.
+      // The system automatically generates the final image name by concatenating the prefix and the build task ID (`ExecutionId`) in the `{ImageName}_{ExecutionId}` format.
       shared_ptr<string> imageName_ {};
       // The tags of the destination image.
       shared_ptr<vector<ImageOptions::ImageTags>> imageTags_ {};
@@ -748,10 +850,12 @@ namespace Models
     class AdvancedOptions : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const AdvancedOptions& obj) { 
+        DARABONBA_PTR_TO_JSON(CompleteOnImageInstantAccess, completeOnImageInstantAccess_);
         DARABONBA_PTR_TO_JSON(ImageNameSuffix, imageNameSuffix_);
         DARABONBA_PTR_TO_JSON(RetainCloudAssistant, retainCloudAssistant_);
       };
       friend void from_json(const Darabonba::Json& j, AdvancedOptions& obj) { 
+        DARABONBA_PTR_FROM_JSON(CompleteOnImageInstantAccess, completeOnImageInstantAccess_);
         DARABONBA_PTR_FROM_JSON(ImageNameSuffix, imageNameSuffix_);
         DARABONBA_PTR_FROM_JSON(RetainCloudAssistant, retainCloudAssistant_);
       };
@@ -766,8 +870,15 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->imageNameSuffix_ == nullptr
-        && this->retainCloudAssistant_ == nullptr; };
+      virtual bool empty() const override { return this->completeOnImageInstantAccess_ == nullptr
+        && this->imageNameSuffix_ == nullptr && this->retainCloudAssistant_ == nullptr; };
+      // completeOnImageInstantAccess Field Functions 
+      bool hasCompleteOnImageInstantAccess() const { return this->completeOnImageInstantAccess_ != nullptr;};
+      void deleteCompleteOnImageInstantAccess() { this->completeOnImageInstantAccess_ = nullptr;};
+      inline bool getCompleteOnImageInstantAccess() const { DARABONBA_PTR_GET_DEFAULT(completeOnImageInstantAccess_, false) };
+      inline AdvancedOptions& setCompleteOnImageInstantAccess(bool completeOnImageInstantAccess) { DARABONBA_PTR_SET_VALUE(completeOnImageInstantAccess_, completeOnImageInstantAccess) };
+
+
       // imageNameSuffix Field Functions 
       bool hasImageNameSuffix() const { return this->imageNameSuffix_ != nullptr;};
       void deleteImageNameSuffix() { this->imageNameSuffix_ = nullptr;};
@@ -783,10 +894,12 @@ namespace Models
 
 
     protected:
+      // Specifies whether to complete the build when the image is instantly accessible.
+      shared_ptr<bool> completeOnImageInstantAccess_ {};
       // Specifies whether to disable the automatic addition of a suffix to the destination image name. Valid values:
       // - disable: disables the automatic addition.
       shared_ptr<string> imageNameSuffix_ {};
-      // Specifies whether to retain Cloud Assistant. During the build process, the system automatically installs Cloud Assistant on the intermediate instance to execute commands. You can choose whether to retain it in the destination image. Valid values:
+      // Specifies whether to retain Cloud Assistant. During the build process, the system automatically installs Cloud Assistant on the intermediate instance to execute commands. You can choose whether to retain it in the built destination image. Valid values:
       // - true: retains Cloud Assistant.
       // - false: does not retain Cloud Assistant.
       // 
@@ -798,10 +911,11 @@ namespace Models
     virtual bool empty() const override { return this->addAccount_ == nullptr
         && this->advancedOptions_ == nullptr && this->baseImage_ == nullptr && this->baseImageType_ == nullptr && this->buildContent_ == nullptr && this->clientToken_ == nullptr
         && this->deleteInstanceOnFailure_ == nullptr && this->description_ == nullptr && this->imageFamily_ == nullptr && this->imageName_ == nullptr && this->imageOptions_ == nullptr
-        && this->imageSecurityOptions_ == nullptr && this->importImageOptions_ == nullptr && this->instanceType_ == nullptr && this->internetMaxBandwidthOut_ == nullptr && this->name_ == nullptr
-        && this->nvmeSupport_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->regionId_ == nullptr && this->repairItem_ == nullptr
-        && this->repairMode_ == nullptr && this->resourceGroupId_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->systemDiskSize_ == nullptr
-        && this->tag_ == nullptr && this->testContent_ == nullptr && this->toRegionId_ == nullptr && this->vSwitchId_ == nullptr; };
+        && this->imageSecurityOptions_ == nullptr && this->importImageOptions_ == nullptr && this->instanceType_ == nullptr && this->instanceTypeFamilyOptions_ == nullptr && this->internetMaxBandwidthOut_ == nullptr
+        && this->name_ == nullptr && this->nvmeSupport_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->regionId_ == nullptr
+        && this->repairItem_ == nullptr && this->repairMode_ == nullptr && this->resourceGroupId_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr
+        && this->resourceRetentionOptions_ == nullptr && this->securityGroupId_ == nullptr && this->systemDiskSize_ == nullptr && this->tag_ == nullptr && this->testContent_ == nullptr
+        && this->toRegionId_ == nullptr && this->vSwitchId_ == nullptr; };
     // addAccount Field Functions 
     bool hasAddAccount() const { return this->addAccount_ != nullptr;};
     void deleteAddAccount() { this->addAccount_ = nullptr;};
@@ -910,6 +1024,15 @@ namespace Models
     inline CreateImagePipelineRequest& setInstanceType(string instanceType) { DARABONBA_PTR_SET_VALUE(instanceType_, instanceType) };
 
 
+    // instanceTypeFamilyOptions Field Functions 
+    bool hasInstanceTypeFamilyOptions() const { return this->instanceTypeFamilyOptions_ != nullptr;};
+    void deleteInstanceTypeFamilyOptions() { this->instanceTypeFamilyOptions_ = nullptr;};
+    inline const CreateImagePipelineRequest::InstanceTypeFamilyOptions & getInstanceTypeFamilyOptions() const { DARABONBA_PTR_GET_CONST(instanceTypeFamilyOptions_, CreateImagePipelineRequest::InstanceTypeFamilyOptions) };
+    inline CreateImagePipelineRequest::InstanceTypeFamilyOptions getInstanceTypeFamilyOptions() { DARABONBA_PTR_GET(instanceTypeFamilyOptions_, CreateImagePipelineRequest::InstanceTypeFamilyOptions) };
+    inline CreateImagePipelineRequest& setInstanceTypeFamilyOptions(const CreateImagePipelineRequest::InstanceTypeFamilyOptions & instanceTypeFamilyOptions) { DARABONBA_PTR_SET_VALUE(instanceTypeFamilyOptions_, instanceTypeFamilyOptions) };
+    inline CreateImagePipelineRequest& setInstanceTypeFamilyOptions(CreateImagePipelineRequest::InstanceTypeFamilyOptions && instanceTypeFamilyOptions) { DARABONBA_PTR_SET_RVALUE(instanceTypeFamilyOptions_, instanceTypeFamilyOptions) };
+
+
     // internetMaxBandwidthOut Field Functions 
     bool hasInternetMaxBandwidthOut() const { return this->internetMaxBandwidthOut_ != nullptr;};
     void deleteInternetMaxBandwidthOut() { this->internetMaxBandwidthOut_ = nullptr;};
@@ -989,6 +1112,22 @@ namespace Models
     inline CreateImagePipelineRequest& setResourceOwnerId(int64_t resourceOwnerId) { DARABONBA_PTR_SET_VALUE(resourceOwnerId_, resourceOwnerId) };
 
 
+    // resourceRetentionOptions Field Functions 
+    bool hasResourceRetentionOptions() const { return this->resourceRetentionOptions_ != nullptr;};
+    void deleteResourceRetentionOptions() { this->resourceRetentionOptions_ = nullptr;};
+    inline const CreateImagePipelineRequest::ResourceRetentionOptions & getResourceRetentionOptions() const { DARABONBA_PTR_GET_CONST(resourceRetentionOptions_, CreateImagePipelineRequest::ResourceRetentionOptions) };
+    inline CreateImagePipelineRequest::ResourceRetentionOptions getResourceRetentionOptions() { DARABONBA_PTR_GET(resourceRetentionOptions_, CreateImagePipelineRequest::ResourceRetentionOptions) };
+    inline CreateImagePipelineRequest& setResourceRetentionOptions(const CreateImagePipelineRequest::ResourceRetentionOptions & resourceRetentionOptions) { DARABONBA_PTR_SET_VALUE(resourceRetentionOptions_, resourceRetentionOptions) };
+    inline CreateImagePipelineRequest& setResourceRetentionOptions(CreateImagePipelineRequest::ResourceRetentionOptions && resourceRetentionOptions) { DARABONBA_PTR_SET_RVALUE(resourceRetentionOptions_, resourceRetentionOptions) };
+
+
+    // securityGroupId Field Functions 
+    bool hasSecurityGroupId() const { return this->securityGroupId_ != nullptr;};
+    void deleteSecurityGroupId() { this->securityGroupId_ = nullptr;};
+    inline string getSecurityGroupId() const { DARABONBA_PTR_GET_DEFAULT(securityGroupId_, "") };
+    inline CreateImagePipelineRequest& setSecurityGroupId(string securityGroupId) { DARABONBA_PTR_SET_VALUE(securityGroupId_, securityGroupId) };
+
+
     // systemDiskSize Field Functions 
     bool hasSystemDiskSize() const { return this->systemDiskSize_ != nullptr;};
     void deleteSystemDiskSize() { this->systemDiskSize_ = nullptr;};
@@ -1048,7 +1187,7 @@ namespace Models
     shared_ptr<string> baseImageType_ {};
     // The content of the image build template. The content size cannot exceed 16 KB. For more information about supported commands, see [Commands supported by Image Builder](https://help.aliyun.com/document_detail/200206.html).
     shared_ptr<string> buildContent_ {};
-    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The **ClientToken** parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
     shared_ptr<string> clientToken_ {};
     // Specifies whether to release the intermediate instance if the image build fails. Valid values:
     // 
@@ -1073,23 +1212,25 @@ namespace Models
     shared_ptr<string> imageName_ {};
     // The properties of the destination image.
     shared_ptr<CreateImagePipelineRequest::ImageOptions> imageOptions_ {};
-    // The security-related properties and settings of the image.
+    // The properties and settings related to image security.
     shared_ptr<CreateImagePipelineRequest::ImageSecurityOptions> imageSecurityOptions_ {};
     // The properties and settings of the imported image. This parameter is required when BaseImageType is set to OSS.
     shared_ptr<CreateImagePipelineRequest::ImportImageOptions> importImageOptions_ {};
     // The instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query available instance types.
     // 
-    // If you do not specify this parameter, the system automatically selects an instance type with the minimum number of vCPUs and memory size based on resource availability. For example, the system selects the ecs.g6.large instance type by default. If ecs.g6.large is out of stock, the system selects ecs.g6.xlarge.
+    // If you do not specify this parameter, the system automatically selects an instance type with the minimum number of vCPUs and memory size based on inventory availability. For example, the system selects the ecs.g6.large instance type by default. If the inventory is insufficient, the ecs.g6.xlarge instance type is selected.
     shared_ptr<string> instanceType_ {};
+    // The instance family configuration for the build.
+    shared_ptr<CreateImagePipelineRequest::InstanceTypeFamilyOptions> instanceTypeFamilyOptions_ {};
     // The outbound public bandwidth of the intermediate instance. Unit: Mbit/s. Valid values: 0 to 100.
     // 
     // Default value: 0.
     shared_ptr<int32_t> internetMaxBandwidthOut_ {};
-    // The name of the template. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and cannot start with `http://` or `https://`. It can contain letters, digits, Chinese characters, colons (:), underscores (_), periods (.), and hyphens (-).
+    // The name of the template. It must be 2 to 128 characters in length and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`. It can contain letters, digits, Chinese characters, colons (:), underscores (_), periods (.), and hyphens (-).
     // 
-    // > If `Name` is not specified, the return value of `ImagePipelineId` is used by default.
+    // > If you do not specify `Name`, the return value of `ImagePipelineId` is used by default.
     shared_ptr<string> name_ {};
-    // Specifies whether the destination image to be built supports NVMe.
+    // Specifies whether the built destination image supports NVMe.
     // <notice>
     // This parameter is deprecated. Use ImageOptions.ImageFeatures.NvmeSupport instead.
     // </notice>
@@ -1103,34 +1244,34 @@ namespace Models
     // The image repair items.
     // 
     // - Repair items supported by Linux:
-    //    - fstab: repairs disk attach configuration issues.
-    //    - grub: repairs GRUB boot configuration issues.
-    //    - dhcp: repairs network DHCP issues.
-    //    - selinux: repairs Security-Enhanced Linux (SELinux) issues.
-    //    - growpart: repairs online automatic scale-out issues of the root partition.
+    //    - fstab: fixes disk attach configuration issues.
+    //    - grub: fixes GRUB boot configuration issues.
+    //    - dhcp: fixes network DHCP issues.
+    //    - selinux: fixes Security-Enhanced Linux (SELinux) issues.
+    //    - growpart: fixes online automatic scale-out issues of the root partition.
     //    - cloudinit: installs the cloud-init initialization service.
     //    - aegis: installs the Security Center agent.
-    //    - nvme: repairs NVMe driver issues.
-    //    - virtio: repairs virtio driver issues.
-    //    - standardizedtimezone: repairs standard time zone issues.
+    //    - nvme: fixes NVMe driver issues.
+    //    - virtio: fixes virtio driver issues.
+    //    - standardizedtimezone: fixes standard time zone issues.
     // - Repair items supported by Windows:
-    //    - bcd: repairs boot configuration data file issues.
-    //    - hotfix: repairs Windows patch issues.
-    //    - disk: repairs disk Settings issues.
-    //    - update: repairs Windows Update process issues.
-    //    - server: repairs service configuration issues.
-    //    - bootmgr: repairs Windows Boot Manager issues.
-    //    - vminit: repairs Windows initialization agent issues.
-    //    - osloader: repairs Windows OS Loader issues.
-    //    - virtio: repairs virtio driver issues.
-    //    - standardizedtimezone: repairs standard time zone issues.
+    //    - bcd: fixes boot configuration data file issues.
+    //    - hotfix: fixes Windows patch issues.
+    //    - disk: fixes disk Settings issues.
+    //    - update: fixes Windows Update process issues.
+    //    - server: fixes service configuration issues.
+    //    - bootmgr: fixes Windows Boot Manager issues.
+    //    - vminit: fixes Windows initialization agent issues.
+    //    - osloader: fixes Windows OS Loader issues.
+    //    - virtio: fixes virtio driver issues.
+    //    - standardizedtimezone: fixes standard time zone issues.
     shared_ptr<vector<string>> repairItem_ {};
-    // The repair mode in the image template.
+    // The repair option in the image template.
     // 
     // Valid values:
     // - Standard: standard repair mode.
     // 
-    //   The standard repair package for Linux includes the following items:
+    //   The standard repair package for Linux includes:
     //   - GUESTOS.CloudInit
     //   - GUESTOS.Dhcp
     //   - GUESTOS.Virtio
@@ -1139,7 +1280,7 @@ namespace Models
     //   - GUESTOS.Fstab
     //   - GUESTOS.Nvme
     // 
-    //   The standard repair package for Windows includes the following items:
+    //   The standard repair package for Windows includes:
     //   - GUESTOS.Virtio
     //   - GUESTOS.Update
     //   - GUESTOS.Hotfix
@@ -1152,21 +1293,25 @@ namespace Models
     // 
     // - All: full repair mode.
     // 
-    //   The full repair package for Linux includes the following items in addition to those in the standard repair package:
+    //   The full repair package for Linux adds the following items to the standard repair package:
     //   - GUESTOS.Selinux
     //   - GUESTOS.SecurityCenterAgent
     // 
-    //   The full repair package for Windows includes the following items in addition to those in the standard repair package:
+    //   The full repair package for Windows adds the following item to the standard repair package:
     //   - GUESTOS.Server
     // 
     // - Customized: custom repair mode. In this mode, the repair items in the repair package are specified by the RepairItem parameter.
     // 
-    // > As detection and repair capabilities improve, the included repair items may increase. For more information about the specific meanings of repair items, see [Image check overview](https://help.aliyun.com/document_detail/439819.html).
+    // > As detection and repair capabilities continue to improve, the included repair items may increase. For more information about the specific meanings of repair items, see [Image check overview](https://help.aliyun.com/document_detail/439819.html).
     shared_ptr<string> repairMode_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
+    // The resource data retention policy.
+    shared_ptr<CreateImagePipelineRequest::ResourceRetentionOptions> resourceRetentionOptions_ {};
+    // The security group.
+    shared_ptr<string> securityGroupId_ {};
     // The system disk size of the intermediate instance. Unit: GiB. Valid values: 20 to 500.
     // 
     // Default value: 40.
@@ -1175,7 +1320,7 @@ namespace Models
     shared_ptr<vector<CreateImagePipelineRequest::Tag>> tag_ {};
     // The content of the image test template. The content size cannot exceed 16 KB. For more information about supported commands, see [Commands supported by Image Builder](https://help.aliyun.com/document_detail/200206.html).
     shared_ptr<string> testContent_ {};
-    // The list of regions to which the destination image is distributed. Valid values of N: 1 to 20.
+    // The list of regions to which the destination image is to be distributed. Valid values of N: 1 to 20.
     // 
     // If you do not specify this parameter, the image is created only in the current region by default.
     shared_ptr<vector<string>> toRegionId_ {};

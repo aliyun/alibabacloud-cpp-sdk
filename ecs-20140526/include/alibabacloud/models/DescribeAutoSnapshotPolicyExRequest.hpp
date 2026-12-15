@@ -88,9 +88,9 @@ namespace Models
 
 
     protected:
-      // The key of tag N of the automatic snapshot policy. Valid values of N: 1 to 20. The tag key cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+      // The tag key of the automatic snapshot policy. Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
       shared_ptr<string> key_ {};
-      // The value of tag N of the automatic snapshot policy. Valid values of N: 1 to 20. The tag value can be an empty string. The tag value can be up to 128 characters in length and cannot contain http:// or https://.
+      // The tag value of the automatic snapshot policy. Valid values of N: 1 to 20. The tag value can be an empty string. It can be up to 128 characters in length and cannot contain http:// or https://.
       shared_ptr<string> value_ {};
     };
 
@@ -179,13 +179,21 @@ namespace Models
   protected:
     // The ID of the automatic snapshot policy.
     shared_ptr<string> autoSnapshotPolicyId_ {};
-    // The name of the automatic snapshot policy. The name must be 2 to 128 characters in length, and can contain letters and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
+    // The name of the automatic snapshot policy. The name must be 2 to 128 characters in length and can contain Unicode letters, including English letters, Chinese characters, and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
     shared_ptr<string> autoSnapshotPolicyName_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The page number. The returned automatic snapshot policy list is displayed in a paging manner. Starting value: 1. Default value: 1.
+    // The page number of the returned automatic snapshot policy.
+    // 
+    // Starting value: 1.
+    // 
+    // Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page when the returned automatic snapshot policy list is displayed in a paging manner. Maximum value: 100. Default value: 10.
+    // The number of entries per page when paging the returned automatic snapshot policy.
+    // 
+    // Maximum value: 100.
+    // 
+    // Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
     // The region ID of the automatic snapshot policy to query. You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
     // 
@@ -197,7 +205,7 @@ namespace Models
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The list of tags.
+    // The tags.
     shared_ptr<vector<DescribeAutoSnapshotPolicyExRequest::Tag>> tag_ {};
   };
 
