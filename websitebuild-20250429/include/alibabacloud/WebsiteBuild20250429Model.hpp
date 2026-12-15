@@ -128,6 +128,9 @@
 #include <alibabacloud/models/CreateAppTokenServiceRequest.hpp>
 #include <alibabacloud/models/CreateAppTokenServiceResponseBody.hpp>
 #include <alibabacloud/models/CreateAppTokenServiceResponse.hpp>
+#include <alibabacloud/models/CreateDesignLoginTicketForPartnerRequest.hpp>
+#include <alibabacloud/models/CreateDesignLoginTicketForPartnerResponseBody.hpp>
+#include <alibabacloud/models/CreateDesignLoginTicketForPartnerResponse.hpp>
 #include <alibabacloud/models/CreateDistributionRequest.hpp>
 #include <alibabacloud/models/CreateDistributionShrinkRequest.hpp>
 #include <alibabacloud/models/CreateDistributionResponseBody.hpp>
@@ -269,6 +272,9 @@
 #include <alibabacloud/models/GetAppSeoTrendsRequest.hpp>
 #include <alibabacloud/models/GetAppSeoTrendsResponseBody.hpp>
 #include <alibabacloud/models/GetAppSeoTrendsResponse.hpp>
+#include <alibabacloud/models/GetAppServiceForPartnerRequest.hpp>
+#include <alibabacloud/models/GetAppServiceForPartnerResponseBody.hpp>
+#include <alibabacloud/models/GetAppServiceForPartnerResponse.hpp>
 #include <alibabacloud/models/GetAppSitemapRequest.hpp>
 #include <alibabacloud/models/GetAppSitemapResponseBody.hpp>
 #include <alibabacloud/models/GetAppSitemapResponse.hpp>
@@ -286,6 +292,9 @@
 #include <alibabacloud/models/GetAppTemplateResponse.hpp>
 #include <alibabacloud/models/GetAppTokenServiceResponseBody.hpp>
 #include <alibabacloud/models/GetAppTokenServiceResponse.hpp>
+#include <alibabacloud/models/GetAppWebsiteRequirementAnalysisForPartnerRequest.hpp>
+#include <alibabacloud/models/GetAppWebsiteRequirementAnalysisForPartnerResponseBody.hpp>
+#include <alibabacloud/models/GetAppWebsiteRequirementAnalysisForPartnerResponse.hpp>
 #include <alibabacloud/models/GetAppWorkspaceDirectoryRequest.hpp>
 #include <alibabacloud/models/GetAppWorkspaceDirectoryResponseBody.hpp>
 #include <alibabacloud/models/GetAppWorkspaceDirectoryResponse.hpp>

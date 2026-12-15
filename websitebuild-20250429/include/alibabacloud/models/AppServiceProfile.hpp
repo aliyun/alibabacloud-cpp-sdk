@@ -14,6 +14,7 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const AppServiceProfile& obj) { 
       DARABONBA_PTR_TO_JSON(BizId, bizId_);
+      DARABONBA_PTR_TO_JSON(DesignDeliveryVersion, designDeliveryVersion_);
       DARABONBA_PTR_TO_JSON(DesignType, designType_);
       DARABONBA_PTR_TO_JSON(DesignTypeText, designTypeText_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
@@ -23,6 +24,7 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, AppServiceProfile& obj) { 
       DARABONBA_PTR_FROM_JSON(BizId, bizId_);
+      DARABONBA_PTR_FROM_JSON(DesignDeliveryVersion, designDeliveryVersion_);
       DARABONBA_PTR_FROM_JSON(DesignType, designType_);
       DARABONBA_PTR_FROM_JSON(DesignTypeText, designTypeText_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
@@ -42,13 +44,20 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->bizId_ == nullptr
-        && this->designType_ == nullptr && this->designTypeText_ == nullptr && this->instanceId_ == nullptr && this->orderId_ == nullptr && this->serviceSpec_ == nullptr
-        && this->serviceSpecText_ == nullptr; };
+        && this->designDeliveryVersion_ == nullptr && this->designType_ == nullptr && this->designTypeText_ == nullptr && this->instanceId_ == nullptr && this->orderId_ == nullptr
+        && this->serviceSpec_ == nullptr && this->serviceSpecText_ == nullptr; };
     // bizId Field Functions 
     bool hasBizId() const { return this->bizId_ != nullptr;};
     void deleteBizId() { this->bizId_ = nullptr;};
     inline string getBizId() const { DARABONBA_PTR_GET_DEFAULT(bizId_, "") };
     inline AppServiceProfile& setBizId(string bizId) { DARABONBA_PTR_SET_VALUE(bizId_, bizId) };
+
+
+    // designDeliveryVersion Field Functions 
+    bool hasDesignDeliveryVersion() const { return this->designDeliveryVersion_ != nullptr;};
+    void deleteDesignDeliveryVersion() { this->designDeliveryVersion_ = nullptr;};
+    inline string getDesignDeliveryVersion() const { DARABONBA_PTR_GET_DEFAULT(designDeliveryVersion_, "") };
+    inline AppServiceProfile& setDesignDeliveryVersion(string designDeliveryVersion) { DARABONBA_PTR_SET_VALUE(designDeliveryVersion_, designDeliveryVersion) };
 
 
     // designType Field Functions 
@@ -96,6 +105,8 @@ namespace Models
   protected:
     // The business ID.
     shared_ptr<string> bizId_ {};
+    // The delivery version recorded when the design service is ordered, such as V1.0 or V2.0. Subsequent changes to the site version do not change the original order record. Existing service orders that do not have this field recorded may not be returned.
+    shared_ptr<string> designDeliveryVersion_ {};
     // The design type.
     shared_ptr<string> designType_ {};
     // The design type description.

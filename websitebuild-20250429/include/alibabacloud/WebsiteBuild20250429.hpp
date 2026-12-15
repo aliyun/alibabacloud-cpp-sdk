@@ -472,6 +472,23 @@ namespace WebsiteBuild20250429
       Models::CreateAppTokenServiceResponse createAppTokenService(const Models::CreateAppTokenServiceRequest &request);
 
       /**
+       * @summary Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+       *
+       * @param request CreateDesignLoginTicketForPartnerRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateDesignLoginTicketForPartnerResponse
+       */
+      Models::CreateDesignLoginTicketForPartnerResponse createDesignLoginTicketForPartnerWithOptions(const Models::CreateDesignLoginTicketForPartnerRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+       *
+       * @param request CreateDesignLoginTicketForPartnerRequest
+       * @return CreateDesignLoginTicketForPartnerResponse
+       */
+      Models::CreateDesignLoginTicketForPartnerResponse createDesignLoginTicketForPartner(const Models::CreateDesignLoginTicketForPartnerRequest &request);
+
+      /**
        * @summary Generates and distributes channel drafts.
        *
        * @description Generates and distributes channel drafts.
@@ -1140,9 +1157,9 @@ namespace WebsiteBuild20250429
       Models::GetAppInstanceEntitlementResponse getAppInstanceEntitlement(const Models::GetAppInstanceEntitlementRequest &request);
 
       /**
-       * @summary Queries the application instance information.
+       * @summary Queries application instance information.
        *
-       * @description Queries the application instance information.
+       * @description Queries application instance information.
        *
        * @param request GetAppInstanceForAdminRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1151,9 +1168,9 @@ namespace WebsiteBuild20250429
       Models::GetAppInstanceForAdminResponse getAppInstanceForAdminWithOptions(const Models::GetAppInstanceForAdminRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the application instance information.
+       * @summary Queries application instance information.
        *
-       * @description Queries the application instance information.
+       * @description Queries application instance information.
        *
        * @param request GetAppInstanceForAdminRequest
        * @return GetAppInstanceForAdminResponse
@@ -1163,7 +1180,7 @@ namespace WebsiteBuild20250429
       /**
        * @summary Queries the details of an instance.
        *
-       * @description Retrieves the configuration information of the code generation plug-in.
+       * @description Retrieves the configuration information of the code generation plugin.
        *
        * @param request GetAppInstanceForPartnerRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1174,7 +1191,7 @@ namespace WebsiteBuild20250429
       /**
        * @summary Queries the details of an instance.
        *
-       * @description Retrieves the configuration information of the code generation plug-in.
+       * @description Retrieves the configuration information of the code generation plugin.
        *
        * @param request GetAppInstanceForPartnerRequest
        * @return GetAppInstanceForPartnerResponse
@@ -1406,6 +1423,23 @@ namespace WebsiteBuild20250429
       Models::GetAppSeoTrendsResponse getAppSeoTrends(const Models::GetAppSeoTrendsRequest &request);
 
       /**
+       * @summary Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+       *
+       * @param request GetAppServiceForPartnerRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetAppServiceForPartnerResponse
+       */
+      Models::GetAppServiceForPartnerResponse getAppServiceForPartnerWithOptions(const Models::GetAppServiceForPartnerRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+       *
+       * @param request GetAppServiceForPartnerRequest
+       * @return GetAppServiceForPartnerResponse
+       */
+      Models::GetAppServiceForPartnerResponse getAppServiceForPartner(const Models::GetAppServiceForPartnerRequest &request);
+
+      /**
        * @summary Retrieves the sitemap.
        *
        * @description Retrieves the configuration information of the code generation plugin.
@@ -1528,6 +1562,23 @@ namespace WebsiteBuild20250429
        * @return GetAppTokenServiceResponse
        */
       Models::GetAppTokenServiceResponse getAppTokenService();
+
+      /**
+       * @summary Queries the website requirement analysis details.
+       *
+       * @param request GetAppWebsiteRequirementAnalysisForPartnerRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetAppWebsiteRequirementAnalysisForPartnerResponse
+       */
+      Models::GetAppWebsiteRequirementAnalysisForPartnerResponse getAppWebsiteRequirementAnalysisForPartnerWithOptions(const Models::GetAppWebsiteRequirementAnalysisForPartnerRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the website requirement analysis details.
+       *
+       * @param request GetAppWebsiteRequirementAnalysisForPartnerRequest
+       * @return GetAppWebsiteRequirementAnalysisForPartnerResponse
+       */
+      Models::GetAppWebsiteRequirementAnalysisForPartnerResponse getAppWebsiteRequirementAnalysisForPartner(const Models::GetAppWebsiteRequirementAnalysisForPartnerRequest &request);
 
       /**
        * @summary Retrieves the directory structure of a workspace.
@@ -2038,7 +2089,7 @@ namespace WebsiteBuild20250429
       Models::ListAppInstanceDomainsResponse listAppInstanceDomains(const Models::ListAppInstanceDomainsRequest &request);
 
       /**
-       * @summary Queries application instances.
+       * @summary Queries a list of application instances.
        *
        * @param tmpReq ListAppInstancesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2047,7 +2098,7 @@ namespace WebsiteBuild20250429
       Models::ListAppInstancesResponse listAppInstancesWithOptions(const Models::ListAppInstancesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries application instances.
+       * @summary Queries a list of application instances.
        *
        * @param request ListAppInstancesRequest
        * @return ListAppInstancesResponse

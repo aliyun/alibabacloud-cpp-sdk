@@ -1537,6 +1537,60 @@ CreateAppTokenServiceResponse Client::createAppTokenService(const CreateAppToken
 }
 
 /**
+ * @summary Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+ *
+ * @param request CreateDesignLoginTicketForPartnerRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateDesignLoginTicketForPartnerResponse
+ */
+CreateDesignLoginTicketForPartnerResponse Client::createDesignLoginTicketForPartnerWithOptions(const CreateDesignLoginTicketForPartnerRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDeliveryFlowId()) {
+    query["DeliveryFlowId"] = request.getDeliveryFlowId();
+  }
+
+  if (!!request.hasDesignerId()) {
+    query["DesignerId"] = request.getDesignerId();
+  }
+
+  if (!!request.hasInstanceId()) {
+    query["InstanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasServiceBizId()) {
+    query["ServiceBizId"] = request.getServiceBizId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateDesignLoginTicketForPartner"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateDesignLoginTicketForPartnerResponse>();
+}
+
+/**
+ * @summary Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+ *
+ * @param request CreateDesignLoginTicketForPartnerRequest
+ * @return CreateDesignLoginTicketForPartnerResponse
+ */
+CreateDesignLoginTicketForPartnerResponse Client::createDesignLoginTicketForPartner(const CreateDesignLoginTicketForPartnerRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createDesignLoginTicketForPartnerWithOptions(request, runtime);
+}
+
+/**
  * @summary Generates and distributes channel drafts.
  *
  * @description Generates and distributes channel drafts.
@@ -3253,9 +3307,9 @@ GetAppInstanceEntitlementResponse Client::getAppInstanceEntitlement(const GetApp
 }
 
 /**
- * @summary Queries the application instance information.
+ * @summary Queries application instance information.
  *
- * @description Queries the application instance information.
+ * @description Queries application instance information.
  *
  * @param request GetAppInstanceForAdminRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3290,9 +3344,9 @@ GetAppInstanceForAdminResponse Client::getAppInstanceForAdminWithOptions(const G
 }
 
 /**
- * @summary Queries the application instance information.
+ * @summary Queries application instance information.
  *
- * @description Queries the application instance information.
+ * @description Queries application instance information.
  *
  * @param request GetAppInstanceForAdminRequest
  * @return GetAppInstanceForAdminResponse
@@ -3305,7 +3359,7 @@ GetAppInstanceForAdminResponse Client::getAppInstanceForAdmin(const GetAppInstan
 /**
  * @summary Queries the details of an instance.
  *
- * @description Retrieves the configuration information of the code generation plug-in.
+ * @description Retrieves the configuration information of the code generation plugin.
  *
  * @param request GetAppInstanceForPartnerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3338,7 +3392,7 @@ GetAppInstanceForPartnerResponse Client::getAppInstanceForPartnerWithOptions(con
 /**
  * @summary Queries the details of an instance.
  *
- * @description Retrieves the configuration information of the code generation plug-in.
+ * @description Retrieves the configuration information of the code generation plugin.
  *
  * @param request GetAppInstanceForPartnerRequest
  * @return GetAppInstanceForPartnerResponse
@@ -3875,6 +3929,52 @@ GetAppSeoTrendsResponse Client::getAppSeoTrends(const GetAppSeoTrendsRequest &re
 }
 
 /**
+ * @summary Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+ *
+ * @param request GetAppServiceForPartnerRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetAppServiceForPartnerResponse
+ */
+GetAppServiceForPartnerResponse Client::getAppServiceForPartnerWithOptions(const GetAppServiceForPartnerRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBizId()) {
+    query["BizId"] = request.getBizId();
+  }
+
+  if (!!request.hasInstanceId()) {
+    query["InstanceId"] = request.getInstanceId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetAppServiceForPartner"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetAppServiceForPartnerResponse>();
+}
+
+/**
+ * @summary Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+ *
+ * @param request GetAppServiceForPartnerRequest
+ * @return GetAppServiceForPartnerResponse
+ */
+GetAppServiceForPartnerResponse Client::getAppServiceForPartner(const GetAppServiceForPartnerRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getAppServiceForPartnerWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves the sitemap.
  *
  * @description Retrieves the configuration information of the code generation plugin.
@@ -4154,6 +4254,48 @@ GetAppTokenServiceResponse Client::getAppTokenServiceWithOptions(const Darabonba
 GetAppTokenServiceResponse Client::getAppTokenService() {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getAppTokenServiceWithOptions(runtime);
+}
+
+/**
+ * @summary Queries the website requirement analysis details.
+ *
+ * @param request GetAppWebsiteRequirementAnalysisForPartnerRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetAppWebsiteRequirementAnalysisForPartnerResponse
+ */
+GetAppWebsiteRequirementAnalysisForPartnerResponse Client::getAppWebsiteRequirementAnalysisForPartnerWithOptions(const GetAppWebsiteRequirementAnalysisForPartnerRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasInstanceId()) {
+    query["InstanceId"] = request.getInstanceId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetAppWebsiteRequirementAnalysisForPartner"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetAppWebsiteRequirementAnalysisForPartnerResponse>();
+}
+
+/**
+ * @summary Queries the website requirement analysis details.
+ *
+ * @param request GetAppWebsiteRequirementAnalysisForPartnerRequest
+ * @return GetAppWebsiteRequirementAnalysisForPartnerResponse
+ */
+GetAppWebsiteRequirementAnalysisForPartnerResponse Client::getAppWebsiteRequirementAnalysisForPartner(const GetAppWebsiteRequirementAnalysisForPartnerRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getAppWebsiteRequirementAnalysisForPartnerWithOptions(request, runtime);
 }
 
 /**
@@ -5559,7 +5701,7 @@ ListAppInstanceDomainsResponse Client::listAppInstanceDomains(const ListAppInsta
 }
 
 /**
- * @summary Queries application instances.
+ * @summary Queries a list of application instances.
  *
  * @param tmpReq ListAppInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5660,7 +5802,7 @@ ListAppInstancesResponse Client::listAppInstancesWithOptions(const ListAppInstan
 }
 
 /**
- * @summary Queries application instances.
+ * @summary Queries a list of application instances.
  *
  * @param request ListAppInstancesRequest
  * @return ListAppInstancesResponse

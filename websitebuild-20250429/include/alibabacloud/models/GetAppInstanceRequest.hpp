@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The business ID.
     shared_ptr<string> bizId_ {};
-    // Optional. Default value: false. If you set this parameter to true, you must specify BizId. Only the owner of the native instance can apply for logon-free access to the console.
+    // Optional. Default value: false. If you set this parameter to true, you must specify BizId. Only the owner of the native instance can apply for password-free logon access to the console.
     shared_ptr<bool> includeInstanceLoginUrl_ {};
   };
 
