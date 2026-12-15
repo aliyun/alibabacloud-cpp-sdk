@@ -1730,6 +1730,106 @@ CreateSlsLogDispatchResponse Client::createSlsLogDispatch(const CreateSlsLogDisp
 }
 
 /**
+ * @summary Creates a TLS inspection policy.
+ *
+ * @description For a TLS inspection policy to take effect, all the following conditions must be met:
+ * 1. A TLS inspection scope is configured in the TLS inspection policy. You can call the CreateTlsInspectScope operation to create a TLS inspection scope.
+ * 2. Firewall protection is enabled for the source IP addresses in the TLS inspection scope. You can call the PutEnableFwSwitch operation to enable firewall protection.
+ * 3. The TLS policy is associated with a Cloud Firewall instance. You can call the CreateTlsInspectAssociation operation to create an association.
+ * 4. The TLS inspection policy is enabled. You can call the UpdateTlsInspectRule operation to change the status of the TLS inspection policy.
+ * Requirements for the PCA certificate used for TLS inspection:
+ * - Supports the RSA encryption algorithm with a key length of 2048 or 4096 bits.
+ * - Supports the ECC encryption algorithm with a key length of 256 bits.
+ * - Does not support the SM2 encryption algorithm.
+ * - Does not support expired certificates.
+ *
+ * @param request CreateTlsInspectRuleRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateTlsInspectRuleResponse
+ */
+CreateTlsInspectRuleResponse Client::createTlsInspectRuleWithOptions(const CreateTlsInspectRuleRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCaCertId()) {
+    query["CaCertId"] = request.getCaCertId();
+  }
+
+  if (!!request.hasCertVerifyMode()) {
+    query["CertVerifyMode"] = request.getCertVerifyMode();
+  }
+
+  if (!!request.hasDomainMatchMode()) {
+    query["DomainMatchMode"] = request.getDomainMatchMode();
+  }
+
+  if (!!request.hasDomains()) {
+    query["Domains"] = request.getDomains();
+  }
+
+  if (!!request.hasExcludeBuiltInDomains()) {
+    query["ExcludeBuiltInDomains"] = request.getExcludeBuiltInDomains();
+  }
+
+  if (!!request.hasHandshakeFailBypassTtl()) {
+    query["HandshakeFailBypassTtl"] = request.getHandshakeFailBypassTtl();
+  }
+
+  if (!!request.hasHandshakeFailPolicy()) {
+    query["HandshakeFailPolicy"] = request.getHandshakeFailPolicy();
+  }
+
+  if (!!request.hasSniVerifyMode()) {
+    query["SniVerifyMode"] = request.getSniVerifyMode();
+  }
+
+  if (!!request.hasTlsInspectRuleDescription()) {
+    query["TlsInspectRuleDescription"] = request.getTlsInspectRuleDescription();
+  }
+
+  if (!!request.hasTlsInspectRuleName()) {
+    query["TlsInspectRuleName"] = request.getTlsInspectRuleName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateTlsInspectRule"},
+    {"version" , "2017-12-07"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateTlsInspectRuleResponse>();
+}
+
+/**
+ * @summary Creates a TLS inspection policy.
+ *
+ * @description For a TLS inspection policy to take effect, all the following conditions must be met:
+ * 1. A TLS inspection scope is configured in the TLS inspection policy. You can call the CreateTlsInspectScope operation to create a TLS inspection scope.
+ * 2. Firewall protection is enabled for the source IP addresses in the TLS inspection scope. You can call the PutEnableFwSwitch operation to enable firewall protection.
+ * 3. The TLS policy is associated with a Cloud Firewall instance. You can call the CreateTlsInspectAssociation operation to create an association.
+ * 4. The TLS inspection policy is enabled. You can call the UpdateTlsInspectRule operation to change the status of the TLS inspection policy.
+ * Requirements for the PCA certificate used for TLS inspection:
+ * - Supports the RSA encryption algorithm with a key length of 2048 or 4096 bits.
+ * - Supports the ECC encryption algorithm with a key length of 256 bits.
+ * - Does not support the SM2 encryption algorithm.
+ * - Does not support expired certificates.
+ *
+ * @param request CreateTlsInspectRuleRequest
+ * @return CreateTlsInspectRuleResponse
+ */
+CreateTlsInspectRuleResponse Client::createTlsInspectRule(const CreateTlsInspectRuleRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createTlsInspectRuleWithOptions(request, runtime);
+}
+
+/**
  * @summary Creates a VPC firewall for a transit router. Before you begin: (1) Purchase Cloud Firewall. (2) A CEN instance is created and an Enterprise Edition forward routing transit router is enabled. (3) The synchronization of the TR to Cloud Firewall is complete.
  *
  * @description Creates a virtual private cloud (VPC) firewall for an Enterprise Edition transit router (TR). Before calling this operation, you must create a CEN instance and an Enterprise Edition transit router in the CEN console, and synchronize the transit router to Cloud Firewall. Then, call this operation by using the CenId, TransitRouterId, RegionNo, and RouteMode parameters.
@@ -3517,6 +3617,54 @@ DeleteSecurityProxyResponse Client::deleteSecurityProxyWithOptions(const DeleteS
 DeleteSecurityProxyResponse Client::deleteSecurityProxy(const DeleteSecurityProxyRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return deleteSecurityProxyWithOptions(request, runtime);
+}
+
+/**
+ * @summary Deletes a TLS inspection policy.
+ *
+ * @description - If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.
+ * - Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.
+ *
+ * @param request DeleteTlsInspectRuleRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteTlsInspectRuleResponse
+ */
+DeleteTlsInspectRuleResponse Client::deleteTlsInspectRuleWithOptions(const DeleteTlsInspectRuleRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasTlsInspectRuleId()) {
+    query["TlsInspectRuleId"] = request.getTlsInspectRuleId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteTlsInspectRule"},
+    {"version" , "2017-12-07"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteTlsInspectRuleResponse>();
+}
+
+/**
+ * @summary Deletes a TLS inspection policy.
+ *
+ * @description - If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.
+ * - Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.
+ *
+ * @param request DeleteTlsInspectRuleRequest
+ * @return DeleteTlsInspectRuleResponse
+ */
+DeleteTlsInspectRuleResponse Client::deleteTlsInspectRule(const DeleteTlsInspectRuleRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteTlsInspectRuleWithOptions(request, runtime);
 }
 
 /**
@@ -15797,6 +15945,80 @@ ListTlsInspectCACertificatesResponse Client::listTlsInspectCACertificates(const 
 }
 
 /**
+ * @summary Queries TLS inspection policies.
+ *
+ * @param request ListTlsInspectRulesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListTlsInspectRulesResponse
+ */
+ListTlsInspectRulesResponse Client::listTlsInspectRulesWithOptions(const ListTlsInspectRulesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAssociationStatus()) {
+    query["AssociationStatus"] = request.getAssociationStatus();
+  }
+
+  if (!!request.hasCurrentPage()) {
+    query["CurrentPage"] = request.getCurrentPage();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasSource()) {
+    query["Source"] = request.getSource();
+  }
+
+  if (!!request.hasTlsInspectRuleDescription()) {
+    query["TlsInspectRuleDescription"] = request.getTlsInspectRuleDescription();
+  }
+
+  if (!!request.hasTlsInspectRuleId()) {
+    query["TlsInspectRuleId"] = request.getTlsInspectRuleId();
+  }
+
+  if (!!request.hasTlsInspectRuleName()) {
+    query["TlsInspectRuleName"] = request.getTlsInspectRuleName();
+  }
+
+  if (!!request.hasTlsInspectRuleStatus()) {
+    query["TlsInspectRuleStatus"] = request.getTlsInspectRuleStatus();
+  }
+
+  if (!!request.hasTlsInspectScopeId()) {
+    query["TlsInspectScopeId"] = request.getTlsInspectScopeId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListTlsInspectRules"},
+    {"version" , "2017-12-07"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListTlsInspectRulesResponse>();
+}
+
+/**
+ * @summary Queries TLS inspection policies.
+ *
+ * @param request ListTlsInspectRulesRequest
+ * @return ListTlsInspectRulesResponse
+ */
+ListTlsInspectRulesResponse Client::listTlsInspectRules(const ListTlsInspectRulesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listTlsInspectRulesWithOptions(request, runtime);
+}
+
+/**
  * @summary Performs a paged query on the web filtering rules. Supports paging and exact filtering by web filtering template ID, rule ID, and rule action.
  *
  * @param request ListWebFilterRulesRequest
@@ -17763,10 +17985,10 @@ ModifyUserSlsLogStorageTimeResponse Client::modifyUserSlsLogStorageTime(const Mo
 }
 
 /**
- * @summary Modifies the ACL engine mode for a VPC firewall.
+ * @summary Modifies the access control engine mode of a virtual private cloud (VPC) firewall.
  *
- * @description ## QPS limit
- * This API is limited to 10 queries per second (QPS) per user. Calls that exceed this limit are throttled. This may affect your business. Plan your API calls accordingly.
+ * @description ## Rate limit
+ * The rate limit for this API operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency.
  *
  * @param request ModifyVpcFirewallAclEngineModeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17805,10 +18027,10 @@ ModifyVpcFirewallAclEngineModeResponse Client::modifyVpcFirewallAclEngineModeWit
 }
 
 /**
- * @summary Modifies the ACL engine mode for a VPC firewall.
+ * @summary Modifies the access control engine mode of a virtual private cloud (VPC) firewall.
  *
- * @description ## QPS limit
- * This API is limited to 10 queries per second (QPS) per user. Calls that exceed this limit are throttled. This may affect your business. Plan your API calls accordingly.
+ * @description ## Rate limit
+ * The rate limit for this API operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency.
  *
  * @param request ModifyVpcFirewallAclEngineModeRequest
  * @return ModifyVpcFirewallAclEngineModeResponse
@@ -19600,6 +19822,96 @@ UpdateSecurityProxyResponse Client::updateSecurityProxyWithOptions(const UpdateS
 UpdateSecurityProxyResponse Client::updateSecurityProxy(const UpdateSecurityProxyRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return updateSecurityProxyWithOptions(request, runtime);
+}
+
+/**
+ * @summary Modifies a TLS inspection policy.
+ *
+ * @param request UpdateTlsInspectRuleRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateTlsInspectRuleResponse
+ */
+UpdateTlsInspectRuleResponse Client::updateTlsInspectRuleWithOptions(const UpdateTlsInspectRuleRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCaCertId()) {
+    query["CaCertId"] = request.getCaCertId();
+  }
+
+  if (!!request.hasCertVerifyMode()) {
+    query["CertVerifyMode"] = request.getCertVerifyMode();
+  }
+
+  if (!!request.hasClearDomains()) {
+    query["ClearDomains"] = request.getClearDomains();
+  }
+
+  if (!!request.hasDomainMatchMode()) {
+    query["DomainMatchMode"] = request.getDomainMatchMode();
+  }
+
+  if (!!request.hasDomains()) {
+    query["Domains"] = request.getDomains();
+  }
+
+  if (!!request.hasExcludeBuiltInDomains()) {
+    query["ExcludeBuiltInDomains"] = request.getExcludeBuiltInDomains();
+  }
+
+  if (!!request.hasHandshakeFailBypassTtl()) {
+    query["HandshakeFailBypassTtl"] = request.getHandshakeFailBypassTtl();
+  }
+
+  if (!!request.hasHandshakeFailPolicy()) {
+    query["HandshakeFailPolicy"] = request.getHandshakeFailPolicy();
+  }
+
+  if (!!request.hasSniVerifyMode()) {
+    query["SniVerifyMode"] = request.getSniVerifyMode();
+  }
+
+  if (!!request.hasTlsInspectRuleDescription()) {
+    query["TlsInspectRuleDescription"] = request.getTlsInspectRuleDescription();
+  }
+
+  if (!!request.hasTlsInspectRuleId()) {
+    query["TlsInspectRuleId"] = request.getTlsInspectRuleId();
+  }
+
+  if (!!request.hasTlsInspectRuleName()) {
+    query["TlsInspectRuleName"] = request.getTlsInspectRuleName();
+  }
+
+  if (!!request.hasTlsInspectRuleStatus()) {
+    query["TlsInspectRuleStatus"] = request.getTlsInspectRuleStatus();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateTlsInspectRule"},
+    {"version" , "2017-12-07"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateTlsInspectRuleResponse>();
+}
+
+/**
+ * @summary Modifies a TLS inspection policy.
+ *
+ * @param request UpdateTlsInspectRuleRequest
+ * @return UpdateTlsInspectRuleResponse
+ */
+UpdateTlsInspectRuleResponse Client::updateTlsInspectRule(const UpdateTlsInspectRuleRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateTlsInspectRuleWithOptions(request, runtime);
 }
 
 /**

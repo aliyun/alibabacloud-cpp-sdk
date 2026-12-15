@@ -526,6 +526,45 @@ namespace Cloudfw20171207
       Models::CreateSlsLogDispatchResponse createSlsLogDispatch(const Models::CreateSlsLogDispatchRequest &request);
 
       /**
+       * @summary Creates a TLS inspection policy.
+       *
+       * @description For a TLS inspection policy to take effect, all the following conditions must be met:
+       * 1. A TLS inspection scope is configured in the TLS inspection policy. You can call the CreateTlsInspectScope operation to create a TLS inspection scope.
+       * 2. Firewall protection is enabled for the source IP addresses in the TLS inspection scope. You can call the PutEnableFwSwitch operation to enable firewall protection.
+       * 3. The TLS policy is associated with a Cloud Firewall instance. You can call the CreateTlsInspectAssociation operation to create an association.
+       * 4. The TLS inspection policy is enabled. You can call the UpdateTlsInspectRule operation to change the status of the TLS inspection policy.
+       * Requirements for the PCA certificate used for TLS inspection:
+       * - Supports the RSA encryption algorithm with a key length of 2048 or 4096 bits.
+       * - Supports the ECC encryption algorithm with a key length of 256 bits.
+       * - Does not support the SM2 encryption algorithm.
+       * - Does not support expired certificates.
+       *
+       * @param request CreateTlsInspectRuleRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateTlsInspectRuleResponse
+       */
+      Models::CreateTlsInspectRuleResponse createTlsInspectRuleWithOptions(const Models::CreateTlsInspectRuleRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a TLS inspection policy.
+       *
+       * @description For a TLS inspection policy to take effect, all the following conditions must be met:
+       * 1. A TLS inspection scope is configured in the TLS inspection policy. You can call the CreateTlsInspectScope operation to create a TLS inspection scope.
+       * 2. Firewall protection is enabled for the source IP addresses in the TLS inspection scope. You can call the PutEnableFwSwitch operation to enable firewall protection.
+       * 3. The TLS policy is associated with a Cloud Firewall instance. You can call the CreateTlsInspectAssociation operation to create an association.
+       * 4. The TLS inspection policy is enabled. You can call the UpdateTlsInspectRule operation to change the status of the TLS inspection policy.
+       * Requirements for the PCA certificate used for TLS inspection:
+       * - Supports the RSA encryption algorithm with a key length of 2048 or 4096 bits.
+       * - Supports the ECC encryption algorithm with a key length of 256 bits.
+       * - Does not support the SM2 encryption algorithm.
+       * - Does not support expired certificates.
+       *
+       * @param request CreateTlsInspectRuleRequest
+       * @return CreateTlsInspectRuleResponse
+       */
+      Models::CreateTlsInspectRuleResponse createTlsInspectRule(const Models::CreateTlsInspectRuleRequest &request);
+
+      /**
        * @summary Creates a VPC firewall for a transit router. Before you begin: (1) Purchase Cloud Firewall. (2) A CEN instance is created and an Enterprise Edition forward routing transit router is enabled. (3) The synchronization of the TR to Cloud Firewall is complete.
        *
        * @description Creates a virtual private cloud (VPC) firewall for an Enterprise Edition transit router (TR). Before calling this operation, you must create a CEN instance and an Enterprise Edition transit router in the CEN console, and synchronize the transit router to Cloud Firewall. Then, call this operation by using the CenId, TransitRouterId, RegionNo, and RouteMode parameters.
@@ -1136,6 +1175,29 @@ namespace Cloudfw20171207
        * @return DeleteSecurityProxyResponse
        */
       Models::DeleteSecurityProxyResponse deleteSecurityProxy(const Models::DeleteSecurityProxyRequest &request);
+
+      /**
+       * @summary Deletes a TLS inspection policy.
+       *
+       * @description - If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.
+       * - Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.
+       *
+       * @param request DeleteTlsInspectRuleRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteTlsInspectRuleResponse
+       */
+      Models::DeleteTlsInspectRuleResponse deleteTlsInspectRuleWithOptions(const Models::DeleteTlsInspectRuleRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a TLS inspection policy.
+       *
+       * @description - If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.
+       * - Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.
+       *
+       * @param request DeleteTlsInspectRuleRequest
+       * @return DeleteTlsInspectRuleResponse
+       */
+      Models::DeleteTlsInspectRuleResponse deleteTlsInspectRule(const Models::DeleteTlsInspectRuleRequest &request);
 
       /**
        * @summary Deletes a VPC firewall for a transit router.
@@ -4931,6 +4993,23 @@ namespace Cloudfw20171207
       Models::ListTlsInspectCACertificatesResponse listTlsInspectCACertificates(const Models::ListTlsInspectCACertificatesRequest &request);
 
       /**
+       * @summary Queries TLS inspection policies.
+       *
+       * @param request ListTlsInspectRulesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListTlsInspectRulesResponse
+       */
+      Models::ListTlsInspectRulesResponse listTlsInspectRulesWithOptions(const Models::ListTlsInspectRulesRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries TLS inspection policies.
+       *
+       * @param request ListTlsInspectRulesRequest
+       * @return ListTlsInspectRulesResponse
+       */
+      Models::ListTlsInspectRulesResponse listTlsInspectRules(const Models::ListTlsInspectRulesRequest &request);
+
+      /**
        * @summary Performs a paged query on the web filtering rules. Supports paging and exact filtering by web filtering template ID, rule ID, and rule action.
        *
        * @param request ListWebFilterRulesRequest
@@ -5535,10 +5614,10 @@ namespace Cloudfw20171207
       Models::ModifyUserSlsLogStorageTimeResponse modifyUserSlsLogStorageTime(const Models::ModifyUserSlsLogStorageTimeRequest &request);
 
       /**
-       * @summary Modifies the ACL engine mode for a VPC firewall.
+       * @summary Modifies the access control engine mode of a virtual private cloud (VPC) firewall.
        *
-       * @description ## QPS limit
-       * This API is limited to 10 queries per second (QPS) per user. Calls that exceed this limit are throttled. This may affect your business. Plan your API calls accordingly.
+       * @description ## Rate limit
+       * The rate limit for this API operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency.
        *
        * @param request ModifyVpcFirewallAclEngineModeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5547,10 +5626,10 @@ namespace Cloudfw20171207
       Models::ModifyVpcFirewallAclEngineModeResponse modifyVpcFirewallAclEngineModeWithOptions(const Models::ModifyVpcFirewallAclEngineModeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the ACL engine mode for a VPC firewall.
+       * @summary Modifies the access control engine mode of a virtual private cloud (VPC) firewall.
        *
-       * @description ## QPS limit
-       * This API is limited to 10 queries per second (QPS) per user. Calls that exceed this limit are throttled. This may affect your business. Plan your API calls accordingly.
+       * @description ## Rate limit
+       * The rate limit for this API operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency.
        *
        * @param request ModifyVpcFirewallAclEngineModeRequest
        * @return ModifyVpcFirewallAclEngineModeResponse
@@ -6179,6 +6258,23 @@ namespace Cloudfw20171207
        * @return UpdateSecurityProxyResponse
        */
       Models::UpdateSecurityProxyResponse updateSecurityProxy(const Models::UpdateSecurityProxyRequest &request);
+
+      /**
+       * @summary Modifies a TLS inspection policy.
+       *
+       * @param request UpdateTlsInspectRuleRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateTlsInspectRuleResponse
+       */
+      Models::UpdateTlsInspectRuleResponse updateTlsInspectRuleWithOptions(const Models::UpdateTlsInspectRuleRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Modifies a TLS inspection policy.
+       *
+       * @param request UpdateTlsInspectRuleRequest
+       * @return UpdateTlsInspectRuleResponse
+       */
+      Models::UpdateTlsInspectRuleResponse updateTlsInspectRule(const Models::UpdateTlsInspectRuleRequest &request);
 
       /**
        * @summary Updates the actions and match conditions of web filtering rules in batches. You can update up to 20 rules at a time. The rule IDs in the list must be unique.

@@ -74,6 +74,9 @@
 #include <alibabacloud/models/CreateSlsLogDispatchRequest.hpp>
 #include <alibabacloud/models/CreateSlsLogDispatchResponseBody.hpp>
 #include <alibabacloud/models/CreateSlsLogDispatchResponse.hpp>
+#include <alibabacloud/models/CreateTlsInspectRuleRequest.hpp>
+#include <alibabacloud/models/CreateTlsInspectRuleResponseBody.hpp>
+#include <alibabacloud/models/CreateTlsInspectRuleResponse.hpp>
 #include <alibabacloud/models/CreateTrFirewallV2Request.hpp>
 #include <alibabacloud/models/CreateTrFirewallV2ResponseBody.hpp>
 #include <alibabacloud/models/CreateTrFirewallV2Response.hpp>
@@ -161,6 +164,9 @@
 #include <alibabacloud/models/DeleteSecurityProxyRequest.hpp>
 #include <alibabacloud/models/DeleteSecurityProxyResponseBody.hpp>
 #include <alibabacloud/models/DeleteSecurityProxyResponse.hpp>
+#include <alibabacloud/models/DeleteTlsInspectRuleRequest.hpp>
+#include <alibabacloud/models/DeleteTlsInspectRuleResponseBody.hpp>
+#include <alibabacloud/models/DeleteTlsInspectRuleResponse.hpp>
 #include <alibabacloud/models/DeleteTrFirewallV2Request.hpp>
 #include <alibabacloud/models/DeleteTrFirewallV2ResponseBody.hpp>
 #include <alibabacloud/models/DeleteTrFirewallV2Response.hpp>
@@ -736,6 +742,9 @@
 #include <alibabacloud/models/ListTlsInspectCACertificatesRequest.hpp>
 #include <alibabacloud/models/ListTlsInspectCACertificatesResponseBody.hpp>
 #include <alibabacloud/models/ListTlsInspectCACertificatesResponse.hpp>
+#include <alibabacloud/models/ListTlsInspectRulesRequest.hpp>
+#include <alibabacloud/models/ListTlsInspectRulesResponseBody.hpp>
+#include <alibabacloud/models/ListTlsInspectRulesResponse.hpp>
 #include <alibabacloud/models/ListWebFilterRulesRequest.hpp>
 #include <alibabacloud/models/ListWebFilterRulesResponseBody.hpp>
 #include <alibabacloud/models/ListWebFilterRulesResponse.hpp>
@@ -915,6 +924,9 @@
 #include <alibabacloud/models/UpdateSecurityProxyRequest.hpp>
 #include <alibabacloud/models/UpdateSecurityProxyResponseBody.hpp>
 #include <alibabacloud/models/UpdateSecurityProxyResponse.hpp>
+#include <alibabacloud/models/UpdateTlsInspectRuleRequest.hpp>
+#include <alibabacloud/models/UpdateTlsInspectRuleResponseBody.hpp>
+#include <alibabacloud/models/UpdateTlsInspectRuleResponse.hpp>
 #include <alibabacloud/models/UpdateWebFilterRulesRequest.hpp>
 #include <alibabacloud/models/UpdateWebFilterRulesShrinkRequest.hpp>
 #include <alibabacloud/models/UpdateWebFilterRulesResponseBody.hpp>

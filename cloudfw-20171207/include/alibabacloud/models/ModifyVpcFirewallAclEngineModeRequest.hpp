@@ -59,15 +59,13 @@ namespace Models
   protected:
     // The UID of the Cloud Firewall member account.
     shared_ptr<string> memberUid_ {};
-    // Specifies whether to enable strict mode.
-    // 
+    // Specifies whether to enable strict mode. Valid values:
     // - 1: strict mode
-    // 
     // - 0: loose mode
     // 
     // This parameter is required.
     shared_ptr<string> strictMode_ {};
-    // The instance ID of the VPC border firewall.
+    // The instance ID of the virtual private cloud (VPC) firewalls.
     // 
     // This parameter is required.
     shared_ptr<string> vpcFirewallId_ {};
