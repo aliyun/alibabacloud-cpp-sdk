@@ -162,9 +162,9 @@ namespace Models
 
 
     protected:
-      // The list of valid logon methods. An empty array is returned if no methods are available.
+      // The list of valid logon methods. An empty array is returned if no methods are currently available.
       shared_ptr<vector<Module::LoginMethods>> loginMethods_ {};
-      // The allowed registration types for the instance. The standard logon mode supports PHONE_OTP.
+      // The registration types allowed for the instance. The formal logon mode supports PHONE_OTP.
       shared_ptr<vector<string>> supportedTypes_ {};
     };
 
@@ -282,7 +282,7 @@ namespace Models
     shared_ptr<vector<Darabonba::Json>> errorArgs_ {};
     // The reserved pagination field. The current implementation does not return results by page, so this field is typically not returned.
     shared_ptr<int32_t> maxResults_ {};
-    // The list of currently valid logon methods and the allowed registration types for the instance.
+    // The list of currently valid logon methods and allowed registration types for the instance.
     shared_ptr<ListAppLoginMethodsResponseBody::Module> module_ {};
     // The reserved pagination cursor field. The current implementation does not have subsequent pages, so this field is typically not returned.
     shared_ptr<string> nextToken_ {};

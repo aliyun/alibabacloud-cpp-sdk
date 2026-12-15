@@ -132,11 +132,11 @@ namespace Models
       protected:
         // The logon challenge ID.
         shared_ptr<string> challengeId_ {};
-        // The validity period of the challenge in seconds.
+        // The challenge validity period in seconds.
         shared_ptr<int32_t> expiresIn_ {};
-        // The number of seconds to wait before resending the verification code.
+        // The wait time in seconds before the verification code can be resent.
         shared_ptr<int32_t> resendAfterSeconds_ {};
-        // The logon method type. The initial version supports PHONE_OTP.
+        // The logon method type. The first version supports PHONE_OTP.
         shared_ptr<string> type_ {};
       };
 
@@ -172,7 +172,7 @@ namespace Models
       shared_ptr<Module::Challenge> challenge_ {};
       // The logon flow returned when the v2 status is CONTINUE.
       shared_ptr<AppLoginFlow> flow_ {};
-      // Returns CONTINUE for v2, and CHALLENGE_REQUIRED upon success in legacy mode.
+      // The status. Returns CONTINUE for v2 and CHALLENGE_REQUIRED upon success in legacy mode.
       shared_ptr<string> status_ {};
     };
 
@@ -263,25 +263,25 @@ namespace Models
   protected:
     // The access denial details returned by the gateway, typically a JSON string. Used only when authentication fails and the gateway provides details.
     shared_ptr<string> accessDeniedDetail_ {};
-    // Specifies whether the error response allows retries. If true is returned, you can determine whether to retry based on the error message.
+    // Indicates whether retries are allowed for error responses. If true is returned, you can decide whether to retry based on the error message.
     shared_ptr<bool> allowRetry_ {};
-    // The application name carried in the response, used to locate the service that generated the response.
+    // The application name returned in the response, used to locate the service that generated the response.
     shared_ptr<string> appName_ {};
-    // The dynamic error code carried in the response, used to supplement error diagnostics.
+    // The dynamic error code returned in the response, used to supplement error diagnostics.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic error message carried in the response, used to supplement the error context.
+    // The dynamic error message returned in the response, used to supplement error context.
     shared_ptr<string> dynamicMessage_ {};
-    // The list of parameters for the error message. Returned only when the error response carries parameters.
+    // The parameter list of the error message. Returned only when the error response carries parameters.
     shared_ptr<vector<Darabonba::Json>> errorArgs_ {};
-    // The logon initiation result, which returns a flow or a challenge based on the selected mode.
+    // The logon initiation result. Returns a flow or a challenge based on the selected mode.
     shared_ptr<StartAppInstanceLoginForPartnerResponseBody::Module> module_ {};
     // The unique identifier of the API request, used to correlate request logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The root cause error code carried in the response for issue troubleshooting.
+    // The root cause error code returned in the response for issue troubleshooting.
     shared_ptr<string> rootErrorCode_ {};
-    // The root cause error description carried in the response for issue troubleshooting.
+    // The root cause error description returned in the response for issue troubleshooting.
     shared_ptr<string> rootErrorMsg_ {};
-    // The synchronous execution flag in the common response. Refer to Module for the business processing result.
+    // The synchronous execution flag in the common response. Check Module for the business processing result.
     shared_ptr<bool> synchro_ {};
   };
 

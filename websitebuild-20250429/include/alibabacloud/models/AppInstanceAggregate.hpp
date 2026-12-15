@@ -145,13 +145,13 @@ namespace Models
 
 
     protected:
-      // The tag key of the instance. Valid values of N: **1** to **20**. The value cannot be an empty string.
+      // The tag key of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it cannot be an empty string.
       // 
-      // The value can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. The value cannot contain `http://` or `https://`.
+      // The tag key can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
       shared_ptr<string> tagKey_ {};
-      // The tag value of the instance. Valid values of N: **1** to **20**. The value can be an empty string.
+      // The tag value of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it can be an empty string.
       // 
-      // The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. The value cannot contain `http://` or `https://`.
+      // The tag value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
       shared_ptr<string> tagValue_ {};
     };
 
@@ -275,7 +275,7 @@ namespace Models
         shared_ptr<string> bizId_ {};
         // The creation time.
         shared_ptr<string> gmtCreate_ {};
-        // The update time.
+        // The modification time.
         shared_ptr<string> gmtModified_ {};
         // The record ID.
         shared_ptr<string> id_ {};
@@ -351,7 +351,7 @@ namespace Models
 
 
     protected:
-      // 0 indicates that an empty session exists.
+      // A value of 0 indicates an empty conversation.
       shared_ptr<int64_t> chatNum_ {};
     };
 
@@ -656,7 +656,7 @@ namespace Models
     shared_ptr<string> brandKnowledgeDomainType_ {};
     // The build type.
     shared_ptr<string> buildType_ {};
-    // The associated session information. The value is null if no session is associated.
+    // The value is null when no conversation is associated.
     shared_ptr<AppInstanceAggregate::ConversationInfo> conversationInfo_ {};
     // The creation time.
     shared_ptr<string> createTime_ {};
@@ -676,7 +676,7 @@ namespace Models
     shared_ptr<string> espBizId_ {};
     // The deletion time.
     shared_ptr<string> gmtDelete_ {};
-    // The update time.
+    // The modification time.
     shared_ptr<string> gmtModified_ {};
     // The publish time.
     shared_ptr<string> gmtPublish_ {};
@@ -684,7 +684,7 @@ namespace Models
     shared_ptr<string> iconUrl_ {};
     // The application name.
     shared_ptr<string> name_ {};
-    // The current offline status. A value of true indicates that the website is currently offline. A value of false indicates that the website is not offline. Historical offline reasons do not determine the current status. If the current status cannot be determined or the legacy response does not contain this field, the caller must not default an unknown status to online.
+    // The current offline status. A value of true indicates that the website is currently offline. A value of false indicates that the website is not offline, and historical offline reasons do not determine the current status. If the current status cannot be determined or a legacy response may not contain this field, the caller must not default an unknown status to online.
     shared_ptr<bool> offline_ {};
     // The partner details.
     shared_ptr<AppInstanceAggregate::PartnerDetail> partnerDetail_ {};

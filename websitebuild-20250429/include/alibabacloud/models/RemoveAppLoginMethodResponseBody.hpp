@@ -88,9 +88,9 @@ namespace Models
 
 
     protected:
-      // The logon method ID in lowercase UUID format. You can obtain the ID from the registration result or list.
+      // The ID of the logon method in lowercase UUID format. You can obtain the ID from the registration result or the list.
       shared_ptr<string> loginMethodId_ {};
-      // true indicates that a valid record is removed, and false indicates that the instance does not have the valid record. Retrying the same request returns the original response.
+      // Indicates whether a valid record was removed. A value of true indicates that a valid record was removed. A value of false indicates that the instance does not have the valid record. If you retry the same request, the original receipt is returned.
       shared_ptr<bool> removed_ {};
     };
 
@@ -179,25 +179,25 @@ namespace Models
 
 
   protected:
-    // The access denial details returned by the gateway, typically a JSON string. Used only when authentication fails and the gateway provides details.
+    // The details of the access denial returned by the gateway, typically a JSON string. This parameter is used only when authentication fails and the gateway provides details.
     shared_ptr<string> accessDeniedDetail_ {};
-    // Specifies whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.
+    // Indicates whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.
     shared_ptr<bool> allowRetry_ {};
-    // The application name returned in the response, used to locate the service that generated the response.
+    // The application name returned in the response, which is used to locate the service that generated the response.
     shared_ptr<string> appName_ {};
-    // The dynamic error code returned in the response, used to supplement error diagnostics.
+    // The dynamic error code returned in the response, which is used to supplement error diagnostics.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic error message returned in the response, used to supplement the error context.
+    // The dynamic error message returned in the response, which is used to supplement the error context.
     shared_ptr<string> dynamicMessage_ {};
-    // The list of parameters for the error message. Returned only when the error response carries parameters.
+    // The list of parameters for the error message. This parameter is returned only when the error response contains parameters.
     shared_ptr<vector<Darabonba::Json>> errorArgs_ {};
-    // The logon method removal result, including the operated logon method ID and the removal status.
+    // The logon method removal result, which includes the ID of the operated logon method and the removal status.
     shared_ptr<RemoveAppLoginMethodResponseBody::Module> module_ {};
-    // The unique identifier of the API request, used to correlate request logs and troubleshoot issues.
+    // The unique identifier of the API request, which is used to correlate request logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The root cause error code returned in the response for issue troubleshooting.
+    // The root cause error code returned in the response for troubleshooting.
     shared_ptr<string> rootErrorCode_ {};
-    // The root cause error description returned in the response for issue troubleshooting.
+    // The root cause error message returned in the response for troubleshooting.
     shared_ptr<string> rootErrorMsg_ {};
     // The synchronous execution flag in the common response. For the business processing result, see Module.
     shared_ptr<bool> synchro_ {};

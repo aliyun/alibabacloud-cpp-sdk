@@ -21,9 +21,12 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AnalysisStatus, analysisStatus_);
       DARABONBA_PTR_TO_JSON(BrandName, brandName_);
       DARABONBA_PTR_TO_JSON(CaptureScope, captureScope_);
+      DARABONBA_PTR_TO_JSON(DeadlineAt, deadlineAt_);
       DARABONBA_PTR_TO_JSON(Description, description_);
+      DARABONBA_PTR_TO_JSON(ErrorCode, errorCode_);
       DARABONBA_PTR_TO_JSON(ErrorMessage, errorMessage_);
       DARABONBA_PTR_TO_JSON(Evidence, evidence_);
+      DARABONBA_PTR_TO_JSON(IdentifierList, identifierList_);
       DARABONBA_PTR_TO_JSON(ImportStatus, importStatus_);
       DARABONBA_PTR_TO_JSON(KnowledgeBaseId, knowledgeBaseId_);
       DARABONBA_PTR_TO_JSON(LatestAnalysisStatus, latestAnalysisStatus_);
@@ -34,6 +37,8 @@ namespace Models
       DARABONBA_PTR_TO_JSON(PlatformFallback, platformFallback_);
       DARABONBA_PTR_TO_JSON(RefreshMaterialId, refreshMaterialId_);
       DARABONBA_PTR_TO_JSON(ResearchJson, researchJson_);
+      DARABONBA_PTR_TO_JSON(ResearchReason, researchReason_);
+      DARABONBA_PTR_TO_JSON(ResearchStatus, researchStatus_);
       DARABONBA_PTR_TO_JSON(SourceDomainType, sourceDomainType_);
       DARABONBA_PTR_TO_JSON(SourceUrl, sourceUrl_);
       DARABONBA_PTR_TO_JSON(Status, status_);
@@ -44,9 +49,12 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(AnalysisStatus, analysisStatus_);
       DARABONBA_PTR_FROM_JSON(BrandName, brandName_);
       DARABONBA_PTR_FROM_JSON(CaptureScope, captureScope_);
+      DARABONBA_PTR_FROM_JSON(DeadlineAt, deadlineAt_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
+      DARABONBA_PTR_FROM_JSON(ErrorCode, errorCode_);
       DARABONBA_PTR_FROM_JSON(ErrorMessage, errorMessage_);
       DARABONBA_PTR_FROM_JSON(Evidence, evidence_);
+      DARABONBA_PTR_FROM_JSON(IdentifierList, identifierList_);
       DARABONBA_PTR_FROM_JSON(ImportStatus, importStatus_);
       DARABONBA_PTR_FROM_JSON(KnowledgeBaseId, knowledgeBaseId_);
       DARABONBA_PTR_FROM_JSON(LatestAnalysisStatus, latestAnalysisStatus_);
@@ -57,6 +65,8 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(PlatformFallback, platformFallback_);
       DARABONBA_PTR_FROM_JSON(RefreshMaterialId, refreshMaterialId_);
       DARABONBA_PTR_FROM_JSON(ResearchJson, researchJson_);
+      DARABONBA_PTR_FROM_JSON(ResearchReason, researchReason_);
+      DARABONBA_PTR_FROM_JSON(ResearchStatus, researchStatus_);
       DARABONBA_PTR_FROM_JSON(SourceDomainType, sourceDomainType_);
       DARABONBA_PTR_FROM_JSON(SourceUrl, sourceUrl_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
@@ -74,10 +84,11 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->analysis_ == nullptr
-        && this->analysisStatus_ == nullptr && this->brandName_ == nullptr && this->captureScope_ == nullptr && this->description_ == nullptr && this->errorMessage_ == nullptr
-        && this->evidence_ == nullptr && this->importStatus_ == nullptr && this->knowledgeBaseId_ == nullptr && this->latestAnalysisStatus_ == nullptr && this->latestFetchStatus_ == nullptr
-        && this->latestImportStatus_ == nullptr && this->pages_ == nullptr && this->phase_ == nullptr && this->platformFallback_ == nullptr && this->refreshMaterialId_ == nullptr
-        && this->researchJson_ == nullptr && this->sourceDomainType_ == nullptr && this->sourceUrl_ == nullptr && this->status_ == nullptr && this->taskId_ == nullptr; };
+        && this->analysisStatus_ == nullptr && this->brandName_ == nullptr && this->captureScope_ == nullptr && this->deadlineAt_ == nullptr && this->description_ == nullptr
+        && this->errorCode_ == nullptr && this->errorMessage_ == nullptr && this->evidence_ == nullptr && this->identifierList_ == nullptr && this->importStatus_ == nullptr
+        && this->knowledgeBaseId_ == nullptr && this->latestAnalysisStatus_ == nullptr && this->latestFetchStatus_ == nullptr && this->latestImportStatus_ == nullptr && this->pages_ == nullptr
+        && this->phase_ == nullptr && this->platformFallback_ == nullptr && this->refreshMaterialId_ == nullptr && this->researchJson_ == nullptr && this->researchReason_ == nullptr
+        && this->researchStatus_ == nullptr && this->sourceDomainType_ == nullptr && this->sourceUrl_ == nullptr && this->status_ == nullptr && this->taskId_ == nullptr; };
     // analysis Field Functions 
     bool hasAnalysis() const { return this->analysis_ != nullptr;};
     void deleteAnalysis() { this->analysis_ = nullptr;};
@@ -108,11 +119,25 @@ namespace Models
     inline BrandKnowledgeWebsiteTask& setCaptureScope(string captureScope) { DARABONBA_PTR_SET_VALUE(captureScope_, captureScope) };
 
 
+    // deadlineAt Field Functions 
+    bool hasDeadlineAt() const { return this->deadlineAt_ != nullptr;};
+    void deleteDeadlineAt() { this->deadlineAt_ = nullptr;};
+    inline string getDeadlineAt() const { DARABONBA_PTR_GET_DEFAULT(deadlineAt_, "") };
+    inline BrandKnowledgeWebsiteTask& setDeadlineAt(string deadlineAt) { DARABONBA_PTR_SET_VALUE(deadlineAt_, deadlineAt) };
+
+
     // description Field Functions 
     bool hasDescription() const { return this->description_ != nullptr;};
     void deleteDescription() { this->description_ = nullptr;};
     inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
     inline BrandKnowledgeWebsiteTask& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
+    // errorCode Field Functions 
+    bool hasErrorCode() const { return this->errorCode_ != nullptr;};
+    void deleteErrorCode() { this->errorCode_ = nullptr;};
+    inline string getErrorCode() const { DARABONBA_PTR_GET_DEFAULT(errorCode_, "") };
+    inline BrandKnowledgeWebsiteTask& setErrorCode(string errorCode) { DARABONBA_PTR_SET_VALUE(errorCode_, errorCode) };
 
 
     // errorMessage Field Functions 
@@ -129,6 +154,15 @@ namespace Models
     inline vector<BrandKnowledgeProfileEvidence> getEvidence() { DARABONBA_PTR_GET(evidence_, vector<BrandKnowledgeProfileEvidence>) };
     inline BrandKnowledgeWebsiteTask& setEvidence(const vector<BrandKnowledgeProfileEvidence> & evidence) { DARABONBA_PTR_SET_VALUE(evidence_, evidence) };
     inline BrandKnowledgeWebsiteTask& setEvidence(vector<BrandKnowledgeProfileEvidence> && evidence) { DARABONBA_PTR_SET_RVALUE(evidence_, evidence) };
+
+
+    // identifierList Field Functions 
+    bool hasIdentifierList() const { return this->identifierList_ != nullptr;};
+    void deleteIdentifierList() { this->identifierList_ = nullptr;};
+    inline const vector<string> & getIdentifierList() const { DARABONBA_PTR_GET_CONST(identifierList_, vector<string>) };
+    inline vector<string> getIdentifierList() { DARABONBA_PTR_GET(identifierList_, vector<string>) };
+    inline BrandKnowledgeWebsiteTask& setIdentifierList(const vector<string> & identifierList) { DARABONBA_PTR_SET_VALUE(identifierList_, identifierList) };
+    inline BrandKnowledgeWebsiteTask& setIdentifierList(vector<string> && identifierList) { DARABONBA_PTR_SET_RVALUE(identifierList_, identifierList) };
 
 
     // importStatus Field Functions 
@@ -203,6 +237,20 @@ namespace Models
     inline BrandKnowledgeWebsiteTask& setResearchJson(string researchJson) { DARABONBA_PTR_SET_VALUE(researchJson_, researchJson) };
 
 
+    // researchReason Field Functions 
+    bool hasResearchReason() const { return this->researchReason_ != nullptr;};
+    void deleteResearchReason() { this->researchReason_ = nullptr;};
+    inline string getResearchReason() const { DARABONBA_PTR_GET_DEFAULT(researchReason_, "") };
+    inline BrandKnowledgeWebsiteTask& setResearchReason(string researchReason) { DARABONBA_PTR_SET_VALUE(researchReason_, researchReason) };
+
+
+    // researchStatus Field Functions 
+    bool hasResearchStatus() const { return this->researchStatus_ != nullptr;};
+    void deleteResearchStatus() { this->researchStatus_ = nullptr;};
+    inline string getResearchStatus() const { DARABONBA_PTR_GET_DEFAULT(researchStatus_, "") };
+    inline BrandKnowledgeWebsiteTask& setResearchStatus(string researchStatus) { DARABONBA_PTR_SET_VALUE(researchStatus_, researchStatus) };
+
+
     // sourceDomainType Field Functions 
     bool hasSourceDomainType() const { return this->sourceDomainType_ != nullptr;};
     void deleteSourceDomainType() { this->sourceDomainType_ = nullptr;};
@@ -232,47 +280,57 @@ namespace Models
 
 
   protected:
-    // The brand analysis result generated by this task.
+    // The brand analysis result generated by the current task.
     shared_ptr<BrandKnowledgeProfileAnalysis> analysis_ {};
     // The status of the brand analysis task.
     shared_ptr<string> analysisStatus_ {};
     // The brand name used for analysis or diagnostics.
     shared_ptr<string> brandName_ {};
-    // The web page capture scope.
+    // The web page reading scope.
     shared_ptr<string> captureScope_ {};
-    // The brief description of the brand or collection object.
+    // The absolute deadline for GEO research, which is 60 seconds from acceptance in ISO-8601 format. Refreshing and retrying queries do not reset this deadline.
+    shared_ptr<string> deadlineAt_ {};
+    // The description of the brand or collection object.
     shared_ptr<string> description_ {};
-    // The error message displayed upon failure.
+    // The stable error code for the current failed phase. This field is empty when the task is successful or in progress.
+    shared_ptr<string> errorCode_ {};
+    // The error message displayed when the task fails.
     shared_ptr<string> errorMessage_ {};
     // The list of source evidence used to support the analysis results.
     shared_ptr<vector<BrandKnowledgeProfileEvidence>> evidence_ {};
+    // The brand identifiers confirmed by GEO lightweight research. This field is empty for non-GEO tasks.
+    shared_ptr<vector<string>> identifierList_ {};
     // The import status of the web page material.
     shared_ptr<string> importStatus_ {};
-    // The brand knowledge base ID.
+    // The ID of the brand knowledge base.
     shared_ptr<string> knowledgeBaseId_ {};
-    // The latest brand analysis status of the knowledge base.
+    // The latest brand analysis status for the knowledge base.
     shared_ptr<string> latestAnalysisStatus_ {};
-    // The latest web page fetch status of the knowledge base.
+    // The latest web page fetch status for the knowledge base.
     shared_ptr<string> latestFetchStatus_ {};
-    // The latest material import status of the knowledge base.
+    // The latest material import status for the knowledge base.
     shared_ptr<string> latestImportStatus_ {};
-    // The list of web page information discovered or processed in this session.
+    // The list of web page information discovered or processed in the current task.
     shared_ptr<vector<BrandKnowledgeWebsitePage>> pages_ {};
     // The current workflow phase.
     shared_ptr<string> phase_ {};
-    // The platform fallback status, indicating that the platform display domain name was used because all custom domain names were inaccessible.
+    // Indicates whether the system has switched to the platform display domain name because all custom domain names are inaccessible.
     shared_ptr<bool> platformFallback_ {};
-    // The ID of the material associated with the task to be re-fetched.
+    // The ID of the material associated with the task to refresh.
     shared_ptr<string> refreshMaterialId_ {};
-    // The public research conclusion JSON, which includes brand identity, business, competitor clues, unknowns, and the source page IDs for this session.
+    // The public research conclusion JSON, which includes brand identity, business, competitor clues, unknowns, and the source page IDs for the current task.
     shared_ptr<string> researchJson_ {};
-    // The public domain name type finally selected for this session, such as CUSTOM or PLATFORM_PREFIX.
+    // The brief reason or insufficient information prompt for GEO research, excluding web page snippets.
+    shared_ptr<string> researchReason_ {};
+    // The GEO lightweight research status. Valid values: PENDING, RUNNING, FOUND, PARTIAL, NOT_FOUND, AMBIGUOUS, TIMEOUT, or FAILED.
+    shared_ptr<string> researchStatus_ {};
+    // The public domain name type finally selected for the current task. Valid values: CUSTOM or PLATFORM_PREFIX.
     shared_ptr<string> sourceDomainType_ {};
     // The source web page URL corresponding to the material.
     shared_ptr<string> sourceUrl_ {};
     // The current processing status.
     shared_ptr<string> status_ {};
-    // The task ID used to query the processing progress.
+    // The task ID, which is used to query the processing progress.
     shared_ptr<string> taskId_ {};
   };
 

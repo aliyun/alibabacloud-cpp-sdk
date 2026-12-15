@@ -66,11 +66,11 @@ namespace Models
 
 
   protected:
-    // The employee ID.
+    // The staff ID.
     shared_ptr<string> staffId_ {};
-    // The employee name.
+    // The staff name.
     shared_ptr<string> staffName_ {};
-    // The employee type.
+    // The staff type.
     shared_ptr<string> staffType_ {};
     // Valid values: unknown, init, testing, and online.
     shared_ptr<string> status_ {};

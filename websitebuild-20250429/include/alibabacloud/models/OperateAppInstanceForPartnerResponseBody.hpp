@@ -66,11 +66,11 @@ namespace Models
 
 
   protected:
-    // The error code. If the request is successful, this parameter is not returned. If the request fails, this parameter is returned. For more information, see the error codes section in this topic.
+    // The error code. If the request is successful, the ErrorCode parameter is not returned. If the request fails, the ErrorCode parameter is returned. For more information, see the error codes in this topic.
     shared_ptr<string> errorCode_ {};
     // The error message.
     shared_ptr<string> errorMsg_ {};
-    // Id of the request
+    // The unique identifier of the API request. Provide this identifier to locate the corresponding request when troubleshooting issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<string> success_ {};

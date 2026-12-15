@@ -298,6 +298,9 @@
 #include <alibabacloud/models/GetIcpFilingInfoForPartnerRequest.hpp>
 #include <alibabacloud/models/GetIcpFilingInfoForPartnerResponseBody.hpp>
 #include <alibabacloud/models/GetIcpFilingInfoForPartnerResponse.hpp>
+#include <alibabacloud/models/GetImageGenerationTaskForPartnerRequest.hpp>
+#include <alibabacloud/models/GetImageGenerationTaskForPartnerResponseBody.hpp>
+#include <alibabacloud/models/GetImageGenerationTaskForPartnerResponse.hpp>
 #include <alibabacloud/models/GetLlmProxyConfigForAdminRequest.hpp>
 #include <alibabacloud/models/GetLlmProxyConfigForAdminResponseBody.hpp>
 #include <alibabacloud/models/GetLlmProxyConfigForAdminResponse.hpp>
@@ -587,6 +590,9 @@
 #include <alibabacloud/models/SubmitAppSeoIndexRequest.hpp>
 #include <alibabacloud/models/SubmitAppSeoIndexResponseBody.hpp>
 #include <alibabacloud/models/SubmitAppSeoIndexResponse.hpp>
+#include <alibabacloud/models/SubmitImageGenerationTaskForPartnerRequest.hpp>
+#include <alibabacloud/models/SubmitImageGenerationTaskForPartnerResponseBody.hpp>
+#include <alibabacloud/models/SubmitImageGenerationTaskForPartnerResponse.hpp>
 #include <alibabacloud/models/SubmitMaterialTaskRequest.hpp>
 #include <alibabacloud/models/SubmitMaterialTaskResponseBody.hpp>
 #include <alibabacloud/models/SubmitMaterialTaskResponse.hpp>

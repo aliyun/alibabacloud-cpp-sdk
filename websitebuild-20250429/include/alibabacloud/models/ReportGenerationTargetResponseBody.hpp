@@ -78,7 +78,7 @@ namespace Models
 
 
     protected:
-      // RECEIVED indicates registration or a retry with the same value. CONFLICT indicates a conflict with the registered content. REJECTED indicates that the request does not meet the parameter, access scope, or binding requirements.
+      // The result status. RECEIVED indicates registration or identical resubmission. CONFLICT indicates a conflict with registered content. REJECTED indicates that the request does not meet parameter, access scope, or binding requirements.
       shared_ptr<string> result_ {};
     };
 
@@ -169,25 +169,25 @@ namespace Models
   protected:
     // The access denial details returned by the gateway, typically a JSON string. Used only when authentication fails and the gateway provides details.
     shared_ptr<string> accessDeniedDetail_ {};
-    // Indicates whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.
+    // Specifies whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.
     shared_ptr<bool> allowRetry_ {};
-    // The application name returned in the response, used to locate the service that generated the response.
+    // The application name returned in the response. Used to identify the service that generated the response.
     shared_ptr<string> appName_ {};
-    // The dynamic error code returned in the response, used to supplement error diagnostics.
+    // The dynamic error code returned in the response. Used to supplement error diagnostics.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic error message returned in the response, used to supplement the error context.
+    // The dynamic error message returned in the response. Used to supplement the error context.
     shared_ptr<string> dynamicMessage_ {};
-    // The list of parameters for the error message. Returned only when the error response carries parameters.
+    // The list of parameters for the error message. Returned only when the error response contains parameters.
     shared_ptr<vector<Darabonba::Json>> errorArgs_ {};
-    // The acceptance result of the report. Check Result to determine whether the request is registered, conflicting, or rejected.
+    // The acceptance result of the submission. Check Result to determine whether the request is registered, conflicted, or rejected.
     shared_ptr<ReportGenerationTargetResponseBody::Module> module_ {};
-    // The unique identifier of the API request, used to associate request logs and troubleshoot issues.
+    // The unique identifier of the API request. Used to associate request logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The root cause error code returned in the response for issue troubleshooting.
+    // The root cause error code returned in the response. Used for troubleshooting.
     shared_ptr<string> rootErrorCode_ {};
-    // The root cause error description returned in the response for issue troubleshooting.
+    // The root cause error message returned in the response. Used for troubleshooting.
     shared_ptr<string> rootErrorMsg_ {};
-    // The synchronous execution flag in the general response. Check Module for business processing results.
+    // The synchronous execution flag in the common response. For the business processing result, see Module.
     shared_ptr<bool> synchro_ {};
   };
 

@@ -21,9 +21,9 @@ namespace WebsiteBuild20250429
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Registers a mobile phone number login method for a specified application instance and returns the login method ID, masked phone number, and registration time.
+       * @summary Registers a mobile phone number logon method for a specified application instance and returns the logon method ID, masked phone number, and registration time.
        *
-       * @description Applies to cloud-native instances that support mobile phone number login. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual login process. If the same phone number is already registered, the original record is returned. Use the same ClientToken when retrying the same request.
+       * @description Applies to cloud-native instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual logon. If the same phone number is already registered, the original record is returned. Use the same ClientToken when you retry the same request.
        *
        * @param tmpReq AddAppLoginMethodRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -32,9 +32,9 @@ namespace WebsiteBuild20250429
       Models::AddAppLoginMethodResponse addAppLoginMethodWithOptions(const Models::AddAppLoginMethodRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Registers a mobile phone number login method for a specified application instance and returns the login method ID, masked phone number, and registration time.
+       * @summary Registers a mobile phone number logon method for a specified application instance and returns the logon method ID, masked phone number, and registration time.
        *
-       * @description Applies to cloud-native instances that support mobile phone number login. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual login process. If the same phone number is already registered, the original record is returned. Use the same ClientToken when retrying the same request.
+       * @description Applies to cloud-native instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual logon. If the same phone number is already registered, the original record is returned. Use the same ClientToken when you retry the same request.
        *
        * @param request AddAppLoginMethodRequest
        * @return AddAppLoginMethodResponse
@@ -307,7 +307,7 @@ namespace WebsiteBuild20250429
       Models::CreateAppAssistantAgentResponse createAppAssistantAgent(const Models::CreateAppAssistantAgentRequest &request);
 
       /**
-       * @summary Generates an SSO logon-free URL for the application assistant.
+       * @summary Generates the single sign-on URL for the application assistant agent.
        *
        * @description Retrieves the configuration information of the code generation plug-in.
        *
@@ -318,7 +318,7 @@ namespace WebsiteBuild20250429
       Models::CreateAppAssistantAgentSsoLoginResponse createAppAssistantAgentSsoLoginWithOptions(const Models::CreateAppAssistantAgentSsoLoginRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Generates an SSO logon-free URL for the application assistant.
+       * @summary Generates the single sign-on URL for the application assistant agent.
        *
        * @description Retrieves the configuration information of the code generation plug-in.
        *
@@ -1140,9 +1140,9 @@ namespace WebsiteBuild20250429
       Models::GetAppInstanceEntitlementResponse getAppInstanceEntitlement(const Models::GetAppInstanceEntitlementRequest &request);
 
       /**
-       * @summary Queries application instance information.
+       * @summary Queries the application instance information.
        *
-       * @description Queries application instance information.
+       * @description Queries the application instance information.
        *
        * @param request GetAppInstanceForAdminRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1151,9 +1151,9 @@ namespace WebsiteBuild20250429
       Models::GetAppInstanceForAdminResponse getAppInstanceForAdminWithOptions(const Models::GetAppInstanceForAdminRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries application instance information.
+       * @summary Queries the application instance information.
        *
-       * @description Queries application instance information.
+       * @description Queries the application instance information.
        *
        * @param request GetAppInstanceForAdminRequest
        * @return GetAppInstanceForAdminResponse
@@ -1602,6 +1602,27 @@ namespace WebsiteBuild20250429
       Models::GetIcpFilingInfoForPartnerResponse getIcpFilingInfoForPartner(const Models::GetIcpFilingInfoForPartnerRequest &request);
 
       /**
+       * @summary 查询合作商生图任务
+       *
+       * @description 合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。
+       *
+       * @param request GetImageGenerationTaskForPartnerRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetImageGenerationTaskForPartnerResponse
+       */
+      Models::GetImageGenerationTaskForPartnerResponse getImageGenerationTaskForPartnerWithOptions(const Models::GetImageGenerationTaskForPartnerRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 查询合作商生图任务
+       *
+       * @description 合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。
+       *
+       * @param request GetImageGenerationTaskForPartnerRequest
+       * @return GetImageGenerationTaskForPartnerResponse
+       */
+      Models::GetImageGenerationTaskForPartnerResponse getImageGenerationTaskForPartner(const Models::GetImageGenerationTaskForPartnerRequest &request);
+
+      /**
        * @summary Queries the LLM Proxy configuration.
        *
        * @description Queries the configuration information of the Supabase instance associated with the resource.
@@ -2017,7 +2038,7 @@ namespace WebsiteBuild20250429
       Models::ListAppInstanceDomainsResponse listAppInstanceDomains(const Models::ListAppInstanceDomainsRequest &request);
 
       /**
-       * @summary Queries the list of application instances.
+       * @summary Queries application instances.
        *
        * @param tmpReq ListAppInstancesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2026,7 +2047,7 @@ namespace WebsiteBuild20250429
       Models::ListAppInstancesResponse listAppInstancesWithOptions(const Models::ListAppInstancesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of application instances.
+       * @summary Queries application instances.
        *
        * @param request ListAppInstancesRequest
        * @return ListAppInstancesResponse
@@ -2034,9 +2055,9 @@ namespace WebsiteBuild20250429
       Models::ListAppInstancesResponse listAppInstances(const Models::ListAppInstancesRequest &request);
 
       /**
-       * @summary Queries the valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.
+       * @summary Queries the currently valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.
        *
-       * @description Applies to cloud-native instances that support phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when you call this operation.
+       * @description Applicable to cloud-native instances that support mobile phone logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when calling this operation.
        *
        * @param request ListAppLoginMethodsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2045,9 +2066,9 @@ namespace WebsiteBuild20250429
       Models::ListAppLoginMethodsResponse listAppLoginMethodsWithOptions(const Models::ListAppLoginMethodsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.
+       * @summary Queries the currently valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.
        *
-       * @description Applies to cloud-native instances that support phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when you call this operation.
+       * @description Applicable to cloud-native instances that support mobile phone logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when calling this operation.
        *
        * @param request ListAppLoginMethodsRequest
        * @return ListAppLoginMethodsResponse
@@ -2055,9 +2076,9 @@ namespace WebsiteBuild20250429
       Models::ListAppLoginMethodsResponse listAppLoginMethods(const Models::ListAppLoginMethodsRequest &request);
 
       /**
-       * @summary Retrieves the list of code generation plug-in configurations.
+       * @summary Queries a list of coding plugin configurations.
        *
-       * @description Retrieves the configuration information of code generation plug-ins.
+       * @description Retrieves the configuration information of the code generation plugin.
        *
        * @param request ListAppPluginConfigsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2066,9 +2087,9 @@ namespace WebsiteBuild20250429
       Models::ListAppPluginConfigsResponse listAppPluginConfigsWithOptions(const Models::ListAppPluginConfigsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the list of code generation plug-in configurations.
+       * @summary Queries a list of coding plugin configurations.
        *
-       * @description Retrieves the configuration information of code generation plug-ins.
+       * @description Retrieves the configuration information of the code generation plugin.
        *
        * @param request ListAppPluginConfigsRequest
        * @return ListAppPluginConfigsResponse
@@ -3067,9 +3088,9 @@ namespace WebsiteBuild20250429
       Models::RefundAppInstanceForPartnerResponse refundAppInstanceForPartner(const Models::RefundAppInstanceForPartnerRequest &request);
 
       /**
-       * @summary Removes the logon method of a specified instance by logon method ID and returns whether the removal is successful.
+       * @summary Removes a logon method from a specified instance by logon method ID and returns whether the removal was successful.
        *
-       * @description Applies to cloud-native enterprise instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.
+       * @description Applies to cloud-native instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.
        *
        * @param request RemoveAppLoginMethodRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3078,9 +3099,9 @@ namespace WebsiteBuild20250429
       Models::RemoveAppLoginMethodResponse removeAppLoginMethodWithOptions(const Models::RemoveAppLoginMethodRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Removes the logon method of a specified instance by logon method ID and returns whether the removal is successful.
+       * @summary Removes a logon method from a specified instance by logon method ID and returns whether the removal was successful.
        *
-       * @description Applies to cloud-native enterprise instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.
+       * @description Applies to cloud-native instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.
        *
        * @param request RemoveAppLoginMethodRequest
        * @return RemoveAppLoginMethodResponse
@@ -3168,9 +3189,9 @@ namespace WebsiteBuild20250429
       Models::ReportChannelPublishResultResponse reportChannelPublishResult(const Models::ReportChannelPublishResultRequest &request);
 
       /**
-       * @summary Reports generation targets based on application and task identifiers and returns registration, conflict, or rejection results.
+       * @summary Submits the generation target based on the application and task identifiers. Returns a registration, conflict, or rejection result.
        *
-       * @description Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same instance and target are reported again for the same application and task, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track reporting events.
+       * @description Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same application and task report the same instance and target again, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track the submission event.
        *
        * @param request ReportGenerationTargetRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3179,9 +3200,9 @@ namespace WebsiteBuild20250429
       Models::ReportGenerationTargetResponse reportGenerationTargetWithOptions(const Models::ReportGenerationTargetRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Reports generation targets based on application and task identifiers and returns registration, conflict, or rejection results.
+       * @summary Submits the generation target based on the application and task identifiers. Returns a registration, conflict, or rejection result.
        *
-       * @description Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same instance and target are reported again for the same application and task, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track reporting events.
+       * @description Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same application and task report the same instance and target again, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track the submission event.
        *
        * @param request ReportGenerationTargetRequest
        * @return ReportGenerationTargetResponse
@@ -3433,9 +3454,9 @@ namespace WebsiteBuild20250429
       Models::SetRbacRoleHierarchyResponse setRbacRoleHierarchy(const Models::SetRbacRoleHierarchyRequest &request);
 
       /**
-       * @summary Initiates the logon process for a specified instance on behalf of a partner. The flow mode returns a flow, and the compatibility mode returns an SMS verification code challenge.
+       * @summary Initiates the logon process of a specified instance for a partner. Returns a flow in flow mode, or an SMS verification code challenge in compatibility mode.
        *
-       * @description Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, the compatibility mode is used. In this mode, a phone number is submitted upon initiation, and a challenge is returned upon success. When retrying the same request, reuse the ClientToken.
+       * @description Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, compatibility mode is used. In this mode, submit a phone number when initiating the request, and a challenge is returned upon success. Reuse the ClientToken for retries of the same request.
        *
        * @param tmpReq StartAppInstanceLoginForPartnerRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3444,9 +3465,9 @@ namespace WebsiteBuild20250429
       Models::StartAppInstanceLoginForPartnerResponse startAppInstanceLoginForPartnerWithOptions(const Models::StartAppInstanceLoginForPartnerRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Initiates the logon process for a specified instance on behalf of a partner. The flow mode returns a flow, and the compatibility mode returns an SMS verification code challenge.
+       * @summary Initiates the logon process of a specified instance for a partner. Returns a flow in flow mode, or an SMS verification code challenge in compatibility mode.
        *
-       * @description Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, the compatibility mode is used. In this mode, a phone number is submitted upon initiation, and a challenge is returned upon success. When retrying the same request, reuse the ClientToken.
+       * @description Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, compatibility mode is used. In this mode, submit a phone number when initiating the request, and a challenge is returned upon success. Reuse the ClientToken for retries of the same request.
        *
        * @param request StartAppInstanceLoginForPartnerRequest
        * @return StartAppInstanceLoginForPartnerResponse
@@ -3473,6 +3494,27 @@ namespace WebsiteBuild20250429
        * @return SubmitAppSeoIndexResponse
        */
       Models::SubmitAppSeoIndexResponse submitAppSeoIndex(const Models::SubmitAppSeoIndexRequest &request);
+
+      /**
+       * @summary 提交合作商异步批量生图任务
+       *
+       * @description 合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。
+       *
+       * @param request SubmitImageGenerationTaskForPartnerRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SubmitImageGenerationTaskForPartnerResponse
+       */
+      Models::SubmitImageGenerationTaskForPartnerResponse submitImageGenerationTaskForPartnerWithOptions(const Models::SubmitImageGenerationTaskForPartnerRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 提交合作商异步批量生图任务
+       *
+       * @description 合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。
+       *
+       * @param request SubmitImageGenerationTaskForPartnerRequest
+       * @return SubmitImageGenerationTaskForPartnerResponse
+       */
+      Models::SubmitImageGenerationTaskForPartnerResponse submitImageGenerationTaskForPartner(const Models::SubmitImageGenerationTaskForPartnerRequest &request);
 
       /**
        * @summary Submits a material generation task.
@@ -3904,9 +3946,9 @@ namespace WebsiteBuild20250429
       Models::UploadMaterialFileForAdminResponse uploadMaterialFileForAdmin(const Models::UploadMaterialFileForAdminRequest &request);
 
       /**
-       * @summary Executes the login step to send, resend, or verify an SMS verification code. Issues a workbench session for the current site upon successful verification.
+       * @summary Sends, resends, or verifies an SMS verification code based on the logon flow. Issues a workbench session for the current site upon successful verification.
        *
-       * @description Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. In flow mode, submit the Step and ExpectedGeneration parameters based on Flow.Next, and reuse the BrowserBinding value from the initiation. In compatibility mode, use ChallengeId and Proof to complete the verification. Reuse the ClientToken for retries of the same operation. Keep the returned SessionRef secure.
+       * @description Only authorized partner services can call this operation. BizId and AppId must be bound in the current environment. In flow mode, submit Step and ExpectedGeneration according to Flow.Next, and retain the BrowserBinding used at initiation. In compatibility mode, use ChallengeId and Proof to complete verification. Retain the ClientToken for retries of the same operation. Keep the returned SessionRef secure.
        *
        * @param tmpReq VerifyAppInstanceLoginForPartnerRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3915,9 +3957,9 @@ namespace WebsiteBuild20250429
       Models::VerifyAppInstanceLoginForPartnerResponse verifyAppInstanceLoginForPartnerWithOptions(const Models::VerifyAppInstanceLoginForPartnerRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Executes the login step to send, resend, or verify an SMS verification code. Issues a workbench session for the current site upon successful verification.
+       * @summary Sends, resends, or verifies an SMS verification code based on the logon flow. Issues a workbench session for the current site upon successful verification.
        *
-       * @description Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. In flow mode, submit the Step and ExpectedGeneration parameters based on Flow.Next, and reuse the BrowserBinding value from the initiation. In compatibility mode, use ChallengeId and Proof to complete the verification. Reuse the ClientToken for retries of the same operation. Keep the returned SessionRef secure.
+       * @description Only authorized partner services can call this operation. BizId and AppId must be bound in the current environment. In flow mode, submit Step and ExpectedGeneration according to Flow.Next, and retain the BrowserBinding used at initiation. In compatibility mode, use ChallengeId and Proof to complete verification. Retain the ClientToken for retries of the same operation. Keep the returned SessionRef secure.
        *
        * @param request VerifyAppInstanceLoginForPartnerRequest
        * @return VerifyAppInstanceLoginForPartnerResponse

@@ -106,13 +106,13 @@ namespace Models
 
 
     protected:
-      // The time when the login method was added, in ISO 8601 format.
+      // The registration time in ISO 8601 format.
       shared_ptr<string> createdAt_ {};
-      // The application login method ID.
+      // The application logon method ID.
       shared_ptr<string> loginMethodId_ {};
-      // The masked login identifier. For mobile phone numbers, only the first three and last four digits are displayed.
+      // The masked logon identifier. For a mobile phone number, only the first three digits and the last four digits are displayed.
       shared_ptr<string> maskedIdentifier_ {};
-      // The login method type. The initial version supports PHONE_OTP.
+      // The logon method type. The initial version supports PHONE_OTP.
       shared_ptr<string> type_ {};
     };
 
@@ -201,9 +201,9 @@ namespace Models
 
 
   protected:
-    // The access denial details returned by the gateway, which is typically a JSON string. This is used only when authentication fails and the gateway provides details.
+    // The access denial details returned by the gateway, typically a JSON string. This parameter is used only when authentication fails and the gateway provides details.
     shared_ptr<string> accessDeniedDetail_ {};
-    // Specifies whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.
+    // Specifies whether the error response allows retries. If true is returned, you can determine whether to retry based on the error message.
     shared_ptr<bool> allowRetry_ {};
     // The application name returned in the response, which is used to locate the service that generated the response.
     shared_ptr<string> appName_ {};
@@ -211,11 +211,11 @@ namespace Models
     shared_ptr<string> dynamicCode_ {};
     // The dynamic error message returned in the response, which is used to supplement the error context.
     shared_ptr<string> dynamicMessage_ {};
-    // The list of parameters for the error message. This is returned only when the error response contains parameters.
+    // The list of parameters for the error message. This parameter is returned only when the error response contains parameters.
     shared_ptr<vector<Darabonba::Json>> errorArgs_ {};
-    // The registered login method, which includes the login method ID, type, masked login identifier, and registration time.
+    // The registered logon method, which includes the logon method ID, type, masked logon identifier, and registration time.
     shared_ptr<AddAppLoginMethodResponseBody::Module> module_ {};
-    // The unique identifier of the API request, which is used to associate request logs and troubleshoot issues.
+    // The unique identifier of the API request, which is used to correlate request logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // The root cause error code returned in the response for issue troubleshooting.
     shared_ptr<string> rootErrorCode_ {};

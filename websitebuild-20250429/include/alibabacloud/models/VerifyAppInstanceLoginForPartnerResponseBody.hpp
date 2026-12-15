@@ -127,17 +127,17 @@ namespace Models
 
 
     protected:
-      // The member authorization revision number at the time of issuance. This is returned only upon successful verification.
+      // The member authorization revision number at the time of issuance. This parameter is returned only upon successful verification.
       shared_ptr<int64_t> authRevision_ {};
-      // The expiration time in ISO 8601 UTC format. The latest possible time is when the instance expires. This is returned only upon successful verification.
+      // The expiration time in ISO 8601 UTC format. The latest expiration time is the time when the instance expires. This parameter is returned only upon successful verification.
       shared_ptr<string> expiresAt_ {};
-      // The login flow returned when the v2 status is CONTINUE.
+      // The logon flow returned when the status is CONTINUE in v2.
       shared_ptr<AppLoginFlow> flow_ {};
-      // The scope. The current value is CHAT_WORKBENCH. This is returned only upon successful verification.
+      // The scope. The current value is CHAT_WORKBENCH. This parameter is returned only upon successful verification.
       shared_ptr<string> scope_ {};
       // The session reference for the current site returned upon successful verification. Keep this reference secure.
       shared_ptr<string> sessionRef_ {};
-      // Returns CONTINUE when sending or resending the code, and returns AUTHENTICATED when the verification succeeds.
+      // The status. CONTINUE is returned when a code is sent or resent. AUTHENTICATED is returned when the code is successfully verified.
       shared_ptr<string> status_ {};
     };
 
@@ -226,27 +226,27 @@ namespace Models
 
 
   protected:
-    // The access denial details returned by the gateway, typically a JSON string. This is used only when authentication fails and the gateway provides details.
+    // The access denial details returned by the gateway, typically a JSON string. This parameter is used only when authentication fails and the gateway provides details.
     shared_ptr<string> accessDeniedDetail_ {};
     // Specifies whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.
     shared_ptr<bool> allowRetry_ {};
-    // The application name returned in the response. It is used to locate the service that generated the response.
+    // The application name carried in the response, which is used to locate the service that generated the response.
     shared_ptr<string> appName_ {};
-    // The dynamic error code returned in the response. It is used to supplement error diagnostics.
+    // The dynamic error code carried in the response, which is used to supplement error diagnostics.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic error message returned in the response. It is used to supplement the error context.
+    // The dynamic error message carried in the response, which is used to supplement the error context.
     shared_ptr<string> dynamicMessage_ {};
-    // The list of parameters for the error message. This is returned only when the error response contains parameters.
+    // The list of parameters for the error message. This parameter is returned only when the error response carries parameters.
     shared_ptr<vector<Darabonba::Json>> errorArgs_ {};
-    // The result of the login step. Returns Flow when sending or resending the code, and returns session information when the verification succeeds.
+    // The logon step result. Flow is returned when a code is sent or resent. Session information is returned when the code is verified.
     shared_ptr<VerifyAppInstanceLoginForPartnerResponseBody::Module> module_ {};
-    // The unique identifier of the API request. It is used to correlate request logs and troubleshoot issues.
+    // The unique identifier of the API request, which is used to associate request logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The root cause error code returned in the response for issue troubleshooting.
+    // The root cause error code carried in the response for issue troubleshooting.
     shared_ptr<string> rootErrorCode_ {};
-    // The root cause error description returned in the response for issue troubleshooting.
+    // The root cause error description carried in the response for issue troubleshooting.
     shared_ptr<string> rootErrorMsg_ {};
-    // The synchronous execution flag in the common response. Refer to Module for the business processing result.
+    // The synchronous execution flag in the common response. For the business processing result, see Module.
     shared_ptr<bool> synchro_ {};
   };
 

@@ -109,13 +109,13 @@ namespace Models
 
 
     protected:
-      // The expiration timestamp.
+      // The expiration time of the single sign-on URL. This field is not populated in the current service implementation. The example uses a Unix timestamp in milliseconds to demonstrate the integer format.
       shared_ptr<int64_t> expireTime_ {};
-      // The platform-specific extension fields.
+      // The platform-specific extension field.
       shared_ptr<map<string, string>> extra_ {};
       // The platform type identifier.
       shared_ptr<string> platformType_ {};
-      // The SSO logon-free URL.
+      // The single sign-on URL.
       shared_ptr<string> ssoUrl_ {};
     };
 
@@ -204,7 +204,7 @@ namespace Models
 
 
   protected:
-    // The detailed reasons for the access denial.
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // Specifies whether retries are allowed.
     shared_ptr<bool> allowRetry_ {};
@@ -212,14 +212,14 @@ namespace Models
     shared_ptr<string> appName_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic error message, which is used to replace the `%s` placeholder in the **ErrMessage** response parameter.
-    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
+    // The dynamic error message, which is used to replace `%s` in the **ErrMessage** response parameter.
+    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
     shared_ptr<string> dynamicMessage_ {};
     // The invalid parameters.
     shared_ptr<vector<Darabonba::Json>> errorArgs_ {};
     // The response data.
     shared_ptr<CreateAppAssistantAgentSsoLoginResponseBody::Module> module_ {};
-    // Id of the request
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
     // The error code.
     shared_ptr<string> rootErrorCode_ {};

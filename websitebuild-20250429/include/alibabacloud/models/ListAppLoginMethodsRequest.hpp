@@ -61,9 +61,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> bizId_ {};
-    // The reserved pagination field. This operation returns all valid logon methods for the instance at once. Omit this parameter when you call this operation.
+    // The reserved pagination field. This operation returns all valid logon methods for the instance at once. Omit this parameter when calling this operation.
     shared_ptr<int32_t> maxResults_ {};
-    // The reserved pagination cursor field. This operation does not require pagination. Omit this parameter when you call this operation.
+    // The reserved pagination cursor field. This operation does not require pagination. Omit this parameter when calling this operation.
     shared_ptr<string> nextToken_ {};
   };
 

@@ -46,9 +46,9 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Registers a mobile phone number login method for a specified application instance and returns the login method ID, masked phone number, and registration time.
+ * @summary Registers a mobile phone number logon method for a specified application instance and returns the logon method ID, masked phone number, and registration time.
  *
- * @description Applies to cloud-native instances that support mobile phone number login. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual login process. If the same phone number is already registered, the original record is returned. Use the same ClientToken when retrying the same request.
+ * @description Applies to cloud-native instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual logon. If the same phone number is already registered, the original record is returned. Use the same ClientToken when you retry the same request.
  *
  * @param tmpReq AddAppLoginMethodRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -97,9 +97,9 @@ AddAppLoginMethodResponse Client::addAppLoginMethodWithOptions(const AddAppLogin
 }
 
 /**
- * @summary Registers a mobile phone number login method for a specified application instance and returns the login method ID, masked phone number, and registration time.
+ * @summary Registers a mobile phone number logon method for a specified application instance and returns the logon method ID, masked phone number, and registration time.
  *
- * @description Applies to cloud-native instances that support mobile phone number login. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual login process. If the same phone number is already registered, the original record is returned. Use the same ClientToken when retrying the same request.
+ * @description Applies to cloud-native instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual logon. If the same phone number is already registered, the original record is returned. Use the same ClientToken when you retry the same request.
  *
  * @param request AddAppLoginMethodRequest
  * @return AddAppLoginMethodResponse
@@ -916,7 +916,7 @@ CreateAppAssistantAgentResponse Client::createAppAssistantAgent(const CreateAppA
 }
 
 /**
- * @summary Generates an SSO logon-free URL for the application assistant.
+ * @summary Generates the single sign-on URL for the application assistant agent.
  *
  * @description Retrieves the configuration information of the code generation plug-in.
  *
@@ -957,7 +957,7 @@ CreateAppAssistantAgentSsoLoginResponse Client::createAppAssistantAgentSsoLoginW
 }
 
 /**
- * @summary Generates an SSO logon-free URL for the application assistant.
+ * @summary Generates the single sign-on URL for the application assistant agent.
  *
  * @description Retrieves the configuration information of the code generation plug-in.
  *
@@ -3253,9 +3253,9 @@ GetAppInstanceEntitlementResponse Client::getAppInstanceEntitlement(const GetApp
 }
 
 /**
- * @summary Queries application instance information.
+ * @summary Queries the application instance information.
  *
- * @description Queries application instance information.
+ * @description Queries the application instance information.
  *
  * @param request GetAppInstanceForAdminRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3290,9 +3290,9 @@ GetAppInstanceForAdminResponse Client::getAppInstanceForAdminWithOptions(const G
 }
 
 /**
- * @summary Queries application instance information.
+ * @summary Queries the application instance information.
  *
- * @description Queries application instance information.
+ * @description Queries the application instance information.
  *
  * @param request GetAppInstanceForAdminRequest
  * @return GetAppInstanceForAdminResponse
@@ -4346,6 +4346,52 @@ GetIcpFilingInfoForPartnerResponse Client::getIcpFilingInfoForPartnerWithOptions
 GetIcpFilingInfoForPartnerResponse Client::getIcpFilingInfoForPartner(const GetIcpFilingInfoForPartnerRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getIcpFilingInfoForPartnerWithOptions(request, runtime);
+}
+
+/**
+ * @summary 查询合作商生图任务
+ *
+ * @description 合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。
+ *
+ * @param request GetImageGenerationTaskForPartnerRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetImageGenerationTaskForPartnerResponse
+ */
+GetImageGenerationTaskForPartnerResponse Client::getImageGenerationTaskForPartnerWithOptions(const GetImageGenerationTaskForPartnerRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasTaskId()) {
+    query["TaskId"] = request.getTaskId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetImageGenerationTaskForPartner"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetImageGenerationTaskForPartnerResponse>();
+}
+
+/**
+ * @summary 查询合作商生图任务
+ *
+ * @description 合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。
+ *
+ * @param request GetImageGenerationTaskForPartnerRequest
+ * @return GetImageGenerationTaskForPartnerResponse
+ */
+GetImageGenerationTaskForPartnerResponse Client::getImageGenerationTaskForPartner(const GetImageGenerationTaskForPartnerRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getImageGenerationTaskForPartnerWithOptions(request, runtime);
 }
 
 /**
@@ -5513,7 +5559,7 @@ ListAppInstanceDomainsResponse Client::listAppInstanceDomains(const ListAppInsta
 }
 
 /**
- * @summary Queries the list of application instances.
+ * @summary Queries application instances.
  *
  * @param tmpReq ListAppInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5614,7 +5660,7 @@ ListAppInstancesResponse Client::listAppInstancesWithOptions(const ListAppInstan
 }
 
 /**
- * @summary Queries the list of application instances.
+ * @summary Queries application instances.
  *
  * @param request ListAppInstancesRequest
  * @return ListAppInstancesResponse
@@ -5625,9 +5671,9 @@ ListAppInstancesResponse Client::listAppInstances(const ListAppInstancesRequest 
 }
 
 /**
- * @summary Queries the valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.
+ * @summary Queries the currently valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.
  *
- * @description Applies to cloud-native instances that support phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when you call this operation.
+ * @description Applicable to cloud-native instances that support mobile phone logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when calling this operation.
  *
  * @param request ListAppLoginMethodsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5666,9 +5712,9 @@ ListAppLoginMethodsResponse Client::listAppLoginMethodsWithOptions(const ListApp
 }
 
 /**
- * @summary Queries the valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.
+ * @summary Queries the currently valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.
  *
- * @description Applies to cloud-native instances that support phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when you call this operation.
+ * @description Applicable to cloud-native instances that support mobile phone logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when calling this operation.
  *
  * @param request ListAppLoginMethodsRequest
  * @return ListAppLoginMethodsResponse
@@ -5679,9 +5725,9 @@ ListAppLoginMethodsResponse Client::listAppLoginMethods(const ListAppLoginMethod
 }
 
 /**
- * @summary Retrieves the list of code generation plug-in configurations.
+ * @summary Queries a list of coding plugin configurations.
  *
- * @description Retrieves the configuration information of code generation plug-ins.
+ * @description Retrieves the configuration information of the code generation plugin.
  *
  * @param request ListAppPluginConfigsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5720,9 +5766,9 @@ ListAppPluginConfigsResponse Client::listAppPluginConfigsWithOptions(const ListA
 }
 
 /**
- * @summary Retrieves the list of code generation plug-in configurations.
+ * @summary Queries a list of coding plugin configurations.
  *
- * @description Retrieves the configuration information of code generation plug-ins.
+ * @description Retrieves the configuration information of the code generation plugin.
  *
  * @param request ListAppPluginConfigsRequest
  * @return ListAppPluginConfigsResponse
@@ -8940,9 +8986,9 @@ RefundAppInstanceForPartnerResponse Client::refundAppInstanceForPartner(const Re
 }
 
 /**
- * @summary Removes the logon method of a specified instance by logon method ID and returns whether the removal is successful.
+ * @summary Removes a logon method from a specified instance by logon method ID and returns whether the removal was successful.
  *
- * @description Applies to cloud-native enterprise instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.
+ * @description Applies to cloud-native instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.
  *
  * @param request RemoveAppLoginMethodRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8981,9 +9027,9 @@ RemoveAppLoginMethodResponse Client::removeAppLoginMethodWithOptions(const Remov
 }
 
 /**
- * @summary Removes the logon method of a specified instance by logon method ID and returns whether the removal is successful.
+ * @summary Removes a logon method from a specified instance by logon method ID and returns whether the removal was successful.
  *
- * @description Applies to cloud-native enterprise instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.
+ * @description Applies to cloud-native instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.
  *
  * @param request RemoveAppLoginMethodRequest
  * @return RemoveAppLoginMethodResponse
@@ -9222,9 +9268,9 @@ ReportChannelPublishResultResponse Client::reportChannelPublishResult(const Repo
 }
 
 /**
- * @summary Reports generation targets based on application and task identifiers and returns registration, conflict, or rejection results.
+ * @summary Submits the generation target based on the application and task identifiers. Returns a registration, conflict, or rejection result.
  *
- * @description Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same instance and target are reported again for the same application and task, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track reporting events.
+ * @description Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same application and task report the same instance and target again, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track the submission event.
  *
  * @param request ReportGenerationTargetRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9271,9 +9317,9 @@ ReportGenerationTargetResponse Client::reportGenerationTargetWithOptions(const R
 }
 
 /**
- * @summary Reports generation targets based on application and task identifiers and returns registration, conflict, or rejection results.
+ * @summary Submits the generation target based on the application and task identifiers. Returns a registration, conflict, or rejection result.
  *
- * @description Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same instance and target are reported again for the same application and task, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track reporting events.
+ * @description Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same application and task report the same instance and target again, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track the submission event.
  *
  * @param request ReportGenerationTargetRequest
  * @return ReportGenerationTargetResponse
@@ -9982,9 +10028,9 @@ SetRbacRoleHierarchyResponse Client::setRbacRoleHierarchy(const SetRbacRoleHiera
 }
 
 /**
- * @summary Initiates the logon process for a specified instance on behalf of a partner. The flow mode returns a flow, and the compatibility mode returns an SMS verification code challenge.
+ * @summary Initiates the logon process of a specified instance for a partner. Returns a flow in flow mode, or an SMS verification code challenge in compatibility mode.
  *
- * @description Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, the compatibility mode is used. In this mode, a phone number is submitted upon initiation, and a challenge is returned upon success. When retrying the same request, reuse the ClientToken.
+ * @description Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, compatibility mode is used. In this mode, submit a phone number when initiating the request, and a challenge is returned upon success. Reuse the ClientToken for retries of the same request.
  *
  * @param tmpReq StartAppInstanceLoginForPartnerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10049,9 +10095,9 @@ StartAppInstanceLoginForPartnerResponse Client::startAppInstanceLoginForPartnerW
 }
 
 /**
- * @summary Initiates the logon process for a specified instance on behalf of a partner. The flow mode returns a flow, and the compatibility mode returns an SMS verification code challenge.
+ * @summary Initiates the logon process of a specified instance for a partner. Returns a flow in flow mode, or an SMS verification code challenge in compatibility mode.
  *
- * @description Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, the compatibility mode is used. In this mode, a phone number is submitted upon initiation, and a challenge is returned upon success. When retrying the same request, reuse the ClientToken.
+ * @description Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, compatibility mode is used. In this mode, submit a phone number when initiating the request, and a challenge is returned upon success. Reuse the ClientToken for retries of the same request.
  *
  * @param request StartAppInstanceLoginForPartnerRequest
  * @return StartAppInstanceLoginForPartnerResponse
@@ -10117,6 +10163,64 @@ SubmitAppSeoIndexResponse Client::submitAppSeoIndexWithOptions(const SubmitAppSe
 SubmitAppSeoIndexResponse Client::submitAppSeoIndex(const SubmitAppSeoIndexRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return submitAppSeoIndexWithOptions(request, runtime);
+}
+
+/**
+ * @summary 提交合作商异步批量生图任务
+ *
+ * @description 合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。
+ *
+ * @param request SubmitImageGenerationTaskForPartnerRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SubmitImageGenerationTaskForPartnerResponse
+ */
+SubmitImageGenerationTaskForPartnerResponse Client::submitImageGenerationTaskForPartnerWithOptions(const SubmitImageGenerationTaskForPartnerRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasItems()) {
+    query["Items"] = request.getItems();
+  }
+
+  if (!!request.hasMeasure()) {
+    query["Measure"] = request.getMeasure();
+  }
+
+  if (!!request.hasSiteId()) {
+    query["SiteId"] = request.getSiteId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SubmitImageGenerationTaskForPartner"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SubmitImageGenerationTaskForPartnerResponse>();
+}
+
+/**
+ * @summary 提交合作商异步批量生图任务
+ *
+ * @description 合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。
+ *
+ * @param request SubmitImageGenerationTaskForPartnerRequest
+ * @return SubmitImageGenerationTaskForPartnerResponse
+ */
+SubmitImageGenerationTaskForPartnerResponse Client::submitImageGenerationTaskForPartner(const SubmitImageGenerationTaskForPartnerRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return submitImageGenerationTaskForPartnerWithOptions(request, runtime);
 }
 
 /**
@@ -11376,9 +11480,9 @@ UploadMaterialFileForAdminResponse Client::uploadMaterialFileForAdmin(const Uplo
 }
 
 /**
- * @summary Executes the login step to send, resend, or verify an SMS verification code. Issues a workbench session for the current site upon successful verification.
+ * @summary Sends, resends, or verifies an SMS verification code based on the logon flow. Issues a workbench session for the current site upon successful verification.
  *
- * @description Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. In flow mode, submit the Step and ExpectedGeneration parameters based on Flow.Next, and reuse the BrowserBinding value from the initiation. In compatibility mode, use ChallengeId and Proof to complete the verification. Reuse the ClientToken for retries of the same operation. Keep the returned SessionRef secure.
+ * @description Only authorized partner services can call this operation. BizId and AppId must be bound in the current environment. In flow mode, submit Step and ExpectedGeneration according to Flow.Next, and retain the BrowserBinding used at initiation. In compatibility mode, use ChallengeId and Proof to complete verification. Retain the ClientToken for retries of the same operation. Keep the returned SessionRef secure.
  *
  * @param tmpReq VerifyAppInstanceLoginForPartnerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11471,9 +11575,9 @@ VerifyAppInstanceLoginForPartnerResponse Client::verifyAppInstanceLoginForPartne
 }
 
 /**
- * @summary Executes the login step to send, resend, or verify an SMS verification code. Issues a workbench session for the current site upon successful verification.
+ * @summary Sends, resends, or verifies an SMS verification code based on the logon flow. Issues a workbench session for the current site upon successful verification.
  *
- * @description Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. In flow mode, submit the Step and ExpectedGeneration parameters based on Flow.Next, and reuse the BrowserBinding value from the initiation. In compatibility mode, use ChallengeId and Proof to complete the verification. Reuse the ClientToken for retries of the same operation. Keep the returned SessionRef secure.
+ * @description Only authorized partner services can call this operation. BizId and AppId must be bound in the current environment. In flow mode, submit Step and ExpectedGeneration according to Flow.Next, and retain the BrowserBinding used at initiation. In compatibility mode, use ChallengeId and Proof to complete verification. Retain the ClientToken for retries of the same operation. Keep the returned SessionRef secure.
  *
  * @param request VerifyAppInstanceLoginForPartnerRequest
  * @return VerifyAppInstanceLoginForPartnerResponse

@@ -198,33 +198,29 @@ namespace Models
     protected:
       // The business ID.
       shared_ptr<string> bizId_ {};
-      // Indicates whether the item is displayed.
+      // Specifies whether the plugin is displayed. A value of 1 indicates that the plugin is displayed. This field is not populated in the current plugin configuration query implementation. The example is provided only to illustrate the meaning of the field.
       shared_ptr<int32_t> display_ {};
-      // Specifies whether scheduled delivery of resource snapshots is enabled.
-      // 
-      // Valid values:
-      // - true: Enabled.
-      // - false: Disabled.
+      // Specifies whether the plugin is enabled. A value of 1 indicates that the plugin is enabled. This field is not populated in the current plugin configuration query implementation. The example is provided only to illustrate the meaning of the field.
       shared_ptr<int32_t> enabled_ {};
-      // The extension information.
+      // The extended information.
       shared_ptr<map<string, string>> extend_ {};
-      // The creation time. The time is in ISO 8601 format in UTC (Z).
+      // The creation time. The time is in ISO 8601 format and the time zone is UTC (Z).
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
       shared_ptr<string> gmtCreateTime_ {};
-      // The modification time. The time is in ISO 8601 format in UTC (Z).
+      // The update time. The time is in ISO 8601 format and the time zone is UTC (Z).
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
       shared_ptr<string> gmtModifiedTime_ {};
       // The primary key.
       shared_ptr<int64_t> id_ {};
-      // The plug-in configuration.
+      // The plugin configuration.
       shared_ptr<string> pluginConfig_ {};
-      // The plug-in description.
+      // The plugin description.
       shared_ptr<string> pluginDesc_ {};
-      // The plug-in ID.
+      // The plugin ID.
       shared_ptr<string> pluginId_ {};
-      // The plug-in name.
+      // The plugin name.
       shared_ptr<string> pluginName_ {};
       // The site name.
       shared_ptr<string> siteName_ {};
@@ -332,34 +328,34 @@ namespace Models
 
 
   protected:
-    // The details about the access denial.
+    // The detailed reason why access is denied.
     shared_ptr<string> accessDeniedDetail_ {};
-    // Indicates whether retry is allowed.
+    // Specifies whether retries are allowed.
     shared_ptr<bool> allowRetry_ {};
-    // The application name. The application with this name is queried.
+    // The application name. This field is used to query the application with the specified name.
     shared_ptr<string> appName_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic error message, which is used to replace the `%s` variable in the **ErrMessage** return parameter.
-    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the value of the request parameter **DtsJobId** is invalid.
+    // The dynamic error message, which is used to replace the `%s` in the **ErrMessage** response parameter.
+    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
     shared_ptr<string> dynamicMessage_ {};
     // The returned error parameters.
     shared_ptr<vector<Darabonba::Json>> errorArgs_ {};
-    // The number of entries per query.
+    // The maximum number of entries to return for a single query.
     // 
     // Valid values: 10 to 100. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
     // The task object.
     shared_ptr<vector<ListAppPluginConfigsResponseBody::Module>> module_ {};
-    // The token for the next query. This parameter is empty if no more results exist.
+    // The token that is used to start the next query. If no next query is available, this parameter is empty.
     shared_ptr<string> nextToken_ {};
-    // Id of the request
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
     // The error code.
     shared_ptr<string> rootErrorCode_ {};
     // The exception message.
     shared_ptr<string> rootErrorMsg_ {};
-    // Indicates whether the request is synchronously processed.
+    // Specifies whether the request is processed synchronously.
     shared_ptr<bool> synchro_ {};
   };
 
