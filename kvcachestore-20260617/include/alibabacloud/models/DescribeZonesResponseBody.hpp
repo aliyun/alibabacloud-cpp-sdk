@@ -36,10 +36,12 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const Zones& obj) { 
         DARABONBA_PTR_TO_JSON(LocalName, localName_);
+        DARABONBA_PTR_TO_JSON(ResourceTypes, resourceTypes_);
         DARABONBA_PTR_TO_JSON(ZoneId, zoneId_);
       };
       friend void from_json(const Darabonba::Json& j, Zones& obj) { 
         DARABONBA_PTR_FROM_JSON(LocalName, localName_);
+        DARABONBA_PTR_FROM_JSON(ResourceTypes, resourceTypes_);
         DARABONBA_PTR_FROM_JSON(ZoneId, zoneId_);
       };
       Zones() = default ;
@@ -54,12 +56,21 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->localName_ == nullptr
-        && this->zoneId_ == nullptr; };
+        && this->resourceTypes_ == nullptr && this->zoneId_ == nullptr; };
       // localName Field Functions 
       bool hasLocalName() const { return this->localName_ != nullptr;};
       void deleteLocalName() { this->localName_ = nullptr;};
       inline string getLocalName() const { DARABONBA_PTR_GET_DEFAULT(localName_, "") };
       inline Zones& setLocalName(string localName) { DARABONBA_PTR_SET_VALUE(localName_, localName) };
+
+
+      // resourceTypes Field Functions 
+      bool hasResourceTypes() const { return this->resourceTypes_ != nullptr;};
+      void deleteResourceTypes() { this->resourceTypes_ = nullptr;};
+      inline const vector<string> & getResourceTypes() const { DARABONBA_PTR_GET_CONST(resourceTypes_, vector<string>) };
+      inline vector<string> getResourceTypes() { DARABONBA_PTR_GET(resourceTypes_, vector<string>) };
+      inline Zones& setResourceTypes(const vector<string> & resourceTypes) { DARABONBA_PTR_SET_VALUE(resourceTypes_, resourceTypes) };
+      inline Zones& setResourceTypes(vector<string> && resourceTypes) { DARABONBA_PTR_SET_RVALUE(resourceTypes_, resourceTypes) };
 
 
       // zoneId Field Functions 
@@ -70,8 +81,10 @@ namespace Models
 
 
     protected:
-      // The localized name of the zone.
+      // The local name of the zone.
       shared_ptr<string> localName_ {};
+      // The list of resource types supported in the zone.
+      shared_ptr<vector<string>> resourceTypes_ {};
       // The zone ID.
       shared_ptr<string> zoneId_ {};
     };
@@ -95,7 +108,7 @@ namespace Models
 
 
   protected:
-    // The request ID. This ID is returned regardless of whether the API operation is successful.
+    // The request ID. This ID is returned regardless of whether the API call is successful.
     shared_ptr<string> requestId_ {};
     // The list of zones.
     shared_ptr<vector<DescribeZonesResponseBody::Zones>> zones_ {};

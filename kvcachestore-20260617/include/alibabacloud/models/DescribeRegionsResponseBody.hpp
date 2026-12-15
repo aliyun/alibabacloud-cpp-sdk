@@ -38,11 +38,13 @@ namespace Models
         DARABONBA_PTR_TO_JSON(LocalName, localName_);
         DARABONBA_PTR_TO_JSON(RegionEndpoint, regionEndpoint_);
         DARABONBA_PTR_TO_JSON(RegionId, regionId_);
+        DARABONBA_PTR_TO_JSON(ResourceTypes, resourceTypes_);
       };
       friend void from_json(const Darabonba::Json& j, Regions& obj) { 
         DARABONBA_PTR_FROM_JSON(LocalName, localName_);
         DARABONBA_PTR_FROM_JSON(RegionEndpoint, regionEndpoint_);
         DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
+        DARABONBA_PTR_FROM_JSON(ResourceTypes, resourceTypes_);
       };
       Regions() = default ;
       Regions(const Regions &) = default ;
@@ -56,7 +58,7 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->localName_ == nullptr
-        && this->regionEndpoint_ == nullptr && this->regionId_ == nullptr; };
+        && this->regionEndpoint_ == nullptr && this->regionId_ == nullptr && this->resourceTypes_ == nullptr; };
       // localName Field Functions 
       bool hasLocalName() const { return this->localName_ != nullptr;};
       void deleteLocalName() { this->localName_ = nullptr;};
@@ -78,13 +80,24 @@ namespace Models
       inline Regions& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
 
 
+      // resourceTypes Field Functions 
+      bool hasResourceTypes() const { return this->resourceTypes_ != nullptr;};
+      void deleteResourceTypes() { this->resourceTypes_ = nullptr;};
+      inline const vector<string> & getResourceTypes() const { DARABONBA_PTR_GET_CONST(resourceTypes_, vector<string>) };
+      inline vector<string> getResourceTypes() { DARABONBA_PTR_GET(resourceTypes_, vector<string>) };
+      inline Regions& setResourceTypes(const vector<string> & resourceTypes) { DARABONBA_PTR_SET_VALUE(resourceTypes_, resourceTypes) };
+      inline Regions& setResourceTypes(vector<string> && resourceTypes) { DARABONBA_PTR_SET_RVALUE(resourceTypes_, resourceTypes) };
+
+
     protected:
-      // The local name of the region.
+      // The localized name of the region.
       shared_ptr<string> localName_ {};
-      // The endpoint of the region.
+      // The region endpoint.
       shared_ptr<string> regionEndpoint_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
+      // The resource types supported in the region.
+      shared_ptr<vector<string>> resourceTypes_ {};
     };
 
     virtual bool empty() const override { return this->regions_ == nullptr
@@ -106,9 +119,9 @@ namespace Models
 
 
   protected:
-    // The regions.
+    // The list of regions.
     shared_ptr<vector<DescribeRegionsResponseBody::Regions>> regions_ {};
-    // The request ID. A request ID is returned regardless of whether the API call is successful.
+    // The request ID. A request ID is returned regardless of whether the API call succeeds.
     shared_ptr<string> requestId_ {};
   };
 

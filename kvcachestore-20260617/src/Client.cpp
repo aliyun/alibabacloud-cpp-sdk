@@ -247,7 +247,7 @@ DeleteKVCacheStoreResponse Client::deleteKVCacheStore(const DeleteKVCacheStoreRe
 }
 
 /**
- * @summary Queries the regions where KVCacheStore is available.
+ * @summary Queries the regions where KVCacheStore is enabled.
  *
  * @param request DescribeRegionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -258,6 +258,10 @@ DescribeRegionsResponse Client::describeRegionsWithOptions(const DescribeRegions
   json query = {};
   if (!!request.hasRegionId()) {
     query["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasResourceType()) {
+    query["ResourceType"] = request.getResourceType();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -278,7 +282,7 @@ DescribeRegionsResponse Client::describeRegionsWithOptions(const DescribeRegions
 }
 
 /**
- * @summary Queries the regions where KVCacheStore is available.
+ * @summary Queries the regions where KVCacheStore is enabled.
  *
  * @param request DescribeRegionsRequest
  * @return DescribeRegionsResponse
@@ -300,6 +304,10 @@ DescribeZonesResponse Client::describeZonesWithOptions(const DescribeZonesReques
   json query = {};
   if (!!request.hasRegionId()) {
     query["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasResourceType()) {
+    query["ResourceType"] = request.getResourceType();
   }
 
   OpenApiRequest req = OpenApiRequest(json({

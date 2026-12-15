@@ -96,7 +96,7 @@ namespace Kvcachestore20260617
       Models::DeleteKVCacheStoreResponse deleteKVCacheStore(const Models::DeleteKVCacheStoreRequest &request);
 
       /**
-       * @summary Queries the regions where KVCacheStore is available.
+       * @summary Queries the regions where KVCacheStore is enabled.
        *
        * @param request DescribeRegionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -105,7 +105,7 @@ namespace Kvcachestore20260617
       Models::DescribeRegionsResponse describeRegionsWithOptions(const Models::DescribeRegionsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the regions where KVCacheStore is available.
+       * @summary Queries the regions where KVCacheStore is enabled.
        *
        * @param request DescribeRegionsRequest
        * @return DescribeRegionsResponse

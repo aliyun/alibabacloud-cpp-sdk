@@ -14,9 +14,11 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const DescribeRegionsRequest& obj) { 
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
+      DARABONBA_PTR_TO_JSON(ResourceType, resourceType_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeRegionsRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
+      DARABONBA_PTR_FROM_JSON(ResourceType, resourceType_);
     };
     DescribeRegionsRequest() = default ;
     DescribeRegionsRequest(const DescribeRegionsRequest &) = default ;
@@ -29,7 +31,8 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->regionId_ == nullptr; };
+    virtual bool empty() const override { return this->regionId_ == nullptr
+        && this->resourceType_ == nullptr; };
     // regionId Field Functions 
     bool hasRegionId() const { return this->regionId_ != nullptr;};
     void deleteRegionId() { this->regionId_ = nullptr;};
@@ -37,9 +40,18 @@ namespace Models
     inline DescribeRegionsRequest& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
 
 
+    // resourceType Field Functions 
+    bool hasResourceType() const { return this->resourceType_ != nullptr;};
+    void deleteResourceType() { this->resourceType_ = nullptr;};
+    inline string getResourceType() const { DARABONBA_PTR_GET_DEFAULT(resourceType_, "") };
+    inline DescribeRegionsRequest& setResourceType(string resourceType) { DARABONBA_PTR_SET_VALUE(resourceType_, resourceType) };
+
+
   protected:
     // The region ID, such as cn-hangzhou.
     shared_ptr<string> regionId_ {};
+    // The resource type. Only g3pool is supported. If this parameter is not specified, all enabled regions are returned.
+    shared_ptr<string> resourceType_ {};
   };
 
   } // namespace Models
