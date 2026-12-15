@@ -106,21 +106,13 @@ namespace Models
 
 
   protected:
-    // The folder business ID.
     shared_ptr<string> bizId_ {};
-    // The creator UID.
     shared_ptr<int64_t> creator_ {};
-    // The node run ID.
     shared_ptr<string> fenixRunId_ {};
-    // The creation time.
     shared_ptr<string> gmtCreated_ {};
-    // The data development node ID.
     shared_ptr<string> taskBizId_ {};
-    // The node details.
     shared_ptr<Task> taskInfo_ {};
-    // The node instance status.
     shared_ptr<string> taskStatus_ {};
-    // The workspace ID.
     shared_ptr<string> workspaceBizId_ {};
   };
 

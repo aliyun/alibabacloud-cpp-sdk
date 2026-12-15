@@ -16,10 +16,12 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const ListRayClusterResponseBody& obj) { 
       DARABONBA_PTR_TO_JSON(rayClusters, rayClusters_);
       DARABONBA_PTR_TO_JSON(requestId, requestId_);
+      DARABONBA_PTR_TO_JSON(totalCount, totalCount_);
     };
     friend void from_json(const Darabonba::Json& j, ListRayClusterResponseBody& obj) { 
       DARABONBA_PTR_FROM_JSON(rayClusters, rayClusters_);
       DARABONBA_PTR_FROM_JSON(requestId, requestId_);
+      DARABONBA_PTR_FROM_JSON(totalCount, totalCount_);
     };
     ListRayClusterResponseBody() = default ;
     ListRayClusterResponseBody(const ListRayClusterResponseBody &) = default ;
@@ -199,17 +201,17 @@ namespace Models
         shared_ptr<string> gpuSpec_ {};
         // The name of the worker group.
         shared_ptr<string> groupName_ {};
-        // The maximum number of worker nodes when auto-scaling is enabled.
+        // The maximum number of worker nodes when auto scaling is enabled.
         shared_ptr<int32_t> maxReplica_ {};
-        // The memory size. Unit: Gi.
+        // The memory size in GiB.
         shared_ptr<string> memory_ {};
-        // The minimum number of worker nodes when auto-scaling is enabled.
+        // The minimum number of worker nodes when auto scaling is enabled.
         shared_ptr<int32_t> minReplica_ {};
-        // The queue name.
+        // The name of the queue.
         shared_ptr<string> queueName_ {};
         // The number of nodes.
         shared_ptr<int32_t> replica_ {};
-        // The worker type.
+        // The type of the worker node.
         shared_ptr<string> workerType_ {};
       };
 
@@ -299,15 +301,15 @@ namespace Models
       protected:
         // The number of CPU cores.
         shared_ptr<string> cpu_ {};
-        // Specifies whether auto-scaling is enabled for worker nodes.
+        // Specifies whether auto scaling is enabled for worker nodes.
         shared_ptr<bool> enableAutoScaling_ {};
         // The GPU instance type.
         shared_ptr<string> gpuSpec_ {};
-        // The idle timeout for worker nodes.
+        // The idle timeout period for worker nodes.
         shared_ptr<int32_t> idleTimeoutSeconds_ {};
-        // The memory size. Unit: Gi.
+        // The memory size in GiB.
         shared_ptr<string> memory_ {};
-        // The queue name.
+        // The name of the queue.
         shared_ptr<string> queueName_ {};
         // The number of nodes.
         shared_ptr<int32_t> replica_ {};
@@ -484,21 +486,21 @@ namespace Models
       shared_ptr<string> description_ {};
       // The Ray engine version.
       shared_ptr<string> displayReleaseVersion_ {};
-      // The gRPC endpoint on the internal network. The domain name can also be used to submit Ray jobs.
+      // The gRPC endpoint on the internal network. You can also use the domain name to submit Ray jobs.
       shared_ptr<string> grpcEndpoint_ {};
       // The head node information of the Ray cluster.
       shared_ptr<RayClusters::HeadSpec> headSpec_ {};
-      // The instance ID of the Ray cluster.
+      // The Ray cluster instance ID.
       shared_ptr<string> instanceId_ {};
       // The error message.
       shared_ptr<string> message_ {};
       // Specifies whether the configuration has been modified.
       shared_ptr<bool> modified_ {};
-      // The modification time. The value is a UNIX timestamp in milliseconds.
+      // The update time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> modifiedTime_ {};
       // The UID of the last updater.
       shared_ptr<string> modifier_ {};
-      // The nickname of the modifier.
+      // The nickname of the updater.
       shared_ptr<string> modifierName_ {};
       // The name of the Ray cluster.
       shared_ptr<string> name_ {};
@@ -520,7 +522,7 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->rayClusters_ == nullptr
-        && this->requestId_ == nullptr; };
+        && this->requestId_ == nullptr && this->totalCount_ == nullptr; };
     // rayClusters Field Functions 
     bool hasRayClusters() const { return this->rayClusters_ != nullptr;};
     void deleteRayClusters() { this->rayClusters_ = nullptr;};
@@ -537,11 +539,20 @@ namespace Models
     inline ListRayClusterResponseBody& setRequestId(string requestId) { DARABONBA_PTR_SET_VALUE(requestId_, requestId) };
 
 
+    // totalCount Field Functions 
+    bool hasTotalCount() const { return this->totalCount_ != nullptr;};
+    void deleteTotalCount() { this->totalCount_ = nullptr;};
+    inline int32_t getTotalCount() const { DARABONBA_PTR_GET_DEFAULT(totalCount_, 0) };
+    inline ListRayClusterResponseBody& setTotalCount(int32_t totalCount) { DARABONBA_PTR_SET_VALUE(totalCount_, totalCount) };
+
+
   protected:
     // The Ray clusters.
     shared_ptr<vector<ListRayClusterResponseBody::RayClusters>> rayClusters_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
+    // The total count.
+    shared_ptr<int32_t> totalCount_ {};
   };
 
   } // namespace Models
