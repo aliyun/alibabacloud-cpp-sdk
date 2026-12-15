@@ -383,7 +383,7 @@ namespace Models
     shared_ptr<string> alertAttCk_ {};
     // The MITRE ATT&CK technique mapping.
     shared_ptr<string> alertAttCkMapping_ {};
-    // The alert description. You can use $$ to reference query output fields.
+    // The description of the alert. You can use $$ to reference query output fields.
     shared_ptr<string> alertDescription_ {};
     // The threat level of the alert. Valid values:
     // - 5: critical
@@ -394,7 +394,7 @@ namespace Models
     shared_ptr<string> alertLevel_ {};
     // The alert level mapping.
     shared_ptr<string> alertLevelMapping_ {};
-    // The alert name. You can use $$ to reference query output fields.
+    // The name of the alert. You can use $$ to reference query output fields.
     shared_ptr<string> alertName_ {};
     // The ID of the alert template for the detection rule. Valid values:
     // - ALERT_ACTIVITY: other alerts
@@ -406,7 +406,7 @@ namespace Models
     shared_ptr<string> alertTacticId_ {};
     // The alert threshold count.
     shared_ptr<int32_t> alertThresholdCount_ {};
-    // The list of alert threshold fields, separated by commas.
+    // The list of alert threshold fields. The value is a JSON string array.
     shared_ptr<string> alertThresholdGroup_ {};
     // The length of the alert threshold period.
     shared_ptr<string> alertThresholdPeriod_ {};
@@ -414,9 +414,9 @@ namespace Models
     shared_ptr<string> alertType_ {};
     // The alerting type mapping.
     shared_ptr<string> alertTypeMapping_ {};
-    // The expression content of the detection rule.
+    // The content of the detection rule expression.
     shared_ptr<string> detectionExpressionContent_ {};
-    // The expression type of the detection rule. Valid values:
+    // The type of the detection rule expression. Valid values:
     // - sql: SQL
     // - playbook: playbook
     shared_ptr<string> detectionExpressionType_ {};
@@ -442,7 +442,7 @@ namespace Models
     // The configuration of the event aggregation period.
     shared_ptr<string> incidentAggregationExpression_ {};
     // The event aggregation type. Valid values:
-    // - none: No events are generated.
+    // - none: no events are generated
     // - graph_compute: graph computing, supported by predefined rules
     // - expert: expert rules
     // - passthrough: alerting pass-through, one-to-one mapping
@@ -462,7 +462,7 @@ namespace Models
     shared_ptr<string> playbookParameters_ {};
     // The UUID of the playbook.
     shared_ptr<string> playbookUuid_ {};
-    // The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+    // The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
     // - cn-hangzhou: The assets are located in the Chinese mainland.
     // - ap-southeast-1: The assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
@@ -472,15 +472,15 @@ namespace Models
     shared_ptr<int64_t> scheduleBeginTime_ {};
     // The cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
     shared_ptr<string> scheduleExpression_ {};
-    // The maximum number of retries upon timeout. Valid values: 1 to 100.
+    // The maximum number of retries after a timeout. Valid values: 1 to 100.
     shared_ptr<int32_t> scheduleMaxRetries_ {};
-    // The maximum timeout period. Unit: seconds. Valid values: 60 to 1800.
+    // The maximum timeout period in seconds. Valid values: 60 to 1800.
     shared_ptr<int32_t> scheduleMaxTimeout_ {};
-    // The scheduling type. Valid values:
+    // The schedule type. Valid values:
     // - fixed_rate: fixed interval
     // - cron: cron expression
     shared_ptr<string> scheduleType_ {};
-    // The length of the scheduling window.
+    // The length of the schedule window.
     shared_ptr<string> scheduleWindow_ {};
   };
 

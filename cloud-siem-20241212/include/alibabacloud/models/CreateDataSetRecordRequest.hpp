@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The optional request token. The operation checks for duplicate records based on the primary key of the dataset.
+    // An optional request token. This operation checks for duplicate records based on the primary key of the dataset.
     shared_ptr<string> clientToken_ {};
     // The ID of the dataset to which the record is written.
     // 

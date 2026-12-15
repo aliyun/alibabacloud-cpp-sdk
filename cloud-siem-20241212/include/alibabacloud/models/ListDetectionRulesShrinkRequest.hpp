@@ -271,10 +271,10 @@ namespace Models
     shared_ptr<string> detectionRuleType_ {};
     // The event summaries type. Valid values:
     // - none: No events are generated.
-    // - graph_compute: Graph computing. Supported by preset rules.
+    // - graph_compute: Graph computing (supported by preset rules).
     // - expert: Expert rules.
     // - passthrough: alerting pass-through (one-to-one).
-    // - window: Similar event aggregation (window).
+    // - window: Similar aggregation (window).
     shared_ptr<string> incidentAggregationType_ {};
     // The language of the returned message. Valid values:
     // - **zh** (default): Chinese.
@@ -288,12 +288,11 @@ namespace Models
     shared_ptr<string> logSchemaId_ {};
     // Filters detection rules by log schema IDs. You can specify multiple log schema IDs.
     shared_ptr<string> logSchemaIdsShrink_ {};
-    // The maximum number of entries to return in the current request.
+    // The maximum number of data entries to return in this request.
     shared_ptr<int32_t> maxResults_ {};
     // The token used to start the next query.
     shared_ptr<string> nextToken_ {};
     // The sort order. Valid values:
-    // 
     // - **asc**: Ascending order. This is the default value.
     // - **desc**: Descending order.
     shared_ptr<string> orderDirection_ {};
@@ -305,11 +304,11 @@ namespace Models
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries to return on each page.
     shared_ptr<int32_t> pageSize_ {};
-    // The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets reside. Valid values:
-    // - cn-hangzhou: Assets reside in the Chinese mainland.
-    // - ap-southeast-1: Assets reside outside the Chinese mainland.
+    // The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+    // - cn-hangzhou: Assets are located in the Chinese mainland.
+    // - ap-southeast-1: Assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
-    // The ID of the user whose perspective the administrator assumes.
+    // The ID of the user whose perspective the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};
   };
 

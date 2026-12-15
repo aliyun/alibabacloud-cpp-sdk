@@ -523,6 +523,106 @@ CreateCopilotConversationResponse Client::createCopilotConversation(const Create
 }
 
 /**
+ * @summary Creates a data connector.
+ *
+ * @description Notifications are subject to frequency and time limits.
+ * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+ *
+ * @param request CreateDataConnectorRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateDataConnectorResponse
+ */
+CreateDataConnectorResponse Client::createDataConnectorWithOptions(const CreateDataConnectorRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAuthConfigId()) {
+    body["AuthConfigId"] = request.getAuthConfigId();
+  }
+
+  if (!!request.hasAuthConfigProduct()) {
+    body["AuthConfigProduct"] = request.getAuthConfigProduct();
+  }
+
+  if (!!request.hasAuthConfigVendor()) {
+    body["AuthConfigVendor"] = request.getAuthConfigVendor();
+  }
+
+  if (!!request.hasDataConnectorConfig()) {
+    body["DataConnectorConfig"] = request.getDataConnectorConfig();
+  }
+
+  if (!!request.hasDataConnectorStatus()) {
+    body["DataConnectorStatus"] = request.getDataConnectorStatus();
+  }
+
+  if (!!request.hasDataConnectorType()) {
+    body["DataConnectorType"] = request.getDataConnectorType();
+  }
+
+  if (!!request.hasDestDataSourceId()) {
+    body["DestDataSourceId"] = request.getDestDataSourceId();
+  }
+
+  if (!!request.hasLang()) {
+    body["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasLogProjectName()) {
+    body["LogProjectName"] = request.getLogProjectName();
+  }
+
+  if (!!request.hasLogRegionId()) {
+    body["LogRegionId"] = request.getLogRegionId();
+  }
+
+  if (!!request.hasLogStoreName()) {
+    body["LogStoreName"] = request.getLogStoreName();
+  }
+
+  if (!!request.hasRegionId()) {
+    body["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasRoleFor()) {
+    body["RoleFor"] = request.getRoleFor();
+  }
+
+  if (!!request.hasSrcDataType()) {
+    body["SrcDataType"] = request.getSrcDataType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "CreateDataConnector"},
+    {"version" , "2024-12-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateDataConnectorResponse>();
+}
+
+/**
+ * @summary Creates a data connector.
+ *
+ * @description Notifications are subject to frequency and time limits.
+ * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+ *
+ * @param request CreateDataConnectorRequest
+ * @return CreateDataConnectorResponse
+ */
+CreateDataConnectorResponse Client::createDataConnector(const CreateDataConnectorRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createDataConnectorWithOptions(request, runtime);
+}
+
+/**
  * @summary Creates a data ingestion policy.
  *
  * @description Creates a data ingestion policy to ingest log data from data sources into threat analysis.
@@ -1650,6 +1750,60 @@ CreateVendorResponse Client::createVendorWithOptions(const CreateVendorRequest &
 CreateVendorResponse Client::createVendor(const CreateVendorRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return createVendorWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates a collector.
+ *
+ * @param request DeleteDataConnectorRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteDataConnectorResponse
+ */
+DeleteDataConnectorResponse Client::deleteDataConnectorWithOptions(const DeleteDataConnectorRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasDataConnectorId()) {
+    body["DataConnectorId"] = request.getDataConnectorId();
+  }
+
+  if (!!request.hasLang()) {
+    body["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasRegionId()) {
+    body["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasRoleFor()) {
+    body["RoleFor"] = request.getRoleFor();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "DeleteDataConnector"},
+    {"version" , "2024-12-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteDataConnectorResponse>();
+}
+
+/**
+ * @summary Updates a collector.
+ *
+ * @param request DeleteDataConnectorRequest
+ * @return DeleteDataConnectorResponse
+ */
+DeleteDataConnectorResponse Client::deleteDataConnector(const DeleteDataConnectorRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteDataConnectorWithOptions(request, runtime);
 }
 
 /**
@@ -3061,6 +3215,126 @@ GetDataBatchIngestionResponse Client::getDataBatchIngestion(const GetDataBatchIn
 }
 
 /**
+ * @summary Retrieves the details of a data connector.
+ *
+ * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
+ *
+ * @param request GetDataConnectorRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetDataConnectorResponse
+ */
+GetDataConnectorResponse Client::getDataConnectorWithOptions(const GetDataConnectorRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasDataConnectorId()) {
+    body["DataConnectorId"] = request.getDataConnectorId();
+  }
+
+  if (!!request.hasDataConnectorName()) {
+    body["DataConnectorName"] = request.getDataConnectorName();
+  }
+
+  if (!!request.hasLang()) {
+    body["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasRegionId()) {
+    body["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasRoleFor()) {
+    body["RoleFor"] = request.getRoleFor();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "GetDataConnector"},
+    {"version" , "2024-12-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetDataConnectorResponse>();
+}
+
+/**
+ * @summary Retrieves the details of a data connector.
+ *
+ * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
+ *
+ * @param request GetDataConnectorRequest
+ * @return GetDataConnectorResponse
+ */
+GetDataConnectorResponse Client::getDataConnector(const GetDataConnectorRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getDataConnectorWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries data ingestion details.
+ *
+ * @description Queries data ingestion details based on the data ingestion ID.
+ *
+ * @param request GetDataIngestionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetDataIngestionResponse
+ */
+GetDataIngestionResponse Client::getDataIngestionWithOptions(const GetDataIngestionRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasDataIngestionId()) {
+    body["DataIngestionId"] = request.getDataIngestionId();
+  }
+
+  if (!!request.hasLang()) {
+    body["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasRegionId()) {
+    body["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasRoleFor()) {
+    body["RoleFor"] = request.getRoleFor();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "GetDataIngestion"},
+    {"version" , "2024-12-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetDataIngestionResponse>();
+}
+
+/**
+ * @summary Queries data ingestion details.
+ *
+ * @description Queries data ingestion details based on the data ingestion ID.
+ *
+ * @param request GetDataIngestionRequest
+ * @return GetDataIngestionResponse
+ */
+GetDataIngestionResponse Client::getDataIngestion(const GetDataIngestionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getDataIngestionWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the details of user logs in Log Management.
  *
  * @description Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API operation unchanged. Capacity is measured in GB, and TTL is measured in days. Account UIDs in DeliverySettings are strings. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, while other storage information is still returned.
@@ -4253,10 +4527,10 @@ ListDataIngestionTemplatesResponse Client::listDataIngestionTemplates(const List
 }
 
 /**
- * @summary Queries the list of data ingestion policies.
+ * @summary Retrieves a list of data ingestion policies.
  *
- * @description Notifications are subject to frequency and time limits.
- * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+ * @description Notification delivery is subject to frequency and time limits.
+ * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
  *
  * @param tmpReq ListDataIngestionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4329,10 +4603,10 @@ ListDataIngestionsResponse Client::listDataIngestionsWithOptions(const ListDataI
 }
 
 /**
- * @summary Queries the list of data ingestion policies.
+ * @summary Retrieves a list of data ingestion policies.
  *
- * @description Notifications are subject to frequency and time limits.
- * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+ * @description Notification delivery is subject to frequency and time limits.
+ * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
  *
  * @param request ListDataIngestionsRequest
  * @return ListDataIngestionsResponse
@@ -4739,7 +5013,8 @@ ListDataSourcesResponse Client::listDataSources(const ListDataSourcesRequest &re
 /**
  * @summary Retrieves a list of detection rules.
  *
- * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+ * @description Notifications are subject to frequency and time limits.
+ * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
  *
  * @param tmpReq ListDetectionRulesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4870,7 +5145,8 @@ ListDetectionRulesResponse Client::listDetectionRulesWithOptions(const ListDetec
 /**
  * @summary Retrieves a list of detection rules.
  *
- * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+ * @description Notifications are subject to frequency and time limits.
+ * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
  *
  * @param request ListDetectionRulesRequest
  * @return ListDetectionRulesResponse
@@ -7770,7 +8046,7 @@ UpdateDataStorageTtlResponse Client::updateDataStorageTtl(const UpdateDataStorag
 /**
  * @summary Updates a detection rule.
  *
- * @description The JsonConfig request parameter is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+ * @description The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request UpdateDetectionRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7951,7 +8227,7 @@ UpdateDetectionRuleResponse Client::updateDetectionRuleWithOptions(const UpdateD
 /**
  * @summary Updates a detection rule.
  *
- * @description The JsonConfig request parameter is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+ * @description The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request UpdateDetectionRuleRequest
  * @return UpdateDetectionRuleResponse

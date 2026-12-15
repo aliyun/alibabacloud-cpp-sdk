@@ -137,6 +137,29 @@ namespace CloudSiem20241212
       Models::CreateCopilotConversationResponse createCopilotConversation(const Models::CreateCopilotConversationRequest &request);
 
       /**
+       * @summary Creates a data connector.
+       *
+       * @description Notifications are subject to frequency and time limits.
+       * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+       *
+       * @param request CreateDataConnectorRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateDataConnectorResponse
+       */
+      Models::CreateDataConnectorResponse createDataConnectorWithOptions(const Models::CreateDataConnectorRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a data connector.
+       *
+       * @description Notifications are subject to frequency and time limits.
+       * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+       *
+       * @param request CreateDataConnectorRequest
+       * @return CreateDataConnectorResponse
+       */
+      Models::CreateDataConnectorResponse createDataConnector(const Models::CreateDataConnectorRequest &request);
+
+      /**
        * @summary Creates a data ingestion policy.
        *
        * @description Creates a data ingestion policy to ingest log data from data sources into threat analysis.
@@ -381,6 +404,23 @@ namespace CloudSiem20241212
        * @return CreateVendorResponse
        */
       Models::CreateVendorResponse createVendor(const Models::CreateVendorRequest &request);
+
+      /**
+       * @summary Updates a collector.
+       *
+       * @param request DeleteDataConnectorRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteDataConnectorResponse
+       */
+      Models::DeleteDataConnectorResponse deleteDataConnectorWithOptions(const Models::DeleteDataConnectorRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates a collector.
+       *
+       * @param request DeleteDataConnectorRequest
+       * @return DeleteDataConnectorResponse
+       */
+      Models::DeleteDataConnectorResponse deleteDataConnector(const Models::DeleteDataConnectorRequest &request);
 
       /**
        * @summary Deletes an ingestion policy.
@@ -872,6 +912,48 @@ namespace CloudSiem20241212
       Models::GetDataBatchIngestionResponse getDataBatchIngestion(const Models::GetDataBatchIngestionRequest &request);
 
       /**
+       * @summary Retrieves the details of a data connector.
+       *
+       * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
+       *
+       * @param request GetDataConnectorRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetDataConnectorResponse
+       */
+      Models::GetDataConnectorResponse getDataConnectorWithOptions(const Models::GetDataConnectorRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the details of a data connector.
+       *
+       * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
+       *
+       * @param request GetDataConnectorRequest
+       * @return GetDataConnectorResponse
+       */
+      Models::GetDataConnectorResponse getDataConnector(const Models::GetDataConnectorRequest &request);
+
+      /**
+       * @summary Queries data ingestion details.
+       *
+       * @description Queries data ingestion details based on the data ingestion ID.
+       *
+       * @param request GetDataIngestionRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetDataIngestionResponse
+       */
+      Models::GetDataIngestionResponse getDataIngestionWithOptions(const Models::GetDataIngestionRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries data ingestion details.
+       *
+       * @description Queries data ingestion details based on the data ingestion ID.
+       *
+       * @param request GetDataIngestionRequest
+       * @return GetDataIngestionResponse
+       */
+      Models::GetDataIngestionResponse getDataIngestion(const Models::GetDataIngestionRequest &request);
+
+      /**
        * @summary Queries the details of user logs in Log Management.
        *
        * @description Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API operation unchanged. Capacity is measured in GB, and TTL is measured in days. Account UIDs in DeliverySettings are strings. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, while other storage information is still returned.
@@ -1235,10 +1317,10 @@ namespace CloudSiem20241212
       Models::ListDataIngestionTemplatesResponse listDataIngestionTemplates(const Models::ListDataIngestionTemplatesRequest &request);
 
       /**
-       * @summary Queries the list of data ingestion policies.
+       * @summary Retrieves a list of data ingestion policies.
        *
-       * @description Notifications are subject to frequency and time limits.
-       * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+       * @description Notification delivery is subject to frequency and time limits.
+       * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
        *
        * @param tmpReq ListDataIngestionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1247,10 +1329,10 @@ namespace CloudSiem20241212
       Models::ListDataIngestionsResponse listDataIngestionsWithOptions(const Models::ListDataIngestionsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of data ingestion policies.
+       * @summary Retrieves a list of data ingestion policies.
        *
-       * @description Notifications are subject to frequency and time limits.
-       * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+       * @description Notification delivery is subject to frequency and time limits.
+       * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
        *
        * @param request ListDataIngestionsRequest
        * @return ListDataIngestionsResponse
@@ -1336,7 +1418,8 @@ namespace CloudSiem20241212
       /**
        * @summary Retrieves a list of detection rules.
        *
-       * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+       * @description Notifications are subject to frequency and time limits.
+       * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
        *
        * @param tmpReq ListDetectionRulesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1347,7 +1430,8 @@ namespace CloudSiem20241212
       /**
        * @summary Retrieves a list of detection rules.
        *
-       * @description Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+       * @description Notifications are subject to frequency and time limits.
+       * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
        *
        * @param request ListDetectionRulesRequest
        * @return ListDetectionRulesResponse
@@ -2147,7 +2231,7 @@ namespace CloudSiem20241212
       /**
        * @summary Updates a detection rule.
        *
-       * @description The JsonConfig request parameter is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request UpdateDetectionRuleRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2158,7 +2242,7 @@ namespace CloudSiem20241212
       /**
        * @summary Updates a detection rule.
        *
-       * @description The JsonConfig request parameter is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+       * @description The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
        *
        * @param request UpdateDetectionRuleRequest
        * @return UpdateDetectionRuleResponse

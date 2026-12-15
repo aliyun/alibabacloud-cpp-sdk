@@ -386,11 +386,11 @@ namespace Models
     // The description of the alert. You can use $$ to reference query output fields.
     shared_ptr<string> alertDescription_ {};
     // The threat level of the alert. Valid values:
-    // - 5: critical
-    // - 4: high
-    // - 3: medium
-    // - 2: low
-    // - 1: informational
+    // - 5: Critical.
+    // - 4: High.
+    // - 3: Medium.
+    // - 2: Low.
+    // - 1: Informational.
     shared_ptr<string> alertLevel_ {};
     // The alert level mapping.
     shared_ptr<string> alertLevelMapping_ {};
@@ -402,13 +402,13 @@ namespace Models
     shared_ptr<string> alertTacticId_ {};
     // The alert threshold count.
     shared_ptr<int32_t> alertThresholdCount_ {};
-    // The list of alert threshold fields, separated by commas (,).
+    // The list of alert threshold fields. The value is a JSON string array.
     shared_ptr<string> alertThresholdGroup_ {};
     // The length of the alert threshold period.
     shared_ptr<string> alertThresholdPeriod_ {};
-    // The alerting type.
+    // The alert type.
     shared_ptr<string> alertType_ {};
-    // The alerting type mapping.
+    // The alert type mapping.
     shared_ptr<string> alertTypeMapping_ {};
     // The expression content of the detection rule.
     shared_ptr<string> detectionExpressionContent_ {};
@@ -429,22 +429,22 @@ namespace Models
     // The version of the detection rule template.
     shared_ptr<string> detectionRuleTemplateVersion_ {};
     // The type of the detection rule. Valid values:
-    // - preset: preset detection rule
-    // - custom: custom detection rule
-    // - custom_template: rule template
+    // - preset: Preset detection rule.
+    // - custom: Custom detection rule.
+    // - custom_template: Rule template.
     // 
     // This parameter is required.
     shared_ptr<string> detectionRuleType_ {};
     // The entity mapping configuration.
     shared_ptr<string> entityMappings_ {};
-    // The event aggregation period configuration.
+    // The event aggregation epoch configuration.
     shared_ptr<string> incidentAggregationExpression_ {};
-    // The event summaries type. Valid values:
+    // The event aggregation type. Valid values:
     // - none: No events are generated.
-    // - graph_compute: graph computing (supported by preset rules)
-    // - expert: expert rule
-    // - passthrough: alerting pass-through (one-to-one)
-    // - window: homogeneous aggregation (window)
+    // - graph_compute: Graph computing. Supported by preset rules.
+    // - expert: Expert rules.
+    // - passthrough: Alert pass-through (one-to-one).
+    // - window: Similar aggregation (window).
     shared_ptr<string> incidentAggregationType_ {};
     // The language of the response message. Valid values:
     // - **zh** (default): Chinese.
@@ -458,23 +458,23 @@ namespace Models
     shared_ptr<string> playbookParameters_ {};
     // The UUID of the playbook.
     shared_ptr<string> playbookUuid_ {};
-    // The region where the data management center of Threat Analysis is deployed. You must select the region of the management center based on the region where your assets are deployed. Valid values:
-    // - cn-hangzhou: Assets are deployed in the Chinese mainland.
-    // - ap-southeast-1: Assets are deployed outside the Chinese mainland.
+    // The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Select the region based on where your assets are deployed. Valid values:
+    // - cn-hangzhou: The assets are located in the Chinese mainland.
+    // - ap-southeast-1: The assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
     // The ID of the user whose view the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};
     // The start time of the schedule. The value is a 13-digit timestamp.
     shared_ptr<int64_t> scheduleBeginTime_ {};
-    // The cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
+    // The Cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
     shared_ptr<string> scheduleExpression_ {};
     // The maximum number of retries after a timeout. Valid values: 1 to 100.
     shared_ptr<int32_t> scheduleMaxRetries_ {};
     // The maximum timeout period. Unit: seconds. Valid values: 60 to 1800.
     shared_ptr<int32_t> scheduleMaxTimeout_ {};
     // The scheduling type. Valid values:
-    // - fixed_rate: fixed interval
-    // - cron: cron expression
+    // - fixed_rate: Fixed interval.
+    // - cron: Cron expression.
     shared_ptr<string> scheduleType_ {};
     // The length of the scheduling window.
     shared_ptr<string> scheduleWindow_ {};

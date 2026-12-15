@@ -17,6 +17,9 @@
 #include <alibabacloud/models/CreateCopilotConversationRequest.hpp>
 #include <alibabacloud/models/CreateCopilotConversationResponseBody.hpp>
 #include <alibabacloud/models/CreateCopilotConversationResponse.hpp>
+#include <alibabacloud/models/CreateDataConnectorRequest.hpp>
+#include <alibabacloud/models/CreateDataConnectorResponseBody.hpp>
+#include <alibabacloud/models/CreateDataConnectorResponse.hpp>
 #include <alibabacloud/models/CreateDataIngestionRequest.hpp>
 #include <alibabacloud/models/CreateDataIngestionResponseBody.hpp>
 #include <alibabacloud/models/CreateDataIngestionResponse.hpp>
@@ -55,6 +58,9 @@
 #include <alibabacloud/models/CreateVendorRequest.hpp>
 #include <alibabacloud/models/CreateVendorResponseBody.hpp>
 #include <alibabacloud/models/CreateVendorResponse.hpp>
+#include <alibabacloud/models/DeleteDataConnectorRequest.hpp>
+#include <alibabacloud/models/DeleteDataConnectorResponseBody.hpp>
+#include <alibabacloud/models/DeleteDataConnectorResponse.hpp>
 #include <alibabacloud/models/DeleteDataIngestionRequest.hpp>
 #include <alibabacloud/models/DeleteDataIngestionResponseBody.hpp>
 #include <alibabacloud/models/DeleteDataIngestionResponse.hpp>
@@ -124,6 +130,12 @@
 #include <alibabacloud/models/GetDataBatchIngestionRequest.hpp>
 #include <alibabacloud/models/GetDataBatchIngestionResponseBody.hpp>
 #include <alibabacloud/models/GetDataBatchIngestionResponse.hpp>
+#include <alibabacloud/models/GetDataConnectorRequest.hpp>
+#include <alibabacloud/models/GetDataConnectorResponseBody.hpp>
+#include <alibabacloud/models/GetDataConnectorResponse.hpp>
+#include <alibabacloud/models/GetDataIngestionRequest.hpp>
+#include <alibabacloud/models/GetDataIngestionResponseBody.hpp>
+#include <alibabacloud/models/GetDataIngestionResponse.hpp>
 #include <alibabacloud/models/GetDataStorageRequest.hpp>
 #include <alibabacloud/models/GetDataStorageResponseBody.hpp>
 #include <alibabacloud/models/GetDataStorageResponse.hpp>

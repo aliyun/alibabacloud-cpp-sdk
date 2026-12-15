@@ -50,6 +50,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(DataSourceId, dataSourceId_);
         DARABONBA_PTR_TO_JSON(NormalizationRuleEditable, normalizationRuleEditable_);
         DARABONBA_PTR_TO_JSON(NormalizationRuleId, normalizationRuleId_);
+        DARABONBA_PTR_TO_JSON(ProductId, productId_);
         DARABONBA_PTR_TO_JSON(RealtimeDataSourceId, realtimeDataSourceId_);
         DARABONBA_PTR_TO_JSON(ScanDataSourceId, scanDataSourceId_);
         DARABONBA_PTR_TO_JSON(StreamJobId, streamJobId_);
@@ -71,6 +72,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(DataSourceId, dataSourceId_);
         DARABONBA_PTR_FROM_JSON(NormalizationRuleEditable, normalizationRuleEditable_);
         DARABONBA_PTR_FROM_JSON(NormalizationRuleId, normalizationRuleId_);
+        DARABONBA_PTR_FROM_JSON(ProductId, productId_);
         DARABONBA_PTR_FROM_JSON(RealtimeDataSourceId, realtimeDataSourceId_);
         DARABONBA_PTR_FROM_JSON(ScanDataSourceId, scanDataSourceId_);
         DARABONBA_PTR_FROM_JSON(StreamJobId, streamJobId_);
@@ -90,8 +92,8 @@ namespace Models
       virtual bool empty() const override { return this->activeTime_ == nullptr
         && this->capacityCount_ == nullptr && this->createTime_ == nullptr && this->dataIngestionId_ == nullptr && this->dataIngestionMode_ == nullptr && this->dataIngestionModeEditable_ == nullptr
         && this->dataIngestionState_ == nullptr && this->dataIngestionStateCode_ == nullptr && this->dataIngestionStatus_ == nullptr && this->dataIngestionTemplateId_ == nullptr && this->dataIngestionType_ == nullptr
-        && this->dataSourceEditable_ == nullptr && this->dataSourceId_ == nullptr && this->normalizationRuleEditable_ == nullptr && this->normalizationRuleId_ == nullptr && this->realtimeDataSourceId_ == nullptr
-        && this->scanDataSourceId_ == nullptr && this->streamJobId_ == nullptr && this->updateTime_ == nullptr; };
+        && this->dataSourceEditable_ == nullptr && this->dataSourceId_ == nullptr && this->normalizationRuleEditable_ == nullptr && this->normalizationRuleId_ == nullptr && this->productId_ == nullptr
+        && this->realtimeDataSourceId_ == nullptr && this->scanDataSourceId_ == nullptr && this->streamJobId_ == nullptr && this->updateTime_ == nullptr; };
       // activeTime Field Functions 
       bool hasActiveTime() const { return this->activeTime_ != nullptr;};
       void deleteActiveTime() { this->activeTime_ = nullptr;};
@@ -197,6 +199,13 @@ namespace Models
       inline DataIngestions& setNormalizationRuleId(string normalizationRuleId) { DARABONBA_PTR_SET_VALUE(normalizationRuleId_, normalizationRuleId) };
 
 
+      // productId Field Functions 
+      bool hasProductId() const { return this->productId_ != nullptr;};
+      void deleteProductId() { this->productId_ = nullptr;};
+      inline string getProductId() const { DARABONBA_PTR_GET_DEFAULT(productId_, "") };
+      inline DataIngestions& setProductId(string productId) { DARABONBA_PTR_SET_VALUE(productId_, productId) };
+
+
       // realtimeDataSourceId Field Functions 
       bool hasRealtimeDataSourceId() const { return this->realtimeDataSourceId_ != nullptr;};
       void deleteRealtimeDataSourceId() { this->realtimeDataSourceId_ = nullptr;};
@@ -232,7 +241,7 @@ namespace Models
       shared_ptr<int32_t> capacityCount_ {};
       // The creation time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // The data ingestion ID.
+      // The ID of the data ingestion.
       shared_ptr<string> dataIngestionId_ {};
       // The data ingestion mode. Valid values:
       // - realtime
@@ -245,13 +254,13 @@ namespace Models
       // - uningested
       // - abnormal
       shared_ptr<string> dataIngestionState_ {};
-      // The data ingestion exception status code.
+      // The status code for the abnormal data ingestion state.
       shared_ptr<string> dataIngestionStateCode_ {};
       // The data accessed state. Valid values:
       // - enabled: Enabled.
       // - disabled: Disabled.
       shared_ptr<string> dataIngestionStatus_ {};
-      // The data ingestion template ID.
+      // The ID of the data ingestion template.
       shared_ptr<string> dataIngestionTemplateId_ {};
       // The data ingestion type. Valid values:
       // - preset
@@ -259,15 +268,17 @@ namespace Models
       shared_ptr<string> dataIngestionType_ {};
       // Indicates whether the data source can be edited.
       shared_ptr<bool> dataSourceEditable_ {};
-      // The data source ID.
+      // The ID of the data source.
       shared_ptr<string> dataSourceId_ {};
       // Indicates whether the normalization rule can be edited.
       shared_ptr<bool> normalizationRuleEditable_ {};
-      // The normalization rule ID.
+      // The ID of the normalization rule.
       shared_ptr<string> normalizationRuleId_ {};
-      // The data source ID in real-time mode.
+      // The product ID.
+      shared_ptr<string> productId_ {};
+      // The ID of the data source in real-time mode.
       shared_ptr<string> realtimeDataSourceId_ {};
-      // The data source ID in scan mode.
+      // The ID of the data source in scan mode.
       shared_ptr<string> scanDataSourceId_ {};
       // The stream job ID.
       shared_ptr<string> streamJobId_ {};
@@ -296,7 +307,7 @@ namespace Models
   protected:
     // The list of data ingestions.
     shared_ptr<vector<ListDataIngestionsResponseBody::DataIngestions>> dataIngestions_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 
