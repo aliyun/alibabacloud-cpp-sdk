@@ -106,6 +106,120 @@ CheckDataMaskingInstanceResponse Client::checkDataMaskingInstance(const CheckDat
 }
 
 /**
+ * @summary Creates a custom rule.
+ *
+ * @param request CreateAuditRuleRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateAuditRuleResponse
+ */
+CreateAuditRuleResponse Client::createAuditRuleWithOptions(const CreateAuditRuleRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCategory()) {
+    query["Category"] = request.getCategory();
+  }
+
+  if (!!request.hasContent()) {
+    query["Content"] = request.getContent();
+  }
+
+  if (!!request.hasContentCategory()) {
+    query["ContentCategory"] = request.getContentCategory();
+  }
+
+  if (!!request.hasDescription()) {
+    query["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasMatchType()) {
+    query["MatchType"] = request.getMatchType();
+  }
+
+  if (!!request.hasModelRuleIds()) {
+    query["ModelRuleIds"] = request.getModelRuleIds();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  if (!!request.hasProductCode()) {
+    query["ProductCode"] = request.getProductCode();
+  }
+
+  if (!!request.hasProductId()) {
+    query["ProductId"] = request.getProductId();
+  }
+
+  if (!!request.hasRiskLevelId()) {
+    query["RiskLevelId"] = request.getRiskLevelId();
+  }
+
+  if (!!request.hasRuleType()) {
+    query["RuleType"] = request.getRuleType();
+  }
+
+  if (!!request.hasSourceIp()) {
+    query["SourceIp"] = request.getSourceIp();
+  }
+
+  if (!!request.hasStatExpress()) {
+    query["StatExpress"] = request.getStatExpress();
+  }
+
+  if (!!request.hasStatus()) {
+    query["Status"] = request.getStatus();
+  }
+
+  if (!!request.hasSupportForm()) {
+    query["SupportForm"] = request.getSupportForm();
+  }
+
+  if (!!request.hasTarget()) {
+    query["Target"] = request.getTarget();
+  }
+
+  if (!!request.hasTemplateRuleIds()) {
+    query["TemplateRuleIds"] = request.getTemplateRuleIds();
+  }
+
+  if (!!request.hasWarnLevel()) {
+    query["WarnLevel"] = request.getWarnLevel();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateAuditRule"},
+    {"version" , "2026-01-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateAuditRuleResponse>();
+}
+
+/**
+ * @summary Creates a custom rule.
+ *
+ * @param request CreateAuditRuleRequest
+ * @return CreateAuditRuleResponse
+ */
+CreateAuditRuleResponse Client::createAuditRule(const CreateAuditRuleRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createAuditRuleWithOptions(request, runtime);
+}
+
+/**
  * @summary Creates a column encryption rule.
  *
  * @description Creates a column encryption rule for specified databases, tables, and columns under the same instance. Before you invoke this operation, check the instance status, supported algorithms, keys, target columns, and accounts. SubRuleList is a list of targets grouped by table, and Columns is a comma-separated character string of column names. Accounts in UserList are granted the fullAccess plaintext access permissions. A successful request only indicates that the request is accepted. You must invoke ListDataMaskingColumns and ListDataAssetAccounts to confirm the column status, account access permissions, and expiration time.
@@ -213,6 +327,60 @@ CreateDataMaskingRuleResponse Client::createDataMaskingRuleWithOptions(const Cre
 CreateDataMaskingRuleResponse Client::createDataMaskingRule(const CreateDataMaskingRuleRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return createDataMaskingRuleWithOptions(request, runtime);
+}
+
+/**
+ * @summary Creates multiple correction records.
+ *
+ * @description Corrects column-level detection results in Data Security Center in batches. After you submit the data columns to be corrected and the target detection rules, the service creates or updates the corresponding correction records.
+ *
+ * @param request CreateRevisionsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateRevisionsResponse
+ */
+CreateRevisionsResponse Client::createRevisionsWithOptions(const CreateRevisionsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasIsSyncReadOnlyResult()) {
+    query["IsSyncReadOnlyResult"] = request.getIsSyncReadOnlyResult();
+  }
+
+  if (!!request.hasRevisionList()) {
+    query["RevisionList"] = request.getRevisionList();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateRevisions"},
+    {"version" , "2026-01-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateRevisionsResponse>();
+}
+
+/**
+ * @summary Creates multiple correction records.
+ *
+ * @description Corrects column-level detection results in Data Security Center in batches. After you submit the data columns to be corrected and the target detection rules, the service creates or updates the corresponding correction records.
+ *
+ * @param request CreateRevisionsRequest
+ * @return CreateRevisionsResponse
+ */
+CreateRevisionsResponse Client::createRevisions(const CreateRevisionsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createRevisionsWithOptions(request, runtime);
 }
 
 /**
@@ -470,7 +638,7 @@ GetInstanceAttributeResponse Client::getInstanceAttribute(const GetInstanceAttri
 }
 
 /**
- * @summary Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.
+ * @summary Performs a paging query of audit risk rules and returns rule information, alert statistics, and handling statuses. You can filter results by rule name, rule category, instance, or risk level.
  *
  * @param request ListAuditRiskRulesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -553,7 +721,7 @@ ListAuditRiskRulesResponse Client::listAuditRiskRulesWithOptions(const ListAudit
 }
 
 /**
- * @summary Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.
+ * @summary Performs a paging query of audit risk rules and returns rule information, alert statistics, and handling statuses. You can filter results by rule name, rule category, instance, or risk level.
  *
  * @param request ListAuditRiskRulesRequest
  * @return ListAuditRiskRulesResponse

@@ -158,33 +158,33 @@ namespace Models
 
 
   protected:
-    // The alert source to filter by. Valid values: `DSC` (audit alerts) and `DSC_SLOW_SQL` (slow query logs).
+    // The alert source used for filtering. Valid values: `DSC` (audit alerts) and `DSC_SLOW_SQL` (slow query logs).
     shared_ptr<string> alarmSource_ {};
-    // The number of the page to return. Pages start from `1`. Default value: `1`.
+    // The page number to query. The starting value and default value are both `1`.
     shared_ptr<int32_t> currentPage_ {};
     // The end time for filtering by handling time. The value is a UNIX timestamp in milliseconds. Only records with a handling time less than this value are matched.
     shared_ptr<int64_t> handleEndTime_ {};
     // The start time for filtering by handling time. The value is a UNIX timestamp in milliseconds. Only records with a handling time greater than or equal to this value are matched.
     shared_ptr<int64_t> handleStartTime_ {};
-    // The risk handling status to filter by. Valid values: `UNPROCESSED` (unhandled), `PROCESSING` (processing), `PROCESSED` (handled), `PART_PROCESSED` (partially handled), and `FAIL_PROCESSED` (handling failed).
+    // The risk handling status used for filtering. Valid values: `UNPROCESSED` (unhandled), `PROCESSING` (handling), `PROCESSED` (handled), `PART_PROCESSED` (partially handled), and `FAIL_PROCESSED` (handling failed).
     shared_ptr<string> handleStatus_ {};
-    // The ID of the asset instance to filter by.
+    // The ID of the asset instance used for filtering.
     shared_ptr<string> instanceId_ {};
-    // The number of rule records to return on each page. Default value: `10`. Maximum value: `50`.
+    // The number of rule records returned per page. Default value: `10`. Maximum value: `50`.
     shared_ptr<int32_t> pageSize_ {};
-    // The code of the cloud service to filter by. Valid values: `ODPS`, `OSS`, `ADS`, `OTS`, `RDS`, `SelfDB`, `DRDS`, `POLARDB`, `GPDB`, `OB`, `MongoDB`, `PPAS`, `DataHub`, `CDP`, `DbAudit`, `DataWorks`, `Redis`, `Dataphin`, `PolarDBX2`, `SLS`, `CPFS`, `Lindorm`, `AiAgent`, and `NAS`.
+    // The code of the cloud service used for filtering. Valid values: `ODPS`, `OSS`, `ADS`, `OTS`, `RDS`, `SelfDB`, `DRDS`, `POLARDB`, `GPDB`, `OB`, `MongoDB`, `PPAS`, `DataHub`, `CDP`, `DbAudit`, `DataWorks`, `Redis`, `Dataphin`, `PolarDBX2`, `SLS`, `CPFS`, `Lindorm`, `AiAgent`, and `NAS`.
     shared_ptr<string> productCode_ {};
-    // The ID of the rule category to filter by.
+    // The ID of the rule category used for filtering.
     shared_ptr<int32_t> ruleCategoryId_ {};
-    // The IDs of the rule categories to filter by. Separate multiple IDs with commas (`,`). Example: `14,9`.
+    // The IDs of the rule categories used for filtering. Separate multiple IDs with commas (`,`). Example: `14,9`.
     shared_ptr<string> ruleCategoryIds_ {};
     // The ID of the audit risk rule to query.
     shared_ptr<int64_t> ruleId_ {};
-    // The name of the audit risk rule to filter by. Fuzzy search is supported.
+    // The name of the audit risk rule used for filtering. Fuzzy search is supported.
     shared_ptr<string> ruleName_ {};
-    // The code of the risk level to filter by. Valid values: `1` (low risk), `2` (medium risk), and `3` (high risk).
+    // The risk level code used for filtering. Valid values: `1` (low risk), `2` (medium risk), and `3` (high risk).
     shared_ptr<int32_t> warnLevel_ {};
-    // The English name of the risk level to filter by. Valid values: `Low` (low risk), `Middle` (medium risk), and `High` (high risk).
+    // The English name of the risk level used for filtering. Valid values: `Low` (low risk), `Middle` (medium risk), and `High` (high risk).
     shared_ptr<string> warnLevelName_ {};
   };
 

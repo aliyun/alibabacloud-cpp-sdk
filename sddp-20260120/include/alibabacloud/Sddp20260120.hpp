@@ -46,6 +46,23 @@ namespace Sddp20260120
       Models::CheckDataMaskingInstanceResponse checkDataMaskingInstance(const Models::CheckDataMaskingInstanceRequest &request);
 
       /**
+       * @summary Creates a custom rule.
+       *
+       * @param request CreateAuditRuleRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateAuditRuleResponse
+       */
+      Models::CreateAuditRuleResponse createAuditRuleWithOptions(const Models::CreateAuditRuleRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a custom rule.
+       *
+       * @param request CreateAuditRuleRequest
+       * @return CreateAuditRuleResponse
+       */
+      Models::CreateAuditRuleResponse createAuditRule(const Models::CreateAuditRuleRequest &request);
+
+      /**
        * @summary Creates a column encryption rule.
        *
        * @description Creates a column encryption rule for specified databases, tables, and columns under the same instance. Before you invoke this operation, check the instance status, supported algorithms, keys, target columns, and accounts. SubRuleList is a list of targets grouped by table, and Columns is a comma-separated character string of column names. Accounts in UserList are granted the fullAccess plaintext access permissions. A successful request only indicates that the request is accepted. You must invoke ListDataMaskingColumns and ListDataAssetAccounts to confirm the column status, account access permissions, and expiration time.
@@ -71,6 +88,27 @@ namespace Sddp20260120
        * @return CreateDataMaskingRuleResponse
        */
       Models::CreateDataMaskingRuleResponse createDataMaskingRule(const Models::CreateDataMaskingRuleRequest &request);
+
+      /**
+       * @summary Creates multiple correction records.
+       *
+       * @description Corrects column-level detection results in Data Security Center in batches. After you submit the data columns to be corrected and the target detection rules, the service creates or updates the corresponding correction records.
+       *
+       * @param request CreateRevisionsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateRevisionsResponse
+       */
+      Models::CreateRevisionsResponse createRevisionsWithOptions(const Models::CreateRevisionsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates multiple correction records.
+       *
+       * @description Corrects column-level detection results in Data Security Center in batches. After you submit the data columns to be corrected and the target detection rules, the service creates or updates the corresponding correction records.
+       *
+       * @param request CreateRevisionsRequest
+       * @return CreateRevisionsResponse
+       */
+      Models::CreateRevisionsResponse createRevisions(const Models::CreateRevisionsRequest &request);
 
       /**
        * @summary Disables encryption for specified columns.
@@ -177,7 +215,7 @@ namespace Sddp20260120
       Models::GetInstanceAttributeResponse getInstanceAttribute(const Models::GetInstanceAttributeRequest &request);
 
       /**
-       * @summary Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.
+       * @summary Performs a paging query of audit risk rules and returns rule information, alert statistics, and handling statuses. You can filter results by rule name, rule category, instance, or risk level.
        *
        * @param request ListAuditRiskRulesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -186,7 +224,7 @@ namespace Sddp20260120
       Models::ListAuditRiskRulesResponse listAuditRiskRulesWithOptions(const Models::ListAuditRiskRulesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.
+       * @summary Performs a paging query of audit risk rules and returns rule information, alert statistics, and handling statuses. You can filter results by rule name, rule category, instance, or risk level.
        *
        * @param request ListAuditRiskRulesRequest
        * @return ListAuditRiskRulesResponse

@@ -298,21 +298,21 @@ namespace Models
     protected:
       // The number of unhandled alerts in the risk record.
       shared_ptr<int64_t> alarmCount_ {};
-      // The source of the alert. Valid values: `DSC` (audit alerts) and `DSC_SLOW_SQL` (slow query logs).
+      // The alert source. Valid values: `DSC` (audit alerts) and `DSC_SLOW_SQL` (slow query logs).
       shared_ptr<string> alarmSource_ {};
-      // The alert frequency calculated over a 24-hour period, expressed as the number of alerts per day, such as `1 alert/day`.
+      // The alert frequency calculated over 24 hours, expressed as the number of alerts per day. Example: `1 alert/day`.
       shared_ptr<string> alertFrequency_ {};
-      // The number of client IP addresses involved in unhandled alerts. The IP addresses are deduplicated by client IP address (`ClientIp`).
+      // The number of client IP addresses involved in unhandled alerts, deduplicated by client IP address (`ClientIp`).
       shared_ptr<int64_t> clientIpCount_ {};
-      // The time when the first alert was triggered for the risk record. The value is a UNIX timestamp in milliseconds.
+      // The time of the first alert for the risk record. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> firstAlarmTime_ {};
       // The time when the risk handling status was marked. The value is a UNIX timestamp in milliseconds. If the risk is unhandled, `0` is returned.
       shared_ptr<int64_t> handleMarkTime_ {};
-      // The risk handling status. Valid values: `UNPROCESSED` (unhandled), `PROCESSING` (processing), `PROCESSED` (handled), `PART_PROCESSED` (partially handled), and `FAIL_PROCESSED` (handling failed).
+      // The risk handling status. Valid values: `UNPROCESSED` (unhandled), `PROCESSING` (handling), `PROCESSED` (handled), `PART_PROCESSED` (partially handled), and `FAIL_PROCESSED` (handling failed).
       shared_ptr<string> handleStatus_ {};
-      // The number of asset instances involved in unhandled alerts. The instances are deduplicated.
+      // The number of asset instances involved in unhandled alerts, deduplicated by instance.
       shared_ptr<int64_t> instanceCount_ {};
-      // The time when the last alert was triggered for the risk record. The value is a UNIX timestamp in milliseconds.
+      // The time of the last alert for the risk record. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> lastAlarmTime_ {};
       // The IDs of the sensitive data detection models associated with the rule. Multiple IDs are separated by commas (`,`).
       shared_ptr<string> modelId_ {};
@@ -320,7 +320,7 @@ namespace Models
       shared_ptr<string> modelName_ {};
       // The code of the cloud service associated with the risk record. Valid values: `ODPS`, `OSS`, `ADS`, `OTS`, `RDS`, `SelfDB`, `DRDS`, `POLARDB`, `GPDB`, `OB`, `MongoDB`, `PPAS`, `DataHub`, `CDP`, `DbAudit`, `DataWorks`, `Redis`, `Dataphin`, `PolarDBX2`, `SLS`, `CPFS`, `Lindorm`, `AiAgent`, and `NAS`.
       shared_ptr<string> productCode_ {};
-      // The ID of the risk handling record. This parameter is empty if the risk is unhandled.
+      // The ID of the risk handling record. This field is empty if the risk is unhandled.
       shared_ptr<int64_t> riskHandleId_ {};
       // The ID of the risk record.
       shared_ptr<int64_t> riskId_ {};
@@ -334,17 +334,17 @@ namespace Models
       shared_ptr<string> ruleName_ {};
       // Specifies whether AI-based analysis is supported. Valid values: `true` (supported) and `false` (not supported).
       shared_ptr<bool> supportAi_ {};
-      // The total number of historical alerts for the risk record.
+      // The total historical number of alerts for the risk record.
       shared_ptr<int64_t> totalAlarmCount_ {};
-      // The total number of client IP addresses involved in historical alerts. The IP addresses are deduplicated by client IP address (`ClientIp`).
+      // The total historical number of client IP addresses involved in alerts, deduplicated by client IP address (`ClientIp`).
       shared_ptr<int64_t> totalClientIpCount_ {};
-      // The total number of asset instances involved in historical alerts. The instances are deduplicated.
+      // The total historical number of asset instances involved in alerts, deduplicated by instance.
       shared_ptr<int64_t> totalInstanceCount_ {};
-      // The total number of accounts involved in historical alerts. The accounts are deduplicated by username (`userName`).
+      // The total historical number of accounts involved in alerts, deduplicated by username (`userName`).
       shared_ptr<int64_t> totalUserNameCount_ {};
-      // The number of accounts involved in unhandled alerts. The accounts are deduplicated by username (`userName`).
+      // The number of accounts involved in unhandled alerts, deduplicated by username (`userName`).
       shared_ptr<int64_t> userNameCount_ {};
-      // The code of the risk level. Valid values: `1` (low risk), `2` (medium risk), and `3` (high risk).
+      // The risk level code. Valid values: `1` (low risk), `2` (medium risk), and `3` (high risk).
       shared_ptr<int32_t> warnLevel_ {};
       // The name of the risk level. Valid values: `Low risk`, `Medium risk`, and `High risk`.
       shared_ptr<string> warnLevelName_ {};
@@ -394,7 +394,7 @@ namespace Models
     shared_ptr<int32_t> currentPage_ {};
     // The list of audit risk rule records on the current page.
     shared_ptr<vector<ListAuditRiskRulesResponseBody::Items>> items_ {};
-    // The number of entries returned per page.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
     // The ID of the API request.
     shared_ptr<string> requestId_ {};

@@ -5,10 +5,16 @@
 #include <alibabacloud/models/CheckDataMaskingInstanceRequest.hpp>
 #include <alibabacloud/models/CheckDataMaskingInstanceResponseBody.hpp>
 #include <alibabacloud/models/CheckDataMaskingInstanceResponse.hpp>
+#include <alibabacloud/models/CreateAuditRuleRequest.hpp>
+#include <alibabacloud/models/CreateAuditRuleResponseBody.hpp>
+#include <alibabacloud/models/CreateAuditRuleResponse.hpp>
 #include <alibabacloud/models/CreateDataMaskingRuleRequest.hpp>
 #include <alibabacloud/models/CreateDataMaskingRuleShrinkRequest.hpp>
 #include <alibabacloud/models/CreateDataMaskingRuleResponseBody.hpp>
 #include <alibabacloud/models/CreateDataMaskingRuleResponse.hpp>
+#include <alibabacloud/models/CreateRevisionsRequest.hpp>
+#include <alibabacloud/models/CreateRevisionsResponseBody.hpp>
+#include <alibabacloud/models/CreateRevisionsResponse.hpp>
 #include <alibabacloud/models/DeleteDataMaskingRuleRequest.hpp>
 #include <alibabacloud/models/DeleteDataMaskingRuleShrinkRequest.hpp>
 #include <alibabacloud/models/DeleteDataMaskingRuleResponseBody.hpp>
