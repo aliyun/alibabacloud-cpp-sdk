@@ -14,6 +14,8 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const WebSearchRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AgentName, agentName_);
+      DARABONBA_PTR_TO_JSON(IncludeOriginalUrl, includeOriginalUrl_);
+      DARABONBA_PTR_TO_JSON(IncludeScreenshot, includeScreenshot_);
       DARABONBA_PTR_TO_JSON(MaxResults, maxResults_);
       DARABONBA_PTR_TO_JSON(Query, query_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
@@ -24,6 +26,8 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, WebSearchRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AgentName, agentName_);
+      DARABONBA_PTR_FROM_JSON(IncludeOriginalUrl, includeOriginalUrl_);
+      DARABONBA_PTR_FROM_JSON(IncludeScreenshot, includeScreenshot_);
       DARABONBA_PTR_FROM_JSON(MaxResults, maxResults_);
       DARABONBA_PTR_FROM_JSON(Query, query_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
@@ -44,13 +48,27 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->agentName_ == nullptr
-        && this->maxResults_ == nullptr && this->query_ == nullptr && this->regionId_ == nullptr && this->reserved_ == nullptr && this->searchEngine_ == nullptr
-        && this->urlScopeDomains_ == nullptr && this->urlScopeMode_ == nullptr; };
+        && this->includeOriginalUrl_ == nullptr && this->includeScreenshot_ == nullptr && this->maxResults_ == nullptr && this->query_ == nullptr && this->regionId_ == nullptr
+        && this->reserved_ == nullptr && this->searchEngine_ == nullptr && this->urlScopeDomains_ == nullptr && this->urlScopeMode_ == nullptr; };
     // agentName Field Functions 
     bool hasAgentName() const { return this->agentName_ != nullptr;};
     void deleteAgentName() { this->agentName_ = nullptr;};
     inline string getAgentName() const { DARABONBA_PTR_GET_DEFAULT(agentName_, "") };
     inline WebSearchRequest& setAgentName(string agentName) { DARABONBA_PTR_SET_VALUE(agentName_, agentName) };
+
+
+    // includeOriginalUrl Field Functions 
+    bool hasIncludeOriginalUrl() const { return this->includeOriginalUrl_ != nullptr;};
+    void deleteIncludeOriginalUrl() { this->includeOriginalUrl_ = nullptr;};
+    inline bool getIncludeOriginalUrl() const { DARABONBA_PTR_GET_DEFAULT(includeOriginalUrl_, false) };
+    inline WebSearchRequest& setIncludeOriginalUrl(bool includeOriginalUrl) { DARABONBA_PTR_SET_VALUE(includeOriginalUrl_, includeOriginalUrl) };
+
+
+    // includeScreenshot Field Functions 
+    bool hasIncludeScreenshot() const { return this->includeScreenshot_ != nullptr;};
+    void deleteIncludeScreenshot() { this->includeScreenshot_ = nullptr;};
+    inline bool getIncludeScreenshot() const { DARABONBA_PTR_GET_DEFAULT(includeScreenshot_, false) };
+    inline WebSearchRequest& setIncludeScreenshot(bool includeScreenshot) { DARABONBA_PTR_SET_VALUE(includeScreenshot_, includeScreenshot) };
 
 
     // maxResults Field Functions 
@@ -107,23 +125,27 @@ namespace Models
   protected:
     // The name of the agent.
     shared_ptr<string> agentName_ {};
+    // Specifies whether to return the original URLs of the search results on the search page. Default value: false. Currently, only Baidu search is supported. When set to true, the original URLs are returned in OriginalUrl if provided by the search engine.
+    shared_ptr<bool> includeOriginalUrl_ {};
+    // Specifies whether to return screenshots of the search engine result pages. Default value: false. When set to true, you must use an engine that is available in the current region and supports screenshots. If the search is successful, the screenshots are returned in SearchPageScreenshots.
+    shared_ptr<bool> includeScreenshot_ {};
     // The maximum number of results to return. Default value: 10. Valid values: 1 to 50.
     shared_ptr<int32_t> maxResults_ {};
     // The search query statement.
     // 
     // This parameter is required.
     shared_ptr<string> query_ {};
-    // The region ID.
+    // The region ID. Supported regions include China North 2 (Beijing, `cn-beijing`) and Hong Kong (China) (`cn-hongkong`).
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // Reserved for the system. You do not need to specify this parameter.
+    // This parameter is reserved. You do not need to specify it.
     Darabonba::Json reserved_ {};
-    // The search engine to use. A value of baidu specifies Baidu Search. If this parameter is omitted, the current default search policy of the service is used.
+    // Specifies the search engine. Valid values vary by region. If this parameter is omitted, the default search policy of the current region is used.
     shared_ptr<string> searchEngine_ {};
-    // A comma-separated list of domain names. The list can contain up to 100 domain names and be up to 20,480 characters in length. Subdomains are included by default.
+    // A comma-separated list of domain names. The list can contain up to 100 domain names and up to 20,480 characters in total. Subdomains are included by default.
     shared_ptr<string> urlScopeDomains_ {};
-    // The domain name scope mode. Valid values: allowOnly and deny. This parameter must be specified or omitted together with UrlScopeDomains.
+    // The domain name scope mode. Valid values: allowOnly and deny. This parameter and UrlScopeDomains must be both omitted or both specified.
     shared_ptr<string> urlScopeMode_ {};
   };
 

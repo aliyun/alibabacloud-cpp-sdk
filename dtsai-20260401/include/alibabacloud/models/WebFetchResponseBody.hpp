@@ -18,7 +18,11 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ErrorCode, errorCode_);
       DARABONBA_PTR_TO_JSON(ErrorMessage, errorMessage_);
       DARABONBA_PTR_TO_JSON(HttpStatusCode, httpStatusCode_);
+      DARABONBA_PTR_TO_JSON(ImageBase64, imageBase64_);
+      DARABONBA_PTR_TO_JSON(ImageContentType, imageContentType_);
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
+      DARABONBA_PTR_TO_JSON(ScreenshotBase64, screenshotBase64_);
+      DARABONBA_PTR_TO_JSON(ScreenshotContentType, screenshotContentType_);
       DARABONBA_PTR_TO_JSON(Success, success_);
       DARABONBA_PTR_TO_JSON(Title, title_);
       DARABONBA_PTR_TO_JSON(Url, url_);
@@ -30,7 +34,11 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ErrorCode, errorCode_);
       DARABONBA_PTR_FROM_JSON(ErrorMessage, errorMessage_);
       DARABONBA_PTR_FROM_JSON(HttpStatusCode, httpStatusCode_);
+      DARABONBA_PTR_FROM_JSON(ImageBase64, imageBase64_);
+      DARABONBA_PTR_FROM_JSON(ImageContentType, imageContentType_);
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
+      DARABONBA_PTR_FROM_JSON(ScreenshotBase64, screenshotBase64_);
+      DARABONBA_PTR_FROM_JSON(ScreenshotContentType, screenshotContentType_);
       DARABONBA_PTR_FROM_JSON(Success, success_);
       DARABONBA_PTR_FROM_JSON(Title, title_);
       DARABONBA_PTR_FROM_JSON(Url, url_);
@@ -48,8 +56,9 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->content_ == nullptr
-        && this->contentFormat_ == nullptr && this->errorCode_ == nullptr && this->errorMessage_ == nullptr && this->httpStatusCode_ == nullptr && this->requestId_ == nullptr
-        && this->success_ == nullptr && this->title_ == nullptr && this->url_ == nullptr && this->urlType_ == nullptr; };
+        && this->contentFormat_ == nullptr && this->errorCode_ == nullptr && this->errorMessage_ == nullptr && this->httpStatusCode_ == nullptr && this->imageBase64_ == nullptr
+        && this->imageContentType_ == nullptr && this->requestId_ == nullptr && this->screenshotBase64_ == nullptr && this->screenshotContentType_ == nullptr && this->success_ == nullptr
+        && this->title_ == nullptr && this->url_ == nullptr && this->urlType_ == nullptr; };
     // content Field Functions 
     bool hasContent() const { return this->content_ != nullptr;};
     void deleteContent() { this->content_ = nullptr;};
@@ -85,11 +94,39 @@ namespace Models
     inline WebFetchResponseBody& setHttpStatusCode(int32_t httpStatusCode) { DARABONBA_PTR_SET_VALUE(httpStatusCode_, httpStatusCode) };
 
 
+    // imageBase64 Field Functions 
+    bool hasImageBase64() const { return this->imageBase64_ != nullptr;};
+    void deleteImageBase64() { this->imageBase64_ = nullptr;};
+    inline string getImageBase64() const { DARABONBA_PTR_GET_DEFAULT(imageBase64_, "") };
+    inline WebFetchResponseBody& setImageBase64(string imageBase64) { DARABONBA_PTR_SET_VALUE(imageBase64_, imageBase64) };
+
+
+    // imageContentType Field Functions 
+    bool hasImageContentType() const { return this->imageContentType_ != nullptr;};
+    void deleteImageContentType() { this->imageContentType_ = nullptr;};
+    inline string getImageContentType() const { DARABONBA_PTR_GET_DEFAULT(imageContentType_, "") };
+    inline WebFetchResponseBody& setImageContentType(string imageContentType) { DARABONBA_PTR_SET_VALUE(imageContentType_, imageContentType) };
+
+
     // requestId Field Functions 
     bool hasRequestId() const { return this->requestId_ != nullptr;};
     void deleteRequestId() { this->requestId_ = nullptr;};
     inline string getRequestId() const { DARABONBA_PTR_GET_DEFAULT(requestId_, "") };
     inline WebFetchResponseBody& setRequestId(string requestId) { DARABONBA_PTR_SET_VALUE(requestId_, requestId) };
+
+
+    // screenshotBase64 Field Functions 
+    bool hasScreenshotBase64() const { return this->screenshotBase64_ != nullptr;};
+    void deleteScreenshotBase64() { this->screenshotBase64_ = nullptr;};
+    inline string getScreenshotBase64() const { DARABONBA_PTR_GET_DEFAULT(screenshotBase64_, "") };
+    inline WebFetchResponseBody& setScreenshotBase64(string screenshotBase64) { DARABONBA_PTR_SET_VALUE(screenshotBase64_, screenshotBase64) };
+
+
+    // screenshotContentType Field Functions 
+    bool hasScreenshotContentType() const { return this->screenshotContentType_ != nullptr;};
+    void deleteScreenshotContentType() { this->screenshotContentType_ = nullptr;};
+    inline string getScreenshotContentType() const { DARABONBA_PTR_GET_DEFAULT(screenshotContentType_, "") };
+    inline WebFetchResponseBody& setScreenshotContentType(string screenshotContentType) { DARABONBA_PTR_SET_VALUE(screenshotContentType_, screenshotContentType) };
 
 
     // success Field Functions 
@@ -125,11 +162,11 @@ namespace Models
     shared_ptr<string> content_ {};
     // The actual output format. Valid values:
     // 
-    // - **markdown**: Markdown format.
+    // - **markdown**: Markdown format
     // 
-    // - **html**: HTML format.
+    // - **html**: HTML format
     // 
-    // - **text**: Plain text format.
+    // - **text**: plain text format
     shared_ptr<string> contentFormat_ {};
     // The error code.
     shared_ptr<string> errorCode_ {};
@@ -137,8 +174,16 @@ namespace Models
     shared_ptr<string> errorMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
+    // The Base64-encoded string of the original image. This parameter is returned when the input URL points to an image.
+    shared_ptr<string> imageBase64_ {};
+    // The media type of the original image, such as image/png or image/jpeg.
+    shared_ptr<string> imageContentType_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
+    // The Base64-encoded string of the web page screenshot.
+    shared_ptr<string> screenshotBase64_ {};
+    // The media type of the web page screenshot, such as image/jpeg.
+    shared_ptr<string> screenshotContentType_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
     // The title of the web page.
@@ -146,12 +191,12 @@ namespace Models
     // The URL of the web page.
     shared_ptr<string> url_ {};
     // The URL classification result. Valid values:
-    // - **static_html**: Static HTML pages.
-    // - **dynamic_js**: Single-page application (SPA) pages that require JavaScript rendering.
-    // - **audio**: Audio files.
-    // - **video**: Video files.
-    // - **document**: Document files, such as PDF, Word, PPT, and Excel.
-    // - **unknown**: Unrecognized.
+    // - **static_html**: static HTML page
+    // - **dynamic_js**: SPA page that requires JavaScript rendering
+    // - **audio**: audio file
+    // - **video**: video file
+    // - **document**: document file, such as PDF, Word, PPT, or Excel
+    // - **unknown**: unrecognized
     shared_ptr<string> urlType_ {};
   };
 

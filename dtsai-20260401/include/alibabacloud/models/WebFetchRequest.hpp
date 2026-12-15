@@ -14,6 +14,7 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const WebFetchRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AgentName, agentName_);
+      DARABONBA_PTR_TO_JSON(IncludeScreenshot, includeScreenshot_);
       DARABONBA_PTR_TO_JSON(OutputFormat, outputFormat_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_ANY_TO_JSON(Reserved, reserved_);
@@ -21,6 +22,7 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, WebFetchRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AgentName, agentName_);
+      DARABONBA_PTR_FROM_JSON(IncludeScreenshot, includeScreenshot_);
       DARABONBA_PTR_FROM_JSON(OutputFormat, outputFormat_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_ANY_FROM_JSON(Reserved, reserved_);
@@ -38,12 +40,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->agentName_ == nullptr
-        && this->outputFormat_ == nullptr && this->regionId_ == nullptr && this->reserved_ == nullptr && this->url_ == nullptr; };
+        && this->includeScreenshot_ == nullptr && this->outputFormat_ == nullptr && this->regionId_ == nullptr && this->reserved_ == nullptr && this->url_ == nullptr; };
     // agentName Field Functions 
     bool hasAgentName() const { return this->agentName_ != nullptr;};
     void deleteAgentName() { this->agentName_ = nullptr;};
     inline string getAgentName() const { DARABONBA_PTR_GET_DEFAULT(agentName_, "") };
     inline WebFetchRequest& setAgentName(string agentName) { DARABONBA_PTR_SET_VALUE(agentName_, agentName) };
+
+
+    // includeScreenshot Field Functions 
+    bool hasIncludeScreenshot() const { return this->includeScreenshot_ != nullptr;};
+    void deleteIncludeScreenshot() { this->includeScreenshot_ = nullptr;};
+    inline bool getIncludeScreenshot() const { DARABONBA_PTR_GET_DEFAULT(includeScreenshot_, false) };
+    inline WebFetchRequest& setIncludeScreenshot(bool includeScreenshot) { DARABONBA_PTR_SET_VALUE(includeScreenshot_, includeScreenshot) };
 
 
     // outputFormat Field Functions 
@@ -79,19 +88,21 @@ namespace Models
   protected:
     // The name of the agent.
     shared_ptr<string> agentName_ {};
+    // Specifies whether to return a screenshot of the web page. Default value: false. If you set this parameter to true to obtain a web page screenshot, you can read the screenshot by using ScreenshotBase64.
+    shared_ptr<bool> includeScreenshot_ {};
     // The output format. Valid values:
     // 
-    // - **markdown**: Markdown format.
+    // - **markdown**: Markdown format
     // 
-    // - **html**: HTML format.
+    // - **html**: HTML format
     // 
-    // - **text**: Plain text format.
+    // - **text**: plain text format
     shared_ptr<string> outputFormat_ {};
     // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // Reserved for system use. You do not need to specify this parameter.
+    // Reserved. You do not need to specify this parameter.
     Darabonba::Json reserved_ {};
     // The URL of the target web page to fetch.
     // 
