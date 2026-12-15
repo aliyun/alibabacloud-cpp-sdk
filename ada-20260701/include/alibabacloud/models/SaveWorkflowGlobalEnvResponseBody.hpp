@@ -61,7 +61,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> requestId_ {};
-    // The number of UTF-8 bytes in the configuration content.
+    // The size of the configuration content in UTF-8 bytes.
     // 
     // This parameter is required.
     shared_ptr<int64_t> size_ {};

@@ -14,6 +14,7 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const UpdateSkillRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Description, description_);
+      DARABONBA_PTR_TO_JSON(DisplayName, displayName_);
       DARABONBA_PTR_TO_JSON(ExpectedVersion, expectedVersion_);
       DARABONBA_ANY_TO_JSON(Metadata, metadata_);
       DARABONBA_PTR_TO_JSON(Name, name_);
@@ -21,6 +22,7 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, UpdateSkillRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Description, description_);
+      DARABONBA_PTR_FROM_JSON(DisplayName, displayName_);
       DARABONBA_PTR_FROM_JSON(ExpectedVersion, expectedVersion_);
       DARABONBA_ANY_FROM_JSON(Metadata, metadata_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
@@ -38,12 +40,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->description_ == nullptr
-        && this->expectedVersion_ == nullptr && this->metadata_ == nullptr && this->name_ == nullptr && this->visibility_ == nullptr; };
+        && this->displayName_ == nullptr && this->expectedVersion_ == nullptr && this->metadata_ == nullptr && this->name_ == nullptr && this->visibility_ == nullptr; };
     // description Field Functions 
     bool hasDescription() const { return this->description_ != nullptr;};
     void deleteDescription() { this->description_ = nullptr;};
     inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
     inline UpdateSkillRequest& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
+    // displayName Field Functions 
+    bool hasDisplayName() const { return this->displayName_ != nullptr;};
+    void deleteDisplayName() { this->displayName_ = nullptr;};
+    inline string getDisplayName() const { DARABONBA_PTR_GET_DEFAULT(displayName_, "") };
+    inline UpdateSkillRequest& setDisplayName(string displayName) { DARABONBA_PTR_SET_VALUE(displayName_, displayName) };
 
 
     // expectedVersion Field Functions 
@@ -79,11 +88,13 @@ namespace Models
   protected:
     // The updated description of the skill.
     shared_ptr<string> description_ {};
+    // The display name.
+    shared_ptr<string> displayName_ {};
     // The expected version number.
     shared_ptr<int64_t> expectedVersion_ {};
-    // The updated metadata of the skill. The JSON object is replaced as a whole. The content supports one of the following: Transit ID, bundleUrl, or skillMd.
+    // The updated metadata of the skill. The JSON object is replaced as a whole. The content supports exactly one of Transit ID, bundleUrl, or skillMd.
     Darabonba::Json metadata_ {};
-    // The name of the skill to be updated. This parameter is used only to locate the skill and cannot be used to modify the name.
+    // The name of the skill to update. This parameter is used only to locate the skill and cannot be used to modify the name.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};

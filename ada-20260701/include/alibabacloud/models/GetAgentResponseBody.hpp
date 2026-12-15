@@ -232,7 +232,7 @@ namespace Models
     Darabonba::Json knowledgeBases_ {};
     // The display metadata of the agent. For specific fields, see the supplementary description of response parameters.
     Darabonba::Json metadata_ {};
-    // The saved model configuration. This information is returned only for official agents. Object arrays are supported, and historical single objects and strings are compatible. An empty array returns [ \\]. Object arrays retain the original order, duplicate names, and object fields.
+    // The saved model configuration. This information is returned only for official agents. Object arrays are supported, and historical single objects and strings are compatible. An empty array returns [ \]. Object arrays retain the original order, duplicate names, and object fields.
     Darabonba::Json model_ {};
     // The name of the agent.
     shared_ptr<string> name_ {};

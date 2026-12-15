@@ -14,12 +14,14 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const CreateSkillRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Description, description_);
+      DARABONBA_PTR_TO_JSON(DisplayName, displayName_);
       DARABONBA_ANY_TO_JSON(Metadata, metadata_);
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(Visibility, visibility_);
     };
     friend void from_json(const Darabonba::Json& j, CreateSkillRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Description, description_);
+      DARABONBA_PTR_FROM_JSON(DisplayName, displayName_);
       DARABONBA_ANY_FROM_JSON(Metadata, metadata_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(Visibility, visibility_);
@@ -36,12 +38,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->description_ == nullptr
-        && this->metadata_ == nullptr && this->name_ == nullptr && this->visibility_ == nullptr; };
+        && this->displayName_ == nullptr && this->metadata_ == nullptr && this->name_ == nullptr && this->visibility_ == nullptr; };
     // description Field Functions 
     bool hasDescription() const { return this->description_ != nullptr;};
     void deleteDescription() { this->description_ = nullptr;};
     inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
     inline CreateSkillRequest& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
+    // displayName Field Functions 
+    bool hasDisplayName() const { return this->displayName_ != nullptr;};
+    void deleteDisplayName() { this->displayName_ = nullptr;};
+    inline string getDisplayName() const { DARABONBA_PTR_GET_DEFAULT(displayName_, "") };
+    inline CreateSkillRequest& setDisplayName(string displayName) { DARABONBA_PTR_SET_VALUE(displayName_, displayName) };
 
 
     // metadata Field Functions 
@@ -72,11 +81,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> description_ {};
-    // The metadata of the skill, in JSON object format. One and only one content source must be provided. For specific fields, refer to the supplementary description of request parameters.
+    // The display name.
+    shared_ptr<string> displayName_ {};
+    // The metadata of the skill, formatted as a JSON object. You must provide one and only one content source. For specific fields, see the supplementary description of request parameters.
     // 
     // This parameter is required.
     Darabonba::Json metadata_ {};
-    // The unique identifier of the skill. Only letters, digits, underscores, and hyphens are supported. The length cannot exceed 64 characters.
+    // The unique identifier of the skill. Only English letters, digits, underscores, and hyphens are supported. The length cannot exceed 64 characters.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
