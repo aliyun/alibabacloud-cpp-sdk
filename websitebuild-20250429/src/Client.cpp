@@ -10372,7 +10372,7 @@ RollbackAppPluginVersionResponse Client::rollbackAppPluginVersion(const Rollback
 }
 
 /**
- * @summary Atomically saves site products, category associations, and SKUs.
+ * @summary Atomically saves a site product, its category associations, and SKUs.
  *
  * @param tmpReq SaveAppProductAtomicRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10449,7 +10449,7 @@ SaveAppProductAtomicResponse Client::saveAppProductAtomicWithOptions(const SaveA
 }
 
 /**
- * @summary Atomically saves site products, category associations, and SKUs.
+ * @summary Atomically saves a site product, its category associations, and SKUs.
  *
  * @param request SaveAppProductAtomicRequest
  * @return SaveAppProductAtomicResponse

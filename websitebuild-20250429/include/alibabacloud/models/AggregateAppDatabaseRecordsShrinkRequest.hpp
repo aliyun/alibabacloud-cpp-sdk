@@ -112,23 +112,26 @@ namespace Models
 
 
   protected:
-    // The business ID of the target site. Specify a site that the current account has permissions to manage and for which standard CMS has been initialized.
+    // The business ID of the target site. Specify a site that the current account has permissions to manage and for which standard CMS is initialized.
     shared_ptr<string> bizId_ {};
     // The name of the field used to query distinct values. This parameter applies only to the distinct_values mode.
     shared_ptr<string> distinctField_ {};
-    // The list of filter conditions. Each condition specifies the Field, Op, and Value parameters.
+    // The list of filter conditions. Each condition specifies a field (Field), an operator (Op), and a comparison value (Value).
     shared_ptr<string> filtersShrink_ {};
     // The list of grouping fields. You can specify up to two fields. This parameter is used only in group_agg mode.
     shared_ptr<string> groupByShrink_ {};
     // Specifies whether to include soft-deleted primary records. Default value: false.
     shared_ptr<bool> includeDeleted_ {};
-    // The maximum number of rows to return in the statistics result. The maximum value is 2000.
+    // The maximum number of rows to return in the aggregation results. Maximum value: 2000.
     shared_ptr<int32_t> limit_ {};
     // The list of aggregation metrics. The Op parameter supports count, min, and max. The Field parameter specifies the field to be aggregated, and the Alias parameter specifies the name of the result column.
     shared_ptr<string> metricsShrink_ {};
-    // The statistics mode. group_agg performs grouping and aggregation by field, distinct_values is used to deduplicate values, and jsonb_specs_summary summarizes product specifications.
+    // The statistical method. Valid values:
+    // - group_agg: Performs grouping and aggregation by field.
+    // - distinct_values: Queries values to deduplicate.
+    // - jsonb_specs_summary: Summarizes product specifications.
     shared_ptr<string> mode_ {};
-    // The name of the site content table in lowercase. The available options depend on the operation. For example, products represents items.
+    // The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents products.
     shared_ptr<string> table_ {};
   };
 

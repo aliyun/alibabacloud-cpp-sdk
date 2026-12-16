@@ -3523,7 +3523,7 @@ namespace WebsiteBuild20250429
       Models::RollbackAppPluginVersionResponse rollbackAppPluginVersion(const Models::RollbackAppPluginVersionRequest &request);
 
       /**
-       * @summary Atomically saves site products, category associations, and SKUs.
+       * @summary Atomically saves a site product, its category associations, and SKUs.
        *
        * @param tmpReq SaveAppProductAtomicRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3532,7 +3532,7 @@ namespace WebsiteBuild20250429
       Models::SaveAppProductAtomicResponse saveAppProductAtomicWithOptions(const Models::SaveAppProductAtomicRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Atomically saves site products, category associations, and SKUs.
+       * @summary Atomically saves a site product, its category associations, and SKUs.
        *
        * @param request SaveAppProductAtomicRequest
        * @return SaveAppProductAtomicResponse

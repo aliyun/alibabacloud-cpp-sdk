@@ -89,11 +89,11 @@ namespace Models
 
 
     protected:
-      // The number of records that were successfully updated.
+      // The number of records that are successfully updated.
       shared_ptr<int32_t> affectedCount_ {};
-      // The records that failed to be updated, including the original index, record ID, and cause of failure.
+      // The list of records that fail to be updated, including the original index, record identifier, and cause of failure.
       shared_ptr<vector<Darabonba::Json>> failedItems_ {};
-      // The UUIDs of the records that were successfully updated.
+      // The UUIDs of the records that are successfully updated.
       shared_ptr<vector<string>> updatedIds_ {};
     };
 
@@ -139,13 +139,13 @@ namespace Models
   protected:
     // The error code returned when the request fails.
     shared_ptr<string> code_ {};
-    // The results of the batch update of site content records.
+    // The result of batch updating site content records.
     shared_ptr<BatchUpdateAppDatabaseRecordsResponseBody::Data> data_ {};
     // The error message returned when the request fails.
     shared_ptr<string> message_ {};
-    // The unique identifier of the request. You can use this ID to troubleshoot issues.
+    // The unique identifier of the request. You can use this ID for troubleshooting.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. For batch operations, also check the processing result of each record.
+    // Indicates whether the request is successful. For batch operations, also check the processing result of each record.
     shared_ptr<bool> success_ {};
   };
 

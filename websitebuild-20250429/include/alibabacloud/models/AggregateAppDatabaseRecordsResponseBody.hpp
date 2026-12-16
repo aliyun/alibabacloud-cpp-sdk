@@ -141,7 +141,7 @@ namespace Models
   protected:
     // The error code returned when the request fails.
     shared_ptr<string> code_ {};
-    // The statistics result of the site content records.
+    // The aggregation results of the site content records.
     shared_ptr<AggregateAppDatabaseRecordsResponseBody::Data> data_ {};
     // The error message returned when the request fails.
     shared_ptr<string> message_ {};
