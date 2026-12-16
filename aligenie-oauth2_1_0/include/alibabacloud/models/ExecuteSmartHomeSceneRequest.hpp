@@ -31,27 +31,31 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { this->familyId_ != nullptr
-        && this->sceneId_ != nullptr; };
+    virtual bool empty() const override { return this->familyId_ == nullptr
+        && this->sceneId_ == nullptr; };
     // familyId Field Functions 
     bool hasFamilyId() const { return this->familyId_ != nullptr;};
     void deleteFamilyId() { this->familyId_ = nullptr;};
-    inline string familyId() const { DARABONBA_PTR_GET_DEFAULT(familyId_, "") };
+    inline string getFamilyId() const { DARABONBA_PTR_GET_DEFAULT(familyId_, "") };
     inline ExecuteSmartHomeSceneRequest& setFamilyId(string familyId) { DARABONBA_PTR_SET_VALUE(familyId_, familyId) };
 
 
     // sceneId Field Functions 
     bool hasSceneId() const { return this->sceneId_ != nullptr;};
     void deleteSceneId() { this->sceneId_ = nullptr;};
-    inline string sceneId() const { DARABONBA_PTR_GET_DEFAULT(sceneId_, "") };
+    inline string getSceneId() const { DARABONBA_PTR_GET_DEFAULT(sceneId_, "") };
     inline ExecuteSmartHomeSceneRequest& setSceneId(string sceneId) { DARABONBA_PTR_SET_VALUE(sceneId_, sceneId) };
 
 
   protected:
+    // Family ID
+    // 
     // This parameter is required.
-    std::shared_ptr<string> familyId_ = nullptr;
+    shared_ptr<string> familyId_ {};
+    // Scenario ID
+    // 
     // This parameter is required.
-    std::shared_ptr<string> sceneId_ = nullptr;
+    shared_ptr<string> sceneId_ {};
   };
 
   } // namespace Models

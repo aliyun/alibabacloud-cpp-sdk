@@ -31,25 +31,27 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { this->tenantInfoShrink_ != nullptr
-        && this->bodyShrink_ != nullptr; };
+    virtual bool empty() const override { return this->tenantInfoShrink_ == nullptr
+        && this->bodyShrink_ == nullptr; };
     // tenantInfoShrink Field Functions 
     bool hasTenantInfoShrink() const { return this->tenantInfoShrink_ != nullptr;};
     void deleteTenantInfoShrink() { this->tenantInfoShrink_ = nullptr;};
-    inline string tenantInfoShrink() const { DARABONBA_PTR_GET_DEFAULT(tenantInfoShrink_, "") };
+    inline string getTenantInfoShrink() const { DARABONBA_PTR_GET_DEFAULT(tenantInfoShrink_, "") };
     inline PushDeviceNotificationShrinkRequest& setTenantInfoShrink(string tenantInfoShrink) { DARABONBA_PTR_SET_VALUE(tenantInfoShrink_, tenantInfoShrink) };
 
 
     // bodyShrink Field Functions 
     bool hasBodyShrink() const { return this->bodyShrink_ != nullptr;};
     void deleteBodyShrink() { this->bodyShrink_ = nullptr;};
-    inline string bodyShrink() const { DARABONBA_PTR_GET_DEFAULT(bodyShrink_, "") };
+    inline string getBodyShrink() const { DARABONBA_PTR_GET_DEFAULT(bodyShrink_, "") };
     inline PushDeviceNotificationShrinkRequest& setBodyShrink(string bodyShrink) { DARABONBA_PTR_SET_VALUE(bodyShrink_, bodyShrink) };
 
 
   protected:
-    std::shared_ptr<string> tenantInfoShrink_ = nullptr;
-    std::shared_ptr<string> bodyShrink_ = nullptr;
+    // Identity information.
+    shared_ptr<string> tenantInfoShrink_ {};
+    // Input parameter object for message push.
+    shared_ptr<string> bodyShrink_ {};
   };
 
   } // namespace Models

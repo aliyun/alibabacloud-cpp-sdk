@@ -2,12 +2,14 @@
 #include <alibabacloud/AliGenieoauth2_1_0.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 #include <darabonba/Convert.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
 using namespace AlibabaCloud::OpenApi::Utils::Models;
@@ -18,7 +20,10 @@ namespace AliGenieoauth2_1_0
 {
 
 AlibabaCloud::AliGenieoauth2_1_0::Client::Client(Config &config): OpenApiClient(config){
-  this->_endpointRule = "";
+  this->_productId = "AliGenie";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
+  this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("aligenie", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
 }
@@ -37,7 +42,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary 创建播放列表
+ * @summary Create a playlist
  *
  * @param tmpReq CreatePlayingListRequest
  * @param headers map
@@ -49,21 +54,21 @@ CreatePlayingListResponse Client::createPlayingListWithOptions(const CreatePlayi
   CreatePlayingListShrinkRequest request = CreatePlayingListShrinkRequest();
   Utils::Utils::convert(tmpReq, request);
   if (!!tmpReq.hasDeviceInfo()) {
-    request.setDeviceInfoShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.deviceInfo(), "DeviceInfo", "json"));
+    request.setDeviceInfoShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getDeviceInfo(), "DeviceInfo", "json"));
   }
 
   if (!!tmpReq.hasOpenCreatePlayingListRequest()) {
-    request.setOpenCreatePlayingListRequestShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.openCreatePlayingListRequest(), "OpenCreatePlayingListRequest", "json"));
+    request.setOpenCreatePlayingListRequestShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getOpenCreatePlayingListRequest(), "OpenCreatePlayingListRequest", "json"));
   }
 
   json query = {};
   if (!!request.hasDeviceInfoShrink()) {
-    query["DeviceInfo"] = request.deviceInfoShrink();
+    query["DeviceInfo"] = request.getDeviceInfoShrink();
   }
 
   json body = {};
   if (!!request.hasOpenCreatePlayingListRequestShrink()) {
-    body["OpenCreatePlayingListRequest"] = request.openCreatePlayingListRequestShrink();
+    body["OpenCreatePlayingListRequest"] = request.getOpenCreatePlayingListRequestShrink();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -86,7 +91,7 @@ CreatePlayingListResponse Client::createPlayingListWithOptions(const CreatePlayi
 }
 
 /**
- * @summary 创建播放列表
+ * @summary Create a playlist
  *
  * @param request CreatePlayingListRequest
  * @return CreatePlayingListResponse
@@ -98,7 +103,7 @@ CreatePlayingListResponse Client::createPlayingList(const CreatePlayingListReque
 }
 
 /**
- * @summary 执行场景
+ * @summary Execute scenario
  *
  * @param request ExecuteSceneRequest
  * @param headers map
@@ -109,7 +114,7 @@ ExecuteSceneResponse Client::executeSceneWithOptions(const ExecuteSceneRequest &
   request.validate();
   json body = {};
   if (!!request.hasSceneId()) {
-    body["SceneId"] = request.sceneId();
+    body["SceneId"] = request.getSceneId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -131,7 +136,7 @@ ExecuteSceneResponse Client::executeSceneWithOptions(const ExecuteSceneRequest &
 }
 
 /**
- * @summary 执行场景
+ * @summary Execute scenario
  *
  * @param request ExecuteSceneRequest
  * @return ExecuteSceneResponse
@@ -143,7 +148,7 @@ ExecuteSceneResponse Client::executeScene(const ExecuteSceneRequest &request) {
 }
 
 /**
- * @summary 执行场景（全屋）
+ * @summary Execute a scenario configured by the User in the Whole House App that includes third-party devices.
  *
  * @param request ExecuteSmartHomeSceneRequest
  * @param headers map
@@ -154,11 +159,11 @@ ExecuteSmartHomeSceneResponse Client::executeSmartHomeSceneWithOptions(const Exe
   request.validate();
   json body = {};
   if (!!request.hasFamilyId()) {
-    body["FamilyId"] = request.familyId();
+    body["FamilyId"] = request.getFamilyId();
   }
 
   if (!!request.hasSceneId()) {
-    body["SceneId"] = request.sceneId();
+    body["SceneId"] = request.getSceneId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -180,7 +185,7 @@ ExecuteSmartHomeSceneResponse Client::executeSmartHomeSceneWithOptions(const Exe
 }
 
 /**
- * @summary 执行场景（全屋）
+ * @summary Execute a scenario configured by the User in the Whole House App that includes third-party devices.
  *
  * @param request ExecuteSmartHomeSceneRequest
  * @return ExecuteSmartHomeSceneResponse
@@ -192,13 +197,15 @@ ExecuteSmartHomeSceneResponse Client::executeSmartHomeScene(const ExecuteSmartHo
 }
 
 /**
- * @summary 获取场景列表
+ * @summary Retrieve the scenario list
  *
+ * @param request GetSceneListRequest
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
  * @return GetSceneListResponse
  */
-GetSceneListResponse Client::getSceneListWithOptions(const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+GetSceneListResponse Client::getSceneListWithOptions(const GetSceneListRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
   OpenApiRequest req = OpenApiRequest(json({
     {"headers" , headers}
   }).get<map<string, map<string, string>>>());
@@ -217,24 +224,27 @@ GetSceneListResponse Client::getSceneListWithOptions(const map<string, string> &
 }
 
 /**
- * @summary 获取场景列表
+ * @summary Retrieve the scenario list
  *
+ * @param request GetSceneListRequest
  * @return GetSceneListResponse
  */
-GetSceneListResponse Client::getSceneList() {
+GetSceneListResponse Client::getSceneList(const GetSceneListRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
-  return getSceneListWithOptions(headers, runtime);
+  return getSceneListWithOptions(request, headers, runtime);
 }
 
 /**
- * @summary 获取场景列表（全屋）
+ * @summary Obtain the User-configured scenario control List in the Whole House App that includes third-party devices.
  *
+ * @param request GetSmartHomeSceneListRequest
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
  * @return GetSmartHomeSceneListResponse
  */
-GetSmartHomeSceneListResponse Client::getSmartHomeSceneListWithOptions(const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+GetSmartHomeSceneListResponse Client::getSmartHomeSceneListWithOptions(const GetSmartHomeSceneListRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
   OpenApiRequest req = OpenApiRequest(json({
     {"headers" , headers}
   }).get<map<string, map<string, string>>>());
@@ -253,24 +263,27 @@ GetSmartHomeSceneListResponse Client::getSmartHomeSceneListWithOptions(const map
 }
 
 /**
- * @summary 获取场景列表（全屋）
+ * @summary Obtain the User-configured scenario control List in the Whole House App that includes third-party devices.
  *
+ * @param request GetSmartHomeSceneListRequest
  * @return GetSmartHomeSceneListResponse
  */
-GetSmartHomeSceneListResponse Client::getSmartHomeSceneList() {
+GetSmartHomeSceneListResponse Client::getSmartHomeSceneList(const GetSmartHomeSceneListRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
-  return getSmartHomeSceneListWithOptions(headers, runtime);
+  return getSmartHomeSceneListWithOptions(request, headers, runtime);
 }
 
 /**
- * @summary 获取
+ * @summary Obtain basic user information
  *
+ * @param request GetUserBasicInfoRequest
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
  * @return GetUserBasicInfoResponse
  */
-GetUserBasicInfoResponse Client::getUserBasicInfoWithOptions(const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+GetUserBasicInfoResponse Client::getUserBasicInfoWithOptions(const GetUserBasicInfoRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
   OpenApiRequest req = OpenApiRequest(json({
     {"headers" , headers}
   }).get<map<string, map<string, string>>>());
@@ -289,24 +302,27 @@ GetUserBasicInfoResponse Client::getUserBasicInfoWithOptions(const map<string, s
 }
 
 /**
- * @summary 获取
+ * @summary Obtain basic user information
  *
+ * @param request GetUserBasicInfoRequest
  * @return GetUserBasicInfoResponse
  */
-GetUserBasicInfoResponse Client::getUserBasicInfo() {
+GetUserBasicInfoResponse Client::getUserBasicInfo(const GetUserBasicInfoRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
-  return getUserBasicInfoWithOptions(headers, runtime);
+  return getUserBasicInfoWithOptions(request, headers, runtime);
 }
 
 /**
- * @summary 获取天猫精灵用户绑定的手机号
+ * @summary Retrieve the phone number attached to a Tmall Genie user
  *
+ * @param request GetUserPhoneRequest
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
  * @return GetUserPhoneResponse
  */
-GetUserPhoneResponse Client::getUserPhoneWithOptions(const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+GetUserPhoneResponse Client::getUserPhoneWithOptions(const GetUserPhoneRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
   OpenApiRequest req = OpenApiRequest(json({
     {"headers" , headers}
   }).get<map<string, map<string, string>>>());
@@ -325,18 +341,19 @@ GetUserPhoneResponse Client::getUserPhoneWithOptions(const map<string, string> &
 }
 
 /**
- * @summary 获取天猫精灵用户绑定的手机号
+ * @summary Retrieve the phone number attached to a Tmall Genie user
  *
+ * @param request GetUserPhoneRequest
  * @return GetUserPhoneResponse
  */
-GetUserPhoneResponse Client::getUserPhone() {
+GetUserPhoneResponse Client::getUserPhone(const GetUserPhoneRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
-  return getUserPhoneWithOptions(headers, runtime);
+  return getUserPhoneWithOptions(request, headers, runtime);
 }
 
 /**
- * @summary OAuth2令牌撤销端点
+ * @summary OAuth 2.0 token revocation endpoint
  *
  * @param request OAuth2RevocationEndpointRequest
  * @param headers OAuth2RevocationEndpointHeaders
@@ -347,24 +364,24 @@ OAuth2RevocationEndpointResponse Client::oAuth2RevocationEndpointWithOptions(con
   request.validate();
   json body = {};
   if (!!request.hasToken()) {
-    body["Token"] = request.token();
+    body["Token"] = request.getToken();
   }
 
   if (!!request.hasTokenTypeHint()) {
-    body["TokenTypeHint"] = request.tokenTypeHint();
+    body["TokenTypeHint"] = request.getTokenTypeHint();
   }
 
   map<string, string> realHeaders = {};
   if (!!headers.hasCommonHeaders()) {
-    realHeaders = headers.commonHeaders();
+    realHeaders = headers.getCommonHeaders();
   }
 
   if (!!headers.hasXAcsAligenieAccessToken()) {
-    realHeaders["x-acs-aligenie-access-token"] = Darabonba::Convert::stringVal(headers.xAcsAligenieAccessToken());
+    realHeaders["x-acs-aligenie-access-token"] = Darabonba::Convert::stringVal(headers.getXAcsAligenieAccessToken());
   }
 
   if (!!headers.hasAuthorization()) {
-    realHeaders["Authorization"] = Darabonba::Convert::stringVal(headers.authorization());
+    realHeaders["Authorization"] = Darabonba::Convert::stringVal(headers.getAuthorization());
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -386,7 +403,7 @@ OAuth2RevocationEndpointResponse Client::oAuth2RevocationEndpointWithOptions(con
 }
 
 /**
- * @summary OAuth2令牌撤销端点
+ * @summary OAuth 2.0 token revocation endpoint
  *
  * @param request OAuth2RevocationEndpointRequest
  * @return OAuth2RevocationEndpointResponse
@@ -398,7 +415,9 @@ OAuth2RevocationEndpointResponse Client::oAuth2RevocationEndpoint(const OAuth2Re
 }
 
 /**
- * @summary OAuth2令牌端点
+ * @summary The OAuth2 token endpoint currently supports the following two operations:  
+ * 1. Obtain an access_token by using an authorization code.  
+ * 2. Refresh an access_token by using a refresh token.
  *
  * @param request OAuth2TokenEndpointRequest
  * @param headers OAuth2TokenEndpointHeaders
@@ -409,32 +428,32 @@ OAuth2TokenEndpointResponse Client::oAuth2TokenEndpointWithOptions(const OAuth2T
   request.validate();
   json body = {};
   if (!!request.hasCode()) {
-    body["Code"] = request.code();
+    body["Code"] = request.getCode();
   }
 
   if (!!request.hasGrantType()) {
-    body["GrantType"] = request.grantType();
+    body["GrantType"] = request.getGrantType();
   }
 
   if (!!request.hasRedirectUri()) {
-    body["RedirectUri"] = request.redirectUri();
+    body["RedirectUri"] = request.getRedirectUri();
   }
 
   if (!!request.hasRefreshToken()) {
-    body["RefreshToken"] = request.refreshToken();
+    body["RefreshToken"] = request.getRefreshToken();
   }
 
   map<string, string> realHeaders = {};
   if (!!headers.hasCommonHeaders()) {
-    realHeaders = headers.commonHeaders();
+    realHeaders = headers.getCommonHeaders();
   }
 
   if (!!headers.hasXAcsAligenieAccessToken()) {
-    realHeaders["x-acs-aligenie-access-token"] = Darabonba::Convert::stringVal(headers.xAcsAligenieAccessToken());
+    realHeaders["x-acs-aligenie-access-token"] = Darabonba::Convert::stringVal(headers.getXAcsAligenieAccessToken());
   }
 
   if (!!headers.hasAuthorization()) {
-    realHeaders["Authorization"] = Darabonba::Convert::stringVal(headers.authorization());
+    realHeaders["Authorization"] = Darabonba::Convert::stringVal(headers.getAuthorization());
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -456,7 +475,9 @@ OAuth2TokenEndpointResponse Client::oAuth2TokenEndpointWithOptions(const OAuth2T
 }
 
 /**
- * @summary OAuth2令牌端点
+ * @summary The OAuth2 token endpoint currently supports the following two operations:  
+ * 1. Obtain an access_token by using an authorization code.  
+ * 2. Refresh an access_token by using a refresh token.
  *
  * @param request OAuth2TokenEndpointRequest
  * @return OAuth2TokenEndpointResponse
@@ -468,7 +489,7 @@ OAuth2TokenEndpointResponse Client::oAuth2TokenEndpoint(const OAuth2TokenEndpoin
 }
 
 /**
- * @summary 推送设备通知
+ * @summary Push device notifications
  *
  * @param tmpReq PushDeviceNotificationRequest
  * @param headers map
@@ -480,20 +501,20 @@ PushDeviceNotificationResponse Client::pushDeviceNotificationWithOptions(const P
   PushDeviceNotificationShrinkRequest request = PushDeviceNotificationShrinkRequest();
   Utils::Utils::convert(tmpReq, request);
   if (!!tmpReq.hasTenantInfo()) {
-    request.setTenantInfoShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.tenantInfo(), "TenantInfo", "json"));
+    request.setTenantInfoShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getTenantInfo(), "TenantInfo", "json"));
   }
 
   if (!!tmpReq.hasBody()) {
-    request.setBodyShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.body(), "body", "json"));
+    request.setBodyShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBody(), "body", "json"));
   }
 
   json body = {};
   if (!!request.hasTenantInfoShrink()) {
-    body["TenantInfo"] = request.tenantInfoShrink();
+    body["TenantInfo"] = request.getTenantInfoShrink();
   }
 
   if (!!request.hasBodyShrink()) {
-    body["body"] = request.bodyShrink();
+    body["body"] = request.getBodyShrink();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -515,7 +536,7 @@ PushDeviceNotificationResponse Client::pushDeviceNotificationWithOptions(const P
 }
 
 /**
- * @summary 推送设备通知
+ * @summary Push device notifications
  *
  * @param request PushDeviceNotificationRequest
  * @return PushDeviceNotificationResponse
@@ -527,13 +548,15 @@ PushDeviceNotificationResponse Client::pushDeviceNotification(const PushDeviceNo
 }
 
 /**
- * @summary 查询设备列表
+ * @summary Provides third-party clients with a query for the list of devices that the user has authorized (the third party must have previously requested authorization for the PK list).
  *
+ * @param request QueryDeviceListRequest
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
  * @return QueryDeviceListResponse
  */
-QueryDeviceListResponse Client::queryDeviceListWithOptions(const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+QueryDeviceListResponse Client::queryDeviceListWithOptions(const QueryDeviceListRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
   OpenApiRequest req = OpenApiRequest(json({
     {"headers" , headers}
   }).get<map<string, map<string, string>>>());
@@ -552,14 +575,15 @@ QueryDeviceListResponse Client::queryDeviceListWithOptions(const map<string, str
 }
 
 /**
- * @summary 查询设备列表
+ * @summary Provides third-party clients with a query for the list of devices that the user has authorized (the third party must have previously requested authorization for the PK list).
  *
+ * @param request QueryDeviceListRequest
  * @return QueryDeviceListResponse
  */
-QueryDeviceListResponse Client::queryDeviceList() {
+QueryDeviceListResponse Client::queryDeviceList(const QueryDeviceListRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
-  return queryDeviceListWithOptions(headers, runtime);
+  return queryDeviceListWithOptions(request, headers, runtime);
 }
 } // namespace AlibabaCloud
 } // namespace AliGenieoauth2_1_0

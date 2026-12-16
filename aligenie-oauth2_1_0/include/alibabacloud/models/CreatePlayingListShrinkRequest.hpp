@@ -31,27 +31,31 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { this->deviceInfoShrink_ != nullptr
-        && this->openCreatePlayingListRequestShrink_ != nullptr; };
+    virtual bool empty() const override { return this->deviceInfoShrink_ == nullptr
+        && this->openCreatePlayingListRequestShrink_ == nullptr; };
     // deviceInfoShrink Field Functions 
     bool hasDeviceInfoShrink() const { return this->deviceInfoShrink_ != nullptr;};
     void deleteDeviceInfoShrink() { this->deviceInfoShrink_ = nullptr;};
-    inline string deviceInfoShrink() const { DARABONBA_PTR_GET_DEFAULT(deviceInfoShrink_, "") };
+    inline string getDeviceInfoShrink() const { DARABONBA_PTR_GET_DEFAULT(deviceInfoShrink_, "") };
     inline CreatePlayingListShrinkRequest& setDeviceInfoShrink(string deviceInfoShrink) { DARABONBA_PTR_SET_VALUE(deviceInfoShrink_, deviceInfoShrink) };
 
 
     // openCreatePlayingListRequestShrink Field Functions 
     bool hasOpenCreatePlayingListRequestShrink() const { return this->openCreatePlayingListRequestShrink_ != nullptr;};
     void deleteOpenCreatePlayingListRequestShrink() { this->openCreatePlayingListRequestShrink_ = nullptr;};
-    inline string openCreatePlayingListRequestShrink() const { DARABONBA_PTR_GET_DEFAULT(openCreatePlayingListRequestShrink_, "") };
+    inline string getOpenCreatePlayingListRequestShrink() const { DARABONBA_PTR_GET_DEFAULT(openCreatePlayingListRequestShrink_, "") };
     inline CreatePlayingListShrinkRequest& setOpenCreatePlayingListRequestShrink(string openCreatePlayingListRequestShrink) { DARABONBA_PTR_SET_VALUE(openCreatePlayingListRequestShrink_, openCreatePlayingListRequestShrink) };
 
 
   protected:
+    // Device identification information
+    // 
     // This parameter is required.
-    std::shared_ptr<string> deviceInfoShrink_ = nullptr;
+    shared_ptr<string> deviceInfoShrink_ {};
+    // Business parameters
+    // 
     // This parameter is required.
-    std::shared_ptr<string> openCreatePlayingListRequestShrink_ = nullptr;
+    shared_ptr<string> openCreatePlayingListRequestShrink_ {};
   };
 
   } // namespace Models

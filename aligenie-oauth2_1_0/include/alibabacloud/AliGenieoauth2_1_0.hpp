@@ -21,7 +21,7 @@ namespace AliGenieoauth2_1_0
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary 创建播放列表
+       * @summary Create a playlist
        *
        * @param tmpReq CreatePlayingListRequest
        * @param headers map
@@ -31,7 +31,7 @@ namespace AliGenieoauth2_1_0
       Models::CreatePlayingListResponse createPlayingListWithOptions(const Models::CreatePlayingListRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 创建播放列表
+       * @summary Create a playlist
        *
        * @param request CreatePlayingListRequest
        * @return CreatePlayingListResponse
@@ -39,7 +39,7 @@ namespace AliGenieoauth2_1_0
       Models::CreatePlayingListResponse createPlayingList(const Models::CreatePlayingListRequest &request);
 
       /**
-       * @summary 执行场景
+       * @summary Execute scenario
        *
        * @param request ExecuteSceneRequest
        * @param headers map
@@ -49,7 +49,7 @@ namespace AliGenieoauth2_1_0
       Models::ExecuteSceneResponse executeSceneWithOptions(const Models::ExecuteSceneRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 执行场景
+       * @summary Execute scenario
        *
        * @param request ExecuteSceneRequest
        * @return ExecuteSceneResponse
@@ -57,7 +57,7 @@ namespace AliGenieoauth2_1_0
       Models::ExecuteSceneResponse executeScene(const Models::ExecuteSceneRequest &request);
 
       /**
-       * @summary 执行场景（全屋）
+       * @summary Execute a scenario configured by the User in the Whole House App that includes third-party devices.
        *
        * @param request ExecuteSmartHomeSceneRequest
        * @param headers map
@@ -67,7 +67,7 @@ namespace AliGenieoauth2_1_0
       Models::ExecuteSmartHomeSceneResponse executeSmartHomeSceneWithOptions(const Models::ExecuteSmartHomeSceneRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 执行场景（全屋）
+       * @summary Execute a scenario configured by the User in the Whole House App that includes third-party devices.
        *
        * @param request ExecuteSmartHomeSceneRequest
        * @return ExecuteSmartHomeSceneResponse
@@ -75,71 +75,79 @@ namespace AliGenieoauth2_1_0
       Models::ExecuteSmartHomeSceneResponse executeSmartHomeScene(const Models::ExecuteSmartHomeSceneRequest &request);
 
       /**
-       * @summary 获取场景列表
+       * @summary Retrieve the scenario list
        *
+       * @param request GetSceneListRequest
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
        * @return GetSceneListResponse
        */
-      Models::GetSceneListResponse getSceneListWithOptions(const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+      Models::GetSceneListResponse getSceneListWithOptions(const Models::GetSceneListRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 获取场景列表
+       * @summary Retrieve the scenario list
        *
+       * @param request GetSceneListRequest
        * @return GetSceneListResponse
        */
-      Models::GetSceneListResponse getSceneList();
+      Models::GetSceneListResponse getSceneList(const Models::GetSceneListRequest &request);
 
       /**
-       * @summary 获取场景列表（全屋）
+       * @summary Obtain the User-configured scenario control List in the Whole House App that includes third-party devices.
        *
+       * @param request GetSmartHomeSceneListRequest
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
        * @return GetSmartHomeSceneListResponse
        */
-      Models::GetSmartHomeSceneListResponse getSmartHomeSceneListWithOptions(const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+      Models::GetSmartHomeSceneListResponse getSmartHomeSceneListWithOptions(const Models::GetSmartHomeSceneListRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 获取场景列表（全屋）
+       * @summary Obtain the User-configured scenario control List in the Whole House App that includes third-party devices.
        *
+       * @param request GetSmartHomeSceneListRequest
        * @return GetSmartHomeSceneListResponse
        */
-      Models::GetSmartHomeSceneListResponse getSmartHomeSceneList();
+      Models::GetSmartHomeSceneListResponse getSmartHomeSceneList(const Models::GetSmartHomeSceneListRequest &request);
 
       /**
-       * @summary 获取
+       * @summary Obtain basic user information
        *
+       * @param request GetUserBasicInfoRequest
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
        * @return GetUserBasicInfoResponse
        */
-      Models::GetUserBasicInfoResponse getUserBasicInfoWithOptions(const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+      Models::GetUserBasicInfoResponse getUserBasicInfoWithOptions(const Models::GetUserBasicInfoRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 获取
+       * @summary Obtain basic user information
        *
+       * @param request GetUserBasicInfoRequest
        * @return GetUserBasicInfoResponse
        */
-      Models::GetUserBasicInfoResponse getUserBasicInfo();
+      Models::GetUserBasicInfoResponse getUserBasicInfo(const Models::GetUserBasicInfoRequest &request);
 
       /**
-       * @summary 获取天猫精灵用户绑定的手机号
+       * @summary Retrieve the phone number attached to a Tmall Genie user
        *
+       * @param request GetUserPhoneRequest
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
        * @return GetUserPhoneResponse
        */
-      Models::GetUserPhoneResponse getUserPhoneWithOptions(const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+      Models::GetUserPhoneResponse getUserPhoneWithOptions(const Models::GetUserPhoneRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 获取天猫精灵用户绑定的手机号
+       * @summary Retrieve the phone number attached to a Tmall Genie user
        *
+       * @param request GetUserPhoneRequest
        * @return GetUserPhoneResponse
        */
-      Models::GetUserPhoneResponse getUserPhone();
+      Models::GetUserPhoneResponse getUserPhone(const Models::GetUserPhoneRequest &request);
 
       /**
-       * @summary OAuth2令牌撤销端点
+       * @summary OAuth 2.0 token revocation endpoint
        *
        * @param request OAuth2RevocationEndpointRequest
        * @param headers OAuth2RevocationEndpointHeaders
@@ -149,7 +157,7 @@ namespace AliGenieoauth2_1_0
       Models::OAuth2RevocationEndpointResponse oAuth2RevocationEndpointWithOptions(const Models::OAuth2RevocationEndpointRequest &request, const Models::OAuth2RevocationEndpointHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary OAuth2令牌撤销端点
+       * @summary OAuth 2.0 token revocation endpoint
        *
        * @param request OAuth2RevocationEndpointRequest
        * @return OAuth2RevocationEndpointResponse
@@ -157,7 +165,9 @@ namespace AliGenieoauth2_1_0
       Models::OAuth2RevocationEndpointResponse oAuth2RevocationEndpoint(const Models::OAuth2RevocationEndpointRequest &request);
 
       /**
-       * @summary OAuth2令牌端点
+       * @summary The OAuth2 token endpoint currently supports the following two operations:  
+       * 1. Obtain an access_token by using an authorization code.  
+       * 2. Refresh an access_token by using a refresh token.
        *
        * @param request OAuth2TokenEndpointRequest
        * @param headers OAuth2TokenEndpointHeaders
@@ -167,7 +177,9 @@ namespace AliGenieoauth2_1_0
       Models::OAuth2TokenEndpointResponse oAuth2TokenEndpointWithOptions(const Models::OAuth2TokenEndpointRequest &request, const Models::OAuth2TokenEndpointHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary OAuth2令牌端点
+       * @summary The OAuth2 token endpoint currently supports the following two operations:  
+       * 1. Obtain an access_token by using an authorization code.  
+       * 2. Refresh an access_token by using a refresh token.
        *
        * @param request OAuth2TokenEndpointRequest
        * @return OAuth2TokenEndpointResponse
@@ -175,7 +187,7 @@ namespace AliGenieoauth2_1_0
       Models::OAuth2TokenEndpointResponse oAuth2TokenEndpoint(const Models::OAuth2TokenEndpointRequest &request);
 
       /**
-       * @summary 推送设备通知
+       * @summary Push device notifications
        *
        * @param tmpReq PushDeviceNotificationRequest
        * @param headers map
@@ -185,7 +197,7 @@ namespace AliGenieoauth2_1_0
       Models::PushDeviceNotificationResponse pushDeviceNotificationWithOptions(const Models::PushDeviceNotificationRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 推送设备通知
+       * @summary Push device notifications
        *
        * @param request PushDeviceNotificationRequest
        * @return PushDeviceNotificationResponse
@@ -193,20 +205,22 @@ namespace AliGenieoauth2_1_0
       Models::PushDeviceNotificationResponse pushDeviceNotification(const Models::PushDeviceNotificationRequest &request);
 
       /**
-       * @summary 查询设备列表
+       * @summary Provides third-party clients with a query for the list of devices that the user has authorized (the third party must have previously requested authorization for the PK list).
        *
+       * @param request QueryDeviceListRequest
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
        * @return QueryDeviceListResponse
        */
-      Models::QueryDeviceListResponse queryDeviceListWithOptions(const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+      Models::QueryDeviceListResponse queryDeviceListWithOptions(const Models::QueryDeviceListRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 查询设备列表
+       * @summary Provides third-party clients with a query for the list of devices that the user has authorized (the third party must have previously requested authorization for the PK list).
        *
+       * @param request QueryDeviceListRequest
        * @return QueryDeviceListResponse
        */
-      Models::QueryDeviceListResponse queryDeviceList();
+      Models::QueryDeviceListResponse queryDeviceList(const Models::QueryDeviceListRequest &request);
   };
 } // namespace AlibabaCloud
 } // namespace AliGenieoauth2_1_0
