@@ -66,12 +66,13 @@ namespace Models
 
 
   protected:
-    // Specifies the validity period, in seconds, of the file URL that requires authentication for access.
+    // Specifies the validity period, in seconds, for accessing file URLs that require authentication.
     shared_ptr<int64_t> authTimeout_ {};
+    // The business configuration. The value is a JSON string.
     shared_ptr<string> bizConfig_ {};
     // This parameter is currently unavailable.
     shared_ptr<string> inputURL_ {};
-    // The ID of the media asset. If this parameter is specified, the query is performed based on this ID and the system verifies whether it is a valid media asset ID.
+    // The ID of the media asset. If this parameter is not empty, the system queries based on the ID and verifies whether it is a valid MediaId.
     shared_ptr<string> mediaId_ {};
   };
 

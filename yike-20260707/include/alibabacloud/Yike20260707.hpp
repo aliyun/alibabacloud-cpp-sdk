@@ -147,12 +147,12 @@ namespace Yike20260707
       Models::CreateInfiniteCanvasResponse createInfiniteCanvas(const Models::CreateInfiniteCanvasRequest &request);
 
       /**
-       * @summary Generates OSS upload credentials for client-side direct upload without registering media assets or creating media asset records.
+       * @summary Generates Object Storage Service (OSS) upload credentials for client-side direct upload without registering media assets or creating media asset records.
        *
        * @description ## Request description
-       * - This API operation generates a temporary OSS upload credential so that the client can directly upload files to a specified OSS bucket.
-       * - The `FileExt` parameter is required and specifies the file name extension of the file to be uploaded, such as mp4 or wav. Do not include the dot.
-       * - The `FileType` parameter is optional. The default value is `Media`. This parameter affects the path segment in the returned `ObjectKey`.
+       * - This operation generates temporary OSS upload credentials to allow clients to upload files directly to a specified OSS bucket.
+       * - The FileExt parameter is required. It specifies the extension of the file to upload, such as mp4 or wav. Do not include a period.
+       * - The FileType parameter is optional. The default value is Media. It affects the path segment in the returned ObjectKey.
        *
        * @param request CreateOssUploadRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -161,12 +161,12 @@ namespace Yike20260707
       Models::CreateOssUploadResponse createOssUploadWithOptions(const Models::CreateOssUploadRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Generates OSS upload credentials for client-side direct upload without registering media assets or creating media asset records.
+       * @summary Generates Object Storage Service (OSS) upload credentials for client-side direct upload without registering media assets or creating media asset records.
        *
        * @description ## Request description
-       * - This API operation generates a temporary OSS upload credential so that the client can directly upload files to a specified OSS bucket.
-       * - The `FileExt` parameter is required and specifies the file name extension of the file to be uploaded, such as mp4 or wav. Do not include the dot.
-       * - The `FileType` parameter is optional. The default value is `Media`. This parameter affects the path segment in the returned `ObjectKey`.
+       * - This operation generates temporary OSS upload credentials to allow clients to upload files directly to a specified OSS bucket.
+       * - The FileExt parameter is required. It specifies the extension of the file to upload, such as mp4 or wav. Do not include a period.
+       * - The FileType parameter is optional. The default value is Media. It affects the path segment in the returned ObjectKey.
        *
        * @param request CreateOssUploadRequest
        * @return CreateOssUploadResponse
@@ -195,7 +195,7 @@ namespace Yike20260707
       Models::CreateProjectResponse createProject(const Models::CreateProjectRequest &request);
 
       /**
-       * @summary Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.
+       * @summary Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and querying.
        *
        * @param request CreateStoryboardRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -204,7 +204,7 @@ namespace Yike20260707
       Models::CreateStoryboardResponse createStoryboardWithOptions(const Models::CreateStoryboardRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.
+       * @summary Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and querying.
        *
        * @param request CreateStoryboardRequest
        * @return CreateStoryboardResponse
@@ -367,7 +367,7 @@ namespace Yike20260707
       Models::GenerateYikeLoginTokenResponse generateYikeLoginToken(const Models::GenerateYikeLoginTokenRequest &request);
 
       /**
-       * @summary Retrieves an AI workflow task.
+       * @summary Retrieves an intelligent workflow task.
        *
        * @param request GetAIAppJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -376,7 +376,7 @@ namespace Yike20260707
       Models::GetAIAppJobResponse getAIAppJobWithOptions(const Models::GetAIAppJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves an AI workflow task.
+       * @summary Retrieves an intelligent workflow task.
        *
        * @param request GetAIAppJobRequest
        * @return GetAIAppJobResponse
@@ -565,7 +565,7 @@ namespace Yike20260707
       Models::GetVideoCharacterReplaceJobResponse getVideoCharacterReplaceJob(const Models::GetVideoCharacterReplaceJobRequest &request);
 
       /**
-       * @summary Queries video creative generation jobs.
+       * @summary Queries a video creative generation job.
        *
        * @param request GetVideoCreativeGenerationJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -574,7 +574,7 @@ namespace Yike20260707
       Models::GetVideoCreativeGenerationJobResponse getVideoCreativeGenerationJobWithOptions(const Models::GetVideoCreativeGenerationJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries video creative generation jobs.
+       * @summary Queries a video creative generation job.
        *
        * @param request GetVideoCreativeGenerationJobRequest
        * @return GetVideoCreativeGenerationJobResponse
@@ -601,6 +601,23 @@ namespace Yike20260707
        * @return GetVideoDetextJobResponse
        */
       Models::GetVideoDetextJobResponse getVideoDetextJob(const Models::GetVideoDetextJobRequest &request);
+
+      /**
+       * @summary Queries a video enhancement task.
+       *
+       * @param request GetVideoEnhanceJobRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetVideoEnhanceJobResponse
+       */
+      Models::GetVideoEnhanceJobResponse getVideoEnhanceJobWithOptions(const Models::GetVideoEnhanceJobRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries a video enhancement task.
+       *
+       * @param request GetVideoEnhanceJobRequest
+       * @return GetVideoEnhanceJobResponse
+       */
+      Models::GetVideoEnhanceJobResponse getVideoEnhanceJob(const Models::GetVideoEnhanceJobRequest &request);
 
       /**
        * @summary Queries a video generation task.
@@ -699,7 +716,7 @@ namespace Yike20260707
        * @summary Imports media assets.
        *
        * @description ## Request description
-       * This API operation queries media content understanding jobs.
+       * This API queries media content understanding jobs.
        *
        * @param request ImportMediaRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -711,7 +728,7 @@ namespace Yike20260707
        * @summary Imports media assets.
        *
        * @description ## Request description
-       * This API operation queries media content understanding jobs.
+       * This API queries media content understanding jobs.
        *
        * @param request ImportMediaRequest
        * @return ImportMediaResponse
@@ -759,7 +776,7 @@ namespace Yike20260707
       Models::ListInfiniteCanvasesResponse listInfiniteCanvases(const Models::ListInfiniteCanvasesRequest &request);
 
       /**
-       * @summary Queries a paginated list of media folders in a specified project.
+       * @summary Queries the media folders in a specified project. Pagination is supported.
        *
        * @description ## Request description
        * - This operation retrieves all media folders in a specified project (`ProductionId`). Pagination is supported by using the `PageNo` and `PageSize` parameters.
@@ -772,7 +789,7 @@ namespace Yike20260707
       Models::ListMediaFoldersResponse listMediaFoldersWithOptions(const Models::ListMediaFoldersRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a paginated list of media folders in a specified project.
+       * @summary Queries the media folders in a specified project. Pagination is supported.
        *
        * @description ## Request description
        * - This operation retrieves all media folders in a specified project (`ProductionId`). Pagination is supported by using the `PageNo` and `PageSize` parameters.
@@ -1016,6 +1033,23 @@ namespace Yike20260707
        * @return SubmitVideoDetextJobResponse
        */
       Models::SubmitVideoDetextJobResponse submitVideoDetextJob(const Models::SubmitVideoDetextJobRequest &request);
+
+      /**
+       * @summary Submits a video enhancement task.
+       *
+       * @param request SubmitVideoEnhanceJobRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SubmitVideoEnhanceJobResponse
+       */
+      Models::SubmitVideoEnhanceJobResponse submitVideoEnhanceJobWithOptions(const Models::SubmitVideoEnhanceJobRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Submits a video enhancement task.
+       *
+       * @param request SubmitVideoEnhanceJobRequest
+       * @return SubmitVideoEnhanceJobResponse
+       */
+      Models::SubmitVideoEnhanceJobResponse submitVideoEnhanceJob(const Models::SubmitVideoEnhanceJobRequest &request);
 
       /**
        * @summary Submits a video generation task.

@@ -99,15 +99,15 @@ namespace Models
 
 
     protected:
-      // The artifact ID, which is the media asset ID obtained after registration.
+      // The asset ID, which is the media asset ID obtained after registration.
       shared_ptr<string> assetId_ {};
-      // The name of the artifact.
+      // The asset name.
       shared_ptr<string> name_ {};
-      // The status of the artifact.
+      // The asset status.
       shared_ptr<string> status_ {};
       // The asset type. Valid values: image, audio, video, document, and text.
       shared_ptr<string> type_ {};
-      // The URL of the artifact.
+      // The asset URL.
       shared_ptr<string> url_ {};
     };
 
@@ -232,7 +232,7 @@ namespace Models
       shared_ptr<string> status_ {};
       // The token consumption of the LLM nodes in the workflow.
       shared_ptr<string> usage_ {};
-      // The custom data.
+      // The custom information.
       shared_ptr<string> userData_ {};
       // The application version.
       shared_ptr<string> version_ {};
@@ -268,7 +268,7 @@ namespace Models
   protected:
     // The task information.
     shared_ptr<GetAIAppJobResponseBody::AIAppJob> AIAppJob_ {};
-    // The output artifacts.
+    // The output assets.
     shared_ptr<vector<GetAIAppJobResponseBody::Artifacts>> artifacts_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

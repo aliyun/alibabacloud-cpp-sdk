@@ -129,7 +129,7 @@ namespace Models
           shared_ptr<string> data_ {};
           // The entity ID.
           shared_ptr<string> entityId_ {};
-          // The type. This field is currently unused.
+          // The type. This parameter is currently unavailable.
           shared_ptr<string> type_ {};
         };
 
@@ -348,7 +348,7 @@ namespace Models
         shared_ptr<int64_t> categoryId_ {};
         // The category name.
         shared_ptr<string> categoryName_ {};
-        // The cover URL, which includes an authenticated access address.
+        // The cover URL. This is a URL with an authenticated access address.
         shared_ptr<string> coverURL_ {};
         // The time when the media asset was created.
         shared_ptr<string> createTime_ {};
@@ -356,7 +356,7 @@ namespace Models
         shared_ptr<string> description_ {};
         // The entity ID.
         shared_ptr<string> entityId_ {};
-        // The publicly accessible HTTP URL. This corresponds to the request parameter value of the media asset registration API.
+        // The publicly accessible HTTP URL, which is the request parameter value for the media asset registration API.
         shared_ptr<string> inputURL_ {};
         // The media asset ID.
         shared_ptr<string> mediaId_ {};
@@ -364,7 +364,7 @@ namespace Models
         shared_ptr<string> mediaTags_ {};
         // The media type of the media asset. Valid values: image, audio, and video.
         shared_ptr<string> mediaType_ {};
-        // The time when the media asset was last modified.
+        // The time when the media asset was modified.
         shared_ptr<string> modifiedTime_ {};
         // The snapshots.
         shared_ptr<string> snapshots_ {};
@@ -651,7 +651,7 @@ namespace Models
           shared_ptr<string> avgFPS_ {};
           // The bitrate.
           shared_ptr<string> bitrate_ {};
-          // The long name of the codec format.
+          // The long name of the codec.
           shared_ptr<string> codecLongName_ {};
           // The short name of the codec.
           shared_ptr<string> codecName_ {};
@@ -671,7 +671,7 @@ namespace Models
           shared_ptr<string> hasBFrames_ {};
           // The height.
           shared_ptr<string> height_ {};
-          // The index of the video stream.
+          // The video stream index.
           shared_ptr<string> index_ {};
           // The language.
           shared_ptr<string> lang_ {};
@@ -808,7 +808,7 @@ namespace Models
 
 
         protected:
-          // The long name of the codec format.
+          // The long name of the codec.
           shared_ptr<string> codecLongName_ {};
           // The short name of the codec.
           shared_ptr<string> codecName_ {};
@@ -989,7 +989,7 @@ namespace Models
           shared_ptr<string> formatName_ {};
           // The height.
           shared_ptr<string> height_ {};
-          // The time when the file was last modified.
+          // The time when the file was modified.
           shared_ptr<string> modifiedTime_ {};
           // The storage region of the file.
           shared_ptr<string> region_ {};
@@ -1188,7 +1188,7 @@ namespace Models
           shared_ptr<string> channelLayout_ {};
           // The number of channels.
           shared_ptr<string> channels_ {};
-          // The long name of the codec format.
+          // The long name of the codec.
           shared_ptr<string> codecLongName_ {};
           // The short name of the codec.
           shared_ptr<string> codecName_ {};
@@ -1263,7 +1263,7 @@ namespace Models
         shared_ptr<vector<FileInfoList::AudioStreamInfoList>> audioStreamInfoList_ {};
         // The basic information of the file, including the duration and size.
         shared_ptr<FileInfoList::FileBasicInfo> fileBasicInfo_ {};
-        // The subtitle stream information. A media asset may contain multiple subtitle streams.
+        // The subtitle stream information. A media asset may have multiple subtitle streams.
         shared_ptr<vector<FileInfoList::SubtitleStreamInfoList>> subtitleStreamInfoList_ {};
         // The video stream information. A media asset may contain multiple video streams.
         shared_ptr<vector<FileInfoList::VideoStreamInfoList>> videoStreamInfoList_ {};

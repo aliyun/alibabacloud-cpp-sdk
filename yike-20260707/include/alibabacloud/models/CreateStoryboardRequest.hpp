@@ -130,12 +130,13 @@ namespace Models
 
 
   protected:
-    // The aspect ratio. Valid values: 16:9, 9:16, 4:3, and 3:4. Values outside the whitelist are rejected. Default value: 9:16.
+    // The aspect ratio. Valid values: 16:9, 9:16, 4:3, and 3:4. Other values are rejected. Default value: 9:16.
     shared_ptr<string> aspectRatio_ {};
     // The optional configuration parameters used when running a custom action.
     shared_ptr<string> customParams_ {};
     // The language. Default value: zh.
-    // Supported languages:
+    // Supported languages: ar, de, en, es, fr, hi, id, ja, ko, ms, pt, ru, th, vi, yue, zh, and zh-tw.
+    // 
     // - ar: Arabic
     // - de: German
     // - en: English
@@ -154,15 +155,15 @@ namespace Models
     // - zh: Chinese
     // - zh-tw: Traditional Chinese
     shared_ptr<string> language_ {};
-    // The name of the storyboard. The name can be up to 64 characters in length. This parameter is optional and used for display purposes only.
+    // The name of the storyboard. The name can be up to 64 characters in length. This parameter is optional and used only for display purposes.
     shared_ptr<string> name_ {};
     // The resolution. Valid values: 720P and 1080P. Default value: 1080P.
     shared_ptr<string> resolution_ {};
-    // The scenario type. This is a scenario semantic declaration at the same level as StoryboardType, which determines the engine type used for delivering shot natural language semantics. This parameter is required when StoryboardType is set to marketing. Valid values: briefing-voiceover (news voiceover broadcast) and creator-sales-oneshot (influencer one-shot sales). For other StoryboardType values, the default value is the StoryboardType itself. If explicitly specified, the value must match the StoryboardType. Otherwise, the request is rejected.
+    // The scenario type. This is a scenario semantic declaration at the same level as StoryboardType, which determines the engine type used for delivering shot natural language semantics. This parameter is required when StoryboardType is set to marketing. Valid values: briefing-voiceover (news voiceover broadcasting) and creator-sales-oneshot (influencer sales one-shot). For other StoryboardType values, the default value is the StoryboardType itself. If explicitly specified, the value must match the StoryboardType. Otherwise, the request is rejected.
     shared_ptr<string> scriptType_ {};
-    // The URL for downloading the script content.
+    // The URL used to download the script content.
     shared_ptr<string> scriptUrl_ {};
-    // The storyboard type. Valid values: marketing (marketing scenarios), shortDrama (short drama scenarios), and general (general scenarios). Access to these values is controlled by a whitelist.
+    // The storyboard type. Valid values: marketing (marketing scenarios), shortDrama (short drama scenarios), and general (general scenarios).
     // 
     // This parameter is required.
     shared_ptr<string> storyboardType_ {};

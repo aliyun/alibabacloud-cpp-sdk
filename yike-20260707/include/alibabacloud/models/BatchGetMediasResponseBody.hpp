@@ -293,33 +293,35 @@ namespace Models
 
 
       protected:
+        // The ID of the category.
         shared_ptr<int64_t> categoryId_ {};
+        // The name of the category.
         shared_ptr<string> categoryName_ {};
         // The URL of the cover image.
         shared_ptr<string> coverURL_ {};
         // The time when the media asset was created.
         shared_ptr<string> createTime_ {};
-        // The description of the media asset.
+        // The description.
         shared_ptr<string> description_ {};
         // The URL of the media asset to be registered in the corresponding system.
         shared_ptr<string> inputURL_ {};
-        // MediaId
+        // The ID of the media asset.
         shared_ptr<string> mediaId_ {};
-        // The tags of the media asset.
+        // The tags.
         shared_ptr<string> mediaTags_ {};
         // The media type of the media asset.
         shared_ptr<string> mediaType_ {};
-        // The time when the media asset was last modified.
+        // The time when the media asset was modified.
         shared_ptr<string> modifiedTime_ {};
-        // The snapshots of the media asset.
+        // The snapshots.
         shared_ptr<string> snapshots_ {};
-        // The source of the media asset.
+        // The source.
         shared_ptr<string> source_ {};
-        // The sprite images of the media asset.
+        // The sprite images.
         shared_ptr<string> spriteImages_ {};
         // The status of the resource.
         shared_ptr<string> status_ {};
-        // The title of the media asset.
+        // The title.
         shared_ptr<string> title_ {};
         // The user data.
         shared_ptr<string> userData_ {};
@@ -592,7 +594,7 @@ namespace Models
         protected:
           // The average frame rate.
           shared_ptr<string> avgFPS_ {};
-          // The bitrate of the file.
+          // The bitrate.
           shared_ptr<string> bitrate_ {};
           // The long name of the codec.
           shared_ptr<string> codecLongName_ {};
@@ -606,15 +608,15 @@ namespace Models
           shared_ptr<string> codecTimeBase_ {};
           // The display aspect ratio.
           shared_ptr<string> dar_ {};
-          // The duration of the file.
+          // The duration.
           shared_ptr<string> duration_ {};
           // The video frame rate.
           shared_ptr<string> fps_ {};
           // Indicates whether the video stream contains B-frames.
           shared_ptr<string> hasBFrames_ {};
-          // The height of the video.
+          // The height.
           shared_ptr<string> height_ {};
-          // The video stream index.
+          // The index of the video stream.
           shared_ptr<string> index_ {};
           // The language.
           shared_ptr<string> lang_ {};
@@ -636,7 +638,7 @@ namespace Models
           shared_ptr<string> startTime_ {};
           // The timebase.
           shared_ptr<string> timebase_ {};
-          // The width of the video.
+          // The width.
           shared_ptr<string> width_ {};
         };
 
@@ -761,7 +763,7 @@ namespace Models
           shared_ptr<string> codecTagString_ {};
           // The time base of the codec.
           shared_ptr<string> codecTimeBase_ {};
-          // The duration of the file.
+          // The duration.
           shared_ptr<string> duration_ {};
           // The index of the audio stream.
           shared_ptr<string> index_ {};
@@ -893,13 +895,13 @@ namespace Models
 
 
         protected:
-          // The bitrate of the file.
+          // The bitrate.
           shared_ptr<string> bitrate_ {};
-          // The duration of the file.
+          // The duration.
           shared_ptr<string> duration_ {};
           // The name of the file.
           shared_ptr<string> fileName_ {};
-          // The size of the file in bytes.
+          // The size of the file, in bytes.
           shared_ptr<string> fileSize_ {};
           // The status of the file.
           shared_ptr<string> fileStatus_ {};
@@ -907,13 +909,13 @@ namespace Models
           shared_ptr<string> fileType_ {};
           // The OSS URL of the file.
           shared_ptr<string> fileUrl_ {};
-          // The container format of the file.
+          // The container format.
           shared_ptr<string> formatName_ {};
-          // The height of the video.
+          // The height.
           shared_ptr<string> height_ {};
           // The region where the file is stored.
           shared_ptr<string> region_ {};
-          // The width of the video.
+          // The width.
           shared_ptr<string> width_ {};
         };
 
@@ -1102,11 +1104,11 @@ namespace Models
 
 
         protected:
-          // The bitrate of the file.
+          // The bitrate.
           shared_ptr<string> bitrate_ {};
           // The channel layout.
           shared_ptr<string> channelLayout_ {};
-          // The number of audio channels.
+          // The number of channels.
           shared_ptr<string> channels_ {};
           // The long name of the codec.
           shared_ptr<string> codecLongName_ {};
@@ -1118,7 +1120,7 @@ namespace Models
           shared_ptr<string> codecTagString_ {};
           // The time base of the codec.
           shared_ptr<string> codecTimeBase_ {};
-          // The duration of the file.
+          // The duration.
           shared_ptr<string> duration_ {};
           // The audio frame rate.
           shared_ptr<string> fps_ {};
@@ -1130,9 +1132,9 @@ namespace Models
           shared_ptr<string> numFrames_ {};
           // The profile of the codec.
           shared_ptr<string> profile_ {};
-          // The sample format of the audio stream.
+          // The sample format.
           shared_ptr<string> sampleFmt_ {};
-          // The sample rate of the audio stream.
+          // The sample rate.
           shared_ptr<string> sampleRate_ {};
           // The start time.
           shared_ptr<string> startTime_ {};
@@ -1181,7 +1183,7 @@ namespace Models
       protected:
         // The audio stream information. A media asset may contain multiple audio streams.
         shared_ptr<vector<FileInfoList::AudioStreamInfoList>> audioStreamInfoList_ {};
-        // The basic file information, including the duration and size.
+        // The basic information about the file, including the duration and size.
         shared_ptr<FileInfoList::FileBasicInfo> fileBasicInfo_ {};
         // The subtitle stream information. A media asset may contain multiple subtitle streams.
         shared_ptr<vector<FileInfoList::SubtitleStreamInfoList>> subtitleStreamInfoList_ {};
@@ -1233,9 +1235,9 @@ namespace Models
 
 
     protected:
-      // FileInfos
+      // The list of file information.
       shared_ptr<vector<MediaInfos::FileInfoList>> fileInfoList_ {};
-      // BasicInfo
+      // The basic information about the media asset.
       shared_ptr<MediaInfos::MediaBasicInfo> mediaBasicInfo_ {};
       // The dynamic data of the entity.
       shared_ptr<MediaInfos::MediaDynamicInfo> mediaDynamicInfo_ {};
@@ -1277,7 +1279,7 @@ namespace Models
     shared_ptr<vector<string>> ignoredList_ {};
     // The collection of media assets that meet the requirements.
     shared_ptr<vector<BatchGetMediasResponseBody::MediaInfos>> mediaInfos_ {};
-    // Id of the request
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

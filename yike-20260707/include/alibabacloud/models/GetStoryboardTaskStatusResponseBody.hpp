@@ -168,7 +168,7 @@ namespace Models
       shared_ptr<string> objectId_ {};
       // The download URL of the output media asset.
       shared_ptr<string> result_ {};
-      // The pre-check status. A value of Success indicates that the check passed. A value of Failed indicates that the check failed.
+      // The pre-check status. Valid values: Success: The check passed. Failed: The check failed.
       shared_ptr<string> status_ {};
       // The storyboard ID.
       shared_ptr<string> storyboardId_ {};
@@ -236,11 +236,11 @@ namespace Models
 
 
     protected:
-      // The artifact ID, which is the media asset ID obtained after registration.
+      // The asset ID, which is the media asset ID obtained after registration.
       shared_ptr<string> assetId_ {};
-      // The artifact name.
+      // The asset name.
       shared_ptr<string> name_ {};
-      // The artifact status.
+      // The asset status.
       shared_ptr<string> status_ {};
       // The asset type. Valid values: image, audio, video, document, and text.
       shared_ptr<string> type_ {};
@@ -281,13 +281,13 @@ namespace Models
 
 
   protected:
-    // The output artifacts.
+    // The output assets.
     shared_ptr<vector<GetStoryboardTaskStatusResponseBody::Artifacts>> artifacts_ {};
     // The job ID.
     shared_ptr<string> jobId_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // The list of tasks.
+    // The task list.
     shared_ptr<vector<GetStoryboardTaskStatusResponseBody::Tasks>> tasks_ {};
   };
 

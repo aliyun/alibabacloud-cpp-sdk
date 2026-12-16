@@ -353,12 +353,12 @@ CreateInfiniteCanvasResponse Client::createInfiniteCanvas(const CreateInfiniteCa
 }
 
 /**
- * @summary Generates OSS upload credentials for client-side direct upload without registering media assets or creating media asset records.
+ * @summary Generates Object Storage Service (OSS) upload credentials for client-side direct upload without registering media assets or creating media asset records.
  *
  * @description ## Request description
- * - This API operation generates a temporary OSS upload credential so that the client can directly upload files to a specified OSS bucket.
- * - The `FileExt` parameter is required and specifies the file name extension of the file to be uploaded, such as mp4 or wav. Do not include the dot.
- * - The `FileType` parameter is optional. The default value is `Media`. This parameter affects the path segment in the returned `ObjectKey`.
+ * - This operation generates temporary OSS upload credentials to allow clients to upload files directly to a specified OSS bucket.
+ * - The FileExt parameter is required. It specifies the extension of the file to upload, such as mp4 or wav. Do not include a period.
+ * - The FileType parameter is optional. The default value is Media. It affects the path segment in the returned ObjectKey.
  *
  * @param request CreateOssUploadRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -405,12 +405,12 @@ CreateOssUploadResponse Client::createOssUploadWithOptions(const CreateOssUpload
 }
 
 /**
- * @summary Generates OSS upload credentials for client-side direct upload without registering media assets or creating media asset records.
+ * @summary Generates Object Storage Service (OSS) upload credentials for client-side direct upload without registering media assets or creating media asset records.
  *
  * @description ## Request description
- * - This API operation generates a temporary OSS upload credential so that the client can directly upload files to a specified OSS bucket.
- * - The `FileExt` parameter is required and specifies the file name extension of the file to be uploaded, such as mp4 or wav. Do not include the dot.
- * - The `FileType` parameter is optional. The default value is `Media`. This parameter affects the path segment in the returned `ObjectKey`.
+ * - This operation generates temporary OSS upload credentials to allow clients to upload files directly to a specified OSS bucket.
+ * - The FileExt parameter is required. It specifies the extension of the file to upload, such as mp4 or wav. Do not include a period.
+ * - The FileType parameter is optional. The default value is Media. It affects the path segment in the returned ObjectKey.
  *
  * @param request CreateOssUploadRequest
  * @return CreateOssUploadResponse
@@ -471,7 +471,7 @@ CreateProjectResponse Client::createProject(const CreateProjectRequest &request)
 }
 
 /**
- * @summary Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.
+ * @summary Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and querying.
  *
  * @param request CreateStoryboardRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -542,7 +542,7 @@ CreateStoryboardResponse Client::createStoryboardWithOptions(const CreateStorybo
 }
 
 /**
- * @summary Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.
+ * @summary Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and querying.
  *
  * @param request CreateStoryboardRequest
  * @return CreateStoryboardResponse
@@ -959,7 +959,7 @@ GenerateYikeLoginTokenResponse Client::generateYikeLoginToken(const GenerateYike
 }
 
 /**
- * @summary Retrieves an AI workflow task.
+ * @summary Retrieves an intelligent workflow task.
  *
  * @param request GetAIAppJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -994,7 +994,7 @@ GetAIAppJobResponse Client::getAIAppJobWithOptions(const GetAIAppJobRequest &req
 }
 
 /**
- * @summary Retrieves an AI workflow task.
+ * @summary Retrieves an intelligent workflow task.
  *
  * @param request GetAIAppJobRequest
  * @return GetAIAppJobResponse
@@ -1423,7 +1423,7 @@ GetVideoCharacterReplaceJobResponse Client::getVideoCharacterReplaceJob(const Ge
 }
 
 /**
- * @summary Queries video creative generation jobs.
+ * @summary Queries a video creative generation job.
  *
  * @param request GetVideoCreativeGenerationJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1454,7 +1454,7 @@ GetVideoCreativeGenerationJobResponse Client::getVideoCreativeGenerationJobWithO
 }
 
 /**
- * @summary Queries video creative generation jobs.
+ * @summary Queries a video creative generation job.
  *
  * @param request GetVideoCreativeGenerationJobRequest
  * @return GetVideoCreativeGenerationJobResponse
@@ -1508,6 +1508,48 @@ GetVideoDetextJobResponse Client::getVideoDetextJobWithOptions(const GetVideoDet
 GetVideoDetextJobResponse Client::getVideoDetextJob(const GetVideoDetextJobRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getVideoDetextJobWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries a video enhancement task.
+ *
+ * @param request GetVideoEnhanceJobRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetVideoEnhanceJobResponse
+ */
+GetVideoEnhanceJobResponse Client::getVideoEnhanceJobWithOptions(const GetVideoEnhanceJobRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasJobId()) {
+    query["JobId"] = request.getJobId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetVideoEnhanceJob"},
+    {"version" , "2026-07-07"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetVideoEnhanceJobResponse>();
+}
+
+/**
+ * @summary Queries a video enhancement task.
+ *
+ * @param request GetVideoEnhanceJobRequest
+ * @return GetVideoEnhanceJobResponse
+ */
+GetVideoEnhanceJobResponse Client::getVideoEnhanceJob(const GetVideoEnhanceJobRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getVideoEnhanceJobWithOptions(request, runtime);
 }
 
 /**
@@ -1729,7 +1771,7 @@ GetYikeJobCreditResponse Client::getYikeJobCredit(const GetYikeJobCreditRequest 
  * @summary Imports media assets.
  *
  * @description ## Request description
- * This API operation queries media content understanding jobs.
+ * This API queries media content understanding jobs.
  *
  * @param request ImportMediaRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1823,7 +1865,7 @@ ImportMediaResponse Client::importMediaWithOptions(const ImportMediaRequest &req
  * @summary Imports media assets.
  *
  * @description ## Request description
- * This API operation queries media content understanding jobs.
+ * This API queries media content understanding jobs.
  *
  * @param request ImportMediaRequest
  * @return ImportMediaResponse
@@ -1952,7 +1994,7 @@ ListInfiniteCanvasesResponse Client::listInfiniteCanvases(const ListInfiniteCanv
 }
 
 /**
- * @summary Queries a paginated list of media folders in a specified project.
+ * @summary Queries the media folders in a specified project. Pagination is supported.
  *
  * @description ## Request description
  * - This operation retrieves all media folders in a specified project (`ProductionId`). Pagination is supported by using the `PageNo` and `PageSize` parameters.
@@ -1995,7 +2037,7 @@ ListMediaFoldersResponse Client::listMediaFoldersWithOptions(const ListMediaFold
 }
 
 /**
- * @summary Queries a paginated list of media folders in a specified project.
+ * @summary Queries the media folders in a specified project. Pagination is supported.
  *
  * @description ## Request description
  * - This operation retrieves all media folders in a specified project (`ProductionId`). Pagination is supported by using the `PageNo` and `PageSize` parameters.
@@ -2770,6 +2812,80 @@ SubmitVideoDetextJobResponse Client::submitVideoDetextJob(const SubmitVideoDetex
 }
 
 /**
+ * @summary Submits a video enhancement task.
+ *
+ * @param request SubmitVideoEnhanceJobRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SubmitVideoEnhanceJobResponse
+ */
+SubmitVideoEnhanceJobResponse Client::submitVideoEnhanceJobWithOptions(const SubmitVideoEnhanceJobRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasHeight()) {
+    query["Height"] = request.getHeight();
+  }
+
+  if (!!request.hasInput()) {
+    query["Input"] = request.getInput();
+  }
+
+  if (!!request.hasJobParams()) {
+    query["JobParams"] = request.getJobParams();
+  }
+
+  if (!!request.hasModel()) {
+    query["Model"] = request.getModel();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  if (!!request.hasOutput()) {
+    query["Output"] = request.getOutput();
+  }
+
+  if (!!request.hasTargetShortEdge()) {
+    query["TargetShortEdge"] = request.getTargetShortEdge();
+  }
+
+  if (!!request.hasUserData()) {
+    query["UserData"] = request.getUserData();
+  }
+
+  if (!!request.hasWidth()) {
+    query["Width"] = request.getWidth();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SubmitVideoEnhanceJob"},
+    {"version" , "2026-07-07"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SubmitVideoEnhanceJobResponse>();
+}
+
+/**
+ * @summary Submits a video enhancement task.
+ *
+ * @param request SubmitVideoEnhanceJobRequest
+ * @return SubmitVideoEnhanceJobResponse
+ */
+SubmitVideoEnhanceJobResponse Client::submitVideoEnhanceJob(const SubmitVideoEnhanceJobRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return submitVideoEnhanceJobWithOptions(request, runtime);
+}
+
+/**
  * @summary Submits a video generation task.
  *
  * @param request SubmitVideoGenerationJobRequest
@@ -2801,6 +2917,10 @@ SubmitVideoGenerationJobResponse Client::submitVideoGenerationJobWithOptions(con
 
   if (!!request.hasJobType()) {
     query["JobType"] = request.getJobType();
+  }
+
+  if (!!request.hasMediaProcessing()) {
+    query["MediaProcessing"] = request.getMediaProcessing();
   }
 
   if (!!request.hasModel()) {

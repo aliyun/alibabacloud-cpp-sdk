@@ -86,6 +86,9 @@
 #include <alibabacloud/models/GetVideoDetextJobRequest.hpp>
 #include <alibabacloud/models/GetVideoDetextJobResponseBody.hpp>
 #include <alibabacloud/models/GetVideoDetextJobResponse.hpp>
+#include <alibabacloud/models/GetVideoEnhanceJobRequest.hpp>
+#include <alibabacloud/models/GetVideoEnhanceJobResponseBody.hpp>
+#include <alibabacloud/models/GetVideoEnhanceJobResponse.hpp>
 #include <alibabacloud/models/GetVideoGenerationJobRequest.hpp>
 #include <alibabacloud/models/GetVideoGenerationJobResponseBody.hpp>
 #include <alibabacloud/models/GetVideoGenerationJobResponse.hpp>
@@ -149,6 +152,9 @@
 #include <alibabacloud/models/SubmitVideoDetextJobRequest.hpp>
 #include <alibabacloud/models/SubmitVideoDetextJobResponseBody.hpp>
 #include <alibabacloud/models/SubmitVideoDetextJobResponse.hpp>
+#include <alibabacloud/models/SubmitVideoEnhanceJobRequest.hpp>
+#include <alibabacloud/models/SubmitVideoEnhanceJobResponseBody.hpp>
+#include <alibabacloud/models/SubmitVideoEnhanceJobResponse.hpp>
 #include <alibabacloud/models/SubmitVideoGenerationJobRequest.hpp>
 #include <alibabacloud/models/SubmitVideoGenerationJobResponseBody.hpp>
 #include <alibabacloud/models/SubmitVideoGenerationJobResponse.hpp>

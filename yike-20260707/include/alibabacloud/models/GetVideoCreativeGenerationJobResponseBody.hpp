@@ -100,13 +100,13 @@ namespace Models
 
 
     protected:
-      // The ID of the online editing project.
+      // The online editing project ID.
       shared_ptr<string> editingProjectId_ {};
       // The media asset ID of the produced video.
       shared_ptr<string> mediaId_ {};
       // The output language. Valid values: CN, EN, and YUE.
       shared_ptr<string> outputLanguage_ {};
-      // The download URL of the produced video. The URL is signed and time-sensitive.
+      // The download URL of the produced video. The URL is signed and time-limited.
       shared_ptr<string> outputUrl_ {};
     };
 
@@ -172,21 +172,25 @@ namespace Models
 
 
   protected:
-    // The time when the job was created. The time is displayed in UTC in the yyyy-MM-dd\"T\"HH:mm:ss\"Z\" format.
+    // The job creation time in UTC (yyyy-MM-dd\"T\"HH:mm:ss\"Z\").
     shared_ptr<string> createTime_ {};
-    // The error code. This field is returned only when the job status is Failed.
+    // The error code, which is returned when the job status is Failed.
     shared_ptr<string> errorCode_ {};
-    // The time when the job was completed. The time is displayed in UTC.
+    // The job completion time in UTC.
     shared_ptr<string> finishTime_ {};
     // The job ID.
     shared_ptr<string> jobId_ {};
-    // The task result. This field is valid only when the node status is Succeeded. Each element represents a single-language video output.
+    // The task result, which is valid only when the node is in the Succeeded state. Each element represents a single-language produced video.
     shared_ptr<vector<GetVideoCreativeGenerationJobResponseBody::JobResult>> jobResult_ {};
-    // The job status. Valid values: Running, Succeeded, and Failed.
+    // The job status. Valid values:
+    // - Created: The job is created.
+    // - Executing: The job is running.
+    // - Finished: The job succeeded.
+    // - Failed: The job failed.
     shared_ptr<string> jobStatus_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // The user-defined parameter. This value is returned as is.
+    // The user-defined parameters, which are returned as-is.
     shared_ptr<string> userData_ {};
   };
 

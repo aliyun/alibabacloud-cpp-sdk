@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Input, input_);
       DARABONBA_PTR_TO_JSON(JobParameters, jobParameters_);
       DARABONBA_PTR_TO_JSON(JobType, jobType_);
+      DARABONBA_PTR_TO_JSON(MediaProcessing, mediaProcessing_);
       DARABONBA_PTR_TO_JSON(Model, model_);
       DARABONBA_PTR_TO_JSON(N, n_);
       DARABONBA_PTR_TO_JSON(Output, output_);
@@ -33,6 +34,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Input, input_);
       DARABONBA_PTR_FROM_JSON(JobParameters, jobParameters_);
       DARABONBA_PTR_FROM_JSON(JobType, jobType_);
+      DARABONBA_PTR_FROM_JSON(MediaProcessing, mediaProcessing_);
       DARABONBA_PTR_FROM_JSON(Model, model_);
       DARABONBA_PTR_FROM_JSON(N, n_);
       DARABONBA_PTR_FROM_JSON(Output, output_);
@@ -53,8 +55,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->aspectRatio_ == nullptr
         && this->clientToken_ == nullptr && this->duration_ == nullptr && this->input_ == nullptr && this->jobParameters_ == nullptr && this->jobType_ == nullptr
-        && this->model_ == nullptr && this->n_ == nullptr && this->output_ == nullptr && this->resolution_ == nullptr && this->scene_ == nullptr
-        && this->userData_ == nullptr; };
+        && this->mediaProcessing_ == nullptr && this->model_ == nullptr && this->n_ == nullptr && this->output_ == nullptr && this->resolution_ == nullptr
+        && this->scene_ == nullptr && this->userData_ == nullptr; };
     // aspectRatio Field Functions 
     bool hasAspectRatio() const { return this->aspectRatio_ != nullptr;};
     void deleteAspectRatio() { this->aspectRatio_ = nullptr;};
@@ -95,6 +97,13 @@ namespace Models
     void deleteJobType() { this->jobType_ = nullptr;};
     inline string getJobType() const { DARABONBA_PTR_GET_DEFAULT(jobType_, "") };
     inline SubmitVideoGenerationJobRequest& setJobType(string jobType) { DARABONBA_PTR_SET_VALUE(jobType_, jobType) };
+
+
+    // mediaProcessing Field Functions 
+    bool hasMediaProcessing() const { return this->mediaProcessing_ != nullptr;};
+    void deleteMediaProcessing() { this->mediaProcessing_ = nullptr;};
+    inline string getMediaProcessing() const { DARABONBA_PTR_GET_DEFAULT(mediaProcessing_, "") };
+    inline SubmitVideoGenerationJobRequest& setMediaProcessing(string mediaProcessing) { DARABONBA_PTR_SET_VALUE(mediaProcessing_, mediaProcessing) };
 
 
     // model Field Functions 
@@ -142,32 +151,35 @@ namespace Models
   protected:
     // The aspect ratio. Valid values: 16:9 (default), 9:16, 4:3, 3:4, and 1:1.
     shared_ptr<string> aspectRatio_ {};
-    // The idempotency parameter. A unique, case-sensitive, 32-character random string used to ensure that the request is completed only once and to avoid duplicate operations caused by multiple retries.
+    // The idempotency parameter. A unique, case-sensitive, 32-character random string. This parameter ensures that the request is completed no more than once, preventing duplicate operations caused by multiple retries.
     shared_ptr<string> clientToken_ {};
     // The output duration. Valid values: 4 to 30 seconds. Default value: 5 seconds.
     shared_ptr<string> duration_ {};
     // The task input. Required. A JSON string that contains the following fields:
-    // - Prompt: String. Required. The prompt.
+    // - Prompt: string. Required. The prompt.
     // - Medias: The media list.
-    //   - When JobType is set to image_to_video, this field is required and only one media file is needed.
-    //   - When JobType is set to first_last_frame, this field is required and exactly two media files are needed.
-    //   - When JobType is set to reference_to_video, this field is required and up to 9 media files are supported (Wonder-Pro and Wonder-Standard: up to 15; Wonder-Ultra: up to 50; Wonder-Ultra: up to 20).
-    // The Media structure contains the following fields: Type (String, the media type, valid values are image, video, and audio), URL (String, the download URL of the media), and MediaId (String, the media asset ID).
+    //   - When JobType is set to image_to_video, this parameter is required and only one media item is needed.
+    //   - When JobType is set to first_last_frame, this parameter is required and exactly two media items are needed.
+    //   - When JobType is set to reference_to_video, this parameter is required and up to 9 media items are allowed (Wonder-Pro/Wonder-Standard: up to 15; Wonder-Ultra: up to 50; Wonder-Ultra: up to 20).
+    // > The Media structure contains the following fields: Type, the media type, string, valid values are `image`, `video`, and `audio`; URL, the media download URL, string; MediaId, the media asset ID, string.
+    // >
     shared_ptr<string> input_ {};
-    // The job feature parameters. A JSON string that contains the following fields:
-    // - EnableAudio: Boolean. Optional. Specifies whether to output audio. Valid values: true and false.
-    // - Watermark: Boolean. Optional. Specifies whether to include a watermark. Valid values: true (the video contains an "AI-generated" watermark in the lower-right corner) and false (the generated video does not contain a watermark).
-    // - PostProcessing: Object. The post-processing feature switch. It contains EnableSubtitleRemoval (Boolean, true to enable subtitle removal, and false to disable it).
-    // - OutputFormat: String. Optional. Valid values: mov and mp4 (valid only for Wonder-Ultra and Wonder-Ultra-Flash).
+    // The task feature parameters. A JSON string that contains the following fields:
+    // - EnableAudio: boolean. Optional. Specifies whether to output audio. Valid values: true and false.
+    // - Watermark: boolean. Optional. Specifies whether to include a watermark. Valid values: true (the generated video contains an "AI-generated" watermark in the lower-right corner) and false (the generated video does not contain a watermark).
+    // - PostProcessing: object. The post-processing feature switch. This object contains the EnableSubtitleRemoval field, which is a boolean. Valid values for EnableSubtitleRemoval: true (enable subtitle removal) and false (disable subtitle removal).
+    // - OutputFormat: string. Optional. The output format. Valid values: mov and mp4 (valid only for Wonder-Ultra and Wonder-Ultra-Flash).
     shared_ptr<string> jobParameters_ {};
-    // The job type. Required. Valid values:
-    // - text_to_video: Text-to-video.
-    // - image_to_video: Image-to-video.
-    // - first_last_frame: First-and-last-frame-to-video.
-    // - reference_to_video: Reference-to-video.
-    // - video_extend: Video extension (valid only for Wonder-Ultra and Wonder-Ultra-Flash).
-    // - video_edit: Video editing (valid only for Wonder-Ultra and Wonder-Ultra-Flash).
+    // The task type. Required. Valid values:
+    // - text_to_video: text-to-video
+    // - image_to_video: image-to-video
+    // - first_last_frame: video generation from first and last frames
+    // - reference_to_video: reference-to-video
+    // - video_extend: video extension (valid only for Wonder-Ultra and Wonder-Ultra-Flash)
+    // - video_edit: video editing (valid only for Wonder-Ultra and Wonder-Ultra-Flash)
     shared_ptr<string> jobType_ {};
+    // The media processing configuration.
+    shared_ptr<string> mediaProcessing_ {};
     // The model name. Required. Valid values:
     // - Wonder-Ultra
     // - Wonder-Ultra-Flash
@@ -176,16 +188,16 @@ namespace Models
     shared_ptr<string> model_ {};
     // The number of outputs. Valid values: 1 to 4. Default value: 1.
     shared_ptr<int32_t> n_ {};
-    // The output configuration JSON string. OssUri is the optional Object Storage Service (OSS) output directory for the customer. If not specified, a signed URL for the service-generated artifact is returned.
+    // The output configuration as a JSON string. OssUri specifies the optional OSS output directory for the customer. If this parameter is not specified, a signed URL for the service-generated artifact is returned.
     shared_ptr<string> output_ {};
     // The resolution. Valid values:
     // - 1080P
     // - 720P (default)
     // - 480P
     shared_ptr<string> resolution_ {};
-    // The scene type. Currently, only general is supported.
+    // The scene type. Valid values: `general`.
     shared_ptr<string> scene_ {};
-    // The user-defined parameters. A JSON-formatted string that is returned as-is in the callback result. The system reserved field NotifyAddress specifies the callback URL. The system calls back this URL after the task is completed.
+    // The user-defined parameter. A JSON-formatted string that is returned as-is in the callback result. The system reserves the NotifyAddress field, which specifies the callback URL. The system sends a callback to this URL after the task is completed.
     shared_ptr<string> userData_ {};
   };
 

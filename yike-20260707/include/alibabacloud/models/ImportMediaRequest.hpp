@@ -176,6 +176,7 @@ namespace Models
 
 
   protected:
+    // The archive location of the media asset, in JSON format. You can specify ProductionId (project ID) and FolderId (folder ID). If you do not specify this parameter, the media asset is archived in the default project and default folder.
     shared_ptr<string> bizConfig_ {};
     // The category ID.
     shared_ptr<int64_t> categoryId_ {};
@@ -187,7 +188,7 @@ namespace Models
     shared_ptr<string> dynamicMetaData_ {};
     // The entity ID.
     shared_ptr<string> entityId_ {};
-    // The media asset source. Set this parameter to url.
+    // The source of the media asset. Set this parameter to url.
     shared_ptr<string> importSource_ {};
     // The URL of the media asset.
     shared_ptr<string> inputURL_ {};
@@ -203,8 +204,9 @@ namespace Models
     shared_ptr<string> registerConfig_ {};
     // The title.
     shared_ptr<string> title_ {};
-    // The user data. Maximum size: 1024 bytes.
+    // The user data. The maximum size is 1,024 bytes.
     shared_ptr<string> userData_ {};
+    // The properties of the media asset, in JSON format. Required properties that are not specified are populated with default values.
     shared_ptr<string> yikeAssetConfig_ {};
   };
 

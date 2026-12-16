@@ -132,10 +132,11 @@ namespace Models
   protected:
     // Specifies whether to update the Tags field in append mode.
     shared_ptr<bool> appendTags_ {};
+    // The business configuration, as a JSON string.
     shared_ptr<string> bizConfig_ {};
     // The category ID.
     shared_ptr<int64_t> categoryId_ {};
-    // The URL of the cover image. This parameter is valid only for video media assets.
+    // The cover image. Valid only for video media assets.
     shared_ptr<string> coverURL_ {};
     // The description.
     shared_ptr<string> description_ {};
@@ -143,13 +144,13 @@ namespace Models
     shared_ptr<string> dynamicMetaData_ {};
     // The media type of the media asset.
     shared_ptr<string> inputURL_ {};
-    // The ID of the media asset.
+    // The media asset ID.
     shared_ptr<string> mediaId_ {};
     // The tags. Separate multiple tags with commas.
     shared_ptr<string> mediaTags_ {};
     // The title.
     shared_ptr<string> title_ {};
-    // The user data. Maximum size: 1,024 bytes.
+    // The user data. Maximum size: 1024 bytes.
     shared_ptr<string> userData_ {};
   };
 
