@@ -1093,6 +1093,100 @@ AddInstallCodeResponse Client::addInstallCode(const AddInstallCodeRequest &reque
 }
 
 /**
+ * @summary Creates or updates the automatic vulnerability fix configuration in Security Center and supports configuring the task type, fix cycle, execution time window, fix scope, and snapshot options. If ConfigId is specified, the existing configuration is updated.
+ *
+ * @param request AddOrUpdateAutoFixConfigRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return AddOrUpdateAutoFixConfigResponse
+ */
+AddOrUpdateAutoFixConfigResponse Client::addOrUpdateAutoFixConfigWithOptions(const AddOrUpdateAutoFixConfigRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAllUuid()) {
+    query["AllUuid"] = request.getAllUuid();
+  }
+
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasConfigId()) {
+    query["ConfigId"] = request.getConfigId();
+  }
+
+  if (!!request.hasEnable()) {
+    query["Enable"] = request.getEnable();
+  }
+
+  if (!!request.hasNecessity()) {
+    query["Necessity"] = request.getNecessity();
+  }
+
+  if (!!request.hasNeedSnapshot()) {
+    query["NeedSnapshot"] = request.getNeedSnapshot();
+  }
+
+  if (!!request.hasPeriodUnit()) {
+    query["PeriodUnit"] = request.getPeriodUnit();
+  }
+
+  if (!!request.hasRules()) {
+    query["Rules"] = request.getRules();
+  }
+
+  if (!!request.hasSnapshotName()) {
+    query["SnapshotName"] = request.getSnapshotName();
+  }
+
+  if (!!request.hasSnapshotTime()) {
+    query["SnapshotTime"] = request.getSnapshotTime();
+  }
+
+  if (!!request.hasStartTime()) {
+    query["StartTime"] = request.getStartTime();
+  }
+
+  if (!!request.hasTargetEndTime()) {
+    query["TargetEndTime"] = request.getTargetEndTime();
+  }
+
+  if (!!request.hasTargetStartTime()) {
+    query["TargetStartTime"] = request.getTargetStartTime();
+  }
+
+  if (!!request.hasType()) {
+    query["Type"] = request.getType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "AddOrUpdateAutoFixConfig"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<AddOrUpdateAutoFixConfigResponse>();
+}
+
+/**
+ * @summary Creates or updates the automatic vulnerability fix configuration in Security Center and supports configuring the task type, fix cycle, execution time window, fix scope, and snapshot options. If ConfigId is specified, the existing configuration is updated.
+ *
+ * @param request AddOrUpdateAutoFixConfigRequest
+ * @return AddOrUpdateAutoFixConfigResponse
+ */
+AddOrUpdateAutoFixConfigResponse Client::addOrUpdateAutoFixConfig(const AddOrUpdateAutoFixConfigRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return addOrUpdateAutoFixConfigWithOptions(request, runtime);
+}
+
+/**
  * @summary Connects to a self-managed image repository.
  *
  * @description When you call this operation, the service connects to and verifies the target image repository. Make sure that the image repository address is accessible and that the username and password are valid.
@@ -4175,6 +4269,80 @@ CreateFileDetectResponse Client::createFileDetect(const CreateFileDetectRequest 
 }
 
 /**
+ * @summary 创建文件检测自定义规则
+ *
+ * @param request CreateFileDetectCustomRuleRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateFileDetectCustomRuleResponse
+ */
+CreateFileDetectCustomRuleResponse Client::createFileDetectCustomRuleWithOptions(const CreateFileDetectCustomRuleRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAssetSelectionFlag()) {
+    query["AssetSelectionFlag"] = request.getAssetSelectionFlag();
+  }
+
+  if (!!request.hasBucketList()) {
+    query["BucketList"] = request.getBucketList();
+  }
+
+  if (!!request.hasDescription()) {
+    query["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasEventName()) {
+    query["EventName"] = request.getEventName();
+  }
+
+  if (!!request.hasRemark()) {
+    query["Remark"] = request.getRemark();
+  }
+
+  if (!!request.hasRiskLevel()) {
+    query["RiskLevel"] = request.getRiskLevel();
+  }
+
+  if (!!request.hasRuleContent()) {
+    query["RuleContent"] = request.getRuleContent();
+  }
+
+  if (!!request.hasSource()) {
+    query["Source"] = request.getSource();
+  }
+
+  if (!!request.hasStatus()) {
+    query["Status"] = request.getStatus();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateFileDetectCustomRule"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateFileDetectCustomRuleResponse>();
+}
+
+/**
+ * @summary 创建文件检测自定义规则
+ *
+ * @param request CreateFileDetectCustomRuleRequest
+ * @return CreateFileDetectCustomRuleResponse
+ */
+CreateFileDetectCustomRuleResponse Client::createFileDetectCustomRule(const CreateFileDetectCustomRuleRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createFileDetectCustomRuleWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves file upload parameters.
  *
  * @description Retrieves file upload parameters. If the value of FileExist in the response parameters is true, the file to be checked already exists in the cloud and does not need to be uploaded. You can directly push the file for checking. If the value of FileExist is false, you must use the parameters returned by this operation to upload the file to the specified storage location by using form upload.
@@ -6597,6 +6765,56 @@ CreateUnknownThreatDetectStrategyResponse Client::createUnknownThreatDetectStrat
 }
 
 /**
+ * @summary Creates a SasClaw instance. Validates the model and API key (uses the server default if empty), checks the per-user instance limit (default is 10), creates the instance through an internal API after a VPC is selected, encrypts and stores the API key, and returns the instance ID and the initial status CREATING.
+ *
+ * @param request CreateUserClawRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateUserClawResponse
+ */
+CreateUserClawResponse Client::createUserClawWithOptions(const CreateUserClawRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasApiKey()) {
+    query["ApiKey"] = request.getApiKey();
+  }
+
+  if (!!request.hasModel()) {
+    query["Model"] = request.getModel();
+  }
+
+  if (!!request.hasWhiteIp()) {
+    query["WhiteIp"] = request.getWhiteIp();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateUserClaw"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateUserClawResponse>();
+}
+
+/**
+ * @summary Creates a SasClaw instance. Validates the model and API key (uses the server default if empty), checks the per-user instance limit (default is 10), creates the instance through an internal API after a VPC is selected, encrypts and stores the API key, and returns the instance ID and the initial status CREATING.
+ *
+ * @param request CreateUserClawRequest
+ * @return CreateUserClawResponse
+ */
+CreateUserClawResponse Client::createUserClaw(const CreateUserClawRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createUserClawWithOptions(request, runtime);
+}
+
+/**
  * @summary Saves the risk level settings for baseline checks of a user.
  *
  * @param request CreateUserSettingRequest
@@ -6644,6 +6862,41 @@ CreateUserSettingResponse Client::createUserSettingWithOptions(const CreateUserS
 CreateUserSettingResponse Client::createUserSetting(const CreateUserSettingRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return createUserSettingWithOptions(request, runtime);
+}
+
+/**
+ * @summary Generates a ticket for accessing Simple Log Service (SLS) logs without logging on. This ticket is used to view the SLS logs of member accounts in multi-account (resource directory) scenarios.
+ *
+ * @param request CreateUserTicketRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateUserTicketResponse
+ */
+CreateUserTicketResponse Client::createUserTicketWithOptions(const CreateUserTicketRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest();
+  Params params = Params(json({
+    {"action" , "CreateUserTicket"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateUserTicketResponse>();
+}
+
+/**
+ * @summary Generates a ticket for accessing Simple Log Service (SLS) logs without logging on. This ticket is used to view the SLS logs of member accounts in multi-account (resource directory) scenarios.
+ *
+ * @param request CreateUserTicketRequest
+ * @return CreateUserTicketResponse
+ */
+CreateUserTicketResponse Client::createUserTicket(const CreateUserTicketRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createUserTicketWithOptions(request, runtime);
 }
 
 /**
@@ -9389,6 +9642,48 @@ DeleteUnknownThreatDetectStrategyResponse Client::deleteUnknownThreatDetectStrat
 }
 
 /**
+ * @summary sasClaw删除
+ *
+ * @param request DeleteUserClawRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteUserClawResponse
+ */
+DeleteUserClawResponse Client::deleteUserClawWithOptions(const DeleteUserClawRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasClawId()) {
+    query["ClawId"] = request.getClawId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteUserClaw"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteUserClawResponse>();
+}
+
+/**
+ * @summary sasClaw删除
+ *
+ * @param request DeleteUserClawRequest
+ * @return DeleteUserClawResponse
+ */
+DeleteUserClawResponse Client::deleteUserClaw(const DeleteUserClawRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteUserClawWithOptions(request, runtime);
+}
+
+/**
  * @summary Deletes a specified honeypot instance.
  *
  * @param request DeleteVpcHoneyPotRequest
@@ -9951,6 +10246,64 @@ DescribeAgentlessSensitiveFileByKeyResponse Client::describeAgentlessSensitiveFi
 }
 
 /**
+ * @summary Queries the overview information of AI-BOM and returns asset names, counts, and extended information based on the business type.
+ *
+ * @param request DescribeAiBomSummaryRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeAiBomSummaryResponse
+ */
+DescribeAiBomSummaryResponse Client::describeAiBomSummaryWithOptions(const DescribeAiBomSummaryRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBizType()) {
+    query["BizType"] = request.getBizType();
+  }
+
+  if (!!request.hasEndTime()) {
+    query["EndTime"] = request.getEndTime();
+  }
+
+  if (!!request.hasExtend()) {
+    query["Extend"] = request.getExtend();
+  }
+
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasStartTime()) {
+    query["StartTime"] = request.getStartTime();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeAiBomSummary"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeAiBomSummaryResponse>();
+}
+
+/**
+ * @summary Queries the overview information of AI-BOM and returns asset names, counts, and extended information based on the business type.
+ *
+ * @param request DescribeAiBomSummaryRequest
+ * @return DescribeAiBomSummaryResponse
+ */
+DescribeAiBomSummaryResponse Client::describeAiBomSummary(const DescribeAiBomSummaryRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeAiBomSummaryWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves the details of a security alert event. Alert events are categorized into alerts and exceptions. An alert event contains multiple exception events.
  *
  * @param request DescribeAlarmEventDetailRequest
@@ -10471,6 +10824,64 @@ DescribeAssetDetailByUuidsResponse Client::describeAssetDetailByUuids(const Desc
 }
 
 /**
+ * @summary Queries the list of assets.
+ *
+ * @param request DescribeAssetListRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeAssetListResponse
+ */
+DescribeAssetListResponse Client::describeAssetListWithOptions(const DescribeAssetListRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCurrentPage()) {
+    query["CurrentPage"] = request.getCurrentPage();
+  }
+
+  if (!!request.hasFilterConditions()) {
+    query["FilterConditions"] = request.getFilterConditions();
+  }
+
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasSourceIp()) {
+    query["SourceIp"] = request.getSourceIp();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeAssetList"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeAssetListResponse>();
+}
+
+/**
+ * @summary Queries the list of assets.
+ *
+ * @param request DescribeAssetListRequest
+ * @return DescribeAssetListResponse
+ */
+DescribeAssetListResponse Client::describeAssetList(const DescribeAssetListRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeAssetListWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the core count statistics information of assets protected by Security Center.
  *
  * @param request DescribeAssetSummaryRequest
@@ -10691,6 +11102,56 @@ DescribeAttackAnalysisDataResponse Client::describeAttackAnalysisData(const Desc
 }
 
 /**
+ * @summary 查询证明者
+ *
+ * @param request DescribeAttestorRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeAttestorResponse
+ */
+DescribeAttestorResponse Client::describeAttestorWithOptions(const DescribeAttestorRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  if (!!request.hasResourceOwnerId()) {
+    query["ResourceOwnerId"] = request.getResourceOwnerId();
+  }
+
+  if (!!request.hasSourceIp()) {
+    query["SourceIp"] = request.getSourceIp();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeAttestor"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeAttestorResponse>();
+}
+
+/**
+ * @summary 查询证明者
+ *
+ * @param request DescribeAttestorRequest
+ * @return DescribeAttestorResponse
+ */
+DescribeAttestorResponse Client::describeAttestor(const DescribeAttestorRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeAttestorWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries attestors.
  *
  * @param request DescribeAttestorsRequest
@@ -10788,6 +11249,114 @@ DescribeAutoDelConfigResponse Client::describeAutoDelConfigWithOptions(const Des
 DescribeAutoDelConfigResponse Client::describeAutoDelConfig(const DescribeAutoDelConfigRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return describeAutoDelConfigWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the automatic vulnerability fix configurations in Security Center, including the task type, fix interval, execution time window, fix scope, and snapshot settings.
+ *
+ * @param request DescribeAutoFixConfigRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeAutoFixConfigResponse
+ */
+DescribeAutoFixConfigResponse Client::describeAutoFixConfigWithOptions(const DescribeAutoFixConfigRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasConfigId()) {
+    query["ConfigId"] = request.getConfigId();
+  }
+
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeAutoFixConfig"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeAutoFixConfigResponse>();
+}
+
+/**
+ * @summary Queries the automatic vulnerability fix configurations in Security Center, including the task type, fix interval, execution time window, fix scope, and snapshot settings.
+ *
+ * @param request DescribeAutoFixConfigRequest
+ * @return DescribeAutoFixConfigResponse
+ */
+DescribeAutoFixConfigResponse Client::describeAutoFixConfig(const DescribeAutoFixConfigRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeAutoFixConfigWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the list of Linux software vulnerability (CVE) records that automatic fix batches overwrite for a specified server. If the Uuid parameter is empty, an empty list is directly returned (equivalent to a required parameter). You can optionally filter the results by the automatic fix node ID (TaskId). If this parameter is not specified, all automatic fix batches for the server are queried. The server first queries the fix batch table to obtain the vulnerability ID set, and then queries the vulnerability records. Only vulnerabilities with a status of 1 (Unfixed), 2 (Fix failed), 4 (Fixing), 6 (authenticate), 7 (Fixed), or 8 (Fixed and pending restart) are returned. The server uses paging to return vulnerability details (fix progress, fix necessity, extension information, and server information). If no matching batch is found, an empty list is returned.
+ *
+ * @param request DescribeAutoFixVulListRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeAutoFixVulListResponse
+ */
+DescribeAutoFixVulListResponse Client::describeAutoFixVulListWithOptions(const DescribeAutoFixVulListRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCurrentPage()) {
+    query["CurrentPage"] = request.getCurrentPage();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasTaskId()) {
+    query["TaskId"] = request.getTaskId();
+  }
+
+  if (!!request.hasUuid()) {
+    query["Uuid"] = request.getUuid();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeAutoFixVulList"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeAutoFixVulListResponse>();
+}
+
+/**
+ * @summary Queries the list of Linux software vulnerability (CVE) records that automatic fix batches overwrite for a specified server. If the Uuid parameter is empty, an empty list is directly returned (equivalent to a required parameter). You can optionally filter the results by the automatic fix node ID (TaskId). If this parameter is not specified, all automatic fix batches for the server are queried. The server first queries the fix batch table to obtain the vulnerability ID set, and then queries the vulnerability records. Only vulnerabilities with a status of 1 (Unfixed), 2 (Fix failed), 4 (Fixing), 6 (authenticate), 7 (Fixed), or 8 (Fixed and pending restart) are returned. The server uses paging to return vulnerability details (fix progress, fix necessity, extension information, and server information). If no matching batch is found, an empty list is returned.
+ *
+ * @param request DescribeAutoFixVulListRequest
+ * @return DescribeAutoFixVulListResponse
+ */
+DescribeAutoFixVulListResponse Client::describeAutoFixVulList(const DescribeAutoFixVulListRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeAutoFixVulListWithOptions(request, runtime);
 }
 
 /**
@@ -11208,6 +11777,56 @@ DescribeBinarySecurityPoliciesResponse Client::describeBinarySecurityPoliciesWit
 DescribeBinarySecurityPoliciesResponse Client::describeBinarySecurityPolicies(const DescribeBinarySecurityPoliciesRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return describeBinarySecurityPoliciesWithOptions(request, runtime);
+}
+
+/**
+ * @summary 查询策略
+ *
+ * @param request DescribeBinarySecurityPolicyRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeBinarySecurityPolicyResponse
+ */
+DescribeBinarySecurityPolicyResponse Client::describeBinarySecurityPolicyWithOptions(const DescribeBinarySecurityPolicyRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  if (!!request.hasResourceOwnerId()) {
+    query["ResourceOwnerId"] = request.getResourceOwnerId();
+  }
+
+  if (!!request.hasSourceIp()) {
+    query["SourceIp"] = request.getSourceIp();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeBinarySecurityPolicy"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeBinarySecurityPolicyResponse>();
+}
+
+/**
+ * @summary 查询策略
+ *
+ * @param request DescribeBinarySecurityPolicyRequest
+ * @return DescribeBinarySecurityPolicyResponse
+ */
+DescribeBinarySecurityPolicyResponse Client::describeBinarySecurityPolicy(const DescribeBinarySecurityPolicyRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeBinarySecurityPolicyWithOptions(request, runtime);
 }
 
 /**
@@ -17947,6 +18566,60 @@ DescribeImageLatestScanTaskResponse Client::describeImageLatestScanTask(const De
 }
 
 /**
+ * @summary Performs a paged query to retrieve the container image asset list of the current account. This operation supports paging, filtering by repository name and risk status, and returns basic image information, vulnerability and alerting statistics, and risk status. Container asset security information is asynchronously refreshed before the query.
+ *
+ * @param request DescribeImageListRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeImageListResponse
+ */
+DescribeImageListResponse Client::describeImageListWithOptions(const DescribeImageListRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCurrentPage()) {
+    query["CurrentPage"] = request.getCurrentPage();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasRepoName()) {
+    query["RepoName"] = request.getRepoName();
+  }
+
+  if (!!request.hasRiskStatus()) {
+    query["RiskStatus"] = request.getRiskStatus();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeImageList"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeImageListResponse>();
+}
+
+/**
+ * @summary Performs a paged query to retrieve the container image asset list of the current account. This operation supports paging, filtering by repository name and risk status, and returns basic image information, vulnerability and alerting statistics, and risk status. Container asset security information is asynchronously refreshed before the query.
+ *
+ * @param request DescribeImageListRequest
+ * @return DescribeImageListResponse
+ */
+DescribeImageListResponse Client::describeImageList(const DescribeImageListRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeImageListWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries affected images by build risk with paging.
  *
  * @param request DescribeImageListByBuildRiskRequest
@@ -19735,6 +20408,41 @@ DescribeModuleConfigResponse Client::describeModuleConfig(const DescribeModuleCo
 }
 
 /**
+ * @summary Queries the multi-account management account information for the current Alibaba Cloud account and returns the control pattern of the account.
+ *
+ * @param request DescribeMonitorAccountInfoRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeMonitorAccountInfoResponse
+ */
+DescribeMonitorAccountInfoResponse Client::describeMonitorAccountInfoWithOptions(const DescribeMonitorAccountInfoRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest();
+  Params params = Params(json({
+    {"action" , "DescribeMonitorAccountInfo"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeMonitorAccountInfoResponse>();
+}
+
+/**
+ * @summary Queries the multi-account management account information for the current Alibaba Cloud account and returns the control pattern of the account.
+ *
+ * @param request DescribeMonitorAccountInfoRequest
+ * @return DescribeMonitorAccountInfoResponse
+ */
+DescribeMonitorAccountInfoResponse Client::describeMonitorAccountInfo(const DescribeMonitorAccountInfoRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeMonitorAccountInfoWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the list of monitored accounts for multi-account management.
  *
  * @description The caller must be a Resource Directory management account or a delegated administrator account of Security Center. Before calling this operation, verify the role of the current account in the resource directory. Member accounts must be assigned the corresponding delegated administrator identity by the management account before performing management operations.
@@ -20162,6 +20870,52 @@ DescribeOnceTaskLeafRecordPageResponse Client::describeOnceTaskLeafRecordPageWit
 DescribeOnceTaskLeafRecordPageResponse Client::describeOnceTaskLeafRecordPage(const DescribeOnceTaskLeafRecordPageRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return describeOnceTaskLeafRecordPageWithOptions(request, runtime);
+}
+
+/**
+ * @summary  查询运营信息
+ *
+ * @param request DescribeOperateInfoRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeOperateInfoResponse
+ */
+DescribeOperateInfoResponse Client::describeOperateInfoWithOptions(const DescribeOperateInfoRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasSourceIp()) {
+    query["SourceIp"] = request.getSourceIp();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeOperateInfo"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeOperateInfoResponse>();
+}
+
+/**
+ * @summary  查询运营信息
+ *
+ * @param request DescribeOperateInfoRequest
+ * @return DescribeOperateInfoResponse
+ */
+DescribeOperateInfoResponse Client::describeOperateInfo(const DescribeOperateInfoRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeOperateInfoWithOptions(request, runtime);
 }
 
 /**
@@ -21407,6 +22161,56 @@ DescribeQuaraFileDownloadInfoResponse Client::describeQuaraFileDownloadInfo(cons
 }
 
 /**
+ * @summary Queries the global multi-account configurations in a resource directory (RD) folder and retrieves the global configuration values saved in the administrator account dimension based on the configuration item code and an optional child configuration item code. The multi-account management feature must be enabled. If the Settings for this configuration have not been applied, an empty Config object is returned.
+ *
+ * @param request DescribeRdGlobalConfigRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeRdGlobalConfigResponse
+ */
+DescribeRdGlobalConfigResponse Client::describeRdGlobalConfigWithOptions(const DescribeRdGlobalConfigRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCode()) {
+    query["Code"] = request.getCode();
+  }
+
+  if (!!request.hasSourceIp()) {
+    query["SourceIp"] = request.getSourceIp();
+  }
+
+  if (!!request.hasSubCode()) {
+    query["SubCode"] = request.getSubCode();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeRdGlobalConfig"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeRdGlobalConfigResponse>();
+}
+
+/**
+ * @summary Queries the global multi-account configurations in a resource directory (RD) folder and retrieves the global configuration values saved in the administrator account dimension based on the configuration item code and an optional child configuration item code. The multi-account management feature must be enabled. If the Settings for this configuration have not been applied, an empty Config object is returned.
+ *
+ * @param request DescribeRdGlobalConfigRequest
+ * @return DescribeRdGlobalConfigResponse
+ */
+DescribeRdGlobalConfigResponse Client::describeRdGlobalConfig(const DescribeRdGlobalConfigRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeRdGlobalConfigWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the export information of a security report.
  *
  * @param request DescribeReportExportRequest
@@ -22080,6 +22884,106 @@ DescribeRisksResponse Client::describeRisksWithOptions(const DescribeRisksReques
 DescribeRisksResponse Client::describeRisks(const DescribeRisksRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return describeRisksWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries asset details based on the displayed columns on the Server(s) tab. The detailed information includes the server information, tag, VPC, operating system, and region.
+ *
+ * @description The ID of the request.
+ *
+ * @param request DescribeSasAssetStatisticsColumnRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeSasAssetStatisticsColumnResponse
+ */
+DescribeSasAssetStatisticsColumnResponse Client::describeSasAssetStatisticsColumnWithOptions(const DescribeSasAssetStatisticsColumnRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasSourceIp()) {
+    query["SourceIp"] = request.getSourceIp();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeSasAssetStatisticsColumn"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeSasAssetStatisticsColumnResponse>();
+}
+
+/**
+ * @summary Queries asset details based on the displayed columns on the Server(s) tab. The detailed information includes the server information, tag, VPC, operating system, and region.
+ *
+ * @description The ID of the request.
+ *
+ * @param request DescribeSasAssetStatisticsColumnRequest
+ * @return DescribeSasAssetStatisticsColumnResponse
+ */
+DescribeSasAssetStatisticsColumnResponse Client::describeSasAssetStatisticsColumn(const DescribeSasAssetStatisticsColumnRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeSasAssetStatisticsColumnWithOptions(request, runtime);
+}
+
+/**
+ * @summary 查询健康状况
+ *
+ * @param request DescribeSasLeftConditionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeSasLeftConditionResponse
+ */
+DescribeSasLeftConditionResponse Client::describeSasLeftConditionWithOptions(const DescribeSasLeftConditionRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasConditionType()) {
+    query["ConditionType"] = request.getConditionType();
+  }
+
+  if (!!request.hasFilterConditions()) {
+    query["FilterConditions"] = request.getFilterConditions();
+  }
+
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasSourceIp()) {
+    query["SourceIp"] = request.getSourceIp();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeSasLeftCondition"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeSasLeftConditionResponse>();
+}
+
+/**
+ * @summary 查询健康状况
+ *
+ * @param request DescribeSasLeftConditionRequest
+ * @return DescribeSasLeftConditionResponse
+ */
+DescribeSasLeftConditionResponse Client::describeSasLeftCondition(const DescribeSasLeftConditionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeSasLeftConditionWithOptions(request, runtime);
 }
 
 /**
@@ -25445,6 +26349,52 @@ DescribeVpcListResponse Client::describeVpcList(const DescribeVpcListRequest &re
 }
 
 /**
+ * @summary Queries the AI assessment results for vulnerabilities. You can filter the results by vulnerability type and vulnerability name.
+ *
+ * @param request DescribeVulAiAssessmentResultsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeVulAiAssessmentResultsResponse
+ */
+DescribeVulAiAssessmentResultsResponse Client::describeVulAiAssessmentResultsWithOptions(const DescribeVulAiAssessmentResultsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasRuleNameList()) {
+    query["RuleNameList"] = request.getRuleNameList();
+  }
+
+  if (!!request.hasTypeList()) {
+    query["TypeList"] = request.getTypeList();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeVulAiAssessmentResults"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeVulAiAssessmentResultsResponse>();
+}
+
+/**
+ * @summary Queries the AI assessment results for vulnerabilities. You can filter the results by vulnerability type and vulnerability name.
+ *
+ * @param request DescribeVulAiAssessmentResultsRequest
+ * @return DescribeVulAiAssessmentResultsResponse
+ */
+DescribeVulAiAssessmentResultsResponse Client::describeVulAiAssessmentResults(const DescribeVulAiAssessmentResultsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeVulAiAssessmentResultsWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the status of a vulnerability scanning node for a specified server.
  *
  * @param request DescribeVulCheckTaskStatusDetailRequest
@@ -26404,6 +27354,132 @@ DescribeWebLockConfigListResponse Client::describeWebLockConfigListWithOptions(c
 DescribeWebLockConfigListResponse Client::describeWebLockConfigList(const DescribeWebLockConfigListRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return describeWebLockConfigListWithOptions(request, runtime);
+}
+
+/**
+ * @summary 查询防止篡改事件
+ *
+ * @param request DescribeWebLockEventsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeWebLockEventsResponse
+ */
+DescribeWebLockEventsResponse Client::describeWebLockEventsWithOptions(const DescribeWebLockEventsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAliUid()) {
+    query["AliUid"] = request.getAliUid();
+  }
+
+  if (!!request.hasBid()) {
+    query["Bid"] = request.getBid();
+  }
+
+  if (!!request.hasCurrentPage()) {
+    query["CurrentPage"] = request.getCurrentPage();
+  }
+
+  if (!!request.hasDealed()) {
+    query["Dealed"] = request.getDealed();
+  }
+
+  if (!!request.hasEventIds()) {
+    query["EventIds"] = request.getEventIds();
+  }
+
+  if (!!request.hasEventName()) {
+    query["EventName"] = request.getEventName();
+  }
+
+  if (!!request.hasFrom()) {
+    query["From"] = request.getFrom();
+  }
+
+  if (!!request.hasGmtEventEndTs()) {
+    query["GmtEventEndTs"] = request.getGmtEventEndTs();
+  }
+
+  if (!!request.hasGmtEventStartTs()) {
+    query["GmtEventStartTs"] = request.getGmtEventStartTs();
+  }
+
+  if (!!request.hasGroupId()) {
+    query["GroupId"] = request.getGroupId();
+  }
+
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasLevel()) {
+    query["Level"] = request.getLevel();
+  }
+
+  if (!!request.hasOperation()) {
+    query["Operation"] = request.getOperation();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasProcessName()) {
+    query["ProcessName"] = request.getProcessName();
+  }
+
+  if (!!request.hasRemark()) {
+    query["Remark"] = request.getRemark();
+  }
+
+  if (!!request.hasStatusList()) {
+    query["StatusList"] = request.getStatusList();
+  }
+
+  if (!!request.hasTag()) {
+    query["Tag"] = request.getTag();
+  }
+
+  if (!!request.hasTimeBegin()) {
+    query["TimeBegin"] = request.getTimeBegin();
+  }
+
+  if (!!request.hasTimeEnd()) {
+    query["TimeEnd"] = request.getTimeEnd();
+  }
+
+  if (!!request.hasUuid()) {
+    query["Uuid"] = request.getUuid();
+  }
+
+  if (!!request.hasUuids()) {
+    query["Uuids"] = request.getUuids();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeWebLockEvents"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeWebLockEventsResponse>();
+}
+
+/**
+ * @summary 查询防止篡改事件
+ *
+ * @param request DescribeWebLockEventsRequest
+ * @return DescribeWebLockEventsResponse
+ */
+DescribeWebLockEventsResponse Client::describeWebLockEvents(const DescribeWebLockEventsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeWebLockEventsWithOptions(request, runtime);
 }
 
 /**
@@ -27707,6 +28783,56 @@ EnableServiceAccessResourceDirectoryResponse Client::enableServiceAccessResource
 }
 
 /**
+ * @summary Executes an anti-ransomware task based on the task type.
+ *
+ * @param request ExecBackupClientTaskRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ExecBackupClientTaskResponse
+ */
+ExecBackupClientTaskResponse Client::execBackupClientTaskWithOptions(const ExecBackupClientTaskRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasExecType()) {
+    query["ExecType"] = request.getExecType();
+  }
+
+  if (!!request.hasPolicyId()) {
+    query["PolicyId"] = request.getPolicyId();
+  }
+
+  if (!!request.hasUuidList()) {
+    query["UuidList"] = request.getUuidList();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ExecBackupClientTask"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ExecBackupClientTaskResponse>();
+}
+
+/**
+ * @summary Executes an anti-ransomware task based on the task type.
+ *
+ * @param request ExecBackupClientTaskRequest
+ * @return ExecBackupClientTaskResponse
+ */
+ExecBackupClientTaskResponse Client::execBackupClientTask(const ExecBackupClientTaskRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return execBackupClientTaskWithOptions(request, runtime);
+}
+
+/**
  * @summary Executes a specified policy to scan the servers within the policy for check items.
  *
  * @param request ExecStrategyRequest
@@ -27754,6 +28880,72 @@ ExecStrategyResponse Client::execStrategyWithOptions(const ExecStrategyRequest &
 ExecStrategyResponse Client::execStrategy(const ExecStrategyRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return execStrategyWithOptions(request, runtime);
+}
+
+/**
+ * @summary Exports a specified Cloud Security Posture Management (CSPM) AI report as a PDF file. The report must be successfully generated (Status=SUCCESS). This operation preferentially reuses unexpired export records. If the download URL expires but the file still exists, a new Object Storage Service (OSS) signed URL is generated. Otherwise, a new export record is created. This operation returns the export task ID, export status, signed download URL, and URL expiration time. You can call the GetCspmAiReportExportInfo operation to query the export status.
+ *
+ * @description ## Request description
+ * - `ReportId` is a required parameter used to specify the task ID of the CSPM AI report to be exported.
+ * - `ExportType` is an optional parameter. The default value is `PDF`. The current version only supports exporting to PDF format.
+ * - `Force` is an optional Boolean parameter. The default value is `false`. If set to `true`, the report is forcibly regenerated even if it has been successfully exported before.
+ * - `IdempotentKey` is an optional parameter used to ensure the idempotence of the request and prevent duplicate submissions of the same request from causing the same operation to be executed multiple times.
+ * - When the report is being exported, the `DownloadUrl` in the response is `null` until the export is complete and the download link is provided.
+ * - When an existing export record is successfully reused, the previous download link and its validity period are directly returned.
+ *
+ * @param request ExportCspmAiReportRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ExportCspmAiReportResponse
+ */
+ExportCspmAiReportResponse Client::exportCspmAiReportWithOptions(const ExportCspmAiReportRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasForce()) {
+    query["Force"] = request.getForce();
+  }
+
+  if (!!request.hasIdempotentKey()) {
+    query["IdempotentKey"] = request.getIdempotentKey();
+  }
+
+  if (!!request.hasReportId()) {
+    query["ReportId"] = request.getReportId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ExportCspmAiReport"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ExportCspmAiReportResponse>();
+}
+
+/**
+ * @summary Exports a specified Cloud Security Posture Management (CSPM) AI report as a PDF file. The report must be successfully generated (Status=SUCCESS). This operation preferentially reuses unexpired export records. If the download URL expires but the file still exists, a new Object Storage Service (OSS) signed URL is generated. Otherwise, a new export record is created. This operation returns the export task ID, export status, signed download URL, and URL expiration time. You can call the GetCspmAiReportExportInfo operation to query the export status.
+ *
+ * @description ## Request description
+ * - `ReportId` is a required parameter used to specify the task ID of the CSPM AI report to be exported.
+ * - `ExportType` is an optional parameter. The default value is `PDF`. The current version only supports exporting to PDF format.
+ * - `Force` is an optional Boolean parameter. The default value is `false`. If set to `true`, the report is forcibly regenerated even if it has been successfully exported before.
+ * - `IdempotentKey` is an optional parameter used to ensure the idempotence of the request and prevent duplicate submissions of the same request from causing the same operation to be executed multiple times.
+ * - When the report is being exported, the `DownloadUrl` in the response is `null` until the export is complete and the download link is provided.
+ * - When an existing export record is successfully reused, the previous download link and its validity period are directly returned.
+ *
+ * @param request ExportCspmAiReportRequest
+ * @return ExportCspmAiReportResponse
+ */
+ExportCspmAiReportResponse Client::exportCspmAiReport(const ExportCspmAiReportRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return exportCspmAiReportWithOptions(request, runtime);
 }
 
 /**
@@ -28685,6 +29877,98 @@ GenerateOnceTaskResponse Client::generateOnceTask(const GenerateOnceTaskRequest 
 }
 
 /**
+ * @summary Creates a global one-time task for multi-account management in a resource directory. Asynchronously dispatches the task in batches to all managed member accounts based on the task name. The multi-account management feature must be enabled. Otherwise, the ServiceDisable error is returned. The calling account must be the resource directory management account or a delegated administrator account. If no managed member accounts exist, an empty result is returned. You can call the GetRdGlobalOnceTaskResultInfo operation to query the task progress. In the current version, the server does not populate the data.* response fields.
+ *
+ * @param request GenerateRdGlobalOnceTaskRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GenerateRdGlobalOnceTaskResponse
+ */
+GenerateRdGlobalOnceTaskResponse Client::generateRdGlobalOnceTaskWithOptions(const GenerateRdGlobalOnceTaskRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasParam()) {
+    query["Param"] = request.getParam();
+  }
+
+  if (!!request.hasTaskName()) {
+    query["TaskName"] = request.getTaskName();
+  }
+
+  if (!!request.hasTaskType()) {
+    query["TaskType"] = request.getTaskType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GenerateRdGlobalOnceTask"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GenerateRdGlobalOnceTaskResponse>();
+}
+
+/**
+ * @summary Creates a global one-time task for multi-account management in a resource directory. Asynchronously dispatches the task in batches to all managed member accounts based on the task name. The multi-account management feature must be enabled. Otherwise, the ServiceDisable error is returned. The calling account must be the resource directory management account or a delegated administrator account. If no managed member accounts exist, an empty result is returned. You can call the GetRdGlobalOnceTaskResultInfo operation to query the task progress. In the current version, the server does not populate the data.* response fields.
+ *
+ * @param request GenerateRdGlobalOnceTaskRequest
+ * @return GenerateRdGlobalOnceTaskResponse
+ */
+GenerateRdGlobalOnceTaskResponse Client::generateRdGlobalOnceTask(const GenerateRdGlobalOnceTaskRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return generateRdGlobalOnceTaskWithOptions(request, runtime);
+}
+
+/**
+ * @summary Generates attachment upload information.
+ *
+ * @param request GenerateUploadFileInfoRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GenerateUploadFileInfoResponse
+ */
+GenerateUploadFileInfoResponse Client::generateUploadFileInfoWithOptions(const GenerateUploadFileInfoRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasType()) {
+    query["Type"] = request.getType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GenerateUploadFileInfo"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GenerateUploadFileInfoResponse>();
+}
+
+/**
+ * @summary Generates attachment upload information.
+ *
+ * @param request GenerateUploadFileInfoRequest
+ * @return GenerateUploadFileInfoResponse
+ */
+GenerateUploadFileInfoResponse Client::generateUploadFileInfo(const GenerateUploadFileInfoRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return generateUploadFileInfoWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves account labels.
  *
  * @param request GetAccountLabelRequest
@@ -29576,6 +30860,52 @@ GetAttackPathWhitelistResponse Client::getAttackPathWhitelistWithOptions(const G
 GetAttackPathWhitelistResponse Client::getAttackPathWhitelist(const GetAttackPathWhitelistRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getAttackPathWhitelistWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the asset overview statistics information for attack surface management and returns statistical data across dimensions such as assets, attack paths, and event statuses based on statistical scenarios.
+ *
+ * @param request GetAttackSurfaceStatisticsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetAttackSurfaceStatisticsResponse
+ */
+GetAttackSurfaceStatisticsResponse Client::getAttackSurfaceStatisticsWithOptions(const GetAttackSurfaceStatisticsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasScene()) {
+    query["Scene"] = request.getScene();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetAttackSurfaceStatistics"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetAttackSurfaceStatisticsResponse>();
+}
+
+/**
+ * @summary Queries the asset overview statistics information for attack surface management and returns statistical data across dimensions such as assets, attack paths, and event statuses based on statistical scenarios.
+ *
+ * @param request GetAttackSurfaceStatisticsRequest
+ * @return GetAttackSurfaceStatisticsResponse
+ */
+GetAttackSurfaceStatisticsResponse Client::getAttackSurfaceStatistics(const GetAttackSurfaceStatisticsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getAttackSurfaceStatisticsWithOptions(request, runtime);
 }
 
 /**
@@ -31069,6 +32399,52 @@ GetContainerDefenseRuleDetailResponse Client::getContainerDefenseRuleDetail(cons
 }
 
 /**
+ * @summary Queries the export status of a Cloud Security Posture Management (CSPM) AI report by export task ID, and returns the export status, the signed Object Storage Service (OSS) download URL of the report PDF, and the URL expiration time. The export task ID is returned by ExportCspmAiReport. This operation does not regenerate the signed URL. If the download URL expires, you must call ExportCspmAiReport again to refresh it.
+ *
+ * @description ## Request description.
+ *
+ * @param request GetCspmAiReportExportInfoRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetCspmAiReportExportInfoResponse
+ */
+GetCspmAiReportExportInfoResponse Client::getCspmAiReportExportInfoWithOptions(const GetCspmAiReportExportInfoRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasExportId()) {
+    query["ExportId"] = request.getExportId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetCspmAiReportExportInfo"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetCspmAiReportExportInfoResponse>();
+}
+
+/**
+ * @summary Queries the export status of a Cloud Security Posture Management (CSPM) AI report by export task ID, and returns the export status, the signed Object Storage Service (OSS) download URL of the report PDF, and the URL expiration time. The export task ID is returned by ExportCspmAiReport. This operation does not regenerate the signed URL. If the download URL expires, you must call ExportCspmAiReport again to refresh it.
+ *
+ * @description ## Request description.
+ *
+ * @param request GetCspmAiReportExportInfoRequest
+ * @return GetCspmAiReportExportInfoResponse
+ */
+GetCspmAiReportExportInfoResponse Client::getCspmAiReportExportInfo(const GetCspmAiReportExportInfoRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getCspmAiReportExportInfoWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves the release information of the current client version.
  *
  * @param request GetCurrentVersionPublishRequest
@@ -31292,6 +32668,87 @@ GetDockerhubImageRiskStatisticResponse Client::getDockerhubImageRiskStatisticWit
 GetDockerhubImageRiskStatisticResponse Client::getDockerhubImageRiskStatistic(const GetDockerhubImageRiskStatisticRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getDockerhubImageRiskStatisticWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the details of a feedback ticket.
+ *
+ * @param request GetFeedbackInfoRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetFeedbackInfoResponse
+ */
+GetFeedbackInfoResponse Client::getFeedbackInfoWithOptions(const GetFeedbackInfoRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasFeedbackId()) {
+    query["FeedbackId"] = request.getFeedbackId();
+  }
+
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetFeedbackInfo"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetFeedbackInfoResponse>();
+}
+
+/**
+ * @summary Queries the details of a feedback ticket.
+ *
+ * @param request GetFeedbackInfoRequest
+ * @return GetFeedbackInfoResponse
+ */
+GetFeedbackInfoResponse Client::getFeedbackInfo(const GetFeedbackInfoRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getFeedbackInfoWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the statistics information of feedback tickets.
+ *
+ * @param request GetFeedbackSummaryRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetFeedbackSummaryResponse
+ */
+GetFeedbackSummaryResponse Client::getFeedbackSummaryWithOptions(const GetFeedbackSummaryRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest();
+  Params params = Params(json({
+    {"action" , "GetFeedbackSummary"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetFeedbackSummaryResponse>();
+}
+
+/**
+ * @summary Queries the statistics information of feedback tickets.
+ *
+ * @param request GetFeedbackSummaryRequest
+ * @return GetFeedbackSummaryResponse
+ */
+GetFeedbackSummaryResponse Client::getFeedbackSummary(const GetFeedbackSummaryRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getFeedbackSummaryWithOptions(request, runtime);
 }
 
 /**
@@ -33606,6 +35063,52 @@ GetPublishCronResponse Client::getPublishCron(const GetPublishCronRequest &reque
 }
 
 /**
+ * @summary Queries the execution results of a global one-time task for multiple accounts in a resource directory (RD). Specifically, it queries the total number of subtasks, the number of completed subtasks, the status, and the start time of the most recent root task based on the task name. The task is triggered by GenerateRdGlobalOnceTask and executed in batch across all managed member accounts. The multi-account management service must be activated.
+ *
+ * @param request GetRdGlobalOnceTaskResultInfoRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetRdGlobalOnceTaskResultInfoResponse
+ */
+GetRdGlobalOnceTaskResultInfoResponse Client::getRdGlobalOnceTaskResultInfoWithOptions(const GetRdGlobalOnceTaskResultInfoRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasTaskName()) {
+    query["TaskName"] = request.getTaskName();
+  }
+
+  if (!!request.hasTaskType()) {
+    query["TaskType"] = request.getTaskType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetRdGlobalOnceTaskResultInfo"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetRdGlobalOnceTaskResultInfoResponse>();
+}
+
+/**
+ * @summary Queries the execution results of a global one-time task for multiple accounts in a resource directory (RD). Specifically, it queries the total number of subtasks, the number of completed subtasks, the status, and the start time of the most recent root task based on the task name. The task is triggered by GenerateRdGlobalOnceTask and executed in batch across all managed member accounts. The multi-account management service must be activated.
+ *
+ * @param request GetRdGlobalOnceTaskResultInfoRequest
+ * @return GetRdGlobalOnceTaskResultInfoResponse
+ */
+GetRdGlobalOnceTaskResultInfoResponse Client::getRdGlobalOnceTaskResultInfo(const GetRdGlobalOnceTaskResultInfoRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getRdGlobalOnceTaskResultInfoWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the directory structure of resource organizations in a resource directory for multi-account security management.
  *
  * @description You must call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
@@ -34453,6 +35956,48 @@ GetValidDeductInstancesResponse Client::getValidDeductInstances(const GetValidDe
 }
 
 /**
+ * @summary Queries the module permission information required for cloud vendor authorization. Returns a list of role names required to authorize each permission module (such as HOST for servers and SIEM for threat detection and response) for a specified cloud vendor based on the vendor identity. This information is used to configure vendor-side authorization based on the least privilege principle when you connect multi-cloud assets. The permission data is dynamically configured on the server. If the Vendor value is invalid, -101 (InvalidParameter) is returned. If no permission information is configured for the vendor, Data is empty.
+ *
+ * @param request GetVendorModulesPermissionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetVendorModulesPermissionResponse
+ */
+GetVendorModulesPermissionResponse Client::getVendorModulesPermissionWithOptions(const GetVendorModulesPermissionRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasVendor()) {
+    query["Vendor"] = request.getVendor();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetVendorModulesPermission"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetVendorModulesPermissionResponse>();
+}
+
+/**
+ * @summary Queries the module permission information required for cloud vendor authorization. Returns a list of role names required to authorize each permission module (such as HOST for servers and SIEM for threat detection and response) for a specified cloud vendor based on the vendor identity. This information is used to configure vendor-side authorization based on the least privilege principle when you connect multi-cloud assets. The permission data is dynamically configured on the server. If the Vendor value is invalid, -101 (InvalidParameter) is returned. If no permission information is configured for the vendor, Data is empty.
+ *
+ * @param request GetVendorModulesPermissionRequest
+ * @return GetVendorModulesPermissionResponse
+ */
+GetVendorModulesPermissionResponse Client::getVendorModulesPermission(const GetVendorModulesPermissionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getVendorModulesPermissionWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves the configuration of a periodic virus scan task.
  *
  * @param request GetVirusScanConfigRequest
@@ -35242,6 +36787,110 @@ IgnoreIdcProbeScanResultResponse Client::ignoreIdcProbeScanResultWithOptions(con
 IgnoreIdcProbeScanResultResponse Client::ignoreIdcProbeScanResult(const IgnoreIdcProbeScanResultRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return ignoreIdcProbeScanResultWithOptions(request, runtime);
+}
+
+/**
+ * @summary Initializes the business module configurations of Security Center, such as weak password baselines and Cloud Security Posture Management (CSPM) check items. Binds pay-as-you-go host authorizations to a specified list of assets, and supports trial activation and automatic binding settings for new assets.
+ *
+ * @param request InitSasModuleRuleRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return InitSasModuleRuleResponse
+ */
+InitSasModuleRuleResponse Client::initSasModuleRuleWithOptions(const InitSasModuleRuleRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAutoBind()) {
+    query["AutoBind"] = request.getAutoBind();
+  }
+
+  if (!!request.hasInstances()) {
+    query["Instances"] = request.getInstances();
+  }
+
+  if (!!request.hasIsTrial()) {
+    query["IsTrial"] = request.getIsTrial();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "InitSasModuleRule"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<InitSasModuleRuleResponse>();
+}
+
+/**
+ * @summary Initializes the business module configurations of Security Center, such as weak password baselines and Cloud Security Posture Management (CSPM) check items. Binds pay-as-you-go host authorizations to a specified list of assets, and supports trial activation and automatic binding settings for new assets.
+ *
+ * @param request InitSasModuleRuleRequest
+ * @return InitSasModuleRuleResponse
+ */
+InitSasModuleRuleResponse Client::initSasModuleRule(const InitSasModuleRuleRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return initSasModuleRuleWithOptions(request, runtime);
+}
+
+/**
+ * @summary Asynchronously activates the pay-as-you-go billing method for Security Center and configures basic security capabilities. This operation creates a one-time asynchronous task to activate trial resource plans and pay-as-you-go instances, initializes business module configurations, and supports specifying an asset list, trial activation, and automatic binding of new assets.
+ *
+ * @param request InitSasPostPaidAsyncRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return InitSasPostPaidAsyncResponse
+ */
+InitSasPostPaidAsyncResponse Client::initSasPostPaidAsyncWithOptions(const InitSasPostPaidAsyncRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAutoBind()) {
+    query["AutoBind"] = request.getAutoBind();
+  }
+
+  if (!!request.hasAutoCloseSwitch()) {
+    query["AutoCloseSwitch"] = request.getAutoCloseSwitch();
+  }
+
+  if (!!request.hasInstances()) {
+    query["Instances"] = request.getInstances();
+  }
+
+  if (!!request.hasIsTrial()) {
+    query["IsTrial"] = request.getIsTrial();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "InitSasPostPaidAsync"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<InitSasPostPaidAsyncResponse>();
+}
+
+/**
+ * @summary Asynchronously activates the pay-as-you-go billing method for Security Center and configures basic security capabilities. This operation creates a one-time asynchronous task to activate trial resource plans and pay-as-you-go instances, initializes business module configurations, and supports specifying an asset list, trial activation, and automatic binding of new assets.
+ *
+ * @param request InitSasPostPaidAsyncRequest
+ * @return InitSasPostPaidAsyncResponse
+ */
+InitSasPostPaidAsyncResponse Client::initSasPostPaidAsync(const InitSasPostPaidAsyncRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return initSasPostPaidAsyncWithOptions(request, runtime);
 }
 
 /**
@@ -36209,6 +37858,76 @@ ListAgentlessTaskResponse Client::listAgentlessTask(const ListAgentlessTaskReque
 }
 
 /**
+ * @summary Queries the list of AI Bill of Materials (AI-BOM) for a user. Filters the results by BOM type, name, and risk status, and returns the paginated asset count and risk count for each BOM asset subtype.
+ *
+ * @param request ListAiBomRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListAiBomResponse
+ */
+ListAiBomResponse Client::listAiBomWithOptions(const ListAiBomRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBomName()) {
+    query["BomName"] = request.getBomName();
+  }
+
+  if (!!request.hasBomType()) {
+    query["BomType"] = request.getBomType();
+  }
+
+  if (!!request.hasCurrentPage()) {
+    query["CurrentPage"] = request.getCurrentPage();
+  }
+
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasRiskStatus()) {
+    query["RiskStatus"] = request.getRiskStatus();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListAiBom"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListAiBomResponse>();
+}
+
+/**
+ * @summary Queries the list of AI Bill of Materials (AI-BOM) for a user. Filters the results by BOM type, name, and risk status, and returns the paginated asset count and risk count for each BOM asset subtype.
+ *
+ * @param request ListAiBomRequest
+ * @return ListAiBomResponse
+ */
+ListAiBomResponse Client::listAiBom(const ListAiBomRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listAiBomWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the configurations for cleaning offline hosts whose provider cannot be identified.
  *
  * @param request ListAssetCleanConfigRequest
@@ -36455,6 +38174,56 @@ ListAssetSelectionTargetResponse Client::listAssetSelectionTarget(const ListAsse
 }
 
 /**
+ * @summary Queries whether specified server assets can be selected under a specified asset selection business type. If an asset is not supported, the reason is returned. This operation is used to gray out unselectable assets in real time in asset selection scenarios.
+ *
+ * @param request ListAssetSelectionTargetSupportStatusRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListAssetSelectionTargetSupportStatusResponse
+ */
+ListAssetSelectionTargetSupportStatusResponse Client::listAssetSelectionTargetSupportStatusWithOptions(const ListAssetSelectionTargetSupportStatusRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBusinessType()) {
+    query["BusinessType"] = request.getBusinessType();
+  }
+
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasTargetList()) {
+    query["TargetList"] = request.getTargetList();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListAssetSelectionTargetSupportStatus"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListAssetSelectionTargetSupportStatusResponse>();
+}
+
+/**
+ * @summary Queries whether specified server assets can be selected under a specified asset selection business type. If an asset is not supported, the reason is returned. This operation is used to gray out unselectable assets in real time in asset selection scenarios.
+ *
+ * @param request ListAssetSelectionTargetSupportStatusRequest
+ * @return ListAssetSelectionTargetSupportStatusResponse
+ */
+ListAssetSelectionTargetSupportStatusResponse Client::listAssetSelectionTargetSupportStatus(const ListAssetSelectionTargetSupportStatusRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listAssetSelectionTargetSupportStatusWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves a list of attack analysis events.
  *
  * @param request ListAttackEventInfoRequest
@@ -36662,6 +38431,80 @@ ListAttackPathWhitelistResponse Client::listAttackPathWhitelistWithOptions(const
 ListAttackPathWhitelistResponse Client::listAttackPathWhitelist(const ListAttackPathWhitelistRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return listAttackPathWhitelistWithOptions(request, runtime);
+}
+
+/**
+ * @summary Performs a paged query to retrieve the list of attack surface path events that end at a specified cloud service asset. This paging operation locates the destination asset by the combination of Vendor, AssetType, AssetSubType, AssetRegionId, and InstanceId. The response includes the path score, risk level, path length, number of risks, path type, and last discovery time.
+ *
+ * @param request ListAttackSurfacePathEventRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListAttackSurfacePathEventResponse
+ */
+ListAttackSurfacePathEventResponse Client::listAttackSurfacePathEventWithOptions(const ListAttackSurfacePathEventRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAssetRegionId()) {
+    query["AssetRegionId"] = request.getAssetRegionId();
+  }
+
+  if (!!request.hasAssetSubType()) {
+    query["AssetSubType"] = request.getAssetSubType();
+  }
+
+  if (!!request.hasAssetType()) {
+    query["AssetType"] = request.getAssetType();
+  }
+
+  if (!!request.hasCriteria()) {
+    query["Criteria"] = request.getCriteria();
+  }
+
+  if (!!request.hasCurrentPage()) {
+    query["CurrentPage"] = request.getCurrentPage();
+  }
+
+  if (!!request.hasInstanceId()) {
+    query["InstanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasVendor()) {
+    query["Vendor"] = request.getVendor();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListAttackSurfacePathEvent"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListAttackSurfacePathEventResponse>();
+}
+
+/**
+ * @summary Performs a paged query to retrieve the list of attack surface path events that end at a specified cloud service asset. This paging operation locates the destination asset by the combination of Vendor, AssetType, AssetSubType, AssetRegionId, and InstanceId. The response includes the path score, risk level, path length, number of risks, path type, and last discovery time.
+ *
+ * @param request ListAttackSurfacePathEventRequest
+ * @return ListAttackSurfacePathEventResponse
+ */
+ListAttackSurfacePathEventResponse Client::listAttackSurfacePathEvent(const ListAttackSurfacePathEventRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listAttackSurfacePathEventWithOptions(request, runtime);
 }
 
 /**
@@ -37745,6 +39588,56 @@ ListCheckTypesResponse Client::listCheckTypes(const ListCheckTypesRequest &reque
 }
 
 /**
+ * @summary Queries the list of choke points in attack surface management by using paging and returns the node type, name, details, number of attack paths passing through each node, and number of sensitive assets.
+ *
+ * @param request ListChokePointNodeRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListChokePointNodeResponse
+ */
+ListChokePointNodeResponse Client::listChokePointNodeWithOptions(const ListChokePointNodeRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCurrentPage()) {
+    query["CurrentPage"] = request.getCurrentPage();
+  }
+
+  if (!!request.hasNodeName()) {
+    query["NodeName"] = request.getNodeName();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListChokePointNode"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListChokePointNodeResponse>();
+}
+
+/**
+ * @summary Queries the list of choke points in attack surface management by using paging and returns the node type, name, details, number of attack paths passing through each node, and number of sensitive assets.
+ *
+ * @param request ListChokePointNodeRequest
+ * @return ListChokePointNodeResponse
+ */
+ListChokePointNodeResponse Client::listChokePointNode(const ListChokePointNodeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listChokePointNodeWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the alert settings for assets. The default alert setting is balance mode. A detailed asset list is returned only in strict mode.
  *
  * @param request ListClientAlertModeRequest
@@ -38583,6 +40476,72 @@ ListCriteriaStrategyResponse Client::listCriteriaStrategy(const ListCriteriaStra
 }
 
 /**
+ * @summary Performs a paged query on the asset discovery checklist for Attack Surface Management (CAASM). This paging operation returns discovered expose assets, along with their ownership status, sources, and statistics information, categorized by type such as subdomains, IP addresses, certificates, cloud resources, and websites.
+ *
+ * @description The paginated inventory of discovered assets. If Category is set to 0, the operation returns the basic domain name information, owning department, and list statistics for the current page without reading reports or relationships. Values 1 to 7 retain their historical category semantics. For domain name details, applications, endpoints, URLs, APIs, and certificates, use the GetDiscoveryAsset operation for pagination. This operation does not support Category values from 20 to 24.
+ *
+ * @param request ListDiscoveryAssetsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListDiscoveryAssetsResponse
+ */
+ListDiscoveryAssetsResponse Client::listDiscoveryAssetsWithOptions(const ListDiscoveryAssetsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCategory()) {
+    query["Category"] = request.getCategory();
+  }
+
+  if (!!request.hasCriteria()) {
+    query["Criteria"] = request.getCriteria();
+  }
+
+  if (!!request.hasCurrentPage()) {
+    query["CurrentPage"] = request.getCurrentPage();
+  }
+
+  if (!!request.hasGroupByRoot()) {
+    query["GroupByRoot"] = request.getGroupByRoot();
+  }
+
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListDiscoveryAssets"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListDiscoveryAssetsResponse>();
+}
+
+/**
+ * @summary Performs a paged query on the asset discovery checklist for Attack Surface Management (CAASM). This paging operation returns discovered expose assets, along with their ownership status, sources, and statistics information, categorized by type such as subdomains, IP addresses, certificates, cloud resources, and websites.
+ *
+ * @description The paginated inventory of discovered assets. If Category is set to 0, the operation returns the basic domain name information, owning department, and list statistics for the current page without reading reports or relationships. Values 1 to 7 retain their historical category semantics. For domain name details, applications, endpoints, URLs, APIs, and certificates, use the GetDiscoveryAsset operation for pagination. This operation does not support Category values from 20 to 24.
+ *
+ * @param request ListDiscoveryAssetsRequest
+ * @return ListDiscoveryAssetsResponse
+ */
+ListDiscoveryAssetsResponse Client::listDiscoveryAssets(const ListDiscoveryAssetsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listDiscoveryAssetsWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the risk overview of official Docker Hub images.
  *
  * @param request ListDockerhubImageRequest
@@ -38622,6 +40581,126 @@ ListDockerhubImageResponse Client::listDockerhubImageWithOptions(const ListDocke
 ListDockerhubImageResponse Client::listDockerhubImage(const ListDockerhubImageRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return listDockerhubImageWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the list of feedback tickets.
+ *
+ * @param request ListFeedbackRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListFeedbackResponse
+ */
+ListFeedbackResponse Client::listFeedbackWithOptions(const ListFeedbackRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCurrentPage()) {
+    query["CurrentPage"] = request.getCurrentPage();
+  }
+
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasReadStatus()) {
+    query["ReadStatus"] = request.getReadStatus();
+  }
+
+  if (!!request.hasUseNextToken()) {
+    query["UseNextToken"] = request.getUseNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListFeedback"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListFeedbackResponse>();
+}
+
+/**
+ * @summary Queries the list of feedback tickets.
+ *
+ * @param request ListFeedbackRequest
+ * @return ListFeedbackResponse
+ */
+ListFeedbackResponse Client::listFeedback(const ListFeedbackRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listFeedbackWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries custom threat tags.
+ *
+ * @param request ListFileDetectCustomEventNameRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListFileDetectCustomEventNameResponse
+ */
+ListFileDetectCustomEventNameResponse Client::listFileDetectCustomEventNameWithOptions(const ListFileDetectCustomEventNameRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCurrentPage()) {
+    query["CurrentPage"] = request.getCurrentPage();
+  }
+
+  if (!!request.hasIdList()) {
+    query["IdList"] = request.getIdList();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListFileDetectCustomEventName"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListFileDetectCustomEventNameResponse>();
+}
+
+/**
+ * @summary Queries custom threat tags.
+ *
+ * @param request ListFileDetectCustomEventNameRequest
+ * @return ListFileDetectCustomEventNameResponse
+ */
+ListFileDetectCustomEventNameResponse Client::listFileDetectCustomEventName(const ListFileDetectCustomEventNameRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listFileDetectCustomEventNameWithOptions(request, runtime);
 }
 
 /**
@@ -41128,6 +43207,52 @@ ListPluginForUuidResponse Client::listPluginForUuid(const ListPluginForUuidReque
 }
 
 /**
+ * @summary Queries the list of kernels supported by plugins.
+ *
+ * @param request ListPluginSupportKernelStatusRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListPluginSupportKernelStatusResponse
+ */
+ListPluginSupportKernelStatusResponse Client::listPluginSupportKernelStatusWithOptions(const ListPluginSupportKernelStatusRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasKernel()) {
+    query["Kernel"] = request.getKernel();
+  }
+
+  if (!!request.hasOs()) {
+    query["Os"] = request.getOs();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListPluginSupportKernelStatus"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListPluginSupportKernelStatusResponse>();
+}
+
+/**
+ * @summary Queries the list of kernels supported by plugins.
+ *
+ * @param request ListPluginSupportKernelStatusRequest
+ * @return ListPluginSupportKernelStatusResponse
+ */
+ListPluginSupportKernelStatusResponse Client::listPluginSupportKernelStatus(const ListPluginSupportKernelStatusRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listPluginSupportKernelStatusWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves the security risks of pod groups.
  *
  * @param request ListPodRiskRequest
@@ -41415,6 +43540,72 @@ ListRdDefaultSyncListResponse Client::listRdDefaultSyncListWithOptions(const Lis
 ListRdDefaultSyncListResponse Client::listRdDefaultSyncList(const ListRdDefaultSyncListRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return listRdDefaultSyncListWithOptions(request, runtime);
+}
+
+/**
+ * @summary Performs a paged query on the list of risky assets in the attack surface. Risky assets refer to cloud assets that serve as endpoints of attack paths. The query is based on the latest valid attack surface snapshot and returns the basic information of the assets, the number of reachable attack paths, and the statistics of path risk levels.
+ *
+ * @param request ListRiskAttackSurfaceAssetsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListRiskAttackSurfaceAssetsResponse
+ */
+ListRiskAttackSurfaceAssetsResponse Client::listRiskAttackSurfaceAssetsWithOptions(const ListRiskAttackSurfaceAssetsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCriteria()) {
+    query["Criteria"] = request.getCriteria();
+  }
+
+  if (!!request.hasCurrentPage()) {
+    query["CurrentPage"] = request.getCurrentPage();
+  }
+
+  if (!!request.hasEndTime()) {
+    query["EndTime"] = request.getEndTime();
+  }
+
+  if (!!request.hasOrder()) {
+    query["Order"] = request.getOrder();
+  }
+
+  if (!!request.hasOrderBy()) {
+    query["OrderBy"] = request.getOrderBy();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasStartTime()) {
+    query["StartTime"] = request.getStartTime();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListRiskAttackSurfaceAssets"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListRiskAttackSurfaceAssetsResponse>();
+}
+
+/**
+ * @summary Performs a paged query on the list of risky assets in the attack surface. Risky assets refer to cloud assets that serve as endpoints of attack paths. The query is based on the latest valid attack surface snapshot and returns the basic information of the assets, the number of reachable attack paths, and the statistics of path risk levels.
+ *
+ * @param request ListRiskAttackSurfaceAssetsRequest
+ * @return ListRiskAttackSurfaceAssetsResponse
+ */
+ListRiskAttackSurfaceAssetsResponse Client::listRiskAttackSurfaceAssets(const ListRiskAttackSurfaceAssetsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listRiskAttackSurfaceAssetsWithOptions(request, runtime);
 }
 
 /**
@@ -42319,6 +44510,64 @@ ListUnknownThreatDetectStrategyResponse Client::listUnknownThreatDetectStrategyW
 ListUnknownThreatDetectStrategyResponse Client::listUnknownThreatDetectStrategy(const ListUnknownThreatDetectStrategyRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return listUnknownThreatDetectStrategyWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the list of SasClaw instances for the current user and returns information such as the instance ID, model, status, access URL, masked API key, and token. Only instances that are not deleted and are in the current deployment region are returned. Note: The server does not currently paginate the list. The PageSize and CurrentPage parameters are only echoed back.
+ *
+ * @param request ListUserClawInstanceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListUserClawInstanceResponse
+ */
+ListUserClawInstanceResponse Client::listUserClawInstanceWithOptions(const ListUserClawInstanceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasClawId()) {
+    query["ClawId"] = request.getClawId();
+  }
+
+  if (!!request.hasCurrentPage()) {
+    query["CurrentPage"] = request.getCurrentPage();
+  }
+
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasSourceIp()) {
+    query["SourceIp"] = request.getSourceIp();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListUserClawInstance"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListUserClawInstanceResponse>();
+}
+
+/**
+ * @summary Queries the list of SasClaw instances for the current user and returns information such as the instance ID, model, status, access URL, masked API key, and token. Only instances that are not deleted and are in the current deployment region are returned. Note: The server does not currently paginate the list. The PageSize and CurrentPage parameters are only echoed back.
+ *
+ * @param request ListUserClawInstanceRequest
+ * @return ListUserClawInstanceResponse
+ */
+ListUserClawInstanceResponse Client::listUserClawInstance(const ListUserClawInstanceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listUserClawInstanceWithOptions(request, runtime);
 }
 
 /**
@@ -45352,6 +47601,106 @@ ModifyLoginSwitchConfigResponse Client::modifyLoginSwitchConfig(const ModifyLogi
 }
 
 /**
+ * @summary 修改模块配置
+ *
+ * @param request ModifyModuleConfigRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ModifyModuleConfigResponse
+ */
+ModifyModuleConfigResponse Client::modifyModuleConfigWithOptions(const ModifyModuleConfigRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasConfigName()) {
+    query["ConfigName"] = request.getConfigName();
+  }
+
+  if (!!request.hasModuleName()) {
+    query["ModuleName"] = request.getModuleName();
+  }
+
+  if (!!request.hasSourceIp()) {
+    query["SourceIp"] = request.getSourceIp();
+  }
+
+  if (!!request.hasUuidList()) {
+    query["UuidList"] = request.getUuidList();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ModifyModuleConfig"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ModifyModuleConfigResponse>();
+}
+
+/**
+ * @summary 修改模块配置
+ *
+ * @param request ModifyModuleConfigRequest
+ * @return ModifyModuleConfigResponse
+ */
+ModifyModuleConfigResponse Client::modifyModuleConfig(const ModifyModuleConfigRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return modifyModuleConfigWithOptions(request, runtime);
+}
+
+/**
+ * @summary Modifies the policy mode of managed member accounts in multi-account management. Sets the policy mode in batches for a comma-separated list of member account IDs, where 0 indicates custom and 1 indicates inherited. The accounts must be in the managed list of the calling account or its Resource Directory management account. Otherwise, AccountIdNotInResourceDirectory is returned. If the mode is invalid, IllegalAccountMode is returned. The calling account can be a Resource Directory management account or a delegated administrator account.
+ *
+ * @param request ModifyMonitorAccountsModeRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ModifyMonitorAccountsModeResponse
+ */
+ModifyMonitorAccountsModeResponse Client::modifyMonitorAccountsModeWithOptions(const ModifyMonitorAccountsModeRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAccountIds()) {
+    query["AccountIds"] = request.getAccountIds();
+  }
+
+  if (!!request.hasMode()) {
+    query["Mode"] = request.getMode();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ModifyMonitorAccountsMode"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ModifyMonitorAccountsModeResponse>();
+}
+
+/**
+ * @summary Modifies the policy mode of managed member accounts in multi-account management. Sets the policy mode in batches for a comma-separated list of member account IDs, where 0 indicates custom and 1 indicates inherited. The accounts must be in the managed list of the calling account or its Resource Directory management account. Otherwise, AccountIdNotInResourceDirectory is returned. If the mode is invalid, IllegalAccountMode is returned. The calling account can be a Resource Directory management account or a delegated administrator account.
+ *
+ * @param request ModifyMonitorAccountsModeRequest
+ * @return ModifyMonitorAccountsModeResponse
+ */
+ModifyMonitorAccountsModeResponse Client::modifyMonitorAccountsMode(const ModifyMonitorAccountsModeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return modifyMonitorAccountsModeWithOptions(request, runtime);
+}
+
+/**
  * @summary Modifies the notification configuration.
  *
  * @param request ModifyNoticeConfigRequest
@@ -45789,6 +48138,60 @@ ModifyPushAllTaskResponse Client::modifyPushAllTaskWithOptions(const ModifyPushA
 ModifyPushAllTaskResponse Client::modifyPushAllTask(const ModifyPushAllTaskRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return modifyPushAllTaskWithOptions(request, runtime);
+}
+
+/**
+ * @summary Sets the global configurations for a resource directory (RD) in multi-account management. Saves global configuration items at the administrator account level and asynchronously delivers the configurations to all managed member accounts. The multi-account management feature must be enabled.
+ *
+ * @param request ModifyRdGlobalConfigRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ModifyRdGlobalConfigResponse
+ */
+ModifyRdGlobalConfigResponse Client::modifyRdGlobalConfigWithOptions(const ModifyRdGlobalConfigRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCode()) {
+    query["Code"] = request.getCode();
+  }
+
+  if (!!request.hasConfig()) {
+    query["Config"] = request.getConfig();
+  }
+
+  if (!!request.hasSourceIp()) {
+    query["SourceIp"] = request.getSourceIp();
+  }
+
+  if (!!request.hasSubCode()) {
+    query["SubCode"] = request.getSubCode();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ModifyRdGlobalConfig"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ModifyRdGlobalConfigResponse>();
+}
+
+/**
+ * @summary Sets the global configurations for a resource directory (RD) in multi-account management. Saves global configuration items at the administrator account level and asynchronously delivers the configurations to all managed member accounts. The multi-account management feature must be enabled.
+ *
+ * @param request ModifyRdGlobalConfigRequest
+ * @return ModifyRdGlobalConfigResponse
+ */
+ModifyRdGlobalConfigResponse Client::modifyRdGlobalConfig(const ModifyRdGlobalConfigRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return modifyRdGlobalConfigWithOptions(request, runtime);
 }
 
 /**
@@ -47513,6 +49916,48 @@ OpenSensitiveFileScanResponse Client::openSensitiveFileScanWithOptions(const Ope
 OpenSensitiveFileScanResponse Client::openSensitiveFileScan(const OpenSensitiveFileScanRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return openSensitiveFileScanWithOptions(request, runtime);
+}
+
+/**
+ * @summary 开通后付费免费试用套餐 
+ *
+ * @param request OpenTrialPackageRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return OpenTrialPackageResponse
+ */
+OpenTrialPackageResponse Client::openTrialPackageWithOptions(const OpenTrialPackageRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAutoCloseSwitch()) {
+    query["AutoCloseSwitch"] = request.getAutoCloseSwitch();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "OpenTrialPackage"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<OpenTrialPackageResponse>();
+}
+
+/**
+ * @summary 开通后付费免费试用套餐 
+ *
+ * @param request OpenTrialPackageRequest
+ * @return OpenTrialPackageResponse
+ */
+OpenTrialPackageResponse Client::openTrialPackage(const OpenTrialPackageRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return openTrialPackageWithOptions(request, runtime);
 }
 
 /**
@@ -51068,6 +53513,96 @@ SubmitCheckResponse Client::submitCheck(const SubmitCheckRequest &request) {
 }
 
 /**
+ * @summary Submits a Cloud Security Posture Management (CSPM) AI intelligent report generation task. Currently, only the HISTORY_DATA mode is supported. After validating the cloud vendors, time range, and check item scope, the system creates a report task. The server asynchronously performs AI aggregation, PDF rendering, and uploading, and then returns the report ID and the initial status (PROCESSING). After the report is generated, you can call the ExportCspmAiReport operation to export and download it.
+ *
+ * @description ## Request description
+ * - The Mode parameter specifies the report generation mode. Valid values: HISTORY_DATA and SCAN_AND_REPORT.
+ * - If Mode is set to HISTORY_DATA, you must specify the Vendors and TimeRangeType parameters. If TimeRangeType is set to CUSTOM, you must also specify the StartTime and EndTime parameters.
+ * - If you select the SCAN_AND_REPORT mode, you must specify the scope of assets to scan by using the AssetScope and AssetIds parameters.
+ * - checkScope is a JSON string that defines the types and specific ID lists of check items.
+ * - You can use IdempotentKey to ensure the idempotence of the request.
+ * - After the task is submitted, the system returns the unique identifier ReportId and the current status Status of the report task.
+ *
+ * @param request SubmitCspmAiReportRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SubmitCspmAiReportResponse
+ */
+SubmitCspmAiReportResponse Client::submitCspmAiReportWithOptions(const SubmitCspmAiReportRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCheckScope()) {
+    query["CheckScope"] = request.getCheckScope();
+  }
+
+  if (!!request.hasEndTime()) {
+    query["EndTime"] = request.getEndTime();
+  }
+
+  if (!!request.hasIdempotentKey()) {
+    query["IdempotentKey"] = request.getIdempotentKey();
+  }
+
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasMode()) {
+    query["Mode"] = request.getMode();
+  }
+
+  if (!!request.hasReportName()) {
+    query["ReportName"] = request.getReportName();
+  }
+
+  if (!!request.hasStartTime()) {
+    query["StartTime"] = request.getStartTime();
+  }
+
+  if (!!request.hasTaskId()) {
+    query["TaskId"] = request.getTaskId();
+  }
+
+  if (!!request.hasVendors()) {
+    query["Vendors"] = request.getVendors();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SubmitCspmAiReport"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SubmitCspmAiReportResponse>();
+}
+
+/**
+ * @summary Submits a Cloud Security Posture Management (CSPM) AI intelligent report generation task. Currently, only the HISTORY_DATA mode is supported. After validating the cloud vendors, time range, and check item scope, the system creates a report task. The server asynchronously performs AI aggregation, PDF rendering, and uploading, and then returns the report ID and the initial status (PROCESSING). After the report is generated, you can call the ExportCspmAiReport operation to export and download it.
+ *
+ * @description ## Request description
+ * - The Mode parameter specifies the report generation mode. Valid values: HISTORY_DATA and SCAN_AND_REPORT.
+ * - If Mode is set to HISTORY_DATA, you must specify the Vendors and TimeRangeType parameters. If TimeRangeType is set to CUSTOM, you must also specify the StartTime and EndTime parameters.
+ * - If you select the SCAN_AND_REPORT mode, you must specify the scope of assets to scan by using the AssetScope and AssetIds parameters.
+ * - checkScope is a JSON string that defines the types and specific ID lists of check items.
+ * - You can use IdempotentKey to ensure the idempotence of the request.
+ * - After the task is submitted, the system returns the unique identifier ReportId and the current status Status of the report task.
+ *
+ * @param request SubmitCspmAiReportRequest
+ * @return SubmitCspmAiReportResponse
+ */
+SubmitCspmAiReportResponse Client::submitCspmAiReport(const SubmitCspmAiReportRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return submitCspmAiReportWithOptions(request, runtime);
+}
+
+/**
  * @summary Submits a remediation task for risky check items in cloud product configuration checks, or rolls back a remediation task that has been executed.
  *
  * @param request SubmitOperationTaskRequest
@@ -51354,6 +53889,52 @@ UnbindAegisResponse Client::unbindAegis(const UnbindAegisRequest &request) {
 }
 
 /**
+ * @summary Uninstalls Server Guard.
+ *
+ * @param request UninstallAegisRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UninstallAegisResponse
+ */
+UninstallAegisResponse Client::uninstallAegisWithOptions(const UninstallAegisRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasReason()) {
+    query["Reason"] = request.getReason();
+  }
+
+  if (!!request.hasUuids()) {
+    query["Uuids"] = request.getUuids();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UninstallAegis"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UninstallAegisResponse>();
+}
+
+/**
+ * @summary Uninstalls Server Guard.
+ *
+ * @param request UninstallAegisRequest
+ * @return UninstallAegisResponse
+ */
+UninstallAegisResponse Client::uninstallAegis(const UninstallAegisRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return uninstallAegisWithOptions(request, runtime);
+}
+
+/**
  * @summary Uninstalls the anti-ransomware client.
  *
  * @param request UninstallBackupClientRequest
@@ -51443,6 +54024,56 @@ UninstallUniBackupAgentResponse Client::uninstallUniBackupAgentWithOptions(const
 UninstallUniBackupAgentResponse Client::uninstallUniBackupAgent(const UninstallUniBackupAgentRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return uninstallUniBackupAgentWithOptions(request, runtime);
+}
+
+/**
+ * @summary Creates or deletes account labels of a specified series for an Alibaba Cloud account, and supports batch input of label values for user tagging scenarios such as the public preview of Attack Surface Management (CAASM).
+ *
+ * @param request UpdateAccountLabelRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateAccountLabelResponse
+ */
+UpdateAccountLabelResponse Client::updateAccountLabelWithOptions(const UpdateAccountLabelRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasLabelSeries()) {
+    query["LabelSeries"] = request.getLabelSeries();
+  }
+
+  if (!!request.hasLabelTypes()) {
+    query["LabelTypes"] = request.getLabelTypes();
+  }
+
+  if (!!request.hasOperation()) {
+    query["Operation"] = request.getOperation();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateAccountLabel"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateAccountLabelResponse>();
+}
+
+/**
+ * @summary Creates or deletes account labels of a specified series for an Alibaba Cloud account, and supports batch input of label values for user tagging scenarios such as the public preview of Attack Surface Management (CAASM).
+ *
+ * @param request UpdateAccountLabelRequest
+ * @return UpdateAccountLabelResponse
+ */
+UpdateAccountLabelResponse Client::updateAccountLabel(const UpdateAccountLabelRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateAccountLabelWithOptions(request, runtime);
 }
 
 /**
@@ -51614,6 +54245,52 @@ UpdateAttackPathWhitelistResponse Client::updateAttackPathWhitelist(const Update
 }
 
 /**
+ * @summary Enables or disables the specified automatic vulnerability fix configuration. Both periodic tasks (cron) and one-time tasks (once) are supported, and the status is synchronized to the corresponding scheduled tasks.
+ *
+ * @param request UpdateAutoFixConfigStatusRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateAutoFixConfigStatusResponse
+ */
+UpdateAutoFixConfigStatusResponse Client::updateAutoFixConfigStatusWithOptions(const UpdateAutoFixConfigStatusRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasConfigId()) {
+    query["ConfigId"] = request.getConfigId();
+  }
+
+  if (!!request.hasEnable()) {
+    query["Enable"] = request.getEnable();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateAutoFixConfigStatus"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateAutoFixConfigStatusResponse>();
+}
+
+/**
+ * @summary Enables or disables the specified automatic vulnerability fix configuration. Both periodic tasks (cron) and one-time tasks (once) are supported, and the status is synchronized to the corresponding scheduled tasks.
+ *
+ * @param request UpdateAutoFixConfigStatusRequest
+ * @return UpdateAutoFixConfigStatusResponse
+ */
+UpdateAutoFixConfigStatusResponse Client::updateAutoFixConfigStatus(const UpdateAutoFixConfigStatusRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateAutoFixConfigStatusWithOptions(request, runtime);
+}
+
+/**
  * @summary Updates a baseline whitelist record.
  *
  * @param request UpdateBaselineCheckWhiteRecordRequest
@@ -51677,6 +54354,84 @@ UpdateBaselineCheckWhiteRecordResponse Client::updateBaselineCheckWhiteRecordWit
 UpdateBaselineCheckWhiteRecordResponse Client::updateBaselineCheckWhiteRecord(const UpdateBaselineCheckWhiteRecordRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return updateBaselineCheckWhiteRecordWithOptions(request, runtime);
+}
+
+/**
+ * @summary Processes the ownership status of domain name, IP address, and certificate assets in attack surface management (asset discovery) in batches. For domain names, it also maintains ownership information such as the business system, owner department, and exclusion reason, and handles associated IP assets in conjunction.
+ *
+ * @param request UpdateCaasmAssetStatusRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateCaasmAssetStatusResponse
+ */
+UpdateCaasmAssetStatusResponse Client::updateCaasmAssetStatusWithOptions(const UpdateCaasmAssetStatusRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBusinessSystem()) {
+    query["BusinessSystem"] = request.getBusinessSystem();
+  }
+
+  if (!!request.hasCategory()) {
+    query["Category"] = request.getCategory();
+  }
+
+  if (!!request.hasCriteria()) {
+    query["Criteria"] = request.getCriteria();
+  }
+
+  if (!!request.hasExclusionReason()) {
+    query["ExclusionReason"] = request.getExclusionReason();
+  }
+
+  if (!!request.hasHandleRelated()) {
+    query["HandleRelated"] = request.getHandleRelated();
+  }
+
+  if (!!request.hasIdList()) {
+    query["IdList"] = request.getIdList();
+  }
+
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasOwnerDepartment()) {
+    query["OwnerDepartment"] = request.getOwnerDepartment();
+  }
+
+  if (!!request.hasRelatedIpAssetIdList()) {
+    query["RelatedIpAssetIdList"] = request.getRelatedIpAssetIdList();
+  }
+
+  if (!!request.hasStatus()) {
+    query["Status"] = request.getStatus();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateCaasmAssetStatus"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateCaasmAssetStatusResponse>();
+}
+
+/**
+ * @summary Processes the ownership status of domain name, IP address, and certificate assets in attack surface management (asset discovery) in batches. For domain names, it also maintains ownership information such as the business system, owner department, and exclusion reason, and handles associated IP assets in conjunction.
+ *
+ * @param request UpdateCaasmAssetStatusRequest
+ * @return UpdateCaasmAssetStatusResponse
+ */
+UpdateCaasmAssetStatusResponse Client::updateCaasmAssetStatus(const UpdateCaasmAssetStatusRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateCaasmAssetStatusWithOptions(request, runtime);
 }
 
 /**
@@ -54059,6 +56814,64 @@ UpdateUnknownThreatDetectStrategyResponse Client::updateUnknownThreatDetectStrat
 UpdateUnknownThreatDetectStrategyResponse Client::updateUnknownThreatDetectStrategy(const UpdateUnknownThreatDetectStrategyRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return updateUnknownThreatDetectStrategyWithOptions(request, runtime);
+}
+
+/**
+ * @summary 更新sasClaw相关配置
+ *
+ * @param request UpdateUserClawRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateUserClawResponse
+ */
+UpdateUserClawResponse Client::updateUserClawWithOptions(const UpdateUserClawRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasApiKey()) {
+    query["ApiKey"] = request.getApiKey();
+  }
+
+  if (!!request.hasClawId()) {
+    query["ClawId"] = request.getClawId();
+  }
+
+  if (!!request.hasDescription()) {
+    query["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasModel()) {
+    query["Model"] = request.getModel();
+  }
+
+  if (!!request.hasWhiteIp()) {
+    query["WhiteIp"] = request.getWhiteIp();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateUserClaw"},
+    {"version" , "2018-12-03"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateUserClawResponse>();
+}
+
+/**
+ * @summary 更新sasClaw相关配置
+ *
+ * @param request UpdateUserClawRequest
+ * @return UpdateUserClawResponse
+ */
+UpdateUserClawResponse Client::updateUserClaw(const UpdateUserClawRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateUserClawWithOptions(request, runtime);
 }
 
 /**
