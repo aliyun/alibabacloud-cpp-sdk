@@ -1,7 +1,5 @@
-2026-12-16 Version: 0.14.0
-- Support API QueryUserCreditUsage.
-- Support API SetUserCreditLimit.
-
+2026-12-16 Version: 0.13.1
+- Generated cpp 2022-01-01 for quickbi-public.
 
 2026-11-19 Version: 0.13.0
 - Support API GetPersonalICode.
