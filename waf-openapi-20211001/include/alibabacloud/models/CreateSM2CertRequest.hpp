@@ -103,11 +103,11 @@ namespace Models
 
 
   protected:
-    // The certificate name.
+    // The name of the certificate.
     shared_ptr<string> certName_ {};
-    // The content of the ShangMi certificate.
+    // The content of the SM encryption certificate.
     shared_ptr<string> encryptCertificate_ {};
-    // The content of the private key for the ShangMi certificate.
+    // The private key content of the SM encryption certificate.
     shared_ptr<string> encryptPrivateKey_ {};
     // Instance ID of the WAF instance.
     // 
@@ -123,9 +123,9 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The ID of the Alibaba Cloud resource group.
     shared_ptr<string> resourceManagerResourceGroupId_ {};
-    // The content of the signing certificate for the ShangMi certificate.
+    // The content of the SM signing certificate.
     shared_ptr<string> signCertificate_ {};
-    // The content of the private key for the signing certificate of the ShangMi certificate.
+    // The private key content of the SM signing certificate.
     shared_ptr<string> signPrivateKey_ {};
   };
 

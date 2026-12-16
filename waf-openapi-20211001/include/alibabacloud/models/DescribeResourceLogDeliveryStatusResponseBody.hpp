@@ -88,20 +88,20 @@ namespace Models
 
 
     protected:
-      // The name of the log forwarding configuration.
+      // The name of the log delivery configuration.
       shared_ptr<string> deliveryName_ {};
-      // The log forwarding type for the protected object. Valid values:
+      // The log delivery type of the protected object. Valid values:
       // 
-      // - **syslog**: syslog service.
-      // - **kafka**: Kafka service.
+      // - **syslog**: delivers logs to a syslog service.
+      // - **kafka**: delivers logs to a Kafka service.
       shared_ptr<string> deliveryType_ {};
       // The protected object.
       shared_ptr<string> resource_ {};
       // The log delivery status of the protected object. Valid values:
       // 
-      // - **true**: Enabled.
+      // - **true**: enabled.
       // 
-      // - **false**: shutdown.
+      // - **false**: disabled.
       shared_ptr<bool> status_ {};
     };
 
@@ -124,9 +124,9 @@ namespace Models
 
 
   protected:
-    // The log forwarding configurations for the protected objects.
+    // The list of log delivery configurations for protected objects.
     shared_ptr<vector<DescribeResourceLogDeliveryStatusResponseBody::LogConfigs>> logConfigs_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

@@ -143,7 +143,7 @@ namespace Models
   protected:
     // The ID of the WAF instance.
     // 
-    // > Call [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) to query the ID of your WAF instance.
+    // > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
@@ -165,7 +165,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The ID of the Alibaba Cloud resource group.
     shared_ptr<string> resourceManagerResourceGroupId_ {};
-    // The list of tags. A maximum of 20 tags can be specified.
+    // The list of tags. You can add up to 20 tags.
     shared_ptr<vector<CreateCloudResourceShrinkRequest::Tag>> tag_ {};
   };
 

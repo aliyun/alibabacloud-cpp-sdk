@@ -105,39 +105,39 @@ namespace Models
   protected:
     // The description.
     shared_ptr<string> description_ {};
-    // The expiration timestamp. Unit: seconds.
+    // The expiration timestamp of the rule. Unit: seconds.
     // > A value of **0** indicates that the rule permanently takes effect.
     // 
     // This parameter is required.
     shared_ptr<int64_t> expiredTime_ {};
     // The ID of the WAF instance.
     // 
-    // > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the current WAF instance.
+    // > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The IP blacklist to be added. You can specify custom IP addresses or CIDR blocks for the IP blacklist. Both IPv4 and IPv6 addresses are supported. Separate multiple IP addresses with commas (,).
+    // The IP addresses to be added to the IP blacklist. You can specify custom IP addresses or CIDR blocks. Both IPv4 and IPv6 addresses are supported. Separate multiple IP addresses with commas (,).
     // For more information, see [Critical event protection](https://help.aliyun.com/document_detail/425591.html).
     // 
     // This parameter is required.
     shared_ptr<string> ipList_ {};
     // The region where the WAF instance resides. Valid values:
     // 
-    // - **cn-hangzhou**: the Chinese mainland
+    // - **cn-hangzhou**: the Chinese mainland.
     // 
-    // - **ap-southeast-1**: outside the Chinese mainland
+    // - **ap-southeast-1**: outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
     // The ID of the Alibaba Cloud resource group.
     shared_ptr<string> resourceManagerResourceGroupId_ {};
-    // The ID of the IP blacklist rule for critical event protection. Before you obtain the rule ID, enable the critical event protection feature. Then, call the [DescribeDefenseTemplates](https://help.aliyun.com/document_detail/2712643.html) operation and set DefenseScene to major_protection to obtain the ID of the critical event protection template. After that, call the [DescribeDefenseRules](https://help.aliyun.com/document_detail/461426.html) operation to obtain the ID of the IP blacklist rule under the template.
+    // The ID of the IP blacklist rule for critical event protection. Before you obtain the rule ID, you must enable the critical event protection feature. Then, call the [DescribeDefenseTemplates](https://help.aliyun.com/document_detail/2712643.html) operation and set DefenseScene to major_protection to obtain the template ID. After that, call the [DescribeDefenseRules](https://help.aliyun.com/document_detail/461426.html) operation to obtain the ID of the IP blacklist rule under the template.
     // 
     // This parameter is required.
     shared_ptr<int64_t> ruleId_ {};
-    // The ID of the critical event protection template. Before you obtain the template ID, enable the critical event protection feature. Then, call the [DescribeDefenseTemplates](https://help.aliyun.com/document_detail/2712643.html) operation and set DefenseScene to major_protection to obtain the ID of the critical event protection template.
+    // The ID of the protection template for critical event protection. Before you obtain the template ID, you must enable the critical event protection feature. Then, call the [DescribeDefenseTemplates](https://help.aliyun.com/document_detail/2712643.html) operation and set DefenseScene to major_protection to obtain the template ID.
     // 
-    // > You can create this type of template only after you purchase critical event protection through an upgrade.
+    // > You can create this type of template only after you purchase critical event protection as an upgrade.
     // >
-    // > For more information about how to enable critical event protection and create a critical event protection rule template, see [Critical event protection](https://help.aliyun.com/document_detail/425591.html).
+    // > For more information about how to enable critical event protection and create a protection rule template for critical event protection, see [Critical event protection](https://help.aliyun.com/document_detail/425591.html).
     // 
     // This parameter is required.
     shared_ptr<int64_t> templateId_ {};

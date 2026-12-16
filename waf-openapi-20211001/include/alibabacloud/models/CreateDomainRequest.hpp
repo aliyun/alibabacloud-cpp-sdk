@@ -197,7 +197,7 @@ namespace Models
 
 
       protected:
-        // The custom request header field.
+        // The specified custom request header field.
         shared_ptr<string> key_ {};
         // The value set for the custom request header field.
         shared_ptr<string> value_ {};
@@ -256,9 +256,9 @@ namespace Models
         shared_ptr<int32_t> listenPort_ {};
         // The protocol of the listening port. Valid values:
         // 
-        // - **http**: the HTTP protocol.
+        // - **http**: The protocol of the listening port is HTTP.
         // 
-        // - **https**: the HTTPS protocol.
+        // - **https**: The protocol of the listening port is HTTPS.
         shared_ptr<string> protocol_ {};
       };
 
@@ -531,33 +531,33 @@ namespace Models
       // Valid values: 1 to 3600.
       // Default value: 5.
       shared_ptr<int32_t> connectTimeout_ {};
-      // Specifies whether to enable forced HTTP back-to-origin. This parameter is used only when **HttpsPorts** is not empty, which indicates that the domain name uses the HTTPS protocol. Valid values:
+      // Specifies whether to enable force back-to-origin over HTTP. This parameter is used only when **HttpsPorts** is not empty, which indicates that the domain name uses the HTTPS protocol. Valid values:
       // 
-      // - **true**: enables forced HTTP back-to-origin.
+      // - **true**: enables force back-to-origin over HTTP.
       // 
-      // - **false**: disables forced HTTP back-to-origin.
+      // - **false**: disables force back-to-origin over HTTP.
       shared_ptr<bool> focusHttpBackend_ {};
-      // Specifies whether to enable HTTP/2 back-to-origin. Valid values:
+      // Specifies whether to enable back-to-origin over HTTP/2. Valid values:
       // 
-      // - **true**: enables HTTP/2 back-to-origin.
+      // - **true**: enables back-to-origin over HTTP/2.
       // 
-      // - **false**: disables HTTP/2 back-to-origin.
+      // - **false**: disables back-to-origin over HTTP/2.
       shared_ptr<bool> http2Origin_ {};
-      // The maximum number of concurrent HTTP/2 back-to-origin connections. Valid values: 1 to 512. Default value: 128.
+      // The maximum number of concurrent connections for back-to-origin over HTTP/2. Valid values: 1 to 512. Default value: 128. Unit: connections.
       shared_ptr<int32_t> http2OriginMaxConcurrency_ {};
-      // Specifies whether to maintain persistent connections. Valid values:
+      // Specifies whether to keep persistent connections alive. Valid values:
       // 
-      // - **true** (default): maintains persistent connections.
+      // - **true** (default): keeps persistent connections alive.
       // 
-      // - **false**: does not maintain persistent connections.
+      // - **false**: does not keep persistent connections alive.
       shared_ptr<bool> keepalive_ {};
-      // The number of requests that reuse a persistent connection. Valid values: 60 to 1000. Default value: 1000.
+      // The number of requests that reuse a persistent connection. Valid values: 60 to 1000. Default value: 1000. Unit: requests.
       // 
       // > The number of requests that can reuse a persistent connection after persistent connections are enabled.
       shared_ptr<int32_t> keepaliveRequests_ {};
       // The timeout period for idle persistent connections. Valid values: 1 to 60. Default value: 15. Unit: seconds.
       // 
-      // > The duration after which an idle persistent connection is released.
+      // > The duration after which an idle reused persistent connection is released.
       shared_ptr<int32_t> keepaliveTimeout_ {};
       // The load balancing algorithm used for back-to-origin requests. Valid values:
       // 
@@ -572,9 +572,9 @@ namespace Models
       // The maximum request body size. Valid values: 2 to 10. Default value: 2. Unit: GB.
       // > This parameter is supported only by the Ultimate Edition.
       shared_ptr<int32_t> maxBodySize_ {};
-      // Specifies whether to enable the feature of preserving the client source IP address. Valid values:
-      // - **true**: enables the feature. After this feature is enabled, backend services can view the original IP address of the client.
-      // - **false**: disables the feature.
+      // Specifies whether the feature to preserve the originating IP address of the client is enabled.
+      // - **true**: The feature is enabled. After it is enabled, backend services can view the originating IP address of the client.
+      // - **false**: The feature is disabled.
       shared_ptr<bool> proxyProtocol_ {};
       // The read timeout period. Unit: seconds.
       // Valid values: 1 to 3600.
@@ -593,7 +593,7 @@ namespace Models
       // The hybrid cloud forwarding rules. The value is a string transformed from a JSON array. Each element in the JSON array is a struct that contains the following fields:
       // - **rs**: Array | The list of back-to-origin IP addresses or back-to-origin CNAMEs.
       // 
-      // - **backupRs**: Array | The list of secondary back-to-origin IP addresses or back-to-origin CNAMEs. This field is required. An empty array [] indicates that no secondary back-to-origin addresses are configured.
+      // - **backupRs**: Array | The list of secondary back-to-origin IP addresses or secondary back-to-origin CNAMEs. This field is required. An empty array [] indicates that no secondary addresses are configured.
       // 
       // - **location**: String | The name of the protection node.
       // 
@@ -606,39 +606,39 @@ namespace Models
       // - **false** (default): disables back-to-origin SNI.
       shared_ptr<bool> sniEnabled_ {};
       // The value of the custom SNI extension field. If you do not specify this parameter, the value of the **Host** field in the request header is used as the value of the SNI extension field by default.
-      // In most cases, you do not need to customize SNI unless your service has special configuration requirements and you want WAF to use an SNI that is different from the actual request Host in back-to-origin requests.
+      // In most cases, you do not need to customize the SNI unless your business has special configuration requirements and you want WAF to use an SNI that is different from the actual request Host in back-to-origin requests, which is the custom SNI specified here.
       // 
       // > This parameter is required only when **SniEnabled** is set to **true**, which indicates that back-to-origin SNI is enabled.
       shared_ptr<string> sniHost_ {};
-      // Specifies whether to allow WAF to overwrite WL-Proxy-Client-IP. Valid values:
+      // Specifies whether to allow WAF to overwrite the WL-Proxy-Client-IP header. Valid values:
       // 
-      // - **true** (default): allows WAF to overwrite WL-Proxy-Client-IP.
+      // - **true** (default): allows WAF to overwrite the header.
       // 
-      // - **false**: does not allow WAF to overwrite WL-Proxy-Client-IP.
+      // - **false**: does not allow WAF to overwrite the header.
       shared_ptr<bool> WLProxyClientIp_ {};
-      // Specifies whether to allow WAF to overwrite Web-Server-Type. Valid values:
+      // Specifies whether to allow WAF to overwrite the Web-Server-Type header. Valid values:
       // 
-      // - **true** (default): allows WAF to overwrite Web-Server-Type.
+      // - **true** (default): allows WAF to overwrite the header.
       // 
-      // - **false**: does not allow WAF to overwrite Web-Server-Type.
+      // - **false**: does not allow WAF to overwrite the header.
       shared_ptr<bool> webServerType_ {};
       // The write timeout period. Unit: seconds.
       // Valid values: 1 to 3600.
       // Default value: 120.
       shared_ptr<int32_t> writeTimeout_ {};
-      // Specifies whether to allow WAF to overwrite X-Client-IP. Valid values:
+      // Specifies whether to allow WAF to overwrite the X-Client-IP header. Valid values:
       // 
-      // - **true** (default): allows WAF to overwrite X-Client-IP.
+      // - **true** (default): allows WAF to overwrite the header.
       // 
-      // - **false**: does not allow WAF to overwrite X-Client-IP.
+      // - **false**: does not allow WAF to overwrite the header.
       shared_ptr<bool> XClientIp_ {};
-      // Specifies whether to allow WAF to overwrite X-True-IP. Valid values:
+      // Specifies whether to allow WAF to overwrite the X-True-IP header. Valid values:
       // 
-      // - **true** (default): allows WAF to overwrite X-True-IP.
+      // - **true** (default): allows WAF to overwrite the header.
       // 
-      // - **false**: does not allow WAF to overwrite X-True-IP.
+      // - **false**: does not allow WAF to overwrite the header.
       shared_ptr<bool> XTrueIp_ {};
-      // Specifies whether to pass the WAF protocol by using X-Forwarded-Proto. Valid values:
+      // Specifies whether to pass the WAF protocol by using the X-Forwarded-Proto header. Valid values:
       // 
       // - **true** (default): passes the WAF protocol.
       // 
@@ -883,23 +883,23 @@ namespace Models
       // 
       // - **false** (default): disables an exclusive IP address.
       shared_ptr<bool> exclusiveIp_ {};
-      // Specifies whether to enable forced HTTPS redirection. This parameter is used only when HttpsPorts is not empty, which indicates that the domain name uses the HTTPS protocol, and HttpPorts is empty, which indicates that the domain name does not use the HTTP protocol. Valid values:
+      // Specifies whether to enable force redirect to HTTPS. This parameter is used only when HttpsPorts is not empty, which indicates that the domain name uses the HTTPS protocol, and HttpPorts is empty, which indicates that the domain name does not use the HTTP protocol. Valid values:
       // 
-      // - **true**: enables forced HTTPS redirection.
+      // - **true**: enables force redirect to HTTPS.
       // 
-      // - **false**: disables forced HTTPS redirection.
+      // - **false**: disables force redirect to HTTPS.
       shared_ptr<bool> focusHttps_ {};
       // Specifies whether HTTP Strict Transport Security (HSTS) includes subdomains. Valid values:
       // 
-      // - **true**: includes subdomains.
+      // - **true**: enabled.
       // 
-      // - **false**: does not include subdomains.
+      // - **false**: disabled.
       shared_ptr<bool> hstsIncludeSubDomain_ {};
-      // The HSTS expiration time. Unit: seconds.
+      // The expiration time of HSTS, in seconds.
       shared_ptr<int64_t> hstsMaxAge_ {};
-      // Specifies whether to enable HSTS preload. Default value: false. Valid values:
-      // - true: enables HSTS preload.
-      // - false: disables HSTS preload.
+      // Specifies whether to enable HSTS preload. Default value: disabled. Valid values:
+      // - true: enabled.
+      // - false: disabled.
       shared_ptr<bool> hstsPreload_ {};
       // Specifies whether to enable HTTP/2. This parameter is used only when **HttpsPorts** is not empty, which indicates that the domain name uses the HTTPS protocol. Valid values:
       // 
@@ -907,9 +907,9 @@ namespace Models
       // 
       // - **false** (default): disables HTTP/2.
       shared_ptr<bool> http2Enabled_ {};
-      // The listening ports for the HTTP protocol.
+      // The HTTP listening ports.
       shared_ptr<vector<int32_t>> httpPorts_ {};
-      // The listening ports for the HTTPS protocol.
+      // The HTTPS listening ports.
       shared_ptr<vector<int32_t>> httpsPorts_ {};
       // Specifies whether to enable IPv6. Valid values:
       // 
@@ -917,7 +917,7 @@ namespace Models
       // 
       // - **false** (default): disables IPv6.
       shared_ptr<bool> IPv6Enabled_ {};
-      // The type of protection resource to be used. Valid values:
+      // The type of protection resource to use. Valid values:
       // 
       // - **share** (default): uses a shared cluster.
       // 
@@ -939,7 +939,7 @@ namespace Models
       // - **tlsv1.2**: supports TLS 1.2 and later versions. This value provides good compatibility and the highest security.
       // - **tlsv1.3**: supports only TLS 1.3. This value provides the highest security but lower compatibility.
       shared_ptr<string> TLSVersion_ {};
-      // The method used by WAF to obtain the actual IP address of the client. Valid values:
+      // The method that WAF uses to obtain the actual IP address of the client. Valid values:
       // 
       // - **0** (default): The client access traffic is not forwarded by other Layer 7 proxies before it reaches WAF.
       // 
@@ -1029,7 +1029,7 @@ namespace Models
     // >
     // > If the value is **hybrid_cloud_cname** and public cloud disaster recovery is disabled, you do not need to authenticate the domain name ownership and can directly invoke this operation.
     shared_ptr<string> accessType_ {};
-    // The name of the domain name.
+    // The domain name.
     // 
     // This parameter is required.
     shared_ptr<string> domain_ {};
@@ -1056,7 +1056,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The ID of the Alibaba Cloud resource group.
     shared_ptr<string> resourceManagerResourceGroupId_ {};
-    // The list of tags. A maximum of 20 tags are supported.
+    // The list of tags. You can specify up to 20 tags.
     shared_ptr<vector<CreateDomainRequest::Tag>> tag_ {};
   };
 

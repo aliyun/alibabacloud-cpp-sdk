@@ -103,15 +103,15 @@ namespace Models
       shared_ptr<string> accountName_ {};
       // The status of the member accounts. Valid values:
       // 
-      // - **enabled**: The member accounts is managed.
+      // - **enabled**: The member accounts are managed.
       // 
-      // - **disabled**: The member accounts is not managed.
+      // - **disabled**: The member accounts are not managed.
       // 
-      // - **disabling**: The member accounts is being deleted.
+      // - **disabling**: The member accounts are being deleted.
       shared_ptr<string> accountStatus_ {};
       // The description of the member accounts.
       shared_ptr<string> description_ {};
-      // The time when the member accounts was added.
+      // The time when the member accounts were added.
       shared_ptr<int64_t> gmtCreate_ {};
     };
 
@@ -134,9 +134,9 @@ namespace Models
 
 
   protected:
-    // The information about the member accounts.
+    // The information about the queried member accounts.
     shared_ptr<vector<DescribeMemberAccountsResponseBody::AccountInfos>> accountInfos_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

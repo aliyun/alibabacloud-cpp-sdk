@@ -123,7 +123,7 @@ namespace Models
   protected:
     // The WAF protection scenario to be created.
     // 
-    // Valid values when the protection rule type **DefenseType** is set to **template**:
+    // Valid values when **DefenseType** is set to **template**:
     // 
     // - **waf_group**: basic protection.
     // - **waf_base**: new version of web core protection.
@@ -138,11 +138,11 @@ namespace Models
     // 
     // - **region_block**: area blocking.
     // 
-    // - **custom_response**: custom response of the old version.
+    // - **custom_response**: legacy custom response.
     // 
     // - **cc**: HTTP flood protection.
     // 
-    // - **tamperproof**: web tamper-proofing.
+    // - **tamperproof**: web tamper proofing.
     // 
     // - **dlp**: data leak prevention.
     // 
@@ -151,24 +151,24 @@ namespace Models
     // - **bot_manager**: bot management.
     // 
     // 
-    // Valid values when the protection rule type **DefenseType** is set to **resource**:
+    // Valid values when **DefenseType** is set to **resource**:
     // 
-    // -  **account_identifier**: account extraction.
+    // -  **account_identifier**: account fetch.
     // 
-    // - **custom_response**: custom response of the new version.
+    // - **custom_response**: new version of custom response.
     // 
     // - **waf_codec**: decoding.
     // 
     // - **websdk**: WebSDK integration.
     // 
-    // Valid values when the protection rule type **DefenseType** is set to **global**:
+    // Valid values when **DefenseType** is set to **global**:
     // 
     // -  **regular_custom**: custom regular expressions.
     // 
     // - **address_book**: address book.
     // 
-    // - **custom_response**: custom response of the new version.
-    // > For globally configured custom responses, you can reference them under protected objects or rules. When custom response rules are referenced at different dimensions, the actual effective priority is: rule level > protected object level > default page.
+    // - **custom_response**: new version of custom response.
+    // >  For globally configured custom responses, you can reference them in protected objects or rules. If custom response rules are configured and referenced at different dimensions, the actual effective priority is: rule level > protected object level > default page.
     // 
     // This parameter is required.
     shared_ptr<string> defenseScene_ {};
@@ -179,6 +179,7 @@ namespace Models
     // - **false**: initiates a normal request. The system performs the operations specified in the request after the check succeeds.
     shared_ptr<bool> dryRun_ {};
     // Instance ID of the WAF instance.
+    // 
     // > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query instance ID of your WAF instance.
     // 
     // This parameter is required.
@@ -189,18 +190,18 @@ namespace Models
     // 
     // - **ap-southeast-1**: outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
-    // The protected object corresponding to the created rule.
+    // The protected object to which the created rule applies.
     // > This parameter is required only when **DefenseType** is set to **resource**.
     shared_ptr<string> resource_ {};
     // The ID of the Alibaba Cloud resource group.
     shared_ptr<string> resourceManagerResourceGroupId_ {};
-    // The type of the protected target. This parameter applies to rules where **DefenseType** is set to **resource**. Valid values:
+    // The type of the protected object. This parameter applies to rules where **DefenseType** is set to **resource**. Valid values:
     // 
     // - **single** (default): a single protected object.
     // - **group**: a protection group.
     shared_ptr<string> resourceType_ {};
-    // The rule configuration content, which is converted into a string in JSON format constructed by a series of parameters.
-    // > The specific parameters involved vary depending on the specified **protection rule type** (**DefenseScene**). For more information, see **Protection rule parameter description**.
+    // The rule configuration content, which is a JSON string constructed from a series of parameters.
+    // >  The specific parameters involved vary depending on the specified **protection rule type** (**DefenseScene**). For more information, see **Protection rule parameter description**.
     // 
     // This parameter is required.
     shared_ptr<string> rules_ {};

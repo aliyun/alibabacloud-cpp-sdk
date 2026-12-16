@@ -160,7 +160,7 @@ namespace Models
     // >
     // > If the value is **hybrid_cloud_cname** and public cloud disaster recovery is disabled, you do not need to authenticate the domain name ownership and can directly invoke this operation.
     shared_ptr<string> accessType_ {};
-    // The name of the domain name.
+    // The domain name.
     // 
     // This parameter is required.
     shared_ptr<string> domain_ {};
@@ -187,7 +187,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The ID of the Alibaba Cloud resource group.
     shared_ptr<string> resourceManagerResourceGroupId_ {};
-    // The list of tags. A maximum of 20 tags are supported.
+    // The list of tags. You can specify up to 20 tags.
     shared_ptr<vector<CreateDomainShrinkRequest::Tag>> tag_ {};
   };
 

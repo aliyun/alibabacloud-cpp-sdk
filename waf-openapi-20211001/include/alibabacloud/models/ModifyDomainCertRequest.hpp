@@ -112,27 +112,27 @@ namespace Models
     shared_ptr<string> certId_ {};
     // The type of the cipher suite.
     shared_ptr<string> cipherSuite_ {};
-    // The specific custom cipher suites to add. This parameter is used only when **CipherSuite** is set to **99**.
+    // The custom cipher suites to be added. This parameter is used only when **CipherSuite** is set to **99**.
     shared_ptr<vector<string>> customCiphers_ {};
-    // The domain name that you want to manage.
+    // The domain name.
     // 
     // This parameter is required.
     shared_ptr<string> domain_ {};
-    // Specifies whether TLS 1.3 is supported. Valid values:
+    // Specifies whether to support TLS 1.3. Valid values:
     // 
-    // - **true**: TLS 1.3 is supported.
+    // - **true**: supports TLS 1.3.
     // 
-    // - **false**: TLS 1.3 is not supported.
+    // - **false**: does not support TLS 1.3.
     // 
-    // > This parameter is used only when HttpsPorts is not empty, which indicates that the domain name uses the HTTPS protocol. When TLSVersion is set to tlsv1.3, this value must be true.
+    // > This parameter is used only when HttpsPorts is not empty, which indicates that the domain name uses HTTPS. When TLSVersion is set to tlsv1.3, this parameter must be set to true.
     shared_ptr<bool> enableTLSv3_ {};
     // The ID of the WAF instance.
     // 
-    // > You can call [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) to query the ID of the current WAF instance.
+    // > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The region where the WAF instance is deployed. Valid values:
+    // The region where the WAF instance resides. Valid values:
     // 
     // - **cn-hangzhou**: the Chinese mainland.
     // 

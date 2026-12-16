@@ -81,7 +81,7 @@ namespace Models
     // 
     // - **disabled**: The member account is not managed.
     // 
-    // - **disabling**: The member account is being removed.
+    // - **disabling**: The member account is being deleted.
     shared_ptr<string> accountStatus_ {};
     // Instance ID of the WAF instance.
     // 
@@ -89,7 +89,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The region where the WAF instance is deployed. Valid values:
+    // The region where the WAF instance resides. Valid values:
     // 
     // - **cn-hangzhou**: the Chinese mainland.
     // 
@@ -97,7 +97,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The ID of the Alibaba Cloud resource group.
     shared_ptr<string> resourceManagerResourceGroupId_ {};
-    // The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
+    // The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the IP address.
     shared_ptr<string> sourceIp_ {};
   };
 

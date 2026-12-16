@@ -146,7 +146,7 @@ namespace Models
 
   protected:
     // The list of certificates.
-    // > You must enter all certificate IDs, including the default certificate ID and all extension certificate IDs. After you submit the request, WAF compares the submitted certificate IDs with the existing ones. WAF adds the new certificate IDs and deletes the missing ones. Services associated with the deleted certificates may be affected.
+    // > You must enter all certificate IDs, including the default certificate ID and all extension certificate IDs. After you submit the request, WAF compares the submitted certificate IDs with the existing ones. WAF adds the new certificate IDs and deletes the missing ones. If a certificate ID is deleted, the related services may be affected.
     // 
     // This parameter is required.
     shared_ptr<vector<ModifyCloudResourceCertRequest::Certificates>> certificates_ {};
@@ -155,6 +155,7 @@ namespace Models
     // > You can call the [CreateCloudResource](https://help.aliyun.com/document_detail/2839876.html) operation to add a resource and view the resource ID in the response.
     shared_ptr<string> cloudResourceId_ {};
     // Instance ID of the WAF instance.
+    // 
     // > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query instance ID of the WAF instance.
     // 
     // This parameter is required.
