@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_CREATENODEGROUPREQUEST_HPP_
 #define ALIBABACLOUD_MODELS_CREATENODEGROUPREQUEST_HPP_
 #include <darabonba/Core.hpp>
+#include <vector>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -42,6 +43,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(KeyPairName, keyPairName_);
         DARABONBA_PTR_TO_JSON(LoginPassword, loginPassword_);
         DARABONBA_PTR_TO_JSON(MachineType, machineType_);
+        DARABONBA_PTR_TO_JSON(NetworkInterface, networkInterface_);
         DARABONBA_PTR_TO_JSON(NodeGroupDescription, nodeGroupDescription_);
         DARABONBA_PTR_TO_JSON(NodeGroupName, nodeGroupName_);
         DARABONBA_PTR_TO_JSON(RamRoleName, ramRoleName_);
@@ -56,6 +58,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(KeyPairName, keyPairName_);
         DARABONBA_PTR_FROM_JSON(LoginPassword, loginPassword_);
         DARABONBA_PTR_FROM_JSON(MachineType, machineType_);
+        DARABONBA_PTR_FROM_JSON(NetworkInterface, networkInterface_);
         DARABONBA_PTR_FROM_JSON(NodeGroupDescription, nodeGroupDescription_);
         DARABONBA_PTR_FROM_JSON(NodeGroupName, nodeGroupName_);
         DARABONBA_PTR_FROM_JSON(RamRoleName, ramRoleName_);
@@ -139,9 +142,9 @@ namespace Models
 
 
       protected:
-        // The cloud disk type. Valid values:
+        // The category of the cloud disk. Valid values:
         // 
-        //  - cloud_essd: ESSD.
+        //  - cloud_essd: ESSD cloud disk (not standard SSD).
         shared_ptr<string> category_ {};
         // Specifies whether to encrypt the system cloud disk. Valid values:
         // - true: Encrypts the system cloud disk.
@@ -152,28 +155,83 @@ namespace Models
         // 
         // >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk to ensure that the created cloud disk uses the key of the account that receives the shared image.
         // 
-        // > System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D and Singapore Zone A.
+        // > System cloud disk encryption during instance creation is not supported in China (Hong Kong) Zone D and Singapore Zone A.
         shared_ptr<bool> encrypted_ {};
-        // The KMS key ID corresponding to the system cloud disk.
+        // The KMS key ID for the system cloud disk.
         // 
-        // If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+        // If the Encrypted Settings is true but KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
         // - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.
         // - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
-        // - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
+        // - If the cloud disk is created in a region where account-level default encryption for Elastic Block Storage (EBS) is enabled, the specified account-level key is used by default.
         // - In other cases, the service key is used by default.
         shared_ptr<string> KMSKeyId_ {};
-        // The performance level of the ESSD when used as the system cloud disk. Valid values:
-        // - PL0: Up to 10,000 random read/write IOPS per disk.
-        // - PL1: Up to 50,000 random read/write IOPS per disk.
+        // The performance level Settings of the ESSD cloud disk used as the system cloud disk. Note that this applies to ESSD rather than standard SSD. Valid values:
+        // - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
+        // - PL1: A single disk can deliver up to 50,000 random read/write IOPS.
         shared_ptr<string> performanceLevel_ {};
-        // The size of the system cloud disk. Unit: GB.
+        // The size of the cloud disk. Unit: GB.
         shared_ptr<int32_t> size_ {};
+      };
+
+      class NetworkInterface : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const NetworkInterface& obj) { 
+          DARABONBA_PTR_TO_JSON(NetworkInterfaceTrafficMode, networkInterfaceTrafficMode_);
+          DARABONBA_PTR_TO_JSON(NetworkInterfaceType, networkInterfaceType_);
+          DARABONBA_PTR_TO_JSON(QueuePairNumber, queuePairNumber_);
+        };
+        friend void from_json(const Darabonba::Json& j, NetworkInterface& obj) { 
+          DARABONBA_PTR_FROM_JSON(NetworkInterfaceTrafficMode, networkInterfaceTrafficMode_);
+          DARABONBA_PTR_FROM_JSON(NetworkInterfaceType, networkInterfaceType_);
+          DARABONBA_PTR_FROM_JSON(QueuePairNumber, queuePairNumber_);
+        };
+        NetworkInterface() = default ;
+        NetworkInterface(const NetworkInterface &) = default ;
+        NetworkInterface(NetworkInterface &&) = default ;
+        NetworkInterface(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~NetworkInterface() = default ;
+        NetworkInterface& operator=(const NetworkInterface &) = default ;
+        NetworkInterface& operator=(NetworkInterface &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->networkInterfaceTrafficMode_ == nullptr
+        && this->networkInterfaceType_ == nullptr && this->queuePairNumber_ == nullptr; };
+        // networkInterfaceTrafficMode Field Functions 
+        bool hasNetworkInterfaceTrafficMode() const { return this->networkInterfaceTrafficMode_ != nullptr;};
+        void deleteNetworkInterfaceTrafficMode() { this->networkInterfaceTrafficMode_ = nullptr;};
+        inline string getNetworkInterfaceTrafficMode() const { DARABONBA_PTR_GET_DEFAULT(networkInterfaceTrafficMode_, "") };
+        inline NetworkInterface& setNetworkInterfaceTrafficMode(string networkInterfaceTrafficMode) { DARABONBA_PTR_SET_VALUE(networkInterfaceTrafficMode_, networkInterfaceTrafficMode) };
+
+
+        // networkInterfaceType Field Functions 
+        bool hasNetworkInterfaceType() const { return this->networkInterfaceType_ != nullptr;};
+        void deleteNetworkInterfaceType() { this->networkInterfaceType_ = nullptr;};
+        inline string getNetworkInterfaceType() const { DARABONBA_PTR_GET_DEFAULT(networkInterfaceType_, "") };
+        inline NetworkInterface& setNetworkInterfaceType(string networkInterfaceType) { DARABONBA_PTR_SET_VALUE(networkInterfaceType_, networkInterfaceType) };
+
+
+        // queuePairNumber Field Functions 
+        bool hasQueuePairNumber() const { return this->queuePairNumber_ != nullptr;};
+        void deleteQueuePairNumber() { this->queuePairNumber_ = nullptr;};
+        inline int32_t getQueuePairNumber() const { DARABONBA_PTR_GET_DEFAULT(queuePairNumber_, 0) };
+        inline NetworkInterface& setQueuePairNumber(int32_t queuePairNumber) { DARABONBA_PTR_SET_VALUE(queuePairNumber_, queuePairNumber) };
+
+
+      protected:
+        // The traffic mode of the network interface. Valid values: Standard: uses the TCP traffic mode (default). HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA traffic mode.
+        shared_ptr<string> networkInterfaceTrafficMode_ {};
+        // The type of elastic network interfaces (ENIs). Valid value: Primary: primary network interface controller (NIC).
+        shared_ptr<string> networkInterfaceType_ {};
+        // The number of queue pairs for the RDMA network interface. If you want to attach multiple RDMA network interfaces to the instance, we recommend that you manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the number of network interfaces you plan to use. Make sure that the total number of queue pairs for all network interfaces does not exceed the maximum value allowed for the instance type. Call the DescribeNodeType operation to view the upper limit of the instance type. Note: This parameter takes effect only when NetworkInterfaceTrafficMode is set to HighPerformance. If you do not specify this parameter, the primary network interface uses the maximum number of queue pairs allowed for the instance type, which is 120.
+        shared_ptr<int32_t> queuePairNumber_ {};
       };
 
       virtual bool empty() const override { return this->az_ == nullptr
         && this->fileSystemMountEnabled_ == nullptr && this->imageId_ == nullptr && this->keyPairName_ == nullptr && this->loginPassword_ == nullptr && this->machineType_ == nullptr
-        && this->nodeGroupDescription_ == nullptr && this->nodeGroupName_ == nullptr && this->ramRoleName_ == nullptr && this->systemDisk_ == nullptr && this->userData_ == nullptr
-        && this->virtualGpuEnabled_ == nullptr; };
+        && this->networkInterface_ == nullptr && this->nodeGroupDescription_ == nullptr && this->nodeGroupName_ == nullptr && this->ramRoleName_ == nullptr && this->systemDisk_ == nullptr
+        && this->userData_ == nullptr && this->virtualGpuEnabled_ == nullptr; };
       // az Field Functions 
       bool hasAz() const { return this->az_ != nullptr;};
       void deleteAz() { this->az_ = nullptr;};
@@ -214,6 +272,15 @@ namespace Models
       void deleteMachineType() { this->machineType_ = nullptr;};
       inline string getMachineType() const { DARABONBA_PTR_GET_DEFAULT(machineType_, "") };
       inline NodeGroup& setMachineType(string machineType) { DARABONBA_PTR_SET_VALUE(machineType_, machineType) };
+
+
+      // networkInterface Field Functions 
+      bool hasNetworkInterface() const { return this->networkInterface_ != nullptr;};
+      void deleteNetworkInterface() { this->networkInterface_ = nullptr;};
+      inline const vector<NodeGroup::NetworkInterface> & getNetworkInterface() const { DARABONBA_PTR_GET_CONST(networkInterface_, vector<NodeGroup::NetworkInterface>) };
+      inline vector<NodeGroup::NetworkInterface> getNetworkInterface() { DARABONBA_PTR_GET(networkInterface_, vector<NodeGroup::NetworkInterface>) };
+      inline NodeGroup& setNetworkInterface(const vector<NodeGroup::NetworkInterface> & networkInterface) { DARABONBA_PTR_SET_VALUE(networkInterface_, networkInterface) };
+      inline NodeGroup& setNetworkInterface(vector<NodeGroup::NetworkInterface> && networkInterface) { DARABONBA_PTR_SET_RVALUE(networkInterface_, networkInterface) };
 
 
       // nodeGroupDescription Field Functions 
@@ -279,19 +346,21 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> machineType_ {};
+      // The parameters related to the network interface.
+      shared_ptr<vector<NodeGroup::NetworkInterface>> networkInterface_ {};
       // The description of the node group.
       shared_ptr<string> nodeGroupDescription_ {};
       // The name of the node group.
       // 
       // This parameter is required.
       shared_ptr<string> nodeGroupName_ {};
-      // The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun AI Computing Service. Note: You cannot clear an existing role.
+      // The name of the RAM role for the node. You can call the ListRoles API operation of Resource Access Management (RAM) to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun Intelligent Computing. Note: You cannot clear an existing role.
       shared_ptr<string> ramRoleName_ {};
-      // The system cloud disk configuration of the node.
+      // The configuration details of the system cloud disk for the node.
       shared_ptr<NodeGroup::SystemDisk> systemDisk_ {};
       // The custom executable shell script. The script must be Base64-encoded. The maximum size of the raw data is 16 KB.
       shared_ptr<string> userData_ {};
-      // Specifies whether to enable vGPU splitting.
+      // Specifies whether to enable GPU virtualization splitting.
       shared_ptr<bool> virtualGpuEnabled_ {};
     };
 

@@ -187,13 +187,13 @@ namespace Models
 
 
   protected:
-    // The description of the cluster.
+    // The cluster description.
     shared_ptr<string> clusterDescription_ {};
-    // The name of the cluster.
+    // The cluster name.
     shared_ptr<string> clusterName_ {};
-    // The type of the cluster.
+    // The cluster type.
     shared_ptr<string> clusterType_ {};
-    // The components (software instances).
+    // The components, which are software instances.
     shared_ptr<string> componentsShrink_ {};
     // The cluster number.
     shared_ptr<string> hpnZone_ {};
