@@ -63,7 +63,7 @@ namespace Models
     shared_ptr<string> commandPreview_ {};
     // The explicitly overridden model startup command. This parameter is empty if not configured.
     shared_ptr<string> directCommand_ {};
-    // The default model parameters for the inference engine. The case of business keys and the value types of nested JSON are preserved.
+    // The default model parameters of the inference engine. The case of business keys and the value types of nested JSON are preserved.
     Darabonba::Json modelParams_ {};
   };
 

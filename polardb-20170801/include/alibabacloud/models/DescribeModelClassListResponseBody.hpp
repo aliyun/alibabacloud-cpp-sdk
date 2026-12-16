@@ -155,19 +155,19 @@ namespace Models
       shared_ptr<string> classCode_ {};
       // The number of CPU cores for the specification.
       shared_ptr<int32_t> cpu_ {};
-      // The default model capacity for the specification.
+      // The default model capacity of the specification.
       shared_ptr<int64_t> defaultCapacity_ {};
       // The default inference engine used for the specification.
       shared_ptr<string> defaultEngine_ {};
       // The startup configurations indexed by inference engine name.
       shared_ptr<map<string, ItemsEngineConfigsValue>> engineConfigs_ {};
-      // The hourly price converted by dividing the discounted monthly subscription price by 720, in CNY. If price inquiry is unavailable, an empty string is returned.
+      // The hourly price converted by dividing the discounted monthly subscription price by 720, in CNY. This parameter is an empty string if the price inquiry is unavailable.
       shared_ptr<string> hourlyConvertedPrice_ {};
       // The memory size of the specification, in GB.
       shared_ptr<int32_t> memoryClass_ {};
-      // The discounted monthly subscription price of the specification for the customer, in CNY. If price inquiry is unavailable, an empty string is returned.
+      // The discounted monthly subscription price of the specification for the customer, in CNY. This parameter is an empty string if the price inquiry is unavailable.
       shared_ptr<string> monthlyDiscountPrice_ {};
-      // The original monthly subscription price of the specification, in CNY. If price inquiry is unavailable, an empty string is returned.
+      // The original monthly subscription price of the specification, in CNY. This parameter is an empty string if the price inquiry is unavailable.
       shared_ptr<string> monthlyOriginalPrice_ {};
       // The list of inference engines supported by the specification.
       shared_ptr<vector<string>> supportedEngines_ {};
