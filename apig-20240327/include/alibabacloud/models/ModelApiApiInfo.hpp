@@ -43,6 +43,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(policyConfigs, policyConfigs_);
       DARABONBA_PTR_TO_JSON(protocols, protocols_);
       DARABONBA_PTR_TO_JSON(publishedEndpoints, publishedEndpoints_);
+      DARABONBA_PTR_TO_JSON(publishedExecution, publishedExecution_);
       DARABONBA_PTR_TO_JSON(resourceGroupId, resourceGroupId_);
       DARABONBA_PTR_TO_JSON(status, status_);
       DARABONBA_PTR_TO_JSON(type, type_);
@@ -71,6 +72,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(policyConfigs, policyConfigs_);
       DARABONBA_PTR_FROM_JSON(protocols, protocols_);
       DARABONBA_PTR_FROM_JSON(publishedEndpoints, publishedEndpoints_);
+      DARABONBA_PTR_FROM_JSON(publishedExecution, publishedExecution_);
       DARABONBA_PTR_FROM_JSON(resourceGroupId, resourceGroupId_);
       DARABONBA_PTR_FROM_JSON(status, status_);
       DARABONBA_PTR_FROM_JSON(type, type_);
@@ -87,6 +89,369 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    class PublishedExecution : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const PublishedExecution& obj) { 
+        DARABONBA_PTR_TO_JSON(endpoints, endpoints_);
+        DARABONBA_PTR_TO_JSON(state, state_);
+      };
+      friend void from_json(const Darabonba::Json& j, PublishedExecution& obj) { 
+        DARABONBA_PTR_FROM_JSON(endpoints, endpoints_);
+        DARABONBA_PTR_FROM_JSON(state, state_);
+      };
+      PublishedExecution() = default ;
+      PublishedExecution(const PublishedExecution &) = default ;
+      PublishedExecution(PublishedExecution &&) = default ;
+      PublishedExecution(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~PublishedExecution() = default ;
+      PublishedExecution& operator=(const PublishedExecution &) = default ;
+      PublishedExecution& operator=(PublishedExecution &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class Endpoints : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const Endpoints& obj) { 
+          DARABONBA_PTR_TO_JSON(deliveryMode, deliveryMode_);
+          DARABONBA_PTR_TO_JSON(endpoint, endpoint_);
+          DARABONBA_PTR_TO_JSON(entries, entries_);
+        };
+        friend void from_json(const Darabonba::Json& j, Endpoints& obj) { 
+          DARABONBA_PTR_FROM_JSON(deliveryMode, deliveryMode_);
+          DARABONBA_PTR_FROM_JSON(endpoint, endpoint_);
+          DARABONBA_PTR_FROM_JSON(entries, entries_);
+        };
+        Endpoints() = default ;
+        Endpoints(const Endpoints &) = default ;
+        Endpoints(Endpoints &&) = default ;
+        Endpoints(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~Endpoints() = default ;
+        Endpoints& operator=(const Endpoints &) = default ;
+        Endpoints& operator=(Endpoints &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class Entries : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Entries& obj) { 
+            DARABONBA_PTR_TO_JSON(directSupply, directSupply_);
+            DARABONBA_PTR_TO_JSON(directSupplyModel, directSupplyModel_);
+            DARABONBA_PTR_TO_JSON(fallbacks, fallbacks_);
+            DARABONBA_PTR_TO_JSON(modelCardId, modelCardId_);
+            DARABONBA_PTR_TO_JSON(name, name_);
+            DARABONBA_PTR_TO_JSON(policy, policy_);
+            DARABONBA_PTR_TO_JSON(primaryTargets, primaryTargets_);
+            DARABONBA_PTR_TO_JSON(reasons, reasons_);
+          };
+          friend void from_json(const Darabonba::Json& j, Entries& obj) { 
+            DARABONBA_PTR_FROM_JSON(directSupply, directSupply_);
+            DARABONBA_PTR_FROM_JSON(directSupplyModel, directSupplyModel_);
+            DARABONBA_PTR_FROM_JSON(fallbacks, fallbacks_);
+            DARABONBA_PTR_FROM_JSON(modelCardId, modelCardId_);
+            DARABONBA_PTR_FROM_JSON(name, name_);
+            DARABONBA_PTR_FROM_JSON(policy, policy_);
+            DARABONBA_PTR_FROM_JSON(primaryTargets, primaryTargets_);
+            DARABONBA_PTR_FROM_JSON(reasons, reasons_);
+          };
+          Entries() = default ;
+          Entries(const Entries &) = default ;
+          Entries(Entries &&) = default ;
+          Entries(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Entries() = default ;
+          Entries& operator=(const Entries &) = default ;
+          Entries& operator=(Entries &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          class Reasons : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const Reasons& obj) { 
+              DARABONBA_PTR_TO_JSON(code, code_);
+              DARABONBA_PTR_TO_JSON(name, name_);
+            };
+            friend void from_json(const Darabonba::Json& j, Reasons& obj) { 
+              DARABONBA_PTR_FROM_JSON(code, code_);
+              DARABONBA_PTR_FROM_JSON(name, name_);
+            };
+            Reasons() = default ;
+            Reasons(const Reasons &) = default ;
+            Reasons(Reasons &&) = default ;
+            Reasons(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~Reasons() = default ;
+            Reasons& operator=(const Reasons &) = default ;
+            Reasons& operator=(Reasons &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            virtual bool empty() const override { return this->code_ == nullptr
+        && this->name_ == nullptr; };
+            // code Field Functions 
+            bool hasCode() const { return this->code_ != nullptr;};
+            void deleteCode() { this->code_ = nullptr;};
+            inline string getCode() const { DARABONBA_PTR_GET_DEFAULT(code_, "") };
+            inline Reasons& setCode(string code) { DARABONBA_PTR_SET_VALUE(code_, code) };
+
+
+            // name Field Functions 
+            bool hasName() const { return this->name_ != nullptr;};
+            void deleteName() { this->name_ = nullptr;};
+            inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
+            inline Reasons& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+          protected:
+            // The reason. Valid values: NotConfigured, BackupFiltered, PrimaryUnavailable, and PolicyUnsupported.
+            shared_ptr<string> code_ {};
+            // The display name of the filtered fallback.
+            shared_ptr<string> name_ {};
+          };
+
+          class PrimaryTargets : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const PrimaryTargets& obj) { 
+              DARABONBA_PTR_TO_JSON(name, name_);
+              DARABONBA_PTR_TO_JSON(slot, slot_);
+              DARABONBA_PTR_TO_JSON(weight, weight_);
+            };
+            friend void from_json(const Darabonba::Json& j, PrimaryTargets& obj) { 
+              DARABONBA_PTR_FROM_JSON(name, name_);
+              DARABONBA_PTR_FROM_JSON(slot, slot_);
+              DARABONBA_PTR_FROM_JSON(weight, weight_);
+            };
+            PrimaryTargets() = default ;
+            PrimaryTargets(const PrimaryTargets &) = default ;
+            PrimaryTargets(PrimaryTargets &&) = default ;
+            PrimaryTargets(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~PrimaryTargets() = default ;
+            PrimaryTargets& operator=(const PrimaryTargets &) = default ;
+            PrimaryTargets& operator=(PrimaryTargets &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            virtual bool empty() const override { return this->name_ == nullptr
+        && this->slot_ == nullptr && this->weight_ == nullptr; };
+            // name Field Functions 
+            bool hasName() const { return this->name_ != nullptr;};
+            void deleteName() { this->name_ = nullptr;};
+            inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
+            inline PrimaryTargets& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+            // slot Field Functions 
+            bool hasSlot() const { return this->slot_ != nullptr;};
+            void deleteSlot() { this->slot_ = nullptr;};
+            inline string getSlot() const { DARABONBA_PTR_GET_DEFAULT(slot_, "") };
+            inline PrimaryTargets& setSlot(string slot) { DARABONBA_PTR_SET_VALUE(slot_, slot) };
+
+
+            // weight Field Functions 
+            bool hasWeight() const { return this->weight_ != nullptr;};
+            void deleteWeight() { this->weight_ = nullptr;};
+            inline int32_t getWeight() const { DARABONBA_PTR_GET_DEFAULT(weight_, 0) };
+            inline PrimaryTargets& setWeight(int32_t weight) { DARABONBA_PTR_SET_VALUE(weight_, weight) };
+
+
+          protected:
+            // The display name of the target.
+            shared_ptr<string> name_ {};
+            // The Auto slot.
+            shared_ptr<string> slot_ {};
+            // The weight of the positive-weight target.
+            shared_ptr<int32_t> weight_ {};
+          };
+
+          class Fallbacks : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const Fallbacks& obj) { 
+              DARABONBA_PTR_TO_JSON(name, name_);
+              DARABONBA_PTR_TO_JSON(source, source_);
+            };
+            friend void from_json(const Darabonba::Json& j, Fallbacks& obj) { 
+              DARABONBA_PTR_FROM_JSON(name, name_);
+              DARABONBA_PTR_FROM_JSON(source, source_);
+            };
+            Fallbacks() = default ;
+            Fallbacks(const Fallbacks &) = default ;
+            Fallbacks(Fallbacks &&) = default ;
+            Fallbacks(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~Fallbacks() = default ;
+            Fallbacks& operator=(const Fallbacks &) = default ;
+            Fallbacks& operator=(Fallbacks &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            virtual bool empty() const override { return this->name_ == nullptr
+        && this->source_ == nullptr; };
+            // name Field Functions 
+            bool hasName() const { return this->name_ != nullptr;};
+            void deleteName() { this->name_ = nullptr;};
+            inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
+            inline Fallbacks& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+            // source Field Functions 
+            bool hasSource() const { return this->source_ != nullptr;};
+            void deleteSource() { this->source_ = nullptr;};
+            inline string getSource() const { DARABONBA_PTR_GET_DEFAULT(source_, "") };
+            inline Fallbacks& setSource(string source) { DARABONBA_PTR_SET_VALUE(source_, source) };
+
+
+          protected:
+            // The display name of the target.
+            shared_ptr<string> name_ {};
+            // The source. Valid values: Explicit, Logical, and Platform.
+            shared_ptr<string> source_ {};
+          };
+
+          virtual bool empty() const override { return this->directSupply_ == nullptr
+        && this->directSupplyModel_ == nullptr && this->fallbacks_ == nullptr && this->modelCardId_ == nullptr && this->name_ == nullptr && this->policy_ == nullptr
+        && this->primaryTargets_ == nullptr && this->reasons_ == nullptr; };
+          // directSupply Field Functions 
+          bool hasDirectSupply() const { return this->directSupply_ != nullptr;};
+          void deleteDirectSupply() { this->directSupply_ = nullptr;};
+          inline string getDirectSupply() const { DARABONBA_PTR_GET_DEFAULT(directSupply_, "") };
+          inline Entries& setDirectSupply(string directSupply) { DARABONBA_PTR_SET_VALUE(directSupply_, directSupply) };
+
+
+          // directSupplyModel Field Functions 
+          bool hasDirectSupplyModel() const { return this->directSupplyModel_ != nullptr;};
+          void deleteDirectSupplyModel() { this->directSupplyModel_ = nullptr;};
+          inline string getDirectSupplyModel() const { DARABONBA_PTR_GET_DEFAULT(directSupplyModel_, "") };
+          inline Entries& setDirectSupplyModel(string directSupplyModel) { DARABONBA_PTR_SET_VALUE(directSupplyModel_, directSupplyModel) };
+
+
+          // fallbacks Field Functions 
+          bool hasFallbacks() const { return this->fallbacks_ != nullptr;};
+          void deleteFallbacks() { this->fallbacks_ = nullptr;};
+          inline const vector<Entries::Fallbacks> & getFallbacks() const { DARABONBA_PTR_GET_CONST(fallbacks_, vector<Entries::Fallbacks>) };
+          inline vector<Entries::Fallbacks> getFallbacks() { DARABONBA_PTR_GET(fallbacks_, vector<Entries::Fallbacks>) };
+          inline Entries& setFallbacks(const vector<Entries::Fallbacks> & fallbacks) { DARABONBA_PTR_SET_VALUE(fallbacks_, fallbacks) };
+          inline Entries& setFallbacks(vector<Entries::Fallbacks> && fallbacks) { DARABONBA_PTR_SET_RVALUE(fallbacks_, fallbacks) };
+
+
+          // modelCardId Field Functions 
+          bool hasModelCardId() const { return this->modelCardId_ != nullptr;};
+          void deleteModelCardId() { this->modelCardId_ = nullptr;};
+          inline string getModelCardId() const { DARABONBA_PTR_GET_DEFAULT(modelCardId_, "") };
+          inline Entries& setModelCardId(string modelCardId) { DARABONBA_PTR_SET_VALUE(modelCardId_, modelCardId) };
+
+
+          // name Field Functions 
+          bool hasName() const { return this->name_ != nullptr;};
+          void deleteName() { this->name_ = nullptr;};
+          inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
+          inline Entries& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+          // policy Field Functions 
+          bool hasPolicy() const { return this->policy_ != nullptr;};
+          void deletePolicy() { this->policy_ = nullptr;};
+          inline string getPolicy() const { DARABONBA_PTR_GET_DEFAULT(policy_, "") };
+          inline Entries& setPolicy(string policy) { DARABONBA_PTR_SET_VALUE(policy_, policy) };
+
+
+          // primaryTargets Field Functions 
+          bool hasPrimaryTargets() const { return this->primaryTargets_ != nullptr;};
+          void deletePrimaryTargets() { this->primaryTargets_ = nullptr;};
+          inline const vector<Entries::PrimaryTargets> & getPrimaryTargets() const { DARABONBA_PTR_GET_CONST(primaryTargets_, vector<Entries::PrimaryTargets>) };
+          inline vector<Entries::PrimaryTargets> getPrimaryTargets() { DARABONBA_PTR_GET(primaryTargets_, vector<Entries::PrimaryTargets>) };
+          inline Entries& setPrimaryTargets(const vector<Entries::PrimaryTargets> & primaryTargets) { DARABONBA_PTR_SET_VALUE(primaryTargets_, primaryTargets) };
+          inline Entries& setPrimaryTargets(vector<Entries::PrimaryTargets> && primaryTargets) { DARABONBA_PTR_SET_RVALUE(primaryTargets_, primaryTargets) };
+
+
+          // reasons Field Functions 
+          bool hasReasons() const { return this->reasons_ != nullptr;};
+          void deleteReasons() { this->reasons_ = nullptr;};
+          inline const vector<Entries::Reasons> & getReasons() const { DARABONBA_PTR_GET_CONST(reasons_, vector<Entries::Reasons>) };
+          inline vector<Entries::Reasons> getReasons() { DARABONBA_PTR_GET(reasons_, vector<Entries::Reasons>) };
+          inline Entries& setReasons(const vector<Entries::Reasons> & reasons) { DARABONBA_PTR_SET_VALUE(reasons_, reasons) };
+          inline Entries& setReasons(vector<Entries::Reasons> && reasons) { DARABONBA_PTR_SET_RVALUE(reasons_, reasons) };
+
+
+        protected:
+          // The platform tail status. Valid values: Disabled, Unsupported, Appended, and Deduplicated.
+          shared_ptr<string> directSupply_ {};
+          // The public platform tier selected during the last successful publication.
+          shared_ptr<string> directSupplyModel_ {};
+          // The fallback targets arranged in the order of attempts, where the platform tail is deduplicated based on existing execution rules.
+          shared_ptr<vector<Entries::Fallbacks>> fallbacks_ {};
+          // The selected entry model ID. You cannot infer consumer permissions based on this ID.
+          shared_ptr<string> modelCardId_ {};
+          // The display name of the entry model.
+          shared_ptr<string> name_ {};
+          // The entry policy. Valid values: Direct, Mapping, Weighted, and Auto.
+          shared_ptr<string> policy_ {};
+          // The primary targets or policy candidates, which do not represent the actual hit result of a specific request.
+          shared_ptr<vector<Entries::PrimaryTargets>> primaryTargets_ {};
+          // The reasons for being inactive or unconfigured.
+          shared_ptr<vector<Entries::Reasons>> reasons_ {};
+        };
+
+        virtual bool empty() const override { return this->deliveryMode_ == nullptr
+        && this->endpoint_ == nullptr && this->entries_ == nullptr; };
+        // deliveryMode Field Functions 
+        bool hasDeliveryMode() const { return this->deliveryMode_ != nullptr;};
+        void deleteDeliveryMode() { this->deliveryMode_ = nullptr;};
+        inline string getDeliveryMode() const { DARABONBA_PTR_GET_DEFAULT(deliveryMode_, "") };
+        inline Endpoints& setDeliveryMode(string deliveryMode) { DARABONBA_PTR_SET_VALUE(deliveryMode_, deliveryMode) };
+
+
+        // endpoint Field Functions 
+        bool hasEndpoint() const { return this->endpoint_ != nullptr;};
+        void deleteEndpoint() { this->endpoint_ = nullptr;};
+        inline string getEndpoint() const { DARABONBA_PTR_GET_DEFAULT(endpoint_, "") };
+        inline Endpoints& setEndpoint(string endpoint) { DARABONBA_PTR_SET_VALUE(endpoint_, endpoint) };
+
+
+        // entries Field Functions 
+        bool hasEntries() const { return this->entries_ != nullptr;};
+        void deleteEntries() { this->entries_ = nullptr;};
+        inline const vector<Endpoints::Entries> & getEntries() const { DARABONBA_PTR_GET_CONST(entries_, vector<Endpoints::Entries>) };
+        inline vector<Endpoints::Entries> getEntries() { DARABONBA_PTR_GET(entries_, vector<Endpoints::Entries>) };
+        inline Endpoints& setEntries(const vector<Endpoints::Entries> & entries) { DARABONBA_PTR_SET_VALUE(entries_, entries) };
+        inline Endpoints& setEntries(vector<Endpoints::Entries> && entries) { DARABONBA_PTR_SET_RVALUE(entries_, entries) };
+
+
+      protected:
+        // The endpoint type. Valid values: standard and passthrough.
+        shared_ptr<string> deliveryMode_ {};
+        // The built-in endpoint name.
+        shared_ptr<string> endpoint_ {};
+        // The entry models and exclusions under the endpoint.
+        shared_ptr<vector<Endpoints::Entries>> entries_ {};
+      };
+
+      virtual bool empty() const override { return this->endpoints_ == nullptr
+        && this->state_ == nullptr; };
+      // endpoints Field Functions 
+      bool hasEndpoints() const { return this->endpoints_ != nullptr;};
+      void deleteEndpoints() { this->endpoints_ = nullptr;};
+      inline const vector<PublishedExecution::Endpoints> & getEndpoints() const { DARABONBA_PTR_GET_CONST(endpoints_, vector<PublishedExecution::Endpoints>) };
+      inline vector<PublishedExecution::Endpoints> getEndpoints() { DARABONBA_PTR_GET(endpoints_, vector<PublishedExecution::Endpoints>) };
+      inline PublishedExecution& setEndpoints(const vector<PublishedExecution::Endpoints> & endpoints) { DARABONBA_PTR_SET_VALUE(endpoints_, endpoints) };
+      inline PublishedExecution& setEndpoints(vector<PublishedExecution::Endpoints> && endpoints) { DARABONBA_PTR_SET_RVALUE(endpoints_, endpoints) };
+
+
+      // state Field Functions 
+      bool hasState() const { return this->state_ != nullptr;};
+      void deleteState() { this->state_ = nullptr;};
+      inline string getState() const { DARABONBA_PTR_GET_DEFAULT(state_, "") };
+      inline PublishedExecution& setState(string state) { DARABONBA_PTR_SET_VALUE(state_, state) };
+
+
+    protected:
+      // The published endpoints.
+      shared_ptr<vector<PublishedExecution::Endpoints>> endpoints_ {};
+      // The availability status of the most recent successful publish result. Valid values: Available, NeverPublished, Offline, and Unknown.
+      shared_ptr<string> state_ {};
+    };
+
     class PublishedEndpoints : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const PublishedEndpoints& obj) { 
@@ -129,7 +494,7 @@ namespace Models
     protected:
       // The name of the successfully published built-in endpoint.
       shared_ptr<string> endpoint_ {};
-      // The collection of executable ModelCard IDs successfully published for this path.
+      // The collection of successfully published executable ModelCard IDs for the path.
       shared_ptr<vector<string>> modelCardIds_ {};
     };
 
@@ -195,9 +560,9 @@ namespace Models
       shared_ptr<int32_t> deployConfigIndex_ {};
       // The gateway instance ID.
       shared_ptr<string> gatewayId_ {};
-      // Indicates whether the marker of the deployment configuration is invalid.
+      // Specifies whether the marker of the deployment configuration is an invalid configuration.
       shared_ptr<bool> invalidConfiguration_ {};
-      // The list of reasons for invalidity.
+      // The list of invalidity reasons.
       shared_ptr<vector<string>> reasons_ {};
     };
 
@@ -268,9 +633,9 @@ namespace Models
 
 
       protected:
-        // Indicates whether the expanded collection of the current configuration is fully read. A fully empty group returns true and an empty array. Missing, invalid groups, or read failures return false. This does not reflect the online publishing or consumer permission status.
+        // Specifies whether the expanded collection of the currently configured group is completely read. A complete empty group is true with an empty array. Missing, illegal groups, or read failures result in false. This does not represent the online publication or consumer permission status.
         shared_ptr<bool> complete_ {};
-        // The identities of the models selected for public exposure in the current configuration, stably sorted and deduplicated. Logical models retain their own IDs and do not include fallback-only targets or underlying execution cards of logical models. If complete is false, this is an empty array and must not be interpreted as zero models.
+        // The publicly selected model identities for the current configuration, stably sorted and deduplicated. Logical models retain their own IDs and do not include fallback-only targets or underlying execution cards of logical models. It is an empty array when complete=false, which cannot be interpreted as zero models.
         shared_ptr<vector<string>> modelCardIds_ {};
       };
 
@@ -316,15 +681,15 @@ namespace Models
 
 
     protected:
-      // The saved state of the direct supply fallback. A value of false indicates that it is disabled. This only reflects the saved configuration and does not indicate successful publishing or activation.
+      // The saved state of the direct supply fallback. A value of false indicates that it is disabled. This only reflects the saved configuration and does not indicate successful publication or activation.
       shared_ptr<bool> directSupplyFallbackEnabled_ {};
-      // The model exposure mode. Only SELECTED is supported in Phase 1.
+      // The model exposure mode. Only SELECTED is supported in the first phase.
       shared_ptr<string> exposureMode_ {};
       // The model selection configuration.
       shared_ptr<ModelSelection> modelSelection_ {};
-      // The read-only collection of publicly exposed models for the current configuration. It retains the modelSelection edit source, but the successful online collection is still subject to publishedEndpoints.
+      // The read-only collection of public models for the current configuration. It retains the modelSelection edit source, and the online successful collection is still subject to publishedEndpoints.
       shared_ptr<ModelApiInfo::ResolvedModelSelection> resolvedModelSelection_ {};
-      // The routing mode. Only Direct is supported in Phase 1.
+      // The routing mode. Only Direct is supported in the first phase.
       shared_ptr<string> routingMode_ {};
     };
 
@@ -472,7 +837,7 @@ namespace Models
     protected:
       // The environment context.
       shared_ptr<IngressInfo::EnvironmentInfo> environmentInfo_ {};
-      // The ingress class.
+      // The listened ingress class.
       shared_ptr<string> ingressClass_ {};
       // The Kubernetes cluster information.
       shared_ptr<IngressInfo::K8sClusterInfo> k8sClusterInfo_ {};
@@ -489,7 +854,8 @@ namespace Models
         && this->description_ == nullptr && this->domainIds_ == nullptr && this->domainInfos_ == nullptr && this->enableAuth_ == nullptr && this->environmentId_ == nullptr
         && this->gatewayId_ == nullptr && this->gatewayInfo_ == nullptr && this->httpApiId_ == nullptr && this->ingressInfo_ == nullptr && this->modelApiInfo_ == nullptr
         && this->modelCardRuntimeDiagnostics_ == nullptr && this->modelCategory_ == nullptr && this->name_ == nullptr && this->policyConfigs_ == nullptr && this->protocols_ == nullptr
-        && this->publishedEndpoints_ == nullptr && this->resourceGroupId_ == nullptr && this->status_ == nullptr && this->type_ == nullptr && this->versionInfo_ == nullptr; };
+        && this->publishedEndpoints_ == nullptr && this->publishedExecution_ == nullptr && this->resourceGroupId_ == nullptr && this->status_ == nullptr && this->type_ == nullptr
+        && this->versionInfo_ == nullptr; };
     // agentProtocols Field Functions 
     bool hasAgentProtocols() const { return this->agentProtocols_ != nullptr;};
     void deleteAgentProtocols() { this->agentProtocols_ = nullptr;};
@@ -666,6 +1032,15 @@ namespace Models
     inline ModelApiApiInfo& setPublishedEndpoints(vector<ModelApiApiInfo::PublishedEndpoints> && publishedEndpoints) { DARABONBA_PTR_SET_RVALUE(publishedEndpoints_, publishedEndpoints) };
 
 
+    // publishedExecution Field Functions 
+    bool hasPublishedExecution() const { return this->publishedExecution_ != nullptr;};
+    void deletePublishedExecution() { this->publishedExecution_ = nullptr;};
+    inline const ModelApiApiInfo::PublishedExecution & getPublishedExecution() const { DARABONBA_PTR_GET_CONST(publishedExecution_, ModelApiApiInfo::PublishedExecution) };
+    inline ModelApiApiInfo::PublishedExecution getPublishedExecution() { DARABONBA_PTR_GET(publishedExecution_, ModelApiApiInfo::PublishedExecution) };
+    inline ModelApiApiInfo& setPublishedExecution(const ModelApiApiInfo::PublishedExecution & publishedExecution) { DARABONBA_PTR_SET_VALUE(publishedExecution_, publishedExecution) };
+    inline ModelApiApiInfo& setPublishedExecution(ModelApiApiInfo::PublishedExecution && publishedExecution) { DARABONBA_PTR_SET_RVALUE(publishedExecution_, publishedExecution) };
+
+
     // resourceGroupId Field Functions 
     bool hasResourceGroupId() const { return this->resourceGroupId_ != nullptr;};
     void deleteResourceGroupId() { this->resourceGroupId_ = nullptr;};
@@ -701,19 +1076,19 @@ namespace Models
     shared_ptr<vector<string>> agentProtocols_ {};
     // The API base path.
     shared_ptr<string> basePath_ {};
-    // The read-only correlation identifier for creation requests. It is returned only when the association with the same instance is unique within approximately 24 hours after the first persistence following normal authentication. It is omitted for historical, expired, or ambiguous cases. This identifier cannot be used to determine the success of publishing or authorization, nor does it replace the creation of idempotent records.
+    // The read-only association identifier for creation requests. It is returned only within approximately 24 hours after the first persistence upon successful authentication and when the association with the same instance is unique. It is omitted for historical, expired, or ambiguous cases. This identifier cannot be used to determine the success of publishing or authorization, nor does it replace the creation of idempotent records.
     shared_ptr<string> creationClientToken_ {};
-    // The deletion status of the new version model API. This field is read-only and optional. Deleting indicates that the deletion request is accepted but not yet completed. DeleteFailed indicates that the background deletion failed, and you can use the original clientToken to retry the DeleteModelApi operation. This field is not returned for normal publishing and historical undeployment. The absence of this field does not indicate that the deletion is complete.
+    // The deletion status of the new model API. This field is read-only and optional. Deleting indicates that the deletion request is accepted but not yet completed. DeleteFailed indicates that the background deletion failed, and you can use the original clientToken to retry the DeleteModelApi operation. This field is not returned for normal publishing and historical offlining. The absence of this field does not indicate that the deletion is complete.
     shared_ptr<string> deleteStatus_ {};
-    // The publish status of the API operation.
+    // The publication status of the API operation.
     shared_ptr<map<string, ModelApiApiInfoDeployCntMapValue>> deployCntMap_ {};
-    // The reason for the deployment or deletion failure. This field is read-only.
+    // The reason for the publishing or deletion failure. This field is read-only.
     shared_ptr<string> deployErrorMessage_ {};
     // The API description.
     shared_ptr<string> description_ {};
     // The selected domain IDs.
     shared_ptr<vector<string>> domainIds_ {};
-    // The read-only domain name details and the default domain name flag.
+    // The read-only details and default domain flag of the domain.
     shared_ptr<vector<ModelApiDomainInfo>> domainInfos_ {};
     // Specifies whether to enable authentication.
     shared_ptr<bool> enableAuth_ {};
@@ -727,23 +1102,25 @@ namespace Models
     shared_ptr<string> httpApiId_ {};
     // The HTTP ingress API information.
     shared_ptr<ModelApiApiInfo::IngressInfo> ingressInfo_ {};
-    // The model API public selection information.
+    // The public selection information of the model API.
     shared_ptr<ModelApiApiInfo::ModelApiInfo> modelApiInfo_ {};
-    // The read-only runtime diagnostic information for model cards, derived from the original markers of the deployment configuration. It is used only for the readability and diagnostics of abnormal drafts.
+    // The read-only runtime diagnostics of the model card, derived from the original markers of the deployment configuration. This is used only for the readability and diagnosability of abnormal drafts.
     shared_ptr<vector<ModelApiApiInfo::ModelCardRuntimeDiagnostics>> modelCardRuntimeDiagnostics_ {};
     // The model category of the model API.
     shared_ptr<string> modelCategory_ {};
     // The API name.
     shared_ptr<string> name_ {};
-    // The inline configurations for AI request logs and AI security protection.
+    // The inline configuration for AI request logs and AI security protection.
     shared_ptr<vector<ModelApiPolicyConfig>> policyConfigs_ {};
     // The list of API protocols.
     shared_ptr<vector<string>> protocols_ {};
-    // The collection of successfully published per-path executable models. This field is read-only. It is empty when a snapshot is missing, which does not represent consumer permission.
+    // The read-only collection of successfully published per-path executable models. This collection is empty when a snapshot is missing and does not represent consumer permissions.
     shared_ptr<vector<ModelApiApiInfo::PublishedEndpoints>> publishedEndpoints_ {};
+    // The execution rules of the most recent successful publish. This field is read-only. No fallback order is inferred when historical evidence is missing.
+    shared_ptr<ModelApiApiInfo::PublishedExecution> publishedExecution_ {};
     // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
-    // The publishing status on the bound instance. In the new version, the status is Undeploying when a deletion is in progress, and UndeployFailed when a deletion fails. To determine whether an operation is a deletion, refer to the deleteStatus field.
+    // The publish status on the bound instance. In the new version, the status is Undeploying when a deletion is in progress, and UndeployFailed when the deletion fails. To determine whether an operation is a deletion, refer to the deleteStatus field.
     shared_ptr<string> status_ {};
     // The API type.
     shared_ptr<string> type_ {};

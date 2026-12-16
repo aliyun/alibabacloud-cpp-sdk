@@ -67,6 +67,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(associationReason, associationReason_);
           DARABONBA_PTR_TO_JSON(associationStatus, associationStatus_);
           DARABONBA_PTR_TO_JSON(createTimestamp, createTimestamp_);
+          DARABONBA_PTR_TO_JSON(forceDeleteSupported, forceDeleteSupported_);
           DARABONBA_PTR_TO_JSON(k8sSourceInfo, k8sSourceInfo_);
           DARABONBA_PTR_TO_JSON(nacosSourceInfo, nacosSourceInfo_);
           DARABONBA_PTR_TO_JSON(name, name_);
@@ -78,6 +79,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(associationReason, associationReason_);
           DARABONBA_PTR_FROM_JSON(associationStatus, associationStatus_);
           DARABONBA_PTR_FROM_JSON(createTimestamp, createTimestamp_);
+          DARABONBA_PTR_FROM_JSON(forceDeleteSupported, forceDeleteSupported_);
           DARABONBA_PTR_FROM_JSON(k8sSourceInfo, k8sSourceInfo_);
           DARABONBA_PTR_FROM_JSON(nacosSourceInfo, nacosSourceInfo_);
           DARABONBA_PTR_FROM_JSON(name, name_);
@@ -179,13 +181,13 @@ namespace Models
 
 
         protected:
-          // The ID of the container service cluster.
+          // The ID of the Container Service cluster.
           shared_ptr<string> clusterId_ {};
         };
 
         virtual bool empty() const override { return this->associationReason_ == nullptr
-        && this->associationStatus_ == nullptr && this->createTimestamp_ == nullptr && this->k8sSourceInfo_ == nullptr && this->nacosSourceInfo_ == nullptr && this->name_ == nullptr
-        && this->resourceGroupId_ == nullptr && this->sourceId_ == nullptr && this->updateTimestamp_ == nullptr; };
+        && this->associationStatus_ == nullptr && this->createTimestamp_ == nullptr && this->forceDeleteSupported_ == nullptr && this->k8sSourceInfo_ == nullptr && this->nacosSourceInfo_ == nullptr
+        && this->name_ == nullptr && this->resourceGroupId_ == nullptr && this->sourceId_ == nullptr && this->updateTimestamp_ == nullptr; };
         // associationReason Field Functions 
         bool hasAssociationReason() const { return this->associationReason_ != nullptr;};
         void deleteAssociationReason() { this->associationReason_ = nullptr;};
@@ -205,6 +207,13 @@ namespace Models
         void deleteCreateTimestamp() { this->createTimestamp_ = nullptr;};
         inline int64_t getCreateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(createTimestamp_, 0L) };
         inline Items& setCreateTimestamp(int64_t createTimestamp) { DARABONBA_PTR_SET_VALUE(createTimestamp_, createTimestamp) };
+
+
+        // forceDeleteSupported Field Functions 
+        bool hasForceDeleteSupported() const { return this->forceDeleteSupported_ != nullptr;};
+        void deleteForceDeleteSupported() { this->forceDeleteSupported_ = nullptr;};
+        inline bool getForceDeleteSupported() const { DARABONBA_PTR_GET_DEFAULT(forceDeleteSupported_, false) };
+        inline Items& setForceDeleteSupported(bool forceDeleteSupported) { DARABONBA_PTR_SET_VALUE(forceDeleteSupported_, forceDeleteSupported) };
 
 
         // k8sSourceInfo Field Functions 
@@ -260,11 +269,13 @@ namespace Models
         shared_ptr<string> associationStatus_ {};
         // The creation timestamp. Unit: milliseconds.
         shared_ptr<int64_t> createTimestamp_ {};
-        // The container service source information.
+        // Specifies whether a force delete preview is supported for the ACK source.
+        shared_ptr<bool> forceDeleteSupported_ {};
+        // The Container Service source information.
         shared_ptr<Items::K8sSourceInfo> k8sSourceInfo_ {};
         // The MSE Nacos source information.
         shared_ptr<Items::NacosSourceInfo> nacosSourceInfo_ {};
-        // The source name. If the source type is container service, the name is the name of the container service cluster. If the source is MSE Nacos, the name is the name of the Nacos instance.
+        // The name of the source. If the source type is Container Service, the name is the name of the Container Service cluster. If the source is MSE Nacos, the name is the name of the Nacos instance.
         shared_ptr<string> name_ {};
         // The ID of the resource group.
         shared_ptr<string> resourceGroupId_ {};

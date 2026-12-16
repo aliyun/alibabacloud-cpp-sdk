@@ -24,6 +24,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(enable, enable_);
       DARABONBA_PTR_TO_JSON(enableAfterRenewal, enableAfterRenewal_);
       DARABONBA_PTR_TO_JSON(expireAt, expireAt_);
+      DARABONBA_PTR_TO_JSON(extInfo, extInfo_);
       DARABONBA_PTR_TO_JSON(jwtIdentityConfig, jwtIdentityConfig_);
       DARABONBA_PTR_TO_JSON(renew, renew_);
     };
@@ -35,6 +36,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(enable, enable_);
       DARABONBA_PTR_FROM_JSON(enableAfterRenewal, enableAfterRenewal_);
       DARABONBA_PTR_FROM_JSON(expireAt, expireAt_);
+      DARABONBA_PTR_FROM_JSON(extInfo, extInfo_);
       DARABONBA_PTR_FROM_JSON(jwtIdentityConfig, jwtIdentityConfig_);
       DARABONBA_PTR_FROM_JSON(renew, renew_);
     };
@@ -51,7 +53,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->akSkIdentityConfigs_ == nullptr
         && this->apikeyIdentityConfig_ == nullptr && this->clearExpireAt_ == nullptr && this->description_ == nullptr && this->enable_ == nullptr && this->enableAfterRenewal_ == nullptr
-        && this->expireAt_ == nullptr && this->jwtIdentityConfig_ == nullptr && this->renew_ == nullptr; };
+        && this->expireAt_ == nullptr && this->extInfo_ == nullptr && this->jwtIdentityConfig_ == nullptr && this->renew_ == nullptr; };
     // akSkIdentityConfigs Field Functions 
     bool hasAkSkIdentityConfigs() const { return this->akSkIdentityConfigs_ != nullptr;};
     void deleteAkSkIdentityConfigs() { this->akSkIdentityConfigs_ = nullptr;};
@@ -105,6 +107,13 @@ namespace Models
     inline UpdateConsumerRequest& setExpireAt(int64_t expireAt) { DARABONBA_PTR_SET_VALUE(expireAt_, expireAt) };
 
 
+    // extInfo Field Functions 
+    bool hasExtInfo() const { return this->extInfo_ != nullptr;};
+    void deleteExtInfo() { this->extInfo_ = nullptr;};
+    inline string getExtInfo() const { DARABONBA_PTR_GET_DEFAULT(extInfo_, "") };
+    inline UpdateConsumerRequest& setExtInfo(string extInfo) { DARABONBA_PTR_SET_VALUE(extInfo_, extInfo) };
+
+
     // jwtIdentityConfig Field Functions 
     bool hasJwtIdentityConfig() const { return this->jwtIdentityConfig_ != nullptr;};
     void deleteJwtIdentityConfig() { this->jwtIdentityConfig_ = nullptr;};
@@ -122,7 +131,7 @@ namespace Models
 
 
   protected:
-    // The list of AK/SK identity authentication configurations.
+    // The list of AccessKey pair identity authentication configurations.
     shared_ptr<vector<AkSkIdentityConfig>> akSkIdentityConfigs_ {};
     // The API key identity authentication configuration.
     shared_ptr<ApiKeyIdentityConfig> apikeyIdentityConfig_ {};
@@ -130,15 +139,17 @@ namespace Models
     shared_ptr<bool> clearExpireAt_ {};
     // The description.
     shared_ptr<string> description_ {};
-    // Specifies whether to enable the consumer.
+    // Specifies whether the consumer is enabled.
     shared_ptr<bool> enable_ {};
-    // Specifies whether to enable the consumer after renewal. This parameter can be set to true only when renew=true. The default value is false, which retains the current enabled or disabled state and does not implicitly enable a manually disabled consumer.
+    // Specifies whether to enable the consumer after renewal. This parameter can be set to true only when renew=true. The default value is false, which retains the current enabled or disabled status and does not implicitly enable a manually disabled consumer.
     shared_ptr<bool> enableAfterRenewal_ {};
-    // The expiration time of the consumer, in UTC UNIX seconds. It must be a positive integer and later than the current time. If this parameter is not specified, the original value is retained. This parameter cannot be set at the same time as clearExpireAt=true. If renew=true, the value must be later than the original unexpired expiration time. If the configuration is saved but fails to be delivered, a retry with the original expiration time is allowed, but shortening the expiration time is still prohibited.
+    // The expiration time of the consumer, in UTC UNIX seconds. The value must be a positive integer and later than the current time. If this parameter is not specified, the original value is retained. This parameter cannot be set at the same time as clearExpireAt=true. If renew=true, the value must also be later than the original expiration time that has not expired. If the configuration is saved but fails to be delivered, retries with the original expiration time are allowed, but shortening the expiration time is still prohibited.
     shared_ptr<int64_t> expireAt_ {};
+    // The extended information of the consumer. The value is saved as a raw string and can be up to 65,535 UTF-8 bytes in length. If this parameter is omitted or set to null, the original value is retained. An empty string clears the value.
+    shared_ptr<string> extInfo_ {};
     // The JWT identity authentication configuration.
     shared_ptr<JwtIdentityConfig> jwtIdentityConfig_ {};
-    // Specifies whether to only renew the consumer. If this parameter is set to true, only the validity period is updated and the consumer is explicitly enabled at the same time. The latest credentials, description, and authorizations on the server are retained. You must set expireAt or clearExpireAt=true, and you cannot specify identity configurations or description. The default value is false, which retains the original consumer update semantics.
+    // Specifies whether to only renew the consumer. If this parameter is set to true, only the validity period is updated and the consumer is explicitly enabled at the same time. The latest credentials, description, and authorizations on the server are retained. You must set expireAt or clearExpireAt=true, and cannot include identity configurations or description. The default value is false, which retains the original consumer update semantics.
     shared_ptr<bool> renew_ {};
   };
 

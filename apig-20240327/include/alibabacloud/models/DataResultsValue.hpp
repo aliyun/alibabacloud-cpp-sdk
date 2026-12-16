@@ -66,9 +66,13 @@ namespace Models
 
 
   protected:
+    // The route ID corresponding to this result, which is consistent with the key in results.
     shared_ptr<string> routeId_ {};
+    // The final deletion result of the route. A value of Succeeded indicates that the route is successfully deleted. A value of Failed indicates that the route fails to be deleted.
     shared_ptr<string> status_ {};
+    // The cause of the deletion failure for the route. This field is returned only when status is Failed.
     shared_ptr<string> errorMessage_ {};
+    // The reason why the route is skipped. This parameter is returned only when status is Skipped.
     shared_ptr<string> skipReason_ {};
   };
 

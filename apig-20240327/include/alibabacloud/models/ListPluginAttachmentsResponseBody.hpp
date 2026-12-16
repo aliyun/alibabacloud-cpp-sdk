@@ -183,15 +183,15 @@ namespace Models
         shared_ptr<EnvironmentInfo> environmentInfo_ {};
         // The parent resource information.
         shared_ptr<ParentResourceInfo> parentResourceInfo_ {};
-        // The ID of the plugin mount.
+        // The plugin mount ID.
         shared_ptr<string> pluginAttachmentId_ {};
-        // The plugin class information.
+        // The plugin type information.
         shared_ptr<PluginClassInfo> pluginClassInfo_ {};
         // The Base64-encoded content of the original plugin configuration.
         shared_ptr<string> pluginConfig_ {};
         // The plugin ID.
         shared_ptr<string> pluginId_ {};
-        // The mounted resource information.
+        // The mount resource information.
         shared_ptr<vector<ResourceInfo>> resourceInfos_ {};
       };
 

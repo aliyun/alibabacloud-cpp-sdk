@@ -30,6 +30,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(outlierDetectionConfig, outlierDetectionConfig_);
       DARABONBA_PTR_TO_JSON(ports, ports_);
       DARABONBA_PTR_TO_JSON(protocol, protocol_);
+      DARABONBA_PTR_TO_JSON(useSocks5Proxy, useSocks5Proxy_);
     };
     friend void from_json(const Darabonba::Json& j, UpdateServiceRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(addresses, addresses_);
@@ -46,6 +47,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(outlierDetectionConfig, outlierDetectionConfig_);
       DARABONBA_PTR_FROM_JSON(ports, ports_);
       DARABONBA_PTR_FROM_JSON(protocol, protocol_);
+      DARABONBA_PTR_FROM_JSON(useSocks5Proxy, useSocks5Proxy_);
     };
     UpdateServiceRequest() = default ;
     UpdateServiceRequest(const UpdateServiceRequest &) = default ;
@@ -178,7 +180,7 @@ namespace Models
 
 
     protected:
-      // The initial isolation duration after a node is ejected, such as 30 seconds. The isolation time is calculated as k × base_ejection_time, where the initial value of k is 1. The isolation time increases with each ejection by incrementing k by 1, and gradually decreases when consecutive health checks succeed by decrementing k by 1.
+      // The initial isolation duration after a node is ejected, such as 30 seconds. The isolation time is calculated as k × base_ejection_time, where k starts at 1. The isolation time increases with each ejection (k increases by 1) and gradually decreases if consecutive health checks are normal (k decreases by 1).
       shared_ptr<int32_t> baseEjectionTime_ {};
       // Specifies whether to enable outlier detection.
       shared_ptr<bool> enable_ {};
@@ -187,7 +189,7 @@ namespace Models
       // When the proportion of healthy nodes in the service is greater than the panic threshold, health checks take effect normally. Requests are sent only to healthy nodes and not to ejected nodes.
       // When the proportion of healthy nodes in the service is less than or equal to the panic threshold, health checks are effectively disabled. Requests are sent to all nodes, including ejected nodes.
       shared_ptr<int32_t> failurePercentageMinimumHosts_ {};
-      // The failure percentage threshold. When the proportion of failed requests for a node reaches this threshold, the system triggers the ejection mechanism for the node.
+      // The failure rate threshold. When the proportion of failed requests for a node reaches this threshold, the system triggers the ejection mechanism for the node.
       shared_ptr<int32_t> failurePercentageThreshold_ {};
       // The detection interval.
       shared_ptr<int32_t> interval_ {};
@@ -299,7 +301,7 @@ namespace Models
     protected:
       // Specifies whether to enable health checks for the service.
       shared_ptr<bool> enable_ {};
-      // The list of normal HTTP status codes returned in responses. This parameter is required when the protocol is HTTP.
+      // The list of normal HTTP status codes returned by requests. This parameter is required when the protocol is HTTP.
       shared_ptr<vector<string>> expectedStatuses_ {};
       // The healthy threshold for health checks.
       shared_ptr<int32_t> healthyThreshold_ {};
@@ -309,7 +311,7 @@ namespace Models
       shared_ptr<string> httpPath_ {};
       // The health check interval. Unit: seconds.
       shared_ptr<int32_t> interval_ {};
-      // The protocol used for health checks.
+      // The protocol for health checks.
       shared_ptr<string> protocol_ {};
       // The response timeout period for health checks. Unit: seconds.
       shared_ptr<int32_t> timeout_ {};
@@ -320,7 +322,7 @@ namespace Models
     virtual bool empty() const override { return this->addresses_ == nullptr
         && this->agentServiceConfig_ == nullptr && this->aiServiceConfig_ == nullptr && this->apiKeyIndexToRemove_ == nullptr && this->apiKeyReferencesToAdd_ == nullptr && this->apiKeysToAdd_ == nullptr
         && this->dnsServers_ == nullptr && this->expectedConfigRevision_ == nullptr && this->healthCheckConfig_ == nullptr && this->healthyPanicThreshold_ == nullptr && this->modelProviderId_ == nullptr
-        && this->outlierDetectionConfig_ == nullptr && this->ports_ == nullptr && this->protocol_ == nullptr; };
+        && this->outlierDetectionConfig_ == nullptr && this->ports_ == nullptr && this->protocol_ == nullptr && this->useSocks5Proxy_ == nullptr; };
     // addresses Field Functions 
     bool hasAddresses() const { return this->addresses_ != nullptr;};
     void deleteAddresses() { this->addresses_ = nullptr;};
@@ -437,6 +439,13 @@ namespace Models
     inline UpdateServiceRequest& setProtocol(string protocol) { DARABONBA_PTR_SET_VALUE(protocol_, protocol) };
 
 
+    // useSocks5Proxy Field Functions 
+    bool hasUseSocks5Proxy() const { return this->useSocks5Proxy_ != nullptr;};
+    void deleteUseSocks5Proxy() { this->useSocks5Proxy_ = nullptr;};
+    inline bool getUseSocks5Proxy() const { DARABONBA_PTR_GET_DEFAULT(useSocks5Proxy_, false) };
+    inline UpdateServiceRequest& setUseSocks5Proxy(bool useSocks5Proxy) { DARABONBA_PTR_SET_VALUE(useSocks5Proxy_, useSocks5Proxy) };
+
+
   protected:
     // The list of domain names or static addresses.
     shared_ptr<vector<string>> addresses_ {};
@@ -444,7 +453,7 @@ namespace Models
     shared_ptr<AgentServiceConfig> agentServiceConfig_ {};
     // The AI service configuration.
     shared_ptr<AiServiceConfig> aiServiceConfig_ {};
-    // Removes a custom upstream API key from the current configuration. The index starts from 1. You must specify expectedConfigRevision, maintain the order of the remaining keys, and retain at least one key.
+    // Removes a custom upstream API key from the current configuration. The index starts from 1. You must specify expectedConfigRevision. The order of the remaining keys is preserved, and at least one key must be retained.
     shared_ptr<int32_t> apiKeyIndexToRemove_ {};
     // The list of KMS reference names to append. This parameter is only available in Reference mode. KMS content is not read.
     shared_ptr<vector<string>> apiKeyReferencesToAdd_ {};
@@ -452,7 +461,7 @@ namespace Models
     shared_ptr<vector<string>> apiKeysToAdd_ {};
     // The DNS server addresses.
     shared_ptr<vector<string>> dnsServers_ {};
-    // The expected configuration revision for conditional updates of the AI service. If this parameter is not specified, the call is compatible with legacy versions. If the version changes, Conflict.ServiceConfigurationChanged is returned.
+    // The conditional update version for the AI service. If not specified, the call is compatible with earlier versions. If the version changes, Conflict.ServiceConfigurationChanged is returned.
     shared_ptr<string> expectedConfigRevision_ {};
     // The health check configuration of the service.
     shared_ptr<UpdateServiceRequest::HealthCheckConfig> healthCheckConfig_ {};
@@ -466,6 +475,8 @@ namespace Models
     shared_ptr<vector<UpdateServiceRequest::Ports>> ports_ {};
     // The protocol of the service.
     shared_ptr<string> protocol_ {};
+    // Specifies whether to access backend services through a VPC. If omitted, the original setting is retained.
+    shared_ptr<bool> useSocks5Proxy_ {};
   };
 
   } // namespace Models

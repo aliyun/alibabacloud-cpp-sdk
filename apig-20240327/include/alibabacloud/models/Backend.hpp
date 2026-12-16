@@ -4,6 +4,7 @@
 #include <darabonba/Core.hpp>
 #include <alibabacloud/models/HttpDubboTranscoder.hpp>
 #include <vector>
+#include <alibabacloud/models/TaskScenarioRouting.hpp>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -15,14 +16,18 @@ namespace Models
   class Backend : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const Backend& obj) { 
+      DARABONBA_PTR_TO_JSON(aiAutoRouterSubtype, aiAutoRouterSubtype_);
       DARABONBA_PTR_TO_JSON(enableSystemModels, enableSystemModels_);
       DARABONBA_PTR_TO_JSON(scene, scene_);
       DARABONBA_PTR_TO_JSON(services, services_);
+      DARABONBA_PTR_TO_JSON(taskScenarioRouting, taskScenarioRouting_);
     };
     friend void from_json(const Darabonba::Json& j, Backend& obj) { 
+      DARABONBA_PTR_FROM_JSON(aiAutoRouterSubtype, aiAutoRouterSubtype_);
       DARABONBA_PTR_FROM_JSON(enableSystemModels, enableSystemModels_);
       DARABONBA_PTR_FROM_JSON(scene, scene_);
       DARABONBA_PTR_FROM_JSON(services, services_);
+      DARABONBA_PTR_FROM_JSON(taskScenarioRouting, taskScenarioRouting_);
     };
     Backend() = default ;
     Backend(const Backend &) = default ;
@@ -157,19 +162,19 @@ namespace Models
 
 
     protected:
-      // The service group. Used in HTTP-to-Dubbo conversion scenarios.
+      // The service group. Used for HTTP-to-Dubbo conversion scenarios.
       shared_ptr<string> groupName_ {};
-      // The HTTP-to-Dubbo protocol conversion configuration. Only supports SingleService MSE_NACOS DUBBO backends for HTTP APIs.
+      // The HTTP-to-Dubbo protocol conversion configuration. It only supports SingleService MSE_NACOS DUBBO backends for HTTP APIs.
       shared_ptr<HttpDubboTranscoder> httpDubboTranscoder_ {};
-      // The target model name. This field is shared by multiple existing model backend scenarios. The specific routing or model rewriting semantics are determined by the scene. It must be configured for the SemanticRouter scenario. If it is not configured for the AiAutoRouter scenario, the default model of the AI service is used.
+      // The target model name. This field is shared by multiple existing model backend scenarios. The specific routing or model rewriting semantics are determined by the scene. It must be configured for the SemanticRouter scenario. If not configured for the AiAutoRouter scenario, the default model of the AI service is used.
       shared_ptr<string> modelName_ {};
       // The service name.
       shared_ptr<string> name_ {};
-      // The service namespace. Used in HTTP-to-Dubbo conversion scenarios.
+      // The service namespace. Used for HTTP-to-Dubbo conversion scenarios.
       shared_ptr<string> namespace_ {};
       // The service port. Do not specify this parameter for dynamic ports.
       shared_ptr<int32_t> port_ {};
-      // The service protocol. Valid values: HTTP, TCP, and DUBBO.
+      // The protocol. Valid values: HTTP, TCP, and DUBBO.
       shared_ptr<string> protocol_ {};
       // The service ID.
       shared_ptr<string> serviceId_ {};
@@ -177,12 +182,19 @@ namespace Models
       shared_ptr<string> sourceType_ {};
       // The service version.
       shared_ptr<string> version_ {};
-      // The percentage value of the traffic ratio.
+      // The traffic ratio percentage.
       shared_ptr<int32_t> weight_ {};
     };
 
-    virtual bool empty() const override { return this->enableSystemModels_ == nullptr
-        && this->scene_ == nullptr && this->services_ == nullptr; };
+    virtual bool empty() const override { return this->aiAutoRouterSubtype_ == nullptr
+        && this->enableSystemModels_ == nullptr && this->scene_ == nullptr && this->services_ == nullptr && this->taskScenarioRouting_ == nullptr; };
+    // aiAutoRouterSubtype Field Functions 
+    bool hasAiAutoRouterSubtype() const { return this->aiAutoRouterSubtype_ != nullptr;};
+    void deleteAiAutoRouterSubtype() { this->aiAutoRouterSubtype_ = nullptr;};
+    inline string getAiAutoRouterSubtype() const { DARABONBA_PTR_GET_DEFAULT(aiAutoRouterSubtype_, "") };
+    inline Backend& setAiAutoRouterSubtype(string aiAutoRouterSubtype) { DARABONBA_PTR_SET_VALUE(aiAutoRouterSubtype_, aiAutoRouterSubtype) };
+
+
     // enableSystemModels Field Functions 
     bool hasEnableSystemModels() const { return this->enableSystemModels_ != nullptr;};
     void deleteEnableSystemModels() { this->enableSystemModels_ = nullptr;};
@@ -206,13 +218,26 @@ namespace Models
     inline Backend& setServices(vector<Backend::Services> && services) { DARABONBA_PTR_SET_RVALUE(services_, services) };
 
 
+    // taskScenarioRouting Field Functions 
+    bool hasTaskScenarioRouting() const { return this->taskScenarioRouting_ != nullptr;};
+    void deleteTaskScenarioRouting() { this->taskScenarioRouting_ = nullptr;};
+    inline const TaskScenarioRouting & getTaskScenarioRouting() const { DARABONBA_PTR_GET_CONST(taskScenarioRouting_, TaskScenarioRouting) };
+    inline TaskScenarioRouting getTaskScenarioRouting() { DARABONBA_PTR_GET(taskScenarioRouting_, TaskScenarioRouting) };
+    inline Backend& setTaskScenarioRouting(const TaskScenarioRouting & taskScenarioRouting) { DARABONBA_PTR_SET_VALUE(taskScenarioRouting_, taskScenarioRouting) };
+    inline Backend& setTaskScenarioRouting(TaskScenarioRouting && taskScenarioRouting) { DARABONBA_PTR_SET_RVALUE(taskScenarioRouting_, taskScenarioRouting) };
+
+
   protected:
-    // Specifies whether to enable gateway system models. This field is used to return the built-in AiAutoRouter routes generated by Model API deployConfigs. General route creation and update operations do not accept this field.
+    // The intelligent routing subtype. Valid values: TaskDifficulty for task difficulty, and TaskScenario for task scenario. If omitted during creation, task difficulty is used. If omitted during an update, the saved value is retained.
+    shared_ptr<string> aiAutoRouterSubtype_ {};
+    // Specifies whether to enable the gateway system model. This field is used to echo the built-in AiAutoRouter routes generated by Model API deployConfigs. General route creation and update operations do not accept this field.
     shared_ptr<bool> enableSystemModels_ {};
-    // The backend service scenario. Valid values: Single, MultiServiceByRatio, MultiServiceByTag, Mock, and Redirect. The AiAutoRouter value indicates that the AI intelligent routing plugin selects the unique target for the current request from the candidate models.
+    // The backend service scenario. Valid values: Single, MultiServiceByRatio, MultiServiceByTag, Mock, and Redirect.
     shared_ptr<string> scene_ {};
     // The backend service.
     shared_ptr<vector<Backend::Services>> services_ {};
+    // The task scenario-based routing configuration. It includes up to 10 customer categories and one required fallback model.
+    shared_ptr<TaskScenarioRouting> taskScenarioRouting_ {};
   };
 
   } // namespace Models

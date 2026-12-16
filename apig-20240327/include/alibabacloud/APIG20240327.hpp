@@ -26,12 +26,12 @@ namespace APIG20240327
        * @description This operation adds a quota rule based on consumers or consumer groups for an AI gateway. Note that this operation takes effect only for AI gateways of a version later than 2.1.21.
        * > 
        * >  Recommended call logic:
-       * > - 1. First, perform a dry run to check for rule conflicts.
+       * > - 1. Perform a dry run to check for rule conflicts.
        * > - - Set dryRun=true.
        * > - - The response returns a conflict preview containing a conflictHash.
-       * > - 2. After confirmation, formally submit the request.
-       * > - - No conflicts: Set dryRun=false and overwrite=false.
-       * > - - Conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.
+       * > - 2. Formally submit the request after confirmation.
+       * > - - If no conflicts exist: Set dryRun=false and overwrite=false.
+       * > - - If conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.
        *
        * @param request AddGatewayQuotaRuleRequest
        * @param headers map
@@ -46,12 +46,12 @@ namespace APIG20240327
        * @description This operation adds a quota rule based on consumers or consumer groups for an AI gateway. Note that this operation takes effect only for AI gateways of a version later than 2.1.21.
        * > 
        * >  Recommended call logic:
-       * > - 1. First, perform a dry run to check for rule conflicts.
+       * > - 1. Perform a dry run to check for rule conflicts.
        * > - - Set dryRun=true.
        * > - - The response returns a conflict preview containing a conflictHash.
-       * > - 2. After confirmation, formally submit the request.
-       * > - - No conflicts: Set dryRun=false and overwrite=false.
-       * > - - Conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.
+       * > - 2. Formally submit the request after confirmation.
+       * > - - If no conflicts exist: Set dryRun=false and overwrite=false.
+       * > - - If conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.
        *
        * @param request AddGatewayQuotaRuleRequest
        * @return AddGatewayQuotaRuleResponse
@@ -131,7 +131,9 @@ namespace APIG20240327
       Models::BatchDeleteConsumerAuthorizationRuleResponse batchDeleteConsumerAuthorizationRule(const Models::BatchDeleteConsumerAuthorizationRuleRequest &request);
 
       /**
-       * @summary 批量删除HttpApi的路由
+       * @summary Synchronously deletes multiple routes under a specified HTTP API and returns the deletion result for each route along with the count of successful and failed deletions.
+       *
+       * @description Built-in routes cannot be deleted. Non-built-in routes can be deleted only when they are unpublished (`NotDeployed`), failed to publish (`DeployFailed`), or failed to go offline (`UndeployFailed`). Published routes must be taken offline first. If a route is being published or taken offline, you must wait until the operation completes. If clearing the route configuration fails, the route is retained. The failure of a single deletion does not affect other routes in the same batch, and deleted routes are not rolled back.
        *
        * @param request BatchDeleteHttpApiRoutesRequest
        * @param headers map
@@ -141,7 +143,9 @@ namespace APIG20240327
       Models::BatchDeleteHttpApiRoutesResponse batchDeleteHttpApiRoutesWithOptions(const string &httpApiId, const Models::BatchDeleteHttpApiRoutesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 批量删除HttpApi的路由
+       * @summary Synchronously deletes multiple routes under a specified HTTP API and returns the deletion result for each route along with the count of successful and failed deletions.
+       *
+       * @description Built-in routes cannot be deleted. Non-built-in routes can be deleted only when they are unpublished (`NotDeployed`), failed to publish (`DeployFailed`), or failed to go offline (`UndeployFailed`). Published routes must be taken offline first. If a route is being published or taken offline, you must wait until the operation completes. If clearing the route configuration fails, the route is retained. The failure of a single deletion does not affect other routes in the same batch, and deleted routes are not rolled back.
        *
        * @param request BatchDeleteHttpApiRoutesRequest
        * @return BatchDeleteHttpApiRoutesResponse
@@ -149,9 +153,9 @@ namespace APIG20240327
       Models::BatchDeleteHttpApiRoutesResponse batchDeleteHttpApiRoutes(const string &httpApiId, const Models::BatchDeleteHttpApiRoutesRequest &request);
 
       /**
-       * @summary Publishes specified routes or all visible routes under the same HTTP API in a batch.
+       * @summary Publishes the specified routes or all visible routes under the same HTTP API in a batch.
        *
-       * @description Batch requests are processed individually after passing route ownership validation. If some routes fail to be published, other successfully published routes remain valid.
+       * @description Batch requests are processed individually after passing route ownership validation. If the publishing of some routes fails, other successfully published routes remain valid.
        *
        * @param request BatchDeployHttpApiRoutesRequest
        * @param headers map
@@ -161,9 +165,9 @@ namespace APIG20240327
       Models::BatchDeployHttpApiRoutesResponse batchDeployHttpApiRoutesWithOptions(const string &httpApiId, const Models::BatchDeployHttpApiRoutesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Publishes specified routes or all visible routes under the same HTTP API in a batch.
+       * @summary Publishes the specified routes or all visible routes under the same HTTP API in a batch.
        *
-       * @description Batch requests are processed individually after passing route ownership validation. If some routes fail to be published, other successfully published routes remain valid.
+       * @description Batch requests are processed individually after passing route ownership validation. If the publishing of some routes fails, other successfully published routes remain valid.
        *
        * @param request BatchDeployHttpApiRoutesRequest
        * @return BatchDeployHttpApiRoutesResponse
@@ -225,7 +229,9 @@ namespace APIG20240327
       Models::BatchRemoveConsumerGroupConsumersResponse batchRemoveConsumerGroupConsumers(const string &consumerGroupId, const Models::BatchRemoveConsumerGroupConsumersRequest &request);
 
       /**
-       * @summary 批量下线HttpApi的路由
+       * @summary Undeploys routes in batches under a specified HTTP API while retaining route definitions. By default, the request is processed asynchronously, but you can also synchronously wait for the undeployment result of each route.
+       *
+       * @description Routes that are already in the unpublished state (`NotDeployed`) are skipped. The undeployment can partially succeed, and the failure of a single route does not affect other routes in the same batch. Asynchronous calls return the acceptance results. For routes that return `Pending`, you can call `GetHttpApiRoute` to check the subsequent deployment status. To obtain the final results in the current response, set `async=false`.
        *
        * @param request BatchUndeployHttpApiRoutesRequest
        * @param headers map
@@ -235,7 +241,9 @@ namespace APIG20240327
       Models::BatchUndeployHttpApiRoutesResponse batchUndeployHttpApiRoutesWithOptions(const string &httpApiId, const Models::BatchUndeployHttpApiRoutesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 批量下线HttpApi的路由
+       * @summary Undeploys routes in batches under a specified HTTP API while retaining route definitions. By default, the request is processed asynchronously, but you can also synchronously wait for the undeployment result of each route.
+       *
+       * @description Routes that are already in the unpublished state (`NotDeployed`) are skipped. The undeployment can partially succeed, and the failure of a single route does not affect other routes in the same batch. Asynchronous calls return the acceptance results. For routes that return `Pending`, you can call `GetHttpApiRoute` to check the subsequent deployment status. To obtain the final results in the current response, set `async=false`.
        *
        * @param request BatchUndeployHttpApiRoutesRequest
        * @return BatchUndeployHttpApiRoutesResponse
@@ -259,6 +267,28 @@ namespace APIG20240327
        * @return BatchUpdateHttpApiOperationResponse
        */
       Models::BatchUpdateHttpApiOperationResponse batchUpdateHttpApiOperation(const string &httpApiId, const Models::BatchUpdateHttpApiOperationRequest &request);
+
+      /**
+       * @summary Modifies the specifications of a gateway.
+       *
+       * @description Submits an order to upgrade or downgrade a running exclusive API gateway. Both pay-as-you-go and subscription billing methods are supported. Before calling this operation, ensure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to the subsequent unit price.\\n\\nEach call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order by gateway instance and submission time first. Retry only after confirming that no order was generated. Call GetGateway to query the gateway. The specification change takes effect when the target specification is returned and the gateway status is Running.
+       *
+       * @param request ChangeGatewaySpecRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ChangeGatewaySpecResponse
+       */
+      Models::ChangeGatewaySpecResponse changeGatewaySpecWithOptions(const string &gatewayId, const Models::ChangeGatewaySpecRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Modifies the specifications of a gateway.
+       *
+       * @description Submits an order to upgrade or downgrade a running exclusive API gateway. Both pay-as-you-go and subscription billing methods are supported. Before calling this operation, ensure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to the subsequent unit price.\\n\\nEach call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order by gateway instance and submission time first. Retry only after confirming that no order was generated. Call GetGateway to query the gateway. The specification change takes effect when the target specification is returned and the gateway status is Running.
+       *
+       * @param request ChangeGatewaySpecRequest
+       * @return ChangeGatewaySpecResponse
+       */
+      Models::ChangeGatewaySpecResponse changeGatewaySpec(const string &gatewayId, const Models::ChangeGatewaySpecRequest &request);
 
       /**
        * @summary Moves a resource to a different resource group.
@@ -355,7 +385,7 @@ namespace APIG20240327
       Models::CreateAiModelSourceResponse createAiModelSource(const Models::CreateAiModelSourceRequest &request);
 
       /**
-       * @summary Creates an AI model in a model source.
+       * @summary Creates an AI model in a source.
        *
        * @param request CreateAiModelSourceModelRequest
        * @param headers map
@@ -365,7 +395,7 @@ namespace APIG20240327
       Models::CreateAiModelSourceModelResponse createAiModelSourceModelWithOptions(const Models::CreateAiModelSourceModelRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates an AI model in a model source.
+       * @summary Creates an AI model in a source.
        *
        * @param request CreateAiModelSourceModelRequest
        * @return CreateAiModelSourceModelResponse
@@ -451,12 +481,12 @@ namespace APIG20240327
       /**
        * @summary Creates a consumer authorization rule.
        *
-       * @description Prerequisites: Before you create a consumer authorization rule, prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
+       * @description Prerequisites: Before you create a consumer authorization rule, you must prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
        * Gateway instance (CreateGateway → gatewayId, gw- prefix)
-       * Environment (A default environment is created with the gateway. You can also call CreateEnvironment → environmentId, env- prefix, and associate it with the gatewayId from Step 1.)
+       * Environment (A default environment is automatically created after the gateway is created. You can also call CreateEnvironment → environmentId, env- prefix. The environment must be associated with the gatewayId from Step 1.)
        * HTTP API (CreateHttpApi → httpApiId, api- prefix)
-       * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, belonging to the API in Step 3; then call DeployHttpApi to publish it to the environment in Step 2. Unpublished routes cannot be authorized.)
-       * Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Choose one of consumerId and consumerGroupId.)
+       * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, which belongs to the API from Step 3. Then, call DeployHttpApi to publish the route to the environment from Step 2. Unpublished routes cannot be authorized.)
+       * Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Specify either consumerId or consumerGroupId.)
        *
        * @param request CreateConsumerAuthorizationRulesRequest
        * @param headers map
@@ -468,12 +498,12 @@ namespace APIG20240327
       /**
        * @summary Creates a consumer authorization rule.
        *
-       * @description Prerequisites: Before you create a consumer authorization rule, prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
+       * @description Prerequisites: Before you create a consumer authorization rule, you must prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
        * Gateway instance (CreateGateway → gatewayId, gw- prefix)
-       * Environment (A default environment is created with the gateway. You can also call CreateEnvironment → environmentId, env- prefix, and associate it with the gatewayId from Step 1.)
+       * Environment (A default environment is automatically created after the gateway is created. You can also call CreateEnvironment → environmentId, env- prefix. The environment must be associated with the gatewayId from Step 1.)
        * HTTP API (CreateHttpApi → httpApiId, api- prefix)
-       * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, belonging to the API in Step 3; then call DeployHttpApi to publish it to the environment in Step 2. Unpublished routes cannot be authorized.)
-       * Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Choose one of consumerId and consumerGroupId.)
+       * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, which belongs to the API from Step 3. Then, call DeployHttpApi to publish the route to the environment from Step 2. Unpublished routes cannot be authorized.)
+       * Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Specify either consumerId or consumerGroupId.)
        *
        * @param request CreateConsumerAuthorizationRulesRequest
        * @return CreateConsumerAuthorizationRulesResponse
@@ -753,7 +783,7 @@ namespace APIG20240327
       Models::CreateMigrationTaskResponse createMigrationTask(const Models::CreateMigrationTaskRequest &request);
 
       /**
-       * @summary Creates an API for model creation.
+       * @summary Creates a model creation API.
        *
        * @param request CreateModelApiRequest
        * @param headers map
@@ -763,7 +793,7 @@ namespace APIG20240327
       Models::CreateModelApiResponse createModelApiWithOptions(const Models::CreateModelApiRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates an API for model creation.
+       * @summary Creates a model creation API.
        *
        * @param request CreateModelApiRequest
        * @return CreateModelApiResponse
@@ -771,7 +801,7 @@ namespace APIG20240327
       Models::CreateModelApiResponse createModelApi(const Models::CreateModelApiRequest &request);
 
       /**
-       * @summary Creates a model group.
+       * @summary Creates a model group for model creation.
        *
        * @param request CreateModelGroupRequest
        * @param headers map
@@ -781,7 +811,7 @@ namespace APIG20240327
       Models::CreateModelGroupResponse createModelGroupWithOptions(const Models::CreateModelGroupRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a model group.
+       * @summary Creates a model group for model creation.
        *
        * @param request CreateModelGroupRequest
        * @return CreateModelGroupResponse
@@ -1003,7 +1033,7 @@ namespace APIG20240327
       Models::CreateSecretResponse createSecret(const Models::CreateSecretRequest &request);
 
       /**
-       * @summary Creates a service.
+       * @summary Creates one or more services.
        *
        * @description This operation supports creating multiple services.
        *
@@ -1015,7 +1045,7 @@ namespace APIG20240327
       Models::CreateServiceResponse createServiceWithOptions(const Models::CreateServiceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a service.
+       * @summary Creates one or more services.
        *
        * @description This operation supports creating multiple services.
        *
@@ -1157,6 +1187,8 @@ namespace APIG20240327
        *
        * @summary Deletes a consumer authorization rule.
        *
+       * @description **[Deprecated]** This operation is deprecated. The route for this operation is not deployed at the APIG gateway layer. Calls to this operation return a gateway-level 404 error with an empty response body. To delete a consumer authorization rule, use RemoveConsumerAuthorizationRule instead. This alternative operation is reachable and returns a structured JSON response.
+       *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
        * @return DeleteConsumerAuthorizationRuleResponse
@@ -1167,6 +1199,8 @@ namespace APIG20240327
        * @deprecated OpenAPI DeleteConsumerAuthorizationRule is deprecated
        *
        * @summary Deletes a consumer authorization rule.
+       *
+       * @description **[Deprecated]** This operation is deprecated. The route for this operation is not deployed at the APIG gateway layer. Calls to this operation return a gateway-level 404 error with an empty response body. To delete a consumer authorization rule, use RemoveConsumerAuthorizationRule instead. This alternative operation is reachable and returns a structured JSON response.
        *
        * @return DeleteConsumerAuthorizationRuleResponse
        */
@@ -1333,7 +1367,7 @@ namespace APIG20240327
       Models::DeleteHttpApiRouteResponse deleteHttpApiRoute(const string &httpApiId, const string &routeId);
 
       /**
-       * @summary Deletes the specified logical model.
+       * @summary Deletes a specified logical model.
        *
        * @param request DeleteLogicalModelRequest
        * @param headers map
@@ -1343,7 +1377,7 @@ namespace APIG20240327
       Models::DeleteLogicalModelResponse deleteLogicalModelWithOptions(const string &logicalModelId, const Models::DeleteLogicalModelRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes the specified logical model.
+       * @summary Deletes a specified logical model.
        *
        * @param request DeleteLogicalModelRequest
        * @return DeleteLogicalModelResponse
@@ -1635,9 +1669,9 @@ namespace APIG20240327
       Models::DeleteSourceResponse deleteSource(const string &sourceId);
 
       /**
-       * @summary Publishes an HTTP API, including routes in REST APIs and HTTP APIs.
+       * @summary Publishes an HTTP API, including routes for REST APIs and HTTP APIs.
        *
-       * @description Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway by using belongGatewayId. (3) A route is created and associated with an environment by using environmentId. (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is insufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.
+       * @description Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway (belongGatewayId). (3) A route is created and associated with an environment (environmentId). (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is not sufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.
        *
        * @param request DeployHttpApiRequest
        * @param headers map
@@ -1647,9 +1681,9 @@ namespace APIG20240327
       Models::DeployHttpApiResponse deployHttpApiWithOptions(const string &httpApiId, const Models::DeployHttpApiRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Publishes an HTTP API, including routes in REST APIs and HTTP APIs.
+       * @summary Publishes an HTTP API, including routes for REST APIs and HTTP APIs.
        *
-       * @description Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway by using belongGatewayId. (3) A route is created and associated with an environment by using environmentId. (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is insufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.
+       * @description Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway (belongGatewayId). (3) A route is created and associated with an environment (environmentId). (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is not sufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.
        *
        * @param request DeployHttpApiRequest
        * @return DeployHttpApiResponse
@@ -1713,7 +1747,9 @@ namespace APIG20240327
       Models::DetachAndDeletePolicyResponse detachAndDeletePolicy(const string &policyId, const Models::DetachAndDeletePolicyRequest &request);
 
       /**
-       * @summary 检测HttpApi间的路由冲突
+       * @summary Checks whether existing routes on the target gateway conflict with the matching rules before you publish a route entry. You can check an HTTP or WebSocket route, or a REST API.
+       *
+       * @description The detection is performed by domain name. If a conflict occurs, you can identify the conflicting parties by using the resource IDs, route information, and matching rules in the result. This call only performs a dry run. During actual publishing, the system performs another check based on the gateway configuration at that time.
        *
        * @param request DetectHttpApiConflictsRequest
        * @param headers map
@@ -1723,7 +1759,9 @@ namespace APIG20240327
       Models::DetectHttpApiConflictsResponse detectHttpApiConflictsWithOptions(const string &httpApiId, const Models::DetectHttpApiConflictsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 检测HttpApi间的路由冲突
+       * @summary Checks whether existing routes on the target gateway conflict with the matching rules before you publish a route entry. You can check an HTTP or WebSocket route, or a REST API.
+       *
+       * @description The detection is performed by domain name. If a conflict occurs, you can identify the conflicting parties by using the resource IDs, route information, and matching rules in the result. This call only performs a dry run. During actual publishing, the system performs another check based on the gateway configuration at that time.
        *
        * @param request DetectHttpApiConflictsRequest
        * @return DetectHttpApiConflictsResponse
@@ -1747,6 +1785,28 @@ namespace APIG20240327
        * @return ExportHttpApiResponse
        */
       Models::ExportHttpApiResponse exportHttpApi(const string &httpApiId, const Models::ExportHttpApiRequest &request);
+
+      /**
+       * @summary Previews the impact of removing a mounted ACK source on gateway services and routes, and removes the source upon user confirmation.
+       *
+       * @description First, set dryRun to true to view the affected services, routes, and traffic interruption risks, and then submit the request with the confirmation token. A force delete retains the original gateway services and routes. Calling this operation requires the apig:ForceDeleteSource and apig:DeleteSource permissions on the target source. The preview also verifies the query permissions on the related sources, services, and routes.
+       *
+       * @param request ForceDeleteSourceRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ForceDeleteSourceResponse
+       */
+      Models::ForceDeleteSourceResponse forceDeleteSourceWithOptions(const string &sourceId, const Models::ForceDeleteSourceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Previews the impact of removing a mounted ACK source on gateway services and routes, and removes the source upon user confirmation.
+       *
+       * @description First, set dryRun to true to view the affected services, routes, and traffic interruption risks, and then submit the request with the confirmation token. A force delete retains the original gateway services and routes. Calling this operation requires the apig:ForceDeleteSource and apig:DeleteSource permissions on the target source. The preview also verifies the query permissions on the related sources, services, and routes.
+       *
+       * @param request ForceDeleteSourceRequest
+       * @return ForceDeleteSourceResponse
+       */
+      Models::ForceDeleteSourceResponse forceDeleteSource(const string &sourceId, const Models::ForceDeleteSourceRequest &request);
 
       /**
        * @summary Queries the details of an AI model card.
@@ -1821,7 +1881,7 @@ namespace APIG20240327
       Models::GetAiModelSourceEditImpactResponse getAiModelSourceEditImpact(const string &modelSourceId, const Models::GetAiModelSourceEditImpactRequest &request);
 
       /**
-       * @summary Queries AI models in a source.
+       * @summary Queries an AI model in a model source.
        *
        * @param request GetAiModelSourceModelRequest
        * @param headers map
@@ -1831,7 +1891,7 @@ namespace APIG20240327
       Models::GetAiModelSourceModelResponse getAiModelSourceModelWithOptions(const string &modelCardId, const Models::GetAiModelSourceModelRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries AI models in a source.
+       * @summary Queries an AI model in a model source.
        *
        * @param request GetAiModelSourceModelRequest
        * @return GetAiModelSourceModelResponse
@@ -1947,7 +2007,7 @@ namespace APIG20240327
       /**
        * @deprecated OpenAPI GetConsumerAuthorizationRule is deprecated
        *
-       * @summary Retrieves consumer authorization rules.
+       * @summary Retrieves a consumer authorization rule.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -1958,7 +2018,7 @@ namespace APIG20240327
       /**
        * @deprecated OpenAPI GetConsumerAuthorizationRule is deprecated
        *
-       * @summary Retrieves consumer authorization rules.
+       * @summary Retrieves a consumer authorization rule.
        *
        * @return GetConsumerAuthorizationRuleResponse
        */
@@ -2109,9 +2169,9 @@ namespace APIG20240327
       Models::GetGatewayResponse getGateway(const string &gatewayId);
 
       /**
-       * @summary Retrieves the dynamic forwarding ExtProc service bound to a gateway.
+       * @summary Retrieves the dynamic forwarding ExtProc service bound to the gateway.
        *
-       * @description Queries the dynamic forwarding ExtProc gRPC service and port currently bound to a specified gateway. If no service is bound, bound=false is returned.
+       * @description Queries the dynamic forwarding ExtProc gRPC service and port currently bound to the specified gateway. Returns bound=false if no service is bound.
        *
        * @param request GetGatewayDfpExtProcServiceRequest
        * @param headers map
@@ -2121,9 +2181,9 @@ namespace APIG20240327
       Models::GetGatewayDfpExtProcServiceResponse getGatewayDfpExtProcServiceWithOptions(const string &gatewayId, const Models::GetGatewayDfpExtProcServiceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the dynamic forwarding ExtProc service bound to a gateway.
+       * @summary Retrieves the dynamic forwarding ExtProc service bound to the gateway.
        *
-       * @description Queries the dynamic forwarding ExtProc gRPC service and port currently bound to a specified gateway. If no service is bound, bound=false is returned.
+       * @description Queries the dynamic forwarding ExtProc gRPC service and port currently bound to the specified gateway. Returns bound=false if no service is bound.
        *
        * @param request GetGatewayDfpExtProcServiceRequest
        * @return GetGatewayDfpExtProcServiceResponse
@@ -2259,9 +2319,9 @@ namespace APIG20240327
       Models::GetGatewayResourceQuotaUsageResponse getGatewayResourceQuotaUsage(const string &gatewayId, const Models::GetGatewayResourceQuotaUsageRequest &request);
 
       /**
-       * @summary Retrieves the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.
+       * @summary Reads the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.
        *
-       * @description Retrieves the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. It only supports the total number of instances and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.
+       * @description Reads the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. Supports only the total instance count and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.
        *
        * @param request GetGatewayWebsocketUsageRequest
        * @param headers map
@@ -2271,9 +2331,9 @@ namespace APIG20240327
       Models::GetGatewayWebsocketUsageResponse getGatewayWebsocketUsageWithOptions(const string &gatewayId, const Models::GetGatewayWebsocketUsageRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.
+       * @summary Reads the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.
        *
-       * @description Retrieves the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. It only supports the total number of instances and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.
+       * @description Reads the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. Supports only the total instance count and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.
        *
        * @param request GetGatewayWebsocketUsageRequest
        * @return GetGatewayWebsocketUsageResponse
@@ -2299,7 +2359,7 @@ namespace APIG20240327
       Models::GetHiMarketConsumerResponse getHiMarketConsumer(const string &consumerId, const Models::GetHiMarketConsumerRequest &request);
 
       /**
-       * @summary Queries the credential information of a HiMarket consumer by consumer ID. The response returns two types of containers: API key credential configuration and HMAC credential configuration. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.
+       * @summary Queries the credential information of a HiMarket consumer by consumer ID. The response includes API key and HMAC credential configurations. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.
        *
        * @param request GetHiMarketConsumerCredentialRequest
        * @param headers map
@@ -2309,7 +2369,7 @@ namespace APIG20240327
       Models::GetHiMarketConsumerCredentialResponse getHiMarketConsumerCredentialWithOptions(const string &consumerId, const Models::GetHiMarketConsumerCredentialRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the credential information of a HiMarket consumer by consumer ID. The response returns two types of containers: API key credential configuration and HMAC credential configuration. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.
+       * @summary Queries the credential information of a HiMarket consumer by consumer ID. The response includes API key and HMAC credential configurations. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.
        *
        * @param request GetHiMarketConsumerCredentialRequest
        * @return GetHiMarketConsumerCredentialResponse
@@ -2317,7 +2377,7 @@ namespace APIG20240327
       Models::GetHiMarketConsumerCredentialResponse getHiMarketConsumerCredential(const string &consumerId, const Models::GetHiMarketConsumerCredentialRequest &request);
 
       /**
-       * @summary Retrieves the HTTP API information.
+       * @summary Retrieves HTTP API information.
        *
        * @param request GetHttpApiRequest
        * @param headers map
@@ -2327,7 +2387,7 @@ namespace APIG20240327
       Models::GetHttpApiResponse getHttpApiWithOptions(const string &httpApiId, const Models::GetHttpApiRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the HTTP API information.
+       * @summary Retrieves HTTP API information.
        *
        * @param request GetHttpApiRequest
        * @return GetHttpApiResponse
@@ -2335,7 +2395,7 @@ namespace APIG20240327
       Models::GetHttpApiResponse getHttpApi(const string &httpApiId, const Models::GetHttpApiRequest &request);
 
       /**
-       * @summary Retrieves the API operation information.
+       * @summary Retrieves API operation information.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -2344,7 +2404,7 @@ namespace APIG20240327
       Models::GetHttpApiOperationResponse getHttpApiOperationWithOptions(const string &httpApiId, const string &operationId, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the API operation information.
+       * @summary Retrieves API operation information.
        *
        * @return GetHttpApiOperationResponse
        */
@@ -2459,9 +2519,9 @@ namespace APIG20240327
       Models::GetMigrationTaskResponse getMigrationTask(const string &taskId, const Models::GetMigrationTaskRequest &request);
 
       /**
-       * @summary Queries the details of a model API.
+       * @summary Query Model API Details
        *
-       * @description During deletion, check deleteStatus for Deleting or DeleteFailed, and review deployErrorMessage. The NotFound.ModelApi error is returned only after the target model API is completely deleted. Missing dependencies, permission issues, or storage errors do not indicate that the deletion is complete.
+       * @description During deletion, use deleteStatus to read the Deleting or DeleteFailed status and deployErrorMessage. Only the complete deletion of the target model API returns NotFound.ModelApi; missing dependencies, permission issues, or storage errors do not indicate deletion completion.
        *
        * @param request GetModelApiRequest
        * @param headers map
@@ -2471,9 +2531,9 @@ namespace APIG20240327
       Models::GetModelApiResponse getModelApiWithOptions(const string &httpApiId, const Models::GetModelApiRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of a model API.
+       * @summary Query Model API Details
        *
-       * @description During deletion, check deleteStatus for Deleting or DeleteFailed, and review deployErrorMessage. The NotFound.ModelApi error is returned only after the target model API is completely deleted. Missing dependencies, permission issues, or storage errors do not indicate that the deletion is complete.
+       * @description During deletion, use deleteStatus to read the Deleting or DeleteFailed status and deployErrorMessage. Only the complete deletion of the target model API returns NotFound.ModelApi; missing dependencies, permission issues, or storage errors do not indicate deletion completion.
        *
        * @param request GetModelApiRequest
        * @return GetModelApiResponse
@@ -2497,6 +2557,24 @@ namespace APIG20240327
        * @return GetModelGroupResponse
        */
       Models::GetModelGroupResponse getModelGroup(const string &modelGroupId, const Models::GetModelGroupRequest &request);
+
+      /**
+       * @summary Queries the request rate limiting rules for a specified model in a dedicated AI gateway, and returns the global limit, the requests per minute (RPM) limits for each consumer and consumer group, and the current revision.
+       *
+       * @param request GetModelRequestRateLimitRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetModelRequestRateLimitResponse
+       */
+      Models::GetModelRequestRateLimitResponse getModelRequestRateLimitWithOptions(const string &gatewayId, const string &modelId, const Models::GetModelRequestRateLimitRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the request rate limiting rules for a specified model in a dedicated AI gateway, and returns the global limit, the requests per minute (RPM) limits for each consumer and consumer group, and the current revision.
+       *
+       * @param request GetModelRequestRateLimitRequest
+       * @return GetModelRequestRateLimitResponse
+       */
+      Models::GetModelRequestRateLimitResponse getModelRequestRateLimit(const string &gatewayId, const string &modelId, const Models::GetModelRequestRateLimitRequest &request);
 
       /**
        * @summary Queries the token throttling rules for a model.
@@ -2601,7 +2679,7 @@ namespace APIG20240327
       Models::GetPolicyAttachmentResponse getPolicyAttachment(const string &policyAttachmentId);
 
       /**
-       * @summary Queries the details of a single HiMarket developer portal by portal ID and returns the portal name, description, region ID, portal configurations, and portal domain name configurations.
+       * @summary Queries the details of a single HiMarket developer portal by portal ID, and returns the portal name, description, region ID, portal configuration, and portal domain name configuration.
        *
        * @param request GetPortalRequest
        * @param headers map
@@ -2611,7 +2689,7 @@ namespace APIG20240327
       Models::GetPortalResponse getPortalWithOptions(const string &portalId, const Models::GetPortalRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of a single HiMarket developer portal by portal ID and returns the portal name, description, region ID, portal configurations, and portal domain name configurations.
+       * @summary Queries the details of a single HiMarket developer portal by portal ID, and returns the portal name, description, region ID, portal configuration, and portal domain name configuration.
        *
        * @param request GetPortalRequest
        * @return GetPortalResponse
@@ -2673,7 +2751,7 @@ namespace APIG20240327
       Models::GetProductRefResponse getProductRef(const string &productId, const Models::GetProductRefRequest &request);
 
       /**
-       * @summary Retrieves the resource overview information.
+       * @summary Retrieves resource overview information.
        *
        * @param request GetResourceOverviewRequest
        * @param headers map
@@ -2683,7 +2761,7 @@ namespace APIG20240327
       Models::GetResourceOverviewResponse getResourceOverviewWithOptions(const Models::GetResourceOverviewRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the resource overview information.
+       * @summary Retrieves resource overview information.
        *
        * @param request GetResourceOverviewRequest
        * @return GetResourceOverviewResponse
@@ -2917,7 +2995,7 @@ namespace APIG20240327
       Models::ListAiModelCardsResponse listAiModelCards(const Models::ListAiModelCardsRequest &request);
 
       /**
-       * @summary Queries the list of AI model providers.
+       * @summary Queries AI model providers.
        *
        * @param request ListAiModelProvidersRequest
        * @param headers map
@@ -2927,7 +3005,7 @@ namespace APIG20240327
       Models::ListAiModelProvidersResponse listAiModelProvidersWithOptions(const Models::ListAiModelProvidersRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of AI model providers.
+       * @summary Queries AI model providers.
        *
        * @param request ListAiModelProvidersRequest
        * @return ListAiModelProvidersResponse
@@ -2953,7 +3031,7 @@ namespace APIG20240327
       Models::ListAiModelSourceModelsResponse listAiModelSourceModels(const Models::ListAiModelSourceModelsRequest &request);
 
       /**
-       * @summary Queries a list of standalone AI model sources.
+       * @summary Queries a list of independent AI model sources.
        *
        * @param request ListAiModelSourcesRequest
        * @param headers map
@@ -2963,7 +3041,7 @@ namespace APIG20240327
       Models::ListAiModelSourcesResponse listAiModelSourcesWithOptions(const Models::ListAiModelSourcesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of standalone AI model sources.
+       * @summary Queries a list of independent AI model sources.
        *
        * @param request ListAiModelSourcesRequest
        * @return ListAiModelSourcesResponse
@@ -3007,7 +3085,7 @@ namespace APIG20240327
       Models::ListBatchExportTasksResponse listBatchExportTasks(const Models::ListBatchExportTasksRequest &request);
 
       /**
-       * @summary Queries the list of batch import tasks.
+       * @summary Queries a list of batch import tasks.
        *
        * @param request ListBatchImportTasksRequest
        * @param headers map
@@ -3017,7 +3095,7 @@ namespace APIG20240327
       Models::ListBatchImportTasksResponse listBatchImportTasksWithOptions(const Models::ListBatchImportTasksRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of batch import tasks.
+       * @summary Queries a list of batch import tasks.
        *
        * @param request ListBatchImportTasksRequest
        * @return ListBatchImportTasksResponse
@@ -3345,7 +3423,7 @@ namespace APIG20240327
       Models::ListGatewayFeaturesResponse listGatewayFeatures(const string &gatewayId);
 
       /**
-       * @summary Queries the list of gateway load balancers.
+       * @summary Retrieves the list of gateway load balancers.
        *
        * @param request ListGatewayLoadBalancersRequest
        * @param headers map
@@ -3355,7 +3433,7 @@ namespace APIG20240327
       Models::ListGatewayLoadBalancersResponse listGatewayLoadBalancersWithOptions(const string &gatewayId, const Models::ListGatewayLoadBalancersRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of gateway load balancers.
+       * @summary Retrieves the list of gateway load balancers.
        *
        * @param request ListGatewayLoadBalancersRequest
        * @return ListGatewayLoadBalancersResponse
@@ -3385,9 +3463,9 @@ namespace APIG20240327
       Models::ListGatewayQuotaRulesResponse listGatewayQuotaRules(const string &gatewayId, const Models::ListGatewayQuotaRulesRequest &request);
 
       /**
-       * @summary Queries the historical WebSocket events delivered by a dedicated Professional AI gateway to the Simple Log Service (SLS) of the current user. This operation supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.
+       * @summary Queries historical WebSocket events delivered by a dedicated Professional AI gateway to the current user\\"s Simple Log Service (SLS). Supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.
        *
-       * @description Retrieves the historical events delivered by the dedicated Professional AI gateway of the current user to Simple Log Service (SLS). Standard user log delivery and the corresponding indexes must be enabled. The query time range is a left-closed and right-open interval. The time span cannot exceed 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.
+       * @description Retrieves historical events delivered by the current user\\"s dedicated Professional AI gateway to the user\\"s Simple Log Service (SLS). Standard user log delivery and corresponding indexes must be enabled. The query time range is a left-closed and right-open interval that spans no more than 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.
        *
        * @param request ListGatewayWebsocketEventsRequest
        * @param headers map
@@ -3397,9 +3475,9 @@ namespace APIG20240327
       Models::ListGatewayWebsocketEventsResponse listGatewayWebsocketEventsWithOptions(const string &gatewayId, const Models::ListGatewayWebsocketEventsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the historical WebSocket events delivered by a dedicated Professional AI gateway to the Simple Log Service (SLS) of the current user. This operation supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.
+       * @summary Queries historical WebSocket events delivered by a dedicated Professional AI gateway to the current user\\"s Simple Log Service (SLS). Supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.
        *
-       * @description Retrieves the historical events delivered by the dedicated Professional AI gateway of the current user to Simple Log Service (SLS). Standard user log delivery and the corresponding indexes must be enabled. The query time range is a left-closed and right-open interval. The time span cannot exceed 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.
+       * @description Retrieves historical events delivered by the current user\\"s dedicated Professional AI gateway to the user\\"s Simple Log Service (SLS). Standard user log delivery and corresponding indexes must be enabled. The query time range is a left-closed and right-open interval that spans no more than 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.
        *
        * @param request ListGatewayWebsocketEventsRequest
        * @return ListGatewayWebsocketEventsResponse
@@ -3479,7 +3557,7 @@ namespace APIG20240327
       Models::ListHiMarketConsumersResponse listHiMarketConsumers(const Models::ListHiMarketConsumersRequest &request);
 
       /**
-       * @summary Retrieves the list of API operations.
+       * @summary Retrieves a list of APIs.
        *
        * @param request ListHttpApiOperationsRequest
        * @param headers map
@@ -3489,7 +3567,7 @@ namespace APIG20240327
       Models::ListHttpApiOperationsResponse listHttpApiOperationsWithOptions(const string &httpApiId, const Models::ListHttpApiOperationsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the list of API operations.
+       * @summary Retrieves a list of APIs.
        *
        * @param request ListHttpApiOperationsRequest
        * @return ListHttpApiOperationsResponse
@@ -3793,7 +3871,7 @@ namespace APIG20240327
       Models::ListPluginWorkspaceResponse listPluginWorkspace(const Models::ListPluginWorkspaceRequest &request);
 
       /**
-       * @summary Retrieves a list of plug-ins.
+       * @summary Retrieves a list of plugins.
        *
        * @param request ListPluginsRequest
        * @param headers map
@@ -3803,7 +3881,7 @@ namespace APIG20240327
       Models::ListPluginsResponse listPluginsWithOptions(const Models::ListPluginsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of plug-ins.
+       * @summary Retrieves a list of plugins.
        *
        * @param request ListPluginsRequest
        * @return ListPluginsResponse
@@ -3865,7 +3943,7 @@ namespace APIG20240327
       Models::ListPortalPublicationsResponse listPortalPublications(const string &portalId, const Models::ListPortalPublicationsRequest &request);
 
       /**
-       * @summary Performs a paging query on the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal settings, and portal domain name configurations.
+       * @summary Performs a paging query to retrieve the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal configuration, and portal domain name configuration.
        *
        * @param request ListPortalsRequest
        * @param headers map
@@ -3875,7 +3953,7 @@ namespace APIG20240327
       Models::ListPortalsResponse listPortalsWithOptions(const Models::ListPortalsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paging query on the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal settings, and portal domain name configurations.
+       * @summary Performs a paging query to retrieve the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal configuration, and portal domain name configuration.
        *
        * @param request ListPortalsRequest
        * @return ListPortalsResponse
@@ -3959,7 +4037,7 @@ namespace APIG20240327
       Models::ListProductSubscriptionsResponse listProductSubscriptions(const string &productId, const Models::ListProductSubscriptionsRequest &request);
 
       /**
-       * @summary Queries the API products under the current tenant by using paging. You can specify the product name, type, status, category, and the portal where the product is published. The response includes the product ID, name, description, status, type, documentation, icon, product category, whether automatic approval of subscriptions is enabled, and the MCP, agent, model, and product capability configurations.
+       * @summary Performs a paging query for the list of API products under the current tenant. Request parameters can specify the product name, product type, product status, product categories, and the portal where the product is published. Each list item returns the product ID, name, description, status, type, documentation, icon, product category, automatic subscription approval status, and MCP, agent, model, and capability configurations.
        *
        * @param request ListProductsRequest
        * @param headers map
@@ -3969,7 +4047,7 @@ namespace APIG20240327
       Models::ListProductsResponse listProductsWithOptions(const Models::ListProductsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the API products under the current tenant by using paging. You can specify the product name, type, status, category, and the portal where the product is published. The response includes the product ID, name, description, status, type, documentation, icon, product category, whether automatic approval of subscriptions is enabled, and the MCP, agent, model, and product capability configurations.
+       * @summary Performs a paging query for the list of API products under the current tenant. Request parameters can specify the product name, product type, product status, product categories, and the portal where the product is published. Each list item returns the product ID, name, description, status, type, documentation, icon, product category, automatic subscription approval status, and MCP, agent, model, and capability configurations.
        *
        * @param request ListProductsRequest
        * @return ListProductsResponse
@@ -4201,7 +4279,7 @@ namespace APIG20240327
       Models::LogoutDeveloperResponse logoutDeveloper(const Models::LogoutDeveloperRequest &request);
 
       /**
-       * @summary Simulates the impact of logical model modifications.
+       * @summary Previews the impact of modifying a logical model.
        *
        * @param request PreviewLogicalModelUpdateRequest
        * @param headers map
@@ -4211,7 +4289,7 @@ namespace APIG20240327
       Models::PreviewLogicalModelUpdateResponse previewLogicalModelUpdateWithOptions(const string &logicalModelId, const Models::PreviewLogicalModelUpdateRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Simulates the impact of logical model modifications.
+       * @summary Previews the impact of modifying a logical model.
        *
        * @param request PreviewLogicalModelUpdateRequest
        * @return PreviewLogicalModelUpdateResponse
@@ -4237,7 +4315,7 @@ namespace APIG20240327
       Models::PublishProductResponse publishProduct(const string &productId, const Models::PublishProductRequest &request);
 
       /**
-       * @summary Queries consumer authorization rules.
+       * @summary Queries the list of consumer authorization rules.
        *
        * @param request QueryConsumerAuthorizationRulesRequest
        * @param headers map
@@ -4247,7 +4325,7 @@ namespace APIG20240327
       Models::QueryConsumerAuthorizationRulesResponse queryConsumerAuthorizationRulesWithOptions(const Models::QueryConsumerAuthorizationRulesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries consumer authorization rules.
+       * @summary Queries the list of consumer authorization rules.
        *
        * @param request QueryConsumerAuthorizationRulesRequest
        * @return QueryConsumerAuthorizationRulesResponse
@@ -4383,7 +4461,7 @@ namespace APIG20240327
       Models::RevealServiceCredentialResponse revealServiceCredential(const string &serviceId, const Models::RevealServiceCredentialRequest &request);
 
       /**
-       * @summary Revokes the model card entitlements for a consumer.
+       * @summary Revokes model card permissions for a consumer.
        *
        * @param request RevokeConsumerModelCardGrantsRequest
        * @param headers map
@@ -4393,7 +4471,7 @@ namespace APIG20240327
       Models::RevokeConsumerModelCardGrantsResponse revokeConsumerModelCardGrantsWithOptions(const string &httpApiId, const Models::RevokeConsumerModelCardGrantsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Revokes the model card entitlements for a consumer.
+       * @summary Revokes model card permissions for a consumer.
        *
        * @param request RevokeConsumerModelCardGrantsRequest
        * @return RevokeConsumerModelCardGrantsResponse
@@ -4627,7 +4705,7 @@ namespace APIG20240327
       Models::UpdateAiModelSourceResponse updateAiModelSource(const string &modelSourceId, const Models::UpdateAiModelSourceRequest &request);
 
       /**
-       * @summary Updates an AI model in a source.
+       * @summary Updates an AI model in a model source.
        *
        * @param request UpdateAiModelSourceModelRequest
        * @param headers map
@@ -4637,7 +4715,7 @@ namespace APIG20240327
       Models::UpdateAiModelSourceModelResponse updateAiModelSourceModelWithOptions(const string &modelCardId, const Models::UpdateAiModelSourceModelRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates an AI model in a source.
+       * @summary Updates an AI model in a model source.
        *
        * @param request UpdateAiModelSourceModelRequest
        * @return UpdateAiModelSourceModelResponse
@@ -5125,6 +5203,24 @@ namespace APIG20240327
        * @return UpdateModelGroupResponse
        */
       Models::UpdateModelGroupResponse updateModelGroup(const string &modelGroupId, const Models::UpdateModelGroupRequest &request);
+
+      /**
+       * @summary Saves the request rate limiting rules for a specified model in a dedicated AI gateway. Performs optimistic concurrency control based on the provided revision. Set the revision to 0 for the initial configuration. Omitting the global model limit disables the global quota.
+       *
+       * @param request UpdateModelRequestRateLimitRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateModelRequestRateLimitResponse
+       */
+      Models::UpdateModelRequestRateLimitResponse updateModelRequestRateLimitWithOptions(const string &gatewayId, const string &modelId, const Models::UpdateModelRequestRateLimitRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Saves the request rate limiting rules for a specified model in a dedicated AI gateway. Performs optimistic concurrency control based on the provided revision. Set the revision to 0 for the initial configuration. Omitting the global model limit disables the global quota.
+       *
+       * @param request UpdateModelRequestRateLimitRequest
+       * @return UpdateModelRequestRateLimitResponse
+       */
+      Models::UpdateModelRequestRateLimitResponse updateModelRequestRateLimit(const string &gatewayId, const string &modelId, const Models::UpdateModelRequestRateLimitRequest &request);
 
       /**
        * @summary Modifies the token throttling rules for a model.

@@ -76,6 +76,7 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const IngressConfig& obj) { 
         DARABONBA_PTR_TO_JSON(clusterId, clusterId_);
         DARABONBA_PTR_TO_JSON(environmentId, environmentId_);
+        DARABONBA_PTR_TO_JSON(gatewayId, gatewayId_);
         DARABONBA_PTR_TO_JSON(ingressClass, ingressClass_);
         DARABONBA_PTR_TO_JSON(overrideIngressIp, overrideIngressIp_);
         DARABONBA_PTR_TO_JSON(sourceId, sourceId_);
@@ -84,6 +85,7 @@ namespace Models
       friend void from_json(const Darabonba::Json& j, IngressConfig& obj) { 
         DARABONBA_PTR_FROM_JSON(clusterId, clusterId_);
         DARABONBA_PTR_FROM_JSON(environmentId, environmentId_);
+        DARABONBA_PTR_FROM_JSON(gatewayId, gatewayId_);
         DARABONBA_PTR_FROM_JSON(ingressClass, ingressClass_);
         DARABONBA_PTR_FROM_JSON(overrideIngressIp, overrideIngressIp_);
         DARABONBA_PTR_FROM_JSON(sourceId, sourceId_);
@@ -101,7 +103,8 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->clusterId_ == nullptr
-        && this->environmentId_ == nullptr && this->ingressClass_ == nullptr && this->overrideIngressIp_ == nullptr && this->sourceId_ == nullptr && this->watchNamespace_ == nullptr; };
+        && this->environmentId_ == nullptr && this->gatewayId_ == nullptr && this->ingressClass_ == nullptr && this->overrideIngressIp_ == nullptr && this->sourceId_ == nullptr
+        && this->watchNamespace_ == nullptr; };
       // clusterId Field Functions 
       bool hasClusterId() const { return this->clusterId_ != nullptr;};
       void deleteClusterId() { this->clusterId_ = nullptr;};
@@ -114,6 +117,13 @@ namespace Models
       void deleteEnvironmentId() { this->environmentId_ = nullptr;};
       inline string getEnvironmentId() const { DARABONBA_PTR_GET_DEFAULT(environmentId_, "") };
       inline IngressConfig& setEnvironmentId(string environmentId) { DARABONBA_PTR_SET_VALUE(environmentId_, environmentId) };
+
+
+      // gatewayId Field Functions 
+      bool hasGatewayId() const { return this->gatewayId_ != nullptr;};
+      void deleteGatewayId() { this->gatewayId_ = nullptr;};
+      inline string getGatewayId() const { DARABONBA_PTR_GET_DEFAULT(gatewayId_, "") };
+      inline IngressConfig& setGatewayId(string gatewayId) { DARABONBA_PTR_SET_VALUE(gatewayId_, gatewayId) };
 
 
       // ingressClass Field Functions 
@@ -149,13 +159,15 @@ namespace Models
       shared_ptr<string> clusterId_ {};
       // The environment ID.
       shared_ptr<string> environmentId_ {};
+      // The gateway instance ID. You must specify at least one of gatewayId and environmentId. If only this parameter is specified, the server parses the unique default environment of the gateway.
+      shared_ptr<string> gatewayId_ {};
       // The Ingress class to listen on.
       shared_ptr<string> ingressClass_ {};
       // Specifies whether to update the address in the Ingress status.
       shared_ptr<bool> overrideIngressIp_ {};
       // The source ID.
       shared_ptr<string> sourceId_ {};
-      // The namespace to watch.
+      // The namespace to listen on.
       shared_ptr<string> watchNamespace_ {};
     };
 
@@ -319,7 +331,7 @@ namespace Models
 
 
   protected:
-    // The list of protocols supported by the agent. This parameter is required when type is set to Agent. For other types, you do not need to specify this parameter.
+    // The list of protocols supported by the agent. This parameter is required when type is set to Agent. For other types, this parameter is not required.
     shared_ptr<vector<string>> agentProtocols_ {};
     // The list of AI API protocols. This parameter is required and only one protocol can be specified when type is set to LLM. This parameter is required and multiple protocols can be specified when type is set to Ai. For other types, this parameter is not required. Example: OpenAI/v1.
     shared_ptr<vector<string>> aiProtocols_ {};
@@ -329,7 +341,7 @@ namespace Models
     shared_ptr<string> basePath_ {};
     // The ID of the associated gateway.
     shared_ptr<string> belongGatewayId_ {};
-    // The list of deployment configurations for the HTTP API. This parameter is required and only one deployment configuration can be specified when type is set to LLM or Ai. For other types, this parameter is not validated at the request layer.
+    // The list of deployment configurations for the HTTP API. This parameter is required and only one deployment configuration can be specified when type is set to LLM or Ai. For other types, validation is not performed at the request layer.
     shared_ptr<vector<HttpApiDeployConfig>> deployConfigs_ {};
     // The description of the API.
     shared_ptr<string> description_ {};
@@ -339,9 +351,9 @@ namespace Models
     shared_ptr<bool> enableAuth_ {};
     // The timeout period for waiting for the backend to return the first byte.
     shared_ptr<int32_t> firstByteTimeout_ {};
-    // The configuration information of the HTTP Ingress API. This parameter is required and cannot be null when type is set to HttpIngress. For other types, you do not need to specify this parameter.
+    // The configuration information of the HTTP Ingress API. This parameter is required and cannot be nil when type is set to HttpIngress. For other types, this parameter is not required.
     shared_ptr<CreateHttpApiRequest::IngressConfig> ingressConfig_ {};
-    // The AI model category. This parameter is optional when type is set to LLM or Ai. For other types, you do not need to specify this parameter. Valid values: Text (text generation), Image (image generation), Audio (audio processing), Video (video generation), MultiModal (multimodal), Embedding (vector embedding), Rerank (reranking), and Others (others).
+    // The AI model category. This parameter is optional when type is set to LLM or Ai. For other types, this parameter is not required. Valid values: Text (text generation), Image (image generation), Audio (audio processing), Video (video generation), MultiModal (multimodal), Embedding (embedding), Rerank (reranking), and Others (others).
     shared_ptr<string> modelCategory_ {};
     // The name of the HTTP API, which is used to identify the current API resource, such as test-api.
     // 
@@ -361,7 +373,7 @@ namespace Models
     shared_ptr<string> type_ {};
     // The API versioning configuration.
     shared_ptr<HttpApiVersionConfig> versionConfig_ {};
-    // The idempotency token. A globally unique value generated by the caller (a UUID is recommended). The value can be up to 64 characters in length. If you make a repeated request with the same ClientToken and identical request parameters within approximately 24 hours after the initial request succeeds, the system directly returns the httpApiId created by the initial request and does not create a duplicate HTTP API. If a repeated request has the same ClientToken but different request parameters, the system returns the IdempotentParameterMismatch error. If the initial request is still being processed, the system returns the IdempotentProcessing error. If this parameter is not specified, idempotency control is disabled, and the behavior remains the same as in previous versions.
+    // The client token that is used to ensure idempotence. The token must be a globally unique value generated by the caller, such as a UUID, and can be up to 64 characters in length. Within 24 hours after the first request succeeds, a repeated request with the same client token and identical request parameters directly returns the httpApiId created by the first request without creating a new HTTP API. If the client token is the same but the request parameters are different, the IdempotentParameterMismatch error is returned. If the first request is still being processed, the IdempotentProcessing error is returned. If this parameter is not specified, idempotence control is disabled, and the behavior is consistent with the existing version.
     shared_ptr<string> clientToken_ {};
   };
 

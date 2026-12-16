@@ -137,6 +137,7 @@ namespace Models
 
 
     protected:
+      // The valid invoke name prefix of the model source. You can specify this prefix during model creation. By default, the provider identity is used. The prefix cannot be modified after creation.
       shared_ptr<string> callNamePrefix_ {};
       // The display name of the model source or model provider.
       shared_ptr<string> displayName_ {};
@@ -148,11 +149,11 @@ namespace Models
       shared_ptr<string> modelSourceId_ {};
       // The stable identifier of the model provider.
       shared_ptr<string> provider_ {};
-      // The ID of the AI service bound to the model source.
+      // The ID of the actual AI service bound to the model source.
       shared_ptr<string> serviceId_ {};
       // The time of the last business update, in RFC 3339 format and the UTC time zone.
       shared_ptr<string> updateTime_ {};
-      // The current version of the object, used for conditional checks during update or delete operations.
+      // The current version of the object, which is used for conditional checks during updates or deletions.
       shared_ptr<int64_t> version_ {};
     };
 
@@ -189,9 +190,9 @@ namespace Models
 
 
   protected:
-    // The response status code. Ok is returned for success, and a specific business error code is returned for failure.
+    // The response status code. Ok is returned for a successful request, and a specific business error code is returned for a failed request.
     shared_ptr<string> code_ {};
-    // The business result returned for the model source operation.
+    // The business result returned by the model source operation.
     shared_ptr<CreateAiModelSourceResponseBody::Data> data_ {};
     // The response message that describes the request processing result.
     shared_ptr<string> message_ {};

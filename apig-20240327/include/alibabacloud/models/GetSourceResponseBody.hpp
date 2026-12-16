@@ -41,6 +41,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(associationReason, associationReason_);
         DARABONBA_PTR_TO_JSON(associationStatus, associationStatus_);
         DARABONBA_PTR_TO_JSON(createTimestamp, createTimestamp_);
+        DARABONBA_PTR_TO_JSON(forceDeleteSupported, forceDeleteSupported_);
         DARABONBA_PTR_TO_JSON(gatewayId, gatewayId_);
         DARABONBA_PTR_TO_JSON(k8SSourceInfo, k8SSourceInfo_);
         DARABONBA_PTR_TO_JSON(nacosSourceInfo, nacosSourceInfo_);
@@ -54,6 +55,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(associationReason, associationReason_);
         DARABONBA_PTR_FROM_JSON(associationStatus, associationStatus_);
         DARABONBA_PTR_FROM_JSON(createTimestamp, createTimestamp_);
+        DARABONBA_PTR_FROM_JSON(forceDeleteSupported, forceDeleteSupported_);
         DARABONBA_PTR_FROM_JSON(gatewayId, gatewayId_);
         DARABONBA_PTR_FROM_JSON(k8SSourceInfo, k8SSourceInfo_);
         DARABONBA_PTR_FROM_JSON(nacosSourceInfo, nacosSourceInfo_);
@@ -157,13 +159,14 @@ namespace Models
 
 
       protected:
-        // The Container Service cluster ID.
+        // The container service cluster ID.
         shared_ptr<string> clusterId_ {};
       };
 
       virtual bool empty() const override { return this->associationReason_ == nullptr
-        && this->associationStatus_ == nullptr && this->createTimestamp_ == nullptr && this->gatewayId_ == nullptr && this->k8SSourceInfo_ == nullptr && this->nacosSourceInfo_ == nullptr
-        && this->name_ == nullptr && this->resourceGroupId_ == nullptr && this->sourceId_ == nullptr && this->type_ == nullptr && this->updateTimestamp_ == nullptr; };
+        && this->associationStatus_ == nullptr && this->createTimestamp_ == nullptr && this->forceDeleteSupported_ == nullptr && this->gatewayId_ == nullptr && this->k8SSourceInfo_ == nullptr
+        && this->nacosSourceInfo_ == nullptr && this->name_ == nullptr && this->resourceGroupId_ == nullptr && this->sourceId_ == nullptr && this->type_ == nullptr
+        && this->updateTimestamp_ == nullptr; };
       // associationReason Field Functions 
       bool hasAssociationReason() const { return this->associationReason_ != nullptr;};
       void deleteAssociationReason() { this->associationReason_ = nullptr;};
@@ -183,6 +186,13 @@ namespace Models
       void deleteCreateTimestamp() { this->createTimestamp_ = nullptr;};
       inline int64_t getCreateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(createTimestamp_, 0L) };
       inline Data& setCreateTimestamp(int64_t createTimestamp) { DARABONBA_PTR_SET_VALUE(createTimestamp_, createTimestamp) };
+
+
+      // forceDeleteSupported Field Functions 
+      bool hasForceDeleteSupported() const { return this->forceDeleteSupported_ != nullptr;};
+      void deleteForceDeleteSupported() { this->forceDeleteSupported_ = nullptr;};
+      inline bool getForceDeleteSupported() const { DARABONBA_PTR_GET_DEFAULT(forceDeleteSupported_, false) };
+      inline Data& setForceDeleteSupported(bool forceDeleteSupported) { DARABONBA_PTR_SET_VALUE(forceDeleteSupported_, forceDeleteSupported) };
 
 
       // gatewayId Field Functions 
@@ -252,6 +262,8 @@ namespace Models
       shared_ptr<string> associationStatus_ {};
       // The creation timestamp.
       shared_ptr<int64_t> createTimestamp_ {};
+      // Specifies whether a force delete preview is supported for the ACK source.
+      shared_ptr<bool> forceDeleteSupported_ {};
       // The gateway ID.
       shared_ptr<string> gatewayId_ {};
       // The Kubernetes source information.

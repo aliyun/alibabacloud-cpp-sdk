@@ -159,7 +159,7 @@ namespace Models
       shared_ptr<EnvironmentInfo> environmentInfo_ {};
       // The gateway information.
       shared_ptr<GatewayInfo> gatewayInfo_ {};
-      // The parent mounted resource information.
+      // The parent attached resource information.
       shared_ptr<ParentResourceInfo> parentResourceInfo_ {};
       // The ID of the plugin attachment.
       shared_ptr<string> pluginAttachmentId_ {};
@@ -167,9 +167,9 @@ namespace Models
       shared_ptr<PluginClassInfo> pluginClassInfo_ {};
       // The Base64-encoded content of the original plugin configuration.
       shared_ptr<string> pluginConfig_ {};
-      // The plugin ID.
+      // The ID of the plugin.
       shared_ptr<string> pluginId_ {};
-      // The list of mounted resource information.
+      // The list of attached resource information.
       shared_ptr<vector<ResourceInfo>> resourceInfos_ {};
     };
 

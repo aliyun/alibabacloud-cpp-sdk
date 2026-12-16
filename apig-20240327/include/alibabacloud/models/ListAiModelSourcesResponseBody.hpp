@@ -163,6 +163,7 @@ namespace Models
 
 
       protected:
+        // The valid invoke name prefix for the model source. You can specify this prefix during model creation. By default, the provider identity is used. This prefix cannot be modified after creation.
         shared_ptr<string> callNamePrefix_ {};
         // The display name of the model source or model provider.
         shared_ptr<string> displayName_ {};
@@ -170,7 +171,7 @@ namespace Models
         shared_ptr<string> gatewayId_ {};
         // The number of models.
         shared_ptr<int64_t> modelCount_ {};
-        // The ID of the model source. Use the modelSourceId returned by CreateAiModelSource.
+        // The model source ID. Use the modelSourceId returned by CreateAiModelSource.
         shared_ptr<string> modelSourceId_ {};
         // The stable identifier of the model provider.
         shared_ptr<string> provider_ {};
@@ -178,7 +179,7 @@ namespace Models
         shared_ptr<string> serviceId_ {};
         // The time of the last business update, in RFC 3339 format and the UTC time zone.
         shared_ptr<string> updateTime_ {};
-        // The current version of the object, which is used for conditional checks during updates or deletions.
+        // The current version of the object, which is used for conditional validation during updates or deletions.
         shared_ptr<int64_t> version_ {};
       };
 
@@ -219,7 +220,7 @@ namespace Models
       shared_ptr<vector<Data::Items>> items_ {};
       // The maximum number of records returned per page.
       shared_ptr<int32_t> maxResults_ {};
-      // The pagination token returned from the previous page. Do not specify this parameter when you query the first page.
+      // The pagination token returned from the previous page. Do not pass this parameter when querying the first page.
       shared_ptr<string> nextToken_ {};
       // The total number of records that match the current query conditions.
       shared_ptr<int64_t> totalCount_ {};
@@ -258,7 +259,7 @@ namespace Models
 
 
   protected:
-    // The response status code. The value is Ok for successful requests, or a specific business error code for failed requests.
+    // The response status code. A value of Ok indicates success. A specific business error code indicates failure.
     shared_ptr<string> code_ {};
     // The business result returned by the model source operation.
     shared_ptr<ListAiModelSourcesResponseBody::Data> data_ {};

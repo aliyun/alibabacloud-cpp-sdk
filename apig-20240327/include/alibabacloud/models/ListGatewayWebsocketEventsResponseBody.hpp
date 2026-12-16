@@ -105,13 +105,13 @@ namespace Models
     protected:
       // The data basis.
       shared_ptr<string> basis_ {};
-      // Indicates whether more pages are available.
+      // Indicates whether there are more pages.
       shared_ptr<bool> hasMore_ {};
       // The observability events.
       shared_ptr<vector<Darabonba::Json>> items_ {};
       // The actual number of results per page.
       shared_ptr<int32_t> maxResults_ {};
-      // The next pagination token.
+      // The token used to retrieve the next page.
       shared_ptr<string> nextToken_ {};
     };
 

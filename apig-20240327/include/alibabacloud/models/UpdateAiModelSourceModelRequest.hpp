@@ -179,9 +179,9 @@ namespace Models
     protected:
       // The number of credits per million cached input tokens. The value must be a non-negative number. A value of 0 indicates that cached input is free of charge.
       shared_ptr<float> cacheCost_ {};
-      // The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that input is free of charge.
+      // The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.
       shared_ptr<float> inputCost_ {};
-      // The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that output is free of charge.
+      // The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.
       shared_ptr<float> outputCost_ {};
       // The pricing method. Valid value: fixed (fixed credit pricing).
       shared_ptr<string> type_ {};

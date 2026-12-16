@@ -103,21 +103,21 @@ namespace Models
 
 
   protected:
-    // The end time of the creation time range in RFC 3339 format.
+    // The end time for creation. The time is in RFC 3339 format.
     shared_ptr<string> endTime_ {};
-    // The gateway instance ID. If specified, only tasks under this gateway are returned.
+    // The gateway instance ID. If you specify this parameter, only tasks under this gateway are returned.
     shared_ptr<string> gatewayId_ {};
-    // The maximum number of tasks to return in a single request.
+    // The maximum number of tasks to return in a single query.
     shared_ptr<int32_t> maxResults_ {};
     // The starting token for the paging query.
     shared_ptr<string> nextToken_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The page size.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The start time of the creation time range in RFC 3339 format.
+    // The start time for creation. The time is in RFC 3339 format.
     shared_ptr<string> startTime_ {};
-    // The list of task statuses. Separate multiple statuses with commas (,).
+    // The list of task statuses. Separate multiple statuses with commas.
     shared_ptr<string> statuses_ {};
   };
 

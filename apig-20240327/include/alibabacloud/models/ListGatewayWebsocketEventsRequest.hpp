@@ -112,9 +112,9 @@ namespace Models
 
 
   protected:
-    // The connection identifier.
+    // The connection ID.
     shared_ptr<string> connectionId_ {};
-    // The end time. The value is a UNIX timestamp in seconds (since the UTC epoch), such as 1793919600.
+    // The end time. The value is a UNIX timestamp in seconds since the UTC epoch, such as 1793919600.
     // 
     // This parameter is required.
     shared_ptr<int64_t> endTime_ {};
@@ -122,17 +122,17 @@ namespace Models
     shared_ptr<int32_t> maxResults_ {};
     // The model.
     shared_ptr<string> model_ {};
-    // The pagination token.
+    // The token used to retrieve the next page of results.
     shared_ptr<string> nextToken_ {};
     // The provider.
     shared_ptr<string> provider_ {};
     // The log source.
     shared_ptr<string> source_ {};
-    // The start time. The value is a UNIX timestamp in seconds (since the UTC epoch), such as 1793916000.
+    // The start time. The value is a UNIX timestamp in seconds since the UTC epoch, such as 1793916000.
     // 
     // This parameter is required.
     shared_ptr<int64_t> startTime_ {};
-    // The turn identifier.
+    // The turn ID.
     shared_ptr<string> turnId_ {};
   };
 

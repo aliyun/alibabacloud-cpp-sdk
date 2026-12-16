@@ -112,7 +112,7 @@ namespace Models
 
 
   protected:
-    // The response status code. The system returns Ok for a successful request and a specific business error code for a failed request.
+    // The response status code. Ok is returned for a successful request, and a specific business error code is returned for a failed request.
     shared_ptr<string> code_ {};
     // The business result returned by the model API operation.
     shared_ptr<CreateModelApiResponseBody::Data> data_ {};

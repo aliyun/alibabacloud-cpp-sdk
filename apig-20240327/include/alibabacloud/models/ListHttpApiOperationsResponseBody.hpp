@@ -95,13 +95,13 @@ namespace Models
 
 
     protected:
-      // The list of API operations.
+      // The API list.
       shared_ptr<vector<HttpApiOperationInfo>> items_ {};
       // The page number.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of entries per page.
+      // The page size.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries.
+      // The total count.
       shared_ptr<int32_t> totalSize_ {};
     };
 
@@ -140,11 +140,11 @@ namespace Models
   protected:
     // The response status code.
     shared_ptr<string> code_ {};
-    // The list of API operations.
+    // The API list.
     shared_ptr<ListHttpApiOperationsResponseBody::Data> data_ {};
     // The response message.
     shared_ptr<string> message_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

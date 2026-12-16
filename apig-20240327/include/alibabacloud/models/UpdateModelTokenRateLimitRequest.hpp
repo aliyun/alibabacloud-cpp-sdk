@@ -14,11 +14,13 @@ namespace Models
   class UpdateModelTokenRateLimitRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const UpdateModelTokenRateLimitRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(consumerGroups, consumerGroups_);
       DARABONBA_PTR_TO_JSON(consumers, consumers_);
       DARABONBA_PTR_TO_JSON(expectedRevision, expectedRevision_);
       DARABONBA_PTR_TO_JSON(globalTpm, globalTpm_);
     };
     friend void from_json(const Darabonba::Json& j, UpdateModelTokenRateLimitRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(consumerGroups, consumerGroups_);
       DARABONBA_PTR_FROM_JSON(consumers, consumers_);
       DARABONBA_PTR_FROM_JSON(expectedRevision, expectedRevision_);
       DARABONBA_PTR_FROM_JSON(globalTpm, globalTpm_);
@@ -72,18 +74,71 @@ namespace Models
 
 
     protected:
-      // The ID of the consumer.
+      // The ID of the API consumer.
       // 
       // This parameter is required.
       shared_ptr<string> consumerId_ {};
-      // The tokens per minute (TPM) limit for the consumer using this model.
+      // The tokens per minute (TPM) limit for the API consumer using this model.
       // 
       // This parameter is required.
       shared_ptr<int64_t> tpm_ {};
     };
 
-    virtual bool empty() const override { return this->consumers_ == nullptr
-        && this->expectedRevision_ == nullptr && this->globalTpm_ == nullptr; };
+    class ConsumerGroups : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const ConsumerGroups& obj) { 
+        DARABONBA_PTR_TO_JSON(consumerGroupId, consumerGroupId_);
+        DARABONBA_PTR_TO_JSON(tpm, tpm_);
+      };
+      friend void from_json(const Darabonba::Json& j, ConsumerGroups& obj) { 
+        DARABONBA_PTR_FROM_JSON(consumerGroupId, consumerGroupId_);
+        DARABONBA_PTR_FROM_JSON(tpm, tpm_);
+      };
+      ConsumerGroups() = default ;
+      ConsumerGroups(const ConsumerGroups &) = default ;
+      ConsumerGroups(ConsumerGroups &&) = default ;
+      ConsumerGroups(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~ConsumerGroups() = default ;
+      ConsumerGroups& operator=(const ConsumerGroups &) = default ;
+      ConsumerGroups& operator=(ConsumerGroups &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->consumerGroupId_ == nullptr
+        && this->tpm_ == nullptr; };
+      // consumerGroupId Field Functions 
+      bool hasConsumerGroupId() const { return this->consumerGroupId_ != nullptr;};
+      void deleteConsumerGroupId() { this->consumerGroupId_ = nullptr;};
+      inline string getConsumerGroupId() const { DARABONBA_PTR_GET_DEFAULT(consumerGroupId_, "") };
+      inline ConsumerGroups& setConsumerGroupId(string consumerGroupId) { DARABONBA_PTR_SET_VALUE(consumerGroupId_, consumerGroupId) };
+
+
+      // tpm Field Functions 
+      bool hasTpm() const { return this->tpm_ != nullptr;};
+      void deleteTpm() { this->tpm_ = nullptr;};
+      inline int64_t getTpm() const { DARABONBA_PTR_GET_DEFAULT(tpm_, 0L) };
+      inline ConsumerGroups& setTpm(int64_t tpm) { DARABONBA_PTR_SET_VALUE(tpm_, tpm) };
+
+
+    protected:
+      // The ID of the API consumer group. This parameter is required when submitting rules for this group.
+      shared_ptr<string> consumerGroupId_ {};
+      // The tokens per minute (TPM) limit for each member of the group using this model. This parameter is required when submitting rules for this group.
+      shared_ptr<int64_t> tpm_ {};
+    };
+
+    virtual bool empty() const override { return this->consumerGroups_ == nullptr
+        && this->consumers_ == nullptr && this->expectedRevision_ == nullptr && this->globalTpm_ == nullptr; };
+    // consumerGroups Field Functions 
+    bool hasConsumerGroups() const { return this->consumerGroups_ != nullptr;};
+    void deleteConsumerGroups() { this->consumerGroups_ = nullptr;};
+    inline const vector<UpdateModelTokenRateLimitRequest::ConsumerGroups> & getConsumerGroups() const { DARABONBA_PTR_GET_CONST(consumerGroups_, vector<UpdateModelTokenRateLimitRequest::ConsumerGroups>) };
+    inline vector<UpdateModelTokenRateLimitRequest::ConsumerGroups> getConsumerGroups() { DARABONBA_PTR_GET(consumerGroups_, vector<UpdateModelTokenRateLimitRequest::ConsumerGroups>) };
+    inline UpdateModelTokenRateLimitRequest& setConsumerGroups(const vector<UpdateModelTokenRateLimitRequest::ConsumerGroups> & consumerGroups) { DARABONBA_PTR_SET_VALUE(consumerGroups_, consumerGroups) };
+    inline UpdateModelTokenRateLimitRequest& setConsumerGroups(vector<UpdateModelTokenRateLimitRequest::ConsumerGroups> && consumerGroups) { DARABONBA_PTR_SET_RVALUE(consumerGroups_, consumerGroups) };
+
+
     // consumers Field Functions 
     bool hasConsumers() const { return this->consumers_ != nullptr;};
     void deleteConsumers() { this->consumers_ = nullptr;};
@@ -108,15 +163,17 @@ namespace Models
 
 
   protected:
-    // The complete list of consumer limits. Pass an empty array to clear the consumer limits for the model.
+    // The list of per-member limits for API consumer groups. Members of the same group are counted independently. If omitted, the original configuration is retained. Pass an empty array to clear all group rules for this model.
+    shared_ptr<vector<UpdateModelTokenRateLimitRequest::ConsumerGroups>> consumerGroups_ {};
+    // The complete list of API consumer limits. Pass an empty array to clear the API consumer limits for this model.
     // 
     // This parameter is required.
     shared_ptr<vector<UpdateModelTokenRateLimitRequest::Consumers>> consumers_ {};
-    // The revision returned by the last query. Set this parameter to 0 for the first configuration.
+    // The revision returned from the last query. Set this parameter to 0 for the first configuration.
     // 
     // This parameter is required.
     shared_ptr<int64_t> expectedRevision_ {};
-    // The global tokens per minute (TPM) limit for the model within the instance. If this parameter is omitted, the global limit is disabled.
+    // The total tokens per minute (TPM) limit for the model within the instance. If omitted, the global limit is disabled.
     shared_ptr<int64_t> globalTpm_ {};
   };
 

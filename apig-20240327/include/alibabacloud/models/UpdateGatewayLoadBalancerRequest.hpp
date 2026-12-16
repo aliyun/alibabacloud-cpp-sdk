@@ -93,7 +93,7 @@ namespace Models
 
 
       protected:
-        // The listener port. Valid values: 0 to 65535. A maximum of 50 custom ports can be configured on the frontend.
+        // The listener port. Valid values: 0 to 65535. You can configure up to 50 custom ports on the frontend.
         shared_ptr<int32_t> port_ {};
         // The protocol.
         shared_ptr<string> protocol_ {};
@@ -120,13 +120,14 @@ namespace Models
     protected:
       // The listener ports.
       shared_ptr<vector<Ports::GatewayLoadBalancerPorts>> gatewayLoadBalancerPorts_ {};
-      // The load balancer type.
+      // The type of the load balancer.
       shared_ptr<string> type_ {};
     };
 
     class LoadBalancerDTO : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const LoadBalancerDTO& obj) { 
+        DARABONBA_PTR_TO_JSON(enablePvlConnectionInfo, enablePvlConnectionInfo_);
         DARABONBA_PTR_TO_JSON(loadBalancerId, loadBalancerId_);
         DARABONBA_PTR_TO_JSON(loadBalancerType, loadBalancerType_);
         DARABONBA_PTR_TO_JSON(networkType, networkType_);
@@ -134,6 +135,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(virtualServiceList, virtualServiceList_);
       };
       friend void from_json(const Darabonba::Json& j, LoadBalancerDTO& obj) { 
+        DARABONBA_PTR_FROM_JSON(enablePvlConnectionInfo, enablePvlConnectionInfo_);
         DARABONBA_PTR_FROM_JSON(loadBalancerId, loadBalancerId_);
         DARABONBA_PTR_FROM_JSON(loadBalancerType, loadBalancerType_);
         DARABONBA_PTR_FROM_JSON(networkType, networkType_);
@@ -209,16 +211,23 @@ namespace Models
       protected:
         // The port number. Valid values: 1 to 65535. If the value is invalid, an error is reported.
         shared_ptr<int64_t> port_ {};
-        // The protocol. This parameter is required for CLB. If this parameter is missing for CLB, a "protocol is missing for CLB" error is reported. No backend enum validation is performed. Valid values: tcp, udp, http, https, and tls.
+        // The protocol. This parameter is required for CLB. If this parameter is missing for CLB, the \"protocol is missing for CLB\" error is reported. No backend enum validation is performed. Valid values: tcp, udp, http, https, and tls.
         shared_ptr<string> protocol_ {};
         // The CLB VServerGroupId or NLB ServerGroupId. This parameter is required. If the same group ID is duplicated, a group conflict error is reported.
         shared_ptr<string> virtualServiceGroupId_ {};
-        // The group name. This parameter is required. If this parameter is missing, a "virtual service parameter is missing" error is reported.
+        // The name of the group. This parameter is required. If this parameter is missing, the \"virtual service parameter is missing\" error is reported.
         shared_ptr<string> virtualServiceGroupName_ {};
       };
 
-      virtual bool empty() const override { return this->loadBalancerId_ == nullptr
-        && this->loadBalancerType_ == nullptr && this->networkType_ == nullptr && this->serviceWeight_ == nullptr && this->virtualServiceList_ == nullptr; };
+      virtual bool empty() const override { return this->enablePvlConnectionInfo_ == nullptr
+        && this->loadBalancerId_ == nullptr && this->loadBalancerType_ == nullptr && this->networkType_ == nullptr && this->serviceWeight_ == nullptr && this->virtualServiceList_ == nullptr; };
+      // enablePvlConnectionInfo Field Functions 
+      bool hasEnablePvlConnectionInfo() const { return this->enablePvlConnectionInfo_ != nullptr;};
+      void deleteEnablePvlConnectionInfo() { this->enablePvlConnectionInfo_ = nullptr;};
+      inline bool getEnablePvlConnectionInfo() const { DARABONBA_PTR_GET_DEFAULT(enablePvlConnectionInfo_, false) };
+      inline LoadBalancerDTO& setEnablePvlConnectionInfo(bool enablePvlConnectionInfo) { DARABONBA_PTR_SET_VALUE(enablePvlConnectionInfo_, enablePvlConnectionInfo) };
+
+
       // loadBalancerId Field Functions 
       bool hasLoadBalancerId() const { return this->loadBalancerId_ != nullptr;};
       void deleteLoadBalancerId() { this->loadBalancerId_ = nullptr;};
@@ -257,9 +266,11 @@ namespace Models
 
 
     protected:
-      // The load balancer instance ID.
+      // Specifies whether to enable PVL connection information pass-through. This feature is disabled by default when you bind an idle custom NLB. For the Edit operation, you must explicitly specify this parameter.
+      shared_ptr<bool> enablePvlConnectionInfo_ {};
+      // The ID of the load balancer instance.
       shared_ptr<string> loadBalancerId_ {};
-      // The load balancer type.
+      // The type of the load balancer.
       shared_ptr<string> loadBalancerType_ {};
       // The network type.
       shared_ptr<string> networkType_ {};
@@ -297,9 +308,9 @@ namespace Models
 
 
   protected:
-    // The load balancer operation DTO.
+    // The load balancer operation data transfer object (DTO).
     shared_ptr<UpdateGatewayLoadBalancerRequest::LoadBalancerDTO> loadBalancerDTO_ {};
-    // The operation type. If this parameter is empty or not specified, only the ports are updated based on the ports parameter.
+    // The operation type. If this parameter is empty or not specified, only the ports are updated.
     shared_ptr<string> option_ {};
     // The list of ports.
     shared_ptr<vector<UpdateGatewayLoadBalancerRequest::Ports>> ports_ {};

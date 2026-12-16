@@ -65,6 +65,7 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const IngressConfig& obj) { 
         DARABONBA_PTR_TO_JSON(environmentId, environmentId_);
+        DARABONBA_PTR_TO_JSON(gatewayId, gatewayId_);
         DARABONBA_PTR_TO_JSON(ingressClass, ingressClass_);
         DARABONBA_PTR_TO_JSON(overrideIngressIp, overrideIngressIp_);
         DARABONBA_PTR_TO_JSON(sourceId, sourceId_);
@@ -72,6 +73,7 @@ namespace Models
       };
       friend void from_json(const Darabonba::Json& j, IngressConfig& obj) { 
         DARABONBA_PTR_FROM_JSON(environmentId, environmentId_);
+        DARABONBA_PTR_FROM_JSON(gatewayId, gatewayId_);
         DARABONBA_PTR_FROM_JSON(ingressClass, ingressClass_);
         DARABONBA_PTR_FROM_JSON(overrideIngressIp, overrideIngressIp_);
         DARABONBA_PTR_FROM_JSON(sourceId, sourceId_);
@@ -89,12 +91,19 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->environmentId_ == nullptr
-        && this->ingressClass_ == nullptr && this->overrideIngressIp_ == nullptr && this->sourceId_ == nullptr && this->watchNamespace_ == nullptr; };
+        && this->gatewayId_ == nullptr && this->ingressClass_ == nullptr && this->overrideIngressIp_ == nullptr && this->sourceId_ == nullptr && this->watchNamespace_ == nullptr; };
       // environmentId Field Functions 
       bool hasEnvironmentId() const { return this->environmentId_ != nullptr;};
       void deleteEnvironmentId() { this->environmentId_ = nullptr;};
       inline string getEnvironmentId() const { DARABONBA_PTR_GET_DEFAULT(environmentId_, "") };
       inline IngressConfig& setEnvironmentId(string environmentId) { DARABONBA_PTR_SET_VALUE(environmentId_, environmentId) };
+
+
+      // gatewayId Field Functions 
+      bool hasGatewayId() const { return this->gatewayId_ != nullptr;};
+      void deleteGatewayId() { this->gatewayId_ = nullptr;};
+      inline string getGatewayId() const { DARABONBA_PTR_GET_DEFAULT(gatewayId_, "") };
+      inline IngressConfig& setGatewayId(string gatewayId) { DARABONBA_PTR_SET_VALUE(gatewayId_, gatewayId) };
 
 
       // ingressClass Field Functions 
@@ -128,9 +137,11 @@ namespace Models
     protected:
       // The environment ID.
       shared_ptr<string> environmentId_ {};
-      // The Ingress class to listen to.
+      // The gateway instance ID. You must provide at least one of this parameter and environmentId. If you provide only this parameter, the server parses the unique default environment of the gateway.
+      shared_ptr<string> gatewayId_ {};
+      // The Ingress class to listen on.
       shared_ptr<string> ingressClass_ {};
-      // Specifies whether to update the address in the Ingress status.
+      // Specifies whether to update the IP address in the Ingress status.
       shared_ptr<bool> overrideIngressIp_ {};
       // The source ID.
       shared_ptr<string> sourceId_ {};
@@ -266,7 +277,7 @@ namespace Models
     shared_ptr<vector<string>> agentProtocols_ {};
     // The list of AI protocols.
     shared_ptr<vector<string>> aiProtocols_ {};
-    // The authentication configuration.
+    // The permission authentication configuration.
     shared_ptr<AuthConfig> authConfig_ {};
     // The base path of the API, which must start with a forward slash (/).
     shared_ptr<string> basePath_ {};
@@ -274,23 +285,23 @@ namespace Models
     shared_ptr<vector<HttpApiDeployConfig>> deployConfigs_ {};
     // The description of the API.
     shared_ptr<string> description_ {};
-    // Specifies whether to enable authentication.
+    // Specifies whether to enable permission authentication.
     shared_ptr<bool> enableAuth_ {};
-    // The first byte timeout period, in seconds.
+    // The time-to-first-byte timeout, in seconds.
     shared_ptr<int32_t> firstByteTimeout_ {};
     // The configuration information of the HTTP Ingress API.
     shared_ptr<UpdateHttpApiRequest::IngressConfig> ingressConfig_ {};
-    // Specifies whether to modify only the configuration. A value of true indicates that only the configuration is modified without triggering a redeployment.
+    // Specifies whether to only modify the configuration. A value of true indicates that only the configuration is modified without triggering a redeployment.
     shared_ptr<bool> onlyChangeConfig_ {};
     // The list of API access protocols.
     shared_ptr<vector<string>> protocols_ {};
     // Specifies whether to remove the base path during forwarding.
     shared_ptr<bool> removeBasePathOnForward_ {};
-    // The versioning configuration of the API.
+    // The API versioning configuration.
     shared_ptr<HttpApiVersionConfig> versionConfig_ {};
-    // The idempotency token. If the same HTTP API is repeatedly called with the same client token and request parameters, the first successful result is returned.
+    // The idempotent request token. If you call the same HTTP API with the same clientToken and request parameters, the system returns the result of the first successful call.
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to perform a dry run. A value of true indicates that all synchronization checks identical to a real update are executed without updating any configurations or causing side effects. If omitted or set to false, the behavior remains consistent with the current version.
+    // Specifies whether to perform a dry run. If you set this parameter to true, the system performs all synchronous checks consistent with a real update but does not update any configurations or produce side effects. If this parameter is left empty or set to false, the behavior is consistent with the existing version.
     shared_ptr<bool> dryRun_ {};
   };
 

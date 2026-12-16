@@ -222,31 +222,31 @@ namespace Models
 
 
       protected:
-        // The agent-related configurations of the API product. The agentAPIConfig member includes the list of protocols supported by the agent (agentProtocols) and the list of routes (routes).
+        // The agent configurations of the API product. The agentAPIConfig member includes the list of protocols supported by the agent (agentProtocols) and the list of routes (routes).
         shared_ptr<HiMarketAgentConfig> agentConfig_ {};
-        // Indicates whether subscription requests for the API product are automatically approved. This corresponds to the AutoApprove property of the Product resource.
+        // Specifies whether subscription requests for the API product are automatically approved. This corresponds to the AutoApprove property of the API product resource.
         shared_ptr<bool> autoApprove_ {};
         // The list of product categories to which the API product belongs. The list element is named category.
         shared_ptr<vector<HiMarketProductCategory>> categories_ {};
-        // The description of the API product. This corresponds to the Description property of the Product resource.
+        // The description of the API product. This corresponds to the Description property of the API product resource.
         shared_ptr<string> description_ {};
-        // The documentation of the API product. This corresponds to the Document property of the Product resource.
+        // The documentation of the API product. This corresponds to the Document property of the API product resource.
         shared_ptr<string> document_ {};
         // The capability configurations of the API product. Currently, this includes only the modelFeature member, which contains model, maxTokens, temperature, streaming, webSearch, enableThinking, and enableMultiModal.
         shared_ptr<HiMarketProductFeature> feature_ {};
-        // The icon of the API product. This corresponds to the Icon property of the Product resource and consists of two fields: icon type (type) and icon information (value).
+        // The icon of the API product. This corresponds to the Icon property of the API product resource and consists of two fields: the icon type (type) and the icon information (value).
         shared_ptr<HiMarketIcon> icon_ {};
-        // The MCP-related configurations of the API product. The members include the MCP server name (mcpServerName), tools, MCP server configurations (mcpServerConfig, which includes path and domains), and metadata (meta, which includes protocol).
+        // The Model Context Protocol (MCP) configurations of the API product. The members include the MCP server name (mcpServerName), tools, MCP server configurations including path and domains (mcpServerConfig), and metadata including protocol (meta).
         shared_ptr<HiMarketMcpConfig> mcpConfig_ {};
-        // The model API-related configurations of the API product. The modelAPIConfig member includes the AI model category (modelCategory), the list of AI API protocols (aiProtocols), and the list of routes (routes).
+        // The model API configurations of the API product. The modelAPIConfig member includes the AI model category (modelCategory), the list of AI API protocols (aiProtocols), and the list of routes (routes).
         shared_ptr<HiMarketModelConfig> modelConfig_ {};
-        // The name of the API product. This corresponds to the Name property of the Product resource.
+        // The name of the API product. This corresponds to the Name property of the API product resource.
         shared_ptr<string> name_ {};
-        // The ID of the API product. This is the primary ID of the Product resource. You can use this ID to locate the product in operations such as GetProduct, UpdateProduct, DeleteProduct, PublishProduct, SetProductCategories, and ListProductPublications.
+        // The ID of the API product, which is the primary ID of the API product resource. You can use this ID to locate the product in operations such as GetProduct, UpdateProduct, DeleteProduct, PublishProduct, SetProductCategories, and ListProductPublications.
         shared_ptr<string> productId_ {};
-        // The status of the API product. This corresponds to the Status property of the Product resource. Valid values: Pending, Ready, Published.
+        // The status of the API product. This corresponds to the Status property of the API product resource. Valid values: Pending, Ready, and Published.
         shared_ptr<string> status_ {};
-        // The type of the API product. This corresponds to the Type property of the Product resource. The valid values are not declared in the API definition. Refer to the types displayed in the console.
+        // The type of the API product. This corresponds to the Type property of the API product resource. The valid values are not declared in the API definition. Refer to the types displayed in the console.
         shared_ptr<string> type_ {};
       };
 
@@ -344,7 +344,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The response data.
     shared_ptr<ListProductsResponseBody::Data> data_ {};
-    // The maximum number of entries returned in the current request.
+    // The maximum number of entries returned in this request.
     shared_ptr<int32_t> maxResults_ {};
     // The response message.
     shared_ptr<string> message_ {};

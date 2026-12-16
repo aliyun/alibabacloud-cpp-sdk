@@ -43,12 +43,14 @@ namespace Models
         DARABONBA_PTR_TO_JSON(items, items_);
         DARABONBA_PTR_TO_JSON(pageNumber, pageNumber_);
         DARABONBA_PTR_TO_JSON(pageSize, pageSize_);
+        DARABONBA_PTR_TO_JSON(taskScenarioModels, taskScenarioModels_);
         DARABONBA_PTR_TO_JSON(totalSize, totalSize_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(items, items_);
         DARABONBA_PTR_FROM_JSON(pageNumber, pageNumber_);
         DARABONBA_PTR_FROM_JSON(pageSize, pageSize_);
+        DARABONBA_PTR_FROM_JSON(taskScenarioModels, taskScenarioModels_);
         DARABONBA_PTR_FROM_JSON(totalSize, totalSize_);
       };
       Data() = default ;
@@ -62,6 +64,118 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class TaskScenarioModels : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const TaskScenarioModels& obj) { 
+          DARABONBA_PTR_TO_JSON(availablePaths, availablePaths_);
+          DARABONBA_PTR_TO_JSON(modelName, modelName_);
+          DARABONBA_PTR_TO_JSON(provider, provider_);
+          DARABONBA_PTR_TO_JSON(systemModelName, systemModelName_);
+        };
+        friend void from_json(const Darabonba::Json& j, TaskScenarioModels& obj) { 
+          DARABONBA_PTR_FROM_JSON(availablePaths, availablePaths_);
+          DARABONBA_PTR_FROM_JSON(modelName, modelName_);
+          DARABONBA_PTR_FROM_JSON(provider, provider_);
+          DARABONBA_PTR_FROM_JSON(systemModelName, systemModelName_);
+        };
+        TaskScenarioModels() = default ;
+        TaskScenarioModels(const TaskScenarioModels &) = default ;
+        TaskScenarioModels(TaskScenarioModels &&) = default ;
+        TaskScenarioModels(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~TaskScenarioModels() = default ;
+        TaskScenarioModels& operator=(const TaskScenarioModels &) = default ;
+        TaskScenarioModels& operator=(TaskScenarioModels &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class AvailablePaths : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const AvailablePaths& obj) { 
+            DARABONBA_PTR_TO_JSON(path, path_);
+            DARABONBA_PTR_TO_JSON(type, type_);
+          };
+          friend void from_json(const Darabonba::Json& j, AvailablePaths& obj) { 
+            DARABONBA_PTR_FROM_JSON(path, path_);
+            DARABONBA_PTR_FROM_JSON(type, type_);
+          };
+          AvailablePaths() = default ;
+          AvailablePaths(const AvailablePaths &) = default ;
+          AvailablePaths(AvailablePaths &&) = default ;
+          AvailablePaths(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~AvailablePaths() = default ;
+          AvailablePaths& operator=(const AvailablePaths &) = default ;
+          AvailablePaths& operator=(AvailablePaths &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->path_ == nullptr
+        && this->type_ == nullptr; };
+          // path Field Functions 
+          bool hasPath() const { return this->path_ != nullptr;};
+          void deletePath() { this->path_ = nullptr;};
+          inline string getPath() const { DARABONBA_PTR_GET_DEFAULT(path_, "") };
+          inline AvailablePaths& setPath(string path) { DARABONBA_PTR_SET_VALUE(path_, path) };
+
+
+          // type Field Functions 
+          bool hasType() const { return this->type_ != nullptr;};
+          void deleteType() { this->type_ = nullptr;};
+          inline string getType() const { DARABONBA_PTR_GET_DEFAULT(type_, "") };
+          inline AvailablePaths& setType(string type) { DARABONBA_PTR_SET_VALUE(type_, type) };
+
+
+        protected:
+          // The request path of the model invocation API.
+          shared_ptr<string> path_ {};
+          // The protocol type corresponding to the model call path.
+          shared_ptr<string> type_ {};
+        };
+
+        virtual bool empty() const override { return this->availablePaths_ == nullptr
+        && this->modelName_ == nullptr && this->provider_ == nullptr && this->systemModelName_ == nullptr; };
+        // availablePaths Field Functions 
+        bool hasAvailablePaths() const { return this->availablePaths_ != nullptr;};
+        void deleteAvailablePaths() { this->availablePaths_ = nullptr;};
+        inline const vector<TaskScenarioModels::AvailablePaths> & getAvailablePaths() const { DARABONBA_PTR_GET_CONST(availablePaths_, vector<TaskScenarioModels::AvailablePaths>) };
+        inline vector<TaskScenarioModels::AvailablePaths> getAvailablePaths() { DARABONBA_PTR_GET(availablePaths_, vector<TaskScenarioModels::AvailablePaths>) };
+        inline TaskScenarioModels& setAvailablePaths(const vector<TaskScenarioModels::AvailablePaths> & availablePaths) { DARABONBA_PTR_SET_VALUE(availablePaths_, availablePaths) };
+        inline TaskScenarioModels& setAvailablePaths(vector<TaskScenarioModels::AvailablePaths> && availablePaths) { DARABONBA_PTR_SET_RVALUE(availablePaths_, availablePaths) };
+
+
+        // modelName Field Functions 
+        bool hasModelName() const { return this->modelName_ != nullptr;};
+        void deleteModelName() { this->modelName_ = nullptr;};
+        inline string getModelName() const { DARABONBA_PTR_GET_DEFAULT(modelName_, "") };
+        inline TaskScenarioModels& setModelName(string modelName) { DARABONBA_PTR_SET_VALUE(modelName_, modelName) };
+
+
+        // provider Field Functions 
+        bool hasProvider() const { return this->provider_ != nullptr;};
+        void deleteProvider() { this->provider_ = nullptr;};
+        inline string getProvider() const { DARABONBA_PTR_GET_DEFAULT(provider_, "") };
+        inline TaskScenarioModels& setProvider(string provider) { DARABONBA_PTR_SET_VALUE(provider_, provider) };
+
+
+        // systemModelName Field Functions 
+        bool hasSystemModelName() const { return this->systemModelName_ != nullptr;};
+        void deleteSystemModelName() { this->systemModelName_ = nullptr;};
+        inline string getSystemModelName() const { DARABONBA_PTR_GET_DEFAULT(systemModelName_, "") };
+        inline TaskScenarioModels& setSystemModelName(string systemModelName) { DARABONBA_PTR_SET_VALUE(systemModelName_, systemModelName) };
+
+
+      protected:
+        // The list of model call paths and protocols supported by the system model.
+        shared_ptr<vector<TaskScenarioModels::AvailablePaths>> availablePaths_ {};
+        // The actual model name of the current execution target for the system model. When configuring scenarios and fallback targets, use the alias in systemModelName.
+        shared_ptr<string> modelName_ {};
+        // The provider identifier of the current execution target for the system model.
+        shared_ptr<string> provider_ {};
+        // The alias of the system model. When creating scenarios and fallback targets, set modelName to this value and set provider to aigw-system-default.
+        shared_ptr<string> systemModelName_ {};
+      };
+
       class Items : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const Items& obj) { 
@@ -281,7 +395,7 @@ namespace Models
             shared_ptr<float> inputCost_ {};
             // The cost of output tokens. The unit is credits per million tokens.
             shared_ptr<float> outputCost_ {};
-            // The billing type. Currently, only fixed is supported.
+            // The billing type. Valid value: fixed.
             shared_ptr<string> type_ {};
           };
 
@@ -323,9 +437,9 @@ namespace Models
 
 
           protected:
-            // The model call path. The path is up to 2,048 characters in length.
+            // The model call path. The value can be up to 2,048 characters in length.
             shared_ptr<string> path_ {};
-            // The protocol type corresponding to the path. The type is up to 64 characters in length.
+            // The protocol type corresponding to the path. The value can be up to 64 characters in length.
             shared_ptr<string> type_ {};
           };
 
@@ -418,11 +532,11 @@ namespace Models
 
 
         protected:
-          // The list of call paths supported by the model. Each item includes a path and a type.
+          // The list of call paths supported by the model. Each item includes both path and type.
           shared_ptr<vector<ModelCards::AvailablePaths>> availablePaths_ {};
-          // The credit billing information of the model. The unit is credits per million tokens.
+          // The credit billing information of the model. The billing unit is credits per million tokens.
           shared_ptr<ModelCards::Credit> credit_ {};
-          // The model capability switches. The key is the name of a model capability supported by the API gateway, and the value is a Boolean value.
+          // The model capability switches. The key is the name of a model capability supported by the API gateway, and the value is a Boolean.
           Darabonba::Json features_ {};
           // The ID of the AI gateway instance to which the model card belongs.
           shared_ptr<string> gatewayId_ {};
@@ -434,11 +548,11 @@ namespace Models
           shared_ptr<string> modelName_ {};
           // The identifier of the model provider.
           shared_ptr<string> modelProvider_ {};
-          // The source of the model card. For instance-level model cards, the value is user.
+          // The source of the model card. The value is user for instance-level model cards.
           shared_ptr<string> source_ {};
           // The URL of the model metadata.
           shared_ptr<string> sourceURL_ {};
-          // The time when the model card was last updated. The time is in the yyyy-MM-dd HH:mm:ss format.
+          // The last update time of the model card. The time is in the yyyy-MM-dd HH:mm:ss format.
           shared_ptr<string> updateTime_ {};
         };
 
@@ -520,30 +634,30 @@ namespace Models
 
 
       protected:
-        // The list of summaries of AI services that are bound to the model provider.
+        // The list of summaries of AI services currently bound to the model provider.
         shared_ptr<vector<ServiceInfo>> boundServices_ {};
-        // The default AI service ID. This field is empty if it is not set.
+        // The ID of the default AI service. This field is empty if no default AI service is configured.
         shared_ptr<string> defaultServiceId_ {};
-        // The display name of the model provider. The name is up to 128 characters in length.
+        // The display name of the model provider. The value can be up to 128 characters in length.
         shared_ptr<string> displayName_ {};
         // The ID of the AI gateway instance to which the model provider belongs.
         shared_ptr<string> gatewayId_ {};
-        // The list of model cards that are associated with the model provider.
+        // The list of model cards currently associated with the model provider.
         shared_ptr<vector<Items::ModelCards>> modelCards_ {};
-        // The number of model cards that are associated with the model provider.
+        // The number of model cards currently associated with the model provider.
         shared_ptr<int32_t> modelCount_ {};
         // The ID of the model provider. The ID is generated by the system and starts with mp-.
         shared_ptr<string> modelProviderId_ {};
-        // The stable identifier of the model provider. The identifier is up to 128 characters in length.
+        // The stable identifier of the model provider. The value can be up to 128 characters in length.
         shared_ptr<string> provider_ {};
         // The source of the model provider. Valid values: user and builtin.
         shared_ptr<string> source_ {};
-        // The time when the model provider was last updated. The time is in the yyyy-MM-dd HH:mm:ss format.
+        // The last update time of the model provider. The time is in the yyyy-MM-dd HH:mm:ss format.
         shared_ptr<string> updateTime_ {};
       };
 
       virtual bool empty() const override { return this->items_ == nullptr
-        && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->totalSize_ == nullptr; };
+        && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->taskScenarioModels_ == nullptr && this->totalSize_ == nullptr; };
       // items Field Functions 
       bool hasItems() const { return this->items_ != nullptr;};
       void deleteItems() { this->items_ = nullptr;};
@@ -567,6 +681,15 @@ namespace Models
       inline Data& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+      // taskScenarioModels Field Functions 
+      bool hasTaskScenarioModels() const { return this->taskScenarioModels_ != nullptr;};
+      void deleteTaskScenarioModels() { this->taskScenarioModels_ = nullptr;};
+      inline const vector<Data::TaskScenarioModels> & getTaskScenarioModels() const { DARABONBA_PTR_GET_CONST(taskScenarioModels_, vector<Data::TaskScenarioModels>) };
+      inline vector<Data::TaskScenarioModels> getTaskScenarioModels() { DARABONBA_PTR_GET(taskScenarioModels_, vector<Data::TaskScenarioModels>) };
+      inline Data& setTaskScenarioModels(const vector<Data::TaskScenarioModels> & taskScenarioModels) { DARABONBA_PTR_SET_VALUE(taskScenarioModels_, taskScenarioModels) };
+      inline Data& setTaskScenarioModels(vector<Data::TaskScenarioModels> && taskScenarioModels) { DARABONBA_PTR_SET_RVALUE(taskScenarioModels_, taskScenarioModels) };
+
+
       // totalSize Field Functions 
       bool hasTotalSize() const { return this->totalSize_ != nullptr;};
       void deleteTotalSize() { this->totalSize_ = nullptr;};
@@ -581,6 +704,8 @@ namespace Models
       shared_ptr<int32_t> pageNumber_ {};
       // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
+      // The list of scenario routing system models available for the current gateway. This field is returned only when includeTaskScenarioModels is set to true in the request.
+      shared_ptr<vector<Data::TaskScenarioModels>> taskScenarioModels_ {};
       // The total number of model providers that meet the query conditions.
       shared_ptr<int32_t> totalSize_ {};
     };
@@ -618,11 +743,11 @@ namespace Models
 
 
   protected:
-    // The response status code. If the request is successful, Ok is returned.
+    // The response status code. Ok is returned if the request is successful.
     shared_ptr<string> code_ {};
     // The response data.
     shared_ptr<ListAiModelProvidersResponseBody::Data> data_ {};
-    // The response message. If the request is successful, success is returned.
+    // The response message. The value is success if the request is successful.
     shared_ptr<string> message_ {};
     // The request ID. The ID is generated by the system and used to trace the call.
     shared_ptr<string> requestId_ {};

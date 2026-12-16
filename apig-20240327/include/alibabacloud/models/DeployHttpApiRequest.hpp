@@ -215,7 +215,7 @@ namespace Models
           shared_ptr<HttpApiBackendMatchConditions> match_ {};
           // The service port. Do not specify this parameter for dynamic ports.
           shared_ptr<int32_t> port_ {};
-          // The service protocol:
+          // The protocol:
           // - HTTP.
           // - HTTPS.
           shared_ptr<string> protocol_ {};
@@ -262,13 +262,13 @@ namespace Models
 
 
       protected:
-        // The API publish scenario. Backend configurations cannot be specified during publishing. You must preconfigure them by using UpdateHttpApi or UpdateHttpApiOperation before publishing.
+        // The API publish scenario. You cannot specify backend configurations during publishing. You must preconfigure them by calling UpdateHttpApi or UpdateHttpApiOperation before publishing.
         shared_ptr<string> backendScene_ {};
         // The list of user domain names.
         shared_ptr<vector<string>> customDomainIds_ {};
         // The environment ID.
         shared_ptr<string> environmentId_ {};
-        // The existing service configurations. Only one entry can be configured in the single service scenario, while multiple entries are allowed in scenarios such as ratio-based or content-based. Backend configurations cannot be specified during publishing. You must preconfigure them by using UpdateHttpApi or UpdateHttpApiOperation before publishing.
+        // The existing service configurations. Only one entry is allowed in the single service scenario, while multiple entries are allowed in scenarios such as ratio-based and content-based. You cannot specify backend configurations during publishing. You must preconfigure them by calling UpdateHttpApi or UpdateHttpApiOperation before publishing.
         shared_ptr<vector<Environment::ServiceConfigs>> serviceConfigs_ {};
       };
 
@@ -333,17 +333,17 @@ namespace Models
     protected:
       // The publish description.
       shared_ptr<string> description_ {};
-      // Specifies whether to enable REST API route compression. If this parameter is omitted or set to false, routes are published one by one by operation. If this parameter is set to true, routes are published as a single prefix route for the API. This field is ignored during historical version publishing, and the route mode saved in the historical version is used. If this parameter is set to true, do not specify operationDeployments because prefix route publishing supports only full publishing.
+      // Specifies whether to enable REST API route compression. If this parameter is omitted or set to false, routes are published one by one by operation. If this parameter is set to true, routes are published as a single prefix route for the API. This field is ignored when publishing a historical version, and the route mode saved in the historical version is used. If this parameter is set to true, do not specify operationDeployments because prefix route publishing supports only full publishing.
       shared_ptr<bool> enableRouteCompression_ {};
       // The publish environment configuration.
       shared_ptr<RestApiConfig::Environment> environment_ {};
       // The gateway ID.
       shared_ptr<string> gatewayId_ {};
-      // The operation-level publish control list. This list is valid only when enableRouteCompression is omitted or set to false. If enableRouteCompression is set to true, do not specify this field.
+      // The operation-level deployment control list. This list is valid only when enableRouteCompression is omitted or set to false. Do not specify this field when enableRouteCompression is set to true.
       shared_ptr<vector<RestApiConfig::OperationDeployments>> operationDeployments_ {};
       // The operation IDs.
       shared_ptr<vector<string>> operationIds_ {};
-      // The historical version number. If this field is specified, the publish information is subject to the historical version information.
+      // The historical version number. If you specify this field, the publish information is subject to the historical version information.
       shared_ptr<string> revisionId_ {};
     };
 
@@ -423,9 +423,9 @@ namespace Models
   protected:
     // The HTTP API deployment configuration.
     shared_ptr<DeployHttpApiRequest::HttpApiConfig> httpApiConfig_ {};
-    // The REST API deployment configuration. This parameter is required when you publish an HTTP API as a REST API. You must provide at least one of revisionId, environment, and gatewayId to locate the deployment target.
+    // The REST API deployment configuration. This parameter is required when publishing an HTTP API as a REST API. You must provide at least one of revisionId, environment, and gatewayId to locate the deployment target.
     shared_ptr<DeployHttpApiRequest::RestApiConfig> restApiConfig_ {};
-    // The route ID. This parameter is required when you publish a route of an HTTP API. Before you deploy by using routeId, make sure that the target route is associated with a publishable domain name. If no domain name is configured when the route is created, you can call UpdateHttpApiRoute to add domainIds. A publishable domain name refers to the default subdomain of the environment and does not include custom dedicated domain names. If the route is associated only with dedicated domain names, you must first call UpdateHttpApiRoute to add the domainIds corresponding to the default subdomain of the environment before deployment.
+    // The route ID. This parameter is required when publishing a route for an HTTP API. Before deploying with a routeId, ensure that the target route is associated with a publishable domain name. If it was not configured when the route was created, call UpdateHttpApiRoute to add domainIds. A publishable domain name refers to the default subdomain of the environment and does not include custom dedicated domain names. If the route is associated only with dedicated domain names, you must first call UpdateHttpApiRoute to add the domainIds corresponding to the default subdomain of the environment before deployment.
     shared_ptr<string> routeId_ {};
   };
 

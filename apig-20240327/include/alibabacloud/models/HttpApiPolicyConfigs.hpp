@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_HTTPAPIPOLICYCONFIGS_HPP_
 #define ALIBABACLOUD_MODELS_HTTPAPIPOLICYCONFIGS_HPP_
 #include <darabonba/Core.hpp>
+#include <alibabacloud/models/AiBasicGuardrailConfig.hpp>
 #include <alibabacloud/models/AiCacheConfig.hpp>
 #include <alibabacloud/models/AiFallbackConfig.hpp>
 #include <alibabacloud/models/AiNetworkSearchConfig.hpp>
@@ -21,6 +22,7 @@ namespace Models
   class HttpApiPolicyConfigs : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const HttpApiPolicyConfigs& obj) { 
+      DARABONBA_PTR_TO_JSON(aiBasicGuardrailConfig, aiBasicGuardrailConfig_);
       DARABONBA_PTR_TO_JSON(aiCacheConfig, aiCacheConfig_);
       DARABONBA_PTR_TO_JSON(aiFallbackConfig, aiFallbackConfig_);
       DARABONBA_PTR_TO_JSON(aiNetworkSearchConfig, aiNetworkSearchConfig_);
@@ -34,6 +36,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(type, type_);
     };
     friend void from_json(const Darabonba::Json& j, HttpApiPolicyConfigs& obj) { 
+      DARABONBA_PTR_FROM_JSON(aiBasicGuardrailConfig, aiBasicGuardrailConfig_);
       DARABONBA_PTR_FROM_JSON(aiCacheConfig, aiCacheConfig_);
       DARABONBA_PTR_FROM_JSON(aiFallbackConfig, aiFallbackConfig_);
       DARABONBA_PTR_FROM_JSON(aiNetworkSearchConfig, aiNetworkSearchConfig_);
@@ -85,13 +88,23 @@ namespace Models
 
 
     protected:
-      // The timeout period, in milliseconds.
+      // The timeout period in milliseconds.
       shared_ptr<int32_t> timeoutMillisecond_ {};
     };
 
-    virtual bool empty() const override { return this->aiCacheConfig_ == nullptr
-        && this->aiFallbackConfig_ == nullptr && this->aiNetworkSearchConfig_ == nullptr && this->aiSecurityGuardConfig_ == nullptr && this->aiStatisticsConfig_ == nullptr && this->aiTokenRateLimitConfig_ == nullptr
-        && this->aiToolSelectionConfig_ == nullptr && this->enable_ == nullptr && this->policyReference_ == nullptr && this->semanticRouterConfig_ == nullptr && this->type_ == nullptr; };
+    virtual bool empty() const override { return this->aiBasicGuardrailConfig_ == nullptr
+        && this->aiCacheConfig_ == nullptr && this->aiFallbackConfig_ == nullptr && this->aiNetworkSearchConfig_ == nullptr && this->aiSecurityGuardConfig_ == nullptr && this->aiStatisticsConfig_ == nullptr
+        && this->aiTokenRateLimitConfig_ == nullptr && this->aiToolSelectionConfig_ == nullptr && this->enable_ == nullptr && this->policyReference_ == nullptr && this->semanticRouterConfig_ == nullptr
+        && this->type_ == nullptr; };
+    // aiBasicGuardrailConfig Field Functions 
+    bool hasAiBasicGuardrailConfig() const { return this->aiBasicGuardrailConfig_ != nullptr;};
+    void deleteAiBasicGuardrailConfig() { this->aiBasicGuardrailConfig_ = nullptr;};
+    inline const AiBasicGuardrailConfig & getAiBasicGuardrailConfig() const { DARABONBA_PTR_GET_CONST(aiBasicGuardrailConfig_, AiBasicGuardrailConfig) };
+    inline AiBasicGuardrailConfig getAiBasicGuardrailConfig() { DARABONBA_PTR_GET(aiBasicGuardrailConfig_, AiBasicGuardrailConfig) };
+    inline HttpApiPolicyConfigs& setAiBasicGuardrailConfig(const AiBasicGuardrailConfig & aiBasicGuardrailConfig) { DARABONBA_PTR_SET_VALUE(aiBasicGuardrailConfig_, aiBasicGuardrailConfig) };
+    inline HttpApiPolicyConfigs& setAiBasicGuardrailConfig(AiBasicGuardrailConfig && aiBasicGuardrailConfig) { DARABONBA_PTR_SET_RVALUE(aiBasicGuardrailConfig_, aiBasicGuardrailConfig) };
+
+
     // aiCacheConfig Field Functions 
     bool hasAiCacheConfig() const { return this->aiCacheConfig_ != nullptr;};
     void deleteAiCacheConfig() { this->aiCacheConfig_ = nullptr;};
@@ -188,27 +201,29 @@ namespace Models
 
 
   protected:
+    // The optional configuration object used exclusively for the AiBasicGuardrail policy, which is at the same level as the enable parameter of the policy item. The display field is a read-only display qualification. The responseEnabled field controls Detection and Response, and the responseMode field only processes async. If an update omits response fields or the configuration object, the saved values are retained. If no saved values exist, Detection and Response is enabled by default and no response pattern is declared. To only enable or disable protection, modify the outer enable parameter and retain other required API parameters. You do not need to resubmit this object.
+    shared_ptr<AiBasicGuardrailConfig> aiBasicGuardrailConfig_ {};
     // The AI cache configuration.
     shared_ptr<AiCacheConfig> aiCacheConfig_ {};
     // The AI fallback configuration.
     shared_ptr<AiFallbackConfig> aiFallbackConfig_ {};
     // The AI web search configuration.
     shared_ptr<AiNetworkSearchConfig> aiNetworkSearchConfig_ {};
-    // The AI security protection configuration.
+    // The AI security Protection Settings.
     shared_ptr<AiSecurityGuardConfig> aiSecurityGuardConfig_ {};
     // The AI statistics configuration.
     shared_ptr<AiStatisticsConfig> aiStatisticsConfig_ {};
-    // The AI token rate limiting configuration.
+    // The AI token rate limit configuration.
     shared_ptr<AiTokenRateLimitConfig> aiTokenRateLimitConfig_ {};
     // The AI tool selection configuration.
     shared_ptr<AiToolSelectionConfig> aiToolSelectionConfig_ {};
-    // Indicates whether the feature is enabled.
+    // Specifies whether the policy is enabled.
     shared_ptr<bool> enable_ {};
-    // The read-only compatible reference. GetHttpApi returns the policyId and policyAttachmentId for ModelAPI AiTokenRateLimit. This field must be stripped before write-path persistence and is not used as a bind or unbind instruction.
+    // The read-only compatibility reference. GetHttpApi returns the policyId or policyAttachmentId for ModelAPI AiTokenRateLimit. This reference must be stripped before persistence in the write path and is not used as a bind or unbind instruction.
     shared_ptr<HttpApiPolicyReference> policyReference_ {};
     // The semantic routing configuration.
     shared_ptr<HttpApiPolicyConfigs::SemanticRouterConfig> semanticRouterConfig_ {};
-    // The policy template type.
+    // The policy templatetype.
     shared_ptr<string> type_ {};
   };
 

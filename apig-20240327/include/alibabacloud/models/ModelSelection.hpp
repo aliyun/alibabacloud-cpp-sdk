@@ -131,7 +131,7 @@ namespace Models
 
 
     protected:
-      // The endpoint name to which the chain belongs. It must be one of the currently selected endpoints.
+      // The endpoint name to which the chain belongs. It must be one of the endpoints selected in this request.
       shared_ptr<string> endpoint_ {};
       // The ordered collection of fallback model card IDs.
       shared_ptr<vector<string>> fallbackModelCardIds_ {};
@@ -187,11 +187,11 @@ namespace Models
   protected:
     // Specifies whether to enable convenience aliases. When enabled, all selected model names must be unique.
     shared_ptr<bool> convenienceAliasEnabled_ {};
-    // The collection of explicitly selected built-in endpoint (route) names. This parameter is required and cannot be empty.
+    // The explicitly selected collection of built-in endpoint (route) names. This field is required and cannot be empty.
     shared_ptr<vector<string>> endpoints_ {};
     // The ordered fallback chains configured by endpoint and initial model.
     shared_ptr<vector<ModelSelection::FallbackChains>> fallbackChains_ {};
-    // The selected model group IDs within the instance. Group identity is retained, the union of current members and single-selected models is calculated, and empty groups can be saved as drafts.
+    // The selected model group IDs within the instance. Group identity is retained, the union of current members and single-select models is applied, and drafts can be saved for empty groups.
     shared_ptr<vector<string>> modelGroupIds_ {};
     // The selected model collection.
     shared_ptr<vector<ModelSelection::Models>> models_ {};

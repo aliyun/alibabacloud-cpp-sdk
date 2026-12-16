@@ -8,6 +8,7 @@
 #include <alibabacloud/models/HttpApiMockContract.hpp>
 #include <alibabacloud/models/HttpApiRequestContract.hpp>
 #include <alibabacloud/models/HttpApiResponseContract.hpp>
+#include <alibabacloud/models/HttpApiSystemParameters.hpp>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -32,6 +33,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(request, request_);
       DARABONBA_PTR_TO_JSON(response, response_);
       DARABONBA_PTR_TO_JSON(status, status_);
+      DARABONBA_PTR_TO_JSON(systemParameters, systemParameters_);
     };
     friend void from_json(const Darabonba::Json& j, HttpApiOperationInfo& obj) { 
       DARABONBA_PTR_FROM_JSON(authConfig, authConfig_);
@@ -47,6 +49,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(request, request_);
       DARABONBA_PTR_FROM_JSON(response, response_);
       DARABONBA_PTR_FROM_JSON(status, status_);
+      DARABONBA_PTR_FROM_JSON(systemParameters, systemParameters_);
     };
     HttpApiOperationInfo() = default ;
     HttpApiOperationInfo(const HttpApiOperationInfo &) = default ;
@@ -62,7 +65,7 @@ namespace Models
     virtual bool empty() const override { return this->authConfig_ == nullptr
         && this->createTimestamp_ == nullptr && this->deployConfigs_ == nullptr && this->description_ == nullptr && this->enableAuth_ == nullptr && this->method_ == nullptr
         && this->mock_ == nullptr && this->name_ == nullptr && this->operationId_ == nullptr && this->path_ == nullptr && this->request_ == nullptr
-        && this->response_ == nullptr && this->status_ == nullptr; };
+        && this->response_ == nullptr && this->status_ == nullptr && this->systemParameters_ == nullptr; };
     // authConfig Field Functions 
     bool hasAuthConfig() const { return this->authConfig_ != nullptr;};
     void deleteAuthConfig() { this->authConfig_ = nullptr;};
@@ -164,33 +167,44 @@ namespace Models
     inline HttpApiOperationInfo& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
 
 
+    // systemParameters Field Functions 
+    bool hasSystemParameters() const { return this->systemParameters_ != nullptr;};
+    void deleteSystemParameters() { this->systemParameters_ = nullptr;};
+    inline const HttpApiSystemParameters & getSystemParameters() const { DARABONBA_PTR_GET_CONST(systemParameters_, HttpApiSystemParameters) };
+    inline HttpApiSystemParameters getSystemParameters() { DARABONBA_PTR_GET(systemParameters_, HttpApiSystemParameters) };
+    inline HttpApiOperationInfo& setSystemParameters(const HttpApiSystemParameters & systemParameters) { DARABONBA_PTR_SET_VALUE(systemParameters_, systemParameters) };
+    inline HttpApiOperationInfo& setSystemParameters(HttpApiSystemParameters && systemParameters) { DARABONBA_PTR_SET_RVALUE(systemParameters_, systemParameters) };
+
+
   protected:
-    // The authentication configuration.
+    // The permission authentication configuration.
     shared_ptr<AuthConfig> authConfig_ {};
     // The creation timestamp.
     shared_ptr<int64_t> createTimestamp_ {};
-    // The backend service deployment information for the operation.
+    // The API operation backend service deployment information.
     shared_ptr<vector<HttpApiDeployConfig>> deployConfigs_ {};
     // The description.
     shared_ptr<string> description_ {};
     // Specifies whether authentication is enabled.
     shared_ptr<bool> enableAuth_ {};
-    // The operation method.
+    // The API operation method.
     shared_ptr<string> method_ {};
-    // The operation mock parameter settings.
+    // The API operation mock parameter settings.
     shared_ptr<HttpApiMockContract> mock_ {};
-    // The operation name.
+    // The API operation name.
     shared_ptr<string> name_ {};
-    // The operation ID.
+    // The API operation ID.
     shared_ptr<string> operationId_ {};
-    // The operation path.
+    // The API operation path.
     shared_ptr<string> path_ {};
-    // The operation request parameter definition.
+    // The API operation request parameter definition.
     shared_ptr<HttpApiRequestContract> request_ {};
-    // The operation response parameter definition.
+    // The API operation response parameter definition.
     shared_ptr<HttpApiResponseContract> response_ {};
-    // The publish status of the operation on the gateway.
+    // The publish status of the API operation on the gateway.
     shared_ptr<string> status_ {};
+    // Maps the system parameters of the current API operation to backend request headers or query parameters. Each source can be configured only once across the two locations.
+    shared_ptr<HttpApiSystemParameters> systemParameters_ {};
   };
 
   } // namespace Models

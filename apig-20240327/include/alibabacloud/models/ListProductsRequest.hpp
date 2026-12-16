@@ -112,11 +112,11 @@ namespace Models
 
 
   protected:
-    // The product category IDs. This corresponds to the Categories property of the Product resource, where the members are category IDs.
+    // The product category IDs. This corresponds to the Categories property of the API product resource, where the members are category IDs.
     shared_ptr<string> categoryIds_ {};
-    // The maximum number of entries returned per request.
+    // The maximum number of entries to return per request.
     shared_ptr<int32_t> maxResults_ {};
-    // The name of the API product. This corresponds to the Name property of the Product resource and matches the name field in the response list.
+    // The name of the API product. This corresponds to the Name property of the API product resource and is the same as the name field in the response list items.
     shared_ptr<string> name_ {};
     // The cursor token for querying the next page.
     shared_ptr<string> nextToken_ {};
@@ -124,11 +124,11 @@ namespace Models
     shared_ptr<int32_t> pageNumber_ {};
     // The page size.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of the HiMarket developer portal where the API product is published. This corresponds to the PortalId property of the Product resource. This property is used only for list queries in the product resource definition.
+    // The ID of the HiMarket developer portal where the API product is published. This corresponds to the PortalId property of the API product resource. This property is used only for list queries in the product resource definition.
     shared_ptr<string> portalId_ {};
-    // The status of the API product. This corresponds to the Status property of the Product resource and matches the status field in the response list. Valid values: Pending, Ready, Published.
+    // The status of the API product. This corresponds to the Status property of the API product resource and is the same as the status field in the response list items. Valid values: Pending, Ready, and Published.
     shared_ptr<string> status_ {};
-    // The type of the API product. This corresponds to the Type property of the Product resource and matches the type field in the response list. The valid values are not declared in the API definition. Refer to the types displayed in the console.
+    // The type of the API product. This corresponds to the Type property of the API product resource and is the same as the type field in the response list items. The valid values are not declared in the API definition. Refer to the types displayed in the console.
     shared_ptr<string> type_ {};
   };
 

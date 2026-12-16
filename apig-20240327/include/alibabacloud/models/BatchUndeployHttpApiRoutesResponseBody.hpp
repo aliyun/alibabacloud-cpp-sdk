@@ -95,9 +95,13 @@ namespace Models
 
 
     protected:
+      // The number of routes that fail to be undeployed. This parameter is returned only in synchronous mode and is omitted in asynchronous mode.
       shared_ptr<int32_t> failedCount_ {};
+      // The undeployment results returned by route ID. Each key corresponds to a target route.
       shared_ptr<map<string, DataResultsValue>> results_ {};
+      // The number of routes whose status is Skipped. This parameter is returned in both synchronous and asynchronous modes. Skipped routes are counted separately.
       shared_ptr<int32_t> skippedCount_ {};
+      // The number of routes that are successfully undeployed. This parameter is returned only in synchronous mode and is omitted in asynchronous mode.
       shared_ptr<int32_t> successCount_ {};
     };
 
@@ -134,9 +138,13 @@ namespace Models
 
 
   protected:
+    // The request status code. A value of Ok indicates that the request is successful. For the processing result of each route, see data.results.
     shared_ptr<string> code_ {};
+    // The undeployment results and quantity statistics for the current batch of routes.
     shared_ptr<BatchUndeployHttpApiRoutesResponseBody::Data> data_ {};
+    // The error message returned when the request fails. For the cause of failure of a single route, see the errorMessage of the corresponding result.
     shared_ptr<string> message_ {};
+    // The unique identifier of the request, which can be used to troubleshoot call issues.
     shared_ptr<string> requestId_ {};
   };
 

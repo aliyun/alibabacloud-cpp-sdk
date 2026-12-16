@@ -132,7 +132,7 @@ namespace Models
 
 
     protected:
-      // The ID of the ExtProc service mounted to the current route. When updating a fixed DFP route, this ID must match the existing service. Service switching is not supported.
+      // The ExtProc service ID currently mounted to the route. It must match the existing service when updating a fixed DFP route. Service switching is not supported.
       shared_ptr<string> serviceId_ {};
     };
 
@@ -272,17 +272,17 @@ namespace Models
       protected:
         // The service group. Used for HTTP-to-Dubbo conversion scenarios.
         shared_ptr<string> groupName_ {};
-        // The HTTP-to-Dubbo protocol conversion configuration. Only SingleService MSE_NACOS DUBBO backends of HTTP APIs are supported.
+        // The HTTP-to-Dubbo protocol conversion configuration. Only supports SingleService MSE_NACOS DUBBO backends for HTTP APIs.
         shared_ptr<HttpDubboTranscoder> httpDubboTranscoder_ {};
-        // The target model name. This field is shared by multiple existing model backend scenarios. The specific routing or model rewriting semantics are determined by backendConfig.scene. This field is required for the SemanticRouter scenario. If this field is not configured for the AiAutoRouter scenario, the default model of the AI service is used.
+        // The target model name. This field is shared by multiple existing model backend scenarios, and the specific routing or model rewriting semantics are determined by backendConfig.scene. It must be configured for the SemanticRouter scenario. If it is not configured for the AiAutoRouter scenario, the default model of the AI service is used.
         shared_ptr<string> modelName_ {};
         // The service namespace. Used for HTTP-to-Dubbo conversion scenarios.
         shared_ptr<string> namespace_ {};
         // The service port. Do not specify this parameter for dynamic ports.
         shared_ptr<int32_t> port_ {};
         // The service protocol. Valid values:
-        // - HTTP
-        // - HTTPS
+        // - HTTP.
+        // - HTTPS.
         shared_ptr<string> protocol_ {};
         // The service ID.
         shared_ptr<string> serviceId_ {};
@@ -402,13 +402,13 @@ namespace Models
     shared_ptr<UpdateHttpApiRouteRequest::BackendConfig> backendConfig_ {};
     // The route description.
     shared_ptr<string> description_ {};
-    // The ExtProc service selection for fixed DFP routes. You can only edit mounted routes. This parameter cannot be submitted together with backendConfig, mcpRouteConfig, or policyConfigs.
+    // The current ExtProc service selection for fixed DFP routes. Only edit mounted routes. It cannot be submitted together with backendConfig, mcpRouteConfig, or policyConfigs.
     shared_ptr<UpdateHttpApiRouteRequest::DfpConfig> dfpConfig_ {};
     // The list of domain name IDs.
     shared_ptr<vector<string>> domainIds_ {};
     // The environment ID.
     shared_ptr<string> environmentId_ {};
-    // The gateway ID. This parameter is used to replace the deprecated environment ID for verifying the gateway to which the route belongs. If the gateway ID does not match the gateway to which the route record belongs, the request is rejected. If the environment ID is omitted, the route ownership remains unchanged.
+    // The gateway ID. Used to replace the deprecated environment ID to verify the gateway to which the route belongs. The request is rejected if it does not match the gateway of the route record. If the environment ID is omitted, the route ownership remains unchanged.
     shared_ptr<string> gatewayId_ {};
     // The route match rule.
     shared_ptr<HttpRouteMatch> match_ {};

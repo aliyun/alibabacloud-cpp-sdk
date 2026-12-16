@@ -158,11 +158,11 @@ namespace Models
 
 
       protected:
-        // The time when the task was created.
+        // The time when the task was created. The time is in UTC and follows the RFC 3339 standard.
         shared_ptr<string> createTime_ {};
         // The error message.
         shared_ptr<string> errorMessage_ {};
-        // The ID of the gateway instance associated with the task.
+        // The gateway instance ID associated with the task.
         shared_ptr<string> gatewayId_ {};
         // The number of processed items.
         shared_ptr<int32_t> processedCount_ {};
@@ -213,7 +213,7 @@ namespace Models
       shared_ptr<vector<Data::Items>> items_ {};
       // The page number.
       shared_ptr<int32_t> pageNumber_ {};
-      // The page size.
+      // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries.
       shared_ptr<int32_t> totalSize_ {};
@@ -270,13 +270,13 @@ namespace Models
     shared_ptr<string> code_ {};
     // The response data.
     shared_ptr<ListBatchImportTasksResponseBody::Data> data_ {};
-    // The maximum number of records returned in the current response.
+    // The maximum number of records returned in this request.
     shared_ptr<int32_t> maxResults_ {};
     // The response message.
     shared_ptr<string> message_ {};
-    // The starting token for the next query. This parameter is empty when no more results are available.
+    // The starting token for the next query. This parameter is empty if no more results are available.
     shared_ptr<string> nextToken_ {};
-    // Id of the request
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

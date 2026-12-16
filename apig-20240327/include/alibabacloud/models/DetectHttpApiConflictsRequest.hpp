@@ -136,11 +136,17 @@ namespace Models
 
 
       protected:
+        // The matching condition used to select the backend when traffic is distributed based on request content. For example, `{"default":true}` indicates that this backend is used when no other conditions are met.
         shared_ptr<HttpApiBackendMatchConditions> match_ {};
+        // The port number of the backend service. Omit this parameter when the service uses a dynamic port.
         shared_ptr<int32_t> port_ {};
+        // The protocol used to access the backend service. Valid values: HTTP and HTTPS.
         shared_ptr<string> protocol_ {};
+        // The ID of the backend service.
         shared_ptr<string> serviceId_ {};
+        // The version identifier of the backend service.
         shared_ptr<string> version_ {};
+        // The weight of the service when traffic is distributed by ratio. Valid values: 1 to 100.
         shared_ptr<int32_t> weight_ {};
       };
 
@@ -186,10 +192,15 @@ namespace Models
 
 
     protected:
+      // The backend service scenario. For example, SingleService indicates a single service. Route conflict dry runs are performed based on route matching rules. You do not need to pass the backend service scenario.
       shared_ptr<string> backendScene_ {};
+      // The list of custom domain name IDs. When using gatewayId for a dry run, you can omit this field. The server reads the domain name configuration saved for the API in the target environment.
       shared_ptr<vector<string>> customDomainIds_ {};
+      // The environment ID. When checking the current version, use gatewayId to locate the default environment of the gateway. Specifying only this environmentId cannot locate the detection target.
       shared_ptr<string> environmentId_ {};
+      // The ID of the target gateway instance. If only the gateway ID is provided, the server uses the only valid default environment of the gateway. If the default environment cannot be found or multiple default environments exist, the request fails.
       shared_ptr<string> gatewayId_ {};
+      // The list of backend service configurations. You do not need to specify this list for a conflict dry run, and the backend services of the API are not modified through this list.
       shared_ptr<vector<RestApiConfig::ServiceConfigs>> serviceConfigs_ {};
     };
 
@@ -212,7 +223,9 @@ namespace Models
 
 
   protected:
+    // The conflict detection configuration before a REST API is published. When checking the current version, you can use gatewayId to specify the target gateway.
     shared_ptr<DetectHttpApiConflictsRequest::RestApiConfig> restApiConfig_ {};
+    // The ID of the route to be checked. Specify this parameter when checking an HTTP or WebSocket route. The route must belong to the API specified by the httpApiId path parameter.
     shared_ptr<string> routeId_ {};
   };
 

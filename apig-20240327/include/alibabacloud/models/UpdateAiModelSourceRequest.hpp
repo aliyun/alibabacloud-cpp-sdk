@@ -63,7 +63,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> expectedVersion_ {};
-    // The ID of the actual AI service bound to the model source.
+    // The ID of the actual AI service that is bound to the model source.
     shared_ptr<string> serviceId_ {};
   };
 

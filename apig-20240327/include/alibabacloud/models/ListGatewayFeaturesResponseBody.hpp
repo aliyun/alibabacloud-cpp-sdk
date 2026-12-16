@@ -61,11 +61,13 @@ namespace Models
           DARABONBA_PTR_TO_JSON(constraints, constraints_);
           DARABONBA_PTR_TO_JSON(definition, definition_);
           DARABONBA_PTR_TO_JSON(value, value_);
+          DARABONBA_PTR_TO_JSON(valueState, valueState_);
         };
         friend void from_json(const Darabonba::Json& j, Items& obj) { 
           DARABONBA_PTR_FROM_JSON(constraints, constraints_);
           DARABONBA_PTR_FROM_JSON(definition, definition_);
           DARABONBA_PTR_FROM_JSON(value, value_);
+          DARABONBA_PTR_FROM_JSON(valueState, valueState_);
         };
         Items() = default ;
         Items(const Items &) = default ;
@@ -163,7 +165,7 @@ namespace Models
 
 
           protected:
-            // The pass parameter key.
+            // The key used to pass the parameter.
             shared_ptr<string> key_ {};
             // The display value.
             shared_ptr<string> label_ {};
@@ -288,39 +290,39 @@ namespace Models
           // The display name of the parameter.
           shared_ptr<string> displayName_ {};
           // The parameter group. Valid values:
-          // - Telemetry: An observability parameter.
-          // - Engine: An engine parameter.
+          // - Telemetry: Observability parameters.
+          // - Engine: Engine parameters.
           shared_ptr<string> group_ {};
           // The input type of the parameter. Valid values:
-          // - Trigger: Toggle.
-          // - Input: Text input.
-          // - SingleSelect: Single-select.
-          // - MultiSelect: Multi-select.
+          // - Trigger: Switch.
+          // - Input: Input field.
+          // - SingleSelect: Single selection.
+          // - MultiSelect: Multiple selection.
           shared_ptr<string> inputType_ {};
-          // The maximum length supported by the parameter value. This is valid only when the value type is string.
+          // The maximum length supported for the parameter value. This parameter is valid only when the value type is string.
           shared_ptr<int32_t> maxLength_ {};
-          // The maximum value supported by the parameter. This is valid only when the value type is int32, int64, or float.
+          // The maximum value supported for the parameter. This parameter is valid only when the value type is int32, int64, or float.
           shared_ptr<string> maxValue_ {};
-          // The minimum length supported by the parameter value. This is valid only when the value type is string.
+          // The minimum length supported for the parameter value. This parameter is valid only when the value type is string.
           shared_ptr<int32_t> minLength_ {};
-          // The minimum value supported by the parameter. This is valid only when the value type is int32, int64, or float.
+          // The minimum value supported for the parameter. This parameter is valid only when the value type is int32, int64, or float.
           shared_ptr<string> minValue_ {};
           // The parameter name.
           shared_ptr<string> name_ {};
           // Indicates whether the parameter is read-only.
           shared_ptr<bool> readOnly_ {};
-          // The regular expression that the parameter value must match. This is valid only when the parameter value type is string.
+          // The regular expression that the parameter value must match. This parameter is valid only when the value type is string.
           shared_ptr<string> regex_ {};
-          // The list of options supported by the parameter value.
+          // The list of supported options for the parameter value.
           shared_ptr<vector<Definition::ValueOptions>> valueOptions_ {};
-          // The type supported by the parameter value. Valid values:
+          // The supported types of the parameter value. Valid values:
           // - bool: Boolean.
           // - string: String.
           // - int32: 32-bit integer.
           // - int64: 64-bit integer.
           // - json: JSON format.
           // - array: JSON array format.
-          // - float: Floating-point.
+          // - float: Floating-point number.
           shared_ptr<string> valueType_ {};
           // The unit.
           shared_ptr<string> valueUnit_ {};
@@ -354,12 +356,12 @@ namespace Models
 
 
         protected:
-          // The maximum body collection size per request, in bytes. This value is returned based on the managed form of the gateway deployment cluster. Only the log-request-response feature returns this field.
+          // The maximum collection size limit for a single body in bytes. This field is returned based on the managed mode of the gateway deployment cluster and is returned only for log-request-response.
           shared_ptr<int32_t> bodyMaxSizeLimit_ {};
         };
 
         virtual bool empty() const override { return this->constraints_ == nullptr
-        && this->definition_ == nullptr && this->value_ == nullptr; };
+        && this->definition_ == nullptr && this->value_ == nullptr && this->valueState_ == nullptr; };
         // constraints Field Functions 
         bool hasConstraints() const { return this->constraints_ != nullptr;};
         void deleteConstraints() { this->constraints_ = nullptr;};
@@ -385,13 +387,22 @@ namespace Models
         inline Items& setValue(string value) { DARABONBA_PTR_SET_VALUE(value_, value) };
 
 
+        // valueState Field Functions 
+        bool hasValueState() const { return this->valueState_ != nullptr;};
+        void deleteValueState() { this->valueState_ = nullptr;};
+        inline string getValueState() const { DARABONBA_PTR_GET_DEFAULT(valueState_, "") };
+        inline Items& setValueState(string valueState) { DARABONBA_PTR_SET_VALUE(valueState_, valueState) };
+
+
       protected:
-        // The runtime constraints calculated based on the current gateway form. Only returned for specific features.
+        // The runtime constraints calculated based on the current gateway form. This field is returned only for specific features.
         shared_ptr<Items::Constraints> constraints_ {};
         // The parameter definition.
         shared_ptr<Items::Definition> definition_ {};
         // The parameter value.
         shared_ptr<string> value_ {};
+        // The current value state. This field is returned only for the client address preservation parameter of managed Internet-facing NLB instances. Determined indicates that the value is true or false. Undetermined indicates that the value is undetermined and omitted, and the existing configuration is retained. This field is omitted for other parameters.
+        shared_ptr<string> valueState_ {};
       };
 
       virtual bool empty() const override { return this->items_ == nullptr; };

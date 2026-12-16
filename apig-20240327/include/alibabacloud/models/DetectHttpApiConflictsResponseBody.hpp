@@ -67,6 +67,7 @@ namespace Models
 
 
     protected:
+      // The list of conflicts grouped by domain name. Each group lists the resources and rules that conflict under the domain name.
       shared_ptr<vector<ApiRouteConflictInfo>> items_ {};
     };
 
@@ -103,9 +104,13 @@ namespace Models
 
 
   protected:
+    // The request status code. Ok indicates a successful call. To check whether conflicts are detected, view data.items.
     shared_ptr<string> code_ {};
+    // The conflict detection result. You can use items to find existing resources that conflict with the detection target by domain name.
     shared_ptr<DetectHttpApiConflictsResponseBody::Data> data_ {};
+    // The request-level error message, which can be used to locate the cause when a call fails.
     shared_ptr<string> message_ {};
+    // The unique identifier of the request, which can be used to troubleshoot call issues.
     shared_ptr<string> requestId_ {};
   };
 

@@ -224,13 +224,13 @@ namespace Models
 
 
       protected:
-        // The number of credits per million cached input tokens. This is a non-negative number. A value of 0 indicates free of charge.
+        // The number of credits per million cache-hit input tokens. The value must be a non-negative number. A value of 0 indicates that the cached input is free of charge.
         shared_ptr<float> cacheCost_ {};
-        // The number of credits per million input tokens. This is a non-negative number. A value of 0 indicates free of charge.
+        // The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.
         shared_ptr<float> inputCost_ {};
-        // The number of credits per million output tokens. This is a non-negative number. A value of 0 indicates free of charge.
+        // The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.
         shared_ptr<float> outputCost_ {};
-        // The pricing method. Valid values: fixed: fixed credit pricing.
+        // The pricing method. Valid values: fixed: Fixed credit pricing.
         shared_ptr<string> type_ {};
       };
 
@@ -272,9 +272,9 @@ namespace Models
 
 
       protected:
-        // The invocation path of the model.
+        // The call path of the model.
         shared_ptr<string> path_ {};
-        // The protocol type used by the invocation path.
+        // The protocol type used for the call path.
         shared_ptr<string> type_ {};
       };
 
@@ -411,36 +411,37 @@ namespace Models
 
 
     protected:
-      // The protocols and invocation paths supported by the model.
+      // The protocols and call paths supported by the model.
       shared_ptr<vector<Data::AvailablePaths>> availablePaths_ {};
+      // The full name used to call the model, in the format of valid call name prefix of the model source/model name. If the model source uses the default prefix, the prefix is the provider identifier.
       shared_ptr<string> callName_ {};
-      // The credit pricing configuration of the model.
+      // The credit pricing configuration for the model.
       shared_ptr<Data::Credit> credit_ {};
-      // The set of capabilities declared for the model. The key is the capability name and the value indicates whether the capability is supported.
+      // The set of capabilities declared by the model. The key is the capability name, and the value indicates whether the capability is supported.
       Darabonba::Json features_ {};
       // The ID of the AI gateway instance to which the resource belongs.
       shared_ptr<string> gatewayId_ {};
       // The token limits and the input and output modality information of the model.
       shared_ptr<Data::Meta> meta_ {};
-      // The model identifier. For standard models, use the source model card ID. For logical model entries, use the vm- prefix.
+      // The model identifier. For standard models, use the source model card ID. For logical model entries, use the vm- identifier.
       shared_ptr<string> modelCardId_ {};
       // The actual model name used by the upstream service.
       shared_ptr<string> modelName_ {};
       // The stable identifier of the model provider.
       shared_ptr<string> modelProvider_ {};
-      // The model source ID. Use the modelSourceId returned by the CreateAiModelSource operation.
+      // The model source ID, which is the modelSourceId returned by CreateAiModelSource.
       shared_ptr<string> modelSourceId_ {};
       // The display name of the model source.
       shared_ptr<string> modelSourceName_ {};
-      // The current version of the associated model source.
+      // The current version of the model source to which the model belongs.
       shared_ptr<int64_t> modelSourceVersion_ {};
       // The synchronization status of the model pricing configuration. A value of Pending indicates that the current version is not synchronized. A value of Ready indicates that the current version is synchronized.
       shared_ptr<string> pricingStatus_ {};
-      // The ID of the actual AI service that is bound to the model source.
+      // The ID of the actual AI service bound to the model source.
       shared_ptr<string> serviceId_ {};
       // The source of the model asset. A value of user indicates a user-defined model, and builtin indicates a system built-in model.
       shared_ptr<string> source_ {};
-      // The time of the last business update, in RFC 3339 format and the UTC time zone.
+      // The time of the last business update, in RFC 3339 format and UTC time zone.
       shared_ptr<string> updateTime_ {};
       // The current version of the object, which is used for conditional validation during updates or deletions.
       shared_ptr<int64_t> version_ {};
@@ -479,9 +480,9 @@ namespace Models
 
 
   protected:
-    // The response status code. Returns Ok for success and a specific business error code for failure.
+    // The response status code. Ok indicates success, and a specific business error code indicates failure.
     shared_ptr<string> code_ {};
-    // The business result returned by operations on models in a source.
+    // The business result returned for the AI model in the model source.
     shared_ptr<GetAiModelSourceModelResponseBody::Data> data_ {};
     // The response message that describes the result of the request.
     shared_ptr<string> message_ {};

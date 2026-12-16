@@ -7,6 +7,7 @@
 #include <alibabacloud/models/AgentInfo.hpp>
 #include <alibabacloud/models/AgentModelAccessConfig.hpp>
 #include <alibabacloud/models/AgentServiceConfig.hpp>
+#include <alibabacloud/models/AiBasicGuardrailConfig.hpp>
 #include <alibabacloud/models/AiPluginStatus.hpp>
 #include <alibabacloud/models/AiPolicyRedisConfig.hpp>
 #include <alibabacloud/models/AiCacheConfig.hpp>
@@ -26,6 +27,7 @@
 #include <alibabacloud/models/Attachment.hpp>
 #include <alibabacloud/models/AuthConfig.hpp>
 #include <alibabacloud/models/AuthorizationResourceInfo.hpp>
+#include <alibabacloud/models/TaskScenarioRouting.hpp>
 #include <alibabacloud/models/Backend.hpp>
 #include <alibabacloud/models/CheckServiceLinkedRoleResult.hpp>
 #include <alibabacloud/models/ConsumerConfig.hpp>
@@ -72,6 +74,8 @@
 #include <alibabacloud/models/HttpApiParameter.hpp>
 #include <alibabacloud/models/HttpApiRequestContract.hpp>
 #include <alibabacloud/models/HttpApiResponseContract.hpp>
+#include <alibabacloud/models/HttpApiSystemParameterMapping.hpp>
+#include <alibabacloud/models/HttpApiSystemParameters.hpp>
 #include <alibabacloud/models/HttpApiOperation.hpp>
 #include <alibabacloud/models/HttpApiOperationInfo.hpp>
 #include <alibabacloud/models/HttpApiPublishRevisionInfo.hpp>
@@ -147,6 +151,9 @@
 #include <alibabacloud/models/BatchUpdateHttpApiOperationRequest.hpp>
 #include <alibabacloud/models/BatchUpdateHttpApiOperationResponseBody.hpp>
 #include <alibabacloud/models/BatchUpdateHttpApiOperationResponse.hpp>
+#include <alibabacloud/models/ChangeGatewaySpecRequest.hpp>
+#include <alibabacloud/models/ChangeGatewaySpecResponseBody.hpp>
+#include <alibabacloud/models/ChangeGatewaySpecResponse.hpp>
 #include <alibabacloud/models/ChangeResourceGroupRequest.hpp>
 #include <alibabacloud/models/ChangeResourceGroupResponseBody.hpp>
 #include <alibabacloud/models/ChangeResourceGroupResponse.hpp>
@@ -365,6 +372,9 @@
 #include <alibabacloud/models/ExportHttpApiRequest.hpp>
 #include <alibabacloud/models/ExportHttpApiResponseBody.hpp>
 #include <alibabacloud/models/ExportHttpApiResponse.hpp>
+#include <alibabacloud/models/ForceDeleteSourceRequest.hpp>
+#include <alibabacloud/models/ForceDeleteSourceResponseBody.hpp>
+#include <alibabacloud/models/ForceDeleteSourceResponse.hpp>
 #include <alibabacloud/models/GetAiModelCardRequest.hpp>
 #include <alibabacloud/models/GetAiModelCardResponseBody.hpp>
 #include <alibabacloud/models/GetAiModelCardResponse.hpp>
@@ -474,6 +484,9 @@
 #include <alibabacloud/models/GetModelGroupRequest.hpp>
 #include <alibabacloud/models/GetModelGroupResponseBody.hpp>
 #include <alibabacloud/models/GetModelGroupResponse.hpp>
+#include <alibabacloud/models/GetModelRequestRateLimitRequest.hpp>
+#include <alibabacloud/models/GetModelRequestRateLimitResponseBody.hpp>
+#include <alibabacloud/models/GetModelRequestRateLimitResponse.hpp>
 #include <alibabacloud/models/GetModelTokenRateLimitRequest.hpp>
 #include <alibabacloud/models/GetModelTokenRateLimitResponseBody.hpp>
 #include <alibabacloud/models/GetModelTokenRateLimitResponse.hpp>
@@ -882,6 +895,9 @@
 #include <alibabacloud/models/UpdateModelGroupRequest.hpp>
 #include <alibabacloud/models/UpdateModelGroupResponseBody.hpp>
 #include <alibabacloud/models/UpdateModelGroupResponse.hpp>
+#include <alibabacloud/models/UpdateModelRequestRateLimitRequest.hpp>
+#include <alibabacloud/models/UpdateModelRequestRateLimitResponseBody.hpp>
+#include <alibabacloud/models/UpdateModelRequestRateLimitResponse.hpp>
 #include <alibabacloud/models/UpdateModelTokenRateLimitRequest.hpp>
 #include <alibabacloud/models/UpdateModelTokenRateLimitResponseBody.hpp>
 #include <alibabacloud/models/UpdateModelTokenRateLimitResponse.hpp>

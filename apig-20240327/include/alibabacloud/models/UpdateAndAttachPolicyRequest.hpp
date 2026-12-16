@@ -102,7 +102,6 @@ namespace Models
     // This parameter is required.
     shared_ptr<vector<string>> attachResourceIds_ {};
     // The mount point types supported by the policy. Valid values:
-    // 
     // - HttpApi: HTTP API
     // - Operation: operation of the HTTP API
     // - GatewayRoute: gateway route

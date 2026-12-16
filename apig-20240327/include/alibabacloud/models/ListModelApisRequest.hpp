@@ -96,11 +96,11 @@ namespace Models
   protected:
     // The gateway instance ID used to filter results.
     shared_ptr<string> gatewayId_ {};
-    // Specifies whether to return legacy model APIs created by scenario. If this parameter is omitted or set to false, only APIs created by selecting a model are returned. If this parameter is set to true, APIs created by both methods are returned on the same page, excluding common HTTP, MCP, or Agent APIs.
+    // Specifies whether to return legacy model APIs created by scenario at the same time. If this parameter is omitted or set to false, only APIs created by selecting a model are returned. If this parameter is set to true, APIs created by both methods are returned in the same page, excluding common HTTP, MCP, or Agent APIs.
     shared_ptr<bool> includeLegacy_ {};
-    // The search keyword. Supports fuzzy search by API name or exact search by API ID.
+    // The search keyword. Fuzzy search by API name or exact search by API ID is supported.
     shared_ptr<string> keyword_ {};
-    // The API name for exact search.
+    // The name for exact search.
     shared_ptr<string> name_ {};
     // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};

@@ -41,11 +41,13 @@ namespace Models
       DARABONBA_PTR_TO_JSON(resourceGroupId, resourceGroupId_);
       DARABONBA_PTR_TO_JSON(runtimeDetailErrorCode, runtimeDetailErrorCode_);
       DARABONBA_PTR_TO_JSON(runtimeDetailStatus, runtimeDetailStatus_);
+      DARABONBA_PTR_TO_JSON(serviceFQDN, serviceFQDN_);
       DARABONBA_PTR_TO_JSON(serviceId, serviceId_);
       DARABONBA_PTR_TO_JSON(serviceMetaData, serviceMetaData_);
       DARABONBA_PTR_TO_JSON(sourceType, sourceType_);
       DARABONBA_PTR_TO_JSON(unhealthyEndpoints, unhealthyEndpoints_);
       DARABONBA_PTR_TO_JSON(updateTimestamp, updateTimestamp_);
+      DARABONBA_PTR_TO_JSON(useSocks5Proxy, useSocks5Proxy_);
       DARABONBA_PTR_TO_JSON(versions, versions_);
     };
     friend void from_json(const Darabonba::Json& j, Service& obj) { 
@@ -72,11 +74,13 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(resourceGroupId, resourceGroupId_);
       DARABONBA_PTR_FROM_JSON(runtimeDetailErrorCode, runtimeDetailErrorCode_);
       DARABONBA_PTR_FROM_JSON(runtimeDetailStatus, runtimeDetailStatus_);
+      DARABONBA_PTR_FROM_JSON(serviceFQDN, serviceFQDN_);
       DARABONBA_PTR_FROM_JSON(serviceId, serviceId_);
       DARABONBA_PTR_FROM_JSON(serviceMetaData, serviceMetaData_);
       DARABONBA_PTR_FROM_JSON(sourceType, sourceType_);
       DARABONBA_PTR_FROM_JSON(unhealthyEndpoints, unhealthyEndpoints_);
       DARABONBA_PTR_FROM_JSON(updateTimestamp, updateTimestamp_);
+      DARABONBA_PTR_FROM_JSON(useSocks5Proxy, useSocks5Proxy_);
       DARABONBA_PTR_FROM_JSON(versions, versions_);
     };
     Service() = default ;
@@ -218,9 +222,9 @@ namespace Models
 
 
     protected:
-      // Specifies whether the current service is referenced by an explicit DFP ExtProc binding of the gateway.
+      // Specifies whether the current service is referenced by the explicit DFP ExtProc binding of the gateway.
       shared_ptr<bool> dfpReferenced_ {};
-      // Specifies whether the current service is referenced by an ExtProc configuration of the same user and gateway.
+      // Specifies whether the current service is referenced by the ExtProc configuration of the same user and gateway.
       shared_ptr<bool> extProc_ {};
     };
 
@@ -271,11 +275,11 @@ namespace Models
 
 
     protected:
-      // The name of the port.
+      // The port name.
       shared_ptr<string> name_ {};
       // The port number.
       shared_ptr<int32_t> port_ {};
-      // The protocol.
+      // The protocol. Valid values: TCP and UDP.
       shared_ptr<string> protocol_ {};
     };
 
@@ -348,7 +352,7 @@ namespace Models
       shared_ptr<int32_t> baseEjectionTime_ {};
       // Specifies whether to enable the feature.
       shared_ptr<bool> enable_ {};
-      // The minimum number of hosts. Valid values: 0 or greater.
+      // The minimum number of hosts. The value must be greater than or equal to 0.
       shared_ptr<int32_t> failurePercentageMinimumHosts_ {};
       // The failure percentage threshold. Valid values: 1 to 100.
       shared_ptr<int32_t> failurePercentageThreshold_ {};
@@ -361,8 +365,8 @@ namespace Models
         && this->gatewayId_ == nullptr && this->groupName_ == nullptr && this->healthCheck_ == nullptr && this->healthStatus_ == nullptr && this->healthyPanicThreshold_ == nullptr
         && this->labelDetails_ == nullptr && this->modelProviderId_ == nullptr && this->name_ == nullptr && this->namespace_ == nullptr && this->outlierDetection_ == nullptr
         && this->outlierEndpoints_ == nullptr && this->ports_ == nullptr && this->protocol_ == nullptr && this->qualifier_ == nullptr && this->resourceGroupId_ == nullptr
-        && this->runtimeDetailErrorCode_ == nullptr && this->runtimeDetailStatus_ == nullptr && this->serviceId_ == nullptr && this->serviceMetaData_ == nullptr && this->sourceType_ == nullptr
-        && this->unhealthyEndpoints_ == nullptr && this->updateTimestamp_ == nullptr && this->versions_ == nullptr; };
+        && this->runtimeDetailErrorCode_ == nullptr && this->runtimeDetailStatus_ == nullptr && this->serviceFQDN_ == nullptr && this->serviceId_ == nullptr && this->serviceMetaData_ == nullptr
+        && this->sourceType_ == nullptr && this->unhealthyEndpoints_ == nullptr && this->updateTimestamp_ == nullptr && this->useSocks5Proxy_ == nullptr && this->versions_ == nullptr; };
     // addresses Field Functions 
     bool hasAddresses() const { return this->addresses_ != nullptr;};
     void deleteAddresses() { this->addresses_ = nullptr;};
@@ -542,6 +546,13 @@ namespace Models
     inline Service& setRuntimeDetailStatus(string runtimeDetailStatus) { DARABONBA_PTR_SET_VALUE(runtimeDetailStatus_, runtimeDetailStatus) };
 
 
+    // serviceFQDN Field Functions 
+    bool hasServiceFQDN() const { return this->serviceFQDN_ != nullptr;};
+    void deleteServiceFQDN() { this->serviceFQDN_ = nullptr;};
+    inline string getServiceFQDN() const { DARABONBA_PTR_GET_DEFAULT(serviceFQDN_, "") };
+    inline Service& setServiceFQDN(string serviceFQDN) { DARABONBA_PTR_SET_VALUE(serviceFQDN_, serviceFQDN) };
+
+
     // serviceId Field Functions 
     bool hasServiceId() const { return this->serviceId_ != nullptr;};
     void deleteServiceId() { this->serviceId_ = nullptr;};
@@ -581,6 +592,13 @@ namespace Models
     inline Service& setUpdateTimestamp(int64_t updateTimestamp) { DARABONBA_PTR_SET_VALUE(updateTimestamp_, updateTimestamp) };
 
 
+    // useSocks5Proxy Field Functions 
+    bool hasUseSocks5Proxy() const { return this->useSocks5Proxy_ != nullptr;};
+    void deleteUseSocks5Proxy() { this->useSocks5Proxy_ = nullptr;};
+    inline bool getUseSocks5Proxy() const { DARABONBA_PTR_GET_DEFAULT(useSocks5Proxy_, false) };
+    inline Service& setUseSocks5Proxy(bool useSocks5Proxy) { DARABONBA_PTR_SET_VALUE(useSocks5Proxy_, useSocks5Proxy) };
+
+
     // versions Field Functions 
     bool hasVersions() const { return this->versions_ != nullptr;};
     void deleteVersions() { this->versions_ = nullptr;};
@@ -591,7 +609,7 @@ namespace Models
 
 
   protected:
-    // The address information, such as IP addresses or domain names.
+    // The address information, such as an IP address or domain name list.
     shared_ptr<vector<string>> addresses_ {};
     // The agent service configuration.
     shared_ptr<AgentServiceConfig> agentServiceConfig_ {};
@@ -601,52 +619,56 @@ namespace Models
     shared_ptr<int64_t> createTimestamp_ {};
     // The list of DNS servers.
     shared_ptr<vector<string>> dnsServers_ {};
-    // The execution method of CloudFlow.
+    // The CloudFlow execution method.
     shared_ptr<string> expressType_ {};
     // The gateway instance ID.
     shared_ptr<string> gatewayId_ {};
-    // The name of the service group.
+    // The service group name.
     shared_ptr<string> groupName_ {};
     // The health check configuration.
     shared_ptr<ServiceHealthCheck> healthCheck_ {};
-    // The monitoring check status.
+    // The health check status. Valid values: Healthy and Unhealthy.
     shared_ptr<string> healthStatus_ {};
     // The healthy panic threshold.
     shared_ptr<float> healthyPanicThreshold_ {};
     // The label information of the service.
     shared_ptr<vector<LabelDetail>> labelDetails_ {};
-    // The resource ID of the model provider.
+    // The model provider resource ID.
     shared_ptr<string> modelProviderId_ {};
-    // The name of the service.
+    // The service name.
     shared_ptr<string> name_ {};
     // The namespace.
     shared_ptr<string> namespace_ {};
-    // The outlier detection configuration.
+    // The outlier instance ejection configuration.
     shared_ptr<Service::OutlierDetection> outlierDetection_ {};
     // The ejected endpoints.
     shared_ptr<vector<string>> outlierEndpoints_ {};
     // The list of port information.
     shared_ptr<vector<Service::Ports>> ports_ {};
-    // The service protocol.
+    // The Terms of Service.
     shared_ptr<string> protocol_ {};
-    // The qualifier of the function.
+    // The function qualifier.
     shared_ptr<string> qualifier_ {};
-    // The ID of the resource group.
+    // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
     // The masked error code in the runtime details.
     shared_ptr<string> runtimeDetailErrorCode_ {};
     // The runtime detail status.
     shared_ptr<string> runtimeDetailStatus_ {};
-    // The unique ID of the service.
+    // The fully qualified domain name (FQDN) of the service.
+    shared_ptr<string> serviceFQDN_ {};
+    // The unique service ID.
     shared_ptr<string> serviceId_ {};
-    // The ExtProc reference status in the service list. This field is not returned if the relationship read fails.
+    // The ExtProc reference status in the service list. This parameter is not returned if the relationship read fails.
     shared_ptr<Service::ServiceMetaData> serviceMetaData_ {};
-    // The source type of the service.
+    // The service source type.
     shared_ptr<string> sourceType_ {};
     // The unhealthy endpoints.
     shared_ptr<vector<string>> unhealthyEndpoints_ {};
     // The update time.
     shared_ptr<int64_t> updateTimestamp_ {};
+    // Specifies whether to access backend services through a VPC. If this parameter is not returned, the historical egress rules are used.
+    shared_ptr<bool> useSocks5Proxy_ {};
     // The list of service versions.
     shared_ptr<vector<Service::Versions>> versions_ {};
   };

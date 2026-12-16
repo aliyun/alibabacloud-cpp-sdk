@@ -86,11 +86,11 @@ namespace Models
 
 
     protected:
-      // The number of routes that fail to be published in the batch. This parameter is returned only for a synchronous publish and can be 0.
+      // The number of routes that failed to be published in this batch. This parameter is returned only for synchronous publishing and can be 0.
       shared_ptr<int32_t> failedCount_ {};
-      // A map of results with route IDs as keys. If other routes in the same batch fail, the successfully published routes remain valid.
+      // The result map with route IDs as keys. If other routes in the same batch fail, the routes that have been successfully published remain valid.
       shared_ptr<map<string, DataResultsValue>> results_ {};
-      // The number of routes that are successfully published in the batch. This parameter is returned only for a synchronous publish and can be 0.
+      // The number of routes successfully published in this batch. This parameter is returned only for synchronous publishing and can be 0.
       shared_ptr<int32_t> successCount_ {};
     };
 
@@ -127,13 +127,13 @@ namespace Models
 
 
   protected:
-    // The response code of the API call. For the acceptance or publish result of each route, see data.results.
+    // The response code of this API call. For the acceptance or publishing results of each route, see data.results.
     shared_ptr<string> code_ {};
-    // The route-level results of the batch publish. A synchronous publish also returns the number of successful and failed routes. An asynchronous publish returns only the route-level acceptance results.
+    // The per-route results of batch publishing. Synchronous publishing also returns the number of successes and failures, while asynchronous publishing only returns the per-route acceptance results.
     shared_ptr<BatchDeployHttpApiRoutesResponseBody::Data> data_ {};
-    // The response message of the API call. If a route fails or is rejected, see the errorMessage of the corresponding route for the cause.
+    // The response message of this API call. If a route fails or is rejected, see the errorMessage of the corresponding route for the cause.
     shared_ptr<string> message_ {};
-    // The request ID of the API call. You can invoke this ID to locate the active request.
+    // The request ID of this API call, which can be used to locate this request.
     shared_ptr<string> requestId_ {};
   };
 

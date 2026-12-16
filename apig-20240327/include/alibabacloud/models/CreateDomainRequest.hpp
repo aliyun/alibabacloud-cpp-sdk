@@ -179,21 +179,21 @@ namespace Models
 
 
   protected:
-    // The CA certificate identifier. This parameter is optional for Dedicated+HTTPS, not allowed for Serverless, and not verified for Dedicated+HTTP.
+    // The CA certificate identifier. This parameter is optional for the Dedicated scope with HTTPS. It is not allowed for the Serverless scope and is not verified for the Dedicated scope with HTTP.
     shared_ptr<string> caCertIdentifier_ {};
-    // The certificate identifier. This parameter is required for Dedicated+HTTPS and must pass the submittable verification. This parameter is not allowed for Serverless and is not verified for Dedicated+HTTP.
+    // The certificate identifier. This parameter is required for the Dedicated scope with HTTPS and must pass the submittable verification. It is not allowed for the Serverless scope and is not verified for the Dedicated scope with HTTP.
     shared_ptr<string> certIdentifier_ {};
-    // The client CA certificate. This parameter is conditionally required for Dedicated+HTTPS when MTLSEnabled is set to true. This parameter is not allowed for Serverless and is not verified for Dedicated+HTTP.
+    // The client CA certificate. This parameter is conditionally required for the Dedicated scope with HTTPS when MTLSEnabled is set to true. It is not allowed for the Serverless scope and is not verified for the Dedicated scope with HTTP.
     shared_ptr<string> clientCACert_ {};
     // The scope of the domain name. Valid values: Dedicated (dedicated gateway domain name) and Serverless (serverless gateway domain name). Default value: Dedicated.
     shared_ptr<string> domainScope_ {};
-    // Specifies whether to enable forced HTTPS redirection when the HTTPS protocol type is set. This parameter is required for Serverless and Dedicated+HTTPS, and is not verified for Dedicated+HTTP.
+    // Settings for the HTTPS protocol type. Specifies whether to enable forced HTTPS redirection. This parameter is required for the Serverless scope and the Dedicated scope with HTTPS. It is not verified for the Dedicated scope with HTTP.
     shared_ptr<bool> forceHttps_ {};
-    // The gateway type. This parameter is optional. If not specified, the default value is API.
+    // The gateway type. This parameter is optional. If this parameter is not specified, the default value is API.
     shared_ptr<string> gatewayType_ {};
     // The HTTP/2 settings. Valid values: GlobalConfig (follows the global configuration), Open (enabled), and Close (disabled). Default value: GlobalConfig. This setting is supported only for HTTPS domain names in the Dedicated scope.
     shared_ptr<string> http2Option_ {};
-    // Specifies whether to enable mTLS mutual authentication. This parameter is optional for Dedicated+HTTPS. If this parameter is set to true, ClientCACert is required. This parameter is not allowed for Serverless and is not verified for Dedicated+HTTP.
+    // Specifies whether to enable mTLS mutual authentication. This parameter is optional for the Dedicated scope with HTTPS. If this parameter is set to true, ClientCACert is required. This parameter is not allowed for the Serverless scope.
     shared_ptr<bool> mTLSEnabled_ {};
     // The domain name. The name must be 1 to 128 characters in length, such as abc.com.
     // 
@@ -205,13 +205,13 @@ namespace Models
     shared_ptr<string> resourceGroupId_ {};
     // The TLS cipher suite configuration, which includes the configuration type, cipher suite name, and supported TLS versions. This configuration is supported only for HTTPS domain names in the Dedicated scope.
     shared_ptr<TlsCipherSuitesConfig> tlsCipherSuitesConfig_ {};
-    // The maximum TLS protocol version. This parameter is optional for Dedicated+HTTPS. If not specified, it is derived from TlsMin and must be greater than or equal to TlsMin. This parameter is not allowed for Serverless.
+    // The maximum TLS protocol version. This parameter is optional for the Dedicated scope with HTTPS. If this parameter is not specified, the value is derived from TlsMin and must be greater than or equal to TlsMin. This parameter is not allowed for the Serverless scope.
     shared_ptr<string> tlsMax_ {};
-    // The minimum TLS protocol version. This parameter is optional for Dedicated+HTTPS. If not specified, the default value is TLS 1.0. TLS 1.0 to 1.3 are allowed, compatible with TLSv1.x. This parameter is not allowed for Serverless.
+    // The minimum TLS protocol version. This parameter is optional for the Dedicated scope with HTTPS. If this parameter is not specified, the default value is TLS 1.0. Valid values include TLS 1.0 to TLS 1.3, compatible with TLSv1.x. This parameter is not allowed for the Serverless scope.
     shared_ptr<string> tlsMin_ {};
-    // The idempotency token. The caller generates a globally unique value (UUID is recommended) with a length of up to 64 characters. Within about 24 hours after the first request succeeds, a repeated request with the same ClientToken and identical request parameters directly returns the domainId created in the first request without creating the domain name again. If the same ClientToken is used but the request parameters are different, IdempotentParameterMismatch is returned. If the first request is still being processed, IdempotentProcessing is returned. If this parameter is not specified, idempotency control is not enabled, and the behavior is consistent with the existing version.
+    // The idempotency token. The caller generates a globally unique value, such as a UUID, which cannot exceed 64 characters in length. Within approximately 24 hours after the first request succeeds, a repeated request with the same ClientToken and identical request parameters directly returns the domainId created by the first request without creating the domain name again. If the same ClientToken is used but the request parameters are different, IdempotentParameterMismatch is returned. If the first request is still being processed, IdempotentProcessing is returned. If this parameter is not specified, idempotency control is disabled, and the behavior is consistent with the existing version.
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to perform only a dry run. If this parameter is set to true, all synchronous validations consistent with actual creation (including idempotency checks for existing test domain names) are executed, but no domain name is created and no side effects are generated. If this parameter is not specified or is set to false, the behavior is consistent with the existing version.
+    // Specifies whether to perform only a dry run. If this parameter is set to true, all synchronous verifications consistent with actual creation, including idempotency checks for existing test domain names, are executed, but no domain name is created and no side effects are generated. If this parameter is not specified or is set to false, the behavior is consistent with the existing version.
     shared_ptr<bool> dryRun_ {};
   };
 

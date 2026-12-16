@@ -40,9 +40,11 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
         DARABONBA_PTR_TO_JSON(items, items_);
+        DARABONBA_PTR_TO_JSON(pvlConnectionInfoSupported, pvlConnectionInfoSupported_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(items, items_);
+        DARABONBA_PTR_FROM_JSON(pvlConnectionInfoSupported, pvlConnectionInfoSupported_);
       };
       Data() = default ;
       Data(const Data &) = default ;
@@ -60,6 +62,7 @@ namespace Models
         friend void to_json(Darabonba::Json& j, const Items& obj) { 
           DARABONBA_PTR_TO_JSON(defaultGatewayIngress, defaultGatewayIngress_);
           DARABONBA_PTR_TO_JSON(editEnable, editEnable_);
+          DARABONBA_PTR_TO_JSON(enablePvlConnectionInfo, enablePvlConnectionInfo_);
           DARABONBA_PTR_TO_JSON(gatewayId, gatewayId_);
           DARABONBA_PTR_TO_JSON(loadBalancerAddress, loadBalancerAddress_);
           DARABONBA_PTR_TO_JSON(loadBalancerAddressIpVersion, loadBalancerAddressIpVersion_);
@@ -80,6 +83,7 @@ namespace Models
         friend void from_json(const Darabonba::Json& j, Items& obj) { 
           DARABONBA_PTR_FROM_JSON(defaultGatewayIngress, defaultGatewayIngress_);
           DARABONBA_PTR_FROM_JSON(editEnable, editEnable_);
+          DARABONBA_PTR_FROM_JSON(enablePvlConnectionInfo, enablePvlConnectionInfo_);
           DARABONBA_PTR_FROM_JSON(gatewayId, gatewayId_);
           DARABONBA_PTR_FROM_JSON(loadBalancerAddress, loadBalancerAddress_);
           DARABONBA_PTR_FROM_JSON(loadBalancerAddressIpVersion, loadBalancerAddressIpVersion_);
@@ -171,7 +175,7 @@ namespace Models
           protected:
             // The listener port.
             shared_ptr<int32_t> port_ {};
-            // The listener protocol. No backend enum verification is performed. The actual value is retrieved from the SLB or NLB POP API. Common values include tcp, udp, http, https, and tls.
+            // The listener protocol. No backend enum validation is performed. The actual value is returned by the SLB or NLB POP API. Common values include tcp, udp, http, https, and tls.
             shared_ptr<string> protocol_ {};
           };
 
@@ -203,7 +207,7 @@ namespace Models
         protected:
           // The list of associated listeners.
           shared_ptr<vector<VirtualServerGroupList::Listeners>> listeners_ {};
-          // The ID of the virtual server group. For CLB, this is the VServerGroupId. For NLB, this is the ServerGroupId.
+          // The ID of the virtual server group. For Classic Load Balancer (CLB), this is the VServerGroupId. For Network Load Balancer (NLB), this is the ServerGroupId.
           shared_ptr<string> virtualServiceGroupId_ {};
           // The name of the group.
           shared_ptr<string> virtualServiceGroupName_ {};
@@ -384,7 +388,7 @@ namespace Models
 
 
           protected:
-            // The EIP allocation ID corresponding to the public IP address.
+            // The allocation ID of the elastic IP address (EIP), which corresponds to the public IP address.
             shared_ptr<string> allocationId_ {};
             // The ID of the elastic network interface controller (NIC).
             shared_ptr<string> eniId_ {};
@@ -448,10 +452,10 @@ namespace Models
         };
 
         virtual bool empty() const override { return this->defaultGatewayIngress_ == nullptr
-        && this->editEnable_ == nullptr && this->gatewayId_ == nullptr && this->loadBalancerAddress_ == nullptr && this->loadBalancerAddressIpVersion_ == nullptr && this->loadBalancerAddressType_ == nullptr
-        && this->loadBalancerAvailableStatus_ == nullptr && this->loadBalancerId_ == nullptr && this->loadBalancerMode_ == nullptr && this->loadBalancerName_ == nullptr && this->loadBalancerSpec_ == nullptr
-        && this->loadBalancerStatus_ == nullptr && this->loadBalancerType_ == nullptr && this->loadBalancerZoneMappings_ == nullptr && this->ports_ == nullptr && this->serviceWeight_ == nullptr
-        && this->vServerGroupMetaInfo_ == nullptr && this->virtualServerGroupList_ == nullptr; };
+        && this->editEnable_ == nullptr && this->enablePvlConnectionInfo_ == nullptr && this->gatewayId_ == nullptr && this->loadBalancerAddress_ == nullptr && this->loadBalancerAddressIpVersion_ == nullptr
+        && this->loadBalancerAddressType_ == nullptr && this->loadBalancerAvailableStatus_ == nullptr && this->loadBalancerId_ == nullptr && this->loadBalancerMode_ == nullptr && this->loadBalancerName_ == nullptr
+        && this->loadBalancerSpec_ == nullptr && this->loadBalancerStatus_ == nullptr && this->loadBalancerType_ == nullptr && this->loadBalancerZoneMappings_ == nullptr && this->ports_ == nullptr
+        && this->serviceWeight_ == nullptr && this->vServerGroupMetaInfo_ == nullptr && this->virtualServerGroupList_ == nullptr; };
         // defaultGatewayIngress Field Functions 
         bool hasDefaultGatewayIngress() const { return this->defaultGatewayIngress_ != nullptr;};
         void deleteDefaultGatewayIngress() { this->defaultGatewayIngress_ = nullptr;};
@@ -464,6 +468,13 @@ namespace Models
         void deleteEditEnable() { this->editEnable_ = nullptr;};
         inline bool getEditEnable() const { DARABONBA_PTR_GET_DEFAULT(editEnable_, false) };
         inline Items& setEditEnable(bool editEnable) { DARABONBA_PTR_SET_VALUE(editEnable_, editEnable) };
+
+
+        // enablePvlConnectionInfo Field Functions 
+        bool hasEnablePvlConnectionInfo() const { return this->enablePvlConnectionInfo_ != nullptr;};
+        void deleteEnablePvlConnectionInfo() { this->enablePvlConnectionInfo_ = nullptr;};
+        inline bool getEnablePvlConnectionInfo() const { DARABONBA_PTR_GET_DEFAULT(enablePvlConnectionInfo_, false) };
+        inline Items& setEnablePvlConnectionInfo(bool enablePvlConnectionInfo) { DARABONBA_PTR_SET_VALUE(enablePvlConnectionInfo_, enablePvlConnectionInfo) };
 
 
         // gatewayId Field Functions 
@@ -585,10 +596,12 @@ namespace Models
 
 
       protected:
-        // Indicates whether the load balancer is the default ingress of the gateway.
+        // Indicates whether the load balancer is the default ingress for the gateway.
         shared_ptr<bool> defaultGatewayIngress_ {};
-        // Indicates whether the load balancer can be edited. This parameter serves as an edit switch for load balancers during migration.
+        // Indicates whether the load balancer can be edited. This serves as the edit switch for load balancers during migration.
         shared_ptr<bool> editEnable_ {};
+        // Indicates whether PrivateLink (PVL) connection information pass-through is enabled. This is returned only for configured custom NLB ingresses.
+        shared_ptr<bool> enablePvlConnectionInfo_ {};
         // The gateway ID.
         shared_ptr<string> gatewayId_ {};
         // The load balancer address, which can be an IP address or a domain name.
@@ -605,9 +618,9 @@ namespace Models
         shared_ptr<string> loadBalancerMode_ {};
         // The load balancer name.
         shared_ptr<string> loadBalancerName_ {};
-        // The load balancer specification.
+        // The load balancer specifications.
         shared_ptr<string> loadBalancerSpec_ {};
-        // The association status.
+        // The relationship status.
         shared_ptr<string> loadBalancerStatus_ {};
         // The load balancer type.
         shared_ptr<string> loadBalancerType_ {};
@@ -615,7 +628,7 @@ namespace Models
         shared_ptr<vector<Items::LoadBalancerZoneMappings>> loadBalancerZoneMappings_ {};
         // The list of listener ports.
         shared_ptr<vector<Items::Ports>> ports_ {};
-        // The gateway service weight, which ranges from 0 to 100 and is used in migration and traffic switching scenarios.
+        // The gateway service weight. The value ranges from 0 to 100 and is used in migration and traffic switching scenarios.
         shared_ptr<int64_t> serviceWeight_ {};
         // The metadata of the vServer group.
         shared_ptr<string> vServerGroupMetaInfo_ {};
@@ -623,7 +636,8 @@ namespace Models
         shared_ptr<vector<Items::VirtualServerGroupList>> virtualServerGroupList_ {};
       };
 
-      virtual bool empty() const override { return this->items_ == nullptr; };
+      virtual bool empty() const override { return this->items_ == nullptr
+        && this->pvlConnectionInfoSupported_ == nullptr; };
       // items Field Functions 
       bool hasItems() const { return this->items_ != nullptr;};
       void deleteItems() { this->items_ = nullptr;};
@@ -633,9 +647,18 @@ namespace Models
       inline Data& setItems(vector<Data::Items> && items) { DARABONBA_PTR_SET_RVALUE(items_, items) };
 
 
+      // pvlConnectionInfoSupported Field Functions 
+      bool hasPvlConnectionInfoSupported() const { return this->pvlConnectionInfoSupported_ != nullptr;};
+      void deletePvlConnectionInfoSupported() { this->pvlConnectionInfoSupported_ = nullptr;};
+      inline bool getPvlConnectionInfoSupported() const { DARABONBA_PTR_GET_DEFAULT(pvlConnectionInfoSupported_, false) };
+      inline Data& setPvlConnectionInfoSupported(bool pvlConnectionInfoSupported) { DARABONBA_PTR_SET_VALUE(pvlConnectionInfoSupported_, pvlConnectionInfoSupported) };
+
+
     protected:
       // The instances.
       shared_ptr<vector<Data::Items>> items_ {};
+      // Indicates whether PrivateLink (PVL) connection information pass-through is supported for configured custom NLB ingresses.
+      shared_ptr<bool> pvlConnectionInfoSupported_ {};
     };
 
     virtual bool empty() const override { return this->code_ == nullptr

@@ -52,6 +52,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(enable, enable_);
         DARABONBA_PTR_TO_JSON(expireAt, expireAt_);
         DARABONBA_PTR_TO_JSON(expireStatus, expireStatus_);
+        DARABONBA_PTR_TO_JSON(extInfo, extInfo_);
         DARABONBA_PTR_TO_JSON(jwtIdentityConfig, jwtIdentityConfig_);
         DARABONBA_PTR_TO_JSON(name, name_);
         DARABONBA_PTR_TO_JSON(updateTimestamp, updateTimestamp_);
@@ -67,6 +68,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(enable, enable_);
         DARABONBA_PTR_FROM_JSON(expireAt, expireAt_);
         DARABONBA_PTR_FROM_JSON(expireStatus, expireStatus_);
+        DARABONBA_PTR_FROM_JSON(extInfo, extInfo_);
         DARABONBA_PTR_FROM_JSON(jwtIdentityConfig, jwtIdentityConfig_);
         DARABONBA_PTR_FROM_JSON(name, name_);
         DARABONBA_PTR_FROM_JSON(updateTimestamp, updateTimestamp_);
@@ -138,20 +140,20 @@ namespace Models
 
 
       protected:
-        // The ID of the consumer group.
+        // The consumer group ID.
         shared_ptr<string> consumerGroupId_ {};
-        // The description of the consumer group.
+        // The consumer group description.
         shared_ptr<string> description_ {};
-        // The time when the consumer joined the consumer group, as a Unix timestamp in milliseconds.
+        // The time when the consumer joined the consumer group, in Unix milliseconds.
         shared_ptr<int64_t> joinTimestamp_ {};
-        // The name of the consumer group.
+        // The consumer group name.
         shared_ptr<string> name_ {};
       };
 
       virtual bool empty() const override { return this->akSkIdentityConfigs_ == nullptr
         && this->apiKeyIdentityConfig_ == nullptr && this->consumerGroups_ == nullptr && this->consumerId_ == nullptr && this->createTimestamp_ == nullptr && this->deployStatus_ == nullptr
-        && this->description_ == nullptr && this->enable_ == nullptr && this->expireAt_ == nullptr && this->expireStatus_ == nullptr && this->jwtIdentityConfig_ == nullptr
-        && this->name_ == nullptr && this->updateTimestamp_ == nullptr; };
+        && this->description_ == nullptr && this->enable_ == nullptr && this->expireAt_ == nullptr && this->expireStatus_ == nullptr && this->extInfo_ == nullptr
+        && this->jwtIdentityConfig_ == nullptr && this->name_ == nullptr && this->updateTimestamp_ == nullptr; };
       // akSkIdentityConfigs Field Functions 
       bool hasAkSkIdentityConfigs() const { return this->akSkIdentityConfigs_ != nullptr;};
       void deleteAkSkIdentityConfigs() { this->akSkIdentityConfigs_ = nullptr;};
@@ -228,6 +230,13 @@ namespace Models
       inline Data& setExpireStatus(string expireStatus) { DARABONBA_PTR_SET_VALUE(expireStatus_, expireStatus) };
 
 
+      // extInfo Field Functions 
+      bool hasExtInfo() const { return this->extInfo_ != nullptr;};
+      void deleteExtInfo() { this->extInfo_ = nullptr;};
+      inline string getExtInfo() const { DARABONBA_PTR_GET_DEFAULT(extInfo_, "") };
+      inline Data& setExtInfo(string extInfo) { DARABONBA_PTR_SET_VALUE(extInfo_, extInfo) };
+
+
       // jwtIdentityConfig Field Functions 
       bool hasJwtIdentityConfig() const { return this->jwtIdentityConfig_ != nullptr;};
       void deleteJwtIdentityConfig() { this->jwtIdentityConfig_ = nullptr;};
@@ -252,13 +261,13 @@ namespace Models
 
 
     protected:
-      // The AccessKey pair identity authentication configuration.
+      // The AK/SK identity authentication configurations.
       shared_ptr<vector<AkSkIdentityConfig>> akSkIdentityConfigs_ {};
       // The API key identity authentication configuration.
       shared_ptr<ApiKeyIdentityConfig> apiKeyIdentityConfig_ {};
       // The list of consumer groups to which the consumer belongs.
       shared_ptr<vector<Data::ConsumerGroups>> consumerGroups_ {};
-      // The ID of the consumer.
+      // The consumer ID.
       shared_ptr<string> consumerId_ {};
       // The creation timestamp.
       shared_ptr<int64_t> createTimestamp_ {};
@@ -268,13 +277,19 @@ namespace Models
       shared_ptr<string> description_ {};
       // Specifies whether the consumer is enabled.
       shared_ptr<bool> enable_ {};
-      // The expiration time of the consumer in UTC Unix seconds. A null value indicates permanent validity and does not affect the enable or disable semantics of the enable parameter.
+      // The consumer expiration time in UTC Unix seconds. A null value indicates that the consumer is permanently valid and does not change the start or stop semantics of the enable parameter.
       shared_ptr<int64_t> expireAt_ {};
-      // The validity status calculated based on the current time. Valid values: Permanent: permanently valid. InEffect: more than seven days remaining. AboutToExpire: more than zero and up to seven days remaining. Expired: the expiration time has been reached.
+      // The validity status calculated based on the current time. Valid values:
+      // - Permanent: Permanently valid.
+      // - InEffect: More than seven days remaining.
+      // - AboutToExpire: More than zero but no more than seven days remaining.
+      // - Expired: The expiration time has been reached.
       shared_ptr<string> expireStatus_ {};
+      // The saved consumer extension information.
+      shared_ptr<string> extInfo_ {};
       // The JWT identity authentication configuration.
       shared_ptr<JwtIdentityConfig> jwtIdentityConfig_ {};
-      // The name of the consumer.
+      // The consumer name.
       shared_ptr<string> name_ {};
       // The update timestamp.
       shared_ptr<int64_t> updateTimestamp_ {};

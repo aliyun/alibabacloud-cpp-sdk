@@ -132,11 +132,11 @@ namespace Models
       shared_ptr<string> description_ {};
       // The portal name, which is the Name property of the portal resource.
       shared_ptr<string> name_ {};
-      // The list of portal domain name configurations. The list element is named domainConfig.
+      // The portal domain name configuration list. The list element is named domainConfig.
       shared_ptr<vector<HiMarketPortalDomainConfig>> portalDomainConfig_ {};
       // The portal ID, which is the primary ID of the portal resource and points to the same portal as the portalId request parameter.
       shared_ptr<string> portalId_ {};
-      // The portal configuration information, which includes whether account and password authentication is enabled, whether developer registrations are automatically approved, and whether subscription requests are automatically approved.
+      // The portal configuration, which specifies whether username and password authentication is enabled, whether developer registrations are automatically approved, and whether subscription requests are automatically approved.
       shared_ptr<HiMarketPortalSettingConfig> portalSettingConfig_ {};
       // The region ID, which is the RegionId property of the portal resource.
       shared_ptr<string> regionId_ {};

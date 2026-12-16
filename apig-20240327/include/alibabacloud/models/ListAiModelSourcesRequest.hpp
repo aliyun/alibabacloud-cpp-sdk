@@ -79,13 +79,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> gatewayId_ {};
-    // The search keyword used to match resources by name or identifier.
+    // The query keyword used to match resources by name or identifier.
     shared_ptr<string> keyword_ {};
-    // The maximum number of results to return per page. Valid values: 1 to 100. This parameter is required. Do not use pageNumber or pageSize for token-based pagination.
+    // The maximum number of results per page. Valid values: 1 to 100. This parameter is required. Token-based pagination does not use pageNumber or pageSize.
     // 
     // This parameter is required.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token returned from the previous page. Omit this parameter for the first page. The token is empty or omitted on the last page.
+    // The query position returned from the previous page. Omit this parameter for the first page. For the last page, this parameter is empty or omitted.
     shared_ptr<string> nextToken_ {};
     // The stable identifier of the model provider.
     shared_ptr<string> provider_ {};

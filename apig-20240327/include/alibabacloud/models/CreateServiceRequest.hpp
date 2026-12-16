@@ -54,6 +54,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(namespace, namespace_);
         DARABONBA_PTR_TO_JSON(qualifier, qualifier_);
         DARABONBA_PTR_TO_JSON(sourceId, sourceId_);
+        DARABONBA_PTR_TO_JSON(useSocks5Proxy, useSocks5Proxy_);
         DARABONBA_PTR_TO_JSON(validationOptions, validationOptions_);
       };
       friend void from_json(const Darabonba::Json& j, ServiceConfigs& obj) { 
@@ -68,6 +69,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(namespace, namespace_);
         DARABONBA_PTR_FROM_JSON(qualifier, qualifier_);
         DARABONBA_PTR_FROM_JSON(sourceId, sourceId_);
+        DARABONBA_PTR_FROM_JSON(useSocks5Proxy, useSocks5Proxy_);
         DARABONBA_PTR_FROM_JSON(validationOptions, validationOptions_);
       };
       ServiceConfigs() = default ;
@@ -116,7 +118,7 @@ namespace Models
       virtual bool empty() const override { return this->addresses_ == nullptr
         && this->agentServiceConfig_ == nullptr && this->aiServiceConfig_ == nullptr && this->dnsServers_ == nullptr && this->expressType_ == nullptr && this->groupName_ == nullptr
         && this->modelProviderId_ == nullptr && this->name_ == nullptr && this->namespace_ == nullptr && this->qualifier_ == nullptr && this->sourceId_ == nullptr
-        && this->validationOptions_ == nullptr; };
+        && this->useSocks5Proxy_ == nullptr && this->validationOptions_ == nullptr; };
       // addresses Field Functions 
       bool hasAddresses() const { return this->addresses_ != nullptr;};
       void deleteAddresses() { this->addresses_ = nullptr;};
@@ -202,6 +204,13 @@ namespace Models
       inline ServiceConfigs& setSourceId(string sourceId) { DARABONBA_PTR_SET_VALUE(sourceId_, sourceId) };
 
 
+      // useSocks5Proxy Field Functions 
+      bool hasUseSocks5Proxy() const { return this->useSocks5Proxy_ != nullptr;};
+      void deleteUseSocks5Proxy() { this->useSocks5Proxy_ = nullptr;};
+      inline bool getUseSocks5Proxy() const { DARABONBA_PTR_GET_DEFAULT(useSocks5Proxy_, false) };
+      inline ServiceConfigs& setUseSocks5Proxy(bool useSocks5Proxy) { DARABONBA_PTR_SET_VALUE(useSocks5Proxy_, useSocks5Proxy) };
+
+
       // validationOptions Field Functions 
       bool hasValidationOptions() const { return this->validationOptions_ != nullptr;};
       void deleteValidationOptions() { this->validationOptions_ = nullptr;};
@@ -214,31 +223,31 @@ namespace Models
     protected:
       // The list of domain names or fixed addresses.
       shared_ptr<vector<string>> addresses_ {};
-      // The agent service configuration. This parameter is required when the source type is AGENT.
+      // The Agent service configuration. This parameter is required when sourceType is set to AGENT.
       shared_ptr<AgentServiceConfig> agentServiceConfig_ {};
-      // The AI service configuration. This parameter is required when the source type is AI.
+      // The AI service configuration. This parameter is required when sourceType is set to AI.
       shared_ptr<AiServiceConfig> aiServiceConfig_ {};
       // The list of DNS server addresses.
       shared_ptr<vector<string>> dnsServers_ {};
       // The service expression type, which identifies the special type or mode of the service.
       shared_ptr<string> expressType_ {};
-      // The name of the service group. This parameter is required when the source type is MSE_NACOS.
+      // The service group name. This parameter is required when sourceType is set to MSE_NACOS.
       shared_ptr<string> groupName_ {};
-      // The ID of the model provider. This parameter is applicable only to AI services.
+      // The model provider ID. This parameter is applicable only to AI services.
       shared_ptr<string> modelProviderId_ {};
-      // The name of the service. This parameter is required when the source type is FC3.
+      // The service name. This parameter is required for FC3.
       shared_ptr<string> name_ {};
-      // The namespace of the service:
-      // 
-      // - If the source type is K8S, this parameter specifies the namespace where the Kubernetes service resides.
-      // - If the source type is MSE_NACOS, this parameter specifies the namespace in Nacos.
-      // 
-      // This parameter is required when the source type is K8S or MSE_NACOS.
+      // The namespace of the service.
+      // - If sourceType is set to K8S, this parameter specifies the namespace where the Kubernetes service resides.
+      // - If sourceType is set to MSE_NACOS, this parameter specifies the namespace in Nacos.
+      // This parameter is required when sourceType is set to K8S or MSE_NACOS.
       shared_ptr<string> namespace_ {};
       // The function version or alias.
       shared_ptr<string> qualifier_ {};
-      // The ID of the service source. This parameter is required in scenarios with multiple Nacos instances.
+      // The service source ID. This parameter is required in scenarios with multiple Nacos instances.
       shared_ptr<string> sourceId_ {};
+      // Specifies whether to access backend services through a VPC. If not specified, the default value is determined by the service type.
+      shared_ptr<bool> useSocks5Proxy_ {};
       // The validation options, which include configuration options related to service validation.
       shared_ptr<ServiceConfigs::ValidationOptions> validationOptions_ {};
     };
@@ -283,23 +292,23 @@ namespace Models
 
 
   protected:
-    // The ID of the gateway.
+    // The gateway ID.
     shared_ptr<string> gatewayId_ {};
-    // The ID of the resource group.
+    // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
     // The list of service configurations. At least one service configuration must be included.
     shared_ptr<vector<CreateServiceRequest::ServiceConfigs>> serviceConfigs_ {};
-    // The source of the service. Valid values:
-    // - MSE_NACOS: Services in MSE Nacos.
-    // - K8S: Services in Kubernetes clusters of Container Service.
-    // - VIP: Fixed-address services.
-    // - DNS: DNS domain name services.
-    // - FC3: Services in Function Compute.
-    // - SAE_K8S_SERVICE: SAE Kubernetes services.
-    // - AI: AI services.
-    // - AGENT: Agent services.
+    // The service source. Valid values:
+    // - MSE_NACOS: Services in MSE Nacos
+    // - K8S: Services in a Container Service for Kubernetes cluster
+    // - VIP: Fixed address services
+    // - DNS: DNS domain name services
+    // - FC3: Services in Function Compute
+    // - SAE_K8S_SERVICE: SAE Kubernetes services
+    // - AI: AI services
+    // - AGENT: Agent services
     shared_ptr<string> sourceType_ {};
-    // The client token.
+    // The client token. You can generate a globally unique value (a UUID is recommended) with a maximum length of 64 characters to ensure idempotency. If the first request succeeds, repeated requests with the same ClientToken and identical parameters within approximately 24 hours directly return the serviceIds created in the first request without creating services again. If a repeated request has the same ClientToken but different parameters, the IdempotentParameterMismatch error is returned. If the first request is still being processed, the IdempotentProcessing error is returned. If this parameter is not specified, idempotency control is disabled, and the behavior is consistent with the existing version.
     shared_ptr<string> clientToken_ {};
   };
 

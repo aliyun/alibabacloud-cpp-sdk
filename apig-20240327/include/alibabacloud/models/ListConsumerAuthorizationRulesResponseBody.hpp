@@ -213,7 +213,7 @@ namespace Models
         shared_ptr<HttpApiApiInfo> apiInfo_ {};
         // The ID of the consumer authorization rule.
         shared_ptr<string> consumerAuthorizationRuleId_ {};
-        // The ID of the consumer.
+        // The consumer ID.
         shared_ptr<string> consumerId_ {};
         // The creation timestamp.
         shared_ptr<int64_t> createTimestamp_ {};
@@ -221,7 +221,7 @@ namespace Models
         shared_ptr<string> deployStatus_ {};
         // The environment context.
         shared_ptr<EnvironmentInfo> environmentInfo_ {};
-        // The expiration mode. Valid values: LongTerm and ShortTerm.
+        // The expiration mode. Valid values: LongTerm, ShortTerm.
         shared_ptr<string> expireMode_ {};
         // The expiration status.
         shared_ptr<string> expireStatus_ {};
@@ -229,9 +229,9 @@ namespace Models
         shared_ptr<int64_t> expireTimestamp_ {};
         // The gateway information.
         shared_ptr<GatewayInfo> gatewayInfo_ {};
-        // The ID of the resource.
+        // The resource ID.
         shared_ptr<string> resourceId_ {};
-        // The type of the resource.
+        // The resource type.
         shared_ptr<string> resourceType_ {};
         // The update timestamp. Unit: milliseconds.
         shared_ptr<int64_t> updateTimestamp_ {};

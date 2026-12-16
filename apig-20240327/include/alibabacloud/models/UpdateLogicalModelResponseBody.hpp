@@ -123,11 +123,11 @@ namespace Models
 
 
       protected:
-        // The ID of the actual source model card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+        // The actual source model card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.
         // 
         // This parameter is required.
         shared_ptr<string> modelCardId_ {};
-        // The weight. Valid values: integers from 0 to 10000. The original value is preserved. For Mapping, 0 is allowed.
+        // The weight. It must be an integer from 0 to 10000 and is saved as the original value. For Mapping, 0 is allowed.
         // 
         // This parameter is required.
         shared_ptr<int32_t> weight_ {};
@@ -184,7 +184,7 @@ namespace Models
 
 
         protected:
-          // The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+          // The actual source card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.
           // 
           // This parameter is required.
           shared_ptr<string> modelCardId_ {};
@@ -218,7 +218,7 @@ namespace Models
 
 
         protected:
-          // The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+          // The actual source card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.
           // 
           // This parameter is required.
           shared_ptr<string> modelCardId_ {};
@@ -252,7 +252,7 @@ namespace Models
 
 
         protected:
-          // The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+          // The actual source card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.
           // 
           // This parameter is required.
           shared_ptr<string> modelCardId_ {};
@@ -288,15 +288,15 @@ namespace Models
 
 
       protected:
-        // The complex slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+        // The complex slot, which requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
         // 
         // This parameter is required.
         shared_ptr<vector<Slots::Complex>> complex_ {};
-        // The simple slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+        // The simple slot, which requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
         // 
         // This parameter is required.
         shared_ptr<vector<Slots::Simple>> simple_ {};
-        // The standard slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+        // The standard slot, which requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
         // 
         // This parameter is required.
         shared_ptr<vector<Slots::Standard>> standard_ {};
@@ -371,15 +371,15 @@ namespace Models
 
 
       protected:
-        // The minimum value among all primary targets when known. Otherwise, this field is omitted.
+        // The minimum value when all primary targets are known. Otherwise, this field is omitted.
         shared_ptr<int64_t> maxInputTokens_ {};
-        // The minimum value among all primary targets when known. Otherwise, this field is omitted.
+        // The minimum value when all primary targets are known. Otherwise, this field is omitted.
         shared_ptr<int64_t> maxOutputTokens_ {};
-        // The minimum value among all primary targets when known. Otherwise, this field is omitted.
+        // The minimum value when all primary targets are known. Otherwise, this field is omitted.
         shared_ptr<int64_t> maxTokens_ {};
-        // The intersection of supported input modalities for the primary target.
+        // The intersection of the capabilities of the primary targets.
         shared_ptr<vector<string>> supportedInputModalities_ {};
-        // The intersection of supported input modalities for the primary target.
+        // The intersection of the capabilities of the primary targets.
         shared_ptr<vector<string>> supportedOutputModalities_ {};
       };
 
@@ -411,7 +411,7 @@ namespace Models
 
 
       protected:
-        // The ID of the actual source card in the same instance.
+        // The actual source card ID within the same instance.
         // 
         // This parameter is required.
         shared_ptr<string> modelCardId_ {};
@@ -464,11 +464,11 @@ namespace Models
 
 
       protected:
-        // The operation ID for the current shared configuration deployment.
+        // The shared configuration delivery ID for this operation.
         shared_ptr<string> operationId_ {};
-        // The revision of the object configuration.
+        // The object configuration version.
         shared_ptr<int64_t> revision_ {};
-        // The deployment status. Valid values: Pending, Running, Succeeded, PartiallyFailed, and Failed. This is not the API release status.
+        // The deployment status, which can be Pending, Running, Succeeded, PartiallyFailed, or Failed. This is not the API release status.
         shared_ptr<string> status_ {};
       };
 
@@ -649,35 +649,35 @@ namespace Models
     protected:
       // The intersection of supported paths for all primary targets.
       shared_ptr<vector<Data::AvailablePaths>> availablePaths_ {};
-      // Returned in the new version of Auto mode. Valid values: balanced, cheap, fast, and quality. This field may be omitted for legacy configurations, where the base name remains balanced. Omitted for Mapping and Weighted modes.
+      // The call strategy. For new Auto, it returns balanced, cheap, fast, or quality. For old configurations, it can be omitted and the base name remains balanced. It is omitted for Mapping or Weighted.
       shared_ptr<string> callStrategy_ {};
-      // The deployment of the independent configuration corresponding to the save intent. Acceptance does not indicate that the configuration has taken effect.
+      // The independent configuration delivery corresponding to the save intent. Acceptance does not indicate that the configuration has taken effect.
       shared_ptr<Data::Deployment> deployment_ {};
-      // The ordered fallback targets. A maximum of 5 targets are supported. The targets are deduplicated by the actual card ID. This can be an empty array.
+      // The ordered fallback targets. A maximum of 5 targets are allowed. They are deduplicated by the actual card ID and can be an empty array.
       shared_ptr<vector<Data::FallbackTargets>> fallbackTargets_ {};
-      // The intersection of boolean features for the primary target.
+      // The intersection of the Boolean features of the primary targets.
       Darabonba::Json features_ {};
-      // The ID of the associated instance.
+      // The associated instance.
       shared_ptr<string> gatewayId_ {};
-      // The logical model ID of the independent virtual machine.
+      // The logical model ID of the independent VM.
       shared_ptr<string> logicalModelId_ {};
       // The capabilities of the primary target.
       shared_ptr<Data::Meta> meta_ {};
-      // The client logical invocation name. It must be encoded in UTF-8 and can be up to 256 bytes in length. It cannot contain spaces or slashes, and cannot start with auto.
+      // The client logical call name. It must be encoded in UTF-8 and can be up to 256 bytes in length. It cannot contain spaces or slashes, and cannot start with auto.
       shared_ptr<string> name_ {};
-      // Returned only in Auto mode. Set to true if the AI Credits Router commodity is not activated, and false if it is activated. Omitted if the read fails or the status is unknown. Omitted for Mapping and Weighted modes.
+      // This field is returned only for Auto. A value of true indicates that the AI Credits Router product is not activated, and false indicates that it is activated. This field is omitted if the read operation fails or the status is unknown. It is also omitted for Mapping or Weighted.
       shared_ptr<bool> requiresActivation_ {};
-      // The response model. If set to Actual, the public name of the actual model is returned. If set to Logical, the entry name is returned, including Server-Sent Events (SSE).
+      // The response model. Valid values: Actual and Logical. Actual returns the public name of the actual model. Logical returns the entry name, including Server-Sent Events (SSE).
       shared_ptr<string> responseModel_ {};
-      // The revision number. The initial value is 1 upon creation, and it increments upon each successful update.
+      // The revision number. It is set to 1 upon creation and increments upon each successful update.
       shared_ptr<int64_t> revision_ {};
       // The routing policy. Valid values: Mapping, Weighted, and Auto. If you set this parameter to Auto, targets must be an empty array and slots is required.
       shared_ptr<string> routingPolicy_ {};
-      // Returned only in Auto mode. Includes 1 to 3 source cards for simple, standard, or complex types. The three slots are globally deduplicated by modelCardId. Omitted for Mapping and Weighted modes.
+      // The slots returned only for Auto. For simple, standard, or complex, 1 to 3 source cards are included, and the three slots are globally deduplicated by modelCardId. This field is omitted for Mapping or Weighted.
       shared_ptr<Data::Slots> slots_ {};
       // The primary targets. For Mapping, exactly one item is allowed. For Weighted, the sum of original relative weights must be greater than 0. For Auto, this must be an empty array.
       shared_ptr<vector<Data::Targets>> targets_ {};
-      // The time when the business was updated. This time is not updated during dry runs. The time is formatted in the ISO 8601 (RFC 3339) standard in UTC, such as 2026-11-12T00:00:00Z.
+      // The business modification time, which is not advanced during dry runs. The time is formatted in ISO 8601 (RFC 3339) in the UTC time zone, such as 2026-11-12T00:00:00Z.
       shared_ptr<string> updateTime_ {};
     };
 
@@ -714,11 +714,11 @@ namespace Models
 
 
   protected:
-    // The response status code. Returns Ok on success and a specific business error code on failure.
+    // The response status code. A value of Ok indicates success, and a specific business error code indicates failure.
     shared_ptr<string> code_ {};
     // The business result returned by the logical model operation.
     shared_ptr<UpdateLogicalModelResponseBody::Data> data_ {};
-    // The response message that describes the request processing result.
+    // The response message that describes the result of the request.
     shared_ptr<string> message_ {};
     // The request ID generated by the system to trace the call.
     shared_ptr<string> requestId_ {};

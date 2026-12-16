@@ -40,6 +40,7 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
         DARABONBA_PTR_TO_JSON(editEnable, editEnable_);
+        DARABONBA_PTR_TO_JSON(enablePvlConnectionInfo, enablePvlConnectionInfo_);
         DARABONBA_PTR_TO_JSON(loadBalancerAddress, loadBalancerAddress_);
         DARABONBA_PTR_TO_JSON(loadBalancerId, loadBalancerId_);
         DARABONBA_PTR_TO_JSON(loadBalancerName, loadBalancerName_);
@@ -52,6 +53,7 @@ namespace Models
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(editEnable, editEnable_);
+        DARABONBA_PTR_FROM_JSON(enablePvlConnectionInfo, enablePvlConnectionInfo_);
         DARABONBA_PTR_FROM_JSON(loadBalancerAddress, loadBalancerAddress_);
         DARABONBA_PTR_FROM_JSON(loadBalancerId, loadBalancerId_);
         DARABONBA_PTR_FROM_JSON(loadBalancerName, loadBalancerName_);
@@ -131,22 +133,29 @@ namespace Models
       protected:
         // The port. When an NLB is bound, ports 80 and 443 are fixed and returned as placeholders.
         shared_ptr<string> port_ {};
-        // The protocol. When an NLB is bound, HTTP and HTTPS are fixed and returned as placeholders. For CLB, the value is deserialized from the persisted vServerGroupMetaInfo.
+        // The protocol. When an NLB is bound, HTTP and HTTPS are fixed and returned as placeholders. For a CLB, the value is deserialized from the stored vServerGroupMetaInfo.
         shared_ptr<string> protocol_ {};
         // The VServerGroup or ServerGroup ID. When an NLB is bound, an empty string is returned as a placeholder.
         shared_ptr<string> virtualServiceGroupId_ {};
-        // The group name. When an NLB is bound, an empty string is returned as a placeholder.
+        // The name of the group. When an NLB is bound, an empty string is returned as a placeholder.
         shared_ptr<string> virtualServiceGroupName_ {};
       };
 
       virtual bool empty() const override { return this->editEnable_ == nullptr
-        && this->loadBalancerAddress_ == nullptr && this->loadBalancerId_ == nullptr && this->loadBalancerName_ == nullptr && this->loadBalancerType_ == nullptr && this->networkType_ == nullptr
-        && this->ports_ == nullptr && this->serviceWeight_ == nullptr && this->statusDescription_ == nullptr && this->virtualServiceList_ == nullptr; };
+        && this->enablePvlConnectionInfo_ == nullptr && this->loadBalancerAddress_ == nullptr && this->loadBalancerId_ == nullptr && this->loadBalancerName_ == nullptr && this->loadBalancerType_ == nullptr
+        && this->networkType_ == nullptr && this->ports_ == nullptr && this->serviceWeight_ == nullptr && this->statusDescription_ == nullptr && this->virtualServiceList_ == nullptr; };
       // editEnable Field Functions 
       bool hasEditEnable() const { return this->editEnable_ != nullptr;};
       void deleteEditEnable() { this->editEnable_ = nullptr;};
       inline bool getEditEnable() const { DARABONBA_PTR_GET_DEFAULT(editEnable_, false) };
       inline Data& setEditEnable(bool editEnable) { DARABONBA_PTR_SET_VALUE(editEnable_, editEnable) };
+
+
+      // enablePvlConnectionInfo Field Functions 
+      bool hasEnablePvlConnectionInfo() const { return this->enablePvlConnectionInfo_ != nullptr;};
+      void deleteEnablePvlConnectionInfo() { this->enablePvlConnectionInfo_ = nullptr;};
+      inline bool getEnablePvlConnectionInfo() const { DARABONBA_PTR_GET_DEFAULT(enablePvlConnectionInfo_, false) };
+      inline Data& setEnablePvlConnectionInfo(bool enablePvlConnectionInfo) { DARABONBA_PTR_SET_VALUE(enablePvlConnectionInfo_, enablePvlConnectionInfo) };
 
 
       // loadBalancerAddress Field Functions 
@@ -217,21 +226,23 @@ namespace Models
 
 
     protected:
-      // Specifies whether the load balancer being migrated can be edited.
+      // Indicates whether the load balancer can be edited. This parameter serves as the edit switch for a load balancer that is being migrated.
       shared_ptr<bool> editEnable_ {};
-      // The load balancer address.
+      // The PVL connection information pass-through settings configured in this request.
+      shared_ptr<bool> enablePvlConnectionInfo_ {};
+      // The address of the load balancer.
       shared_ptr<string> loadBalancerAddress_ {};
-      // The load balancer instance ID.
+      // The ID of the load balancer instance.
       shared_ptr<string> loadBalancerId_ {};
-      // The load balancer name.
+      // The name of the load balancer.
       shared_ptr<string> loadBalancerName_ {};
-      // The load balancer type.
+      // The type of the load balancer.
       shared_ptr<string> loadBalancerType_ {};
       // The network type.
       shared_ptr<string> networkType_ {};
       // The port information.
       shared_ptr<vector<int32_t>> ports_ {};
-      // The gateway service weight in traffic switching scenarios during migration. Valid values: 0 to 100.
+      // The gateway service weight. Valid values: 0 to 100. This parameter is used in migration and traffic switching scenarios.
       shared_ptr<int64_t> serviceWeight_ {};
       // The status description.
       shared_ptr<string> statusDescription_ {};

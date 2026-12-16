@@ -65,12 +65,14 @@ namespace Models
       public:
         friend void to_json(Darabonba::Json& j, const ResourceIdentifier& obj) { 
           DARABONBA_PTR_TO_JSON(environmentId, environmentId_);
+          DARABONBA_PTR_TO_JSON(gatewayId, gatewayId_);
           DARABONBA_PTR_TO_JSON(parentResourceId, parentResourceId_);
           DARABONBA_PTR_TO_JSON(resourceId, resourceId_);
           DARABONBA_PTR_TO_JSON(resources, resources_);
         };
         friend void from_json(const Darabonba::Json& j, ResourceIdentifier& obj) { 
           DARABONBA_PTR_FROM_JSON(environmentId, environmentId_);
+          DARABONBA_PTR_FROM_JSON(gatewayId, gatewayId_);
           DARABONBA_PTR_FROM_JSON(parentResourceId, parentResourceId_);
           DARABONBA_PTR_FROM_JSON(resourceId, resourceId_);
           DARABONBA_PTR_FROM_JSON(resources, resources_);
@@ -87,12 +89,19 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->environmentId_ == nullptr
-        && this->parentResourceId_ == nullptr && this->resourceId_ == nullptr && this->resources_ == nullptr; };
+        && this->gatewayId_ == nullptr && this->parentResourceId_ == nullptr && this->resourceId_ == nullptr && this->resources_ == nullptr; };
         // environmentId Field Functions 
         bool hasEnvironmentId() const { return this->environmentId_ != nullptr;};
         void deleteEnvironmentId() { this->environmentId_ = nullptr;};
         inline string getEnvironmentId() const { DARABONBA_PTR_GET_DEFAULT(environmentId_, "") };
         inline ResourceIdentifier& setEnvironmentId(string environmentId) { DARABONBA_PTR_SET_VALUE(environmentId_, environmentId) };
+
+
+        // gatewayId Field Functions 
+        bool hasGatewayId() const { return this->gatewayId_ != nullptr;};
+        void deleteGatewayId() { this->gatewayId_ = nullptr;};
+        inline string getGatewayId() const { DARABONBA_PTR_GET_DEFAULT(gatewayId_, "") };
+        inline ResourceIdentifier& setGatewayId(string gatewayId) { DARABONBA_PTR_SET_VALUE(gatewayId_, gatewayId) };
 
 
         // parentResourceId Field Functions 
@@ -121,6 +130,8 @@ namespace Models
       protected:
         // The ID of the environment.
         shared_ptr<string> environmentId_ {};
+        // The gateway ID. When provided, the server validates ownership and resolves the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.
+        shared_ptr<string> gatewayId_ {};
         // The ID of the parent resource.
         shared_ptr<string> parentResourceId_ {};
         // The ID of the target resource to be authorized. The required ID type is determined by resourceType, and the prefix must match.
@@ -188,13 +199,13 @@ namespace Models
       shared_ptr<string> consumerGroupId_ {};
       // The ID of the consumer.
       shared_ptr<string> consumerId_ {};
-      // The expiration mode. Only LongTerm is supported.
+      // The expiration mode. Currently, only LongTerm is supported.
       shared_ptr<string> expireMode_ {};
       // The expiration timestamp. Unit: milliseconds.
       shared_ptr<int64_t> expireTimestamp_ {};
       // The type of the authorized principal.
       shared_ptr<string> principalType_ {};
-      // The resource identifier, which is provided to non-standard code sources as a unique identifier for namespace reuse.
+      // The resource identifier, which is provided to non-standard code sources as a unique identifier for space reuse.
       shared_ptr<AuthorizationRules::ResourceIdentifier> resourceIdentifier_ {};
       // The type of the resource.
       shared_ptr<string> resourceType_ {};

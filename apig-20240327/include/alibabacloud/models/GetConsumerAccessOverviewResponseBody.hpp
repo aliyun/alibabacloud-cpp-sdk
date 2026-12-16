@@ -43,6 +43,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(gateway, gateway_);
         DARABONBA_PTR_TO_JSON(identityDescription, identityDescription_);
         DARABONBA_PTR_TO_JSON(impacts, impacts_);
+        DARABONBA_PTR_TO_JSON(modelRpmLimits, modelRpmLimits_);
         DARABONBA_PTR_TO_JSON(modelTpmLimits, modelTpmLimits_);
         DARABONBA_PTR_TO_JSON(quotas, quotas_);
         DARABONBA_PTR_TO_JSON(resources, resources_);
@@ -52,6 +53,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(gateway, gateway_);
         DARABONBA_PTR_FROM_JSON(identityDescription, identityDescription_);
         DARABONBA_PTR_FROM_JSON(impacts, impacts_);
+        DARABONBA_PTR_FROM_JSON(modelRpmLimits, modelRpmLimits_);
         DARABONBA_PTR_FROM_JSON(modelTpmLimits, modelTpmLimits_);
         DARABONBA_PTR_FROM_JSON(quotas, quotas_);
         DARABONBA_PTR_FROM_JSON(resources, resources_);
@@ -182,9 +184,9 @@ namespace Models
         protected:
           // The name of the consumer group that grants this authorization.
           shared_ptr<string> consumerGroupName_ {};
-          // The model identifier. A standard model uses the source model card ID, while a logical model endpoint uses a vm- prefix.
+          // The model identifier. A source model card ID is used for a standard model, and a vm- prefix identifier is used for a logical model endpoint.
           shared_ptr<string> modelCardId_ {};
-          // The model source ID. Use the modelSourceId returned by CreateAiModelSource.
+          // The model source ID, which is the modelSourceId returned by CreateAiModelSource.
           shared_ptr<string> modelSourceId_ {};
           // The display name of the model source.
           shared_ptr<string> modelSourceName_ {};
@@ -295,9 +297,9 @@ namespace Models
           protected:
             // The name of the consumer group that grants this authorization.
             shared_ptr<string> consumerGroupName_ {};
-            // The model identifier. A standard model uses the source model card ID, while a logical model endpoint uses a vm- prefix.
+            // The model identifier. A source model card ID is used for a standard model, and a vm- prefix identifier is used for a logical model endpoint.
             shared_ptr<string> modelCardId_ {};
-            // The model source ID. Use the modelSourceId returned by CreateAiModelSource.
+            // The model source ID, which is the modelSourceId returned by CreateAiModelSource.
             shared_ptr<string> modelSourceId_ {};
             // The display name of the model source.
             shared_ptr<string> modelSourceName_ {};
@@ -342,7 +344,7 @@ namespace Models
         protected:
           // The name of the consumer group that grants this authorization.
           shared_ptr<string> consumerGroupName_ {};
-          // The model group ID. Use the modelGroupId returned by CreateModelGroup.
+          // The model group ID, which is the modelGroupId returned by CreateModelGroup.
           shared_ptr<string> modelGroupId_ {};
           // The list of accessible model endpoints within the current resource scope.
           shared_ptr<vector<ModelGroups::Models>> models_ {};
@@ -412,7 +414,7 @@ namespace Models
           shared_ptr<int64_t> desiredRevision_ {};
           // The error description when processing fails. Empty when no error occurs.
           shared_ptr<string> errorMessage_ {};
-          // The status of the entitlement delivery. Valid values: Pending, Applying, Committed, and Failed.
+          // The entitlement delivery status. Valid values: Pending, Applying, Committed, and Failed.
           shared_ptr<string> status_ {};
         };
 
@@ -511,9 +513,9 @@ namespace Models
         shared_ptr<bool> allTools_ {};
         // The name of the consumer group that grants this authorization.
         shared_ptr<string> consumerGroupName_ {};
-        // The existing desired and applied states of the model entitlement projection. Omitted when no state row exists.
+        // The desired and applied states of the model entitlement projection. Omitted when no state row exists.
         shared_ptr<Resources::EntitlementState> entitlementState_ {};
-        // The expiration time. The value is null for long-term authorizations, an RFC 3339 formatted string for short-term authorizations with lossless projection, and omitted when unknown.
+        // Null for long-term authorizations. Formatted as RFC3339 for short-term authorizations that support lossless projection. Omitted when unknown.
         shared_ptr<string> expireTime_ {};
         // The accessible model groups and their model collections.
         shared_ptr<vector<Resources::ModelGroups>> modelGroups_ {};
@@ -525,7 +527,7 @@ namespace Models
         shared_ptr<string> resourceId_ {};
         // The resource type. Valid values: ModelApi, MCP, and Agent.
         shared_ptr<string> resourceType_ {};
-        // The list of MCP tool names that are allowed to be called within the resource scope.
+        // The list of MCP tool names that can be called within the resource scope.
         shared_ptr<vector<string>> tools_ {};
       };
 
@@ -649,7 +651,7 @@ namespace Models
 
 
       protected:
-        // The quota limit for the current rule, using the same unit of measurement as the unit field.
+        // The quota limit for the current rule. The unit of measurement is the same as the unit field.
         shared_ptr<int64_t> limit_ {};
         // The name of the consumer.
         shared_ptr<string> name_ {};
@@ -667,21 +669,25 @@ namespace Models
         shared_ptr<string> subjectType_ {};
         // The unit of measurement for the quota.
         shared_ptr<string> unit_ {};
-        // The used quota within the period corresponding to the current rule, using the same unit of measurement as the unit field.
+        // The used quota within the current period for the rule. The unit of measurement is the same as the unit field.
         shared_ptr<double> used_ {};
-        // The alignment of the period window. Valid values: calendar for natural periods and epoch for custom base periods.
+        // The alignment method for the period window. Valid values: calendar for natural periods and epoch for custom base periods.
         shared_ptr<string> windowAlignment_ {};
       };
 
       class ModelTpmLimits : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const ModelTpmLimits& obj) { 
+          DARABONBA_PTR_TO_JSON(consumerGroups, consumerGroups_);
           DARABONBA_PTR_TO_JSON(consumerTpm, consumerTpm_);
+          DARABONBA_PTR_TO_JSON(effectiveTpm, effectiveTpm_);
           DARABONBA_PTR_TO_JSON(globalTpm, globalTpm_);
           DARABONBA_PTR_TO_JSON(modelId, modelId_);
         };
         friend void from_json(const Darabonba::Json& j, ModelTpmLimits& obj) { 
+          DARABONBA_PTR_FROM_JSON(consumerGroups, consumerGroups_);
           DARABONBA_PTR_FROM_JSON(consumerTpm, consumerTpm_);
+          DARABONBA_PTR_FROM_JSON(effectiveTpm, effectiveTpm_);
           DARABONBA_PTR_FROM_JSON(globalTpm, globalTpm_);
           DARABONBA_PTR_FROM_JSON(modelId, modelId_);
         };
@@ -696,13 +702,84 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->consumerTpm_ == nullptr
-        && this->globalTpm_ == nullptr && this->modelId_ == nullptr; };
+        class ConsumerGroups : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const ConsumerGroups& obj) { 
+            DARABONBA_PTR_TO_JSON(consumerGroupId, consumerGroupId_);
+            DARABONBA_PTR_TO_JSON(name, name_);
+            DARABONBA_PTR_TO_JSON(tpm, tpm_);
+          };
+          friend void from_json(const Darabonba::Json& j, ConsumerGroups& obj) { 
+            DARABONBA_PTR_FROM_JSON(consumerGroupId, consumerGroupId_);
+            DARABONBA_PTR_FROM_JSON(name, name_);
+            DARABONBA_PTR_FROM_JSON(tpm, tpm_);
+          };
+          ConsumerGroups() = default ;
+          ConsumerGroups(const ConsumerGroups &) = default ;
+          ConsumerGroups(ConsumerGroups &&) = default ;
+          ConsumerGroups(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~ConsumerGroups() = default ;
+          ConsumerGroups& operator=(const ConsumerGroups &) = default ;
+          ConsumerGroups& operator=(ConsumerGroups &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->consumerGroupId_ == nullptr
+        && this->name_ == nullptr && this->tpm_ == nullptr; };
+          // consumerGroupId Field Functions 
+          bool hasConsumerGroupId() const { return this->consumerGroupId_ != nullptr;};
+          void deleteConsumerGroupId() { this->consumerGroupId_ = nullptr;};
+          inline string getConsumerGroupId() const { DARABONBA_PTR_GET_DEFAULT(consumerGroupId_, "") };
+          inline ConsumerGroups& setConsumerGroupId(string consumerGroupId) { DARABONBA_PTR_SET_VALUE(consumerGroupId_, consumerGroupId) };
+
+
+          // name Field Functions 
+          bool hasName() const { return this->name_ != nullptr;};
+          void deleteName() { this->name_ = nullptr;};
+          inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
+          inline ConsumerGroups& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+          // tpm Field Functions 
+          bool hasTpm() const { return this->tpm_ != nullptr;};
+          void deleteTpm() { this->tpm_ = nullptr;};
+          inline int64_t getTpm() const { DARABONBA_PTR_GET_DEFAULT(tpm_, 0L) };
+          inline ConsumerGroups& setTpm(int64_t tpm) { DARABONBA_PTR_SET_VALUE(tpm_, tpm) };
+
+
+        protected:
+          // The stable consumer group ID corresponding to the inherited rule.
+          shared_ptr<string> consumerGroupId_ {};
+          // The current name of the consumer group.
+          shared_ptr<string> name_ {};
+          // The maximum number of tokens per minute for each member of the group on this model.
+          shared_ptr<int64_t> tpm_ {};
+        };
+
+        virtual bool empty() const override { return this->consumerGroups_ == nullptr
+        && this->consumerTpm_ == nullptr && this->effectiveTpm_ == nullptr && this->globalTpm_ == nullptr && this->modelId_ == nullptr; };
+        // consumerGroups Field Functions 
+        bool hasConsumerGroups() const { return this->consumerGroups_ != nullptr;};
+        void deleteConsumerGroups() { this->consumerGroups_ = nullptr;};
+        inline const vector<ModelTpmLimits::ConsumerGroups> & getConsumerGroups() const { DARABONBA_PTR_GET_CONST(consumerGroups_, vector<ModelTpmLimits::ConsumerGroups>) };
+        inline vector<ModelTpmLimits::ConsumerGroups> getConsumerGroups() { DARABONBA_PTR_GET(consumerGroups_, vector<ModelTpmLimits::ConsumerGroups>) };
+        inline ModelTpmLimits& setConsumerGroups(const vector<ModelTpmLimits::ConsumerGroups> & consumerGroups) { DARABONBA_PTR_SET_VALUE(consumerGroups_, consumerGroups) };
+        inline ModelTpmLimits& setConsumerGroups(vector<ModelTpmLimits::ConsumerGroups> && consumerGroups) { DARABONBA_PTR_SET_RVALUE(consumerGroups_, consumerGroups) };
+
+
         // consumerTpm Field Functions 
         bool hasConsumerTpm() const { return this->consumerTpm_ != nullptr;};
         void deleteConsumerTpm() { this->consumerTpm_ = nullptr;};
         inline int64_t getConsumerTpm() const { DARABONBA_PTR_GET_DEFAULT(consumerTpm_, 0L) };
         inline ModelTpmLimits& setConsumerTpm(int64_t consumerTpm) { DARABONBA_PTR_SET_VALUE(consumerTpm_, consumerTpm) };
+
+
+        // effectiveTpm Field Functions 
+        bool hasEffectiveTpm() const { return this->effectiveTpm_ != nullptr;};
+        void deleteEffectiveTpm() { this->effectiveTpm_ = nullptr;};
+        inline int64_t getEffectiveTpm() const { DARABONBA_PTR_GET_DEFAULT(effectiveTpm_, 0L) };
+        inline ModelTpmLimits& setEffectiveTpm(int64_t effectiveTpm) { DARABONBA_PTR_SET_VALUE(effectiveTpm_, effectiveTpm) };
 
 
         // globalTpm Field Functions 
@@ -720,11 +797,149 @@ namespace Models
 
 
       protected:
-        // The maximum tokens per minute for the current consumer using this model. Returned only when a rule is configured for the consumer.
+        // The groups to which the consumer currently belongs and that have configured limits for the model.
+        shared_ptr<vector<ModelTpmLimits::ConsumerGroups>> consumerGroups_ {};
+        // The maximum number of tokens per minute that the current consumer can use for the model. Returned only when a rule is configured for the consumer.
         shared_ptr<int64_t> consumerTpm_ {};
-        // The maximum tokens per minute shared by all consumers for this model within the instance. Returned only when a global limit is configured.
+        // The lowest tokens per minute limit among individual and effective group rules. The global model limit applies separately.
+        shared_ptr<int64_t> effectiveTpm_ {};
+        // The maximum number of tokens per minute shared by all consumers for the model within the instance. Returned only when a global limit is configured for the model.
         shared_ptr<int64_t> globalTpm_ {};
-        // The actual model card ID starting with msc- or the logical model ID starting with vm-.
+        // The physical model card ID starting with msc- or the logical model ID starting with vm-.
+        shared_ptr<string> modelId_ {};
+      };
+
+      class ModelRpmLimits : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const ModelRpmLimits& obj) { 
+          DARABONBA_PTR_TO_JSON(consumerGroups, consumerGroups_);
+          DARABONBA_PTR_TO_JSON(consumerRpm, consumerRpm_);
+          DARABONBA_PTR_TO_JSON(effectiveRpm, effectiveRpm_);
+          DARABONBA_PTR_TO_JSON(globalRpm, globalRpm_);
+          DARABONBA_PTR_TO_JSON(modelId, modelId_);
+        };
+        friend void from_json(const Darabonba::Json& j, ModelRpmLimits& obj) { 
+          DARABONBA_PTR_FROM_JSON(consumerGroups, consumerGroups_);
+          DARABONBA_PTR_FROM_JSON(consumerRpm, consumerRpm_);
+          DARABONBA_PTR_FROM_JSON(effectiveRpm, effectiveRpm_);
+          DARABONBA_PTR_FROM_JSON(globalRpm, globalRpm_);
+          DARABONBA_PTR_FROM_JSON(modelId, modelId_);
+        };
+        ModelRpmLimits() = default ;
+        ModelRpmLimits(const ModelRpmLimits &) = default ;
+        ModelRpmLimits(ModelRpmLimits &&) = default ;
+        ModelRpmLimits(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~ModelRpmLimits() = default ;
+        ModelRpmLimits& operator=(const ModelRpmLimits &) = default ;
+        ModelRpmLimits& operator=(ModelRpmLimits &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class ConsumerGroups : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const ConsumerGroups& obj) { 
+            DARABONBA_PTR_TO_JSON(consumerGroupId, consumerGroupId_);
+            DARABONBA_PTR_TO_JSON(name, name_);
+            DARABONBA_PTR_TO_JSON(rpm, rpm_);
+          };
+          friend void from_json(const Darabonba::Json& j, ConsumerGroups& obj) { 
+            DARABONBA_PTR_FROM_JSON(consumerGroupId, consumerGroupId_);
+            DARABONBA_PTR_FROM_JSON(name, name_);
+            DARABONBA_PTR_FROM_JSON(rpm, rpm_);
+          };
+          ConsumerGroups() = default ;
+          ConsumerGroups(const ConsumerGroups &) = default ;
+          ConsumerGroups(ConsumerGroups &&) = default ;
+          ConsumerGroups(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~ConsumerGroups() = default ;
+          ConsumerGroups& operator=(const ConsumerGroups &) = default ;
+          ConsumerGroups& operator=(ConsumerGroups &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->consumerGroupId_ == nullptr
+        && this->name_ == nullptr && this->rpm_ == nullptr; };
+          // consumerGroupId Field Functions 
+          bool hasConsumerGroupId() const { return this->consumerGroupId_ != nullptr;};
+          void deleteConsumerGroupId() { this->consumerGroupId_ = nullptr;};
+          inline string getConsumerGroupId() const { DARABONBA_PTR_GET_DEFAULT(consumerGroupId_, "") };
+          inline ConsumerGroups& setConsumerGroupId(string consumerGroupId) { DARABONBA_PTR_SET_VALUE(consumerGroupId_, consumerGroupId) };
+
+
+          // name Field Functions 
+          bool hasName() const { return this->name_ != nullptr;};
+          void deleteName() { this->name_ = nullptr;};
+          inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
+          inline ConsumerGroups& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+          // rpm Field Functions 
+          bool hasRpm() const { return this->rpm_ != nullptr;};
+          void deleteRpm() { this->rpm_ = nullptr;};
+          inline int64_t getRpm() const { DARABONBA_PTR_GET_DEFAULT(rpm_, 0L) };
+          inline ConsumerGroups& setRpm(int64_t rpm) { DARABONBA_PTR_SET_VALUE(rpm_, rpm) };
+
+
+        protected:
+          // The stable consumer group ID corresponding to the inherited rule.
+          shared_ptr<string> consumerGroupId_ {};
+          // The current name of the consumer group.
+          shared_ptr<string> name_ {};
+          // The maximum requests per minute for each member of the group on this model.
+          shared_ptr<int64_t> rpm_ {};
+        };
+
+        virtual bool empty() const override { return this->consumerGroups_ == nullptr
+        && this->consumerRpm_ == nullptr && this->effectiveRpm_ == nullptr && this->globalRpm_ == nullptr && this->modelId_ == nullptr; };
+        // consumerGroups Field Functions 
+        bool hasConsumerGroups() const { return this->consumerGroups_ != nullptr;};
+        void deleteConsumerGroups() { this->consumerGroups_ = nullptr;};
+        inline const vector<ModelRpmLimits::ConsumerGroups> & getConsumerGroups() const { DARABONBA_PTR_GET_CONST(consumerGroups_, vector<ModelRpmLimits::ConsumerGroups>) };
+        inline vector<ModelRpmLimits::ConsumerGroups> getConsumerGroups() { DARABONBA_PTR_GET(consumerGroups_, vector<ModelRpmLimits::ConsumerGroups>) };
+        inline ModelRpmLimits& setConsumerGroups(const vector<ModelRpmLimits::ConsumerGroups> & consumerGroups) { DARABONBA_PTR_SET_VALUE(consumerGroups_, consumerGroups) };
+        inline ModelRpmLimits& setConsumerGroups(vector<ModelRpmLimits::ConsumerGroups> && consumerGroups) { DARABONBA_PTR_SET_RVALUE(consumerGroups_, consumerGroups) };
+
+
+        // consumerRpm Field Functions 
+        bool hasConsumerRpm() const { return this->consumerRpm_ != nullptr;};
+        void deleteConsumerRpm() { this->consumerRpm_ = nullptr;};
+        inline int64_t getConsumerRpm() const { DARABONBA_PTR_GET_DEFAULT(consumerRpm_, 0L) };
+        inline ModelRpmLimits& setConsumerRpm(int64_t consumerRpm) { DARABONBA_PTR_SET_VALUE(consumerRpm_, consumerRpm) };
+
+
+        // effectiveRpm Field Functions 
+        bool hasEffectiveRpm() const { return this->effectiveRpm_ != nullptr;};
+        void deleteEffectiveRpm() { this->effectiveRpm_ = nullptr;};
+        inline int64_t getEffectiveRpm() const { DARABONBA_PTR_GET_DEFAULT(effectiveRpm_, 0L) };
+        inline ModelRpmLimits& setEffectiveRpm(int64_t effectiveRpm) { DARABONBA_PTR_SET_VALUE(effectiveRpm_, effectiveRpm) };
+
+
+        // globalRpm Field Functions 
+        bool hasGlobalRpm() const { return this->globalRpm_ != nullptr;};
+        void deleteGlobalRpm() { this->globalRpm_ = nullptr;};
+        inline int64_t getGlobalRpm() const { DARABONBA_PTR_GET_DEFAULT(globalRpm_, 0L) };
+        inline ModelRpmLimits& setGlobalRpm(int64_t globalRpm) { DARABONBA_PTR_SET_VALUE(globalRpm_, globalRpm) };
+
+
+        // modelId Field Functions 
+        bool hasModelId() const { return this->modelId_ != nullptr;};
+        void deleteModelId() { this->modelId_ = nullptr;};
+        inline string getModelId() const { DARABONBA_PTR_GET_DEFAULT(modelId_, "") };
+        inline ModelRpmLimits& setModelId(string modelId) { DARABONBA_PTR_SET_VALUE(modelId_, modelId) };
+
+
+      protected:
+        // The groups to which the consumer currently belongs and that have configured limits for the model.
+        shared_ptr<vector<ModelRpmLimits::ConsumerGroups>> consumerGroups_ {};
+        // The maximum requests per minute for the current consumer using this model. This field is returned only when a rule is configured for this consumer.
+        shared_ptr<int64_t> consumerRpm_ {};
+        // The lowest requests per minute limit among individual and effective group rules. The global model limit applies separately.
+        shared_ptr<int64_t> effectiveRpm_ {};
+        // The maximum requests per minute shared by all consumers for this model within the instance. This field is returned only when a global model limit is configured.
+        shared_ptr<int64_t> globalRpm_ {};
+        // The actual model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).
         shared_ptr<string> modelId_ {};
       };
 
@@ -844,7 +1059,7 @@ namespace Models
         protected:
           // The number of agent APIs with configured authorizations.
           shared_ptr<int32_t> agentApis_ {};
-          // The number of MCP services with configured authorizations.
+          // The number of MCP servers with configured authorizations.
           shared_ptr<int32_t> mcpServers_ {};
           // The number of model APIs with configured authorizations.
           shared_ptr<int32_t> modelApis_ {};
@@ -880,11 +1095,11 @@ namespace Models
 
 
       protected:
-        // The number of authorization configurations by resource type.
+        // The number of authorization configurations grouped by resource type.
         shared_ptr<Impacts::AuthorizationCounts> authorizationCounts_ {};
-        // The gateway identifier and name in the current context.
+        // The identifier and name of the gateway in the current context.
         shared_ptr<Impacts::Gateway> gateway_ {};
-        // The collection of resources for which the consumer has been granted authorization.
+        // The collection of resources for which the consumer is authorized.
         shared_ptr<vector<string>> resources_ {};
       };
 
@@ -933,8 +1148,8 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->complete_ == nullptr
-        && this->gateway_ == nullptr && this->identityDescription_ == nullptr && this->impacts_ == nullptr && this->modelTpmLimits_ == nullptr && this->quotas_ == nullptr
-        && this->resources_ == nullptr; };
+        && this->gateway_ == nullptr && this->identityDescription_ == nullptr && this->impacts_ == nullptr && this->modelRpmLimits_ == nullptr && this->modelTpmLimits_ == nullptr
+        && this->quotas_ == nullptr && this->resources_ == nullptr; };
       // complete Field Functions 
       bool hasComplete() const { return this->complete_ != nullptr;};
       void deleteComplete() { this->complete_ = nullptr;};
@@ -967,6 +1182,15 @@ namespace Models
       inline Data& setImpacts(vector<Data::Impacts> && impacts) { DARABONBA_PTR_SET_RVALUE(impacts_, impacts) };
 
 
+      // modelRpmLimits Field Functions 
+      bool hasModelRpmLimits() const { return this->modelRpmLimits_ != nullptr;};
+      void deleteModelRpmLimits() { this->modelRpmLimits_ = nullptr;};
+      inline const vector<Data::ModelRpmLimits> & getModelRpmLimits() const { DARABONBA_PTR_GET_CONST(modelRpmLimits_, vector<Data::ModelRpmLimits>) };
+      inline vector<Data::ModelRpmLimits> getModelRpmLimits() { DARABONBA_PTR_GET(modelRpmLimits_, vector<Data::ModelRpmLimits>) };
+      inline Data& setModelRpmLimits(const vector<Data::ModelRpmLimits> & modelRpmLimits) { DARABONBA_PTR_SET_VALUE(modelRpmLimits_, modelRpmLimits) };
+      inline Data& setModelRpmLimits(vector<Data::ModelRpmLimits> && modelRpmLimits) { DARABONBA_PTR_SET_RVALUE(modelRpmLimits_, modelRpmLimits) };
+
+
       // modelTpmLimits Field Functions 
       bool hasModelTpmLimits() const { return this->modelTpmLimits_ != nullptr;};
       void deleteModelTpmLimits() { this->modelTpmLimits_ = nullptr;};
@@ -997,17 +1221,19 @@ namespace Models
     protected:
       // Indicates whether the query result is complete. A successful response returns a complete projection.
       shared_ptr<bool> complete_ {};
-      // The gateway identifier and name in the current context.
+      // The identifier and name of the gateway in the current context.
       shared_ptr<Data::Gateway> gateway_ {};
       // The description text of the consumer.
       shared_ptr<string> identityDescription_ {};
       // The impact of authorization configurations for the consumer in readable gateways within the local region.
       shared_ptr<vector<Data::Impacts>> impacts_ {};
-      // The list of models with configured global or current consumer TPM limits in the target dedicated instance. Returned when includeModelTpm is set to true, and an empty array when no matching models exist.
+      // The list of models in the target dedicated instance that have a configured global limit or current consumer limit. Returned when includeModelRpm is set to true. An empty array is returned if no matching models are found.
+      shared_ptr<vector<Data::ModelRpmLimits>> modelRpmLimits_ {};
+      // The list of models with configured global or consumer-specific TPM limits in the target dedicated instance. Returned when includeModelTpm is set to true. An empty array is returned if no matching models exist.
       shared_ptr<vector<Data::ModelTpmLimits>> modelTpmLimits_ {};
-      // The quota rules and usage for the consumer and its associated consumer group.
+      // The quota rules and usage for the consumer and its associated consumer groups.
       shared_ptr<vector<Data::Quotas>> quotas_ {};
-      // The collection of resources for which the consumer has been granted authorization.
+      // The collection of resources for which the consumer is authorized.
       shared_ptr<vector<Data::Resources>> resources_ {};
     };
 
@@ -1044,13 +1270,13 @@ namespace Models
 
 
   protected:
-    // The response status code. It returns Ok for a successful request or a specific business error code for a failed request.
+    // The response status code. Ok indicates a successful request, and a specific business error code indicates a failed request.
     shared_ptr<string> code_ {};
     // The business result returned by the consumer operation.
     shared_ptr<GetConsumerAccessOverviewResponseBody::Data> data_ {};
     // The response message that describes the request processing result.
     shared_ptr<string> message_ {};
-    // The ID of the request generated by the system to trace the call.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

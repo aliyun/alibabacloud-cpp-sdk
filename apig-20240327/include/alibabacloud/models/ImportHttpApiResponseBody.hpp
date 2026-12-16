@@ -197,7 +197,7 @@ namespace Models
 
 
         protected:
-          // The action to perform after the dry run.
+          // The action to be performed after the dry run.
           // - Create: Create.
           // - Update: Update.
           shared_ptr<string> action_ {};
@@ -247,7 +247,7 @@ namespace Models
 
 
         protected:
-          // The action to perform after the dry run.
+          // The action to be performed after the dry run.
           // - Create: Create.
           // - Update: Update.
           shared_ptr<string> action_ {};
@@ -490,7 +490,7 @@ namespace Models
 
 
       protected:
-        // The error messages. If the error messages are not empty, the API cannot be imported successfully.
+        // The error messages. If this field is not empty, the API cannot be imported successfully.
         shared_ptr<vector<string>> errorMessages_ {};
         // The existing API information. If this field is not empty, the import operation will update the API.
         shared_ptr<HttpApiApiInfo> existHttpApiInfo_ {};
@@ -508,7 +508,7 @@ namespace Models
         shared_ptr<vector<DryRunInfo::SuccessOperations>> successOperations_ {};
         // The list of successfully imported routes.
         shared_ptr<vector<DryRunInfo::SuccessRoutes>> successRoutes_ {};
-        // The warning messages. If the warning messages are not empty, some operations or data structures may fail to import.
+        // The warning messages. If this field is not empty, some operations or data structures may fail to import.
         shared_ptr<vector<string>> warningMessages_ {};
       };
 
@@ -538,7 +538,7 @@ namespace Models
 
 
     protected:
-      // The dry run result.
+      // The dry run results.
       shared_ptr<Data::DryRunInfo> dryRunInfo_ {};
       // The unique ID of the HTTP API.
       shared_ptr<string> httpApiId_ {};

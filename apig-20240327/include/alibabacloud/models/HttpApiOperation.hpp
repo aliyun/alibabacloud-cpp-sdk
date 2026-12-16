@@ -8,6 +8,7 @@
 #include <alibabacloud/models/HttpApiMockContract.hpp>
 #include <alibabacloud/models/HttpApiRequestContract.hpp>
 #include <alibabacloud/models/HttpApiResponseContract.hpp>
+#include <alibabacloud/models/HttpApiSystemParameters.hpp>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(path, path_);
       DARABONBA_PTR_TO_JSON(request, request_);
       DARABONBA_PTR_TO_JSON(response, response_);
+      DARABONBA_PTR_TO_JSON(systemParameters, systemParameters_);
     };
     friend void from_json(const Darabonba::Json& j, HttpApiOperation& obj) { 
       DARABONBA_PTR_FROM_JSON(authConfig, authConfig_);
@@ -41,6 +43,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(path, path_);
       DARABONBA_PTR_FROM_JSON(request, request_);
       DARABONBA_PTR_FROM_JSON(response, response_);
+      DARABONBA_PTR_FROM_JSON(systemParameters, systemParameters_);
     };
     HttpApiOperation() = default ;
     HttpApiOperation(const HttpApiOperation &) = default ;
@@ -55,7 +58,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->authConfig_ == nullptr
         && this->deployConfigs_ == nullptr && this->description_ == nullptr && this->enableAuth_ == nullptr && this->method_ == nullptr && this->mock_ == nullptr
-        && this->name_ == nullptr && this->path_ == nullptr && this->request_ == nullptr && this->response_ == nullptr; };
+        && this->name_ == nullptr && this->path_ == nullptr && this->request_ == nullptr && this->response_ == nullptr && this->systemParameters_ == nullptr; };
     // authConfig Field Functions 
     bool hasAuthConfig() const { return this->authConfig_ != nullptr;};
     void deleteAuthConfig() { this->authConfig_ = nullptr;};
@@ -136,33 +139,44 @@ namespace Models
     inline HttpApiOperation& setResponse(HttpApiResponseContract && response) { DARABONBA_PTR_SET_RVALUE(response_, response) };
 
 
+    // systemParameters Field Functions 
+    bool hasSystemParameters() const { return this->systemParameters_ != nullptr;};
+    void deleteSystemParameters() { this->systemParameters_ = nullptr;};
+    inline const HttpApiSystemParameters & getSystemParameters() const { DARABONBA_PTR_GET_CONST(systemParameters_, HttpApiSystemParameters) };
+    inline HttpApiSystemParameters getSystemParameters() { DARABONBA_PTR_GET(systemParameters_, HttpApiSystemParameters) };
+    inline HttpApiOperation& setSystemParameters(const HttpApiSystemParameters & systemParameters) { DARABONBA_PTR_SET_VALUE(systemParameters_, systemParameters) };
+    inline HttpApiOperation& setSystemParameters(HttpApiSystemParameters && systemParameters) { DARABONBA_PTR_SET_RVALUE(systemParameters_, systemParameters) };
+
+
   protected:
     // The authentication configuration.
     shared_ptr<AuthConfig> authConfig_ {};
-    // The deployment configuration.
+    // The deployment configurations.
     shared_ptr<vector<HttpApiDeployConfig>> deployConfigs_ {};
-    // The operation description.
+    // The API description.
     shared_ptr<string> description_ {};
-    // Indicates whether authentication is enabled.
+    // Specifies whether authentication is enabled.
     shared_ptr<bool> enableAuth_ {};
     // The method.
     // 
     // This parameter is required.
     shared_ptr<string> method_ {};
-    // The mock configuration of the operation. This configuration takes effect only when the API is published in Mock mode.
+    // The API mock configuration. This configuration takes effect only when the API publishing scenario is Mock.
     shared_ptr<HttpApiMockContract> mock_ {};
-    // The operation name.
+    // The API name.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The operation path.
+    // The API path.
     // 
     // This parameter is required.
     shared_ptr<string> path_ {};
-    // The request parameter definition of the operation.
+    // The request parameter definition.
     shared_ptr<HttpApiRequestContract> request_ {};
-    // The response parameter definition of the operation.
+    // The response parameter definition.
     shared_ptr<HttpApiResponseContract> response_ {};
+    // The system parameter configuration. This is supported only for operations of standard REST APIs. If you omit this parameter or set it to null during creation, no configuration is applied. If you omit this parameter or set it to null during an update, the original configuration is retained. To clear the configuration, explicitly pass an object without mappings, such as {}. Saving only modifies the draft, and the changes take effect after publishing.
+    shared_ptr<HttpApiSystemParameters> systemParameters_ {};
   };
 
   } // namespace Models

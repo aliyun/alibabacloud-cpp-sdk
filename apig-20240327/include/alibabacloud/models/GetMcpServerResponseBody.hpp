@@ -152,7 +152,7 @@ namespace Models
       protected:
         // The Nacos instance.
         shared_ptr<string> importInstanceId_ {};
-        // The ID of the synced MCP server.
+        // The ID of the synchronized MCP server.
         shared_ptr<string> importMcpServerId_ {};
         // The Nacos namespace.
         shared_ptr<string> importNamespace_ {};
@@ -269,7 +269,7 @@ namespace Models
           protected:
             // The service port.
             shared_ptr<int32_t> port_ {};
-            // The protocol.
+            // The service protocol.
             shared_ptr<string> protocol_ {};
             // The ID of the service.
             shared_ptr<string> serviceId_ {};
@@ -332,11 +332,11 @@ namespace Models
 
 
       protected:
-        // The backend configuration of the canary route.
+        // The backend configuration of the canary release route.
         shared_ptr<GrayMcpServerConfigs::BackendConfig> backendConfig_ {};
-        // The match rule of the canary route.
+        // The match rules of the canary release route.
         shared_ptr<HttpRouteMatch> match_ {};
-        // The ID of the canary route.
+        // The ID of the canary release route.
         shared_ptr<string> routeId_ {};
       };
 
@@ -647,13 +647,12 @@ namespace Models
       shared_ptr<vector<Data::AssembledSources>> assembledSources_ {};
       // The backend service of the route.
       shared_ptr<Backend> backend_ {};
-      // The creation source type.
-      // 
-      // ApiGatewayHttpToMCP: HTTP-to-MCP conversion hosted by the gateway.
-      // ApiGatewayMcpHosting: Direct MCP proxy hosted by the gateway.
-      // ApiGatewayAssembly: MCP assembly by the gateway.
-      // NacosHttpToMCP: HTTP-to-MCP conversion synced from Nacos and hosted by the gateway.
-      // NacosMcpHosting: Direct MCP proxy synced from Nacos and hosted by the gateway.
+      // The creation source type. Valid values:
+      // - ApiGatewayHttpToMCP: Gateway-hosted HTTP-to-MCP.
+      // - ApiGatewayMcpHosting: Gateway-hosted direct MCP proxy.
+      // - ApiGatewayAssembly: Gateway MCP assembly.
+      // - NacosHttpToMCP: Gateway-hosted Nacos-synchronized HTTP-to-MCP.
+      // - NacosMcpHosting: Gateway-hosted Nacos-synchronized direct MCP proxy.
       shared_ptr<string> createFromType_ {};
       // The publish status of the API in the current environment.
       shared_ptr<string> deployStatus_ {};
@@ -667,17 +666,17 @@ namespace Models
       shared_ptr<string> environmentId_ {};
       // The exposed URI path. This parameter is required when protocol is set to SSE or StreamableHTTP and type is set to RealMCP.
       shared_ptr<string> exposedUriPath_ {};
-      // The gateway instance ID.
+      // The instance ID of the gateway.
       shared_ptr<string> gatewayId_ {};
-      // The canary route configuration.
+      // The canary release route configurations.
       shared_ptr<vector<Data::GrayMcpServerConfigs>> grayMcpServerConfigs_ {};
       // The MCP service instructions.
       shared_ptr<string> instructions_ {};
-      // The match rule of the route.
+      // The match rules for the route.
       shared_ptr<HttpRouteMatch> match_ {};
       // The HTTP-to-MCP configuration.
       shared_ptr<string> mcpServerConfig_ {};
-      // The mount ID of the MCP server plugin configuration.
+      // The attachment ID of the MCP server plug-in configuration.
       shared_ptr<string> mcpServerConfigPluginAttachmentId_ {};
       // MCP Server ID
       shared_ptr<string> mcpServerId_ {};
@@ -685,11 +684,11 @@ namespace Models
       shared_ptr<string> mcpServerPath_ {};
       // Specifies whether MCP observability is enabled. Default value: false.
       shared_ptr<bool> mcpStatisticsEnable_ {};
-      // The information about the MCP server synced and hosted by Nacos.
+      // The information about the Nacos-synchronized managed MCP.
       shared_ptr<Data::NacosMcpSyncInfo> nacosMcpSyncInfo_ {};
       // The name of the MCP server.
       shared_ptr<string> name_ {};
-      // The protocol.
+      // The service protocol.
       shared_ptr<string> protocol_ {};
       // The ID of the route.
       shared_ptr<string> routeId_ {};

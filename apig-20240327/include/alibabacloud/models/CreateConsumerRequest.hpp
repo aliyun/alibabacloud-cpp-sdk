@@ -22,6 +22,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(description, description_);
       DARABONBA_PTR_TO_JSON(enable, enable_);
       DARABONBA_PTR_TO_JSON(expireAt, expireAt_);
+      DARABONBA_PTR_TO_JSON(extInfo, extInfo_);
       DARABONBA_PTR_TO_JSON(gatewayType, gatewayType_);
       DARABONBA_PTR_TO_JSON(jwtIdentityConfig, jwtIdentityConfig_);
       DARABONBA_PTR_TO_JSON(name, name_);
@@ -34,6 +35,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(description, description_);
       DARABONBA_PTR_FROM_JSON(enable, enable_);
       DARABONBA_PTR_FROM_JSON(expireAt, expireAt_);
+      DARABONBA_PTR_FROM_JSON(extInfo, extInfo_);
       DARABONBA_PTR_FROM_JSON(gatewayType, gatewayType_);
       DARABONBA_PTR_FROM_JSON(jwtIdentityConfig, jwtIdentityConfig_);
       DARABONBA_PTR_FROM_JSON(name, name_);
@@ -52,8 +54,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->akSkIdentityConfigs_ == nullptr
-        && this->apikeyIdentityConfig_ == nullptr && this->description_ == nullptr && this->enable_ == nullptr && this->expireAt_ == nullptr && this->gatewayType_ == nullptr
-        && this->jwtIdentityConfig_ == nullptr && this->name_ == nullptr && this->clientToken_ == nullptr && this->dryRun_ == nullptr; };
+        && this->apikeyIdentityConfig_ == nullptr && this->description_ == nullptr && this->enable_ == nullptr && this->expireAt_ == nullptr && this->extInfo_ == nullptr
+        && this->gatewayType_ == nullptr && this->jwtIdentityConfig_ == nullptr && this->name_ == nullptr && this->clientToken_ == nullptr && this->dryRun_ == nullptr; };
     // akSkIdentityConfigs Field Functions 
     bool hasAkSkIdentityConfigs() const { return this->akSkIdentityConfigs_ != nullptr;};
     void deleteAkSkIdentityConfigs() { this->akSkIdentityConfigs_ = nullptr;};
@@ -91,6 +93,13 @@ namespace Models
     void deleteExpireAt() { this->expireAt_ = nullptr;};
     inline int64_t getExpireAt() const { DARABONBA_PTR_GET_DEFAULT(expireAt_, 0L) };
     inline CreateConsumerRequest& setExpireAt(int64_t expireAt) { DARABONBA_PTR_SET_VALUE(expireAt_, expireAt) };
+
+
+    // extInfo Field Functions 
+    bool hasExtInfo() const { return this->extInfo_ != nullptr;};
+    void deleteExtInfo() { this->extInfo_ = nullptr;};
+    inline string getExtInfo() const { DARABONBA_PTR_GET_DEFAULT(extInfo_, "") };
+    inline CreateConsumerRequest& setExtInfo(string extInfo) { DARABONBA_PTR_SET_VALUE(extInfo_, extInfo) };
 
 
     // gatewayType Field Functions 
@@ -133,25 +142,27 @@ namespace Models
   protected:
     // The list of AK/SK identity configurations.
     shared_ptr<vector<AkSkIdentityConfig>> akSkIdentityConfigs_ {};
-    // The identity configuration for API key authentication.
+    // The API key authentication identity configuration.
     shared_ptr<ApiKeyIdentityConfig> apikeyIdentityConfig_ {};
     // The description of the consumer.
     shared_ptr<string> description_ {};
     // Specifies whether to enable the consumer.
     shared_ptr<bool> enable_ {};
-    // The expiration time of the consumer. The value must be a positive integer that represents a UNIX timestamp in seconds and is later than the current time. If this parameter is left empty, the consumer never expires. The API key, JWT, and HMAC of the same consumer share this expiration time. Milliseconds are not automatically converted to seconds.
+    // The expiration time of the consumer, in UTC UNIX seconds. The value must be a positive integer and later than the current time. If this parameter is not specified, the consumer is permanently valid. The API key, JWT, and HMAC of the same consumer share this expiration time. Milliseconds are not automatically converted.
     shared_ptr<int64_t> expireAt_ {};
+    // The extended information of the consumer. The value is saved as a raw string and can be up to 65,535 UTF-8 bytes in length. If this parameter is omitted, no extended information is configured.
+    shared_ptr<string> extInfo_ {};
     // The gateway type. Valid values:
-    // - API: the consumer of a cloud-native API gateway.
-    // - AI: the consumer of an AI gateway.
+    // - API: consumer of a cloud-native API gateway
+    // - AI: consumer of an AI gateway
     shared_ptr<string> gatewayType_ {};
     // The JWT identity configuration.
     shared_ptr<JwtIdentityConfig> jwtIdentityConfig_ {};
     // The name of the consumer.
     shared_ptr<string> name_ {};
-    // The idempotence identity. You can invoke the API with a globally unique value (a UUID is recommended) that does not exceed 64 characters in length. If you invoke a duplicate request with the same ClientToken and identical request parameters within 24 hours after the first request succeeds, the system directly returns the consumer ID created by the first request without creating a new consumer. If you invoke a request with the same ClientToken but different request parameters, the system returns IdempotentParameterMismatch. If the first request is still being processed, the system returns IdempotentProcessing. If this parameter is left empty, idempotence control is disabled, and the behavior is the same as that of the existing version.
+    // The idempotency token. The caller generates a globally unique value, such as a UUID, with a maximum length of 64 characters. Within approximately 24 hours after the first request succeeds, a repeated request with the same ClientToken and identical request parameters directly returns the consumer ID created in the first request without creating a new consumer. If the request parameters are different, an IdempotentParameterMismatch error is returned. If the first request is still being processed, an IdempotentProcessing error is returned. If this parameter is not specified, idempotency control is disabled, and the behavior is the same as that of the existing version.
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to perform only a dry run. If you set this parameter to true, the system performs the same parameter, permission, IAM, resource policy, resource existence, and business rule checks as a real creation request, but does not create the consumer, write data to the database, create or delete a SecretRef, or generate audit logs. If this parameter is left empty or set to false, the behavior is the same as that of the previous version.
+    // Specifies whether to perform a dry run. If you set this parameter to true, the system performs the same parameter, permission, IAM, resource policy, resource existence, and business rule checks as a real creation request. However, the system does not create the consumer, write data to the database, create or delete a SecretRef, or cause side effects such as generating audit logs. If this parameter is not specified or is set to false, the behavior is the same as that of the existing version.
     shared_ptr<bool> dryRun_ {};
   };
 

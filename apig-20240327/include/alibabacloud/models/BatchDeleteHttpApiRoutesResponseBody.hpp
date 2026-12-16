@@ -86,8 +86,11 @@ namespace Models
 
 
     protected:
+      // The number of routes that fail to be deleted. This value is returned after the synchronous deletion is complete.
       shared_ptr<int32_t> failedCount_ {};
+      // The deletion results returned by route ID. Each key corresponds to a target route.
       shared_ptr<map<string, DataResultsValue>> results_ {};
+      // The number of routes that are successfully deleted. This value is returned after the synchronous deletion is complete.
       shared_ptr<int32_t> successCount_ {};
     };
 
@@ -124,9 +127,13 @@ namespace Models
 
 
   protected:
+    // The request status code. A value of Ok indicates that the request is successful. For the processing result of each route, see data.results.
     shared_ptr<string> code_ {};
+    // The deletion results and quantity statistics for the current batch of routes.
     shared_ptr<BatchDeleteHttpApiRoutesResponseBody::Data> data_ {};
+    // The error message returned when the request fails. For the cause of failure of a single route, see the errorMessage field in the corresponding result.
     shared_ptr<string> message_ {};
+    // The unique identifier of the request, which can be used to troubleshoot call issues.
     shared_ptr<string> requestId_ {};
   };
 

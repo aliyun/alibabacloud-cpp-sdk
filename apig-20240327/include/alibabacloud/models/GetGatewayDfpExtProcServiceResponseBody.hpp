@@ -127,9 +127,9 @@ namespace Models
     shared_ptr<string> code_ {};
     // The binding information of the gateway dynamic forwarding ExtProc service.
     shared_ptr<GetGatewayDfpExtProcServiceResponseBody::Data> data_ {};
-    // The request result message. If the request fails, this parameter contains the error message.
+    // The request result description, which contains the fault message if the request fails.
     shared_ptr<string> message_ {};
-    // The request ID, which is used for troubleshooting.
+    // The request ID used for troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

@@ -110,9 +110,9 @@ namespace Models
     protected:
       // The list of fixed addresses.
       shared_ptr<vector<string>> endpoints_ {};
-      // The match condition. This parameter takes effect only in the by content scenario.
+      // The match condition. This parameter takes effect only in the content-based scenario.
       shared_ptr<HttpApiBackendMatchConditions> match_ {};
-      // The weight. Valid values: 1 to 100. This parameter takes effect only in the by ratio scenario.
+      // The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.
       shared_ptr<int32_t> weight_ {};
     };
 
@@ -371,9 +371,9 @@ namespace Models
     protected:
       // The list of DNS domain names.
       shared_ptr<vector<string>> dnsList_ {};
-      // The match condition. This parameter takes effect only in the by content scenario.
+      // The match condition. This parameter takes effect only in the content-based scenario.
       shared_ptr<HttpApiBackendMatchConditions> match_ {};
-      // The weight. Valid values: 1 to 100. This parameter takes effect only in the by ratio scenario.
+      // The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.
       shared_ptr<int32_t> weight_ {};
     };
 
@@ -667,7 +667,7 @@ namespace Models
         shared_ptr<string> namespace_ {};
         // The service port.
         shared_ptr<int32_t> port_ {};
-        // The terms of service.
+        // The protocol.
         shared_ptr<string> protocol_ {};
         // The service weight.
         shared_ptr<string> weight_ {};
@@ -710,13 +710,13 @@ namespace Models
 
 
     protected:
-      // The cloud product type.
+      // The cloud service type.
       shared_ptr<string> cloudProductType_ {};
-      // The container service configuration.
+      // The container service configurations.
       shared_ptr<vector<CloudProductConfig::ContainerServiceConfigs>> containerServiceConfigs_ {};
-      // The FC configuration.
+      // The Function Compute configurations.
       shared_ptr<vector<CloudProductConfig::FunctionConfigs>> functionConfigs_ {};
-      // The MSE Nacos configuration.
+      // The MSE Nacos configurations.
       shared_ptr<vector<CloudProductConfig::MseNacosConfigs>> mseNacosConfigs_ {};
     };
 
@@ -836,27 +836,27 @@ namespace Models
     shared_ptr<string> backendScene_ {};
     // The backend type.
     shared_ptr<string> backendType_ {};
-    // The cloud product configuration.
+    // The cloud service configuration.
     shared_ptr<HttpApiPublishRevisionInfo::CloudProductConfig> cloudProductConfig_ {};
-    // The publish timestamp.
+    // The release timestamp.
     shared_ptr<int64_t> createTimestamp_ {};
     // The list of custom domain names.
     shared_ptr<vector<HttpApiDomainInfo>> customDomains_ {};
-    // The DNS domain name configuration. Only one entry can be configured in the single service scenario, and multiple entries can be configured in the by ratio and by content scenarios.
+    // The DNS domain name configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.
     shared_ptr<vector<HttpApiPublishRevisionInfo::DnsConfigs>> dnsConfigs_ {};
     // The environment context.
     shared_ptr<HttpApiPublishRevisionInfo::EnvironmentInfo> environmentInfo_ {};
     // Indicates whether this is the current version.
     shared_ptr<bool> isCurrentVersion_ {};
-    // The API operation list.
+    // The API operations.
     shared_ptr<vector<HttpApiOperationInfo>> operations_ {};
     // The version number of the API release.
     shared_ptr<string> revisionId_ {};
-    // The existing service configuration. Only one entry can be configured in the single service scenario, and multiple entries can be configured in the by ratio, by content, and by tag scenarios.
+    // The existing service configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based, content-based, and tag-based scenarios.
     shared_ptr<vector<HttpApiPublishRevisionInfo::ServiceConfigs>> serviceConfigs_ {};
     // The list of default domain names for the environment.
     shared_ptr<vector<HttpApiDomainInfo>> subDomains_ {};
-    // The fixed address configuration. Only one entry can be configured in the single service scenario, and multiple entries can be configured in the by ratio and by content scenarios.
+    // The fixed address configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.
     shared_ptr<vector<HttpApiPublishRevisionInfo::VipConfigs>> vipConfigs_ {};
   };
 

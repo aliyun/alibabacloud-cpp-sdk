@@ -185,11 +185,11 @@ namespace Models
           shared_ptr<string> executePriority_ {};
           // The execution stage.
           shared_ptr<string> executeStage_ {};
-          // The plug-in name.
+          // The plugin name.
           shared_ptr<string> name_ {};
-          // The plug-in type ID.
+          // The plugin type ID.
           shared_ptr<string> pluginClassId_ {};
-          // The plug-in source.
+          // The plugin source.
           shared_ptr<string> source_ {};
           // The version.
           shared_ptr<string> version_ {};
@@ -279,9 +279,9 @@ namespace Models
 
 
         protected:
-          // Indicates whether the plug-in is enabled.
+          // Indicates whether the plugin is enabled.
           shared_ptr<string> enable_ {};
-          // The plug-in mounting ID.
+          // The plugin attachment ID.
           shared_ptr<string> pluginAttachmentId_ {};
         };
 
@@ -322,13 +322,13 @@ namespace Models
 
 
       protected:
-        // The plug-in mounting information.
+        // The plugin attachment information.
         shared_ptr<Items::AttachmentInfo> attachmentInfo_ {};
         // The gateway information.
         shared_ptr<Items::GatewayInfo> gatewayInfo_ {};
-        // The plug-in type information.
+        // The plugin type information.
         shared_ptr<Items::PluginClassInfo> pluginClassInfo_ {};
-        // The plug-in ID.
+        // The plugin ID.
         shared_ptr<string> pluginId_ {};
       };
 
@@ -365,11 +365,11 @@ namespace Models
 
 
     protected:
-      // The list of plug-ins.
+      // The plugin list.
       shared_ptr<vector<Data::Items>> items_ {};
       // The page number.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of entries per page.
+      // The page size.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries.
       shared_ptr<int32_t> totalSize_ {};

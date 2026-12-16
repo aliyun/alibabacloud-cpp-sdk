@@ -76,7 +76,7 @@ namespace Models
 
 
     protected:
-      // The attachment relationship information.
+      // The attachment information.
       shared_ptr<Attachment> attachment_ {};
       // The ID of the newly created policy.
       shared_ptr<string> policyId_ {};
@@ -121,7 +121,7 @@ namespace Models
     shared_ptr<CreateAndAttachPolicyResponseBody::Data> data_ {};
     // The response message.
     shared_ptr<string> message_ {};
-    // Request ID
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

@@ -69,17 +69,17 @@ namespace Models
 
 
   protected:
-    // The nullable description. The maximum length is 1024 UTF-16 code units.
+    // The description. This parameter can be empty and supports up to 1,024 UTF-16 code units.
     shared_ptr<string> description_ {};
     // The group version obtained from the most recent Get operation. A stale version returns Conflict.ModelGroupChanged. Submitting the same expectedVersion, name, description, and modelCardIds retries the Failed or PartiallyFailed configuration for the same version, reuses the operationId, and does not increment the group version. Pending, Running, or Succeeded states are not forcibly reset.
     // 
     // This parameter is required.
     shared_ptr<int64_t> expectedVersion_ {};
-    // The actual or logical model identities within the same instance. The list can be null and must not contain duplicates. Model groups are not accepted as members.
+    // The actual or logical model identities within the same instance. This parameter can be empty and must not contain duplicate values. Model groups are not accepted as members.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> modelCardIds_ {};
-    // The unique name within the instance. The length is 1 to 128 UTF-8 bytes after trimming.
+    // The unique name within the instance. The name must be 1 to 128 UTF-8 bytes in length after trimming.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};

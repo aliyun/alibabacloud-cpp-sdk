@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(consumerId, consumerId_);
       DARABONBA_PTR_TO_JSON(consumerNameLike, consumerNameLike_);
       DARABONBA_PTR_TO_JSON(environmentId, environmentId_);
+      DARABONBA_PTR_TO_JSON(gatewayId, gatewayId_);
       DARABONBA_PTR_TO_JSON(groupByApi, groupByApi_);
       DARABONBA_PTR_TO_JSON(pageNumber, pageNumber_);
       DARABONBA_PTR_TO_JSON(pageSize, pageSize_);
@@ -35,6 +36,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(consumerId, consumerId_);
       DARABONBA_PTR_FROM_JSON(consumerNameLike, consumerNameLike_);
       DARABONBA_PTR_FROM_JSON(environmentId, environmentId_);
+      DARABONBA_PTR_FROM_JSON(gatewayId, gatewayId_);
       DARABONBA_PTR_FROM_JSON(groupByApi, groupByApi_);
       DARABONBA_PTR_FROM_JSON(pageNumber, pageNumber_);
       DARABONBA_PTR_FROM_JSON(pageSize, pageSize_);
@@ -57,8 +59,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->apiNameLike_ == nullptr
         && this->consumerGroupId_ == nullptr && this->consumerGroupNameLike_ == nullptr && this->consumerId_ == nullptr && this->consumerNameLike_ == nullptr && this->environmentId_ == nullptr
-        && this->groupByApi_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->parentResourceId_ == nullptr && this->principalType_ == nullptr
-        && this->resourceId_ == nullptr && this->resourceType_ == nullptr && this->resourceTypes_ == nullptr; };
+        && this->gatewayId_ == nullptr && this->groupByApi_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->parentResourceId_ == nullptr
+        && this->principalType_ == nullptr && this->resourceId_ == nullptr && this->resourceType_ == nullptr && this->resourceTypes_ == nullptr; };
     // apiNameLike Field Functions 
     bool hasApiNameLike() const { return this->apiNameLike_ != nullptr;};
     void deleteApiNameLike() { this->apiNameLike_ = nullptr;};
@@ -99,6 +101,13 @@ namespace Models
     void deleteEnvironmentId() { this->environmentId_ = nullptr;};
     inline string getEnvironmentId() const { DARABONBA_PTR_GET_DEFAULT(environmentId_, "") };
     inline QueryConsumerAuthorizationRulesRequest& setEnvironmentId(string environmentId) { DARABONBA_PTR_SET_VALUE(environmentId_, environmentId) };
+
+
+    // gatewayId Field Functions 
+    bool hasGatewayId() const { return this->gatewayId_ != nullptr;};
+    void deleteGatewayId() { this->gatewayId_ = nullptr;};
+    inline string getGatewayId() const { DARABONBA_PTR_GET_DEFAULT(gatewayId_, "") };
+    inline QueryConsumerAuthorizationRulesRequest& setGatewayId(string gatewayId) { DARABONBA_PTR_SET_VALUE(gatewayId_, gatewayId) };
 
 
     // groupByApi Field Functions 
@@ -160,31 +169,33 @@ namespace Models
   protected:
     // The API name.
     shared_ptr<string> apiNameLike_ {};
-    // The consumer group ID. If you specify this parameter, the authorization rules of the consumer group are queried. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified.
+    // The consumer group ID. If you specify this parameter, the authorization rules of the consumer group are queried. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.
     shared_ptr<string> consumerGroupId_ {};
-    // The keyword for fuzzy match of the consumer group name.
+    // The consumer group name for fuzzy match.
     shared_ptr<string> consumerGroupNameLike_ {};
-    // The consumer ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified.
+    // The consumer ID. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.
     shared_ptr<string> consumerId_ {};
     // The consumer name.
     shared_ptr<string> consumerNameLike_ {};
     // The environment ID.
     shared_ptr<string> environmentId_ {};
-    // Specifies whether to group by API.
+    // The gateway ID. When provided, the server validates ownership and filters by the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.
+    shared_ptr<string> gatewayId_ {};
+    // Specifies whether to group the results by API.
     shared_ptr<bool> groupByApi_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
     // The page size.
     shared_ptr<int32_t> pageSize_ {};
-    // The parent resource ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified.
+    // The parent resource ID. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.
     shared_ptr<string> parentResourceId_ {};
-    // The type of the authorized principal. Valid values: Consumer and ConsumerGroup.
+    // The principal type. Valid values: Consumer and ConsumerGroup.
     shared_ptr<string> principalType_ {};
-    // The resource ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified.
+    // The resource ID. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.
     shared_ptr<string> resourceId_ {};
     // The resource type.
     shared_ptr<string> resourceType_ {};
-    // The service source types.
+    // The service source type.
     shared_ptr<string> resourceTypes_ {};
   };
 

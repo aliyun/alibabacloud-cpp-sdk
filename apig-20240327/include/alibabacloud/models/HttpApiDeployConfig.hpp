@@ -8,6 +8,7 @@
 #include <alibabacloud/models/HttpApiMockContract.hpp>
 #include <alibabacloud/models/HttpApiPolicyConfigs.hpp>
 #include <alibabacloud/models/Backend.hpp>
+#include <alibabacloud/models/TaskScenarioRouting.hpp>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -19,6 +20,7 @@ namespace Models
   class HttpApiDeployConfig : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const HttpApiDeployConfig& obj) { 
+      DARABONBA_PTR_TO_JSON(aiAutoRouterSubtype, aiAutoRouterSubtype_);
       DARABONBA_PTR_TO_JSON(autoDeploy, autoDeploy_);
       DARABONBA_PTR_TO_JSON(backendScene, backendScene_);
       DARABONBA_PTR_TO_JSON(builtinRouteNames, builtinRouteNames_);
@@ -39,8 +41,10 @@ namespace Models
       DARABONBA_PTR_TO_JSON(serviceConfigs, serviceConfigs_);
       DARABONBA_PTR_TO_JSON(subDomains, subDomains_);
       DARABONBA_PTR_TO_JSON(systemModelTiers, systemModelTiers_);
+      DARABONBA_PTR_TO_JSON(taskScenarioRouting, taskScenarioRouting_);
     };
     friend void from_json(const Darabonba::Json& j, HttpApiDeployConfig& obj) { 
+      DARABONBA_PTR_FROM_JSON(aiAutoRouterSubtype, aiAutoRouterSubtype_);
       DARABONBA_PTR_FROM_JSON(autoDeploy, autoDeploy_);
       DARABONBA_PTR_FROM_JSON(backendScene, backendScene_);
       DARABONBA_PTR_FROM_JSON(builtinRouteNames, builtinRouteNames_);
@@ -61,6 +65,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(serviceConfigs, serviceConfigs_);
       DARABONBA_PTR_FROM_JSON(subDomains, subDomains_);
       DARABONBA_PTR_FROM_JSON(systemModelTiers, systemModelTiers_);
+      DARABONBA_PTR_FROM_JSON(taskScenarioRouting, taskScenarioRouting_);
     };
     HttpApiDeployConfig() = default ;
     HttpApiDeployConfig(const HttpApiDeployConfig &) = default ;
@@ -129,7 +134,7 @@ namespace Models
 
 
     protected:
-      // The domain name ID.
+      // The domain ID.
       shared_ptr<string> domainId_ {};
       // The domain name.
       shared_ptr<string> name_ {};
@@ -346,7 +351,7 @@ namespace Models
 
 
     protected:
-      // The capability tier for intelligent routing candidates. Fill in only when the publishing scenario is AiAutoRouter. Valid values: economy, standard, and premium.
+      // The capability tier for intelligent routing candidates. Specify only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium.
       shared_ptr<string> capabilityTier_ {};
       // The gateway service ID.
       shared_ptr<string> gatewayServiceId_ {};
@@ -423,7 +428,7 @@ namespace Models
 
 
     protected:
-      // The domain name ID.
+      // The domain ID.
       shared_ptr<string> domainId_ {};
       // The domain name.
       shared_ptr<string> name_ {};
@@ -510,7 +515,7 @@ namespace Models
 
 
     protected:
-      // The domain name ID.
+      // The domain ID.
       shared_ptr<string> domainId_ {};
       // The domain name.
       shared_ptr<string> name_ {};
@@ -518,11 +523,19 @@ namespace Models
       shared_ptr<string> protocol_ {};
     };
 
-    virtual bool empty() const override { return this->autoDeploy_ == nullptr
-        && this->backendScene_ == nullptr && this->builtinRouteNames_ == nullptr && this->customDomainIds_ == nullptr && this->customDomainInfos_ == nullptr && this->dfpConfig_ == nullptr
-        && this->enableSystemModels_ == nullptr && this->envDomainIds_ == nullptr && this->envDomainInfos_ == nullptr && this->environmentId_ == nullptr && this->gatewayId_ == nullptr
-        && this->gatewayInfo_ == nullptr && this->gatewayType_ == nullptr && this->mock_ == nullptr && this->policyConfigs_ == nullptr && this->restApiRouteMode_ == nullptr
-        && this->routeBackend_ == nullptr && this->serviceConfigs_ == nullptr && this->subDomains_ == nullptr && this->systemModelTiers_ == nullptr; };
+    virtual bool empty() const override { return this->aiAutoRouterSubtype_ == nullptr
+        && this->autoDeploy_ == nullptr && this->backendScene_ == nullptr && this->builtinRouteNames_ == nullptr && this->customDomainIds_ == nullptr && this->customDomainInfos_ == nullptr
+        && this->dfpConfig_ == nullptr && this->enableSystemModels_ == nullptr && this->envDomainIds_ == nullptr && this->envDomainInfos_ == nullptr && this->environmentId_ == nullptr
+        && this->gatewayId_ == nullptr && this->gatewayInfo_ == nullptr && this->gatewayType_ == nullptr && this->mock_ == nullptr && this->policyConfigs_ == nullptr
+        && this->restApiRouteMode_ == nullptr && this->routeBackend_ == nullptr && this->serviceConfigs_ == nullptr && this->subDomains_ == nullptr && this->systemModelTiers_ == nullptr
+        && this->taskScenarioRouting_ == nullptr; };
+    // aiAutoRouterSubtype Field Functions 
+    bool hasAiAutoRouterSubtype() const { return this->aiAutoRouterSubtype_ != nullptr;};
+    void deleteAiAutoRouterSubtype() { this->aiAutoRouterSubtype_ = nullptr;};
+    inline string getAiAutoRouterSubtype() const { DARABONBA_PTR_GET_DEFAULT(aiAutoRouterSubtype_, "") };
+    inline HttpApiDeployConfig& setAiAutoRouterSubtype(string aiAutoRouterSubtype) { DARABONBA_PTR_SET_VALUE(aiAutoRouterSubtype_, aiAutoRouterSubtype) };
+
+
     // autoDeploy Field Functions 
     bool hasAutoDeploy() const { return this->autoDeploy_ != nullptr;};
     void deleteAutoDeploy() { this->autoDeploy_ = nullptr;};
@@ -689,22 +702,33 @@ namespace Models
     inline HttpApiDeployConfig& setSystemModelTiers(vector<string> && systemModelTiers) { DARABONBA_PTR_SET_RVALUE(systemModelTiers_, systemModelTiers) };
 
 
+    // taskScenarioRouting Field Functions 
+    bool hasTaskScenarioRouting() const { return this->taskScenarioRouting_ != nullptr;};
+    void deleteTaskScenarioRouting() { this->taskScenarioRouting_ = nullptr;};
+    inline const TaskScenarioRouting & getTaskScenarioRouting() const { DARABONBA_PTR_GET_CONST(taskScenarioRouting_, TaskScenarioRouting) };
+    inline TaskScenarioRouting getTaskScenarioRouting() { DARABONBA_PTR_GET(taskScenarioRouting_, TaskScenarioRouting) };
+    inline HttpApiDeployConfig& setTaskScenarioRouting(const TaskScenarioRouting & taskScenarioRouting) { DARABONBA_PTR_SET_VALUE(taskScenarioRouting_, taskScenarioRouting) };
+    inline HttpApiDeployConfig& setTaskScenarioRouting(TaskScenarioRouting && taskScenarioRouting) { DARABONBA_PTR_SET_RVALUE(taskScenarioRouting_, taskScenarioRouting) };
+
+
   protected:
-    // Specifies whether to enable automatic deployment.
+    // The intelligent routing subtype. TaskDifficulty routes by task difficulty, and TaskScenario routes by task scenario. If this field is omitted during creation, task difficulty is used. If omitted during an update to an existing API, the saved value is retained.
+    shared_ptr<string> aiAutoRouterSubtype_ {};
+    // Specifies whether to automatically deploy.
     shared_ptr<bool> autoDeploy_ {};
-    // The publishing scenario.
+    // The publish scenario.
     shared_ptr<string> backendScene_ {};
     // The list of built-in route names.
     shared_ptr<vector<string>> builtinRouteNames_ {};
-    // The list of custom domain name IDs.
+    // The list of custom domain IDs.
     shared_ptr<vector<string>> customDomainIds_ {};
-    // The list of custom domain name details.
+    // The list of custom domain information.
     shared_ptr<vector<HttpApiDeployConfig::CustomDomainInfos>> customDomainInfos_ {};
     // The fixed dynamic forwarding and ExtProc combination. For REST APIs, submit in the deployConfigs of the operation. For ModelAPIs, submit in the deployConfigs of the API. When creating either, you must submit both gatewayId and dfpConfig.serviceId in the same configuration item. The server verifies that the gateway and service belong to the same entity and determines the default environment and backend. GetHttpApiOperation, ListHttpApiOperations, GetHttpApi, and ListHttpApis return the entire object only when the corresponding resource is precisely mounted with the current gateway-bound plugin. This field is not supported for API-level configurations of standard HTTP APIs.
     shared_ptr<HttpApiDeployConfig::DfpConfig> dfpConfig_ {};
-    // Specifies whether to enable gateway system models. This takes effect only when the publishing scenario is AiAutoRouter. The default value is false. This field is used for compatibility with legacy clients. If systemModelTiers is not submitted, true indicates that all three tiers of system models are enabled, and false indicates that none are enabled.
+    // Specifies whether to enable gateway system models. This takes effect only when the publish scenario is AiAutoRouter. Default value: false. This field is used for backward compatibility with older clients. If systemModelTiers is not submitted, true indicates that all three tiers of system models are enabled, and false indicates that none are enabled.
     shared_ptr<bool> enableSystemModels_ {};
-    // The list of environment domain name IDs. If not specified, all environment domain names are bound. An empty array indicates that no environment domain names are bound.
+    // The list of environment domain IDs. If not provided, all environment domains are bound. An empty array indicates that no environment domains are bound.
     shared_ptr<vector<string>> envDomainIds_ {};
     // The list of environment domain names.
     shared_ptr<vector<HttpApiDeployConfig::EnvDomainInfos>> envDomainInfos_ {};
@@ -720,7 +744,7 @@ namespace Models
     shared_ptr<HttpApiMockContract> mock_ {};
     // The list of policy configurations.
     shared_ptr<vector<HttpApiPolicyConfigs>> policyConfigs_ {};
-    // The current online routing mode for REST APIs. ordinary indicates per-operation routing, and compressed indicates single-prefix routing for the API. This field is not returned for non-REST APIs.
+    // The current online routing mode for REST APIs. ordinary indicates operation-by-operation routing, and compressed indicates a single prefix route for the API. This field is not returned for non-REST APIs.
     shared_ptr<string> restApiRouteMode_ {};
     // The backend service information.
     shared_ptr<Backend> routeBackend_ {};
@@ -728,8 +752,10 @@ namespace Models
     shared_ptr<vector<HttpApiDeployConfig::ServiceConfigs>> serviceConfigs_ {};
     // The list of subdomains.
     shared_ptr<vector<HttpApiDeployConfig::SubDomains>> subDomains_ {};
-    // The set of explicitly enabled gateway system model capability tiers. This takes effect only when the publishing scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicit empty array indicates that no system models are enabled.
+    // The explicitly enabled gateway system model capability tiers. This takes effect only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicitly empty array indicates that no system models are enabled.
     shared_ptr<vector<string>> systemModelTiers_ {};
+    // The task scenario routing configuration. Includes up to 10 customer categories and one required fallback model.
+    shared_ptr<TaskScenarioRouting> taskScenarioRouting_ {};
   };
 
   } // namespace Models

@@ -73,6 +73,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(enable, enable_);
           DARABONBA_PTR_TO_JSON(expireAt, expireAt_);
           DARABONBA_PTR_TO_JSON(expireStatus, expireStatus_);
+          DARABONBA_PTR_TO_JSON(extInfo, extInfo_);
           DARABONBA_PTR_TO_JSON(name, name_);
           DARABONBA_PTR_TO_JSON(updateTimestamp, updateTimestamp_);
         };
@@ -84,6 +85,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(enable, enable_);
           DARABONBA_PTR_FROM_JSON(expireAt, expireAt_);
           DARABONBA_PTR_FROM_JSON(expireStatus, expireStatus_);
+          DARABONBA_PTR_FROM_JSON(extInfo, extInfo_);
           DARABONBA_PTR_FROM_JSON(name, name_);
           DARABONBA_PTR_FROM_JSON(updateTimestamp, updateTimestamp_);
         };
@@ -100,7 +102,7 @@ namespace Models
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->consumerId_ == nullptr
         && this->createTimestamp_ == nullptr && this->deployStatus_ == nullptr && this->description_ == nullptr && this->enable_ == nullptr && this->expireAt_ == nullptr
-        && this->expireStatus_ == nullptr && this->name_ == nullptr && this->updateTimestamp_ == nullptr; };
+        && this->expireStatus_ == nullptr && this->extInfo_ == nullptr && this->name_ == nullptr && this->updateTimestamp_ == nullptr; };
         // consumerId Field Functions 
         bool hasConsumerId() const { return this->consumerId_ != nullptr;};
         void deleteConsumerId() { this->consumerId_ = nullptr;};
@@ -150,6 +152,13 @@ namespace Models
         inline Items& setExpireStatus(string expireStatus) { DARABONBA_PTR_SET_VALUE(expireStatus_, expireStatus) };
 
 
+        // extInfo Field Functions 
+        bool hasExtInfo() const { return this->extInfo_ != nullptr;};
+        void deleteExtInfo() { this->extInfo_ = nullptr;};
+        inline string getExtInfo() const { DARABONBA_PTR_GET_DEFAULT(extInfo_, "") };
+        inline Items& setExtInfo(string extInfo) { DARABONBA_PTR_SET_VALUE(extInfo_, extInfo) };
+
+
         // name Field Functions 
         bool hasName() const { return this->name_ != nullptr;};
         void deleteName() { this->name_ = nullptr;};
@@ -177,8 +186,10 @@ namespace Models
         shared_ptr<bool> enable_ {};
         // The expiration time of the consumer, in UTC UNIX seconds. A null value indicates that the consumer is permanently valid.
         shared_ptr<int64_t> expireAt_ {};
-        // The validity status. Valid values: Permanent, InEffect, AboutToExpire, and Expired. The status is accurate to the second. A remaining time of exactly seven days is classified as AboutToExpire, and an exact expiration time is classified as Expired.
+        // The expiration status. Valid values: Permanent, InEffect, AboutToExpire, and Expired. The status is accurate to the second. A remaining validity period of exactly seven days is classified as AboutToExpire, and an expired status is classified as Expired.
         shared_ptr<string> expireStatus_ {};
+        // The saved extended information of the consumer.
+        shared_ptr<string> extInfo_ {};
         // The consumer name.
         shared_ptr<string> name_ {};
         // The update timestamp.
@@ -223,7 +234,7 @@ namespace Models
 
 
       protected:
-        // The number of unexpired consumers with a remaining validity period of no more than seven days, including those that are manually disabled.
+        // The number of unexpired consumers with a remaining validity period of seven days or less, including those that are manually disabled.
         shared_ptr<int64_t> aboutToExpire_ {};
         // The number of expired consumers, including those that are manually disabled.
         shared_ptr<int64_t> expired_ {};
@@ -271,7 +282,7 @@ namespace Models
 
 
     protected:
-      // The expiration reminder count for all consumers under the same account and gateway type. This count is not affected by name filters, status filters, or pagination. This field is returned only when includeExpirationSummary is set to true.
+      // The count of expiration reminders for all consumers under the same account and gateway type. This count is not affected by name, status filters, or pagination. This field is returned only when includeExpirationSummary is set to true.
       shared_ptr<Data::ExpirationSummary> expirationSummary_ {};
       // The list of consumer information.
       shared_ptr<vector<Data::Items>> items_ {};

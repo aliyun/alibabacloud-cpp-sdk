@@ -150,9 +150,9 @@ namespace Models
 
 
   protected:
-    // The MCP server configuration.
+    // The MCP Server configuration.
     shared_ptr<HiMarketMcpConfig::McpServerConfig> mcpServerConfig_ {};
-    // The MCP server name.
+    // The MCP Server name.
     shared_ptr<string> mcpServerName_ {};
     // The metadata.
     shared_ptr<HiMarketMcpConfig::Meta> meta_ {};
