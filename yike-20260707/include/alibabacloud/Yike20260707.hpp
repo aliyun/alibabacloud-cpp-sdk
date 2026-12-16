@@ -525,6 +525,23 @@ namespace Yike20260707
       Models::GetProjectResponse getProject(const Models::GetProjectRequest &request);
 
       /**
+       * @summary Queries the complete JSON of a storyboard, including the latest generation status (init, generating, completed, or failed) of each node such as materials, shots, final video composition, and script generation, and returns the UserData exactly as provided during creation.
+       *
+       * @param request GetStoryboardRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetStoryboardResponse
+       */
+      Models::GetStoryboardResponse getStoryboardWithOptions(const Models::GetStoryboardRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the complete JSON of a storyboard, including the latest generation status (init, generating, completed, or failed) of each node such as materials, shots, final video composition, and script generation, and returns the UserData exactly as provided during creation.
+       *
+       * @param request GetStoryboardRequest
+       * @return GetStoryboardResponse
+       */
+      Models::GetStoryboardResponse getStoryboard(const Models::GetStoryboardRequest &request);
+
+      /**
        * @summary Queries the status of storyboard generation tasks.
        *
        * @param request GetStoryboardTaskStatusRequest
@@ -957,6 +974,40 @@ namespace Yike20260707
       Models::SubmitMediaComprehensionJobResponse submitMediaComprehensionJob(const Models::SubmitMediaComprehensionJobRequest &request);
 
       /**
+       * @summary Submits a video composition task.
+       *
+       * @param request SubmitStoryboardComposeRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SubmitStoryboardComposeResponse
+       */
+      Models::SubmitStoryboardComposeResponse submitStoryboardComposeWithOptions(const Models::SubmitStoryboardComposeRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Submits a video composition task.
+       *
+       * @param request SubmitStoryboardComposeRequest
+       * @return SubmitStoryboardComposeResponse
+       */
+      Models::SubmitStoryboardComposeResponse submitStoryboardCompose(const Models::SubmitStoryboardComposeRequest &request);
+
+      /**
+       * @summary Submits materials for batch generation.
+       *
+       * @param request SubmitStoryboardMaterialGenerateRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SubmitStoryboardMaterialGenerateResponse
+       */
+      Models::SubmitStoryboardMaterialGenerateResponse submitStoryboardMaterialGenerateWithOptions(const Models::SubmitStoryboardMaterialGenerateRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Submits materials for batch generation.
+       *
+       * @param request SubmitStoryboardMaterialGenerateRequest
+       * @return SubmitStoryboardMaterialGenerateResponse
+       */
+      Models::SubmitStoryboardMaterialGenerateResponse submitStoryboardMaterialGenerate(const Models::SubmitStoryboardMaterialGenerateRequest &request);
+
+      /**
        * @summary Submits a storyboard shot script generation task.
        *
        * @param request SubmitStoryboardScriptGenerateRequest
@@ -972,6 +1023,23 @@ namespace Yike20260707
        * @return SubmitStoryboardScriptGenerateResponse
        */
       Models::SubmitStoryboardScriptGenerateResponse submitStoryboardScriptGenerate(const Models::SubmitStoryboardScriptGenerateRequest &request);
+
+      /**
+       * @summary Submits batch storyboard generation.
+       *
+       * @param request SubmitStoryboardShotGenerateRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SubmitStoryboardShotGenerateResponse
+       */
+      Models::SubmitStoryboardShotGenerateResponse submitStoryboardShotGenerateWithOptions(const Models::SubmitStoryboardShotGenerateRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Submits batch storyboard generation.
+       *
+       * @param request SubmitStoryboardShotGenerateRequest
+       * @return SubmitStoryboardShotGenerateResponse
+       */
+      Models::SubmitStoryboardShotGenerateResponse submitStoryboardShotGenerate(const Models::SubmitStoryboardShotGenerateRequest &request);
 
       /**
        * @summary Submits a video character replacement job.
@@ -1197,6 +1265,40 @@ namespace Yike20260707
        * @return UpdateProjectResponse
        */
       Models::UpdateProjectResponse updateProject(const Models::UpdateProjectRequest &request);
+
+      /**
+       * @summary Modifies materials.
+       *
+       * @param request UpdateStoryboardMaterialRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateStoryboardMaterialResponse
+       */
+      Models::UpdateStoryboardMaterialResponse updateStoryboardMaterialWithOptions(const Models::UpdateStoryboardMaterialRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Modifies materials.
+       *
+       * @param request UpdateStoryboardMaterialRequest
+       * @return UpdateStoryboardMaterialResponse
+       */
+      Models::UpdateStoryboardMaterialResponse updateStoryboardMaterial(const Models::UpdateStoryboardMaterialRequest &request);
+
+      /**
+       * @summary Updates a shot.
+       *
+       * @param request UpdateStoryboardShotRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateStoryboardShotResponse
+       */
+      Models::UpdateStoryboardShotResponse updateStoryboardShotWithOptions(const Models::UpdateStoryboardShotRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates a shot.
+       *
+       * @param request UpdateStoryboardShotRequest
+       * @return UpdateStoryboardShotResponse
+       */
+      Models::UpdateStoryboardShotResponse updateStoryboardShot(const Models::UpdateStoryboardShotRequest &request);
   };
 } // namespace AlibabaCloud
 } // namespace Yike20260707

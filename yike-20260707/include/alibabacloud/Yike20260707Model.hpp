@@ -74,6 +74,9 @@
 #include <alibabacloud/models/GetProjectRequest.hpp>
 #include <alibabacloud/models/GetProjectResponseBody.hpp>
 #include <alibabacloud/models/GetProjectResponse.hpp>
+#include <alibabacloud/models/GetStoryboardRequest.hpp>
+#include <alibabacloud/models/GetStoryboardResponseBody.hpp>
+#include <alibabacloud/models/GetStoryboardResponse.hpp>
 #include <alibabacloud/models/GetStoryboardTaskStatusRequest.hpp>
 #include <alibabacloud/models/GetStoryboardTaskStatusResponseBody.hpp>
 #include <alibabacloud/models/GetStoryboardTaskStatusResponse.hpp>
@@ -140,9 +143,18 @@
 #include <alibabacloud/models/SubmitMediaComprehensionJobRequest.hpp>
 #include <alibabacloud/models/SubmitMediaComprehensionJobResponseBody.hpp>
 #include <alibabacloud/models/SubmitMediaComprehensionJobResponse.hpp>
+#include <alibabacloud/models/SubmitStoryboardComposeRequest.hpp>
+#include <alibabacloud/models/SubmitStoryboardComposeResponseBody.hpp>
+#include <alibabacloud/models/SubmitStoryboardComposeResponse.hpp>
+#include <alibabacloud/models/SubmitStoryboardMaterialGenerateRequest.hpp>
+#include <alibabacloud/models/SubmitStoryboardMaterialGenerateResponseBody.hpp>
+#include <alibabacloud/models/SubmitStoryboardMaterialGenerateResponse.hpp>
 #include <alibabacloud/models/SubmitStoryboardScriptGenerateRequest.hpp>
 #include <alibabacloud/models/SubmitStoryboardScriptGenerateResponseBody.hpp>
 #include <alibabacloud/models/SubmitStoryboardScriptGenerateResponse.hpp>
+#include <alibabacloud/models/SubmitStoryboardShotGenerateRequest.hpp>
+#include <alibabacloud/models/SubmitStoryboardShotGenerateResponseBody.hpp>
+#include <alibabacloud/models/SubmitStoryboardShotGenerateResponse.hpp>
 #include <alibabacloud/models/SubmitVideoCharacterReplaceJobRequest.hpp>
 #include <alibabacloud/models/SubmitVideoCharacterReplaceJobResponseBody.hpp>
 #include <alibabacloud/models/SubmitVideoCharacterReplaceJobResponse.hpp>
@@ -176,5 +188,11 @@
 #include <alibabacloud/models/UpdateProjectRequest.hpp>
 #include <alibabacloud/models/UpdateProjectResponseBody.hpp>
 #include <alibabacloud/models/UpdateProjectResponse.hpp>
+#include <alibabacloud/models/UpdateStoryboardMaterialRequest.hpp>
+#include <alibabacloud/models/UpdateStoryboardMaterialResponseBody.hpp>
+#include <alibabacloud/models/UpdateStoryboardMaterialResponse.hpp>
+#include <alibabacloud/models/UpdateStoryboardShotRequest.hpp>
+#include <alibabacloud/models/UpdateStoryboardShotResponseBody.hpp>
+#include <alibabacloud/models/UpdateStoryboardShotResponse.hpp>
 
 #endif

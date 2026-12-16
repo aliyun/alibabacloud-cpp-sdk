@@ -1333,6 +1333,48 @@ GetProjectResponse Client::getProject(const GetProjectRequest &request) {
 }
 
 /**
+ * @summary Queries the complete JSON of a storyboard, including the latest generation status (init, generating, completed, or failed) of each node such as materials, shots, final video composition, and script generation, and returns the UserData exactly as provided during creation.
+ *
+ * @param request GetStoryboardRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetStoryboardResponse
+ */
+GetStoryboardResponse Client::getStoryboardWithOptions(const GetStoryboardRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasStoryboardId()) {
+    query["StoryboardId"] = request.getStoryboardId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetStoryboard"},
+    {"version" , "2026-07-07"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetStoryboardResponse>();
+}
+
+/**
+ * @summary Queries the complete JSON of a storyboard, including the latest generation status (init, generating, completed, or failed) of each node such as materials, shots, final video composition, and script generation, and returns the UserData exactly as provided during creation.
+ *
+ * @param request GetStoryboardRequest
+ * @return GetStoryboardResponse
+ */
+GetStoryboardResponse Client::getStoryboard(const GetStoryboardRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getStoryboardWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the status of storyboard generation tasks.
  *
  * @param request GetStoryboardTaskStatusRequest
@@ -2538,6 +2580,102 @@ SubmitMediaComprehensionJobResponse Client::submitMediaComprehensionJob(const Su
 }
 
 /**
+ * @summary Submits a video composition task.
+ *
+ * @param request SubmitStoryboardComposeRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SubmitStoryboardComposeResponse
+ */
+SubmitStoryboardComposeResponse Client::submitStoryboardComposeWithOptions(const SubmitStoryboardComposeRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasComposeParams()) {
+    query["ComposeParams"] = request.getComposeParams();
+  }
+
+  if (!!request.hasStoryboardId()) {
+    query["StoryboardId"] = request.getStoryboardId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SubmitStoryboardCompose"},
+    {"version" , "2026-07-07"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SubmitStoryboardComposeResponse>();
+}
+
+/**
+ * @summary Submits a video composition task.
+ *
+ * @param request SubmitStoryboardComposeRequest
+ * @return SubmitStoryboardComposeResponse
+ */
+SubmitStoryboardComposeResponse Client::submitStoryboardCompose(const SubmitStoryboardComposeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return submitStoryboardComposeWithOptions(request, runtime);
+}
+
+/**
+ * @summary Submits materials for batch generation.
+ *
+ * @param request SubmitStoryboardMaterialGenerateRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SubmitStoryboardMaterialGenerateResponse
+ */
+SubmitStoryboardMaterialGenerateResponse Client::submitStoryboardMaterialGenerateWithOptions(const SubmitStoryboardMaterialGenerateRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasGenerateType()) {
+    query["GenerateType"] = request.getGenerateType();
+  }
+
+  if (!!request.hasMaterialIds()) {
+    query["MaterialIds"] = request.getMaterialIds();
+  }
+
+  if (!!request.hasStoryboardId()) {
+    query["StoryboardId"] = request.getStoryboardId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SubmitStoryboardMaterialGenerate"},
+    {"version" , "2026-07-07"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SubmitStoryboardMaterialGenerateResponse>();
+}
+
+/**
+ * @summary Submits materials for batch generation.
+ *
+ * @param request SubmitStoryboardMaterialGenerateRequest
+ * @return SubmitStoryboardMaterialGenerateResponse
+ */
+SubmitStoryboardMaterialGenerateResponse Client::submitStoryboardMaterialGenerate(const SubmitStoryboardMaterialGenerateRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return submitStoryboardMaterialGenerateWithOptions(request, runtime);
+}
+
+/**
  * @summary Submits a storyboard shot script generation task.
  *
  * @param request SubmitStoryboardScriptGenerateRequest
@@ -2613,6 +2751,60 @@ SubmitStoryboardScriptGenerateResponse Client::submitStoryboardScriptGenerateWit
 SubmitStoryboardScriptGenerateResponse Client::submitStoryboardScriptGenerate(const SubmitStoryboardScriptGenerateRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return submitStoryboardScriptGenerateWithOptions(request, runtime);
+}
+
+/**
+ * @summary Submits batch storyboard generation.
+ *
+ * @param request SubmitStoryboardShotGenerateRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SubmitStoryboardShotGenerateResponse
+ */
+SubmitStoryboardShotGenerateResponse Client::submitStoryboardShotGenerateWithOptions(const SubmitStoryboardShotGenerateRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasMode()) {
+    query["Mode"] = request.getMode();
+  }
+
+  if (!!request.hasParams()) {
+    query["Params"] = request.getParams();
+  }
+
+  if (!!request.hasShotIds()) {
+    query["ShotIds"] = request.getShotIds();
+  }
+
+  if (!!request.hasStoryboardId()) {
+    query["StoryboardId"] = request.getStoryboardId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SubmitStoryboardShotGenerate"},
+    {"version" , "2026-07-07"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SubmitStoryboardShotGenerateResponse>();
+}
+
+/**
+ * @summary Submits batch storyboard generation.
+ *
+ * @param request SubmitStoryboardShotGenerateRequest
+ * @return SubmitStoryboardShotGenerateResponse
+ */
+SubmitStoryboardShotGenerateResponse Client::submitStoryboardShotGenerate(const SubmitStoryboardShotGenerateRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return submitStoryboardShotGenerateWithOptions(request, runtime);
 }
 
 /**
@@ -3353,6 +3545,106 @@ UpdateProjectResponse Client::updateProjectWithOptions(const UpdateProjectReques
 UpdateProjectResponse Client::updateProject(const UpdateProjectRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return updateProjectWithOptions(request, runtime);
+}
+
+/**
+ * @summary Modifies materials.
+ *
+ * @param request UpdateStoryboardMaterialRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateStoryboardMaterialResponse
+ */
+UpdateStoryboardMaterialResponse Client::updateStoryboardMaterialWithOptions(const UpdateStoryboardMaterialRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasMaterials()) {
+    query["Materials"] = request.getMaterials();
+  }
+
+  if (!!request.hasStoryboardId()) {
+    query["StoryboardId"] = request.getStoryboardId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateStoryboardMaterial"},
+    {"version" , "2026-07-07"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateStoryboardMaterialResponse>();
+}
+
+/**
+ * @summary Modifies materials.
+ *
+ * @param request UpdateStoryboardMaterialRequest
+ * @return UpdateStoryboardMaterialResponse
+ */
+UpdateStoryboardMaterialResponse Client::updateStoryboardMaterial(const UpdateStoryboardMaterialRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateStoryboardMaterialWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates a shot.
+ *
+ * @param request UpdateStoryboardShotRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateStoryboardShotResponse
+ */
+UpdateStoryboardShotResponse Client::updateStoryboardShotWithOptions(const UpdateStoryboardShotRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDurationSeconds()) {
+    query["DurationSeconds"] = request.getDurationSeconds();
+  }
+
+  if (!!request.hasShotDesc()) {
+    query["ShotDesc"] = request.getShotDesc();
+  }
+
+  if (!!request.hasShotId()) {
+    query["ShotId"] = request.getShotId();
+  }
+
+  if (!!request.hasStoryboardId()) {
+    query["StoryboardId"] = request.getStoryboardId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateStoryboardShot"},
+    {"version" , "2026-07-07"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateStoryboardShotResponse>();
+}
+
+/**
+ * @summary Updates a shot.
+ *
+ * @param request UpdateStoryboardShotRequest
+ * @return UpdateStoryboardShotResponse
+ */
+UpdateStoryboardShotResponse Client::updateStoryboardShot(const UpdateStoryboardShotRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateStoryboardShotWithOptions(request, runtime);
 }
 } // namespace AlibabaCloud
 } // namespace Yike20260707
