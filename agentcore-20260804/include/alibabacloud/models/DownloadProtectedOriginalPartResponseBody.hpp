@@ -136,15 +136,15 @@ namespace Models
       shared_ptr<string> assetId_ {};
       // The standard Base64 encoding of the original bytes of the current part.
       shared_ptr<string> contentBase64_ {};
-      // The file name used by the caller when saving the file.
+      // The name used to save the original file.
       shared_ptr<string> fileName_ {};
       // The SHA-256 hash of the original bytes of the complete file, represented as a 64-character lowercase hexadecimal string.
       shared_ptr<string> fileSha256_ {};
       // The total number of bytes after decoding. Valid values: 1 to 52428800.
       shared_ptr<int64_t> fileSize_ {};
-      // The total number of parts calculated based on 4 MiB per part. The last part can be smaller.
+      // Calculated based on a part size of 4 MiB. The last part can be smaller.
       shared_ptr<int32_t> partCount_ {};
-      // The sequence number of the part. Valid values: 1 to 13.
+      // The part number, starting from 1. A maximum of 13 parts are supported.
       shared_ptr<int32_t> partNumber_ {};
       // The SHA-256 hash of the original bytes of the current part, represented as a 64-character lowercase hexadecimal string.
       shared_ptr<string> partSha256_ {};
@@ -197,15 +197,15 @@ namespace Models
 
 
   protected:
-    // Returns SUCCESS if the request succeeds, or the corresponding error code if the request fails.
+    // Returns SUCCESS if the request is successful, or the corresponding error code if the request fails.
     shared_ptr<string> code_ {};
-    // The bytes unsealed after the current authentication. Do not cache responses for original files.
+    // The bytes unsealed after the current authentication. Responses containing the original file must not be cached.
     shared_ptr<DownloadProtectedOriginalPartResponseBody::Data> data_ {};
     // The HTTP status code returned for the request.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The processing result of the request. If the request fails, you can check the cause based on the code.
+    // The result of the request. If the request fails, refer to the code for the cause.
     shared_ptr<string> message_ {};
-    // The unique identifier of the request. Provide this ID when you troubleshoot issues.
+    // The unique identifier of the request. Provide this ID when troubleshooting issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

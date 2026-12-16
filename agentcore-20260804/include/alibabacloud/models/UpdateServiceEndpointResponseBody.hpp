@@ -154,15 +154,17 @@ namespace Models
 
 
       protected:
-        // The target agent ID. This parameter is returned when the target type is AGENT_VERSION.
+        // The ID of the target agent. This parameter is returned when the target type is AGENT_VERSION.
         shared_ptr<string> agentId_ {};
-        // The target agent version. This parameter is returned when the target type is AGENT_VERSION.
+        // The version number of the target agent. This parameter is returned when the target type is AGENT_VERSION.
         shared_ptr<string> agentVersion_ {};
-        // The collaboration component type. This parameter is returned when the target type is TEAM_COLLABORATION.
+        // The type of the collaboration component. This parameter is returned when the target type is TEAM_COLLABORATION.
         shared_ptr<string> collaborationComponent_ {};
-        // The workspace resource binding ID associated with the target collaboration component. This parameter is returned when the target type is TEAM_COLLABORATION.
+        // The ID of the workspace resource binding associated with the target collaboration component. This parameter is returned when the target type is TEAM_COLLABORATION.
         shared_ptr<string> resourceBindingId_ {};
-        // The target type. Valid values: AGENT_VERSION and TEAM_COLLABORATION.
+        // The target type. Valid values:
+        // - AGENT_VERSION
+        // - TEAM_COLLABORATION
         shared_ptr<string> targetType_ {};
       };
 
@@ -172,13 +174,17 @@ namespace Models
           DARABONBA_PTR_TO_JSON(dynamicPolicy, dynamicPolicy_);
           DARABONBA_PTR_TO_JSON(enabled, enabled_);
           DARABONBA_PTR_TO_JSON(maxSandboxCount, maxSandboxCount_);
+          DARABONBA_PTR_TO_JSON(minIdleSessions, minIdleSessions_);
           DARABONBA_PTR_TO_JSON(minSandboxCount, minSandboxCount_);
+          DARABONBA_PTR_TO_JSON(scalingMode, scalingMode_);
         };
         friend void from_json(const Darabonba::Json& j, ElasticityPolicy& obj) { 
           DARABONBA_PTR_FROM_JSON(dynamicPolicy, dynamicPolicy_);
           DARABONBA_PTR_FROM_JSON(enabled, enabled_);
           DARABONBA_PTR_FROM_JSON(maxSandboxCount, maxSandboxCount_);
+          DARABONBA_PTR_FROM_JSON(minIdleSessions, minIdleSessions_);
           DARABONBA_PTR_FROM_JSON(minSandboxCount, minSandboxCount_);
+          DARABONBA_PTR_FROM_JSON(scalingMode, scalingMode_);
         };
         ElasticityPolicy() = default ;
         ElasticityPolicy(const ElasticityPolicy &) = default ;
@@ -316,13 +322,13 @@ namespace Models
             protected:
               // The target maximum number of instances. This field is required. Valid values: 1 to 100.
               shared_ptr<int32_t> maxInstances_ {};
-              // The target minimum number of instances. This field is required. Valid values: 0 to 100. The value cannot be greater than maxInstances in the same item.
+              // The target minimum number of instances. This field is required. Valid values: 0 to 100. The value must not be greater than maxInstances in the same item.
               shared_ptr<int32_t> minInstances_ {};
-              // The list of days of the month. This field is required only for each trigger point of monthly. It cannot be empty and must be deduplicated. Valid values: integers from 1 to 31. Each row is selected independently. If a date does not exist in a month, it is not triggered and is not postponed to the end of the month. This field must be omitted for other cycles.
+              // The list of days of the month. This field is required only for each trigger point of monthly. It must not be empty and must be deduplicated. Valid values: integers from 1 to 31. Each row is selected independently. Dates that do not exist in the month do not trigger and are not postponed to the end of the month. This field must be omitted for other cycles.
               shared_ptr<vector<int32_t>> monthDays_ {};
               // The trigger time. This field is required. Format: HH:mm:ss. It is interpreted in the time zone of the policy, accurate to the minute, and the seconds are fixed at 00.
               shared_ptr<string> time_ {};
-              // The list of days of the week. This field is required only for each trigger point of weekly. It cannot be empty and must be deduplicated. Valid values: integers from 1 to 7, where 1 represents Monday and 7 represents Sunday. Each row is selected independently. This field must be omitted for other cycles.
+              // The list of days of the week. This field is required only for each trigger point of weekly. It must not be empty and must be deduplicated. Valid values: integers from 1 to 7, where 1 represents Monday and 7 represents Sunday. Each row is selected independently. This field must be omitted for other cycles.
               shared_ptr<vector<int32_t>> weekdays_ {};
             };
 
@@ -388,31 +394,21 @@ namespace Models
 
 
           protected:
-            // The validity end time. This field is required only when validity is set to range. The format is the same as startTime, the seconds are fixed at 00, and it must be later than startTime. The interval does not include the end time. If validity is set to forever, the start and end times must be omitted. Valid dates and cross-field constraints are validated by the console.
+            // The validity period end time. This field is required only when validity is set to range. The format is the same as startTime, the seconds are fixed at 00, and it must be later than startTime. The interval does not include the end time. Start and end times must be omitted for forever. Valid dates and cross-field constraints are verified by the console.
             shared_ptr<string> endTime_ {};
             // The policy identifier. This field is required and must be unique and stable within the endpoint. It is generated by the frontend when added, and retained during editing and retries.
             shared_ptr<string> id_ {};
-            // The policy priority. This field is required. Valid values:
-            // - 5: Normal.
-            // - 10: High.
-            // The default selection for a new policy is Normal. You must explicitly carry this value during submission, and no API default value is set. When the final dynamicPolicy.enabled is true, the validity periods of high-priority policies cannot overlap. End-to-end connection is allowed, and long-term high-priority policies can overlap with other high-priority policies. When disabled, overlapping drafts can be saved, and the final configuration is validated when re-enabled. The validity of other fields and trigger conflicts within the policy are always validated. priority must be explicitly provided.
+            // The policy priority. This field is required. Valid values: 5 for regular priority and 10 for high priority. The default selection for a new policy is regular. You must explicitly carry it during submission, and no API default value is set. When the final dynamicPolicy.enabled is set to true, the validity periods of high-priority policies must not overlap. End-to-end connection is allowed, and long-term high priority can overlap with other high priorities. When disabled, overlapping drafts can be saved, and the final configuration is verified when re-enabled. The validity of other fields and trigger conflicts within the policy are always verified. priority must be explicitly provided.
             shared_ptr<int32_t> priority_ {};
-            // The repeat cycle. This field is required. Valid values:
-            // - daily: Every day.
-            // - weekly: Every week.
-            // - monthly: Every month.
-            // Only submit the fields corresponding to the specified cycle.
+            // The repeat cycle. This field is required. Valid values: daily, weekly, and monthly. Submit only the fields corresponding to the specified cycle.
             shared_ptr<string> repeat_ {};
-            // The validity start time. This field is required only when validity is set to range. Format: YYYY-MM-DDTHH:mm:ss in the policy time zone, without a time zone offset, and the seconds are fixed at 00. The interval includes the start time. Editing retains the existing past start time and does not reject updates or retries because it is earlier than the current time.
+            // The validity period start time. This field is required only when validity is set to range. Format: YYYY-MM-DDTHH:mm:ss in the policy time zone, without a time zone offset, and the seconds are fixed at 00. The interval includes the start time. Editing retains the existing past start time and does not reject updates or retries because it is earlier than the current time.
             shared_ptr<string> startTime_ {};
-            // The periodic trigger time points. This field is required and cannot be empty. Each item must be complete. The day of the week or day of the month is configured independently for each item. Within the same policy, identical time values for daily conflict. For weekly and monthly, conflicts occur only when the time values are identical and the date sets intersect. This is validated by the console.
+            // The cycle trigger time points. This field is required and must not be empty. Each item must be complete. The day of the week or day of the month is configured independently for each item. Within the same policy, daily conflicts occur when the time is the same. weekly and monthly conflicts occur only when the time is the same and the date sets intersect. This is verified by the console.
             shared_ptr<vector<Policies::TimePoints>> timePoints_ {};
             // The policy time zone. This field is required and must be a valid IANA time zone. All dates and times in this policy are interpreted in this time zone.
             shared_ptr<string> timeZone_ {};
-            // The policy validity period type. This field is required. Valid values:
-            // - forever: Long-term validity.
-            // - range: Short-term validity.
-            // After expiration, the policy and its trigger results exit the current calculation, and the remaining policies are recalculated. If no candidates exist, the basic values are restored. The saved configuration is not automatically deleted.
+            // The policy validity period type. This field is required. Valid values: forever for long-term validity and range for short-term validity. After expiration, the policy and its trigger results exit the current calculation, and the remaining policies are recalculated. If no candidates exist, the basic values are restored, and the saved configurations are not automatically deleted.
             shared_ptr<string> validity_ {};
           };
 
@@ -435,14 +431,14 @@ namespace Models
 
 
         protected:
-          // Specifies whether to enable the dynamic policy. This field is required during creation. If omitted during an update, the original value is retained. Disabling it retains existing policies and restores the basic upper and lower limits. Re-enabling it triggers immediate calculation. When finally enabled, policies cannot be empty.
+          // Specifies whether to enable the dynamic policy. This field is required during creation. If omitted during an update, the original value is retained. Disabling it retains existing policies and restores the basic upper and lower limits. Re-enabling it triggers immediate calculation. When it is finally enabled, policies must not be empty.
           shared_ptr<bool> enabled_ {};
-          // The complete list of dynamic policies. This field is required during creation. If omitted during an update, the original list is retained. If passed, it replaces the entire list and is not merged by ID. To clear the list, you must ensure that the final enabled is false. Each item must be complete. Conditional requirements and cross-field constraints are validated by the server. The display order does not serve as priority.
+          // The complete list of dynamic policies. This field is required during creation. If omitted during an update, the original list is retained. If passed, it replaces the entire list and is not merged by ID. To clear the list, you must ensure that the final enabled is set to false. Each item must be complete. Conditional requirements and cross-field constraints are verified by the server. The display order does not serve as priority.
           shared_ptr<vector<DynamicPolicy::Policies>> policies_ {};
         };
 
         virtual bool empty() const override { return this->dynamicPolicy_ == nullptr
-        && this->enabled_ == nullptr && this->maxSandboxCount_ == nullptr && this->minSandboxCount_ == nullptr; };
+        && this->enabled_ == nullptr && this->maxSandboxCount_ == nullptr && this->minIdleSessions_ == nullptr && this->minSandboxCount_ == nullptr && this->scalingMode_ == nullptr; };
         // dynamicPolicy Field Functions 
         bool hasDynamicPolicy() const { return this->dynamicPolicy_ != nullptr;};
         void deleteDynamicPolicy() { this->dynamicPolicy_ = nullptr;};
@@ -466,6 +462,13 @@ namespace Models
         inline ElasticityPolicy& setMaxSandboxCount(int32_t maxSandboxCount) { DARABONBA_PTR_SET_VALUE(maxSandboxCount_, maxSandboxCount) };
 
 
+        // minIdleSessions Field Functions 
+        bool hasMinIdleSessions() const { return this->minIdleSessions_ != nullptr;};
+        void deleteMinIdleSessions() { this->minIdleSessions_ = nullptr;};
+        inline int32_t getMinIdleSessions() const { DARABONBA_PTR_GET_DEFAULT(minIdleSessions_, 0) };
+        inline ElasticityPolicy& setMinIdleSessions(int32_t minIdleSessions) { DARABONBA_PTR_SET_VALUE(minIdleSessions_, minIdleSessions) };
+
+
         // minSandboxCount Field Functions 
         bool hasMinSandboxCount() const { return this->minSandboxCount_ != nullptr;};
         void deleteMinSandboxCount() { this->minSandboxCount_ = nullptr;};
@@ -473,15 +476,29 @@ namespace Models
         inline ElasticityPolicy& setMinSandboxCount(int32_t minSandboxCount) { DARABONBA_PTR_SET_VALUE(minSandboxCount_, minSandboxCount) };
 
 
+        // scalingMode Field Functions 
+        bool hasScalingMode() const { return this->scalingMode_ != nullptr;};
+        void deleteScalingMode() { this->scalingMode_ = nullptr;};
+        inline string getScalingMode() const { DARABONBA_PTR_GET_DEFAULT(scalingMode_, "") };
+        inline ElasticityPolicy& setScalingMode(string scalingMode) { DARABONBA_PTR_SET_VALUE(scalingMode_, scalingMode) };
+
+
       protected:
-        // The saved dynamic configuration. If the base configuration before the feature release lacks dynamicPolicy, it is supplemented with enabled=false and policies=[].
+        // The saved dynamic configuration. If the base configuration before the requirement goes online lacks the dynamicPolicy parameter, it is supplemented with enabled=false and policies=[].
         shared_ptr<ElasticityPolicy::DynamicPolicy> dynamicPolicy_ {};
-        // Specifies whether to enable the entire automatic elasticity mode. This field is independent of dynamicPolicy.enabled. If omitted during an update, the original value is retained.
+        // Specifies whether to enable the overall auto-elasticity mode. This field is independent of dynamicPolicy.enabled. If omitted during an update, the original value is retained.
         shared_ptr<bool> enabled_ {};
-        // The saved or backfilled base maximum number of instances. The value cannot be less than minSandboxCount. Historical values can exceed 100 and are not truncated when read. The base value is used when dynamic scaling is disabled or no candidates are available.
+        // The saved or backfilled base maximum number of instances. The value cannot be less than minSandboxCount. The historical value may exceed 100 and is not truncated when read. The base value is used when dynamic scaling is disabled or no candidate is available.
         shared_ptr<int32_t> maxSandboxCount_ {};
-        // The saved or backfilled base minimum number of instances. The value must be a non-negative integer and cannot be greater than maxSandboxCount. Historical values can exceed 100 and are not truncated when read. A newly written complete configuration must still meet the 0 to 100 range.
+        // The saved target value. The historical default value is backfilled as 0, and the original value is retained when switching to scheduled scaling.
+        shared_ptr<int32_t> minIdleSessions_ {};
+        // The saved or backfilled base minimum number of instances. The value must be a non-negative integer and cannot be greater than maxSandboxCount. The historical value may exceed 100 and is not truncated when read. A newly written complete configuration must still meet the requirement of 0 to 100.
         shared_ptr<int32_t> minSandboxCount_ {};
+        // The scaling mode. Valid values:
+        // - SESSION_WATERLINE: scales based on the number of idle sessions.
+        // - SCHEDULED: schedules based on timed rules.
+        // For legacy requests, the value is derived based on the dynamicPolicy switch and non-empty rules.
+        shared_ptr<string> scalingMode_ {};
       };
 
       class Authentication : public Darabonba::Model {
@@ -514,7 +531,7 @@ namespace Models
       protected:
         // The authentication method. Valid values:
         // - NONE: No authentication is required.
-        // - API_KEY: Authentication is performed by passing an API key in the x-api-key request header.
+        // - API_KEY: Authentication is performed by passing the API key in the x-api-key request header.
         shared_ptr<string> type_ {};
       };
 
@@ -574,9 +591,14 @@ namespace Models
 
 
       protected:
-        // The access URL type. Valid values: INTERNET and VPC.
+        // The type of the access URL. Valid values:
+        // - INTERNET
+        // - VPC
         shared_ptr<string> accessType_ {};
-        // The access URL status. Valid values: CREATING, READY, and DEGRADED.
+        // The status of the access URL. Valid values:
+        // - CREATING
+        // - READY
+        // - DEGRADED
         shared_ptr<string> status_ {};
         // The reason for the access URL status. The specific reason is returned when the status is abnormal.
         shared_ptr<string> statusReason_ {};
@@ -715,25 +737,31 @@ namespace Models
       shared_ptr<Data::Authentication> authentication_ {};
       // The creation time in UTC format compliant with RFC 3339.
       shared_ptr<string> createdAt_ {};
-      // The read-only current number of instances. The Get operation queries RM sandboxPhaseCounts.RUNNING based on the endpoint runtimeKey. The Create and Update operations return null. The value is a non-negative integer. If the statistics are unavailable, null is returned. The value is not replaced by the base upper and lower limits, target quantity, or READY status. Unavailable statistics do not block submission.
+      // Read-only. For Get operations, queries the RM sandboxPhaseCounts.RUNNING value by endpoint runtimeKey. For Create and Update operations, returns null. A non-negative integer. Returns null when statistics are unavailable. The value is not replaced by baseline limits, target counts, or the READY status. Unavailable statistics do not block submission.
       shared_ptr<int32_t> currentInstances_ {};
-      // The effective public access setting derived from combining publicAccessEnabled with the workspace-level public access limit. Returns true only when both settings allow public access. This field only indicates the policy target and does not indicate that the public endpoint has been fully provisioned. For the actual status, refer to accessUrls and status.
+      // The result of combining publicAccessEnabled with the workspace public inbound access limit. Returns true when both allow public inbound access. This field only indicates the policy target and does not mean that the public endpoint has been published. For the actual status, refer to accessUrls and status.
       shared_ptr<bool> effectivePublicAccessEnabled_ {};
-      // The configuration used for edit backfill, which is not the currently effective upper and lower limits or the actual number of instances. The Get operation preferentially returns the saved configuration. If no configuration is saved, an endpoint that supports elasticity backfills the base values from the expected runtime frozen configuration or the bound version configuration when the runtime is not yet established. Successful publication is not required. The value is null when the source is temporarily unavailable or no applicable configuration exists, but the status and statusReason are still returned. The Create and Update operations return only the saved configuration, and the value is null if no configuration is saved. The historical base capacity can exceed 100 and is not truncated when read.
+      // The configuration is used for edit backfill and does not represent the currently effective upper and lower limits or the actual number of instances. The Get operation preferentially returns the saved configuration. If no configuration is saved, an endpoint that supports elasticity backfills the base values from the frozen configuration of the expected runtime or the binding version configuration when the runtime is not yet established, without requiring a successful publication. If the source is temporarily unavailable or no applicable configuration exists, the value is null, but the status and statusReason are still returned. The Create and Update operations return only the saved configuration, and the value is null if no configuration is saved. The historical base capacity may exceed 100 and is not truncated when read.
       shared_ptr<Data::ElasticityPolicy> elasticityPolicy_ {};
-      // The service endpoint type. Valid values:
-      // - DEFAULT: The default endpoint created and maintained by the platform.
-      // - NAMED: The named endpoint explicitly created by the user.
+      // The type of the service endpoint. Valid values:
+      // - DEFAULT: the default endpoint created and maintained by the platform.
+      // - NAMED: the named endpoint explicitly created by the user.
       shared_ptr<string> endpointType_ {};
-      // The service endpoint name. The name must be unique within the workspace and 1 to 128 characters in length.
+      // The name of the service endpoint. The name must be unique within the workspace and be 1 to 128 characters in length.
       shared_ptr<string> name_ {};
-      // The expected public access setting configured by the user on the service endpoint. Returns true for legacy service endpoints that have not been configured. This field only indicates the configuration expectation. For the actual availability of the public endpoint, refer to accessUrls and status.
+      // The expected public inbound access setting configured by the user on the service endpoint. Returns true for legacy service endpoints where this setting was not configured. This field only indicates the configuration expectation. For the actual availability of the public endpoint, refer to accessUrls and status.
       shared_ptr<bool> publicAccessEnabled_ {};
       // The region ID of the service endpoint.
       shared_ptr<string> regionId_ {};
-      // The service endpoint ID.
+      // The ID of the service endpoint.
       shared_ptr<string> serviceEndpointId_ {};
-      // The service endpoint status. Valid values: CREATING, READY, UPDATING, DEGRADED, DISABLED, and DELETING.
+      // The status of the service endpoint. Valid values:
+      // - CREATING
+      // - READY
+      // - UPDATING
+      // - DEGRADED
+      // - DISABLED
+      // - DELETING
       shared_ptr<string> status_ {};
       // The reason for the service endpoint status. The specific reason is returned when the status is abnormal.
       shared_ptr<string> statusReason_ {};
@@ -741,7 +769,7 @@ namespace Models
       shared_ptr<Data::Target> target_ {};
       // The time of the last modification in UTC format compliant with RFC 3339.
       shared_ptr<string> updatedAt_ {};
-      // The workspace ID.
+      // The ID of the workspace.
       shared_ptr<string> workspaceId_ {};
     };
 

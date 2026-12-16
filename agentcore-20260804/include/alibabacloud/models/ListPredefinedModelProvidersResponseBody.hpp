@@ -96,13 +96,13 @@ namespace Models
 
 
     protected:
-      // The default model service endpoint of the provider.
+      // The default model service endpoint for the provider.
       shared_ptr<string> defaultEndpoint_ {};
-      // The default model invocation protocol of the provider.
+      // The default model invocation protocol for the provider.
       shared_ptr<string> defaultProtocol_ {};
       // The display name of the model provider.
       shared_ptr<string> displayName_ {};
-      // The model provider type.
+      // The type of the model provider.
       shared_ptr<string> providerType_ {};
     };
 
@@ -153,13 +153,13 @@ namespace Models
 
 
   protected:
-    // The business status code. The value is SUCCESS if the request is successful.
+    // The business status code. The value is SUCCESS for a successful request.
     shared_ptr<string> code_ {};
     // The list of predefined model providers.
     shared_ptr<vector<ListPredefinedModelProvidersResponseBody::Data>> data_ {};
-    // The HTTP status code. The value is 200 if the request is successful.
+    // The HTTP status code. The value is 200 for a successful request.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The request processing result message.
+    // The request result message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -70,7 +70,7 @@ namespace Models
     shared_ptr<int32_t> maxResults_ {};
     // The cursor used to query the next page.
     shared_ptr<string> nextToken_ {};
-    // The ID of the resource group. If you specify this parameter, only workspaces that belong to the resource group are returned.
+    // If specified, only workspaces that belong to the resource group are returned.
     shared_ptr<string> resourceGroupId_ {};
     // The number of workspaces to skip.
     shared_ptr<int32_t> skip_ {};

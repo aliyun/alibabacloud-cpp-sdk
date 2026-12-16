@@ -103,21 +103,21 @@ namespace Models
 
 
   protected:
-    // Filters by the target agent ID.
+    // Filters the results by target agent ID.
     shared_ptr<string> agentId_ {};
-    // Filters by the target agent version.
+    // Filters the results by target agent version number.
     shared_ptr<string> agentVersion_ {};
-    // Filters by collaboration component type. Valid values: MATRIX_CLIENT, MATRIX_FEDERATION, and ELEMENT_WEB.
+    // Filters the results by collaboration component type. Valid values: MATRIX_CLIENT, MATRIX_FEDERATION, and ELEMENT_WEB.
     shared_ptr<string> collaborationComponent_ {};
     // The maximum number of records to return per page. Valid values: 1 to 100. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The cursor used to query the next page. Do not specify this parameter for the first call. For subsequent calls, specify the nextToken value returned from the previous call.
+    // The cursor for querying the next page. Do not specify this parameter for the first call. For subsequent calls, specify the nextToken value returned from the previous call.
     shared_ptr<string> nextToken_ {};
-    // Filters by the workspace resource binding ID of the target collaboration component.
+    // Filters the results by the workspace resource binding ID of the target collaboration component.
     shared_ptr<string> resourceBindingId_ {};
-    // Filters by service endpoint status. Valid values: CREATING, READY, UPDATING, DEGRADED, DISABLED, and DELETING.
+    // Filters the results by service endpoint status. Valid values: CREATING, READY, UPDATING, DEGRADED, DISABLED, and DELETING.
     shared_ptr<string> status_ {};
-    // Filters by target type. Valid values: AGENT_VERSION and TEAM_COLLABORATION.
+    // Filters the results by target type. Valid values: AGENT_VERSION and TEAM_COLLABORATION.
     shared_ptr<string> targetType_ {};
   };
 

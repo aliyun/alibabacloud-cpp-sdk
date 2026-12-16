@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // 使用上传分片时相同的资产 ID、文件大小和校验值。
+    // The original document information. You must use the same asset ID, file size, and checksum as those used when uploading the chunks.
     // 
     // This parameter is required.
     shared_ptr<string> bodyShrink_ {};

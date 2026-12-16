@@ -83,12 +83,16 @@ namespace Models
         class Vpc : public Darabonba::Model {
         public:
           friend void to_json(Darabonba::Json& j, const Vpc& obj) { 
+            DARABONBA_PTR_TO_JSON(egressSecurityGroupId, egressSecurityGroupId_);
             DARABONBA_PTR_TO_JSON(enabled, enabled_);
+            DARABONBA_PTR_TO_JSON(ingressSecurityGroupId, ingressSecurityGroupId_);
             DARABONBA_PTR_TO_JSON(vSwitchIds, vSwitchIds_);
             DARABONBA_PTR_TO_JSON(vpcId, vpcId_);
           };
           friend void from_json(const Darabonba::Json& j, Vpc& obj) { 
+            DARABONBA_PTR_FROM_JSON(egressSecurityGroupId, egressSecurityGroupId_);
             DARABONBA_PTR_FROM_JSON(enabled, enabled_);
+            DARABONBA_PTR_FROM_JSON(ingressSecurityGroupId, ingressSecurityGroupId_);
             DARABONBA_PTR_FROM_JSON(vSwitchIds, vSwitchIds_);
             DARABONBA_PTR_FROM_JSON(vpcId, vpcId_);
           };
@@ -103,13 +107,27 @@ namespace Models
           };
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-          virtual bool empty() const override { return this->enabled_ == nullptr
-        && this->vSwitchIds_ == nullptr && this->vpcId_ == nullptr; };
+          virtual bool empty() const override { return this->egressSecurityGroupId_ == nullptr
+        && this->enabled_ == nullptr && this->ingressSecurityGroupId_ == nullptr && this->vSwitchIds_ == nullptr && this->vpcId_ == nullptr; };
+          // egressSecurityGroupId Field Functions 
+          bool hasEgressSecurityGroupId() const { return this->egressSecurityGroupId_ != nullptr;};
+          void deleteEgressSecurityGroupId() { this->egressSecurityGroupId_ = nullptr;};
+          inline string getEgressSecurityGroupId() const { DARABONBA_PTR_GET_DEFAULT(egressSecurityGroupId_, "") };
+          inline Vpc& setEgressSecurityGroupId(string egressSecurityGroupId) { DARABONBA_PTR_SET_VALUE(egressSecurityGroupId_, egressSecurityGroupId) };
+
+
           // enabled Field Functions 
           bool hasEnabled() const { return this->enabled_ != nullptr;};
           void deleteEnabled() { this->enabled_ = nullptr;};
           inline bool getEnabled() const { DARABONBA_PTR_GET_DEFAULT(enabled_, false) };
           inline Vpc& setEnabled(bool enabled) { DARABONBA_PTR_SET_VALUE(enabled_, enabled) };
+
+
+          // ingressSecurityGroupId Field Functions 
+          bool hasIngressSecurityGroupId() const { return this->ingressSecurityGroupId_ != nullptr;};
+          void deleteIngressSecurityGroupId() { this->ingressSecurityGroupId_ = nullptr;};
+          inline string getIngressSecurityGroupId() const { DARABONBA_PTR_GET_DEFAULT(ingressSecurityGroupId_, "") };
+          inline Vpc& setIngressSecurityGroupId(string ingressSecurityGroupId) { DARABONBA_PTR_SET_VALUE(ingressSecurityGroupId_, ingressSecurityGroupId) };
 
 
           // vSwitchIds Field Functions 
@@ -129,8 +147,12 @@ namespace Models
 
 
         protected:
+          // The updated egress security group ID. If not specified, the current egress security group is retained. If a target security group ID is specified, the egress security group is changed to the specified one. The system verifies that the security group exists and matches the tenant, region, and current VPC of the workspace. Otherwise, InvalidParameter is returned. This parameter only processes egress security group changes for the current VPC. There is no restore-to-default operation for the egress direction.
+          shared_ptr<string> egressSecurityGroupId_ {};
           // Specifies whether to enable VPC networking.
           shared_ptr<bool> enabled_ {};
+          // The updated ingress security group ID. If not specified, the current ingress security group is retained. If a target security group ID is specified, the ingress security group is changed to the specified one. The system verifies that the security group exists and matches the tenant, region, and current VPC of the workspace. Otherwise, InvalidParameter is returned. This parameter only processes ingress security group changes for the current VPC.
+          shared_ptr<string> ingressSecurityGroupId_ {};
           // The list of vSwitch IDs. When VPC networking is enabled, the list must contain at least one vSwitch, and all vSwitches must belong to the VPC specified by VpcId.
           shared_ptr<vector<string>> vSwitchIds_ {};
           // The ID of the user VPC.
@@ -170,11 +192,11 @@ namespace Models
 
 
       protected:
-        // Specifies whether to enable private ingress access. A VPC must be bound when this feature is enabled. If this parameter is not specified, the original value is retained.
+        // Specifies whether to enable private network ingress. A VPC must be bound when this feature is enabled. If not specified, the original value is retained.
         shared_ptr<bool> privateIngressEnabled_ {};
-        // Specifies whether to allow public egress access from the platform. If this parameter is not specified, the original value is retained. Disabling this feature asynchronously cascades to disable the public network switch for agents. Re-enabling this feature does not automatically restore the agent switch. This parameter only controls the use of the platform public egress endpoint for the latest versions of managed and custom agents. It does not control fixed historical versions, model or MCP proxy egress endpoints, or the public egress endpoint of the user VPC.
+        // If not specified, the original value is retained. Disabling this feature asynchronously cascades to disable the public network switch for agents. Re-enabling it does not automatically restore the agent switch. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
         shared_ptr<bool> publicEgressEnabled_ {};
-        // Specifies whether to allow public ingress access. If this parameter is not specified, the original value is retained. This parameter can be modified together with PublicEgressEnabled in the same request and takes effect asynchronously through a unified task. After this feature is disabled, the public ingress endpoints of all agent endpoints in the workspace are closed. After this feature is re-enabled, the original public ingress endpoints are restored. INNER_DIRECT and user VPC ingress endpoints are not affected. Collaboration and Element Web ingress endpoints are not controlled by this parameter. If this parameter is set to false, the workspace VPC must be enabled. The network configuration is validated based on the merged result of the existing configuration and the current request. If the existing VPC configuration remains enabled, you can submit only publicIngressEnabled=false without resubmitting the VPC configuration.
+        // If not specified, the original value is retained. This parameter can be modified together with PublicEgressEnabled in the same request and takes effect asynchronously through a unified task. When disabled, the public network ingress for all agent endpoints in the workspace is closed. When re-enabled, the original public network ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter. When set to false, the workspace VPC must be enabled. Validation is performed based on the merged network configuration of the existing configuration and the current request. If the existing VPC configuration remains enabled, you can submit only publicIngressEnabled=false without resubmitting the VPC configuration.
         shared_ptr<bool> publicIngressEnabled_ {};
         // The VPC network configuration of the user.
         shared_ptr<NetworkConfiguration::Vpc> vpc_ {};
@@ -231,11 +253,11 @@ namespace Models
 
 
   protected:
-    // The ID of the region where the workspace resides.
+    // The region ID of the workspace.
     shared_ptr<string> regionId_ {};
     // The request body for updating a workspace.
     shared_ptr<UpdateWorkspaceRequest::Body> body_ {};
-    // The client token used to ensure idempotence.
+    // The client idempotency token.
     shared_ptr<string> clientToken_ {};
   };
 

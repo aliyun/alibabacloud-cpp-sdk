@@ -70,9 +70,9 @@ namespace Models
     shared_ptr<string> bodyShrink_ {};
     // The client idempotency token.
     shared_ptr<string> clientToken_ {};
-    // The region ID where the workspace is located.
+    // The ID of the region where the workspace is located.
     shared_ptr<string> regionId_ {};
-    // The resource group to which the workspace belongs. If omitted, the default resource group of the account is used.
+    // Specifies the resource group to which the workspace belongs when it is created. If this parameter is omitted, the default resource group of the account is used.
     shared_ptr<string> resourceGroupId_ {};
   };
 

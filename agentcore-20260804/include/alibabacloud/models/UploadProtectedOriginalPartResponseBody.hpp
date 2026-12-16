@@ -104,15 +104,15 @@ namespace Models
 
 
     protected:
-      // 完整文件原始字节的 SHA-256，64 位小写十六进制。
+      // The SHA-256 hash of the raw bytes of the complete file, represented as a 64-character lowercase hexadecimal string.
       shared_ptr<string> fileSha256_ {};
-      // 解码后的总字节数，范围为 1 至 52428800。
+      // The total number of bytes after decoding. Valid values: 1 to 52428800.
       shared_ptr<int64_t> fileSize_ {};
-      // 按 4 MiB 计算，末片可以更小。
+      // The total number of parts calculated based on a size of 4 MiB per part. The last part can be smaller.
       shared_ptr<int32_t> partCount_ {};
-      // 从 1 开始，最多 13 片。
+      // The sequence number of the part, starting from 1. A maximum of 13 parts are supported.
       shared_ptr<int32_t> partNumber_ {};
-      // 本片原始字节的 SHA-256，64 位小写十六进制。
+      // The SHA-256 hash of the raw bytes of the current part, represented as a 64-character lowercase hexadecimal string.
       shared_ptr<string> partSha256_ {};
     };
 
@@ -163,17 +163,17 @@ namespace Models
 
 
   protected:
-    // 请求成功时返回 SUCCESS，失败时返回对应的错误码。
+    // The business status code. Returns SUCCESS if the request succeeds, or the corresponding error code if the request fails.
     shared_ptr<string> code_ {};
-    // 只确认本片已保存。全部分片上传后再提交原件。
+    // Confirms only that the current part is saved. Submit the original file after all parts are uploaded.
     shared_ptr<UploadProtectedOriginalPartResponseBody::Data> data_ {};
-    // 本次请求返回的 HTTP 状态码。
+    // The HTTP status code returned for the request.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // 请求的处理结果。请求失败时，可结合 code 查看原因。
+    // The processing result of the request. If the request fails, you can check the cause based on the code.
     shared_ptr<string> message_ {};
-    // 本次请求的唯一标识。排查问题时，请提供此 ID。
+    // The unique identifier of the request. Provide this ID when you troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // 返回 true 表示当前分片已保存。全部分片上传成功后，请调用 CompleteProtectedOriginalUpload 合并原件。
+    // Indicates whether the request is successful. A value of true indicates that the current part is saved. After all parts are uploaded, call CompleteProtectedOriginalUpload to merge the original file.
     shared_ptr<bool> success_ {};
   };
 

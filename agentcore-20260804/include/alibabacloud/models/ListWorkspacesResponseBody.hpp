@@ -107,12 +107,16 @@ namespace Models
         class Vpc : public Darabonba::Model {
         public:
           friend void to_json(Darabonba::Json& j, const Vpc& obj) { 
+            DARABONBA_PTR_TO_JSON(egressSecurityGroupId, egressSecurityGroupId_);
             DARABONBA_PTR_TO_JSON(enabled, enabled_);
+            DARABONBA_PTR_TO_JSON(ingressSecurityGroupId, ingressSecurityGroupId_);
             DARABONBA_PTR_TO_JSON(vSwitchIds, vSwitchIds_);
             DARABONBA_PTR_TO_JSON(vpcId, vpcId_);
           };
           friend void from_json(const Darabonba::Json& j, Vpc& obj) { 
+            DARABONBA_PTR_FROM_JSON(egressSecurityGroupId, egressSecurityGroupId_);
             DARABONBA_PTR_FROM_JSON(enabled, enabled_);
+            DARABONBA_PTR_FROM_JSON(ingressSecurityGroupId, ingressSecurityGroupId_);
             DARABONBA_PTR_FROM_JSON(vSwitchIds, vSwitchIds_);
             DARABONBA_PTR_FROM_JSON(vpcId, vpcId_);
           };
@@ -127,13 +131,27 @@ namespace Models
           };
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-          virtual bool empty() const override { return this->enabled_ == nullptr
-        && this->vSwitchIds_ == nullptr && this->vpcId_ == nullptr; };
+          virtual bool empty() const override { return this->egressSecurityGroupId_ == nullptr
+        && this->enabled_ == nullptr && this->ingressSecurityGroupId_ == nullptr && this->vSwitchIds_ == nullptr && this->vpcId_ == nullptr; };
+          // egressSecurityGroupId Field Functions 
+          bool hasEgressSecurityGroupId() const { return this->egressSecurityGroupId_ != nullptr;};
+          void deleteEgressSecurityGroupId() { this->egressSecurityGroupId_ = nullptr;};
+          inline string getEgressSecurityGroupId() const { DARABONBA_PTR_GET_DEFAULT(egressSecurityGroupId_, "") };
+          inline Vpc& setEgressSecurityGroupId(string egressSecurityGroupId) { DARABONBA_PTR_SET_VALUE(egressSecurityGroupId_, egressSecurityGroupId) };
+
+
           // enabled Field Functions 
           bool hasEnabled() const { return this->enabled_ != nullptr;};
           void deleteEnabled() { this->enabled_ = nullptr;};
           inline bool getEnabled() const { DARABONBA_PTR_GET_DEFAULT(enabled_, false) };
           inline Vpc& setEnabled(bool enabled) { DARABONBA_PTR_SET_VALUE(enabled_, enabled) };
+
+
+          // ingressSecurityGroupId Field Functions 
+          bool hasIngressSecurityGroupId() const { return this->ingressSecurityGroupId_ != nullptr;};
+          void deleteIngressSecurityGroupId() { this->ingressSecurityGroupId_ = nullptr;};
+          inline string getIngressSecurityGroupId() const { DARABONBA_PTR_GET_DEFAULT(ingressSecurityGroupId_, "") };
+          inline Vpc& setIngressSecurityGroupId(string ingressSecurityGroupId) { DARABONBA_PTR_SET_VALUE(ingressSecurityGroupId_, ingressSecurityGroupId) };
 
 
           // vSwitchIds Field Functions 
@@ -153,8 +171,12 @@ namespace Models
 
 
         protected:
+          // The ID of the VPC egress security group.
+          shared_ptr<string> egressSecurityGroupId_ {};
           // Indicates whether the VPC network is enabled.
           shared_ptr<bool> enabled_ {};
+          // The ID of the VPC ingress security group.
+          shared_ptr<string> ingressSecurityGroupId_ {};
           // The list of vSwitch IDs.
           shared_ptr<vector<string>> vSwitchIds_ {};
           // The ID of the user VPC.
@@ -194,13 +216,13 @@ namespace Models
 
 
       protected:
-        // The configuration value of the private ingress switch.
+        // The configuration value of the private network ingress switch.
         shared_ptr<bool> privateIngressEnabled_ {};
-        // The returned value is the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the change failed in the current round. This setting only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
+        // Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public network egress of the platform. It does not control fixed historical versions, model or MCP proxy egresses, or the public network egress of the user VPC.
         shared_ptr<bool> publicEgressEnabled_ {};
-        // The returned value is the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. If disabled, the public ingress of all agent endpoints in the workspace is closed. If re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this setting.
+        // Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this feature is disabled, the public network ingress for all agent endpoints in the workspace is disabled. After it is re-enabled, the original public network ingress is restored. INNER_DIRECT and user VPC ingresses are not affected. Collaboration and Element Web ingresses are not controlled by this parameter.
         shared_ptr<bool> publicIngressEnabled_ {};
-        // The VPC network configuration of the user.
+        // The network configuration of the user VPC.
         shared_ptr<NetworkConfiguration::Vpc> vpc_ {};
       };
 
@@ -266,21 +288,21 @@ namespace Models
 
 
     protected:
-      // The creation time. The time follows the RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
+      // The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
       shared_ptr<string> createTime_ {};
-      // The name of the workspace.
+      // The workspace name.
       shared_ptr<string> name_ {};
       // The network configuration of the workspace.
       shared_ptr<Items::NetworkConfiguration> networkConfiguration_ {};
-      // The ID of the region where the workspace resides.
+      // The ID of the region where the workspace is located.
       shared_ptr<string> regionId_ {};
       // The ID of the resource group to which the workspace belongs.
       shared_ptr<string> resourceGroupId_ {};
-      // The status of the workspace. Valid values: Initializing, Initialized, Deleting, and Deleted.
+      // The workspace status. Valid values: Initializing, Initialized, Deleting, and Deleted.
       shared_ptr<string> status_ {};
       // The ID of the tenant to which the workspace belongs.
       shared_ptr<string> tenantId_ {};
-      // The ID of the workspace.
+      // The workspace ID.
       shared_ptr<string> workspaceId_ {};
     };
 
@@ -357,19 +379,19 @@ namespace Models
     shared_ptr<string> code_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The list of workspaces.
+    // The workspace list.
     shared_ptr<vector<ListWorkspacesResponseBody::Items>> items_ {};
-    // The maximum number of records per page used in this request.
+    // The maximum number of records per page used in the current request.
     shared_ptr<int32_t> maxResults_ {};
     // The response message.
     shared_ptr<string> message_ {};
     // The cursor for the next page. This parameter is empty if no next page exists.
     shared_ptr<string> nextToken_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
-    // The total number of workspaces that meet the query conditions.
+    // The total number of workspaces that match the query conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

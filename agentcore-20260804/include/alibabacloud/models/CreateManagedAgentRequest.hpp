@@ -39,6 +39,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(accessScope, accessScope_);
         DARABONBA_PTR_TO_JSON(agenticFsMounts, agenticFsMounts_);
         DARABONBA_PTR_TO_JSON(contextConfiguration, contextConfiguration_);
+        DARABONBA_PTR_TO_JSON(defaultEndpointElasticityPolicy, defaultEndpointElasticityPolicy_);
         DARABONBA_PTR_TO_JSON(description, description_);
         DARABONBA_PTR_TO_JSON(environment, environment_);
         DARABONBA_PTR_TO_JSON(harness, harness_);
@@ -60,6 +61,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(accessScope, accessScope_);
         DARABONBA_PTR_FROM_JSON(agenticFsMounts, agenticFsMounts_);
         DARABONBA_PTR_FROM_JSON(contextConfiguration, contextConfiguration_);
+        DARABONBA_PTR_FROM_JSON(defaultEndpointElasticityPolicy, defaultEndpointElasticityPolicy_);
         DARABONBA_PTR_FROM_JSON(description, description_);
         DARABONBA_PTR_FROM_JSON(environment, environment_);
         DARABONBA_PTR_FROM_JSON(harness, harness_);
@@ -192,11 +194,11 @@ namespace Models
 
 
         protected:
-          // The name of the template in the AI Registry.
+          // The name of the template in the AI registry.
           // 
           // This parameter is required.
           shared_ptr<string> name_ {};
-          // The version of the template in the AI Registry.
+          // The version of the template in the AI registry.
           shared_ptr<string> version_ {};
         };
 
@@ -211,7 +213,7 @@ namespace Models
 
 
       protected:
-        // The AI Registry template configuration.
+        // The AI registry template configuration.
         shared_ptr<Template::AiRegistry> aiRegistry_ {};
       };
 
@@ -383,9 +385,9 @@ namespace Models
 
 
         protected:
-          // The type of the version selector.
+          // The type of the version selector. Valid values: LABEL (select by tag) and VERSION (select by specific version).
           shared_ptr<string> type_ {};
-          // The value of the selector. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.
+          // The value of the selector. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.
           shared_ptr<string> value_ {};
         };
 
@@ -426,9 +428,9 @@ namespace Models
         // 
         // This parameter is required.
         shared_ptr<string> name_ {};
-        // The source type of the skill.
+        // The source type of the skill. Valid values: REFERENCE (references the AI Registry) and STATIC (statically provided with the package).
         shared_ptr<string> sourceType_ {};
-        // The skill version field for backward compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this field in combination with sourceType.
+        // The skill version field for compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this parameter in combination with sourceType.
         shared_ptr<string> version_ {};
         // The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
         shared_ptr<Skills::VersionSelector> versionSelector_ {};
@@ -497,7 +499,7 @@ namespace Models
         protected:
           // The name of the request header for session identification. This parameter is required when type is set to ISOLATED_HEADER_FIELD and must be a valid HTTP request header name. Do not specify this parameter for other policies.
           shared_ptr<string> headerName_ {};
-          // The type of the session policy.
+          // The session policy type.
           // 
           // This parameter is required.
           shared_ptr<string> type_ {};
@@ -608,7 +610,7 @@ namespace Models
 
 
         protected:
-          // The compute specifications.
+          // The compute specification.
           // 
           // This parameter is required.
           shared_ptr<string> computeClass_ {};
@@ -648,7 +650,7 @@ namespace Models
         // 
         // This parameter is required.
         shared_ptr<Runtime::Compute> compute_ {};
-        // The elastic scaling and session configuration. Omitted fields use default values. To retain the original policy during an update, submit the complete hpa object or omit the entire runtime object.
+        // The elasticity and session configuration. Omitted fields use default values. To retain the original policy during an update, submit the complete hpa or omit the entire runtime.
         shared_ptr<Runtime::Hpa> hpa_ {};
         // The session policy configuration.
         // 
@@ -769,11 +771,11 @@ namespace Models
       protected:
         // The name of the OSS bucket. This parameter is required for each mount item and is validated by the backend.
         shared_ptr<string> bucketName_ {};
-        // The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.
+        // The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.
         shared_ptr<string> mountPath_ {};
         // The non-empty relative object directory prefix in the bucket. This parameter is required for each mount item.
         shared_ptr<string> path_ {};
-        // Specifies whether the mount is read-only. Default value: false.
+        // Specifies whether to mount the directory as read-only. Default value: false.
         shared_ptr<bool> readOnly_ {};
       };
 
@@ -826,7 +828,7 @@ namespace Models
 
 
         protected:
-          // Specifies whether to allow access to the VPC.
+          // Specifies whether to allow VPC access.
           shared_ptr<bool> enabled_ {};
         };
 
@@ -858,7 +860,7 @@ namespace Models
 
 
         protected:
-          // Specifies whether to allow access to the Internet.
+          // Specifies whether to allow Internet access.
           shared_ptr<bool> enabled_ {};
         };
 
@@ -970,9 +972,9 @@ namespace Models
 
 
         protected:
-          // Specifies whether to enable the token quota. If this parameter is not specified, the default value is true. A value of false indicates that the quota is disabled and existing quota rules are deleted.
+          // Specifies whether to enable the token quota. If not specified, the default value is true. If set to false, the quota is disabled and existing quota rules are deleted.
           shared_ptr<bool> enabled_ {};
-          // The quota limit type. This parameter is required and validated by the backend when the quota is enabled. Fixed value: token.
+          // The type of the quota limit. This parameter is required and validated by the backend when the quota is enabled. Valid value: token.
           shared_ptr<string> limitType_ {};
           // The statistical period of the quota. This parameter is required and validated by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).
           shared_ptr<string> periodType_ {};
@@ -1013,13 +1015,13 @@ namespace Models
 
 
       protected:
-        // For qwenpaw, set this parameter to the workspace model connection ID. For qodercli, set this parameter to the available model identifier returned by the ListConnectorModels operation.
+        // For qwenpaw, use the workspace model connection ID. For qodercli, use the available model identifier returned by ListConnectorModels.
         // 
         // This parameter is required.
         shared_ptr<string> modelConnectionId_ {};
-        // For qwenpaw, set this parameter to the name of the upstream model created under the model connection. This parameter is required. For qodercli, this parameter can be omitted.
+        // For qwenpaw, use the name of the upstream model created under the model connection. This parameter is required for qwenpaw. For qodercli, this parameter can be omitted.
         shared_ptr<string> modelName_ {};
-        // The model token quota configuration. If this parameter is not passed, no quota is configured.
+        // The model token quota configuration. If this parameter is not provided, no quota is configured.
         shared_ptr<Model::Quota> quota_ {};
         // The thinking level.
         shared_ptr<string> thinkingLevel_ {};
@@ -1072,7 +1074,7 @@ namespace Models
 
 
         protected:
-          // Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, the value is unspecified, which is not equivalent to false.
+          // Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, it indicates that the feature is not specified, which is not equivalent to false.
           shared_ptr<bool> enabled_ {};
         };
 
@@ -1087,7 +1089,7 @@ namespace Models
 
 
       protected:
-        // The optional agent question configuration. An empty object or null is allowed. The default value of enabled is not automatically populated.
+        // The optional agent question configuration. An empty object or null is allowed. The default value of `enabled` is not automatically populated.
         shared_ptr<Hitl::AskUser> askUser_ {};
       };
 
@@ -1150,7 +1152,7 @@ namespace Models
 
 
         protected:
-          // The account key record ID in the qodercli connector. You can query the ID by calling the ListConnectors operation. This parameter does not represent the original key. This parameter can be omitted if only one record exists, but must be specified if multiple records exist. Do not specify this parameter for qwenpaw.
+          // The ID of the account key record in the qodercli connector. You can query this ID by calling the ListConnectors operation. This is not the original key. If there is only one record, this parameter can be omitted. If there are multiple records, this parameter is required. Do not specify this parameter for qwenpaw.
           shared_ptr<string> connectorServiceAccountKey_ {};
           // The name of the connector account bound to qodercli. Do not specify this parameter for qwenpaw.
           shared_ptr<string> connectorServiceAccountName_ {};
@@ -1177,7 +1179,7 @@ namespace Models
       protected:
         // The runtime framework configuration.
         shared_ptr<Harness::Configuration> configuration_ {};
-        // The runtime framework type. This parameter is required when harness is provided. Valid values: qwenpaw and qodercli.
+        // The type of the runtime framework. This parameter is required when harness is provided. Valid values: qwenpaw and qodercli.
         shared_ptr<string> type_ {};
       };
 
@@ -1278,7 +1280,7 @@ namespace Models
 
 
         protected:
-          // The ID of the credential.
+          // The credential ID.
           // 
           // This parameter is required.
           shared_ptr<string> credentialId_ {};
@@ -1309,6 +1311,336 @@ namespace Models
         shared_ptr<vector<Environment::CredentialReferences>> credentialReferences_ {};
         // The list of environment variables.
         shared_ptr<vector<Environment::Variables>> variables_ {};
+      };
+
+      class DefaultEndpointElasticityPolicy : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const DefaultEndpointElasticityPolicy& obj) { 
+          DARABONBA_PTR_TO_JSON(dynamicPolicy, dynamicPolicy_);
+          DARABONBA_PTR_TO_JSON(enabled, enabled_);
+          DARABONBA_PTR_TO_JSON(maxSandboxCount, maxSandboxCount_);
+          DARABONBA_PTR_TO_JSON(minIdleSessions, minIdleSessions_);
+          DARABONBA_PTR_TO_JSON(minSandboxCount, minSandboxCount_);
+          DARABONBA_PTR_TO_JSON(scalingMode, scalingMode_);
+        };
+        friend void from_json(const Darabonba::Json& j, DefaultEndpointElasticityPolicy& obj) { 
+          DARABONBA_PTR_FROM_JSON(dynamicPolicy, dynamicPolicy_);
+          DARABONBA_PTR_FROM_JSON(enabled, enabled_);
+          DARABONBA_PTR_FROM_JSON(maxSandboxCount, maxSandboxCount_);
+          DARABONBA_PTR_FROM_JSON(minIdleSessions, minIdleSessions_);
+          DARABONBA_PTR_FROM_JSON(minSandboxCount, minSandboxCount_);
+          DARABONBA_PTR_FROM_JSON(scalingMode, scalingMode_);
+        };
+        DefaultEndpointElasticityPolicy() = default ;
+        DefaultEndpointElasticityPolicy(const DefaultEndpointElasticityPolicy &) = default ;
+        DefaultEndpointElasticityPolicy(DefaultEndpointElasticityPolicy &&) = default ;
+        DefaultEndpointElasticityPolicy(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~DefaultEndpointElasticityPolicy() = default ;
+        DefaultEndpointElasticityPolicy& operator=(const DefaultEndpointElasticityPolicy &) = default ;
+        DefaultEndpointElasticityPolicy& operator=(DefaultEndpointElasticityPolicy &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class DynamicPolicy : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const DynamicPolicy& obj) { 
+            DARABONBA_PTR_TO_JSON(enabled, enabled_);
+            DARABONBA_PTR_TO_JSON(policies, policies_);
+          };
+          friend void from_json(const Darabonba::Json& j, DynamicPolicy& obj) { 
+            DARABONBA_PTR_FROM_JSON(enabled, enabled_);
+            DARABONBA_PTR_FROM_JSON(policies, policies_);
+          };
+          DynamicPolicy() = default ;
+          DynamicPolicy(const DynamicPolicy &) = default ;
+          DynamicPolicy(DynamicPolicy &&) = default ;
+          DynamicPolicy(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~DynamicPolicy() = default ;
+          DynamicPolicy& operator=(const DynamicPolicy &) = default ;
+          DynamicPolicy& operator=(DynamicPolicy &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          class Policies : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const Policies& obj) { 
+              DARABONBA_PTR_TO_JSON(endTime, endTime_);
+              DARABONBA_PTR_TO_JSON(id, id_);
+              DARABONBA_PTR_TO_JSON(priority, priority_);
+              DARABONBA_PTR_TO_JSON(repeat, repeat_);
+              DARABONBA_PTR_TO_JSON(startTime, startTime_);
+              DARABONBA_PTR_TO_JSON(timePoints, timePoints_);
+              DARABONBA_PTR_TO_JSON(timeZone, timeZone_);
+              DARABONBA_PTR_TO_JSON(validity, validity_);
+            };
+            friend void from_json(const Darabonba::Json& j, Policies& obj) { 
+              DARABONBA_PTR_FROM_JSON(endTime, endTime_);
+              DARABONBA_PTR_FROM_JSON(id, id_);
+              DARABONBA_PTR_FROM_JSON(priority, priority_);
+              DARABONBA_PTR_FROM_JSON(repeat, repeat_);
+              DARABONBA_PTR_FROM_JSON(startTime, startTime_);
+              DARABONBA_PTR_FROM_JSON(timePoints, timePoints_);
+              DARABONBA_PTR_FROM_JSON(timeZone, timeZone_);
+              DARABONBA_PTR_FROM_JSON(validity, validity_);
+            };
+            Policies() = default ;
+            Policies(const Policies &) = default ;
+            Policies(Policies &&) = default ;
+            Policies(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~Policies() = default ;
+            Policies& operator=(const Policies &) = default ;
+            Policies& operator=(Policies &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            class TimePoints : public Darabonba::Model {
+            public:
+              friend void to_json(Darabonba::Json& j, const TimePoints& obj) { 
+                DARABONBA_PTR_TO_JSON(maxInstances, maxInstances_);
+                DARABONBA_PTR_TO_JSON(minInstances, minInstances_);
+                DARABONBA_PTR_TO_JSON(monthDays, monthDays_);
+                DARABONBA_PTR_TO_JSON(time, time_);
+                DARABONBA_PTR_TO_JSON(weekdays, weekdays_);
+              };
+              friend void from_json(const Darabonba::Json& j, TimePoints& obj) { 
+                DARABONBA_PTR_FROM_JSON(maxInstances, maxInstances_);
+                DARABONBA_PTR_FROM_JSON(minInstances, minInstances_);
+                DARABONBA_PTR_FROM_JSON(monthDays, monthDays_);
+                DARABONBA_PTR_FROM_JSON(time, time_);
+                DARABONBA_PTR_FROM_JSON(weekdays, weekdays_);
+              };
+              TimePoints() = default ;
+              TimePoints(const TimePoints &) = default ;
+              TimePoints(TimePoints &&) = default ;
+              TimePoints(const Darabonba::Json & obj) { from_json(obj, *this); };
+              virtual ~TimePoints() = default ;
+              TimePoints& operator=(const TimePoints &) = default ;
+              TimePoints& operator=(TimePoints &&) = default ;
+              virtual void validate() const override {
+              };
+              virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+              virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+              virtual bool empty() const override { return this->maxInstances_ == nullptr
+        && this->minInstances_ == nullptr && this->monthDays_ == nullptr && this->time_ == nullptr && this->weekdays_ == nullptr; };
+              // maxInstances Field Functions 
+              bool hasMaxInstances() const { return this->maxInstances_ != nullptr;};
+              void deleteMaxInstances() { this->maxInstances_ = nullptr;};
+              inline int32_t getMaxInstances() const { DARABONBA_PTR_GET_DEFAULT(maxInstances_, 0) };
+              inline TimePoints& setMaxInstances(int32_t maxInstances) { DARABONBA_PTR_SET_VALUE(maxInstances_, maxInstances) };
+
+
+              // minInstances Field Functions 
+              bool hasMinInstances() const { return this->minInstances_ != nullptr;};
+              void deleteMinInstances() { this->minInstances_ = nullptr;};
+              inline int32_t getMinInstances() const { DARABONBA_PTR_GET_DEFAULT(minInstances_, 0) };
+              inline TimePoints& setMinInstances(int32_t minInstances) { DARABONBA_PTR_SET_VALUE(minInstances_, minInstances) };
+
+
+              // monthDays Field Functions 
+              bool hasMonthDays() const { return this->monthDays_ != nullptr;};
+              void deleteMonthDays() { this->monthDays_ = nullptr;};
+              inline const vector<int32_t> & getMonthDays() const { DARABONBA_PTR_GET_CONST(monthDays_, vector<int32_t>) };
+              inline vector<int32_t> getMonthDays() { DARABONBA_PTR_GET(monthDays_, vector<int32_t>) };
+              inline TimePoints& setMonthDays(const vector<int32_t> & monthDays) { DARABONBA_PTR_SET_VALUE(monthDays_, monthDays) };
+              inline TimePoints& setMonthDays(vector<int32_t> && monthDays) { DARABONBA_PTR_SET_RVALUE(monthDays_, monthDays) };
+
+
+              // time Field Functions 
+              bool hasTime() const { return this->time_ != nullptr;};
+              void deleteTime() { this->time_ = nullptr;};
+              inline string getTime() const { DARABONBA_PTR_GET_DEFAULT(time_, "") };
+              inline TimePoints& setTime(string time) { DARABONBA_PTR_SET_VALUE(time_, time) };
+
+
+              // weekdays Field Functions 
+              bool hasWeekdays() const { return this->weekdays_ != nullptr;};
+              void deleteWeekdays() { this->weekdays_ = nullptr;};
+              inline const vector<int32_t> & getWeekdays() const { DARABONBA_PTR_GET_CONST(weekdays_, vector<int32_t>) };
+              inline vector<int32_t> getWeekdays() { DARABONBA_PTR_GET(weekdays_, vector<int32_t>) };
+              inline TimePoints& setWeekdays(const vector<int32_t> & weekdays) { DARABONBA_PTR_SET_VALUE(weekdays_, weekdays) };
+              inline TimePoints& setWeekdays(vector<int32_t> && weekdays) { DARABONBA_PTR_SET_RVALUE(weekdays_, weekdays) };
+
+
+            protected:
+              // The target maximum number of instances.
+              shared_ptr<int32_t> maxInstances_ {};
+              // The target minimum number of instances.
+              shared_ptr<int32_t> minInstances_ {};
+              // The day of month list.
+              shared_ptr<vector<int32_t>> monthDays_ {};
+              // The trigger time.
+              shared_ptr<string> time_ {};
+              // The weekday list.
+              shared_ptr<vector<int32_t>> weekdays_ {};
+            };
+
+            virtual bool empty() const override { return this->endTime_ == nullptr
+        && this->id_ == nullptr && this->priority_ == nullptr && this->repeat_ == nullptr && this->startTime_ == nullptr && this->timePoints_ == nullptr
+        && this->timeZone_ == nullptr && this->validity_ == nullptr; };
+            // endTime Field Functions 
+            bool hasEndTime() const { return this->endTime_ != nullptr;};
+            void deleteEndTime() { this->endTime_ = nullptr;};
+            inline string getEndTime() const { DARABONBA_PTR_GET_DEFAULT(endTime_, "") };
+            inline Policies& setEndTime(string endTime) { DARABONBA_PTR_SET_VALUE(endTime_, endTime) };
+
+
+            // id Field Functions 
+            bool hasId() const { return this->id_ != nullptr;};
+            void deleteId() { this->id_ = nullptr;};
+            inline string getId() const { DARABONBA_PTR_GET_DEFAULT(id_, "") };
+            inline Policies& setId(string id) { DARABONBA_PTR_SET_VALUE(id_, id) };
+
+
+            // priority Field Functions 
+            bool hasPriority() const { return this->priority_ != nullptr;};
+            void deletePriority() { this->priority_ = nullptr;};
+            inline int32_t getPriority() const { DARABONBA_PTR_GET_DEFAULT(priority_, 0) };
+            inline Policies& setPriority(int32_t priority) { DARABONBA_PTR_SET_VALUE(priority_, priority) };
+
+
+            // repeat Field Functions 
+            bool hasRepeat() const { return this->repeat_ != nullptr;};
+            void deleteRepeat() { this->repeat_ = nullptr;};
+            inline string getRepeat() const { DARABONBA_PTR_GET_DEFAULT(repeat_, "") };
+            inline Policies& setRepeat(string repeat) { DARABONBA_PTR_SET_VALUE(repeat_, repeat) };
+
+
+            // startTime Field Functions 
+            bool hasStartTime() const { return this->startTime_ != nullptr;};
+            void deleteStartTime() { this->startTime_ = nullptr;};
+            inline string getStartTime() const { DARABONBA_PTR_GET_DEFAULT(startTime_, "") };
+            inline Policies& setStartTime(string startTime) { DARABONBA_PTR_SET_VALUE(startTime_, startTime) };
+
+
+            // timePoints Field Functions 
+            bool hasTimePoints() const { return this->timePoints_ != nullptr;};
+            void deleteTimePoints() { this->timePoints_ = nullptr;};
+            inline const vector<Policies::TimePoints> & getTimePoints() const { DARABONBA_PTR_GET_CONST(timePoints_, vector<Policies::TimePoints>) };
+            inline vector<Policies::TimePoints> getTimePoints() { DARABONBA_PTR_GET(timePoints_, vector<Policies::TimePoints>) };
+            inline Policies& setTimePoints(const vector<Policies::TimePoints> & timePoints) { DARABONBA_PTR_SET_VALUE(timePoints_, timePoints) };
+            inline Policies& setTimePoints(vector<Policies::TimePoints> && timePoints) { DARABONBA_PTR_SET_RVALUE(timePoints_, timePoints) };
+
+
+            // timeZone Field Functions 
+            bool hasTimeZone() const { return this->timeZone_ != nullptr;};
+            void deleteTimeZone() { this->timeZone_ = nullptr;};
+            inline string getTimeZone() const { DARABONBA_PTR_GET_DEFAULT(timeZone_, "") };
+            inline Policies& setTimeZone(string timeZone) { DARABONBA_PTR_SET_VALUE(timeZone_, timeZone) };
+
+
+            // validity Field Functions 
+            bool hasValidity() const { return this->validity_ != nullptr;};
+            void deleteValidity() { this->validity_ = nullptr;};
+            inline string getValidity() const { DARABONBA_PTR_GET_DEFAULT(validity_, "") };
+            inline Policies& setValidity(string validity) { DARABONBA_PTR_SET_VALUE(validity_, validity) };
+
+
+          protected:
+            // The validity end time.
+            shared_ptr<string> endTime_ {};
+            // The policy identifier.
+            shared_ptr<string> id_ {};
+            // The policy priority.
+            shared_ptr<int32_t> priority_ {};
+            // The repeat cycle.
+            shared_ptr<string> repeat_ {};
+            // The validity start time.
+            shared_ptr<string> startTime_ {};
+            // The cycle trigger time points.
+            shared_ptr<vector<Policies::TimePoints>> timePoints_ {};
+            // The policy time zone.
+            shared_ptr<string> timeZone_ {};
+            // The policy validity period type.
+            shared_ptr<string> validity_ {};
+          };
+
+          virtual bool empty() const override { return this->enabled_ == nullptr
+        && this->policies_ == nullptr; };
+          // enabled Field Functions 
+          bool hasEnabled() const { return this->enabled_ != nullptr;};
+          void deleteEnabled() { this->enabled_ = nullptr;};
+          inline bool getEnabled() const { DARABONBA_PTR_GET_DEFAULT(enabled_, false) };
+          inline DynamicPolicy& setEnabled(bool enabled) { DARABONBA_PTR_SET_VALUE(enabled_, enabled) };
+
+
+          // policies Field Functions 
+          bool hasPolicies() const { return this->policies_ != nullptr;};
+          void deletePolicies() { this->policies_ = nullptr;};
+          inline const vector<DynamicPolicy::Policies> & getPolicies() const { DARABONBA_PTR_GET_CONST(policies_, vector<DynamicPolicy::Policies>) };
+          inline vector<DynamicPolicy::Policies> getPolicies() { DARABONBA_PTR_GET(policies_, vector<DynamicPolicy::Policies>) };
+          inline DynamicPolicy& setPolicies(const vector<DynamicPolicy::Policies> & policies) { DARABONBA_PTR_SET_VALUE(policies_, policies) };
+          inline DynamicPolicy& setPolicies(vector<DynamicPolicy::Policies> && policies) { DARABONBA_PTR_SET_RVALUE(policies_, policies) };
+
+
+        protected:
+          // Specifies whether to enable the dynamic policy.
+          shared_ptr<bool> enabled_ {};
+          // The complete dynamic policy list.
+          shared_ptr<vector<DynamicPolicy::Policies>> policies_ {};
+        };
+
+        virtual bool empty() const override { return this->dynamicPolicy_ == nullptr
+        && this->enabled_ == nullptr && this->maxSandboxCount_ == nullptr && this->minIdleSessions_ == nullptr && this->minSandboxCount_ == nullptr && this->scalingMode_ == nullptr; };
+        // dynamicPolicy Field Functions 
+        bool hasDynamicPolicy() const { return this->dynamicPolicy_ != nullptr;};
+        void deleteDynamicPolicy() { this->dynamicPolicy_ = nullptr;};
+        inline const DefaultEndpointElasticityPolicy::DynamicPolicy & getDynamicPolicy() const { DARABONBA_PTR_GET_CONST(dynamicPolicy_, DefaultEndpointElasticityPolicy::DynamicPolicy) };
+        inline DefaultEndpointElasticityPolicy::DynamicPolicy getDynamicPolicy() { DARABONBA_PTR_GET(dynamicPolicy_, DefaultEndpointElasticityPolicy::DynamicPolicy) };
+        inline DefaultEndpointElasticityPolicy& setDynamicPolicy(const DefaultEndpointElasticityPolicy::DynamicPolicy & dynamicPolicy) { DARABONBA_PTR_SET_VALUE(dynamicPolicy_, dynamicPolicy) };
+        inline DefaultEndpointElasticityPolicy& setDynamicPolicy(DefaultEndpointElasticityPolicy::DynamicPolicy && dynamicPolicy) { DARABONBA_PTR_SET_RVALUE(dynamicPolicy_, dynamicPolicy) };
+
+
+        // enabled Field Functions 
+        bool hasEnabled() const { return this->enabled_ != nullptr;};
+        void deleteEnabled() { this->enabled_ = nullptr;};
+        inline bool getEnabled() const { DARABONBA_PTR_GET_DEFAULT(enabled_, false) };
+        inline DefaultEndpointElasticityPolicy& setEnabled(bool enabled) { DARABONBA_PTR_SET_VALUE(enabled_, enabled) };
+
+
+        // maxSandboxCount Field Functions 
+        bool hasMaxSandboxCount() const { return this->maxSandboxCount_ != nullptr;};
+        void deleteMaxSandboxCount() { this->maxSandboxCount_ = nullptr;};
+        inline int32_t getMaxSandboxCount() const { DARABONBA_PTR_GET_DEFAULT(maxSandboxCount_, 0) };
+        inline DefaultEndpointElasticityPolicy& setMaxSandboxCount(int32_t maxSandboxCount) { DARABONBA_PTR_SET_VALUE(maxSandboxCount_, maxSandboxCount) };
+
+
+        // minIdleSessions Field Functions 
+        bool hasMinIdleSessions() const { return this->minIdleSessions_ != nullptr;};
+        void deleteMinIdleSessions() { this->minIdleSessions_ = nullptr;};
+        inline int32_t getMinIdleSessions() const { DARABONBA_PTR_GET_DEFAULT(minIdleSessions_, 0) };
+        inline DefaultEndpointElasticityPolicy& setMinIdleSessions(int32_t minIdleSessions) { DARABONBA_PTR_SET_VALUE(minIdleSessions_, minIdleSessions) };
+
+
+        // minSandboxCount Field Functions 
+        bool hasMinSandboxCount() const { return this->minSandboxCount_ != nullptr;};
+        void deleteMinSandboxCount() { this->minSandboxCount_ = nullptr;};
+        inline int32_t getMinSandboxCount() const { DARABONBA_PTR_GET_DEFAULT(minSandboxCount_, 0) };
+        inline DefaultEndpointElasticityPolicy& setMinSandboxCount(int32_t minSandboxCount) { DARABONBA_PTR_SET_VALUE(minSandboxCount_, minSandboxCount) };
+
+
+        // scalingMode Field Functions 
+        bool hasScalingMode() const { return this->scalingMode_ != nullptr;};
+        void deleteScalingMode() { this->scalingMode_ = nullptr;};
+        inline string getScalingMode() const { DARABONBA_PTR_GET_DEFAULT(scalingMode_, "") };
+        inline DefaultEndpointElasticityPolicy& setScalingMode(string scalingMode) { DARABONBA_PTR_SET_VALUE(scalingMode_, scalingMode) };
+
+
+      protected:
+        // The dynamic policy configuration.
+        shared_ptr<DefaultEndpointElasticityPolicy::DynamicPolicy> dynamicPolicy_ {};
+        // Specifies whether to enable the automatic elasticity mode.
+        shared_ptr<bool> enabled_ {};
+        // The reserved maximum number of base instances.
+        shared_ptr<int32_t> maxSandboxCount_ {};
+        // The minimum number of idle sessions.
+        shared_ptr<int32_t> minIdleSessions_ {};
+        // The reserved minimum number of base instances.
+        shared_ptr<int32_t> minSandboxCount_ {};
+        // The endpoint elasticity type.
+        shared_ptr<string> scalingMode_ {};
       };
 
       class ContextConfiguration : public Darabonba::Model {
@@ -1370,7 +1702,7 @@ namespace Models
 
 
         protected:
-          // The ID of the context resource in the current workspace.
+          // The context resource ID in the current workspace.
           shared_ptr<string> resourceId_ {};
           // The context resource type.
           shared_ptr<string> type_ {};
@@ -1457,21 +1789,21 @@ namespace Models
 
 
       protected:
-        // The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.
+        // The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.
         shared_ptr<string> mountPath_ {};
-        // The existing non-empty relative directory under the access point. This parameter is required and validated by the backend for each mount item. The root directory, absolute paths, and parent directory segments are not allowed.
+        // The existing non-empty relative directory under the access point. This parameter is required for each mount item and validated by the backend. Root directories, absolute paths, and parent directory segments are not allowed.
         shared_ptr<string> path_ {};
-        // Specifies whether the mount is read-only. If this parameter is omitted, the default value is false. This parameter does not represent the read-only policy of a RAM role.
+        // Specifies whether the mount is read-only. If omitted, the default value is false. This does not represent a RAM role read-only policy.
         shared_ptr<bool> readOnly_ {};
-        // The access point domain name. This parameter is required and validated by the backend for each mount item. The value cannot contain a protocol, port, or path. Set this parameter to the DomainName value in the response of the NAS ListAccessPoints operation.
+        // The domain name of the access point. This parameter is required for each mount item and validated by the backend. It must not include the protocol, port, or path. Use the DomainName value from the NAS ListAccessPoints response.
         shared_ptr<string> server_ {};
       };
 
       virtual bool empty() const override { return this->accessMode_ == nullptr
-        && this->accessScope_ == nullptr && this->agenticFsMounts_ == nullptr && this->contextConfiguration_ == nullptr && this->description_ == nullptr && this->environment_ == nullptr
-        && this->harness_ == nullptr && this->hitl_ == nullptr && this->instruction_ == nullptr && this->model_ == nullptr && this->name_ == nullptr
-        && this->network_ == nullptr && this->ossMounts_ == nullptr && this->promptVariables_ == nullptr && this->runtime_ == nullptr && this->skills_ == nullptr
-        && this->subAgents_ == nullptr && this->template_ == nullptr && this->tools_ == nullptr; };
+        && this->accessScope_ == nullptr && this->agenticFsMounts_ == nullptr && this->contextConfiguration_ == nullptr && this->defaultEndpointElasticityPolicy_ == nullptr && this->description_ == nullptr
+        && this->environment_ == nullptr && this->harness_ == nullptr && this->hitl_ == nullptr && this->instruction_ == nullptr && this->model_ == nullptr
+        && this->name_ == nullptr && this->network_ == nullptr && this->ossMounts_ == nullptr && this->promptVariables_ == nullptr && this->runtime_ == nullptr
+        && this->skills_ == nullptr && this->subAgents_ == nullptr && this->template_ == nullptr && this->tools_ == nullptr; };
       // accessMode Field Functions 
       bool hasAccessMode() const { return this->accessMode_ != nullptr;};
       void deleteAccessMode() { this->accessMode_ = nullptr;};
@@ -1502,6 +1834,15 @@ namespace Models
       inline Body::ContextConfiguration getContextConfiguration() { DARABONBA_PTR_GET(contextConfiguration_, Body::ContextConfiguration) };
       inline Body& setContextConfiguration(const Body::ContextConfiguration & contextConfiguration) { DARABONBA_PTR_SET_VALUE(contextConfiguration_, contextConfiguration) };
       inline Body& setContextConfiguration(Body::ContextConfiguration && contextConfiguration) { DARABONBA_PTR_SET_RVALUE(contextConfiguration_, contextConfiguration) };
+
+
+      // defaultEndpointElasticityPolicy Field Functions 
+      bool hasDefaultEndpointElasticityPolicy() const { return this->defaultEndpointElasticityPolicy_ != nullptr;};
+      void deleteDefaultEndpointElasticityPolicy() { this->defaultEndpointElasticityPolicy_ = nullptr;};
+      inline const Body::DefaultEndpointElasticityPolicy & getDefaultEndpointElasticityPolicy() const { DARABONBA_PTR_GET_CONST(defaultEndpointElasticityPolicy_, Body::DefaultEndpointElasticityPolicy) };
+      inline Body::DefaultEndpointElasticityPolicy getDefaultEndpointElasticityPolicy() { DARABONBA_PTR_GET(defaultEndpointElasticityPolicy_, Body::DefaultEndpointElasticityPolicy) };
+      inline Body& setDefaultEndpointElasticityPolicy(const Body::DefaultEndpointElasticityPolicy & defaultEndpointElasticityPolicy) { DARABONBA_PTR_SET_VALUE(defaultEndpointElasticityPolicy_, defaultEndpointElasticityPolicy) };
+      inline Body& setDefaultEndpointElasticityPolicy(Body::DefaultEndpointElasticityPolicy && defaultEndpointElasticityPolicy) { DARABONBA_PTR_SET_RVALUE(defaultEndpointElasticityPolicy_, defaultEndpointElasticityPolicy) };
 
 
       // description Field Functions 
@@ -1638,17 +1979,19 @@ namespace Models
       shared_ptr<string> accessMode_ {};
       // The user access scope.
       shared_ptr<string> accessScope_ {};
-      // The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories in an access point to the agent runtime instance. This is the list of AgenticFS directory mounts. The total number of AgenticFS mounts and ossMounts cannot exceed 10. If this parameter is omitted or set to [] during creation, no mounts are configured. If this parameter is omitted during an update, the existing mounts are retained. If this parameter is set to [], the mounts are cleared. Null is not accepted.
+      // The NAS storage mount configuration. Currently supports the AgenticFS type, which is used to mount file directories from access points to agent runtime instances. This is a list of AgenticFS directory mounts. The total number of AgenticFS and OSS mounts cannot exceed 10. If omitted or set to [] during creation, no mounts are configured. If omitted during an update, the existing mounts are retained. If set to [] during an update, the mounts are cleared. Null is not accepted.
       shared_ptr<vector<Body::AgenticFsMounts>> agenticFsMounts_ {};
       // The context resource configuration.
       shared_ptr<Body::ContextConfiguration> contextConfiguration_ {};
+      // The initial elastic policy of the default endpoint.
+      shared_ptr<Body::DefaultEndpointElasticityPolicy> defaultEndpointElasticityPolicy_ {};
       // The description of the managed Harness agent.
       shared_ptr<string> description_ {};
       // The environment configuration.
       shared_ptr<Body::Environment> environment_ {};
-      // The runtime framework object. If this parameter is omitted, qwenpaw is used by default. Valid values: qwenpaw and qodercli. The type cannot be changed after creation.
+      // The runtime framework object. If omitted, the default value is qwenpaw. Supported values are qwenpaw and qodercli. The type cannot be changed after creation.
       shared_ptr<Body::Harness> harness_ {};
-      // The optional human-in-the-loop (HITL) configuration. You can set hitl.askUser.enabled to specify whether to allow the agent to ask questions. Valid values: true and false. If hitl is omitted or set to null during creation, this configuration is not set and no default value is automatically populated.
+      // The optional human-in-the-loop (HITL) configuration. You can set `hitl.askUser.enabled` to specify whether to allow the agent to ask questions. Valid values: true and false. If `hitl` is omitted or set to null during creation, this configuration is not set and no default value is automatically populated.
       shared_ptr<Body::Hitl> hitl_ {};
       // The agent instruction, which is used to guide the behavior of the agent.
       shared_ptr<string> instruction_ {};
@@ -1662,7 +2005,7 @@ namespace Models
       shared_ptr<string> name_ {};
       // The runtime network configuration. If provided, you must include both accessInternet.enabled and accessVpc.enabled. Actual access is subject to workspace network restrictions.
       shared_ptr<Body::Network> network_ {};
-      // The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. Updates replace the entire list. Pass an empty array [] to clear the list.
+      // The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. During an update, this list is replaced entirely. Pass an empty array [] to clear the list.
       shared_ptr<vector<Body::OssMounts>> ossMounts_ {};
       // The prompt variable declarations.
       shared_ptr<vector<Body::PromptVariables>> promptVariables_ {};
@@ -1701,7 +2044,7 @@ namespace Models
   protected:
     // The request body.
     shared_ptr<CreateManagedAgentRequest::Body> body_ {};
-    // The reserved query parameter. The backend does not currently provide idempotency guarantees such as deduplication or result recovery based on this token.
+    // The reserved query parameter. The backend currently does not provide idempotency guarantees for deduplication or restoring original acceptance results based on this identifier.
     shared_ptr<string> clientToken_ {};
   };
 
