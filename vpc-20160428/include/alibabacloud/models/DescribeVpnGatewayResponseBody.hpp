@@ -245,39 +245,41 @@ namespace Models
 
 
     protected:
-      // If the pending order type is **TEMP_UPGRADE** (temporary upgrade), this parameter indicates the restoration time for the temporary upgrade.
+      // If the order type is **TEMP_UPGRADE** (temporary upgrade), this parameter indicates the time when the temporary upgrade is rolled back.
       // 
-      // If the pending order type is **RENEWCHANGE** (renewal with specification change) or **RENEW** (renewal), this parameter indicates the time when the renewal or renewal with specification change takes effect.
+      // If the order type is **RENEWCHANGE** (renewal with specification change) or **RENEW** (renewal), this parameter indicates the time when the renewal or renewal with specification change takes effect.
+      // 
+      // The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
       shared_ptr<string> reservationEndTime_ {};
-      // The IPsec-VPN feature status of the pending order. Valid values:
+      // The enabling status of the IPsec-VPN feature for the order that has not taken effect. Valid values:
       // 
-      // - **enable**: Enabled.
+      // - **enable**: enabled.
       // 
-      // - **disable**: Disabled.
+      // - **disable**: disabled.
       shared_ptr<string> reservationIpsec_ {};
-      // The maximum number of concurrent SSL-VPN connections for the pending order.
+      // The maximum number of concurrent SSL-VPN connections for the order that has not taken effect.
       shared_ptr<int32_t> reservationMaxConnections_ {};
-      // The type of the pending order. Valid values:
+      // The type of the order that has not taken effect. Valid values:
       // 
-      // - **RENEWCHANGE**: Renewal with specification change.
+      // - **RENEWCHANGE**: renewal with specification change.
       // 
-      // - **TEMP_UPGRADE**: Temporary upgrade.
+      // - **TEMP_UPGRADE**: temporary upgrade.
       // 
-      // - **RENEW**: Renewal.
+      // - **RENEW**: renewal.
       shared_ptr<string> reservationOrderType_ {};
-      // The bandwidth specification of the pending order. Unit: Mbps.
+      // The bandwidth specification of the order that has not taken effect. Unit: Mbit/s.
       shared_ptr<string> reservationSpec_ {};
-      // The SSL-VPN feature status of the pending order. Valid values:
+      // The enabling status of the SSL-VPN feature for the order that has not taken effect. Valid values:
       // 
-      // - **enable**: Enabled.
+      // - **enable**: enabled.
       // 
-      // - **disable**: Disabled.
+      // - **disable**: disabled.
       shared_ptr<string> reservationSsl_ {};
-      // The status of the pending order. Valid values:
+      // The status of the order that has not taken effect. Valid values:
       // 
-      // - **1**: Indicates that the renewal or renewal with specification change order has not taken effect.
+      // - **1**: The renewal or renewal with specification change order has not taken effect.
       // 
-      // - **2**: Indicates that the temporary upgrade order has taken effect. After the restoration time is reached, the system will restore the VPN gateway specification to the specification before the temporary upgrade. In this case, **ReservationIpsec**, **ReservationMaxConnections**, **ReservationSpec**, and **ReservationSsl** represent the specifications before the temporary upgrade of the VPN gateway.
+      // - **2**: The temporary upgrade order has taken effect. After the restoration time is reached, the system restores the specifications of the VPN gateway to the specifications before the temporary upgrade. In this case, **ReservationIpsec**, **ReservationMaxConnections**, **ReservationSpec**, and **ReservationSsl** indicate the specifications of the VPN gateway before the temporary upgrade.
       shared_ptr<string> status_ {};
     };
 
@@ -531,146 +533,146 @@ namespace Models
 
 
   protected:
-    // Indicates whether the automatic route propagation feature is enabled for the VPN gateway. Valid values:
+    // Specifies whether the automatic propagation feature for routing is enabled for the VPN gateway. Valid values:
     // 
-    // - **true**: Enabled.
+    // - **true**: enabled.
     // 
-    // - **false**: Disabled.
+    // - **false**: disabled.
     shared_ptr<bool> autoPropagate_ {};
-    // The billing status of the VPN gateway. Valid values:
+    // The payment status of the VPN gateway. Valid values:
     // 
-    // - **Normal**: Normal.
+    // - **Normal**: normal.
     // 
-    // - **FinancialLocked**: Locked due to overdue payment.
+    // - **FinancialLocked**: locked due to overdue payment.
     shared_ptr<string> businessStatus_ {};
     // The billing method. Valid values:
     // 
-    // <props="intl">**POSTPAY**: Pay-as-you-go.
+    // <props="intl">**POSTPAY**: pay-as-you-go billing method.
     // 
-    // <props="partner">**POSTPAY**: Pay-as-you-go.
+    // <props="partner">**POSTPAY**: pay-as-you-go billing method.
     // 
-    // <props="china">**Prepay**: Subscription.
+    // <props="china">**Prepay**: subscription.
     shared_ptr<string> chargeType_ {};
-    // The timestamp when the VPN gateway was created. Unit: milliseconds.
+    // The timestamp of when the VPN gateway was created. Unit: milliseconds.
     // 
-    // The timestamp is in Unix format, representing the total number of milliseconds elapsed from January 1, 1970, 00:00:00 UTC to the creation time of the VPN gateway.
+    // The timestamp follows the UNIX time format, which indicates the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
     shared_ptr<int64_t> createTime_ {};
     // The description of the VPN gateway.
     shared_ptr<string> description_ {};
-    // The second IP address assigned by the system to the VPN gateway instance for creating IPsec-VPN connections.
+    // The second IP address assigned by the system to the VPN gateway for creating IPsec-VPN connections.
     // 
-    // This parameter is returned only for VPN gateway instances that support creating dual-tunnel mode IPsec-VPN connections.
+    // This parameter is returned only for VPN gateways that support dual-tunnel IPsec-VPN connections.
     shared_ptr<string> disasterRecoveryInternetIp_ {};
-    // The ID of the second vSwitch associated with the VPN gateway instance.
+    // The ID of the second vSwitch associated with the VPN gateway.
     // 
-    // This parameter is returned only for VPN gateway instances that support creating dual-tunnel mode IPsec-VPN connections.
+    // This parameter is returned only for VPN gateways that support dual-tunnel IPsec-VPN connections.
     shared_ptr<string> disasterRecoveryVSwitchId_ {};
-    // The BGP feature status of the VPN gateway. Valid values:
+    // The enabling status of the BGP feature for the VPN gateway. Valid values:
     // 
-    // - **true**: Enabled.
+    // - **true**: enabled.
     // 
-    // - **false**: Disabled.
+    // - **false**: disabled.
     shared_ptr<bool> enableBgp_ {};
-    // The expiration timestamp of the VPN gateway. Unit: milliseconds.
+    // The timestamp of when the VPN gateway expires. Unit: milliseconds.
     // 
-    // The timestamp is in Unix format, representing the total number of milliseconds elapsed from January 1, 1970, 00:00:00 UTC to the expiration time of the VPN gateway.
+    // The timestamp follows the UNIX time format, which indicates the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
     shared_ptr<int64_t> endTime_ {};
     shared_ptr<DescribeVpnGatewayResponseBody::EniInstanceIds> eniInstanceIds_ {};
-    // The VPN gateway type. Valid values:
-    // - **Traditional**: Traditional VPN gateway, covering both IPsec and SSL features.
-    // - **Enhanced.SiteToSite**: Enhanced site-to-cloud VPN, covering only IPsec features.
+    // The type of the VPN gateway. Valid values:
+    // - **Traditional**: traditional VPN gateway, which supports both IPsec and SSL features.
+    // - **Enhanced.SiteToSite**: enhanced site-to-cloud VPN gateway, which supports only the IPsec feature.
     shared_ptr<string> gatewayType_ {};
-    // - In scenarios where the VPN gateway instance supports creating single-tunnel mode IPsec-VPN connections, this address is the IP address of the VPN gateway instance and can be used to create IPsec-VPN connections or SSL-VPN connections.
+    // - If the VPN gateway supports single-tunnel IPsec-VPN connections, this parameter indicates the IP address of the VPN gateway, which can be used to create IPsec-VPN or SSL-VPN connections.
     // 
-    // - In scenarios where the VPN gateway instance supports creating dual-tunnel mode IPsec-VPN connections, this address is the first IP address used to create IPsec-VPN connections and cannot be used to create SSL-VPN connections.
+    // - If the VPN gateway supports dual-tunnel IPsec-VPN connections, this parameter indicates the first IP address used to create IPsec-VPN connections. It cannot be used to create SSL-VPN connections.
     // 
-    //     In scenarios where the VPN gateway instance supports creating dual-tunnel mode IPsec-VPN connections, the system assigns two IPsec addresses to the VPN gateway instance for creating dual-tunnel mode IPsec-VPN connections.
+    //     If the VPN gateway supports dual-tunnel IPsec-VPN connections, the system assigns two IPsec addresses to the VPN gateway for creating dual-tunnel IPsec-VPN connections.
     shared_ptr<string> internetIp_ {};
-    // Indicates whether the IPsec-VPN feature is enabled. Valid values:
+    // Specifies whether the IPsec-VPN feature is enabled. Valid values:
     // 
-    // - **enable**: Enabled.
+    // - **enable**: enabled.
     // 
-    // - **disable**: Disabled.
+    // - **disable**: disabled.
     shared_ptr<string> ipsecVpn_ {};
     // The name of the VPN gateway.
     shared_ptr<string> name_ {};
-    // The network type of the VPN gateway.
+    // The network type of the VPN gateway. Valid values:
     // 
-    // - **public**: Public VPN gateway.
-    // - **private**: Private VPN gateway.
+    // - **public**: Internet-public VPN gateway.
+    // - **private**: internal-public VPN gateway.
     shared_ptr<string> networkType_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The pending order data.
+    // The data of orders that have not taken effect.
     // 
     // >This parameter is returned only when **IncludeReservationData** is set to **true**.
     shared_ptr<DescribeVpnGatewayResponseBody::ReservationData> reservationData_ {};
     // The ID of the resource group to which the VPN gateway belongs.
     // 
-    // You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) API to query resource group information.
+    // You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
     shared_ptr<string> resourceGroupId_ {};
-    // The bandwidth specification of the VPN gateway. Unit: Mbps.
+    // The bandwidth specification of the VPN gateway. Unit: Mbit/s.
     shared_ptr<string> spec_ {};
     // The maximum number of concurrent SSL-VPN connections.
     shared_ptr<int64_t> sslMaxConnections_ {};
-    // The status of the SSL-VPN feature. Valid values:
+    // The enabling status of the SSL-VPN feature. Valid values:
     // 
-    // - **enable**: Enabled.
+    // - **enable**: enabled.
     // 
-    // - **disable**: Disabled.
+    // - **disable**: disabled.
     shared_ptr<string> sslVpn_ {};
-    // The IP address for SSL-VPN connections.
+    // The IP address of the SSL-VPN connection.
     // 
-    // This parameter is returned only when SSL-VPN is enabled on a public-network VPN gateway instance that supports creating dual-tunnel mode IPsec-VPN connections.
+    // This parameter is returned only when the SSL-VPN feature is enabled for a VPN gateway instance of the public network type that supports creating dual-tunnel pattern IPsec-VPN connections.
     shared_ptr<string> sslVpnInternetIp_ {};
     // The status of the VPN gateway. Valid values:
     // 
-    // - **init**: Initializing.
+    // - **init**: initializing.
     // 
-    // - **provisioning**: Preparing.
+    // - **provisioning**: preparing.
     // 
-    // - **active**: Normal.
+    // - **active**: running.
     // 
-    // - **updating**: Updating.
+    // - **updating**: updating.
     // 
-    // - **deleting**: Deleting.
+    // - **deleting**: deleting.
     shared_ptr<string> status_ {};
-    // The system-generated tags of the VPN gateway.
+    // The system-generated labels of the VPN gateway.
     // 
-    // - **VpnEnableBgp**: Indicates whether the VPN gateway supports the BGP feature.
-    //     - **true**: Supported.
-    //     - **false**: Not supported.
-    // - **VisuallySsl**: Indicates whether the VPN gateway supports viewing SSL client connection information.
-    //     - **true**: Supported.
-    //     - **false**: Not supported.
-    // - **PbrPriority**: Indicates whether the VPN gateway supports configuring policy priorities for policy-based routes.
-    //     - **true**: Supported.
-    //     - **false**: Not supported.
-    // - **VpnNewImage**: Indicates whether the VPN gateway is a new-generation VPN gateway.
-    //     - **true**: Yes.
-    //     - **false**: No.
-    // - **description**: The description of the VPN gateway, used for internal system purposes only.
-    // - **VpnVersion**: The version number of the VPN gateway.
-    // - **IDaaSNewVersion**: Indicates whether the VPN gateway supports binding to EIAM 2.0 instances.
-    //     - **true**: Supported.
-    //     - **false**: Not supported.
+    // - **VpnEnableBgp**: specifies whether the VPN gateway supports the BGP feature.
+    //     - **true**: supported.
+    //     - **false**: not supported.
+    // - **VisuallySsl**: specifies whether the VPN gateway supports viewing the connection information of SSL clients.
+    //     - **true**: supported.
+    //     - **false**: not supported.
+    // - **PbrPriority**: specifies whether the VPN gateway supports configuring policy priority for policy-based routing.
+    //     - **true**: supported.
+    //     - **false**: not supported.
+    // - **VpnNewImage**: specifies whether the VPN gateway is a new-type VPN gateway.
+    //     - **true**: yes.
+    //     - **false**: no.
+    // - **description**: the description of the VPN gateway, for internal system use only.
+    // - **VpnVersion**: the version number of the VPN gateway.
+    // - **IDaaSNewVersion**: specifies whether the VPN gateway supports attaching an EIAM 2.0 instance.
+    //     - **true**: supported.
+    //     - **false**: not supported.
     shared_ptr<string> tag_ {};
     shared_ptr<DescribeVpnGatewayResponseBody::Tags> tags_ {};
     // The ID of the vSwitch to which the VPN gateway belongs.
     shared_ptr<string> vSwitchId_ {};
     // The ID of the VPC to which the VPN gateway belongs.
     shared_ptr<string> vpcId_ {};
-    // The ID of the VPN gateway instance.
+    // The instance ID of the VPN gateway.
     shared_ptr<string> vpnGatewayId_ {};
-    // <props="intl">The type of the VPN gateway. Value: **Normal**, indicating a standard type.
+    // <props="intl">The type of the VPN gateway. Valid value: **Normal**, which indicates a standard VPN gateway.
     // 
     // <props="china">
     // 
     // The type of the VPN gateway. Valid values:
     // 
-    // - **Normal**: Standard type.
+    // - **Normal**: standard VPN gateway.
     // 
-    // - **NationalStandard**: Chinese national cryptographic algorithm type.
+    // - **NationalStandard**: National Standard VPN gateway.
     shared_ptr<string> vpnType_ {};
   };
 

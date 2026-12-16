@@ -108,11 +108,11 @@ namespace Models
 
 
     protected:
-      // The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
+      // The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
       // 
       // A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
-      // The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.
+      // The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
       // 
       // A tag value can be up to 128 characters in length. It must start with a letter or a Chinese character, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
@@ -275,35 +275,35 @@ namespace Models
   protected:
     // The type of the IPv6 address. Valid values:
     // 
-    // * IPv6Address (default): queries an IPv6 instance that has a single IPv6 address.
-    // * IPv6Prefix: queries an IPv6 instance that has an IPv6 prefix.
+    // * IPv6Address (default): queries IPv6 instances with a single IPv6 address.
+    // * IPv6Prefix: queries IPv6 instances with an IPv6 prefix.
     shared_ptr<string> addressType_ {};
-    // The instance ID associated with the IPv6 address to query.
+    // The instance ID associated with the IPv6 address to be queried.
     shared_ptr<string> associatedInstanceId_ {};
-    // The type of the instance associated with the IPv6 address to query. Valid values:
+    // The type of the instance associated with the IPv6 address to be queried. Valid values:
     // 
     // - **EcsInstance**: an ECS instance in a VPC.
     // - **NetworkInterface**: elastic network interface controller (NIC).
     // 
     // This parameter must be used together with AssociatedInstanceId.
     shared_ptr<string> associatedInstanceType_ {};
-    // Specifies whether to include inactive order data. Valid values:
+    // Specifies whether to include reservation data that has not taken effect. Valid values:
     // 
-    // - **false** (default): does not include inactive order data.
+    // - **false** (default): does not include reservation data that has not taken effect.
     // 
-    // - **true**: includes inactive order data.
+    // - **true**: includes reservation data that has not taken effect.
     shared_ptr<bool> includeReservationData_ {};
-    // The IPv6 address to query.
+    // The IPv6 address to be queried.
     shared_ptr<string> ipv6Address_ {};
-    // The ID of the IPv6 address to query. You can enter up to 20 IPv6 address IDs in each call. Separate multiple IDs with commas (,).
+    // The ID of the IPv6 address to be queried. You can enter up to 20 IPv6 address IDs in each call. Separate multiple IDs with commas (,).
     shared_ptr<string> ipv6AddressId_ {};
-    // The Internet bandwidth instance ID corresponding to the IPv6 address to query after Internet bandwidth is enabled.
+    // The instance ID of the IPv6 Internet bandwidth associated with the IPv6 address to be queried after Internet bandwidth is enabled.
     shared_ptr<string> ipv6InternetBandwidthId_ {};
-    // The name of the IPv6 address to query.
+    // The name of the IPv6 address to be queried.
     // 
     // The name must be 0 to 128 characters in length and cannot start with `http://` or `https://`.
     shared_ptr<string> name_ {};
-    // The network type of the IPv6 address to query. Valid values:
+    // The network type of the IPv6 address to be queried. Valid values:
     // 
     // - **Private**: internal network.
     // 
@@ -315,7 +315,7 @@ namespace Models
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page in a paging query. Maximum value: **50**. Default value: **10**.
     shared_ptr<int32_t> pageSize_ {};
-    // The region ID of the IPv6 addresses to query. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
+    // The region ID of the IPv6 addresses to be queried. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
@@ -331,9 +331,9 @@ namespace Models
     shared_ptr<bool> serviceManaged_ {};
     // The list of tags. Maximum number of elements: 20.
     shared_ptr<vector<DescribeIpv6AddressesRequest::Tag>> tag_ {};
-    // The ID of the vSwitch to which the IPv6 address to query belongs.
+    // The ID of the vSwitch to which the IPv6 address to be queried belongs.
     shared_ptr<string> vSwitchId_ {};
-    // The ID of the VPC to which the IPv6 address to query belongs.
+    // The ID of the VPC to which the IPv6 address to be queried belongs.
     shared_ptr<string> vpcId_ {};
   };
 

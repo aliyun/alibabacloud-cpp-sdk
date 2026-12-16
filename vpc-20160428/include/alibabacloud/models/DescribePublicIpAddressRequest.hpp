@@ -103,7 +103,7 @@ namespace Models
 
 
   protected:
-    // The IP protocol version. Valid values:
+    // The version of the IP protocol. Valid values:
     // 
     // - **ipv4** (default): IPv4.
     // 
@@ -113,12 +113,12 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     // The page number of the list. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page in a paged query.
+    // The number of entries per page for a paged query.
     // 
     // Valid values: **1** to **100**. Default value: **100**.
     shared_ptr<int32_t> pageSize_ {};
-    // The region to query.
-    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+    // The ID of the region to query.
+    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

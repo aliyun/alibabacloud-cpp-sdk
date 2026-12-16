@@ -121,14 +121,14 @@ namespace Models
 
 
     protected:
-      // The ID number of the construction engineer. You can enter an ID card number or an international passport number.
+      // The ID number of the construction engineer. You can enter an ID card number or a passport number.
       // 
-      // You can configure the information of up to 16 construction engineers.
+      // You can configure information for up to 16 construction engineers.
       shared_ptr<string> PMCertificateNo_ {};
       // The type of the ID document of the construction engineer. Valid values:
       // 
       // - **IDCard**: ID card.
-      // - **Passport**: international passport.
+      // - **Passport**: passport.
       shared_ptr<string> PMCertificateType_ {};
       // The contact information of the construction engineer.
       shared_ptr<string> PMContactInfo_ {};
@@ -253,7 +253,7 @@ namespace Models
     // 
     // > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.
     shared_ptr<string> clientToken_ {};
-    // The name of the customer company that accesses the Express Connect circuit.
+    // The name of the company that connects to the Express Connect circuit.
     // 
     // This parameter is required.
     shared_ptr<string> companyName_ {};
@@ -278,9 +278,9 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     // The information about the construction engineers.
     shared_ptr<vector<SecondApplyPhysicalConnectionLOARequest::PMInfo>> PMInfo_ {};
-    // The geographic location where the Express Connect circuit is deployed.
+    // The geographical location where the Express Connect circuit is deployed.
     shared_ptr<string> peerLocation_ {};
-    // The region where the Express Connect circuit is deployed. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list.
+    // The region where the Express Connect circuit is deployed. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

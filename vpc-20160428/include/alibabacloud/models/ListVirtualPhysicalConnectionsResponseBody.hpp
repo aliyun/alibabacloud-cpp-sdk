@@ -157,11 +157,11 @@ namespace Models
       protected:
         // The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
         // 
-        // The tag key can be up to 64 characters in length and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        // The tag key can be up to 64 characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         shared_ptr<string> key_ {};
         // The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
         // 
-        // The tag value can be up to 128 characters in length and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        // The tag value can be up to 128 characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         shared_ptr<string> value_ {};
       };
 
@@ -396,37 +396,37 @@ namespace Models
       shared_ptr<string> accessPointId_ {};
       // The physical location of the access device for the Express Connect circuit.
       shared_ptr<string> adLocation_ {};
-      // The Alibaba Cloud account ID of the shared Express Connect circuits owner.
+      // The Alibaba Cloud account ID of the owner of shared Express Connect circuits.
       shared_ptr<string> aliUid_ {};
-      // The bandwidth of the Express Connect circuit. Unit: Mbit/s.
+      // The bandwidth of the Express Connect circuit. Unit: Mbps.
       shared_ptr<int64_t> bandwidth_ {};
       // The business status of the Express Connect circuit. Valid values:
       // 
       // - **Normal**: Enabled.
-      // - **FinancialLocked**: Locked due to overdue payment.
-      // - **SecurityLocked**: Locked for security reasons.
+      // - **FinancialLocked**: Locked due to overdue payments.
+      // - **SecurityLocked**: Locked due to security reasons.
       shared_ptr<string> businessStatus_ {};
       // The billing method of the Express Connect circuit.
       // 
-      // Valid values: **Prepaid**, which indicates subscription.
+      // Valid value: **Prepaid**, which indicates subscription.
       shared_ptr<string> chargeType_ {};
       // The circuit code provided by the carrier for the Express Connect circuit.
       shared_ptr<string> circuitCode_ {};
-      // The time when the Express Connect circuit was created. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The time when the Express Connect circuit was created. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC based on the ISO 8601 standard.
       shared_ptr<string> creationTime_ {};
       // The description of the Express Connect circuit.
       shared_ptr<string> description_ {};
-      // The time when the Express Connect circuit was enabled. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The time when the Express Connect circuit was enabled. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC based on the ISO 8601 standard.
       shared_ptr<string> enabledTime_ {};
-      // The expiration time of the shared Express Connect circuits.
+      // The expiration time of shared Express Connect circuits.
       // 
-      // The time is displayed in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
+      // The time is displayed in the YYYY-MM-DDThh:mm:ssZ format in UTC based on the ISO 8601 standard.
       shared_ptr<string> endTime_ {};
-      // The expected bandwidth value of the shared Express Connect circuits. The expected bandwidth value takes effect only after payment is completed.
+      // The expected bandwidth of shared Express Connect circuits. The expected bandwidth takes effect only after the payment is completed.
       // 
-      // Unit: **M** indicates Mbit/s, and **G** indicates Gbit/s.
+      // Unit: **M** indicates Mbps, and **G** indicates Gbps.
       shared_ptr<string> expectSpec_ {};
-      // The carrier that provides the physical line for access. Valid values:
+      // The carrier that provides the physical connection. Valid values:
       // 
       // - **CT**: China Telecom.
       // - **CU**: China Unicom.
@@ -437,37 +437,37 @@ namespace Models
       shared_ptr<string> lineOperator_ {};
       // The status of the Letter of Authorization (LOA). Valid values:
       // 
-      // - **Applying**: The LOA application is being processed.
-      // - **Accept**: The LOA application is approved.
-      // - **Available**: The LOA is available.
-      // - **Rejected**: The LOA application is rejected.
-      // - **Completing**: The Express Connect circuit is under construction.
-      // - **Complete**: The Express Connect circuit construction is complete.
-      // - **Deleted**: The LOA is deleted.
+      // - **Applying**: Applying for the LOA.
+      // - **Accept**: LOA application approved.
+      // - **Available**: LOA available.
+      // - **Rejected**: LOA application rejected.
+      // - **Completing**: Under construction for the Express Connect circuit.
+      // - **Complete**: Construction for the Express Connect circuit completed.
+      // - **Deleted**: LOA deleted.
       shared_ptr<string> loaStatus_ {};
       // The name of the Express Connect circuit.
       shared_ptr<string> name_ {};
-      // The payer of the shared Express Connect circuits. Valid values:
+      // The payer of the shared Express Connect circuit. Valid values:
       // 
-      // - **PayByPhysicalConnectionOwner**: The owner of the Express Connect circuit associated with the shared Express Connect circuits is the payer.
-      // - **PayByVirtualPhysicalConnectionOwner**: The owner of the shared Express Connect circuits is the payer.
+      // - **PayByPhysicalConnectionOwner**: The owner of the Express Connect circuit associated with the shared Express Connect circuit is the payer.
+      // - **PayByVirtualPhysicalConnectionOwner**: The owner of the shared Express Connect circuit is the payer.
       shared_ptr<string> orderMode_ {};
-      // The Alibaba Cloud account ID that owns the Express Connect circuit.
+      // The Alibaba Cloud account ID of the Express Connect circuit.
       shared_ptr<string> parentPhysicalConnectionAliUid_ {};
       // The instance ID of the Express Connect circuit.
       shared_ptr<string> parentPhysicalConnectionId_ {};
-      // The geographic location of the on-premises data center.
+      // The geographical location of the on-premises data center.
       shared_ptr<string> peerLocation_ {};
-      // The instance ID of the shared Express Connect circuits.
+      // The instance ID of shared Express Connect circuits.
       shared_ptr<string> physicalConnectionId_ {};
       // The port number of the access device for the Express Connect circuit.
       shared_ptr<string> portNumber_ {};
-      // The port type of the access device for the Express Connect circuit. Valid values:
+      // The type of the access port for the Express Connect circuit. Valid values:
       // 
       // - **100Base-T**: 100M Ethernet port.
-      // - **1000Base-T**: GE electrical port.
+      // - **1000Base-T**: 1 GE port.
       // - **1000Base-LX**: GE single-mode optical port (10 km).
-      // - **10GBase-T**: 10 GE electrical port.
+      // - **10GBase-T**: 10 GE port.
       // - **10GBase-LR**: 10 GE single-mode optical port (10 km).
       // - **40GBase-LR**: 40 GE single-mode optical port.
       // - **100GBase-LR**: 100 GE single-mode optical port.
@@ -479,36 +479,36 @@ namespace Models
       shared_ptr<string> productType_ {};
       // The ID of the redundant Express Connect circuit.
       shared_ptr<string> redundantPhysicalConnectionId_ {};
-      // The ID of the resource group to which the shared Express Connect circuits belong.
+      // The ID of the resource group to which shared Express Connect circuits belong.
       shared_ptr<string> resourceGroupId_ {};
-      // The bandwidth value of the shared Express Connect circuits.
+      // The bandwidth of shared Express Connect circuits.
       // 
-      // Unit: **M** indicates Mbit/s, and **G** indicates Gbit/s.
+      // Unit: **M** indicates Mbps, and **G** indicates Gbps.
       shared_ptr<string> spec_ {};
       // The status of the Express Connect circuit. Valid values:
       // 
-      // - **Initial**: The application is under review.
-      // - **Approved**: The application is approved.
-      // - **Allocating**: Resources are being allocated.
-      // - **Allocated**: Under construction.
-      // - **Confirmed**: Waiting for user confirmation.
+      // - **Initial**: Applying.
+      // - **Approved**: Approved.
+      // - **Allocating**: Allocating resources.
+      // - **Allocated**: Under construction for connection.
+      // - **Confirmed**: Pending user confirmation.
       // - **Enabled**: Enabled.
-      // - **Rejected**: The application is rejected.
+      // - **Rejected**: Rejected.
       // - **Canceled**: Canceled.
       // - **Allocation Failed**: Resource allocation failed.
       // - **Terminated**: Terminated.
       shared_ptr<string> status_ {};
-      // The tag list.
+      // The list of tags.
       shared_ptr<vector<VirtualPhysicalConnections::Tags>> tags_ {};
       // The type of the Express Connect circuit. Default value: **VPC**.
       shared_ptr<string> type_ {};
-      // The business status of the shared Express Connect circuits. Valid values:
+      // The business status of shared Express Connect circuits. Valid values:
       // 
-      // - **Confirmed**: The shared Express Connect circuits have been accepted.
-      // - **UnConfirmed**: The shared Express Connect circuits have not been accepted.
+      // - **Confirmed**: The shared Express Connect circuits have been confirmed and accepted.
+      // - **UnConfirmed**: The shared Express Connect circuits have not been confirmed and accepted.
       // - **Deleted**: The shared Express Connect circuits have been deleted.
       shared_ptr<string> virtualPhysicalConnectionStatus_ {};
-      // The VLAN ID of the shared Express Connect circuits.
+      // The VLAN ID of shared Express Connect circuits.
       shared_ptr<string> vlanId_ {};
     };
 
@@ -554,13 +554,13 @@ namespace Models
   protected:
     // The number of entries returned in the current query.
     shared_ptr<int32_t> count_ {};
-    // Indicates whether a next query token exists. Valid values:
-    // - If **NextToken** is empty, no next query exists.
-    // - If **NextToken** has a return value, the value is the token for the next query.
+    // The token for the next query. Valid values:
+    // - If **NextToken** is empty, no next query is to be sent.
+    // - If **NextToken** has a return value, the value indicates the token for the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
     // The list of shared Express Connect circuits.
     shared_ptr<vector<ListVirtualPhysicalConnectionsResponseBody::VirtualPhysicalConnections>> virtualPhysicalConnections_ {};

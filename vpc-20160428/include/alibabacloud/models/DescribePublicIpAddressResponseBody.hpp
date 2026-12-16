@@ -121,11 +121,11 @@ namespace Models
     shared_ptr<string> message_ {};
     // The page number of the list.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page in a paged query.
+    // The number of entries per page for a paged query.
     shared_ptr<int32_t> pageSize_ {};
     // The range of public IP addresses in a virtual private cloud (VPC) within the specified region.
     shared_ptr<vector<string>> publicIpAddress_ {};
-    // The region ID of the public IP address.
+    // The ID of the region to which the public IP address belongs.
     shared_ptr<string> regionId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

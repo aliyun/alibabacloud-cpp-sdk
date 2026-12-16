@@ -84,7 +84,7 @@ namespace Models
 
 
     protected:
-      // The filter condition. You can specify up to five filter conditions. Supported filter conditions:
+      // The filter condition. You can specify up to five filter conditions. The following filter conditions are supported:
       // 
       // * **PhysicalConnectionId**: instance ID of the Express Connect circuit.
       // 
@@ -100,7 +100,7 @@ namespace Models
       // 
       // * **type**: the type of the VBR.
       shared_ptr<string> key_ {};
-      // The filter value corresponding to the filter condition. You can specify multiple filter values for a single filter condition. The filter values are evaluated by using the OR logical operator. If a resource matches one of the filter values, it matches the filter condition.
+      // The filter value specified based on the key. You can specify multiple filter values for a single key. The filter values have an OR relationship. If a resource matches one of the filter values, it matches the filter condition.
       shared_ptr<vector<string>> value_ {};
     };
 
@@ -171,13 +171,13 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     // The page number. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page during paging in a paged query. Maximum value: **50**. Default value: **10**.
+    // The number of entries per page for a paging query. Maximum value: **50**. Default value: **10**.
     shared_ptr<int32_t> pageSize_ {};
     // The ID of the Express Connect circuit.
     // 
     // This parameter is required.
     shared_ptr<string> physicalConnectionId_ {};
-    // The region where the Express Connect circuit is located. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+    // The region where the Express Connect circuit is located. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

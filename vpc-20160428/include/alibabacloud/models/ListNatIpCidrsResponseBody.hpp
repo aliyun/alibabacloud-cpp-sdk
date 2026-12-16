@@ -146,7 +146,7 @@ namespace Models
       shared_ptr<string> natIpCidrId_ {};
       // The name of the NAT CIDR block.
       shared_ptr<string> natIpCidrName_ {};
-      // The status of the NAT CIDR block. Valid values: **Available**, which indicates that the NAT CIDR block is active.
+      // The status of the NAT CIDR block. Valid value: **Available**, which indicates that the NAT CIDR block is active.
       shared_ptr<string> natIpCidrStatus_ {};
     };
 
@@ -183,11 +183,11 @@ namespace Models
 
 
   protected:
-    // The list of NAT CIDR blocks.
+    // The NAT CIDR blocks.
     shared_ptr<vector<ListNatIpCidrsResponseBody::NatIpCidrs>> natIpCidrs_ {};
-    // The token for the next query. Valid values:
-    // - If **NextToken** is empty, no next query is available.
-    // - If **NextToken** returns a value, the value indicates the token for the next query.
+    // The token that is used to query the next page.
+    // - If **NextToken** is empty, no next query is to be sent.
+    // - If **NextToken** is returned, the value indicates the token that is used to start the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

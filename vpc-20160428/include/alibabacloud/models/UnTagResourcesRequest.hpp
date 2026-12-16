@@ -136,31 +136,31 @@ namespace Models
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The resource type. Valid values:
-    // - **VPC**: virtual private cloud (VPC) instance.
-    // - **VSWITCH**: vSwitch instance.
-    // - **ROUTETABLE**: route table instance.
-    // - **EIP**: elastic IP address (EIP) instance.
-    // - **VPNGATEWAY**: VPN gateway instance.
-    // - **NATGATEWAY**: NAT gateway instance.
-    // - **COMMONBANDWIDTHPACKAGE**: Internet Shared Bandwidth instance.
-    // - **PREFIXLIST**: prefix list instance.
-    // - **PUBLICIPADDRESSPOOL**: IPAM pool instance.
-    // - **IPV4GATEWAY**: IPv4 gateway instance.
-    // - **IPV6GATEWAY**: IPv6 gateway instance.
-    // - **NETWORKACL**: network ACL instance.
-    // - **TRAFFICMIRRORFILTER**: traffic mirror filter instance.
-    // - **TRAFFICMIRRORSESSION**: traffic mirror session instance.
-    // - **FLOWLOG**: flow log instance.
-    // - **HAVIP**: high-availability virtual IP address instance.
-    // - **DHCPOPTIONSSET**: DHCP options set instance.
-    // - **GATEWAYENDPOINT**: gateway endpoint instance.
-    // - **IPV6ADDRESS**: IPv6 address instance.
+    // - **VPC**: virtual private cloud (VPC) instances
+    // - **VSWITCH**: vSwitch instances
+    // - **ROUTETABLE**: route table instances
+    // - **EIP**: elastic IP address instances
+    // - **VPNGATEWAY**: VPN gateway instances
+    // - **NATGATEWAY**: NAT gateway instances
+    // - **COMMONBANDWIDTHPACKAGE**: Internet Shared Bandwidth instances
+    // - **PREFIXLIST**: prefix list instances
+    // - **PUBLICIPADDRESSPOOL**: IPAM pool instances
+    // - **IPV4GATEWAY**: IPv4 gateway instances
+    // - **IPV6GATEWAY**: IPv6 gateway instances
+    // - **NETWORKACL**: network ACL instances
+    // - **TRAFFICMIRRORFILTER**: traffic mirror filter instances
+    // - **TRAFFICMIRRORSESSION**: traffic mirror session instances
+    // - **FLOWLOG**: flow log instances
+    // - **HAVIP**: high-availability virtual IP address instances
+    // - **DHCPOPTIONSSET**: DHCP options set instances
+    // - **GATEWAYENDPOINT**: gateway endpoint instances
+    // - **IPV6ADDRESS**: IPv6 address instances
     // 
-    // > The resource type values are case-insensitive.
+    // > Resource type values are case-insensitive.
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};
-    // The tag keys to be removed. You can specify up to 20 tag keys.
+    // The tag keys to remove. You can specify up to 20 tag keys.
     // 
     // A tag key can be up to 128 characters in length and can be an empty string. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
     shared_ptr<vector<string>> tagKey_ {};

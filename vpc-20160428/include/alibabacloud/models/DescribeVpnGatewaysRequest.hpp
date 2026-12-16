@@ -220,25 +220,25 @@ namespace Models
   protected:
     // The billing status of the VPN gateway. Valid values:
     // 
-    // - **Normal**: normal.
+    // - **Normal**: Normal.
     // 
-    // - **FinancialLocked**: locked due to overdue payment.
+    // - **FinancialLocked**: financial lock due to overdue payment.
     shared_ptr<string> businessStatus_ {};
     // The type of the VPN gateway. Valid values:
-    // - Traditional: traditional VPN gateway that covers IPsec and SSL features.
-    // - Enhanced.SiteToSite: enhanced site-to-cloud VPN that covers only IPsec features.
+    // - **Traditional**: traditional VPN gateway, which supports both IPsec-VPN and SSL-VPN.
+    // - **Enhanced.SiteToSite**: enhanced site-to-cloud VPN gateway, which supports only IPsec-VPN.
     shared_ptr<string> gatewayType_ {};
-    // Specifies whether to include pending order data. Valid values:
+    // Specifies whether to include unactivated order data. Valid values:
     // 
-    // - **false** (default): does not include pending order data.
+    // - **false** (default): does not include unactivated order data.
     // 
-    // - **true**: includes pending order data.
+    // - **true**: includes unactivated order data.
     shared_ptr<bool> includeReservationData_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The page number of the list. Default value: **1**.
+    // The page number. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page for paging queries. Valid values: **1** to **50**. Default value: **10**.
+    // The number of entries per page in a paging query. Valid values: **1** to **50**. Default value: **10**.
     shared_ptr<int32_t> pageSize_ {};
     // The region ID of the VPN gateway. 
     // 
@@ -248,21 +248,21 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The ID of the resource group to which the VPN gateway belongs.
     // 
-    // You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group IDs.
+    // You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query the resource group ID.
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The status of the VPN gateway. Valid values:
     // 
-    // - **init**: initializing.
+    // - **init**: The VPN gateway is being initialized.
     // 
-    // - **provisioning**: preparing.
+    // - **provisioning**: The VPN gateway is being provisioned.
     // 
-    // - **active**: Normal.
+    // - **active**: The VPN gateway is active.
     // 
-    // - **updating**: updating.
+    // - **updating**: The VPN gateway is being updated.
     // 
-    // - **deleting**: deleting.
+    // - **deleting**: The VPN gateway is being deleted.
     shared_ptr<string> status_ {};
     // The list of tags bound to the VPN gateway.
     shared_ptr<vector<DescribeVpnGatewaysRequest::Tag>> tag_ {};

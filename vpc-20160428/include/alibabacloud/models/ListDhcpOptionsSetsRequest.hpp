@@ -90,11 +90,11 @@ namespace Models
 
 
     protected:
-      // The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
+      // The tag key of the resource. You can enter up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
       // 
       // A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
-      // The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.
+      // The tag value of the resource. You can enter up to 20 tag values. If you specify this parameter, you can enter an empty string.
       // 
       // A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
@@ -193,27 +193,27 @@ namespace Models
 
 
   protected:
-    // The ID of the DHCP options set. You can specify up to 20 DHCP options set IDs.
+    // The ID of the DHCP options set. You can enter up to 20 DHCP options set IDs.
     shared_ptr<vector<string>> dhcpOptionsSetId_ {};
     // The name of the DHCP options set.
     // 
-    // The name must be 1 to 128 characters in length, and must start with an English letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-).
+    // The name must be 1 to 128 characters in length, and must start with an uppercase or lowercase English letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-).
     shared_ptr<string> dhcpOptionsSetName_ {};
     // The hostname suffix, such as example.com.
     // 
-    // After you associate VPC with a DHCP options set, the system performs synchronization of the hostname suffix to the ECS instances in the VPC.
+    // After you associate VPC with the DHCP options set, the system performs automatic synchronization of the hostname suffix to the ECS instances in the VPC.
     shared_ptr<string> domainName_ {};
     // The number of entries to return per page. Valid values: **1** to **100**. Default value: **10**.
     shared_ptr<int32_t> maxResults_ {};
     // The token for the next query. Valid values:
-    // - For the first query or when no subsequent query is required, leave this parameter empty.
-    // - For a subsequent query, set this parameter to the **NextToken** value returned by the previous API call.
+    // - If this is the first query or no subsequent query is to be sent, leave this parameter empty.
+    // - If a subsequent query is to be sent, set the value to the **NextToken** value returned from the previous API call.
     shared_ptr<string> nextToken_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The ID of the region where the DHCP options sets reside.
+    // The region ID of the DHCP options sets to query.
     // 
-    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

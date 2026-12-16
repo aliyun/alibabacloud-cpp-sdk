@@ -130,17 +130,15 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotence of the request.
+    // The client token that is used to ensure the idempotence of the request. You can generate the value on your client to ensure that it is unique across different requests. The client token can contain only ASCII characters.
     // 
-    // Generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters.
-    // 
-    // > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is different.
+    // > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
     shared_ptr<string> clientToken_ {};
-    // The ID of the network instance to query.
+    // The ID of the network instance.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The type of the network instance to query. Valid values:
+    // The type of the network instance. Valid values:
     // 
     // - **VPC**: virtual private cloud (VPC)
     // 
@@ -156,11 +154,11 @@ namespace Models
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page in a paging query. Maximum value: **50**. Default value: **10**.
     shared_ptr<int32_t> pageSize_ {};
-    // The region ID of the network instance to query.
+    // The region where the network instance resides.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the resource group that contains the network instance to query.
+    // The ID of the resource group to which the network instance belongs.
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};

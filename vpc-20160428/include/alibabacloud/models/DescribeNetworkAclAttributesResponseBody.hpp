@@ -622,7 +622,7 @@ namespace Models
 
 
     protected:
-      // The time when the network ACL was created.
+      // The time when the network ACL was created. The time follows the yyyy-MM-dd HH:mm:ss format.
       shared_ptr<string> creationTime_ {};
       // The description of the network ACL.
       shared_ptr<string> description_ {};
@@ -634,19 +634,19 @@ namespace Models
       shared_ptr<string> networkAclName_ {};
       // The Alibaba Cloud account ID to which the network ACL belongs.
       // 
-      // >Notice: This value is of the Long type. Precision loss may occur in some programming languages. Use it with caution.
+      // >Notice: This value is of the Long type and may lose precision in some programming languages. Use it with caution.
       shared_ptr<int64_t> ownerId_ {};
       // The region ID of the network ACL.
       shared_ptr<string> regionId_ {};
       shared_ptr<NetworkAclAttribute::Resources> resources_ {};
       // The status of the associated resource. Valid values:
       // 
-      // - **Available**: The resource is available.
+      // - **Available**: Available.
       // 
-      // - **Modifying**: The resource is being configured.
+      // - **Modifying**: Being configured.
       shared_ptr<string> status_ {};
       shared_ptr<NetworkAclAttribute::Tags> tags_ {};
-      // The ID of the virtual private cloud (VPC) associated with the network ACL.
+      // The ID of the VPC associated with the network ACL.
       shared_ptr<string> vpcId_ {};
     };
 
@@ -671,7 +671,7 @@ namespace Models
   protected:
     // The details of the network ACL.
     shared_ptr<DescribeNetworkAclAttributesResponseBody::NetworkAclAttribute> networkAclAttribute_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

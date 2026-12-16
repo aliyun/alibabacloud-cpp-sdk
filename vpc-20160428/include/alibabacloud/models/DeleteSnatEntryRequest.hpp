@@ -105,15 +105,15 @@ namespace Models
   protected:
     // The client token that is used to ensure the idempotence of the request.
     // 
-    // You can use the client to generate the value, and you must ensure that the value is unique among different requests. The client token can contain only ASCII characters.
+    // You can generate the parameter value from your client and ensure that the value is unique across different requests. ClientToken supports only ASCII characters.
     // 
     // > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request may be different.
     shared_ptr<string> clientToken_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The region ID of the NAT gateway.
+    // The ID of the region where the NAT gateway is deployed.
     // 
-    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+    // You can call [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) to query region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

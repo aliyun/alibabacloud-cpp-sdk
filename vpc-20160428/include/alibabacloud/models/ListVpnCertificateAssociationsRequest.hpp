@@ -89,7 +89,7 @@ namespace Models
 
 
   protected:
-    // The list of certificate IDs.
+    // The IDs of the certificates.
     // 
     // You can query the associations between up to 20 SSL certificates and VPN gateway instances at a time.
     shared_ptr<vector<string>> certificateId_ {};
@@ -99,23 +99,23 @@ namespace Models
     // 
     // - **Signature**: signing certificate.
     shared_ptr<string> certificateType_ {};
-    // The number of entries per page. Valid values: **1** to **20**. Default value: **10**.
+    // The number of entries to return on each page. Valid values: **1** to **20**. Default value: **10**.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Valid values:
+    // The token for the next query. Valid values:
     // 
-    // - If this is the first query or no subsequent query exists, leave this parameter empty.
+    // - If this is your first query or no subsequent query is required, you do not need to specify this parameter.
     // 
-    // - If a subsequent query exists, set this parameter to the **NextToken** value returned by the previous API call.
+    // - If a subsequent query is required, set this parameter to the **NextToken** value returned by the previous API call.
     shared_ptr<string> nextToken_ {};
     // The region ID of the VPN gateway.
     // 
-    // You can call [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) to query the region ID.
+    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The list of VPN gateway instance IDs.
+    // The VPN gateway instance IDs.
     // 
-    // You can query the associations between up to 20 VPN gateway instances and SSL certificates at a time.
+    // You can query the attachments between up to 20 VPN gateway instances and SSL certificates at a time.
     shared_ptr<vector<string>> vpnGatewayId_ {};
   };
 

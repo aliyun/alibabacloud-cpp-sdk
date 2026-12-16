@@ -86,13 +86,13 @@ namespace Models
 
 
     protected:
-      // The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.
+      // The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
       // 
-      // The tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+      // The tag key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
-      // The tag value of the resource. You can specify up to 20 tag values. You can specify an empty string for this parameter.
+      // The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.
       // 
-      // The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+      // The tag value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
     };
 
@@ -176,9 +176,9 @@ namespace Models
   protected:
     // The number of entries to return per page. Valid values: **1** to **100**. Default value: **20**.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next query. Valid values:
-    // - If this is the first query or no subsequent query is required, you do not need to specify this parameter.
-    // - If a subsequent query is required, set the value to the **NextToken** value returned from the previous API call.
+    // The token for the next query. Valid values:
+    // - If this is the first query or no next query is available, you do not need to specify this parameter.
+    // - If a next query is available, set the value to the **NextToken** value returned from the previous API call.
     shared_ptr<string> nextToken_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
@@ -188,7 +188,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The list of resource IDs.
+    // The list of resource IDs. You must specify at least one of ResourceId.N and Tag.N. If neither is specified, the API returns BothEmpty.TagsAndResources.
     shared_ptr<vector<string>> resourceId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
@@ -196,11 +196,11 @@ namespace Models
     // - **PHYSICALCONNECTION**: Express Connect circuit.
     // - **VIRTUALBORDERROUTER**: Virtual Border Router.
     // - **ROUTERINTERFACE**: VBR connection.
-    // - **TRAFFICQOS**: Quality of Service (QoS) policy.
+    // - **TRAFFICQOS**: QoS policy.
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};
-    // The list of tags.
+    // The list of tags. You must specify at least one of ResourceId.N and Tag.N (Tag.N.Key and Tag.N.Value). If neither is specified, the API returns BothEmpty.TagsAndResources.
     shared_ptr<vector<ListTagResourcesForExpressConnectRequest::Tag>> tag_ {};
   };
 

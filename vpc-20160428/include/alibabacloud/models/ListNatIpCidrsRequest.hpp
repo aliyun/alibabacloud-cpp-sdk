@@ -163,15 +163,17 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+    // The client token that is used to ensure the idempotence of the request.
+    // 
+    // You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     // 
     // > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request may be different.
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to perform a dry run on the request. Valid values:
+    // Specifies whether to perform a dry run. Valid values:
     // 
-    // - **true**: performs a dry run without querying the NAT CIDR blocks. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the check, the corresponding error is returned. If the request passes the check, the DryRunOperation error code is returned.
+    // - **true**: Performs a dry run without querying the NAT CIDR blocks. The system checks whether your AccessKey pair is valid, whether the Resource Access Management (RAM) user has the required authorization, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
     // 
-    // - **false**: sends a normal request. This is the default value. If the request passes the check, an HTTP 2xx status code is returned and the NAT CIDR blocks are queried.
+    // - **false** (default): Sends a normal request. If the request passes the check, a 2xx HTTP status code is returned and the NAT CIDR blocks are queried.
     shared_ptr<bool> dryRun_ {};
     // The number of entries to return on each page. Valid values: **1** to **100**. Default value: **20**.
     shared_ptr<string> maxResults_ {};
@@ -181,19 +183,21 @@ namespace Models
     shared_ptr<string> natGatewayId_ {};
     // The NAT CIDR block that you want to query.
     shared_ptr<string> natIpCidr_ {};
-    // The name of the NAT CIDR block that you want to query. **N** ranges from **1** to **20**.
+    // The name of the NAT CIDR block that you want to query. Valid values of **N**: **1** to **20**.
     shared_ptr<vector<string>> natIpCidrName_ {};
-    // The status of the NAT CIDR block that you want to query. Valid values: **Available**, which indicates that the NAT CIDR block is active.
+    // The status of the NAT CIDR block that you want to query. Valid value: **Available**, which indicates that the NAT CIDR block is active.
     shared_ptr<string> natIpCidrStatus_ {};
-    // The NAT CIDR block that you want to query. **N** ranges from **1** to **20**.
+    // The NAT CIDR block that you want to query. Valid values of **N**: **1** to **20**.
     shared_ptr<vector<string>> natIpCidrs_ {};
-    // The token for the next query. Valid values:
-    // - If this is your first query or no next query is to be sent, ignore this parameter.
-    // - If a next query is to be sent, set the value to the NextToken value that is returned from the last API call.
+    // The token that is used to query the next page.
+    // - Leave this parameter empty if this is the first query or no next query is to be sent.
+    // - Set the value to the NextToken value returned from the previous call if a next query is to be sent.
     shared_ptr<string> nextToken_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The region ID of the VPC NAT gateway to which the NAT CIDR blocks belong. You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
+    // The region ID of the VPC NAT gateway to which the NAT CIDR blocks belong.
+    // 
+    // You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

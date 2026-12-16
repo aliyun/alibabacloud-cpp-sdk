@@ -115,21 +115,21 @@ namespace Models
 
 
   protected:
-    // The instance ID of the cloud service instance to which you want to attach the EIPs.
+    // The instance ID of the cloud service instance to which you want to associate the EIP.
     // 
-    // You can enter the instance ID of a NAT gateway instance or a secondary elastic network interface controller (NIC).
+    // You can enter the instance ID of a NAT gateway or a secondary elastic network interface (ENI).
     // 
     // This parameter is required.
     shared_ptr<string> bindedInstanceId_ {};
-    // The type of the instance to which you want to attach the EIPs. Valid values:
+    // The type of the instance with which you want to associate the EIP. Valid values:
     // - **Nat**: NAT gateway.
-    // - **NetworkInterface**: secondary elastic network interface controller (NIC).
+    // - **NetworkInterface**: secondary elastic network interface (ENI).
     // 
     // This parameter is required.
     shared_ptr<string> bindedInstanceType_ {};
     // The client token that is used to ensure the idempotence of the request.
     // 
-    // You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
+    // You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
     // 
     // > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
     shared_ptr<string> clientToken_ {};
@@ -139,9 +139,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<vector<string>> instanceIds_ {};
-    // The association mode. Set the value to **MULTI_BINDED**, which indicates the multi-EIP to ENI mode.
+    // The association mode. Set the value to **MULTI_BINDED**, which indicates the multi-EIP-to-ENI mode.
     // 
-    // This parameter is required only when **InstanceType** is set to **NetworkInterface**.
+    // This parameter is required only when **BindedInstanceType** is set to **NetworkInterface**.
     shared_ptr<string> mode_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The region ID of the EIPs that you want to associate with the cloud service instances.

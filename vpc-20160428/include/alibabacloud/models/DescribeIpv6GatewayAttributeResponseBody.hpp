@@ -249,20 +249,20 @@ namespace Models
     // 
     // - **Normal**: Normal.
     // 
-    // - **FinancialLocked**: financial lock.
+    // - **FinancialLocked**: Locked due to overdue payments.
     // 
-    // - **SecurityLocked**: security lock.
+    // - **SecurityLocked**: Locked due to security reasons.
     shared_ptr<string> businessStatus_ {};
-    // The time when the IPv6 gateway was created.
+    // The time when the IPv6 gateway was created. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
     shared_ptr<string> creationTime_ {};
     // The description of the IPv6 gateway.
     shared_ptr<string> description_ {};
-    // The expiration time of the IPv6 gateway.
+    // The expiration time of the IPv6 gateway. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
     shared_ptr<string> expiredTime_ {};
     // The ID of the gateway route table associated with the IPv6 gateway.
     // 
     // 
-    // > This parameter is displayed only for IPv6 gateways that are associated with a gateway route table.
+    // > This parameter is returned only when the IPv6 gateway is associated with a gateway route table.
     shared_ptr<string> gatewayRouteTableId_ {};
     // The billing method of the IPv6 gateway.
     shared_ptr<string> instanceChargeType_ {};
@@ -270,21 +270,21 @@ namespace Models
     shared_ptr<string> ipv6GatewayId_ {};
     // The name of the IPv6 gateway.
     shared_ptr<string> name_ {};
-    // The Alibaba Cloud account ID of the IPv6 gateway owner.
+    // The Alibaba Cloud account ID to which the IPv6 gateway belongs.
     // 
-    // >Notice: This value is of the Long type. Precision loss may occur in certain programming languages. Use this value with caution.
+    // >Notice: This value is of the Long type. Precision loss may occur in some programming languages. Use it with caution.
     shared_ptr<int64_t> ownerId_ {};
     // The region ID of the IPv6 gateway.
     shared_ptr<string> regionId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The resource group ID.
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
     // The status of the IPv6 gateway. Valid values:
     // 
-    // - **Pending**: being configured.
+    // - **Pending**: The IPv6 gateway is being configured.
     // 
-    // - **Available**: active.
+    // - **Available**: The IPv6 gateway is available.
     shared_ptr<string> status_ {};
     shared_ptr<DescribeIpv6GatewayAttributeResponseBody::Tags> tags_ {};
     // The ID of the VPC to which the IPv6 gateway belongs.

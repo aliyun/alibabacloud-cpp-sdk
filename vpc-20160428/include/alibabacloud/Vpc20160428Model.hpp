@@ -1107,6 +1107,9 @@
 #include <alibabacloud/models/RemoveCommonBandwidthPackageIpRequest.hpp>
 #include <alibabacloud/models/RemoveCommonBandwidthPackageIpResponseBody.hpp>
 #include <alibabacloud/models/RemoveCommonBandwidthPackageIpResponse.hpp>
+#include <alibabacloud/models/RemoveCommonBandwidthPackageIpsRequest.hpp>
+#include <alibabacloud/models/RemoveCommonBandwidthPackageIpsResponseBody.hpp>
+#include <alibabacloud/models/RemoveCommonBandwidthPackageIpsResponse.hpp>
 #include <alibabacloud/models/RemoveGlobalAccelerationInstanceIpRequest.hpp>
 #include <alibabacloud/models/RemoveGlobalAccelerationInstanceIpResponseBody.hpp>
 #include <alibabacloud/models/RemoveGlobalAccelerationInstanceIpResponse.hpp>

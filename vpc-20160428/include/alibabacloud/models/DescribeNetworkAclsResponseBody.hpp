@@ -718,7 +718,7 @@ namespace Models
     shared_ptr<DescribeNetworkAclsResponseBody::NetworkAcls> networkAcls_ {};
     // The page number.
     shared_ptr<string> pageNumber_ {};
-    // The number of entries per page for a paging query.
+    // The number of entries per page in a paging query.
     shared_ptr<string> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

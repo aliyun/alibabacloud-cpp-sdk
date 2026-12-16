@@ -113,9 +113,9 @@ namespace Models
 
 
       protected:
-        // The tag key of the resource.
+        // The tag key.
         shared_ptr<string> key_ {};
-        // The tag value of the resource.
+        // The tag value.
         shared_ptr<string> value_ {};
       };
 
@@ -203,41 +203,37 @@ namespace Models
 
 
       protected:
-        // The bandwidth percentage of the QoS queue.
+        // The percentage of bandwidth allocated to a QoS queue.
         // 
-        // * When the QoS queue type is **Medium**, this parameter is required. Valid values: **1** to **100**.
-        // 
-        // * When the QoS queue type is **Default**, the value of this parameter is "-".
+        // - If QueueType is set to **Medium**, this parameter is required. Valid values: **1** to **100**.
+        // - If QueueType is set to **Default**, a value of - is returned.
         shared_ptr<string> bandwidthPercent_ {};
         // The ID of the QoS policy.
         shared_ptr<string> qosId_ {};
         // The description of the QoS queue.
         // 
-        // The description must be **0** to **256** characters in length, and cannot start with `http://` or `https://`.
+        // The description can be up to **256** characters in length. It cannot start with `http://` or `https://`.
         shared_ptr<string> queueDescription_ {};
         // The ID of the QoS queue.
         shared_ptr<string> queueId_ {};
         // The name of the QoS queue.
         // 
-        // The name must be **0** to **128** characters in length, and cannot start with `http://` or `https://`.
+        // The name can be up to **128** characters in length and cannot start with `http://` or `https://`.
         shared_ptr<string> queueName_ {};
         // The type of the QoS queue. Valid values:
         // 
-        // - **High**: High-priority queue.
+        // - **High**: high-priority queue.
+        // - **Medium**: standard queue.
+        // - **Default**: default queue.
         // 
-        // - **Medium**: Medium-priority queue.
         // 
-        // - **Default**: Default-priority queue.
-        // 
-        // > You cannot create a default-priority queue.
+        // > You cannot create a default queue.
         shared_ptr<string> queueType_ {};
-        // The status of the QoS queue. Valid values:
+        // The state of the QoS queue. Valid values:
         // 
-        // - **Normal**: The queue is available.
-        // 
-        // - **Configuring**: The queue is being configured.
-        // 
-        // - **Deleting**: The queue is being deleted.
+        // - **Normal**: The QoS queue is available.
+        // - **Configuring**: The QoS queue is being configured.
+        // - **Deleting**: The QoS queue is being deleted.
         shared_ptr<string> status_ {};
       };
 
@@ -297,19 +293,17 @@ namespace Models
 
 
       protected:
-        // The ID of the associated instance.
+        // The ID of the instance to which the QoS policy is associated.
         shared_ptr<string> instanceId_ {};
-        // The configuration progress of the associated instance. Valid values: **0** to **100**.
+        // The configuration progress of the instance to which the QoS policy is associated. Valid values: **0** to **100**.
         shared_ptr<int32_t> instanceProgressing_ {};
-        // The status of the associated instance. Valid values:
+        // The state of the instance to which the QoS policy is associated. Valid values:
         // 
         // - **Normal**: The instance is available.
-        // 
         // - **Configuring**: The instance is being configured.
-        // 
         // - **Deleting**: The instance is being deleted.
         shared_ptr<string> instanceStatus_ {};
-        // The type of the associated instance. Valid value: **PHYSICALCONNECTION** (Express Connect circuit).
+        // The type of the instance to which the QoS policy is associated. Only **PHYSICALCONNECTION** is returned.
         shared_ptr<string> instanceType_ {};
       };
 
@@ -386,33 +380,32 @@ namespace Models
 
 
     protected:
-      // The list of associated instances.
+      // The information about the instances to which the QoS policy is associated.
       shared_ptr<vector<QosList::AssociatedInstanceList>> associatedInstanceList_ {};
-      // The overall configuration progress of the QoS policy. Valid values: **0** to **100**.
+      // The configuration progress of the QoS policy. Valid values: **0** to **100**.
       shared_ptr<int32_t> progressing_ {};
-      // The description of the QoS policy. 
+      // The description of the QoS policy.
       // 
-      // The description must be **0** to **256** characters in length, and cannot start with `http://` or `https://`.
+      // The description can be up to 256 characters in length. It cannot start with `http://` or `https://`.
       shared_ptr<string> qosDescription_ {};
       // The ID of the QoS policy.
       shared_ptr<string> qosId_ {};
-      // The name of the QoS policy. 
+      // The name of the QoS policy.
       // 
-      // The name must be **0** to **128** characters in length, and cannot start with `http://` or `https://`.
+      // The name can be up to 128 characters in length and cannot start with `http://` or `https://`.
       shared_ptr<string> qosName_ {};
-      // The list of QoS queues.
+      // The information about the QoS queues.
       shared_ptr<vector<QosList::QueueList>> queueList_ {};
       // The ID of the resource group.
       shared_ptr<string> resourceGroupId_ {};
-      // The status of the QoS policy. Valid values:
+      // The state of the QoS policy. Valid values:
       // 
       // - **Normal**: The QoS policy is available.
-      // 
       // - **Configuring**: The QoS policy is being configured.
       // 
-      // > When a QoS policy is in the Configuring state, most creation, update, and deletion operations for QoS policies, QoS queues, and QoS rules are restricted.
+      //  > If a QoS policy is in the Configuring state, you cannot perform most of the operations to create, update, or delete QoS policies, QoS queues, or QoS rules.
       shared_ptr<string> status_ {};
-      // The tags of the resource.
+      // The tag list.
       shared_ptr<vector<QosList::Tags>> tags_ {};
     };
 
@@ -463,21 +456,20 @@ namespace Models
 
 
   protected:
-    // The number of entries on the current page.
+    // The total number of entries returned.
     shared_ptr<string> count_ {};
-    // The number of entries to return per page. Valid values: **1** to **100**. Default value: **20**.
+    // The number of entries per page. Valid values: **1 to 100**. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next query. Valid values:
+    // A pagination token. It can be used in the next request to retrieve a new page of results.
     // 
-    // - Leave empty for the first query or when no next query is required.
-    // 
-    // - If a next query is required, set the value to the **NextToken** value returned by the previous API call.
+    // *   If **NextToken** is empty, no next page exists.
+    // *   If a value is returned for **NextToken**, the value can be used in the next request to retrieve a new page of results.
     shared_ptr<string> nextToken_ {};
-    // The list of QoS policies.
+    // The information about QoS policies.
     shared_ptr<vector<DescribeExpressConnectTrafficQosResponseBody::QosList>> qosList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The number of returned entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

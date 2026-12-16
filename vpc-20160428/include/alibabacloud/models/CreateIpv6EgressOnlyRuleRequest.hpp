@@ -142,23 +142,26 @@ namespace Models
   protected:
     // The client token that is used to ensure the idempotence of the request.
     // 
-    // You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+    // You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     // 
-    // > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may be different for each API request.
+    // > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is unique.
     shared_ptr<string> clientToken_ {};
     // The description of the egress-only rule.
     // 
-    // The description must be 0 to 256 characters in length and cannot start with `http://` or `https://`.
+    // The description must be 0 to 256 characters in length, and cannot start with `http://` or `https://`.
     shared_ptr<string> description_ {};
-    // Specifies whether to perform a dry run without performing the actual request.
+    // Specifies whether to perform a dry run without executing the actual request.
     shared_ptr<bool> dryRun_ {};
-    // The ID of the IPv6 address for which you want to create an egress-only rule.
+    // The ID of the IPv6 address for which you want to configure the egress-only rule.
+    // 
+    // - The IPv6 address must be attached to a resource, such as elastic network interface controllers (NICs). You cannot create an egress-only rule for an IPv6 address that is not attached to any resource. Otherwise, the system returns the OperationUnsupported.EgressOnlyRuleOnFreeIpv6Instance error.
+    // - You cannot create an egress-only rule for a unique local address (ULA) or a private network GUA. Otherwise, the system returns the OperationUnsupported.ULA or OperationUnsupported.PrivateGUA error.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
     // The type of the instance for which you want to create an egress-only rule.
     // 
-    // Set the value to **Ipv6Address** (default), which indicates the IPv6 address type.
+    // Set the value to **Ipv6Address**, which specifies an IPv6 address. This is the default value.
     shared_ptr<string> instanceType_ {};
     // The instance ID of the IPv6 gateway.
     // 
@@ -166,13 +169,13 @@ namespace Models
     shared_ptr<string> ipv6GatewayId_ {};
     // The name of the egress-only rule.
     // 
-    // The name must be 0 to 128 characters in length and cannot start with `http://` or `https://`.
+    // The name must be 0 to 128 characters in length, and cannot start with `http://` or `https://`.
     shared_ptr<string> name_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The region ID of the IPv6 gateway.
     // 
-    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

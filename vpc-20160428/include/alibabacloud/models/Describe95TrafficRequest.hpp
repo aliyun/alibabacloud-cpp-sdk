@@ -103,9 +103,9 @@ namespace Models
 
 
   protected:
-    // The date to query, in UTC+8. Format: YYYY-MM-DD.
+    // The date to query. Specify the date in Beijing time (UTC+8) in the YYYY-MM-DD format.
     // 
-    // > Only data from the previous month or earlier can be queried.
+    // > You can only query data for the previous month and earlier.
     // 
     // This parameter is required.
     shared_ptr<string> day_ {};
@@ -117,13 +117,13 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     // The region ID of the resource.
     // 
-    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The resource type. Only **cbwp** is supported, which indicates Internet Shared Bandwidth.
+    // The resource type. Only **cbwp** is supported, which indicates an Internet Shared Bandwidth instance.
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};

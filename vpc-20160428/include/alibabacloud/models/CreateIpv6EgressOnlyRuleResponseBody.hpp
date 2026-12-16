@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The ID of the egress-only rule.
+    // The ID of the IPv6 egress-only rule.
     shared_ptr<string> ipv6EgressRuleId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

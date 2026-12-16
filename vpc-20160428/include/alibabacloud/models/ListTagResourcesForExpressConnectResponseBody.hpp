@@ -155,9 +155,9 @@ namespace Models
 
 
   protected:
-    // The pagination token for the next query. Valid values:
-    // - If **NextToken** is empty, no subsequent query is required.
-    // - If **NextToken** returns a value, the value indicates the token for the next query.
+    // The token for the next query. Valid values:
+    // - If **NextToken** is empty, no next query is available.
+    // - If **NextToken** returns a value, the value is the token for the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

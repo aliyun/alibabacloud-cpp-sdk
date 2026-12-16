@@ -221,22 +221,21 @@ namespace Models
     shared_ptr<bool> compress_ {};
     // The current number of connections.
     shared_ptr<int32_t> connections_ {};
-    // The creation time of the SSL server.
+    // The time when the SSL-VPN server was created. The time is displayed as a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> createTime_ {};
     // Indicates whether two-factor authentication is enabled.
     // 
-    // - **true**: Enabled.
-    // 
-    // - **false** (default): Disabled.
+    // - **true**: Two-factor authentication is enabled.
+    // - **false** (default): Two-factor authentication is disabled.
     shared_ptr<bool> enableMultiFactorAuth_ {};
     // The ID of the IDaaS application.
     shared_ptr<string> IDaaSApplicationId_ {};
-    // The instance ID of the IDaaS EIAM.
+    // The IDaaS EIAM instance ID.
     shared_ptr<string> IDaaSInstanceId_ {};
     // The version of the IDaaS EIAM instance.
     // 
-    // - This parameter is returned only when the SSL server is bound to an IDaaS EIAM 2.0 instance. Valid value: **EIAM 2.0**.
-    // - This parameter is not returned if the SSL server is bound to an IDaaS EIAM 1.0 instance.
+    // - The system returns this parameter only when the SSL server is bound to an IDaaS EIAM 2.0 instance. Valid value: **EIAM 2.0**.
+    // - If the SSL server is bound to an IDaaS EIAM 1.0 instance, the system does not return this parameter.
     shared_ptr<string> IDaaSInstanceVersion_ {};
     // The public IP address.
     shared_ptr<string> internetIp_ {};
@@ -244,23 +243,23 @@ namespace Models
     shared_ptr<string> localSubnet_ {};
     // The maximum number of connections.
     shared_ptr<int32_t> maxConnections_ {};
-    // The name of the SSL server.
+    // The name of the SSL-VPN server.
     shared_ptr<string> name_ {};
-    // The port of the SSL server.
+    // The port of the SSL-VPN server.
     shared_ptr<int32_t> port_ {};
-    // The protocol used by the SSL server.
+    // The protocol used by the SSL-VPN server.
     shared_ptr<string> proto_ {};
-    // The region ID of the SSL server.
+    // The region ID of the SSL-VPN server.
     shared_ptr<string> regionId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The ID of the resource group to which the SSL server belongs.
+    // The ID of the resource group to which the SSL-VPN server belongs.
     // 
-    // The SSL server belongs to the same resource group as its associated VPN gateway. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
+    // The SSL-VPN server belongs to the same resource group as its associated VPN gateway instance. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
     shared_ptr<string> resourceGroupId_ {};
-    // The ID of the SSL server.
+    // The ID of the SSL-VPN server.
     shared_ptr<string> sslVpnServerId_ {};
-    // The instance ID of the VPN gateway.
+    // The VPN gateway instance ID.
     shared_ptr<string> vpnGatewayId_ {};
   };
 

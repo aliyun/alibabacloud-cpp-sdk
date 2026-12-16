@@ -264,10 +264,10 @@ namespace Models
         shared_ptr<int32_t> priority_ {};
         // The protocol type of the network traffic to be mirrored for the inbound rule. Valid values:
         // 
-        // - **ALL**: all protocols
-        // - **ICMP**: Internet Control Message Protocol
-        // - **TCP**: Transmission Control Protocol
-        // - **UDP**: User Datagram Protocol
+        // - **ALL**: All protocols.
+        // - **ICMP**: Internet Control Message Protocol.
+        // - **TCP**: Transmission Control Protocol.
+        // - **UDP**: User Datagram Protocol.
         shared_ptr<string> protocol_ {};
         // The source CIDR block of the network traffic for the inbound rule.
         shared_ptr<string> sourceCidrBlock_ {};
@@ -275,9 +275,9 @@ namespace Models
         shared_ptr<string> sourcePortRange_ {};
         // The direction of the network traffic. Valid values:
         // 
-        // - **egress**: outbound
+        // - **egress**: Outbound.
         // 
-        // - **ingress**: inbound
+        // - **ingress**: Inbound.
         shared_ptr<string> trafficDirection_ {};
         // The instance ID of the traffic mirror filter associated with the inbound rule.
         shared_ptr<string> trafficMirrorFilterId_ {};
@@ -285,13 +285,13 @@ namespace Models
         shared_ptr<string> trafficMirrorFilterRuleId_ {};
         // The status of the inbound rule. Valid values:
         // 
-        // - **Creating**: creating
+        // - **Creating**: The rule is being created.
         // 
-        // - **Created**: created
+        // - **Created**: The rule is created.
         // 
-        // - **Modifying**: modifying
+        // - **Modifying**: The rule is being modified.
         // 
-        // - **Deleting**: deleting
+        // - **Deleting**: The rule is being deleted.
         shared_ptr<string> trafficMirrorFilterRuleStatus_ {};
       };
 
@@ -440,10 +440,10 @@ namespace Models
         shared_ptr<int32_t> priority_ {};
         // The protocol type of the network traffic to be mirrored for the outbound rule. Valid values:
         // 
-        // - **ALL**: all protocols
-        // - **ICMP**: Internet Control Message Protocol
-        // - **TCP**: Transmission Control Protocol
-        // - **UDP**: User Datagram Protocol
+        // - **ALL**: All protocols.
+        // - **ICMP**: Internet Control Message Protocol.
+        // - **TCP**: Transmission Control Protocol.
+        // - **UDP**: User Datagram Protocol.
         shared_ptr<string> protocol_ {};
         // The source CIDR block of the network traffic for the outbound rule.
         shared_ptr<string> sourceCidrBlock_ {};
@@ -451,9 +451,9 @@ namespace Models
         shared_ptr<string> sourcePortRange_ {};
         // The direction of the network traffic. Valid values:
         // 
-        // - **egress**: outbound
+        // - **egress**: Outbound.
         // 
-        // - **ingress**: inbound
+        // - **ingress**: Inbound.
         shared_ptr<string> trafficDirection_ {};
         // The instance ID of the traffic mirror filter associated with the outbound rule.
         shared_ptr<string> trafficMirrorFilterId_ {};
@@ -461,13 +461,13 @@ namespace Models
         shared_ptr<string> trafficMirrorFilterRuleId_ {};
         // The status of the outbound rule. Valid values:
         // 
-        // - **Creating**: creating
+        // - **Creating**: The rule is being created.
         // 
-        // - **Created**: created
+        // - **Created**: The rule is created.
         // 
-        // - **Modifying**: modifying
+        // - **Modifying**: The rule is being modified.
         // 
-        // - **Deleting**: deleting
+        // - **Deleting**: The rule is being deleted.
         shared_ptr<string> trafficMirrorFilterRuleStatus_ {};
       };
 
@@ -544,11 +544,11 @@ namespace Models
 
 
     protected:
-      // The creation time of the traffic mirror filter. The time is displayed in UTC and follows the ISO 8601 standard. The time is accurate to minutes and in the YYYY-MM-DDThh:mmZ format.
+      // The creation time of the traffic mirror filter. The time is displayed in UTC and follows the ISO 8601 standard. The time is accurate to minutes and formatted as YYYY-MM-DDThh:mmZ.
       shared_ptr<string> creationTime_ {};
-      // The details of the outbound rules.
+      // The list of outbound rule details.
       shared_ptr<vector<TrafficMirrorFilters::EgressRules>> egressRules_ {};
-      // The details of the inbound rules.
+      // The list of inbound rule details.
       shared_ptr<vector<TrafficMirrorFilters::IngressRules>> ingressRules_ {};
       // The ID of the resource group to which the traffic mirroring belongs.
       shared_ptr<string> resourceGroupId_ {};
@@ -562,13 +562,13 @@ namespace Models
       shared_ptr<string> trafficMirrorFilterName_ {};
       // The status of the traffic mirror filter. Valid values:
       // 
-      // - **Creating**: creating
+      // - **Creating**: The filter is being created.
       // 
-      // - **Created**: created
+      // - **Created**: The filter is created.
       // 
-      // - **Modifying**: modifying
+      // - **Modifying**: The filter is being modified.
       // 
-      // - **Deleting**: deleting
+      // - **Deleting**: The filter is being deleted.
       shared_ptr<string> trafficMirrorFilterStatus_ {};
     };
 
@@ -619,19 +619,19 @@ namespace Models
 
 
   protected:
-    // The number of entries returned for the current query.
+    // The number of entries returned in the current query.
     shared_ptr<int32_t> count_ {};
     // The maximum number of entries to return for the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that indicates whether a next query is available. Valid values:
-    // - If **NextToken** is empty, no subsequent query is available.
-    // - If **NextToken** returns a value, the value indicates the token for the next query.
+    // The token used to query the next page of results. Valid values:
+    // - If **NextToken** is empty, no subsequent query is required.
+    // - If **NextToken** returns a value, the value indicates the token used to start the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The total number of entries.
     shared_ptr<string> totalCount_ {};
-    // The details of the traffic mirror filters.
+    // The list of traffic mirror filter details.
     shared_ptr<vector<ListTrafficMirrorFiltersResponseBody::TrafficMirrorFilters>> trafficMirrorFilters_ {};
   };
 

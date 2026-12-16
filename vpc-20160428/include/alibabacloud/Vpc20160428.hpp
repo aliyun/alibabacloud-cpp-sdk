@@ -158,7 +158,7 @@ namespace Vpc20160428
       Models::AddCommonBandwidthPackageIpsResponse addCommonBandwidthPackageIps(const Models::AddCommonBandwidthPackageIpsRequest &request);
 
       /**
-       * @summary Adds an elastic IP address (EIP) to a specified shared bandwidth instance.
+       * @summary Adds an elastic IP address (EIP) to a specified Internet Shared Bandwidth instance.
        *
        * @param request AddGlobalAccelerationInstanceIpRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -167,7 +167,7 @@ namespace Vpc20160428
       Models::AddGlobalAccelerationInstanceIpResponse addGlobalAccelerationInstanceIpWithOptions(const Models::AddGlobalAccelerationInstanceIpRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds an elastic IP address (EIP) to a specified shared bandwidth instance.
+       * @summary Adds an elastic IP address (EIP) to a specified Internet Shared Bandwidth instance.
        *
        * @param request AddGlobalAccelerationInstanceIpRequest
        * @return AddGlobalAccelerationInstanceIpResponse
@@ -258,7 +258,7 @@ namespace Vpc20160428
       /**
        * @summary Allocates an elastic IP address (EIP).
        *
-       * @description Make sure that you fully understand the billing methods and pricing of EIPs before you call this operation. For more information, see [Billing overview](https://help.aliyun.com/document_detail/122035.html).
+       * @description Before you call this operation, make sure that you fully understand the billing methods and pricing of EIPs. For more information, see [Billing overview](https://help.aliyun.com/document_detail/122035.html).
        * After you call this operation, an EIP in the **Available** state is randomly allocated in the specified region. At the transport layer, EIPs support parsing only ICMP, TCP, and UDP packets, and do not support parsing packets of other protocols such as IGMP and SCTP.
        *
        * @param request AllocateEipAddressRequest
@@ -270,7 +270,7 @@ namespace Vpc20160428
       /**
        * @summary Allocates an elastic IP address (EIP).
        *
-       * @description Make sure that you fully understand the billing methods and pricing of EIPs before you call this operation. For more information, see [Billing overview](https://help.aliyun.com/document_detail/122035.html).
+       * @description Before you call this operation, make sure that you fully understand the billing methods and pricing of EIPs. For more information, see [Billing overview](https://help.aliyun.com/document_detail/122035.html).
        * After you call this operation, an EIP in the **Available** state is randomly allocated in the specified region. At the transport layer, EIPs support parsing only ICMP, TCP, and UDP packets, and do not support parsing packets of other protocols such as IGMP and SCTP.
        *
        * @param request AllocateEipAddressRequest
@@ -460,13 +460,13 @@ namespace Vpc20160428
       Models::AssociateEipAddressResponse associateEipAddress(const Models::AssociateEipAddressRequest &request);
 
       /**
-       * @summary Associates multiple elastic IP addresses (EIPs) with cloud service instances in the same region.
+       * @summary Associates multiple Elastic IP Addresses (EIPs) with cloud service instances in the same region in batches.
        *
-       * @description - **AssociateEipAddressBatch** is used to attach multiple EIPs to cloud service instances in batches. This operation only supports attaching EIPs to NAT gateway instances or secondary elastic network interface controller (NIC) instances in the same region. To attach EIPs to other cloud service instances, see [AssociateEipAddress](https://help.aliyun.com/document_detail/120195.html).
-       * - The **AssociateEipAddressBatch** operation is asynchronous. After you invoke this operation, the system returns a request ID, but the EIPs are not immediately attached to the cloud service instances. The attachment tasks are still running in the background. You can invoke [DescribeEipAddresses](https://help.aliyun.com/document_detail/120193.html) to query the status of the EIPs:
-       *     - If an EIP is in the **Associating** state, the EIP is being attached. In this state, you can only execute query operations.
-       *     - If an EIP is in the **InUse** state, the EIP is attached.
-       * - The **AssociateEipAddressBatch** operation does not support concurrent attachment of the same EIP to cloud service instances.
+       * @description - **AssociateEipAddressBatch** associates multiple EIPs with cloud service instances in batches. This operation only supports associating EIPs with NAT gateway instances or secondary elastic network interfaces (ENIs) in the same region. To associate an EIP with other cloud service instances, refer to [AssociateEipAddress](https://help.aliyun.com/document_detail/120195.html).
+       * - The **AssociateEipAddressBatch** operation is asynchronous. The system returns a request ID before the EIPs are associated with the cloud service instances. The association tasks continue to run in the background. You can call [DescribeEipAddresses](https://help.aliyun.com/document_detail/120193.html) to query the status of the EIPs:
+       *     - If an EIP is in the **Associating** state, the EIP is being associated. In this state, you can only perform query operations.
+       *     - If an EIP is in the **InUse** state, the EIP is associated.
+       * - The **AssociateEipAddressBatch** operation does not support concurrent association of the same EIP with cloud service instances.
        *
        * @param request AssociateEipAddressBatchRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -475,13 +475,13 @@ namespace Vpc20160428
       Models::AssociateEipAddressBatchResponse associateEipAddressBatchWithOptions(const Models::AssociateEipAddressBatchRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Associates multiple elastic IP addresses (EIPs) with cloud service instances in the same region.
+       * @summary Associates multiple Elastic IP Addresses (EIPs) with cloud service instances in the same region in batches.
        *
-       * @description - **AssociateEipAddressBatch** is used to attach multiple EIPs to cloud service instances in batches. This operation only supports attaching EIPs to NAT gateway instances or secondary elastic network interface controller (NIC) instances in the same region. To attach EIPs to other cloud service instances, see [AssociateEipAddress](https://help.aliyun.com/document_detail/120195.html).
-       * - The **AssociateEipAddressBatch** operation is asynchronous. After you invoke this operation, the system returns a request ID, but the EIPs are not immediately attached to the cloud service instances. The attachment tasks are still running in the background. You can invoke [DescribeEipAddresses](https://help.aliyun.com/document_detail/120193.html) to query the status of the EIPs:
-       *     - If an EIP is in the **Associating** state, the EIP is being attached. In this state, you can only execute query operations.
-       *     - If an EIP is in the **InUse** state, the EIP is attached.
-       * - The **AssociateEipAddressBatch** operation does not support concurrent attachment of the same EIP to cloud service instances.
+       * @description - **AssociateEipAddressBatch** associates multiple EIPs with cloud service instances in batches. This operation only supports associating EIPs with NAT gateway instances or secondary elastic network interfaces (ENIs) in the same region. To associate an EIP with other cloud service instances, refer to [AssociateEipAddress](https://help.aliyun.com/document_detail/120195.html).
+       * - The **AssociateEipAddressBatch** operation is asynchronous. The system returns a request ID before the EIPs are associated with the cloud service instances. The association tasks continue to run in the background. You can call [DescribeEipAddresses](https://help.aliyun.com/document_detail/120193.html) to query the status of the EIPs:
+       *     - If an EIP is in the **Associating** state, the EIP is being associated. In this state, you can only perform query operations.
+       *     - If an EIP is in the **InUse** state, the EIP is associated.
+       * - The **AssociateEipAddressBatch** operation does not support concurrent association of the same EIP with cloud service instances.
        *
        * @param request AssociateEipAddressBatchRequest
        * @return AssociateEipAddressBatchResponse
@@ -649,19 +649,19 @@ namespace Vpc20160428
       Models::AssociateRouteTableWithGatewayResponse associateRouteTableWithGateway(const Models::AssociateRouteTableWithGatewayRequest &request);
 
       /**
-       * @summary Associates route tables with a gateway endpoint.
+       * @summary Invokes the AssociateRouteTablesWithVpcGatewayEndpoint operation to associate a prefix list with a route table and a gateway endpoint.
        *
-       * @description When you call this operation to associate route tables with a gateway endpoint, note the following items:
-       * - The gateway endpoint instance with which you want to associate route tables cannot be in an intermediate state such as **Creating**, **Modifying**, **Associating**, **Dissociating**, or **Deleting**.
-       * - The route tables that you want to associate cannot be in an intermediate state such as **Creating**, **Modifying**, **Associating**, **Dissociating**, or **Deleting**.
-       * - The route tables and the gateway endpoint must belong to the same VPC.
-       * - The route tables to be associated cannot be shared.
-       * - You cannot associate VBR route tables.
-       * - You can associate up to 20 route tables at a time.
-       * - **AssociateRouteTablesWithVpcGatewayEndpoint** is an asynchronous operation. After you call this operation, the system returns an instance ID, but the route tables are not yet associated with the gateway endpoint. The association task is still running in the background. You can call [GetVpcGatewayEndpointAttribute](https://help.aliyun.com/document_detail/311017.html) to query the association status between the route tables and the gateway endpoint:
-       *     - If the route tables and the gateway endpoint are in the **Associating** state, the route tables are being associated with the gateway endpoint.
-       *     - If the route tables and the gateway endpoint are in the **Created** state, the route tables are successfully associated with the gateway endpoint.
-       * - The **AssociateRouteTablesWithVpcGatewayEndpoint** operation does not support concurrent requests to associate the same route table with a gateway endpoint.
+       * @description When you invoke this operation to associate a prefix list with a route table and a gateway endpoint, note the following:
+       * - The gateway endpoint instance to which you want to associate a prefix list with a route table cannot be in an intermediate state such as **Creating** (creating), **Modifying** (modifying), **Associating** (associating), **Dissociating** (dissociating), or **Deleting** (delete).
+       * - The routing tables that you want to associate cannot be in an intermediate state such as **Creating** (creating), **Modifying** (modifying), **Associating** (associating), **Dissociating** (dissociating), or **Deleting** (delete).
+       * - The routing tables and the gateway endpoint must belong to the same VPC.
+       * - The routing tables to be associated cannot be shared.
+       * - Associating VBR routing tables is not supported.
+       * - You can associate up to 20 routing tables at a time.
+       * - **AssociateRouteTablesWithVpcGatewayEndpoint** is an asynchronous operation. After you invoke this operation, the system returns an instance ID, but the routing tables are not yet associated with the gateway endpoint. The background association task is still running. You can invoke [GetVpcGatewayEndpointAttribute](https://help.aliyun.com/document_detail/311017.html) to query the association status of the routing tables and the gateway endpoint:
+       *     - If the routing tables and the gateway endpoint are in the **Associating** state, the routing tables are being associated with the gateway endpoint.
+       *     - If the routing tables and the gateway endpoint are in the **Created** state, the routing tables are associated with the gateway endpoint.
+       * - The **AssociateRouteTablesWithVpcGatewayEndpoint** operation does not support concurrent requests to associate the same routing table with a gateway endpoint.
        *
        * @param request AssociateRouteTablesWithVpcGatewayEndpointRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -670,19 +670,19 @@ namespace Vpc20160428
       Models::AssociateRouteTablesWithVpcGatewayEndpointResponse associateRouteTablesWithVpcGatewayEndpointWithOptions(const Models::AssociateRouteTablesWithVpcGatewayEndpointRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Associates route tables with a gateway endpoint.
+       * @summary Invokes the AssociateRouteTablesWithVpcGatewayEndpoint operation to associate a prefix list with a route table and a gateway endpoint.
        *
-       * @description When you call this operation to associate route tables with a gateway endpoint, note the following items:
-       * - The gateway endpoint instance with which you want to associate route tables cannot be in an intermediate state such as **Creating**, **Modifying**, **Associating**, **Dissociating**, or **Deleting**.
-       * - The route tables that you want to associate cannot be in an intermediate state such as **Creating**, **Modifying**, **Associating**, **Dissociating**, or **Deleting**.
-       * - The route tables and the gateway endpoint must belong to the same VPC.
-       * - The route tables to be associated cannot be shared.
-       * - You cannot associate VBR route tables.
-       * - You can associate up to 20 route tables at a time.
-       * - **AssociateRouteTablesWithVpcGatewayEndpoint** is an asynchronous operation. After you call this operation, the system returns an instance ID, but the route tables are not yet associated with the gateway endpoint. The association task is still running in the background. You can call [GetVpcGatewayEndpointAttribute](https://help.aliyun.com/document_detail/311017.html) to query the association status between the route tables and the gateway endpoint:
-       *     - If the route tables and the gateway endpoint are in the **Associating** state, the route tables are being associated with the gateway endpoint.
-       *     - If the route tables and the gateway endpoint are in the **Created** state, the route tables are successfully associated with the gateway endpoint.
-       * - The **AssociateRouteTablesWithVpcGatewayEndpoint** operation does not support concurrent requests to associate the same route table with a gateway endpoint.
+       * @description When you invoke this operation to associate a prefix list with a route table and a gateway endpoint, note the following:
+       * - The gateway endpoint instance to which you want to associate a prefix list with a route table cannot be in an intermediate state such as **Creating** (creating), **Modifying** (modifying), **Associating** (associating), **Dissociating** (dissociating), or **Deleting** (delete).
+       * - The routing tables that you want to associate cannot be in an intermediate state such as **Creating** (creating), **Modifying** (modifying), **Associating** (associating), **Dissociating** (dissociating), or **Deleting** (delete).
+       * - The routing tables and the gateway endpoint must belong to the same VPC.
+       * - The routing tables to be associated cannot be shared.
+       * - Associating VBR routing tables is not supported.
+       * - You can associate up to 20 routing tables at a time.
+       * - **AssociateRouteTablesWithVpcGatewayEndpoint** is an asynchronous operation. After you invoke this operation, the system returns an instance ID, but the routing tables are not yet associated with the gateway endpoint. The background association task is still running. You can invoke [GetVpcGatewayEndpointAttribute](https://help.aliyun.com/document_detail/311017.html) to query the association status of the routing tables and the gateway endpoint:
+       *     - If the routing tables and the gateway endpoint are in the **Associating** state, the routing tables are being associated with the gateway endpoint.
+       *     - If the routing tables and the gateway endpoint are in the **Created** state, the routing tables are associated with the gateway endpoint.
+       * - The **AssociateRouteTablesWithVpcGatewayEndpoint** operation does not support concurrent requests to associate the same routing table with a gateway endpoint.
        *
        * @param request AssociateRouteTablesWithVpcGatewayEndpointRequest
        * @return AssociateRouteTablesWithVpcGatewayEndpointResponse
@@ -719,18 +719,18 @@ namespace Vpc20160428
       /**
        * @summary Associates a certificate with a VPN gateway.
        *
-       * @description Before you associate a VPN gateway with an SSL certificate, take note of the following information:
-       * - Only ShangMi (SM) VPN gateways support SSL certificates. You must associate two SSL certificates with an SM VPN gateway: one as an encrypt certificate and the other as a signing certificate.
-       * - The SSL certificates must use ShangMi (SM) algorithms.
+       * @description Before associating a VPN gateway with an SSL certificate, note the following:
+       * - Only SM VPN gateways support SSL certificates. You must associate two SSL certificates with an SM VPN gateway: one as an encrypt certificate and the other as a signing certificate.
+       * - The SSL certificates must use SM algorithms.
        * - You cannot specify the same SSL certificate as both the encrypt certificate and the signing certificate for the same VPN gateway instance.
        * <props="china">
-       * - The first time you associate a VPN gateway with an SSL certificate, the system performs automatic creation of a service-linked role named AliyunServiceRoleForVPNCertificate and attaches an access policy named AliyunServiceRolePolicyForVPNCertificate to the role. This grants the VPN gateway permissions to access other cloud resources. For more information, see [AliyunServiceRoleForVPNCertificate](https://help.aliyun.com/document_detail/203323.html).
-       * - The **AssociateVpnGatewayWithCertificate** operation is asynchronous. After you send the request, the system returns a request ID, but the SSL certificate is not immediately associated with the VPN gateway. The association node is running in the background. You can invoke the [DescribeVpnGateway](https://help.aliyun.com/document_detail/2526915.html) operation to query the association status of the SSL certificate:
+       * - When you associate a VPN gateway with an SSL certificate for the first time, the system performs automatic creation of a service-linked role named AliyunServiceRoleForVPNCertificate and attaches the AliyunServiceRolePolicyForVPNCertificate access policy to the role. This grants the VPN gateway permissions to access other cloud resources. For more information, see [AliyunServiceRoleForVPNCertificate](https://help.aliyun.com/document_detail/203323.html).
+       * - The **AssociateVpnGatewayWithCertificate** operation is asynchronous. The system returns a request ID, but the SSL certificate is not yet associated with the VPN gateway. The association node is still running in the background. You can invoke the [DescribeVpnGateway](https://help.aliyun.com/document_detail/2526915.html) operation to query the association status of the SSL certificate:
        *     - If the VPN gateway is in the **updating** state, the SSL certificate is being associated.
        *     - If the VPN gateway is in the **active** state, the SSL certificate is associated.
-       * - You cannot use the **AssociateVpnGatewayWithCertificate** operation to concurrently associate SSL certificates with the same VPN gateway.
+       * - You cannot concurrently associate SSL certificates with the same VPN gateway by invoking the **AssociateVpnGatewayWithCertificate** operation.
        * ### Before you begin
-       * Make sure that you have two SSL certificates that use ShangMi (SM) algorithms in the Certificate Management Service console. For more information about SSL certificates, see [What is Certificate Management Service?](https://help.aliyun.com/document_detail/28535.html).
+       * Make sure that you have two SSL certificates that use SM algorithms in the Certificate Management Service console. For more information about SSL certificates, see [What is Certificate Management Service?](https://help.aliyun.com/document_detail/28535.html).
        *
        * @param request AssociateVpnGatewayWithCertificateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -741,18 +741,18 @@ namespace Vpc20160428
       /**
        * @summary Associates a certificate with a VPN gateway.
        *
-       * @description Before you associate a VPN gateway with an SSL certificate, take note of the following information:
-       * - Only ShangMi (SM) VPN gateways support SSL certificates. You must associate two SSL certificates with an SM VPN gateway: one as an encrypt certificate and the other as a signing certificate.
-       * - The SSL certificates must use ShangMi (SM) algorithms.
+       * @description Before associating a VPN gateway with an SSL certificate, note the following:
+       * - Only SM VPN gateways support SSL certificates. You must associate two SSL certificates with an SM VPN gateway: one as an encrypt certificate and the other as a signing certificate.
+       * - The SSL certificates must use SM algorithms.
        * - You cannot specify the same SSL certificate as both the encrypt certificate and the signing certificate for the same VPN gateway instance.
        * <props="china">
-       * - The first time you associate a VPN gateway with an SSL certificate, the system performs automatic creation of a service-linked role named AliyunServiceRoleForVPNCertificate and attaches an access policy named AliyunServiceRolePolicyForVPNCertificate to the role. This grants the VPN gateway permissions to access other cloud resources. For more information, see [AliyunServiceRoleForVPNCertificate](https://help.aliyun.com/document_detail/203323.html).
-       * - The **AssociateVpnGatewayWithCertificate** operation is asynchronous. After you send the request, the system returns a request ID, but the SSL certificate is not immediately associated with the VPN gateway. The association node is running in the background. You can invoke the [DescribeVpnGateway](https://help.aliyun.com/document_detail/2526915.html) operation to query the association status of the SSL certificate:
+       * - When you associate a VPN gateway with an SSL certificate for the first time, the system performs automatic creation of a service-linked role named AliyunServiceRoleForVPNCertificate and attaches the AliyunServiceRolePolicyForVPNCertificate access policy to the role. This grants the VPN gateway permissions to access other cloud resources. For more information, see [AliyunServiceRoleForVPNCertificate](https://help.aliyun.com/document_detail/203323.html).
+       * - The **AssociateVpnGatewayWithCertificate** operation is asynchronous. The system returns a request ID, but the SSL certificate is not yet associated with the VPN gateway. The association node is still running in the background. You can invoke the [DescribeVpnGateway](https://help.aliyun.com/document_detail/2526915.html) operation to query the association status of the SSL certificate:
        *     - If the VPN gateway is in the **updating** state, the SSL certificate is being associated.
        *     - If the VPN gateway is in the **active** state, the SSL certificate is associated.
-       * - You cannot use the **AssociateVpnGatewayWithCertificate** operation to concurrently associate SSL certificates with the same VPN gateway.
+       * - You cannot concurrently associate SSL certificates with the same VPN gateway by invoking the **AssociateVpnGatewayWithCertificate** operation.
        * ### Before you begin
-       * Make sure that you have two SSL certificates that use ShangMi (SM) algorithms in the Certificate Management Service console. For more information about SSL certificates, see [What is Certificate Management Service?](https://help.aliyun.com/document_detail/28535.html).
+       * Make sure that you have two SSL certificates that use SM algorithms in the Certificate Management Service console. For more information about SSL certificates, see [What is Certificate Management Service?](https://help.aliyun.com/document_detail/28535.html).
        *
        * @param request AssociateVpnGatewayWithCertificateRequest
        * @return AssociateVpnGatewayWithCertificateResponse
@@ -1467,9 +1467,9 @@ namespace Vpc20160428
       /**
        * @summary Creates a FULLNAT entry in a FULLNAT table.
        *
-       * @description The **CreateFullNatEntry** operation is asynchronous. The system returns a FULLNAT entry, but the entry is not fully created and the background task is still running. You can call the [ListFullNatEntries](https://help.aliyun.com/document_detail/348779.html) operation to query the creation status of the FULLNAT entry:
-       * - When the FULLNAT entry is in the **Creating** state, the entry is being created. In this state, you can only perform query operations.
-       * - When the FULLNAT entry is in the **Available** state, the entry is created.
+       * @description The **CreateFullNatEntry** operation is asynchronous. After you send the request, the system returns a FULLNAT entry, but the entry is not yet created. The creation task is still running in the background. You can call the [ListFullNatEntries](https://help.aliyun.com/document_detail/348779.html) operation to query the status of the FULLNAT entry:
+       * - When the FULLNAT entry is in the **Creating** state, the FULLNAT entry is being created. In this state, you can only perform query operations.
+       * - When the FULLNAT entry is in the **Available** state, the FULLNAT entry is created.
        *
        * @param request CreateFullNatEntryRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1480,9 +1480,9 @@ namespace Vpc20160428
       /**
        * @summary Creates a FULLNAT entry in a FULLNAT table.
        *
-       * @description The **CreateFullNatEntry** operation is asynchronous. The system returns a FULLNAT entry, but the entry is not fully created and the background task is still running. You can call the [ListFullNatEntries](https://help.aliyun.com/document_detail/348779.html) operation to query the creation status of the FULLNAT entry:
-       * - When the FULLNAT entry is in the **Creating** state, the entry is being created. In this state, you can only perform query operations.
-       * - When the FULLNAT entry is in the **Available** state, the entry is created.
+       * @description The **CreateFullNatEntry** operation is asynchronous. After you send the request, the system returns a FULLNAT entry, but the entry is not yet created. The creation task is still running in the background. You can call the [ListFullNatEntries](https://help.aliyun.com/document_detail/348779.html) operation to query the status of the FULLNAT entry:
+       * - When the FULLNAT entry is in the **Creating** state, the FULLNAT entry is being created. In this state, you can only perform query operations.
+       * - When the FULLNAT entry is in the **Available** state, the FULLNAT entry is created.
        *
        * @param request CreateFullNatEntryRequest
        * @return CreateFullNatEntryResponse
@@ -1690,12 +1690,12 @@ namespace Vpc20160428
       Models::CreateIpv4GatewayResponse createIpv4Gateway(const Models::CreateIpv4GatewayRequest &request);
 
       /**
-       * @summary Creates an IPv6 egress-only rule for an IPv6 address by calling CreateIpv6EgressOnlyRule. You can create an egress-only rule to allow ECS instances in a VPC with an IPv6 CIDR block to proactively access IPv6 endpoints on the client side, while preventing IPv6 endpoints on the client side from accessing ECS instances in the VPC over the Internet.
+       * @summary Creates an IPv6 egress-only rule for an IPv6 address. This rule allows an ECS instance in a VPC with an IPv6 CIDR block to initiate connections to IPv6 clients, but prevents the IPv6 clients from accessing the ECS instance over the Internet.
        *
-       * @description - **CreateIpv6EgressOnlyRule** is an asynchronous operation. After you send a request, the system returns an instance ID but the IPv6 egress-only rule is not yet created. The creation task is still running in the background. You can call [DescribeIpv6EgressOnlyRules](https://help.aliyun.com/document_detail/102208.html) to query the creation status of the IPv6 egress-only rule:
-       *     - When the IPv6 egress-only rule is in the **Creating** state, the rule is being created.
-       *     - When the IPv6 egress-only rule is in the **Created** state, the rule is created.
-       * - **CreateIpv6EgressOnlyRule** does not support concurrent creation of egress-only rules for the same IPv6 address.
+       * @description - The **CreateIpv6EgressOnlyRule** operation is asynchronous. After you call this operation, the system returns an instance ID, but the IPv6 egress-only rule is not yet created. The creation task is still running in the background. You can call [DescribeIpv6EgressOnlyRules](https://help.aliyun.com/document_detail/102208.html) to query the creation status of the IPv6 egress-only rule:
+       *     - If the IPv6 egress-only rule is in the **Creating** state, the rule is being created.
+       *     - If the IPv6 egress-only rule is in the **Created** state, the rule is created.
+       * - You cannot call the **CreateIpv6EgressOnlyRule** operation to create IPv6 egress-only rules for the same IPv6 address concurrently.
        *
        * @param request CreateIpv6EgressOnlyRuleRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1704,12 +1704,12 @@ namespace Vpc20160428
       Models::CreateIpv6EgressOnlyRuleResponse createIpv6EgressOnlyRuleWithOptions(const Models::CreateIpv6EgressOnlyRuleRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates an IPv6 egress-only rule for an IPv6 address by calling CreateIpv6EgressOnlyRule. You can create an egress-only rule to allow ECS instances in a VPC with an IPv6 CIDR block to proactively access IPv6 endpoints on the client side, while preventing IPv6 endpoints on the client side from accessing ECS instances in the VPC over the Internet.
+       * @summary Creates an IPv6 egress-only rule for an IPv6 address. This rule allows an ECS instance in a VPC with an IPv6 CIDR block to initiate connections to IPv6 clients, but prevents the IPv6 clients from accessing the ECS instance over the Internet.
        *
-       * @description - **CreateIpv6EgressOnlyRule** is an asynchronous operation. After you send a request, the system returns an instance ID but the IPv6 egress-only rule is not yet created. The creation task is still running in the background. You can call [DescribeIpv6EgressOnlyRules](https://help.aliyun.com/document_detail/102208.html) to query the creation status of the IPv6 egress-only rule:
-       *     - When the IPv6 egress-only rule is in the **Creating** state, the rule is being created.
-       *     - When the IPv6 egress-only rule is in the **Created** state, the rule is created.
-       * - **CreateIpv6EgressOnlyRule** does not support concurrent creation of egress-only rules for the same IPv6 address.
+       * @description - The **CreateIpv6EgressOnlyRule** operation is asynchronous. After you call this operation, the system returns an instance ID, but the IPv6 egress-only rule is not yet created. The creation task is still running in the background. You can call [DescribeIpv6EgressOnlyRules](https://help.aliyun.com/document_detail/102208.html) to query the creation status of the IPv6 egress-only rule:
+       *     - If the IPv6 egress-only rule is in the **Creating** state, the rule is being created.
+       *     - If the IPv6 egress-only rule is in the **Created** state, the rule is created.
+       * - You cannot call the **CreateIpv6EgressOnlyRule** operation to create IPv6 egress-only rules for the same IPv6 address concurrently.
        *
        * @param request CreateIpv6EgressOnlyRuleRequest
        * @return CreateIpv6EgressOnlyRuleResponse
@@ -1948,7 +1948,7 @@ namespace Vpc20160428
       /**
        * @summary Creates an IP address pool.
        *
-       * @description The IP address pool feature is not enabled by default. To use this feature, apply for the **IP address pool feature** privilege quota in Quota Center. For more information, see [Increase quotas by using Quota Center](https://help.aliyun.com/document_detail/108213.html).
+       * @description The IP address pool feature is disabled by default. To use this feature, apply for the **IP address pool feature** privilege quota in Quota Center. For more information, see [Increase quotas in Quota Center](https://help.aliyun.com/document_detail/108213.html).
        *
        * @param request CreatePublicIpAddressPoolRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1959,7 +1959,7 @@ namespace Vpc20160428
       /**
        * @summary Creates an IP address pool.
        *
-       * @description The IP address pool feature is not enabled by default. To use this feature, apply for the **IP address pool feature** privilege quota in Quota Center. For more information, see [Increase quotas by using Quota Center](https://help.aliyun.com/document_detail/108213.html).
+       * @description The IP address pool feature is disabled by default. To use this feature, apply for the **IP address pool feature** privilege quota in Quota Center. For more information, see [Increase quotas in Quota Center](https://help.aliyun.com/document_detail/108213.html).
        *
        * @param request CreatePublicIpAddressPoolRequest
        * @return CreatePublicIpAddressPoolResponse
@@ -2201,14 +2201,14 @@ namespace Vpc20160428
        * @summary Creates an SNAT entry in an SNAT table.
        *
        * @description This operation adds an SNAT entry to an enhanced Internet NAT gateway or a VPC NAT gateway. The term **NAT gateway** in this document refers to both types unless otherwise specified.
-       * When you call this operation to create an SNAT entry, note the following items:
-       * - The **CreateSnatEntry** operation is asynchronous. The system returns an SNAT entry ID, but the SNAT entry is not immediately created. The creation task is still running in the background. You can call the [DescribeSnatTableEntries](https://help.aliyun.com/document_detail/42677.html) operation to query the status of the SNAT entry:
+       * When you call this operation to add an SNAT entry, note the following items:
+       * - The **CreateSnatEntry** operation is asynchronous. The system returns an SNAT entry ID, but the SNAT entry is not immediately created. The creation task continues in the background. You can call the [DescribeSnatTableEntries](https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries) operation to query the status of the SNAT entry:
        *     - If the SNAT entry is in the **Pending** state, the SNAT entry is being created. In this state, you can only perform query operations.
        *     - If the SNAT entry is in the **Available** state, the SNAT entry is created.
-       * - The vSwitch and ECS instance specified in the SNAT entry must belong to the VPC to which the NAT gateway belongs.
+       * - The vSwitch and ECS instance specified in the SNAT entry must belong to the VPC where the NAT gateway is deployed.
        * - Each vSwitch and ECS instance can belong to only one SNAT entry.
        *   
-       * - If a high-availability virtual IP address (HAVIP) exists in the vSwitch, you cannot create an SNAT entry.
+       * - You cannot add an SNAT entry if a high-availability virtual IP address (HAVIP) exists in the vSwitch.
        *
        * @param request CreateSnatEntryRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2220,14 +2220,14 @@ namespace Vpc20160428
        * @summary Creates an SNAT entry in an SNAT table.
        *
        * @description This operation adds an SNAT entry to an enhanced Internet NAT gateway or a VPC NAT gateway. The term **NAT gateway** in this document refers to both types unless otherwise specified.
-       * When you call this operation to create an SNAT entry, note the following items:
-       * - The **CreateSnatEntry** operation is asynchronous. The system returns an SNAT entry ID, but the SNAT entry is not immediately created. The creation task is still running in the background. You can call the [DescribeSnatTableEntries](https://help.aliyun.com/document_detail/42677.html) operation to query the status of the SNAT entry:
+       * When you call this operation to add an SNAT entry, note the following items:
+       * - The **CreateSnatEntry** operation is asynchronous. The system returns an SNAT entry ID, but the SNAT entry is not immediately created. The creation task continues in the background. You can call the [DescribeSnatTableEntries](https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries) operation to query the status of the SNAT entry:
        *     - If the SNAT entry is in the **Pending** state, the SNAT entry is being created. In this state, you can only perform query operations.
        *     - If the SNAT entry is in the **Available** state, the SNAT entry is created.
-       * - The vSwitch and ECS instance specified in the SNAT entry must belong to the VPC to which the NAT gateway belongs.
+       * - The vSwitch and ECS instance specified in the SNAT entry must belong to the VPC where the NAT gateway is deployed.
        * - Each vSwitch and ECS instance can belong to only one SNAT entry.
        *   
-       * - If a high-availability virtual IP address (HAVIP) exists in the vSwitch, you cannot create an SNAT entry.
+       * - You cannot add an SNAT entry if a high-availability virtual IP address (HAVIP) exists in the vSwitch.
        *
        * @param request CreateSnatEntryRequest
        * @return CreateSnatEntryResponse
@@ -2314,12 +2314,12 @@ namespace Vpc20160428
       Models::CreateTrafficMirrorFilterResponse createTrafficMirrorFilter(const Models::CreateTrafficMirrorFilterRequest &request);
 
       /**
-       * @summary Invokes the CreateTrafficMirrorFilterRules operation to create inbound or outbound rules for traffic mirroring.
+       * @summary Invokes the CreateTrafficMirrorFilterRules operation to create inbound or outbound rules for a traffic mirror filter.
        *
-       * @description - The **CreateTrafficMirrorFilterRules** operation is asynchronous. After you invoke this operation, the system returns an instance ID, but the inbound or outbound rules for traffic mirroring are not immediately created because the creation node is still running in the background. You can invoke the [ListTrafficMirrorFilters](https://help.aliyun.com/document_detail/261353.html) operation to query the creation status of the inbound or outbound rules for traffic mirroring:
-       *     - If the inbound or outbound rule for traffic mirroring is in the **Creating** state, the rule is being created.
-       *     - If the inbound or outbound rule for traffic mirroring is in the **Created** state, the rule is created.
-       * - The **CreateTrafficMirrorFilterRules** operation does not support creating inbound or outbound rules concurrently for the same traffic mirror filter.
+       * @description - The **CreateTrafficMirrorFilterRules** operation is asynchronous. After you invoke this operation, the system returns an instance ID, but the traffic mirror filter rules are not yet created. The creation task is still running in the background. You can invoke [ListTrafficMirrorFilters](https://help.aliyun.com/document_detail/261353.html) to query the creation status of the traffic mirror filter rules:
+       *     - If the traffic mirror filter rules are in the **Creating** state, the rules are being created.
+       *     - If the traffic mirror filter rules are in the **Created** state, the rules are created.
+       * - The **CreateTrafficMirrorFilterRules** operation does not support concurrent creation of traffic mirror filter rules under the same traffic mirror filter.
        *
        * @param request CreateTrafficMirrorFilterRulesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2328,12 +2328,12 @@ namespace Vpc20160428
       Models::CreateTrafficMirrorFilterRulesResponse createTrafficMirrorFilterRulesWithOptions(const Models::CreateTrafficMirrorFilterRulesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invokes the CreateTrafficMirrorFilterRules operation to create inbound or outbound rules for traffic mirroring.
+       * @summary Invokes the CreateTrafficMirrorFilterRules operation to create inbound or outbound rules for a traffic mirror filter.
        *
-       * @description - The **CreateTrafficMirrorFilterRules** operation is asynchronous. After you invoke this operation, the system returns an instance ID, but the inbound or outbound rules for traffic mirroring are not immediately created because the creation node is still running in the background. You can invoke the [ListTrafficMirrorFilters](https://help.aliyun.com/document_detail/261353.html) operation to query the creation status of the inbound or outbound rules for traffic mirroring:
-       *     - If the inbound or outbound rule for traffic mirroring is in the **Creating** state, the rule is being created.
-       *     - If the inbound or outbound rule for traffic mirroring is in the **Created** state, the rule is created.
-       * - The **CreateTrafficMirrorFilterRules** operation does not support creating inbound or outbound rules concurrently for the same traffic mirror filter.
+       * @description - The **CreateTrafficMirrorFilterRules** operation is asynchronous. After you invoke this operation, the system returns an instance ID, but the traffic mirror filter rules are not yet created. The creation task is still running in the background. You can invoke [ListTrafficMirrorFilters](https://help.aliyun.com/document_detail/261353.html) to query the creation status of the traffic mirror filter rules:
+       *     - If the traffic mirror filter rules are in the **Creating** state, the rules are being created.
+       *     - If the traffic mirror filter rules are in the **Created** state, the rules are created.
+       * - The **CreateTrafficMirrorFilterRules** operation does not support concurrent creation of traffic mirror filter rules under the same traffic mirror filter.
        *
        * @param request CreateTrafficMirrorFilterRulesRequest
        * @return CreateTrafficMirrorFilterRulesResponse
@@ -2517,18 +2517,18 @@ namespace Vpc20160428
       /**
        * @summary Invokes the CreateVirtualPhysicalConnection operation to create shared Express Connect circuits.
        *
-       * @description Before you call this operation, familiarize yourself with the creation process and environment requirements of shared Express Connect circuits. For more information, see [Overview of shared Express Connect circuits](https://help.aliyun.com/document_detail/146571.html) and [Partner operation guide](https://help.aliyun.com/document_detail/155987.html).
+       * @description Before you call this operation, familiarize yourself with the creation process and environment requirements for shared Express Connect circuits. For more information, see [Overview of shared Express Connect circuit connections](https://help.aliyun.com/document_detail/146571.html) and [Partner operation guide](https://help.aliyun.com/document_detail/155987.html).
        * Before you call this operation, make sure that the following conditions are met:
-       * - The Express Connect circuit specified by PhysicalConnectionId is in the Enabled state. The complete process for an Express Connect circuit to reach the Enabled state involves payment and manual steps, and cannot be fully automated by using OpenAPI:
-       *   - CreatePhysicalConnection: Creates an Express Connect circuit.
-       *   - LOA construction authorization: If you need to enter the data center for construction, call ApplyPhysicalConnectionLOA in sequence → wait for manual LOA approval → CompletePhysicalConnectionLOA (FinishWork=true). LOA approval and construction are manual or offline steps.
-       *   - ConfirmPhysicalConnection: Reports completion. Requires the Allocated state. After success, the state changes to Confirmed.
-       *   - After the state changes to Confirmed, you must pay the port occupation fee to change the state to Enabled. In automated scenarios, we recommend that you call DescribePhysicalConnections to confirm that the target Express Connect circuit is in the Enabled state before calling this operation.
-       * - The VlanId is not occupied by existing VBRs or shared Express Connect circuits under this Express Connect circuit. Valid values: 0 to 2999.
-       * - The Spec value does not exceed the remaining allocable bandwidth of the Express Connect circuit, and does not exceed the shared Express Connect circuit bandwidth limit configured for the account to which the Express Connect circuit belongs.
-       * - The VpconnAliUid is the primary Alibaba Cloud account of the tenant. RAM users or partner accounts are not supported. Cross-site push is not allowed by default.
+       * - The Express Connect circuit specified by PhysicalConnectionId is in the Enabled state. The complete process of bringing an Express Connect circuit to the Enabled state involves payment and manual steps, and cannot be fully automated by using OpenAPI:
+       *   - CreatePhysicalConnection: Create an Express Connect circuit.
+       *   - Letter of Authorization (LOA) for construction: If you need to enter the data center for construction, call ApplyPhysicalConnectionLOA, wait for manual LOA approval, and then call CompletePhysicalConnectionLOA (FinishWork=true) in sequence. LOA approval and construction are manual or offline steps.
+       *   - ConfirmPhysicalConnection: Report completion. The circuit must be in the Allocated state. After the call succeeds, the state changes to Confirmed.
+       *   - After the state changes to Confirmed, you must pay the port occupation fee to change the state to Enabled. In automated scenarios, call DescribePhysicalConnections to verify that the target Express Connect circuit is in the Enabled state before you call this operation.
+       * - The VlanId is not occupied by existing Virtual Border Routers (VBRs) or shared Express Connect circuits under this Express Connect circuit. Valid values: 0 to 2999.
+       * - The Spec does not exceed the remaining allocable bandwidth of the Express Connect circuit and does not exceed the bandwidth limit for shared Express Connect circuits configured for the account to which the Express Connect circuit belongs.
+       * - VpconnAliUid is the Alibaba Cloud account ID of the tenant enterprise. RAM users or partner accounts are not supported. Cross-site push is not allowed by default.
        * - The number of shared Express Connect circuits on a single Express Connect circuit does not exceed the quota.
-       * - The Express Connect circuit is not bound to a QoS policy, the access device supports MPBGP, and the access point allows the creation of shared Express Connect circuits.
+       * - The Express Connect circuit is not associated with a QoS policy, the access device supports MPBGP, and the access point allows the creation of shared Express Connect circuits.
        *
        * @param request CreateVirtualPhysicalConnectionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2539,18 +2539,18 @@ namespace Vpc20160428
       /**
        * @summary Invokes the CreateVirtualPhysicalConnection operation to create shared Express Connect circuits.
        *
-       * @description Before you call this operation, familiarize yourself with the creation process and environment requirements of shared Express Connect circuits. For more information, see [Overview of shared Express Connect circuits](https://help.aliyun.com/document_detail/146571.html) and [Partner operation guide](https://help.aliyun.com/document_detail/155987.html).
+       * @description Before you call this operation, familiarize yourself with the creation process and environment requirements for shared Express Connect circuits. For more information, see [Overview of shared Express Connect circuit connections](https://help.aliyun.com/document_detail/146571.html) and [Partner operation guide](https://help.aliyun.com/document_detail/155987.html).
        * Before you call this operation, make sure that the following conditions are met:
-       * - The Express Connect circuit specified by PhysicalConnectionId is in the Enabled state. The complete process for an Express Connect circuit to reach the Enabled state involves payment and manual steps, and cannot be fully automated by using OpenAPI:
-       *   - CreatePhysicalConnection: Creates an Express Connect circuit.
-       *   - LOA construction authorization: If you need to enter the data center for construction, call ApplyPhysicalConnectionLOA in sequence → wait for manual LOA approval → CompletePhysicalConnectionLOA (FinishWork=true). LOA approval and construction are manual or offline steps.
-       *   - ConfirmPhysicalConnection: Reports completion. Requires the Allocated state. After success, the state changes to Confirmed.
-       *   - After the state changes to Confirmed, you must pay the port occupation fee to change the state to Enabled. In automated scenarios, we recommend that you call DescribePhysicalConnections to confirm that the target Express Connect circuit is in the Enabled state before calling this operation.
-       * - The VlanId is not occupied by existing VBRs or shared Express Connect circuits under this Express Connect circuit. Valid values: 0 to 2999.
-       * - The Spec value does not exceed the remaining allocable bandwidth of the Express Connect circuit, and does not exceed the shared Express Connect circuit bandwidth limit configured for the account to which the Express Connect circuit belongs.
-       * - The VpconnAliUid is the primary Alibaba Cloud account of the tenant. RAM users or partner accounts are not supported. Cross-site push is not allowed by default.
+       * - The Express Connect circuit specified by PhysicalConnectionId is in the Enabled state. The complete process of bringing an Express Connect circuit to the Enabled state involves payment and manual steps, and cannot be fully automated by using OpenAPI:
+       *   - CreatePhysicalConnection: Create an Express Connect circuit.
+       *   - Letter of Authorization (LOA) for construction: If you need to enter the data center for construction, call ApplyPhysicalConnectionLOA, wait for manual LOA approval, and then call CompletePhysicalConnectionLOA (FinishWork=true) in sequence. LOA approval and construction are manual or offline steps.
+       *   - ConfirmPhysicalConnection: Report completion. The circuit must be in the Allocated state. After the call succeeds, the state changes to Confirmed.
+       *   - After the state changes to Confirmed, you must pay the port occupation fee to change the state to Enabled. In automated scenarios, call DescribePhysicalConnections to verify that the target Express Connect circuit is in the Enabled state before you call this operation.
+       * - The VlanId is not occupied by existing Virtual Border Routers (VBRs) or shared Express Connect circuits under this Express Connect circuit. Valid values: 0 to 2999.
+       * - The Spec does not exceed the remaining allocable bandwidth of the Express Connect circuit and does not exceed the bandwidth limit for shared Express Connect circuits configured for the account to which the Express Connect circuit belongs.
+       * - VpconnAliUid is the Alibaba Cloud account ID of the tenant enterprise. RAM users or partner accounts are not supported. Cross-site push is not allowed by default.
        * - The number of shared Express Connect circuits on a single Express Connect circuit does not exceed the quota.
-       * - The Express Connect circuit is not bound to a QoS policy, the access device supports MPBGP, and the access point allows the creation of shared Express Connect circuits.
+       * - The Express Connect circuit is not associated with a QoS policy, the access device supports MPBGP, and the access point allows the creation of shared Express Connect circuits.
        *
        * @param request CreateVirtualPhysicalConnectionRequest
        * @return CreateVirtualPhysicalConnectionResponse
@@ -2560,14 +2560,14 @@ namespace Vpc20160428
       /**
        * @summary Creates a virtual private cloud (VPC).
        *
-       * @description When you call this operation to create a VPC, note the following items:
+       * @description When you call this operation to create a VPC, take note of the following items:
        * - You can specify only one primary Secondary CIDR block for a VPC. You can add secondary Secondary CIDR blocks to expand the CIDR blocks.
        * - After a VPC is created, you can expand or shrink the IPv4 CIDR block within the original IPv4 CIDR block. If you shrink the IPv4 CIDR block of the VPC and some IP addresses in use fall outside the target CIDR block, the modification fails.
-       * - Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot increase the quota.
+       * - Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot upgrade the quota.
        *   
-       *   - After a VPC is created, a vRouter and a route table are automatically created.
+       *   - After a VPC is created, the system automatically creates a vRouter and a route table.
        *   
-       *   - Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter subnet mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.
+       *   - Each VPC supports up to three user CIDR blocks. If one user CIDR block contains another, the CIDR block with the shorter mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.
        * - The **CreateVpc** operation is asynchronous. The system returns an instance ID, but the VPC is not yet created and the creation task is still running in the background. You can call the [DescribeVpcAttribute](https://help.aliyun.com/document_detail/94565.html) operation to query the creation status of the VPC:
        *     - If the VPC is in the **Creating** state, the VPC is being created.
        *     - If the VPC is in the **Created** state, the VPC is created.
@@ -2582,14 +2582,14 @@ namespace Vpc20160428
       /**
        * @summary Creates a virtual private cloud (VPC).
        *
-       * @description When you call this operation to create a VPC, note the following items:
+       * @description When you call this operation to create a VPC, take note of the following items:
        * - You can specify only one primary Secondary CIDR block for a VPC. You can add secondary Secondary CIDR blocks to expand the CIDR blocks.
        * - After a VPC is created, you can expand or shrink the IPv4 CIDR block within the original IPv4 CIDR block. If you shrink the IPv4 CIDR block of the VPC and some IP addresses in use fall outside the target CIDR block, the modification fails.
-       * - Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot increase the quota.
+       * - Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot upgrade the quota.
        *   
-       *   - After a VPC is created, a vRouter and a route table are automatically created.
+       *   - After a VPC is created, the system automatically creates a vRouter and a route table.
        *   
-       *   - Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter subnet mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.
+       *   - Each VPC supports up to three user CIDR blocks. If one user CIDR block contains another, the CIDR block with the shorter mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.
        * - The **CreateVpc** operation is asynchronous. The system returns an instance ID, but the VPC is not yet created and the creation task is still running in the background. You can call the [DescribeVpcAttribute](https://help.aliyun.com/document_detail/94565.html) operation to query the creation status of the VPC:
        *     - If the VPC is in the **Creating** state, the VPC is being created.
        *     - If the VPC is in the **Created** state, the VPC is created.
@@ -3172,7 +3172,7 @@ namespace Vpc20160428
       /**
        * @summary Deletes a specified DNAT entry.
        *
-       * @description **DeleteForwardEntry** is an asynchronous operation. The system returns a request ID, but the DNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call the [DescribeForwardTableEntries](https://help.aliyun.com/document_detail/36053.html) operation to query the status of the DNAT entry:
+       * @description The **DeleteForwardEntry** operation is asynchronous. After you send a request, the system returns a request ID, but the DNAT entry is not immediately deleted. The deletion task is still running in the background. You can call the [DescribeForwardTableEntries](https://api.aliyun.com/document/Vpc/2016-04-28/DescribeForwardTableEntries) operation to query the status of the DNAT entry:
        * - If the DNAT entry is in the **Deleting** state, the DNAT entry is being deleted. In this state, you can only perform query operations.
        * - If the DNAT entry cannot be queried, the DNAT entry is deleted.
        * > If a DNAT entry in the DNAT table is in the **Pending** state, you cannot delete DNAT entries in the DNAT table.
@@ -3186,7 +3186,7 @@ namespace Vpc20160428
       /**
        * @summary Deletes a specified DNAT entry.
        *
-       * @description **DeleteForwardEntry** is an asynchronous operation. The system returns a request ID, but the DNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call the [DescribeForwardTableEntries](https://help.aliyun.com/document_detail/36053.html) operation to query the status of the DNAT entry:
+       * @description The **DeleteForwardEntry** operation is asynchronous. After you send a request, the system returns a request ID, but the DNAT entry is not immediately deleted. The deletion task is still running in the background. You can call the [DescribeForwardTableEntries](https://api.aliyun.com/document/Vpc/2016-04-28/DescribeForwardTableEntries) operation to query the status of the DNAT entry:
        * - If the DNAT entry is in the **Deleting** state, the DNAT entry is being deleted. In this state, you can only perform query operations.
        * - If the DNAT entry cannot be queried, the DNAT entry is deleted.
        * > If a DNAT entry in the DNAT table is in the **Pending** state, you cannot delete DNAT entries in the DNAT table.
@@ -3827,10 +3827,10 @@ namespace Vpc20160428
       /**
        * @summary Deletes a specified SNAT entry.
        *
-       * @description The **DeleteSnatEntry** operation is asynchronous. The system returns a request ID, but the SNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call the [DescribeSnatTableEntries](https://help.aliyun.com/document_detail/42677.html) operation to query the status of the SNAT entry:
-       * - If the SNAT entry is in the **Deleting** state, the SNAT entry is being deleted. In this state, you can only perform query operations.
-       * - If the returned list of SNAT entries is empty, the SNAT entry is deleted.
-       * If a SNAT entry in the SNAT table is in the **Pending** state, you cannot delete SNAT entries in the SNAT table.
+       * @description **DeleteSnatEntry** is an asynchronous operation. The system returns a request ID, but the SNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call [DescribeSnatTableEntries](https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries) to query the status of the SNAT entry:
+       * - When the SNAT entry is in the **Deleting** state, the SNAT entry is being deleted. In this state, you can only perform query operations.
+       * - When the returned SNAT entry list is empty, the SNAT entry is deleted.
+       * If an SNAT entry in the SNAT table is in the **Pending** state, you cannot delete SNAT entries in the SNAT table.
        *
        * @param request DeleteSnatEntryRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3841,10 +3841,10 @@ namespace Vpc20160428
       /**
        * @summary Deletes a specified SNAT entry.
        *
-       * @description The **DeleteSnatEntry** operation is asynchronous. The system returns a request ID, but the SNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call the [DescribeSnatTableEntries](https://help.aliyun.com/document_detail/42677.html) operation to query the status of the SNAT entry:
-       * - If the SNAT entry is in the **Deleting** state, the SNAT entry is being deleted. In this state, you can only perform query operations.
-       * - If the returned list of SNAT entries is empty, the SNAT entry is deleted.
-       * If a SNAT entry in the SNAT table is in the **Pending** state, you cannot delete SNAT entries in the SNAT table.
+       * @description **DeleteSnatEntry** is an asynchronous operation. The system returns a request ID, but the SNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call [DescribeSnatTableEntries](https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries) to query the status of the SNAT entry:
+       * - When the SNAT entry is in the **Deleting** state, the SNAT entry is being deleted. In this state, you can only perform query operations.
+       * - When the returned SNAT entry list is empty, the SNAT entry is deleted.
+       * If an SNAT entry in the SNAT table is in the **Pending** state, you cannot delete SNAT entries in the SNAT table.
        *
        * @param request DeleteSnatEntryRequest
        * @return DeleteSnatEntryResponse
@@ -3943,7 +3943,7 @@ namespace Vpc20160428
       /**
        * @summary Deletes the inbound or outbound rules of a traffic mirror filter.
        *
-       * @description - The **DeleteTrafficMirrorFilterRules** operation is asynchronous. After you send the request, the system returns a request ID, but the inbound or outbound rules of the traffic mirror filter are not immediately deleted. The deletion task is still running in the background. You can call the [ListTrafficMirrorFilters](https://help.aliyun.com/document_detail/261353.html) operation to query the deletion status of the inbound or outbound rules of the traffic mirror filter:
+       * @description - The **DeleteTrafficMirrorFilterRules** operation is asynchronous. After you send the request, the system returns a request ID, but the inbound or outbound rules of the traffic mirror filter are not deleted yet. The deletion task is still running in the background. You can call the [ListTrafficMirrorFilters](https://help.aliyun.com/document_detail/261353.html) operation to query the deletion status of the inbound or outbound rules of the traffic mirror filter:
        *     - If the inbound or outbound rules of the traffic mirror filter are in the **Deleting** state, the rules are being deleted.
        *     - If the specified inbound or outbound rules of the traffic mirror filter cannot be queried, the rules are deleted.
        * - The **DeleteTrafficMirrorFilterRules** operation does not support concurrent deletion of the inbound or outbound rules of the same traffic mirror filter.
@@ -3957,7 +3957,7 @@ namespace Vpc20160428
       /**
        * @summary Deletes the inbound or outbound rules of a traffic mirror filter.
        *
-       * @description - The **DeleteTrafficMirrorFilterRules** operation is asynchronous. After you send the request, the system returns a request ID, but the inbound or outbound rules of the traffic mirror filter are not immediately deleted. The deletion task is still running in the background. You can call the [ListTrafficMirrorFilters](https://help.aliyun.com/document_detail/261353.html) operation to query the deletion status of the inbound or outbound rules of the traffic mirror filter:
+       * @description - The **DeleteTrafficMirrorFilterRules** operation is asynchronous. After you send the request, the system returns a request ID, but the inbound or outbound rules of the traffic mirror filter are not deleted yet. The deletion task is still running in the background. You can call the [ListTrafficMirrorFilters](https://help.aliyun.com/document_detail/261353.html) operation to query the deletion status of the inbound or outbound rules of the traffic mirror filter:
        *     - If the inbound or outbound rules of the traffic mirror filter are in the **Deleting** state, the rules are being deleted.
        *     - If the specified inbound or outbound rules of the traffic mirror filter cannot be queried, the rules are deleted.
        * - The **DeleteTrafficMirrorFilterRules** operation does not support concurrent deletion of the inbound or outbound rules of the same traffic mirror filter.
@@ -4203,8 +4203,8 @@ namespace Vpc20160428
       /**
        * @summary Deletes an IPsec-VPN connection.
        *
-       * @description - If the IPsec-VPN connection is bindded to a transit router instance, disassociate the IPsec-VPN connection from the transit router instance before you delete the IPsec-VPN connection. For more information, see [DeleteTransitRouterVpnAttachment](https://help.aliyun.com/document_detail/468251.html).
-       * - If the IPsec-VPN connection is not bindded to any resource, you can call the `DeleteVpnAttachment` operation to directly delete the IPsec-VPN connection.
+       * @description - If the IPsec-VPN connection is associated with a transit router instance, disassociate the IPsec-VPN connection from the transit router instance before you delete the IPsec-VPN connection. For more information, see [DeleteTransitRouterVpnAttachment](https://api.aliyun.com/document/Cbn/2017-09-12/DeleteTransitRouterVpnAttachment).
+       * - If the IPsec-VPN connection is not associated with any resources, you can call the `DeleteVpnAttachment` operation to delete the IPsec-VPN connection.
        *
        * @param request DeleteVpnAttachmentRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4215,8 +4215,8 @@ namespace Vpc20160428
       /**
        * @summary Deletes an IPsec-VPN connection.
        *
-       * @description - If the IPsec-VPN connection is bindded to a transit router instance, disassociate the IPsec-VPN connection from the transit router instance before you delete the IPsec-VPN connection. For more information, see [DeleteTransitRouterVpnAttachment](https://help.aliyun.com/document_detail/468251.html).
-       * - If the IPsec-VPN connection is not bindded to any resource, you can call the `DeleteVpnAttachment` operation to directly delete the IPsec-VPN connection.
+       * @description - If the IPsec-VPN connection is associated with a transit router instance, disassociate the IPsec-VPN connection from the transit router instance before you delete the IPsec-VPN connection. For more information, see [DeleteTransitRouterVpnAttachment](https://api.aliyun.com/document/Cbn/2017-09-12/DeleteTransitRouterVpnAttachment).
+       * - If the IPsec-VPN connection is not associated with any resources, you can call the `DeleteVpnAttachment` operation to delete the IPsec-VPN connection.
        *
        * @param request DeleteVpnAttachmentRequest
        * @return DeleteVpnAttachmentResponse
@@ -4584,7 +4584,7 @@ namespace Vpc20160428
       Models::DescribeEipSegmentResponse describeEipSegment(const Models::DescribeEipSegmentRequest &request);
 
       /**
-       * @summary Queries the Quality of Service (QoS) policies for Express Connect. Pagination is supported.
+       * @summary Queries the quality of service (QoS) policies of Express Connect. The response can be displayed by page.
        *
        * @param request DescribeExpressConnectTrafficQosRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4593,7 +4593,7 @@ namespace Vpc20160428
       Models::DescribeExpressConnectTrafficQosResponse describeExpressConnectTrafficQosWithOptions(const Models::DescribeExpressConnectTrafficQosRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the Quality of Service (QoS) policies for Express Connect. Pagination is supported.
+       * @summary Queries the quality of service (QoS) policies of Express Connect. The response can be displayed by page.
        *
        * @param request DescribeExpressConnectTrafficQosRequest
        * @return DescribeExpressConnectTrafficQosResponse
@@ -4724,7 +4724,7 @@ namespace Vpc20160428
       Models::DescribeGlobalAccelerationInstancesResponse describeGlobalAccelerationInstances(const Models::DescribeGlobalAccelerationInstancesRequest &request);
 
       /**
-       * @summary Queries the Cloud Enterprise Network (CEN) cross-account authorization information of a specified network instance (VPC, VBR, or CCN).
+       * @summary Queries the Cloud Enterprise Network (CEN) cross-account authorization information for a specified network instance, such as a VPC, VBR, or CCN.
        *
        * @param request DescribeGrantRulesToCenRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4733,7 +4733,7 @@ namespace Vpc20160428
       Models::DescribeGrantRulesToCenResponse describeGrantRulesToCenWithOptions(const Models::DescribeGrantRulesToCenRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the Cloud Enterprise Network (CEN) cross-account authorization information of a specified network instance (VPC, VBR, or CCN).
+       * @summary Queries the Cloud Enterprise Network (CEN) cross-account authorization information for a specified network instance, such as a VPC, VBR, or CCN.
        *
        * @param request DescribeGrantRulesToCenRequest
        * @return DescribeGrantRulesToCenResponse
@@ -4758,7 +4758,7 @@ namespace Vpc20160428
       Models::DescribeGrantRulesToEcrResponse describeGrantRulesToEcr(const Models::DescribeGrantRulesToEcrRequest &request);
 
       /**
-       * @summary Queries high-availability virtual IP addresses (HaVips) in a specified region.
+       * @summary Queries high-availability virtual IP addresses (HAVIPs) in a specified region.
        *
        * @param request DescribeHaVipsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4767,7 +4767,7 @@ namespace Vpc20160428
       Models::DescribeHaVipsResponse describeHaVipsWithOptions(const Models::DescribeHaVipsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries high-availability virtual IP addresses (HaVips) in a specified region.
+       * @summary Queries high-availability virtual IP addresses (HAVIPs) in a specified region.
        *
        * @param request DescribeHaVipsRequest
        * @return DescribeHaVipsResponse
@@ -4906,7 +4906,7 @@ namespace Vpc20160428
       Models::DescribeIpv6EgressOnlyRulesResponse describeIpv6EgressOnlyRules(const Models::DescribeIpv6EgressOnlyRulesRequest &request);
 
       /**
-       * @summary Queries the details of a specified IPv6 gateway, such as the region, VPC, running status, and billing method.
+       * @summary Queries the details of a specified IPv6 gateway, such as the region, VPC, status, and billing method.
        *
        * @param request DescribeIpv6GatewayAttributeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4915,7 +4915,7 @@ namespace Vpc20160428
       Models::DescribeIpv6GatewayAttributeResponse describeIpv6GatewayAttributeWithOptions(const Models::DescribeIpv6GatewayAttributeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of a specified IPv6 gateway, such as the region, VPC, running status, and billing method.
+       * @summary Queries the details of a specified IPv6 gateway, such as the region, VPC, status, and billing method.
        *
        * @param request DescribeIpv6GatewayAttributeRequest
        * @return DescribeIpv6GatewayAttributeResponse
@@ -4974,9 +4974,9 @@ namespace Vpc20160428
       Models::DescribeNatGatewayCapacityReservationResponse describeNatGatewayCapacityReservation(const Models::DescribeNatGatewayCapacityReservationRequest &request);
 
       /**
-       * @summary Queries the details of NAT gateways that meet specified conditions in a specified region.
+       * @summary Queries the details of NAT gateways in a specified region based on specified conditions.
        *
-       * @description This operation queries the details of Internet NAT gateways and VPC NAT gateways. The term NAT gateway in this document refers to both types.
+       * @description This operation supports querying the details of Internet NAT gateways or VPC NAT gateways. The term "NAT gateway" in this document refers to both types unless otherwise specified.
        *
        * @param request DescribeNatGatewaysRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4985,9 +4985,9 @@ namespace Vpc20160428
       Models::DescribeNatGatewaysResponse describeNatGatewaysWithOptions(const Models::DescribeNatGatewaysRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of NAT gateways that meet specified conditions in a specified region.
+       * @summary Queries the details of NAT gateways in a specified region based on specified conditions.
        *
-       * @description This operation queries the details of Internet NAT gateways and VPC NAT gateways. The term NAT gateway in this document refers to both types.
+       * @description This operation supports querying the details of Internet NAT gateways or VPC NAT gateways. The term "NAT gateway" in this document refers to both types unless otherwise specified.
        *
        * @param request DescribeNatGatewaysRequest
        * @return DescribeNatGatewaysResponse
@@ -5046,9 +5046,9 @@ namespace Vpc20160428
       Models::DescribePhysicalConnectionLOAResponse describePhysicalConnectionLOA(const Models::DescribePhysicalConnectionLOARequest &request);
 
       /**
-       * @summary Queries information about Express Connect circuits in a specified region.
+       * @summary Queries the information about Express Connect circuits in a specified region.
        *
-       * @description By default, the system queries information about all Express Connect circuits in the specified region. You can use the filter options provided by the **DescribePhysicalConnections** operation to query information about specific Express Connect circuits. For the filter options supported by the system, see the description of **Key** in the **request parameters** section of this topic.
+       * @description By default, the system queries the information about all Express Connect circuits in a specified region. You can use the filter options provided by the **DescribePhysicalConnections** operation to query the information about specific Express Connect circuits. For more information about the supported filter options, see the description of **Key** in the **Request parameters** section of this topic.
        *
        * @param request DescribePhysicalConnectionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5057,9 +5057,9 @@ namespace Vpc20160428
       Models::DescribePhysicalConnectionsResponse describePhysicalConnectionsWithOptions(const Models::DescribePhysicalConnectionsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries information about Express Connect circuits in a specified region.
+       * @summary Queries the information about Express Connect circuits in a specified region.
        *
-       * @description By default, the system queries information about all Express Connect circuits in the specified region. You can use the filter options provided by the **DescribePhysicalConnections** operation to query information about specific Express Connect circuits. For the filter options supported by the system, see the description of **Key** in the **request parameters** section of this topic.
+       * @description By default, the system queries the information about all Express Connect circuits in a specified region. You can use the filter options provided by the **DescribePhysicalConnections** operation to query the information about specific Express Connect circuits. For more information about the supported filter options, see the description of **Key** in the **Request parameters** section of this topic.
        *
        * @param request DescribePhysicalConnectionsRequest
        * @return DescribePhysicalConnectionsResponse
@@ -5405,7 +5405,7 @@ namespace Vpc20160428
       Models::DescribeVSwitchAttributesResponse describeVSwitchAttributes(const Models::DescribeVSwitchAttributesRequest &request);
 
       /**
-       * @summary Queries information about available networks. Internal networks are organized by vSwitch.
+       * @summary Queries networkable information. Internal networks are organized by vSwitch.
        *
        * @description The **DescribeVSwitches** operation may return the **Throttling.DeepPageSkip** error code when deep pagination with frequent page skipping is used. Reduce the query frequency or use sequential pagination.
        *
@@ -5416,7 +5416,7 @@ namespace Vpc20160428
       Models::DescribeVSwitchesResponse describeVSwitchesWithOptions(const Models::DescribeVSwitchesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries information about available networks. Internal networks are organized by vSwitch.
+       * @summary Queries networkable information. Internal networks are organized by vSwitch.
        *
        * @description The **DescribeVSwitches** operation may return the **Throttling.DeepPageSkip** error code when deep pagination with frequent page skipping is used. Reduce the query frequency or use sequential pagination.
        *
@@ -5460,7 +5460,7 @@ namespace Vpc20160428
       Models::DescribeVcoRouteEntriesResponse describeVcoRouteEntries(const Models::DescribeVcoRouteEntriesRequest &request);
 
       /**
-       * @summary Queries created Virtual Border Router (VBR) instances.
+       * @summary Queries Virtual Border Router (VBR) instances.
        *
        * @param request DescribeVirtualBorderRoutersRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5469,7 +5469,7 @@ namespace Vpc20160428
       Models::DescribeVirtualBorderRoutersResponse describeVirtualBorderRoutersWithOptions(const Models::DescribeVirtualBorderRoutersRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries created Virtual Border Router (VBR) instances.
+       * @summary Queries Virtual Border Router (VBR) instances.
        *
        * @param request DescribeVirtualBorderRoutersRequest
        * @return DescribeVirtualBorderRoutersResponse
@@ -5477,7 +5477,7 @@ namespace Vpc20160428
       Models::DescribeVirtualBorderRoutersResponse describeVirtualBorderRouters(const Models::DescribeVirtualBorderRoutersRequest &request);
 
       /**
-       * @summary Queries the Virtual Border Routers (VBRs) associated with a specified Express Connect circuit, including the VBRs of the circuit owner and other accounts.
+       * @summary Queries the Virtual Border Routers (VBRs) under a specified Express Connect circuit, including the VBRs owned by the Express Connect circuit owner and those owned by other accounts.
        *
        * @param request DescribeVirtualBorderRoutersForPhysicalConnectionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5486,7 +5486,7 @@ namespace Vpc20160428
       Models::DescribeVirtualBorderRoutersForPhysicalConnectionResponse describeVirtualBorderRoutersForPhysicalConnectionWithOptions(const Models::DescribeVirtualBorderRoutersForPhysicalConnectionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the Virtual Border Routers (VBRs) associated with a specified Express Connect circuit, including the VBRs of the circuit owner and other accounts.
+       * @summary Queries the Virtual Border Routers (VBRs) under a specified Express Connect circuit, including the VBRs owned by the Express Connect circuit owner and those owned by other accounts.
        *
        * @param request DescribeVirtualBorderRoutersForPhysicalConnectionRequest
        * @return DescribeVirtualBorderRoutersForPhysicalConnectionResponse
@@ -5634,7 +5634,7 @@ namespace Vpc20160428
       Models::DescribeVpnCrossAccountAuthorizationsResponse describeVpnCrossAccountAuthorizations(const Models::DescribeVpnCrossAccountAuthorizationsRequest &request);
 
       /**
-       * @summary Calls the DescribeVpnGateway API to query the details of a specified VPN gateway.
+       * @summary Queries the details of a specified VPN gateway.
        *
        * @param request DescribeVpnGatewayRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5643,7 +5643,7 @@ namespace Vpc20160428
       Models::DescribeVpnGatewayResponse describeVpnGatewayWithOptions(const Models::DescribeVpnGatewayRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Calls the DescribeVpnGateway API to query the details of a specified VPN gateway.
+       * @summary Queries the details of a specified VPN gateway.
        *
        * @param request DescribeVpnGatewayRequest
        * @return DescribeVpnGatewayResponse
@@ -5668,7 +5668,7 @@ namespace Vpc20160428
       Models::DescribeVpnGatewayAvailableZonesResponse describeVpnGatewayAvailableZones(const Models::DescribeVpnGatewayAvailableZonesRequest &request);
 
       /**
-       * @summary Queries VPN gateways created in a specified region.
+       * @summary Queries VPN gateways in a specified region.
        *
        * @param request DescribeVpnGatewaysRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5677,7 +5677,7 @@ namespace Vpc20160428
       Models::DescribeVpnGatewaysResponse describeVpnGatewaysWithOptions(const Models::DescribeVpnGatewaysRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries VPN gateways created in a specified region.
+       * @summary Queries VPN gateways in a specified region.
        *
        * @param request DescribeVpnGatewaysRequest
        * @return DescribeVpnGatewaysResponse
@@ -5828,9 +5828,9 @@ namespace Vpc20160428
       /**
        * @deprecated OpenAPI DisableVpcClassicLink is deprecated
        *
-       * @summary Shuts down ClassicLink.
+       * @summary Calls DisableVpcClassicLink to shutdown ClassicLink.
        *
-       * @description 目前该接口已标记为弃用。
+       * @description This operation is deprecated.
        *
        * @param request DisableVpcClassicLinkRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5841,9 +5841,9 @@ namespace Vpc20160428
       /**
        * @deprecated OpenAPI DisableVpcClassicLink is deprecated
        *
-       * @summary Shuts down ClassicLink.
+       * @summary Calls DisableVpcClassicLink to shutdown ClassicLink.
        *
-       * @description 目前该接口已标记为弃用。
+       * @description This operation is deprecated.
        *
        * @param request DisableVpcClassicLinkRequest
        * @return DisableVpcClassicLinkResponse
@@ -5985,9 +5985,9 @@ namespace Vpc20160428
       /**
        * @deprecated OpenAPI EnableVpcClassicLink is deprecated
        *
-       * @summary Enables ClassicLink.
+       * @summary Invokes EnableVpcClassicLink to enable ClassicLink.
        *
-       * @description 目前该接口已标记为弃用。
+       * @description This operation is deprecated.
        *
        * @param request EnableVpcClassicLinkRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5998,9 +5998,9 @@ namespace Vpc20160428
       /**
        * @deprecated OpenAPI EnableVpcClassicLink is deprecated
        *
-       * @summary Enables ClassicLink.
+       * @summary Invokes EnableVpcClassicLink to enable ClassicLink.
        *
-       * @description 目前该接口已标记为弃用。
+       * @description This operation is deprecated.
        *
        * @param request EnableVpcClassicLinkRequest
        * @return EnableVpcClassicLinkResponse
@@ -6516,7 +6516,7 @@ namespace Vpc20160428
       Models::ListIpsecServerLogsResponse listIpsecServerLogs(const Models::ListIpsecServerLogsRequest &request);
 
       /**
-       * @summary Queries the IPsec servers that have been created.
+       * @summary Queries the created IPsec servers.
        *
        * @param request ListIpsecServersRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6525,7 +6525,7 @@ namespace Vpc20160428
       Models::ListIpsecServersResponse listIpsecServersWithOptions(const Models::ListIpsecServersRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the IPsec servers that have been created.
+       * @summary Queries the created IPsec servers.
        *
        * @param request ListIpsecServersRequest
        * @return ListIpsecServersResponse
@@ -6550,7 +6550,7 @@ namespace Vpc20160428
       Models::ListIpv4GatewaysResponse listIpv4Gateways(const Models::ListIpv4GatewaysRequest &request);
 
       /**
-       * @summary Invokes the ListNatIpCidrs operation to query NAT CIDR blocks.
+       * @summary Queries NAT CIDR blocks.
        *
        * @param request ListNatIpCidrsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6559,7 +6559,7 @@ namespace Vpc20160428
       Models::ListNatIpCidrsResponse listNatIpCidrsWithOptions(const Models::ListNatIpCidrsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invokes the ListNatIpCidrs operation to query NAT CIDR blocks.
+       * @summary Queries NAT CIDR blocks.
        *
        * @param request ListNatIpCidrsRequest
        * @return ListNatIpCidrsResponse
@@ -6690,12 +6690,12 @@ namespace Vpc20160428
       Models::ListRouteTargetGroupsResponse listRouteTargetGroups(const Models::ListRouteTargetGroupsRequest &request);
 
       /**
-       * @summary Queries the tags that are bound to cloud resources.
+       * @summary Queries the tags bound to cloud resources.
        *
-       * @description - Specify at least **ResourceId.N** or **Tag.N** (**Tag.N.Key** and **Tag.N.Value**) in the request to determine the query object.
-       * - **Tag.N** is a tag of the resource, which consists of a key-value pair. If you specify only **Tag.N.Key**, all tag values associated with the tag key are returned. If you specify only **Tag.N.Value**, an error is returned.
-       * - If you specify both **Tag.N** and **ResourceId.N** to filter tags, **ResourceId.N** must match all specified tag key-value pairs.
-       * - If you specify multiple tag key-value pairs, the returned results contain resources that include all specified key-value pairs.
+       * @description - Specify at least one of the **ResourceId.N** or **Tag.N** (**Tag.N.Key** and **Tag.N.Value**) parameters in the request to determine the search object.
+       * - **Tag.N** is a tag of the resource and consists of a key-value pair. If you specify only **Tag.N.Key**, all tag values associated with the tag key are returned. If you specify only **Tag.N.Value**, an error is reported.
+       * - If you specify both **Tag.N** and **ResourceId.N** to filter tags, the **ResourceId.N** parameter must match all the specified tag key-value pairs.
+       * - If you specify multiple tag key-value pairs, the returned results include resources that contain all the specified key-value pairs.
        *
        * @param request ListTagResourcesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6704,12 +6704,12 @@ namespace Vpc20160428
       Models::ListTagResourcesResponse listTagResourcesWithOptions(const Models::ListTagResourcesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the tags that are bound to cloud resources.
+       * @summary Queries the tags bound to cloud resources.
        *
-       * @description - Specify at least **ResourceId.N** or **Tag.N** (**Tag.N.Key** and **Tag.N.Value**) in the request to determine the query object.
-       * - **Tag.N** is a tag of the resource, which consists of a key-value pair. If you specify only **Tag.N.Key**, all tag values associated with the tag key are returned. If you specify only **Tag.N.Value**, an error is returned.
-       * - If you specify both **Tag.N** and **ResourceId.N** to filter tags, **ResourceId.N** must match all specified tag key-value pairs.
-       * - If you specify multiple tag key-value pairs, the returned results contain resources that include all specified key-value pairs.
+       * @description - Specify at least one of the **ResourceId.N** or **Tag.N** (**Tag.N.Key** and **Tag.N.Value**) parameters in the request to determine the search object.
+       * - **Tag.N** is a tag of the resource and consists of a key-value pair. If you specify only **Tag.N.Key**, all tag values associated with the tag key are returned. If you specify only **Tag.N.Value**, an error is reported.
+       * - If you specify both **Tag.N** and **ResourceId.N** to filter tags, the **ResourceId.N** parameter must match all the specified tag key-value pairs.
+       * - If you specify multiple tag key-value pairs, the returned results include resources that contain all the specified key-value pairs.
        *
        * @param request ListTagResourcesRequest
        * @return ListTagResourcesResponse
@@ -6717,12 +6717,12 @@ namespace Vpc20160428
       Models::ListTagResourcesResponse listTagResources(const Models::ListTagResourcesRequest &request);
 
       /**
-       * @summary Queries the tags bound to Express Connect resources.
+       * @summary Queries the tags attached to Express Connect resources.
        *
-       * @description - To confirm the object to retrieve, you must specify the **ResourceId.N** or **Tag.N** (**Tag.N.Key** and **Tag.N.Value**) request parameter.
-       * - **Tag.N** specifies the labels of the resource, which consist of key-value pairs. If you specify only **Tag.N.Key**, all label values associated with the label key are returned. If you specify only **Tag.N.Value**, an error is reported.
+       * @description - To confirm the objects to retrieve, specify the **ResourceId.N** or **Tag.N** (**Tag.N.Key** and **Tag.N.Value**) request parameter.
+       * - **Tag.N** is a label of the resource and consists of a key-value pair. If you specify only **Tag.N.Key**, all label values associated with the label key are returned. If you specify only **Tag.N.Value**, an error is reported.
        * - If you specify both **Tag.N** and **ResourceId.N** to filter labels, the resources specified by **ResourceId.N** must match all the specified label key-value pairs.
-       * - If you specify multiple label key-value pairs, the returned resources must contain all the specified key-value pairs.
+       * - If you specify multiple label key-value pairs, the returned resources contain all the specified key-value pairs.
        *
        * @param request ListTagResourcesForExpressConnectRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6731,12 +6731,12 @@ namespace Vpc20160428
       Models::ListTagResourcesForExpressConnectResponse listTagResourcesForExpressConnectWithOptions(const Models::ListTagResourcesForExpressConnectRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the tags bound to Express Connect resources.
+       * @summary Queries the tags attached to Express Connect resources.
        *
-       * @description - To confirm the object to retrieve, you must specify the **ResourceId.N** or **Tag.N** (**Tag.N.Key** and **Tag.N.Value**) request parameter.
-       * - **Tag.N** specifies the labels of the resource, which consist of key-value pairs. If you specify only **Tag.N.Key**, all label values associated with the label key are returned. If you specify only **Tag.N.Value**, an error is reported.
+       * @description - To confirm the objects to retrieve, specify the **ResourceId.N** or **Tag.N** (**Tag.N.Key** and **Tag.N.Value**) request parameter.
+       * - **Tag.N** is a label of the resource and consists of a key-value pair. If you specify only **Tag.N.Key**, all label values associated with the label key are returned. If you specify only **Tag.N.Value**, an error is reported.
        * - If you specify both **Tag.N** and **ResourceId.N** to filter labels, the resources specified by **ResourceId.N** must match all the specified label key-value pairs.
-       * - If you specify multiple label key-value pairs, the returned resources must contain all the specified key-value pairs.
+       * - If you specify multiple label key-value pairs, the returned resources contain all the specified key-value pairs.
        *
        * @param request ListTagResourcesForExpressConnectRequest
        * @return ListTagResourcesForExpressConnectResponse
@@ -6744,7 +6744,7 @@ namespace Vpc20160428
       Models::ListTagResourcesForExpressConnectResponse listTagResourcesForExpressConnect(const Models::ListTagResourcesForExpressConnectRequest &request);
 
       /**
-       * @summary Queries the traffic mirror filters.
+       * @summary Queries traffic mirror filters.
        *
        * @param request ListTrafficMirrorFiltersRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6753,7 +6753,7 @@ namespace Vpc20160428
       Models::ListTrafficMirrorFiltersResponse listTrafficMirrorFiltersWithOptions(const Models::ListTrafficMirrorFiltersRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the traffic mirror filters.
+       * @summary Queries traffic mirror filters.
        *
        * @param request ListTrafficMirrorFiltersRequest
        * @return ListTrafficMirrorFiltersResponse
@@ -6795,7 +6795,7 @@ namespace Vpc20160428
       Models::ListVSwitchCidrReservationsResponse listVSwitchCidrReservations(const Models::ListVSwitchCidrReservationsRequest &request);
 
       /**
-       * @summary Queries information about shared Express Connect circuits.
+       * @summary Queries the information about shared Express Connect circuits.
        *
        * @param request ListVirtualPhysicalConnectionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6804,7 +6804,7 @@ namespace Vpc20160428
       Models::ListVirtualPhysicalConnectionsResponse listVirtualPhysicalConnectionsWithOptions(const Models::ListVirtualPhysicalConnectionsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries information about shared Express Connect circuits.
+       * @summary Queries the information about shared Express Connect circuits.
        *
        * @param request ListVirtualPhysicalConnectionsRequest
        * @return ListVirtualPhysicalConnectionsResponse
@@ -6866,10 +6866,10 @@ namespace Vpc20160428
        * @summary Queries the associations between VPN gateway instances and certificates in a specified region.
        *
        * @description When you call **ListVpnCertificateAssociations**:
-       * - If you specify only the **RegionId** parameter, all associations between VPN gateway instances and SSL certificates in the specified region are queried.
-       * - If you specify the **RegionId** and **CertificateType** parameters, the associations between VPN gateway instances and SSL certificates of the specified type in the specified region are queried.
-       * - If you specify the **RegionId** and **VpnGatewayId** parameters, the associations between the specified VPN gateway instances and SSL certificates in the specified region are queried.
-       * - If you specify the **RegionId** and **CertificateId** parameters, the associations between the specified SSL certificates and VPN gateway instances in the specified region are queried.
+       * - If you specify only the **RegionId** parameter, the system queries the associations between all VPN gateway instances and SSL certificates in the specified region.
+       * - If you specify the **RegionId** and **CertificateType** parameters, the system queries the associations between VPN gateway instances and SSL certificates of the specified certificate type in the specified region.
+       * - If you specify the **RegionId** and **VpnGatewayId** parameters, the system queries the associations between the specified VPN gateway instances and SSL certificates in the specified region.
+       * - If you specify the **RegionId** and **CertificateId** parameters, the system queries the associations between the specified SSL certificates and VPN gateway instances in the specified region.
        *
        * @param request ListVpnCertificateAssociationsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6881,10 +6881,10 @@ namespace Vpc20160428
        * @summary Queries the associations between VPN gateway instances and certificates in a specified region.
        *
        * @description When you call **ListVpnCertificateAssociations**:
-       * - If you specify only the **RegionId** parameter, all associations between VPN gateway instances and SSL certificates in the specified region are queried.
-       * - If you specify the **RegionId** and **CertificateType** parameters, the associations between VPN gateway instances and SSL certificates of the specified type in the specified region are queried.
-       * - If you specify the **RegionId** and **VpnGatewayId** parameters, the associations between the specified VPN gateway instances and SSL certificates in the specified region are queried.
-       * - If you specify the **RegionId** and **CertificateId** parameters, the associations between the specified SSL certificates and VPN gateway instances in the specified region are queried.
+       * - If you specify only the **RegionId** parameter, the system queries the associations between all VPN gateway instances and SSL certificates in the specified region.
+       * - If you specify the **RegionId** and **CertificateType** parameters, the system queries the associations between VPN gateway instances and SSL certificates of the specified certificate type in the specified region.
+       * - If you specify the **RegionId** and **VpnGatewayId** parameters, the system queries the associations between the specified VPN gateway instances and SSL certificates in the specified region.
+       * - If you specify the **RegionId** and **CertificateId** parameters, the system queries the associations between the specified SSL certificates and VPN gateway instances in the specified region.
        *
        * @param request ListVpnCertificateAssociationsRequest
        * @return ListVpnCertificateAssociationsResponse
@@ -7761,11 +7761,11 @@ namespace Vpc20160428
       /**
        * @summary Modifies a specified SNAT entry.
        *
-       * @description **ModifySnatEntry** is an asynchronous operation. After you send a request, the system returns a request ID, but the SNAT entry has not been modified yet. The modification task is still running in the background. You can call [DescribeSnatTableEntries](https://help.aliyun.com/document_detail/42677.html) to query the status of the SNAT entry:
-       * - If the SNAT entry is in the **Pending** state, the SNAT entry is being modified. In this state, you can only perform query operations and cannot perform other operations.
+       * @description The **ModifySnatEntry** operation is asynchronous. The system returns a request ID, but the SNAT entry is not yet modified and the modification task is still running in the background. You can call the [DescribeSnatTableEntries](https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries) operation to query the status of the SNAT entry:
+       * - If the SNAT entry is in the **Pending** state, the SNAT entry is being modified. In this state, you can only perform query operations.
        * - If the SNAT entry is in the **Available** state, the SNAT entry is modified.
-       * > If a SNAT entry in the SNAT table is in the **Pending** state, you cannot modify SNAT entries in the SNAT table.
-       * **ModifySnatEntry** does not support concurrent modifications of a specified SNAT entry within the same SNAT entry instance.
+       * > If a SNAT entry in a SNAT table is in the **Pending** state, you cannot modify the SNAT entries in the SNAT table.
+       * The **ModifySnatEntry** operation does not support concurrent modifications to the same SNAT entry.
        *
        * @param request ModifySnatEntryRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -7776,11 +7776,11 @@ namespace Vpc20160428
       /**
        * @summary Modifies a specified SNAT entry.
        *
-       * @description **ModifySnatEntry** is an asynchronous operation. After you send a request, the system returns a request ID, but the SNAT entry has not been modified yet. The modification task is still running in the background. You can call [DescribeSnatTableEntries](https://help.aliyun.com/document_detail/42677.html) to query the status of the SNAT entry:
-       * - If the SNAT entry is in the **Pending** state, the SNAT entry is being modified. In this state, you can only perform query operations and cannot perform other operations.
+       * @description The **ModifySnatEntry** operation is asynchronous. The system returns a request ID, but the SNAT entry is not yet modified and the modification task is still running in the background. You can call the [DescribeSnatTableEntries](https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries) operation to query the status of the SNAT entry:
+       * - If the SNAT entry is in the **Pending** state, the SNAT entry is being modified. In this state, you can only perform query operations.
        * - If the SNAT entry is in the **Available** state, the SNAT entry is modified.
-       * > If a SNAT entry in the SNAT table is in the **Pending** state, you cannot modify SNAT entries in the SNAT table.
-       * **ModifySnatEntry** does not support concurrent modifications of a specified SNAT entry within the same SNAT entry instance.
+       * > If a SNAT entry in a SNAT table is in the **Pending** state, you cannot modify the SNAT entries in the SNAT table.
+       * The **ModifySnatEntry** operation does not support concurrent modifications to the same SNAT entry.
        *
        * @param request ModifySnatEntryRequest
        * @return ModifySnatEntryResponse
@@ -7805,14 +7805,14 @@ namespace Vpc20160428
       Models::ModifySslVpnClientCertResponse modifySslVpnClientCert(const Models::ModifySslVpnClientCertRequest &request);
 
       /**
-       * @summary Modifies the configurations of an SSL server.
+       * @summary Modifies the configurations of an SSL-VPN server.
        *
-       * @description - To enable two-factor authentication for an SSL server, make sure that the VPN gateway supports this feature. You may need to upgrade the VPN gateway. For more information, see [SSL-VPN two-factor authentication supports IDaaS EIAM 2.0](https://help.aliyun.com/document_detail/2785320.html).
-       * - This operation is synchronous if you modify only the **Name** parameter. If you modify configurations other than **Name**, this operation is asynchronous.
-       * - When the **ModifySslVpnServer** operation is asynchronous, the system returns a request ID, but the configurations of the SSL server are not yet modified. The modification task is still running in the background. You can call the [DescribeVpnGateway](https://help.aliyun.com/document_detail/2794055.html) operation to query the status of the VPN gateway associated with the SSL server and check the modification status:
-       *     - If the VPN gateway is in the **updating** state, the configurations of the SSL server are being modified.
-       *     - If the VPN gateway is in the **active** state, the configurations of the SSL server are modified.
-       * - The **ModifySslVpnServer** operation does not support concurrent modification of SSL server configurations under the same VPN gateway.
+       * @description - To enable two-factor authentication for an SSL server, make sure that the VPN gateway instance supports this feature. You may need to upgrade the VPN gateway instance. For more information, see [Two-factor authentication for SSL-VPN supports IDaaS EIAM 2.0](https://help.aliyun.com/document_detail/2785320.html).
+       * - This operation is synchronous if you only modify the **Name** parameter. If you modify configurations other than **Name**, this operation is asynchronous.
+       * - When the **ModifySslVpnServer** operation is asynchronous, the system returns a request ID, but the configurations of the SSL-VPN server are not yet modified. The modification task is still running in the background. You can call the [DescribeVpnGateway](https://help.aliyun.com/document_detail/2794055.html) operation to query the status of the VPN gateway instance associated with the SSL-VPN server and check the modification status:
+       *     - If the VPN gateway instance is in the **updating** state, the configurations of the SSL-VPN server are being modified.
+       *     - If the VPN gateway instance is in the **active** state, the configurations of the SSL-VPN server are modified.
+       * - The **ModifySslVpnServer** operation does not support concurrent modification of SSL-VPN server configurations under the same VPN gateway.
        *
        * @param request ModifySslVpnServerRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -7821,14 +7821,14 @@ namespace Vpc20160428
       Models::ModifySslVpnServerResponse modifySslVpnServerWithOptions(const Models::ModifySslVpnServerRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the configurations of an SSL server.
+       * @summary Modifies the configurations of an SSL-VPN server.
        *
-       * @description - To enable two-factor authentication for an SSL server, make sure that the VPN gateway supports this feature. You may need to upgrade the VPN gateway. For more information, see [SSL-VPN two-factor authentication supports IDaaS EIAM 2.0](https://help.aliyun.com/document_detail/2785320.html).
-       * - This operation is synchronous if you modify only the **Name** parameter. If you modify configurations other than **Name**, this operation is asynchronous.
-       * - When the **ModifySslVpnServer** operation is asynchronous, the system returns a request ID, but the configurations of the SSL server are not yet modified. The modification task is still running in the background. You can call the [DescribeVpnGateway](https://help.aliyun.com/document_detail/2794055.html) operation to query the status of the VPN gateway associated with the SSL server and check the modification status:
-       *     - If the VPN gateway is in the **updating** state, the configurations of the SSL server are being modified.
-       *     - If the VPN gateway is in the **active** state, the configurations of the SSL server are modified.
-       * - The **ModifySslVpnServer** operation does not support concurrent modification of SSL server configurations under the same VPN gateway.
+       * @description - To enable two-factor authentication for an SSL server, make sure that the VPN gateway instance supports this feature. You may need to upgrade the VPN gateway instance. For more information, see [Two-factor authentication for SSL-VPN supports IDaaS EIAM 2.0](https://help.aliyun.com/document_detail/2785320.html).
+       * - This operation is synchronous if you only modify the **Name** parameter. If you modify configurations other than **Name**, this operation is asynchronous.
+       * - When the **ModifySslVpnServer** operation is asynchronous, the system returns a request ID, but the configurations of the SSL-VPN server are not yet modified. The modification task is still running in the background. You can call the [DescribeVpnGateway](https://help.aliyun.com/document_detail/2794055.html) operation to query the status of the VPN gateway instance associated with the SSL-VPN server and check the modification status:
+       *     - If the VPN gateway instance is in the **updating** state, the configurations of the SSL-VPN server are being modified.
+       *     - If the VPN gateway instance is in the **active** state, the configurations of the SSL-VPN server are modified.
+       * - The **ModifySslVpnServer** operation does not support concurrent modification of SSL-VPN server configurations under the same VPN gateway.
        *
        * @param request ModifySslVpnServerRequest
        * @return ModifySslVpnServerResponse
@@ -8584,6 +8584,31 @@ namespace Vpc20160428
       Models::RemoveCommonBandwidthPackageIpResponse removeCommonBandwidthPackageIp(const Models::RemoveCommonBandwidthPackageIpRequest &request);
 
       /**
+       * @summary Removes multiple elastic IP addresses (EIPs) or VPC IPv6 addresses from a specified Internet Shared Bandwidth instance.
+       *
+       * @description - Each request processes only one resource type. When you remove VPC IPv6 addresses, the Internet Shared Bandwidth instance must be of the dual-stack type.
+       * - All public IP addresses to be removed must belong to the specified Internet Shared Bandwidth instance and meet the removal conditions. If any resource fails the precheck, the request does not start removing any resources.
+       * - This operation is executed asynchronously. A returned request ID indicates that the request is accepted, but does not indicate that the removal is complete. The removal operation does not release the public IP addresses.
+       *
+       * @param request RemoveCommonBandwidthPackageIpsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return RemoveCommonBandwidthPackageIpsResponse
+       */
+      Models::RemoveCommonBandwidthPackageIpsResponse removeCommonBandwidthPackageIpsWithOptions(const Models::RemoveCommonBandwidthPackageIpsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Removes multiple elastic IP addresses (EIPs) or VPC IPv6 addresses from a specified Internet Shared Bandwidth instance.
+       *
+       * @description - Each request processes only one resource type. When you remove VPC IPv6 addresses, the Internet Shared Bandwidth instance must be of the dual-stack type.
+       * - All public IP addresses to be removed must belong to the specified Internet Shared Bandwidth instance and meet the removal conditions. If any resource fails the precheck, the request does not start removing any resources.
+       * - This operation is executed asynchronously. A returned request ID indicates that the request is accepted, but does not indicate that the removal is complete. The removal operation does not release the public IP addresses.
+       *
+       * @param request RemoveCommonBandwidthPackageIpsRequest
+       * @return RemoveCommonBandwidthPackageIpsResponse
+       */
+      Models::RemoveCommonBandwidthPackageIpsResponse removeCommonBandwidthPackageIps(const Models::RemoveCommonBandwidthPackageIpsRequest &request);
+
+      /**
        * @summary Removes an elastic IP address (EIP) from an Internet Shared Bandwidth instance.
        *
        * @param request RemoveGlobalAccelerationInstanceIpRequest
@@ -8858,13 +8883,13 @@ namespace Vpc20160428
       /**
        * @summary Creates and attaches tags to the specified resources.
        *
-       * @description Labels are marks that you assign to instances. Each label consists of a key-value pair. Take note of the following rules for labels: 
+       * @description Labels are marks that you allocate to your instances. Each label consists of a key-value pair. Take note of the following instructions for using labels: 
        * - The key of each label on an instance must be unique.
        * - Labels must be attached to instances. Unattached labels are not supported.
        * - Label information is not shared across regions. 
        *     For example, labels created in the China (Hangzhou) region are not visible in the China (Shanghai) region.
-       * - Within the same account and region, label information is shared among virtual private clouds (VPCs), route tables, vSwitches, and elastic IP addresses (EIPs). 
-       *     For example, if a label is attached to a VPC within the same account and region, you can directly select and attach this label to a vSwitch, route table, or EIP on the label editing page without manually entering the key-value pair. You can modify the key and value of a label, and you can detach labels from an instance at any time. If you delete an instance, all labels attached to the instance are also deleted.
+       * - Within the same account and region, label information is shared among virtual private cloud (VPC), routing table, vSwitch, and elastic IP address (EIP) instances. 
+       *     For example, if a label is attached to a virtual private cloud (VPC) within the same account and region, you can directly select and attach this label to a vSwitch, routing table, or EIP on the label editing page without manually entering the key-value pair. You can modify the key and value of a label, or delete the label from an instance at any time. If you delete an instance, all labels attached to the instance are also deleted.
        * - You can attach up to 20 labels to a single instance. Before attaching labels, Alibaba Cloud verifies the number of existing labels on the resource. If the limit is exceeded, an error message is returned.
        *
        * @param request TagResourcesRequest
@@ -8876,13 +8901,13 @@ namespace Vpc20160428
       /**
        * @summary Creates and attaches tags to the specified resources.
        *
-       * @description Labels are marks that you assign to instances. Each label consists of a key-value pair. Take note of the following rules for labels: 
+       * @description Labels are marks that you allocate to your instances. Each label consists of a key-value pair. Take note of the following instructions for using labels: 
        * - The key of each label on an instance must be unique.
        * - Labels must be attached to instances. Unattached labels are not supported.
        * - Label information is not shared across regions. 
        *     For example, labels created in the China (Hangzhou) region are not visible in the China (Shanghai) region.
-       * - Within the same account and region, label information is shared among virtual private clouds (VPCs), route tables, vSwitches, and elastic IP addresses (EIPs). 
-       *     For example, if a label is attached to a VPC within the same account and region, you can directly select and attach this label to a vSwitch, route table, or EIP on the label editing page without manually entering the key-value pair. You can modify the key and value of a label, and you can detach labels from an instance at any time. If you delete an instance, all labels attached to the instance are also deleted.
+       * - Within the same account and region, label information is shared among virtual private cloud (VPC), routing table, vSwitch, and elastic IP address (EIP) instances. 
+       *     For example, if a label is attached to a virtual private cloud (VPC) within the same account and region, you can directly select and attach this label to a vSwitch, routing table, or EIP on the label editing page without manually entering the key-value pair. You can modify the key and value of a label, or delete the label from an instance at any time. If you delete an instance, all labels attached to the instance are also deleted.
        * - You can attach up to 20 labels to a single instance. Before attaching labels, Alibaba Cloud verifies the number of existing labels on the resource. If the limit is exceeded, an error message is returned.
        *
        * @param request TagResourcesRequest
@@ -8989,7 +9014,7 @@ namespace Vpc20160428
       Models::TransformEipSegmentToPublicIpAddressPoolResponse transformEipSegmentToPublicIpAddressPool(const Models::TransformEipSegmentToPublicIpAddressPoolRequest &request);
 
       /**
-       * @summary Removes tags from a list of specified resources.
+       * @summary Removes tags from a specified list of resources in bulk.
        *
        * @param request UnTagResourcesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -8998,7 +9023,7 @@ namespace Vpc20160428
       Models::UnTagResourcesResponse unTagResourcesWithOptions(const Models::UnTagResourcesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Removes tags from a list of specified resources.
+       * @summary Removes tags from a specified list of resources in bulk.
        *
        * @param request UnTagResourcesRequest
        * @return UnTagResourcesResponse

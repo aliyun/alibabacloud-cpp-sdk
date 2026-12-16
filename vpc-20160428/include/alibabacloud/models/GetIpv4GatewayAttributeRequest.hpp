@@ -84,13 +84,15 @@ namespace Models
 
 
   protected:
-    // The instance ID of the IPv4 gateway.
+    // The instance ID of the IPv4 gateway to query.
     // 
     // This parameter is required.
     shared_ptr<string> ipv4GatewayId_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The region ID of the IPv4 gateway. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
+    // The region ID of the IPv4 gateway instance to query.
+    // 
+    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

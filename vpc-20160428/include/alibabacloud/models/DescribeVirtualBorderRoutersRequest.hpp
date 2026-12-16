@@ -86,9 +86,13 @@ namespace Models
 
 
     protected:
-      // The tag key of the resource. You must specify at least one tag key and can specify up to 20 tag keys. The tag key cannot be an empty string. A tag key can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+      // The tag key of the resource. You must specify at least one tag key and can specify up to 20 tag keys. The tag key cannot be an empty string.
+      // 
+      // A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
-      // The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string. A tag value can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+      // The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
+      // 
+      // A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
     };
 
@@ -132,7 +136,7 @@ namespace Models
 
 
     protected:
-      // The filter key. You can specify up to five filter keys. Valid values:
+      // The filter condition. You can specify up to five filter conditions. The following filter conditions are supported:
       // 
       // * **PhysicalConnectionId**: instance ID of the Express Connect circuit.
       // 
@@ -148,7 +152,7 @@ namespace Models
       // 
       // * **type**: the type of the Express Connect circuit.
       shared_ptr<string> key_ {};
-      // The filter value corresponding to the filter key. You can specify multiple filter values for a single filter key. The filter values have an OR relationship. If a resource matches one of the filter values, it matches the filter condition.
+      // The filter value specified based on the key. You can specify multiple filter values for a single key. The filter values are evaluated by using the OR operator. If a resource matches one of the filter values, it matches the filter condition.
       shared_ptr<vector<string>> value_ {};
     };
 
@@ -232,22 +236,24 @@ namespace Models
   protected:
     // The filter conditions.
     shared_ptr<vector<DescribeVirtualBorderRoutersRequest::Filter>> filter_ {};
-    // Specifies whether to include VBRs that belong to other Alibaba Cloud accounts. Valid values:
+    // Specifies whether to include cross-account VBRs. Valid values:
     // 
-    // - **true**: includes VBRs that belong to other accounts.
+    // - **true**: Include.
     // 
-    // - **false** (default): does not include VBRs that belong to other accounts.
+    // - **false** (default): Do not include.
     shared_ptr<bool> includeCrossAccountVbr_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The page number. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page in a paging query. Maximum value: **50**. Default value: **10**.
+    // The number of entries per page in a paging query. Maximum value: **50**. Default value: **10**.
     shared_ptr<int32_t> pageSize_ {};
     // The region ID of the VBR. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the resource group. For more information about resource groups, see [What is a resource group?](https://help.aliyun.com/document_detail/94475.html).
+    // The ID of the resource group.
+    // 
+    // For more information about resource groups, see [What is a resource group?](https://help.aliyun.com/document_detail/94475.html).
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};

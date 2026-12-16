@@ -177,7 +177,7 @@ namespace Models
 
 
   protected:
-    // The creation time.
+    // The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
     shared_ptr<string> createTime_ {};
     // Indicates whether the IPv4 gateway is activated. Valid values:
     // 
@@ -185,35 +185,35 @@ namespace Models
     // 
     // - **false**: The IPv4 gateway is not activated.
     shared_ptr<bool> enabled_ {};
-    // The description of the IPv4 gateway.
+    // The description of the IPv4 gateway instance.
     shared_ptr<string> ipv4GatewayDescription_ {};
     // The instance ID of the IPv4 gateway.
     shared_ptr<string> ipv4GatewayId_ {};
-    // The name of the IPv4 gateway.
+    // The name of the IPv4 gateway instance.
     shared_ptr<string> ipv4GatewayName_ {};
-    // The ID of the route table associated with the IPv4 gateway.
+    // The ID of the route table associated with the IPv4 gateway instance.
     shared_ptr<string> ipv4GatewayRouteTableId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The ID of the resource group to which the IPv4 gateway belongs.
     shared_ptr<string> resourceGroupId_ {};
-    // The status of the IPv4 gateway. Valid values:
+    // The status of the IPv4 gateway instance. Valid values:
     // 
-    // - **Creating**: The IPv4 gateway is being created.
+    // - **Creating**: The instance is being created.
     // 
-    // - **Created**: The IPv4 gateway is created and available.
+    // - **Created**: The instance is created and available.
     // 
-    // - **Modifying**: The IPv4 gateway is being modified.
+    // - **Modifying**: The instance is being modified.
     // 
-    // - **Deleting**: The IPv4 gateway is being deleted.
+    // - **Deleting**: The instance is being deleted.
     // 
-    // - **Deleted**: The IPv4 gateway is deleted.
+    // - **Deleted**: The instance is deleted.
     // 
-    // - **Activating**: The IPv4 gateway is being activated.
+    // - **Activating**: The instance is being activated.
     shared_ptr<string> status_ {};
-    // The tags.
+    // The list of tags.
     shared_ptr<vector<GetIpv4GatewayAttributeResponseBody::Tags>> tags_ {};
-    // The ID of the VPC associated with the IPv4 gateway.
+    // The ID of the VPC associated with the IPv4 gateway instance.
     shared_ptr<string> vpcId_ {};
   };
 

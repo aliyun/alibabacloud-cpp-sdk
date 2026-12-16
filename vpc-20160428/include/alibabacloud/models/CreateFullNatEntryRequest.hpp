@@ -186,9 +186,9 @@ namespace Models
 
 
   protected:
-    // The backend domain name in the FULLNAT address translation.
+    // The backend domain name for FULLNAT address translation.
     shared_ptr<string> accessDomain_ {};
-    // The backend IP address in the FULLNAT address translation.
+    // The backend IP address for FULLNAT address translation. This parameter is mutually exclusive with AccessDomain. You can specify only one of them. If you specify both, the API returns the ExclusiveParam.AccessIpAndAccessDomain error.
     shared_ptr<string> accessIp_ {};
     // The backend port in the FULLNAT port mapping. Valid values: **1** to **65535**.
     // 
@@ -196,20 +196,20 @@ namespace Models
     shared_ptr<string> accessPort_ {};
     // The client token that is used to ensure the idempotence of the request.
     // 
-    // You can generate a parameter value from your client to ensure that the value is unique among different requests. The client token can contain only ASCII characters.
+    // You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
     // 
     // > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request may be different.
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to only perform a dry run for this request. Valid values:
+    // Specifies whether to only perform a dry run for the request. Valid values:
     // 
-    // - **true**: performs a dry run without creating the FULLNAT entry. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the check, an error message is returned. If the request passes the check, the `DryRunOperation` error code is returned.
+    // - **true**: sends a check request and does not create the FULLNAT entry. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the check, the corresponding error code is returned. If the request passes the check, the `DryRunOperation` error code is returned.
     // - **false** (default): sends a Normal request. If the request passes the check, a 2xx HTTP status code is returned and the FULLNAT entry is created.
     shared_ptr<bool> dryRun_ {};
     // The description of the FULLNAT entry.
     // 
     // The description can be left empty or be 2 to 256 characters in length. It cannot start with `http://` or `https://`.
     shared_ptr<string> fullNatEntryDescription_ {};
-    // The name of the FULLNAT entry. The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It cannot start with `http://` or `https://`.
+    // The name of the FULLNAT entry. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`.
     shared_ptr<string> fullNatEntryName_ {};
     // The ID of the FULLNAT table to which the FULLNAT entry belongs.
     // 
@@ -230,7 +230,7 @@ namespace Models
     // 
     // > If you do not specify this parameter, the system randomly assigns an available port.
     shared_ptr<string> natIpPort_ {};
-    // The ID of the elastic network interfaces (ENIs) (network interface controller (NIC)).
+    // The ID of the elastic network interfaces (ENIs), which acts as a network interface controller (NIC).
     // 
     // This parameter is required.
     shared_ptr<string> networkInterfaceId_ {};
@@ -238,7 +238,7 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     // The region ID of the VPC NAT gateway to which the FULLNAT entry belongs.
     // 
-    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

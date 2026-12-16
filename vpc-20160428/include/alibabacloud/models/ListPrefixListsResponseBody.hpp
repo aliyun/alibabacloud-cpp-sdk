@@ -243,16 +243,16 @@ namespace Models
 
 
     protected:
-      // The Classless Inter-Domain Routing information of the prefix list.
+      // The Classless Inter-Domain Routing block information of the prefix list.
       shared_ptr<vector<string>> cidrBlocks_ {};
-      // The time when the prefix list was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The time when the prefix list was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
       shared_ptr<string> creationTime_ {};
       // The IP version of the prefix list. Valid values:
       // 
       // - **IPV4**: IPv4.
       // - **IPV6**: IPv6.
       shared_ptr<string> ipVersion_ {};
-      // The maximum number of entries of Classless Inter-Domain Routing in the prefix list.
+      // The maximum number of entries for Classless Inter-Domain Routing blocks in the prefix list.
       shared_ptr<int32_t> maxEntries_ {};
       // The Alibaba Cloud account to which the prefix list belongs.
       shared_ptr<string> ownerId_ {};
@@ -272,14 +272,14 @@ namespace Models
       shared_ptr<string> prefixListStatus_ {};
       // The type of the prefix list.
       shared_ptr<string> prefixListType_ {};
-      // The region ID of the prefix list.
+      // The ID of the region where the prefix list resides.
       shared_ptr<string> regionId_ {};
       // The ID of the resource group to which the prefix list belongs.
       shared_ptr<string> resourceGroupId_ {};
       // The sharing type of the prefix list. Valid values:
       // 
-      // - **Shared**: The prefix list is shared.
-      // - Empty: The prefix list is not shared.
+      // - **Shared**: The prefix list is a shared prefix list.
+      // - Empty: The prefix list is not a shared prefix list.
       shared_ptr<string> shareType_ {};
       // The status of the prefix list. Valid values:
       // 
@@ -287,7 +287,7 @@ namespace Models
       // - **Deleted**: The prefix list is deleted.
       // - **Modifying**: The prefix list is being modified.
       shared_ptr<string> status_ {};
-      // The list of tags.
+      // The tags.
       shared_ptr<vector<PrefixLists::Tags>> tags_ {};
     };
 
@@ -333,11 +333,11 @@ namespace Models
   protected:
     // The number of entries to return on each page. Valid values: **1** to **100**. Default value: **20**.
     shared_ptr<int64_t> maxResults_ {};
-    // The pagination token for the next query. Valid values:
-    // - If **NextToken** is empty, no subsequent query is required.
-    // - If **NextToken** is returned, the value indicates the token for the next query.
+    // The token used to retrieve the next page of results. Valid values:
+    // - If **NextToken** is empty, no subsequent pages are available.
+    // - If **NextToken** returns a value, the value is the token used to start the next query.
     shared_ptr<string> nextToken_ {};
-    // The details of the prefix lists.
+    // The information about the prefix lists returned.
     shared_ptr<vector<ListPrefixListsResponseBody::PrefixLists>> prefixLists_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

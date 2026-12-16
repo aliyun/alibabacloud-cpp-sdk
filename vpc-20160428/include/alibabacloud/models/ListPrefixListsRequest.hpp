@@ -185,21 +185,21 @@ namespace Models
   protected:
     // The number of entries to return on each page. Valid values: **1** to **100**. Default value: **20**.
     shared_ptr<int64_t> maxResults_ {};
-    // The pagination token for the next query. Valid values:
-    // - For the first query or if no subsequent query is required, leave this parameter empty.
-    // - If a subsequent query is required, set the value to the NextToken value returned from the previous API call.
+    // The token used to retrieve the next page of results. Valid values:
+    // - If this is the first request or no subsequent requests are to be sent, leave this parameter empty.
+    // - If a subsequent request is to be sent, set the value to the NextToken value returned from the previous API call.
     shared_ptr<string> nextToken_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The IDs of the prefix lists. Valid values of **N**: **1** to **100**, which means you can query up to 100 prefix lists at a time.
+    // The IDs of the prefix lists to query. Valid values of **N**: **1** to **100**. You can specify up to 100 prefix list IDs at a time.
     shared_ptr<vector<string>> prefixListIds_ {};
-    // The name of the prefix list.
+    // The name of the prefix list to query.
     // 
-    // The name must be 1 to 128 characters in length, and cannot start with `http://` or `https://`.
+    // The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
     shared_ptr<string> prefixListName_ {};
-    // The region ID of the prefix list.
+    // The ID of the region where you want to query prefix lists.
     // 
-    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list.
+    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
@@ -207,7 +207,7 @@ namespace Models
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The list of tags.
+    // The tags.
     shared_ptr<vector<ListPrefixListsRequest::Tags>> tags_ {};
   };
 

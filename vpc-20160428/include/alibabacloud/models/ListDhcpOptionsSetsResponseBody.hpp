@@ -291,7 +291,7 @@ namespace Models
       // 
       // - **InUse**: In use.
       // 
-      // - **Pending**: Being configured.
+      // - **Pending**: Pending.
       // 
       // - **Deleted**: Deleted.
       shared_ptr<string> status_ {};
@@ -335,8 +335,8 @@ namespace Models
     // The information about the DHCP options sets.
     shared_ptr<vector<ListDhcpOptionsSetsResponseBody::DhcpOptionsSets>> dhcpOptionsSets_ {};
     // The token for the next query. Valid values:
-    // - If **NextToken** is empty, no subsequent query is required.
-    // - If **NextToken** returns a value, the value is the token for the next query.
+    // - If **NextToken** is empty, no subsequent query is available.
+    // - If **NextToken** returns a value, the value indicates the token used to start the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

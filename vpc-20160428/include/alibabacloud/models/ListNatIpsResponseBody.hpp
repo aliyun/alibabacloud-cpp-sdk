@@ -138,7 +138,7 @@ namespace Models
 
 
     protected:
-      // The CIDR block of the IP prefix to which the NAT IP address belongs.
+      // The IP prefix CIDR block to which the NAT IP address belongs.
       shared_ptr<string> ipv4Prefix_ {};
       // Specifies whether the NAT IP address is the default NAT IP address. Valid values:
       // 
@@ -160,12 +160,12 @@ namespace Models
       shared_ptr<string> natIpName_ {};
       // The status of the NAT IP address. Valid values:
       // 
-      // - **Available**: Available.
-      // - **Deleted**: Deleted.
-      // - **Deleting**: Deleting.
-      // - **Creating**: Creating.
-      // - **Associated**: Associated with an SNAT or DNAT entry.
-      // - **Associating**: Being associated with an SNAT or DNAT entry.
+      // - **Available**: The NAT IP address is available.
+      // - **Deleted**: The NAT IP address is deleted.
+      // - **Deleting**: The NAT IP address is being deleted.
+      // - **Creating**: The NAT IP address is being created.
+      // - **Associated**: The NAT IP address is associated with an SNAT or DNAT entry.
+      // - **Associating**: The NAT IP address is being associated with an SNAT or DNAT entry.
       shared_ptr<string> natIpStatus_ {};
     };
 
@@ -204,9 +204,9 @@ namespace Models
   protected:
     // The list of NAT IP addresses.
     shared_ptr<vector<ListNatIpsResponseBody::NatIps>> natIps_ {};
-    // The token that is used to start the next query. Valid values:
-    // - If **NextToken** is empty, no next query is available.
-    // - If **NextToken** has a return value, the value indicates the token used to start the next query.
+    // The token that is used for the next query. Valid values:
+    // - If **NextToken** is empty, no next query is to be sent.
+    // - If **NextToken** returns a value, the value indicates the token for the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

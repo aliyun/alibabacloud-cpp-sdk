@@ -105,11 +105,11 @@ namespace Models
     protected:
       // The time when the association was created.
       // 
-      // The time is displayed in UTC in the YYYY-MM-DDThh:mm:ssZ format.
+      // The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
       shared_ptr<string> associationTime_ {};
-      // The certificate ID.
+      // The ID of the certificate.
       shared_ptr<string> certificateId_ {};
-      // The certificate type.
+      // The certificate type. Valid values:
       // 
       // - **Encryption**: encryption certificate.
       // 
@@ -161,13 +161,13 @@ namespace Models
 
 
   protected:
-    // The number of entries per page.
+    // The number of entries returned on each page.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Valid values:
+    // The token for the next query. Valid values:
     // 
-    // - If **NextToken** is empty, no subsequent query exists.
+    // - If **NextToken** is empty, no subsequent query is required.
     // 
-    // - If **NextToken** is returned, the value indicates the token for the next query.
+    // - If **NextToken** returns a value, the value indicates the token used to start the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -94,23 +94,23 @@ namespace Models
 
 
   protected:
-    // Specifies whether to include pending order data. Valid values:
+    // Specifies whether to include data of orders that have not taken effect. Valid values:
     // 
-    // - **false** (default): Does not include pending order data.
+    // - **false** (default): does not include data of orders that have not taken effect.
     // 
-    // - **true**: Includes pending order data.
+    // - **true**: includes data of orders that have not taken effect.
     shared_ptr<bool> includeReservationData_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The region ID of the VPN gateway.
+    // The region ID of the VPN gateway. 
     // 
-    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) API to obtain the region ID.
+    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The ID of the VPN gateway instance.
+    // The instance ID of the VPN gateway.
     // 
     // This parameter is required.
     shared_ptr<string> vpnGatewayId_ {};

@@ -59,7 +59,7 @@ namespace Models
   protected:
     // The ID of the Internet Shared Bandwidth instance.
     shared_ptr<string> bandwidthPackageId_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
