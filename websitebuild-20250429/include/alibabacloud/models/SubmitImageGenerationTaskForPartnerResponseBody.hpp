@@ -103,8 +103,11 @@ namespace Models
 
 
     protected:
+      // The status is PENDING for initial acceptance. Idempotent replay returns the current execution status of the original task. For images and partial failures, refer to the snapshot from the query API.
       shared_ptr<string> status_ {};
+      // The UUID of the persisted task. Idempotent replay uses the original ID for querying.
       shared_ptr<string> taskId_ {};
+      // The original total number of accepted images, ranging from 1 to 10. This number does not decrease due to generation failures.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -215,19 +218,33 @@ namespace Models
 
 
   protected:
+    // The detailed cause of access denial. This parameter is returned only in scenarios such as RAM authentication failures.
     shared_ptr<string> accessDeniedDetail_ {};
+    // Indicates whether the caller is allowed to retry the current request.
     shared_ptr<bool> allowRetry_ {};
+    // The name of the application that generated the error code.
     shared_ptr<string> appName_ {};
+    // The dynamic error code returned by the platform to supplement the specific error.
     shared_ptr<string> dynamicCode_ {};
+    // The dynamic error message used to replace parameter placeholders in the error message.
     shared_ptr<string> dynamicMessage_ {};
+    // The list of error parameters returned to describe the parameters involved in the error.
     shared_ptr<vector<Darabonba::Json>> errorArgs_ {};
+    // The error code returned when the request fails. This parameter is empty when the request is successful.
     shared_ptr<string> errorCode_ {};
+    // The error message returned when the request fails. This parameter is empty when the request is successful.
     shared_ptr<string> errorMsg_ {};
+    // The business response data, which includes the ID, status, and total number of accepted images of the accepted task.
     shared_ptr<SubmitImageGenerationTaskForPartnerResponseBody::Module> module_ {};
+    // The unique identifier of the request, which is used to locate and troubleshoot call issues.
     shared_ptr<string> requestId_ {};
+    // The root cause error code used to troubleshoot downstream or internal service exceptions.
     shared_ptr<string> rootErrorCode_ {};
+    // The root cause error message used to troubleshoot downstream or internal service exceptions.
     shared_ptr<string> rootErrorMsg_ {};
+    // Indicates whether the submission request is successful. A success only indicates that the task is persistently accepted, not that the image generation is complete.
     shared_ptr<bool> success_ {};
+    // The synchronous processing identifier compatible with the legacy result structure. It does not indicate that the image generation task is synchronously completed.
     shared_ptr<bool> synchro_ {};
   };
 

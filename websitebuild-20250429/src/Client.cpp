@@ -110,6 +110,94 @@ AddAppLoginMethodResponse Client::addAppLoginMethod(const AddAppLoginMethodReque
 }
 
 /**
+ * @summary 站点内容聚合
+ *
+ * @param tmpReq AggregateAppDatabaseRecordsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return AggregateAppDatabaseRecordsResponse
+ */
+AggregateAppDatabaseRecordsResponse Client::aggregateAppDatabaseRecordsWithOptions(const AggregateAppDatabaseRecordsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  AggregateAppDatabaseRecordsShrinkRequest request = AggregateAppDatabaseRecordsShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasFilters()) {
+    request.setFiltersShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getFilters(), "Filters", "json"));
+  }
+
+  if (!!tmpReq.hasGroupBy()) {
+    request.setGroupByShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getGroupBy(), "GroupBy", "json"));
+  }
+
+  if (!!tmpReq.hasMetrics()) {
+    request.setMetricsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getMetrics(), "Metrics", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasBizId()) {
+    query["BizId"] = request.getBizId();
+  }
+
+  if (!!request.hasDistinctField()) {
+    query["DistinctField"] = request.getDistinctField();
+  }
+
+  if (!!request.hasFiltersShrink()) {
+    query["Filters"] = request.getFiltersShrink();
+  }
+
+  if (!!request.hasGroupByShrink()) {
+    query["GroupBy"] = request.getGroupByShrink();
+  }
+
+  if (!!request.hasIncludeDeleted()) {
+    query["IncludeDeleted"] = request.getIncludeDeleted();
+  }
+
+  if (!!request.hasLimit()) {
+    query["Limit"] = request.getLimit();
+  }
+
+  if (!!request.hasMetricsShrink()) {
+    query["Metrics"] = request.getMetricsShrink();
+  }
+
+  if (!!request.hasMode()) {
+    query["Mode"] = request.getMode();
+  }
+
+  if (!!request.hasTable()) {
+    query["Table"] = request.getTable();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "AggregateAppDatabaseRecords"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<AggregateAppDatabaseRecordsResponse>();
+}
+
+/**
+ * @summary 站点内容聚合
+ *
+ * @param request AggregateAppDatabaseRecordsRequest
+ * @return AggregateAppDatabaseRecordsResponse
+ */
+AggregateAppDatabaseRecordsResponse Client::aggregateAppDatabaseRecords(const AggregateAppDatabaseRecordsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return aggregateAppDatabaseRecordsWithOptions(request, runtime);
+}
+
+/**
  * @summary Performs resource allocation of a Supabase instance.
  *
  * @description Queries the information about the Supabase instance associated with a resource.
@@ -335,6 +423,158 @@ BatchCheckResourceMeasureResponse Client::batchCheckResourceMeasureWithOptions(c
 BatchCheckResourceMeasureResponse Client::batchCheckResourceMeasure(const BatchCheckResourceMeasureRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return batchCheckResourceMeasureWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates site content in batches.
+ *
+ * @param tmpReq BatchUpdateAppDatabaseRecordsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return BatchUpdateAppDatabaseRecordsResponse
+ */
+BatchUpdateAppDatabaseRecordsResponse Client::batchUpdateAppDatabaseRecordsWithOptions(const BatchUpdateAppDatabaseRecordsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  BatchUpdateAppDatabaseRecordsShrinkRequest request = BatchUpdateAppDatabaseRecordsShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasExpectedRevisions()) {
+    request.setExpectedRevisionsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getExpectedRevisions(), "ExpectedRevisions", "json"));
+  }
+
+  if (!!tmpReq.hasFilters()) {
+    request.setFiltersShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getFilters(), "Filters", "json"));
+  }
+
+  if (!!tmpReq.hasIds()) {
+    request.setIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getIds(), "Ids", "json"));
+  }
+
+  if (!!tmpReq.hasPatch()) {
+    request.setPatchShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getPatch(), "Patch", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasBizId()) {
+    query["BizId"] = request.getBizId();
+  }
+
+  if (!!request.hasExpectedRevisionsShrink()) {
+    query["ExpectedRevisions"] = request.getExpectedRevisionsShrink();
+  }
+
+  if (!!request.hasFiltersShrink()) {
+    query["Filters"] = request.getFiltersShrink();
+  }
+
+  if (!!request.hasIdsShrink()) {
+    query["Ids"] = request.getIdsShrink();
+  }
+
+  if (!!request.hasLimit()) {
+    query["Limit"] = request.getLimit();
+  }
+
+  if (!!request.hasPatchShrink()) {
+    query["Patch"] = request.getPatchShrink();
+  }
+
+  if (!!request.hasTable()) {
+    query["Table"] = request.getTable();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "BatchUpdateAppDatabaseRecords"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<BatchUpdateAppDatabaseRecordsResponse>();
+}
+
+/**
+ * @summary Updates site content in batches.
+ *
+ * @param request BatchUpdateAppDatabaseRecordsRequest
+ * @return BatchUpdateAppDatabaseRecordsResponse
+ */
+BatchUpdateAppDatabaseRecordsResponse Client::batchUpdateAppDatabaseRecords(const BatchUpdateAppDatabaseRecordsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return batchUpdateAppDatabaseRecordsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Writes site content in batches.
+ *
+ * @param tmpReq BatchUpsertAppDatabaseRecordsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return BatchUpsertAppDatabaseRecordsResponse
+ */
+BatchUpsertAppDatabaseRecordsResponse Client::batchUpsertAppDatabaseRecordsWithOptions(const BatchUpsertAppDatabaseRecordsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  BatchUpsertAppDatabaseRecordsShrinkRequest request = BatchUpsertAppDatabaseRecordsShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasRecords()) {
+    request.setRecordsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getRecords(), "Records", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasBizId()) {
+    query["BizId"] = request.getBizId();
+  }
+
+  if (!!request.hasConflictKey()) {
+    query["ConflictKey"] = request.getConflictKey();
+  }
+
+  if (!!request.hasLimit()) {
+    query["Limit"] = request.getLimit();
+  }
+
+  if (!!request.hasOnExisting()) {
+    query["OnExisting"] = request.getOnExisting();
+  }
+
+  if (!!request.hasRecordsShrink()) {
+    query["Records"] = request.getRecordsShrink();
+  }
+
+  if (!!request.hasTable()) {
+    query["Table"] = request.getTable();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "BatchUpsertAppDatabaseRecords"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<BatchUpsertAppDatabaseRecordsResponse>();
+}
+
+/**
+ * @summary Writes site content in batches.
+ *
+ * @param request BatchUpsertAppDatabaseRecordsRequest
+ * @return BatchUpsertAppDatabaseRecordsResponse
+ */
+BatchUpsertAppDatabaseRecordsResponse Client::batchUpsertAppDatabaseRecords(const BatchUpsertAppDatabaseRecordsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return batchUpsertAppDatabaseRecordsWithOptions(request, runtime);
 }
 
 /**
@@ -1086,6 +1326,66 @@ CreateAppChatResponse Client::createAppChatWithOptions(const CreateAppChatReques
 CreateAppChatResponse Client::createAppChat(const CreateAppChatRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return createAppChatWithOptions(request, runtime);
+}
+
+/**
+ * @summary 站点内容创建
+ *
+ * @param tmpReq CreateAppDatabaseRecordRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateAppDatabaseRecordResponse
+ */
+CreateAppDatabaseRecordResponse Client::createAppDatabaseRecordWithOptions(const CreateAppDatabaseRecordRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateAppDatabaseRecordShrinkRequest request = CreateAppDatabaseRecordShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasRecord()) {
+    request.setRecordShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getRecord(), "Record", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasBizId()) {
+    query["BizId"] = request.getBizId();
+  }
+
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasRecordShrink()) {
+    query["Record"] = request.getRecordShrink();
+  }
+
+  if (!!request.hasTable()) {
+    query["Table"] = request.getTable();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateAppDatabaseRecord"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateAppDatabaseRecordResponse>();
+}
+
+/**
+ * @summary 站点内容创建
+ *
+ * @param request CreateAppDatabaseRecordRequest
+ * @return CreateAppDatabaseRecordResponse
+ */
+CreateAppDatabaseRecordResponse Client::createAppDatabaseRecord(const CreateAppDatabaseRecordRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createAppDatabaseRecordWithOptions(request, runtime);
 }
 
 /**
@@ -1964,6 +2264,64 @@ CreateRbacRoleResponse Client::createRbacRoleWithOptions(const CreateRbacRoleReq
 CreateRbacRoleResponse Client::createRbacRole(const CreateRbacRoleRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return createRbacRoleWithOptions(request, runtime);
+}
+
+/**
+ * @summary 站点内容软删
+ *
+ * @param request DeleteAppDatabaseRecordRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteAppDatabaseRecordResponse
+ */
+DeleteAppDatabaseRecordResponse Client::deleteAppDatabaseRecordWithOptions(const DeleteAppDatabaseRecordRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBizId()) {
+    query["BizId"] = request.getBizId();
+  }
+
+  if (!!request.hasCheckReferences()) {
+    query["CheckReferences"] = request.getCheckReferences();
+  }
+
+  if (!!request.hasExpectedRevision()) {
+    query["ExpectedRevision"] = request.getExpectedRevision();
+  }
+
+  if (!!request.hasId()) {
+    query["Id"] = request.getId();
+  }
+
+  if (!!request.hasTable()) {
+    query["Table"] = request.getTable();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteAppDatabaseRecord"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteAppDatabaseRecordResponse>();
+}
+
+/**
+ * @summary 站点内容软删
+ *
+ * @param request DeleteAppDatabaseRecordRequest
+ * @return DeleteAppDatabaseRecordResponse
+ */
+DeleteAppDatabaseRecordResponse Client::deleteAppDatabaseRecord(const DeleteAppDatabaseRecordRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteAppDatabaseRecordWithOptions(request, runtime);
 }
 
 /**
@@ -3108,6 +3466,82 @@ GetAppConversationLockStatusResponse Client::getAppConversationLockStatusWithOpt
 GetAppConversationLockStatusResponse Client::getAppConversationLockStatus(const GetAppConversationLockStatusRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getAppConversationLockStatusWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the details of a site content record.
+ *
+ * @param tmpReq GetAppDatabaseRecordRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetAppDatabaseRecordResponse
+ */
+GetAppDatabaseRecordResponse Client::getAppDatabaseRecordWithOptions(const GetAppDatabaseRecordRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  GetAppDatabaseRecordShrinkRequest request = GetAppDatabaseRecordShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasInclude()) {
+    request.setIncludeShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getInclude(), "Include", "json"));
+  }
+
+  if (!!tmpReq.hasLookupKey()) {
+    request.setLookupKeyShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getLookupKey(), "LookupKey", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasBizId()) {
+    query["BizId"] = request.getBizId();
+  }
+
+  if (!!request.hasId()) {
+    query["Id"] = request.getId();
+  }
+
+  if (!!request.hasIncludeShrink()) {
+    query["Include"] = request.getIncludeShrink();
+  }
+
+  if (!!request.hasIncludeDeleted()) {
+    query["IncludeDeleted"] = request.getIncludeDeleted();
+  }
+
+  if (!!request.hasIncludeDeletedChildren()) {
+    query["IncludeDeletedChildren"] = request.getIncludeDeletedChildren();
+  }
+
+  if (!!request.hasLookupKeyShrink()) {
+    query["LookupKey"] = request.getLookupKeyShrink();
+  }
+
+  if (!!request.hasTable()) {
+    query["Table"] = request.getTable();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetAppDatabaseRecord"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetAppDatabaseRecordResponse>();
+}
+
+/**
+ * @summary Retrieves the details of a site content record.
+ *
+ * @param request GetAppDatabaseRecordRequest
+ * @return GetAppDatabaseRecordResponse
+ */
+GetAppDatabaseRecordResponse Client::getAppDatabaseRecord(const GetAppDatabaseRecordRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getAppDatabaseRecordWithOptions(request, runtime);
 }
 
 /**
@@ -4491,9 +4925,9 @@ GetIcpFilingInfoForPartnerResponse Client::getIcpFilingInfoForPartner(const GetI
 }
 
 /**
- * @summary 查询合作商生图任务
+ * @summary Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
  *
- * @description 合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。
+ * @description This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
  *
  * @param request GetImageGenerationTaskForPartnerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4524,9 +4958,9 @@ GetImageGenerationTaskForPartnerResponse Client::getImageGenerationTaskForPartne
 }
 
 /**
- * @summary 查询合作商生图任务
+ * @summary Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
  *
- * @description 合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。
+ * @description This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
  *
  * @param request GetImageGenerationTaskForPartnerRequest
  * @return GetImageGenerationTaskForPartnerResponse
@@ -7871,6 +8305,118 @@ PushResourceMeasureResponse Client::pushResourceMeasure(const PushResourceMeasur
 }
 
 /**
+ * @summary 站点内容查询
+ *
+ * @param tmpReq QueryAppDatabaseRecordsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return QueryAppDatabaseRecordsResponse
+ */
+QueryAppDatabaseRecordsResponse Client::queryAppDatabaseRecordsWithOptions(const QueryAppDatabaseRecordsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  QueryAppDatabaseRecordsShrinkRequest request = QueryAppDatabaseRecordsShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCursor()) {
+    request.setCursorShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCursor(), "Cursor", "json"));
+  }
+
+  if (!!tmpReq.hasFilters()) {
+    request.setFiltersShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getFilters(), "Filters", "json"));
+  }
+
+  if (!!tmpReq.hasInclude()) {
+    request.setIncludeShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getInclude(), "Include", "json"));
+  }
+
+  if (!!tmpReq.hasOrderBy()) {
+    request.setOrderByShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getOrderBy(), "OrderBy", "json"));
+  }
+
+  if (!!tmpReq.hasSelect()) {
+    request.setSelectShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSelect(), "Select", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasBizId()) {
+    query["BizId"] = request.getBizId();
+  }
+
+  if (!!request.hasCursorShrink()) {
+    query["Cursor"] = request.getCursorShrink();
+  }
+
+  if (!!request.hasFiltersShrink()) {
+    query["Filters"] = request.getFiltersShrink();
+  }
+
+  if (!!request.hasIncludeShrink()) {
+    query["Include"] = request.getIncludeShrink();
+  }
+
+  if (!!request.hasIncludeDeleted()) {
+    query["IncludeDeleted"] = request.getIncludeDeleted();
+  }
+
+  if (!!request.hasIncludeDeletedChildren()) {
+    query["IncludeDeletedChildren"] = request.getIncludeDeletedChildren();
+  }
+
+  if (!!request.hasNeedTotal()) {
+    query["NeedTotal"] = request.getNeedTotal();
+  }
+
+  if (!!request.hasOrderByShrink()) {
+    query["OrderBy"] = request.getOrderByShrink();
+  }
+
+  if (!!request.hasPage()) {
+    query["Page"] = request.getPage();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasPaginationMode()) {
+    query["PaginationMode"] = request.getPaginationMode();
+  }
+
+  if (!!request.hasSelectShrink()) {
+    query["Select"] = request.getSelectShrink();
+  }
+
+  if (!!request.hasTable()) {
+    query["Table"] = request.getTable();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "QueryAppDatabaseRecords"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<QueryAppDatabaseRecordsResponse>();
+}
+
+/**
+ * @summary 站点内容查询
+ *
+ * @param request QueryAppDatabaseRecordsRequest
+ * @return QueryAppDatabaseRecordsResponse
+ */
+QueryAppDatabaseRecordsResponse Client::queryAppDatabaseRecords(const QueryAppDatabaseRecordsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return queryAppDatabaseRecordsWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the acquisition details of inspiration points, including the list of quota accounts and their expiration status.
  *
  * @description Queries the Supabase instance information corresponding to the resource.
@@ -9776,6 +10322,94 @@ RollbackAppPluginVersionResponse Client::rollbackAppPluginVersion(const Rollback
 }
 
 /**
+ * @summary Atomically saves site products, category associations, and SKUs.
+ *
+ * @param tmpReq SaveAppProductAtomicRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SaveAppProductAtomicResponse
+ */
+SaveAppProductAtomicResponse Client::saveAppProductAtomicWithOptions(const SaveAppProductAtomicRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  SaveAppProductAtomicShrinkRequest request = SaveAppProductAtomicShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCategoryIds()) {
+    request.setCategoryIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCategoryIds(), "CategoryIds", "json"));
+  }
+
+  if (!!tmpReq.hasProduct()) {
+    request.setProductShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getProduct(), "Product", "json"));
+  }
+
+  if (!!tmpReq.hasSkus()) {
+    request.setSkusShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSkus(), "Skus", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasBizId()) {
+    query["BizId"] = request.getBizId();
+  }
+
+  if (!!request.hasCategoryIdsShrink()) {
+    query["CategoryIds"] = request.getCategoryIdsShrink();
+  }
+
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasExpectedRevision()) {
+    query["ExpectedRevision"] = request.getExpectedRevision();
+  }
+
+  if (!!request.hasExternalSyncKey()) {
+    query["ExternalSyncKey"] = request.getExternalSyncKey();
+  }
+
+  if (!!request.hasProductShrink()) {
+    query["Product"] = request.getProductShrink();
+  }
+
+  if (!!request.hasProductId()) {
+    query["ProductId"] = request.getProductId();
+  }
+
+  if (!!request.hasSkusShrink()) {
+    query["Skus"] = request.getSkusShrink();
+  }
+
+  if (!!request.hasSyncMode()) {
+    query["SyncMode"] = request.getSyncMode();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SaveAppProductAtomic"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SaveAppProductAtomicResponse>();
+}
+
+/**
+ * @summary Atomically saves site products, category associations, and SKUs.
+ *
+ * @param request SaveAppProductAtomicRequest
+ * @return SaveAppProductAtomicResponse
+ */
+SaveAppProductAtomicResponse Client::saveAppProductAtomic(const SaveAppProductAtomicRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return saveAppProductAtomicWithOptions(request, runtime);
+}
+
+/**
  * @summary Saves a requirement.
  *
  * @description Retrieves the configuration information of the code generation plug-in.
@@ -10308,9 +10942,9 @@ SubmitAppSeoIndexResponse Client::submitAppSeoIndex(const SubmitAppSeoIndexReque
 }
 
 /**
- * @summary 提交合作商异步批量生图任务
+ * @summary Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
  *
- * @description 合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。
+ * @description This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
  *
  * @param request SubmitImageGenerationTaskForPartnerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10353,9 +10987,9 @@ SubmitImageGenerationTaskForPartnerResponse Client::submitImageGenerationTaskFor
 }
 
 /**
- * @summary 提交合作商异步批量生图任务
+ * @summary Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
  *
- * @description 合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。
+ * @description This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
  *
  * @param request SubmitImageGenerationTaskForPartnerRequest
  * @return SubmitImageGenerationTaskForPartnerResponse
@@ -10781,6 +11415,70 @@ UpdateAppCodeResponse Client::updateAppCodeWithOptions(const UpdateAppCodeReques
 UpdateAppCodeResponse Client::updateAppCode(const UpdateAppCodeRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return updateAppCodeWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates a site content record.
+ *
+ * @param tmpReq UpdateAppDatabaseRecordRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateAppDatabaseRecordResponse
+ */
+UpdateAppDatabaseRecordResponse Client::updateAppDatabaseRecordWithOptions(const UpdateAppDatabaseRecordRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateAppDatabaseRecordShrinkRequest request = UpdateAppDatabaseRecordShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasPatch()) {
+    request.setPatchShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getPatch(), "Patch", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasBizId()) {
+    query["BizId"] = request.getBizId();
+  }
+
+  if (!!request.hasExpectedRevision()) {
+    query["ExpectedRevision"] = request.getExpectedRevision();
+  }
+
+  if (!!request.hasId()) {
+    query["Id"] = request.getId();
+  }
+
+  if (!!request.hasPatchShrink()) {
+    query["Patch"] = request.getPatchShrink();
+  }
+
+  if (!!request.hasTable()) {
+    query["Table"] = request.getTable();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateAppDatabaseRecord"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateAppDatabaseRecordResponse>();
+}
+
+/**
+ * @summary Updates a site content record.
+ *
+ * @param request UpdateAppDatabaseRecordRequest
+ * @return UpdateAppDatabaseRecordResponse
+ */
+UpdateAppDatabaseRecordResponse Client::updateAppDatabaseRecord(const UpdateAppDatabaseRecordRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateAppDatabaseRecordWithOptions(request, runtime);
 }
 
 /**

@@ -38,6 +38,8 @@ namespace Models
 
 
   protected:
+    // Required. The task UUID returned by the submit operation. Only tasks created by the current trusted Alibaba Cloud account can be queried. Tasks from other accounts are treated as non-existent. The original site or metering parameters cannot be overridden.
+    // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};
   };

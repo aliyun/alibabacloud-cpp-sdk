@@ -42,6 +42,23 @@ namespace WebsiteBuild20250429
       Models::AddAppLoginMethodResponse addAppLoginMethod(const Models::AddAppLoginMethodRequest &request);
 
       /**
+       * @summary 站点内容聚合
+       *
+       * @param tmpReq AggregateAppDatabaseRecordsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return AggregateAppDatabaseRecordsResponse
+       */
+      Models::AggregateAppDatabaseRecordsResponse aggregateAppDatabaseRecordsWithOptions(const Models::AggregateAppDatabaseRecordsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 站点内容聚合
+       *
+       * @param request AggregateAppDatabaseRecordsRequest
+       * @return AggregateAppDatabaseRecordsResponse
+       */
+      Models::AggregateAppDatabaseRecordsResponse aggregateAppDatabaseRecords(const Models::AggregateAppDatabaseRecordsRequest &request);
+
+      /**
        * @summary Performs resource allocation of a Supabase instance.
        *
        * @description Queries the information about the Supabase instance associated with a resource.
@@ -120,6 +137,40 @@ namespace WebsiteBuild20250429
        * @return BatchCheckResourceMeasureResponse
        */
       Models::BatchCheckResourceMeasureResponse batchCheckResourceMeasure(const Models::BatchCheckResourceMeasureRequest &request);
+
+      /**
+       * @summary Updates site content in batches.
+       *
+       * @param tmpReq BatchUpdateAppDatabaseRecordsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return BatchUpdateAppDatabaseRecordsResponse
+       */
+      Models::BatchUpdateAppDatabaseRecordsResponse batchUpdateAppDatabaseRecordsWithOptions(const Models::BatchUpdateAppDatabaseRecordsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates site content in batches.
+       *
+       * @param request BatchUpdateAppDatabaseRecordsRequest
+       * @return BatchUpdateAppDatabaseRecordsResponse
+       */
+      Models::BatchUpdateAppDatabaseRecordsResponse batchUpdateAppDatabaseRecords(const Models::BatchUpdateAppDatabaseRecordsRequest &request);
+
+      /**
+       * @summary Writes site content in batches.
+       *
+       * @param tmpReq BatchUpsertAppDatabaseRecordsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return BatchUpsertAppDatabaseRecordsResponse
+       */
+      Models::BatchUpsertAppDatabaseRecordsResponse batchUpsertAppDatabaseRecordsWithOptions(const Models::BatchUpsertAppDatabaseRecordsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Writes site content in batches.
+       *
+       * @param request BatchUpsertAppDatabaseRecordsRequest
+       * @return BatchUpsertAppDatabaseRecordsResponse
+       */
+      Models::BatchUpsertAppDatabaseRecordsResponse batchUpsertAppDatabaseRecords(const Models::BatchUpsertAppDatabaseRecordsRequest &request);
 
       /**
        * @summary Binds a domain name to an application and automatically completes DNS resolution verification.
@@ -352,6 +403,23 @@ namespace WebsiteBuild20250429
        * @return CreateAppChatResponse
        */
       Models::CreateAppChatResponse createAppChat(const Models::CreateAppChatRequest &request);
+
+      /**
+       * @summary 站点内容创建
+       *
+       * @param tmpReq CreateAppDatabaseRecordRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateAppDatabaseRecordResponse
+       */
+      Models::CreateAppDatabaseRecordResponse createAppDatabaseRecordWithOptions(const Models::CreateAppDatabaseRecordRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 站点内容创建
+       *
+       * @param request CreateAppDatabaseRecordRequest
+       * @return CreateAppDatabaseRecordResponse
+       */
+      Models::CreateAppDatabaseRecordResponse createAppDatabaseRecord(const Models::CreateAppDatabaseRecordRequest &request);
 
       /**
        * @summary Creates a website builder application instance.
@@ -622,6 +690,23 @@ namespace WebsiteBuild20250429
        * @return CreateRbacRoleResponse
        */
       Models::CreateRbacRoleResponse createRbacRole(const Models::CreateRbacRoleRequest &request);
+
+      /**
+       * @summary 站点内容软删
+       *
+       * @param request DeleteAppDatabaseRecordRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteAppDatabaseRecordResponse
+       */
+      Models::DeleteAppDatabaseRecordResponse deleteAppDatabaseRecordWithOptions(const Models::DeleteAppDatabaseRecordRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 站点内容软删
+       *
+       * @param request DeleteAppDatabaseRecordRequest
+       * @return DeleteAppDatabaseRecordResponse
+       */
+      Models::DeleteAppDatabaseRecordResponse deleteAppDatabaseRecord(const Models::DeleteAppDatabaseRecordRequest &request);
 
       /**
        * @summary Deletes the SSL certificate bound to a website.
@@ -1071,6 +1156,23 @@ namespace WebsiteBuild20250429
        * @return GetAppConversationLockStatusResponse
        */
       Models::GetAppConversationLockStatusResponse getAppConversationLockStatus(const Models::GetAppConversationLockStatusRequest &request);
+
+      /**
+       * @summary Retrieves the details of a site content record.
+       *
+       * @param tmpReq GetAppDatabaseRecordRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetAppDatabaseRecordResponse
+       */
+      Models::GetAppDatabaseRecordResponse getAppDatabaseRecordWithOptions(const Models::GetAppDatabaseRecordRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the details of a site content record.
+       *
+       * @param request GetAppDatabaseRecordRequest
+       * @return GetAppDatabaseRecordResponse
+       */
+      Models::GetAppDatabaseRecordResponse getAppDatabaseRecord(const Models::GetAppDatabaseRecordRequest &request);
 
       /**
        * @summary Queries the table schema of a database.
@@ -1653,9 +1755,9 @@ namespace WebsiteBuild20250429
       Models::GetIcpFilingInfoForPartnerResponse getIcpFilingInfoForPartner(const Models::GetIcpFilingInfoForPartnerRequest &request);
 
       /**
-       * @summary 查询合作商生图任务
+       * @summary Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
        *
-       * @description 合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。
+       * @description This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
        *
        * @param request GetImageGenerationTaskForPartnerRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1664,9 +1766,9 @@ namespace WebsiteBuild20250429
       Models::GetImageGenerationTaskForPartnerResponse getImageGenerationTaskForPartnerWithOptions(const Models::GetImageGenerationTaskForPartnerRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 查询合作商生图任务
+       * @summary Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
        *
-       * @description 合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。
+       * @description This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
        *
        * @param request GetImageGenerationTaskForPartnerRequest
        * @return GetImageGenerationTaskForPartnerResponse
@@ -2763,6 +2865,23 @@ namespace WebsiteBuild20250429
       Models::PushResourceMeasureResponse pushResourceMeasure(const Models::PushResourceMeasureRequest &request);
 
       /**
+       * @summary 站点内容查询
+       *
+       * @param tmpReq QueryAppDatabaseRecordsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return QueryAppDatabaseRecordsResponse
+       */
+      Models::QueryAppDatabaseRecordsResponse queryAppDatabaseRecordsWithOptions(const Models::QueryAppDatabaseRecordsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 站点内容查询
+       *
+       * @param request QueryAppDatabaseRecordsRequest
+       * @return QueryAppDatabaseRecordsResponse
+       */
+      Models::QueryAppDatabaseRecordsResponse queryAppDatabaseRecords(const Models::QueryAppDatabaseRecordsRequest &request);
+
+      /**
        * @summary Queries the acquisition details of inspiration points, including the list of quota accounts and their expiration status.
        *
        * @description Queries the Supabase instance information corresponding to the resource.
@@ -3387,6 +3506,23 @@ namespace WebsiteBuild20250429
       Models::RollbackAppPluginVersionResponse rollbackAppPluginVersion(const Models::RollbackAppPluginVersionRequest &request);
 
       /**
+       * @summary Atomically saves site products, category associations, and SKUs.
+       *
+       * @param tmpReq SaveAppProductAtomicRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SaveAppProductAtomicResponse
+       */
+      Models::SaveAppProductAtomicResponse saveAppProductAtomicWithOptions(const Models::SaveAppProductAtomicRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Atomically saves site products, category associations, and SKUs.
+       *
+       * @param request SaveAppProductAtomicRequest
+       * @return SaveAppProductAtomicResponse
+       */
+      Models::SaveAppProductAtomicResponse saveAppProductAtomic(const Models::SaveAppProductAtomicRequest &request);
+
+      /**
        * @summary Saves a requirement.
        *
        * @description Retrieves the configuration information of the code generation plug-in.
@@ -3547,9 +3683,9 @@ namespace WebsiteBuild20250429
       Models::SubmitAppSeoIndexResponse submitAppSeoIndex(const Models::SubmitAppSeoIndexRequest &request);
 
       /**
-       * @summary 提交合作商异步批量生图任务
+       * @summary Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
        *
-       * @description 合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。
+       * @description This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
        *
        * @param request SubmitImageGenerationTaskForPartnerRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3558,9 +3694,9 @@ namespace WebsiteBuild20250429
       Models::SubmitImageGenerationTaskForPartnerResponse submitImageGenerationTaskForPartnerWithOptions(const Models::SubmitImageGenerationTaskForPartnerRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 提交合作商异步批量生图任务
+       * @summary Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
        *
-       * @description 合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。
+       * @description This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
        *
        * @param request SubmitImageGenerationTaskForPartnerRequest
        * @return SubmitImageGenerationTaskForPartnerResponse
@@ -3726,6 +3862,23 @@ namespace WebsiteBuild20250429
        * @return UpdateAppCodeResponse
        */
       Models::UpdateAppCodeResponse updateAppCode(const Models::UpdateAppCodeRequest &request);
+
+      /**
+       * @summary Updates a site content record.
+       *
+       * @param tmpReq UpdateAppDatabaseRecordRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateAppDatabaseRecordResponse
+       */
+      Models::UpdateAppDatabaseRecordResponse updateAppDatabaseRecordWithOptions(const Models::UpdateAppDatabaseRecordRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates a site content record.
+       *
+       * @param request UpdateAppDatabaseRecordRequest
+       * @return UpdateAppDatabaseRecordResponse
+       */
+      Models::UpdateAppDatabaseRecordResponse updateAppDatabaseRecord(const Models::UpdateAppDatabaseRecordRequest &request);
 
       /**
        * @summary Updates a file.

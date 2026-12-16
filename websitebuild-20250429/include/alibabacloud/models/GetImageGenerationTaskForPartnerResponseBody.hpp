@@ -127,7 +127,9 @@ namespace Models
 
 
       protected:
+        // The image result URL. For non-site scenarios, it is the partner shared image library CDN URL. For site scenarios, the original image link of the model is returned by default, which may have an expiration time. The caller should download and save it promptly, and the query does not refresh the link. After the server-side Diamond material switch is enabled, it is the site material center URL.
         shared_ptr<string> imageUrl_ {};
+        // The original input index starting from 0. The index is not renumbered after failed items are filtered out.
         shared_ptr<int32_t> index_ {};
       };
 
@@ -193,13 +195,21 @@ namespace Models
 
 
     protected:
+      // The number of explicitly failed items, including items that failed to save after generation.
       shared_ptr<int32_t> failedCount_ {};
+      // The number of images explicitly generated successfully by the model. This value may be greater than SuccessCount. When metering is required, a failed save after successful generation may still consume inspiration points. This field does not indicate that the deduction is completed.
       shared_ptr<int32_t> generatedCount_ {};
+      // The number of unfinished items. The value is 0 in the final state.
       shared_ptr<int32_t> pendingCount_ {};
+      // The list containing only successful images in ascending order of the original Index. It is an empty list when there are no successful items. For sites, the original image URL of the model is returned by default, and only successfully saved items are returned after the material switch is enabled. No placeholders are used for failed items.
       shared_ptr<vector<Module::Results>> results_ {};
+      // The task status. Valid values: PENDING: not started, RUNNING: executing, SUCCEEDED: all completed according to the result policy, PARTIALLY_SUCCEEDED: all finished but partially failed, FAILED: all finished with no successful items. Failed tasks can still be queried successfully.
       shared_ptr<string> status_ {};
+      // The number of images generated and completed according to the result policy. This value is consistent with the length of the Results list. For sites, the original image is returned by default, and successful saving is required only when the material switch is enabled.
       shared_ptr<int32_t> successCount_ {};
+      // The UUID of the accepted task.
       shared_ptr<string> taskId_ {};
+      // The total number of accepted images. The value ranges from 1 to 10 and equals the sum of the number of successful, failed, and pending images.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -310,19 +320,33 @@ namespace Models
 
 
   protected:
+    // The detailed cause of access denial. This field is returned only in scenarios such as RAM authentication failures.
     shared_ptr<string> accessDeniedDetail_ {};
+    // Specifies whether the caller is allowed to retry the current request.
     shared_ptr<bool> allowRetry_ {};
+    // The name of the application that generated the error code.
     shared_ptr<string> appName_ {};
+    // The dynamic error code returned by the platform, which is used to supplement the specific error.
     shared_ptr<string> dynamicCode_ {};
+    // The dynamic error message, which is used to replace parameter placeholders in the error message.
     shared_ptr<string> dynamicMessage_ {};
+    // The list of error parameters returned, which is used to describe the parameters involved in the error.
     shared_ptr<vector<Darabonba::Json>> errorArgs_ {};
+    // The error code returned when the request fails. This field is empty when the request is successful.
     shared_ptr<string> errorCode_ {};
+    // The error message returned when the request fails. This field is empty when the request is successful.
     shared_ptr<string> errorMsg_ {};
+    // The business response data, which includes the task ID, execution status, quantity statistics, and successful image results.
     shared_ptr<GetImageGenerationTaskForPartnerResponseBody::Module> module_ {};
+    // The unique identifier of the request, which is used to locate and troubleshoot call issues.
     shared_ptr<string> requestId_ {};
+    // The root cause error code, which is used to troubleshoot downstream or internal service exceptions.
     shared_ptr<string> rootErrorCode_ {};
+    // The root cause error message, which is used to troubleshoot downstream or internal service exceptions.
     shared_ptr<string> rootErrorMsg_ {};
+    // Indicates whether the query request is successful. A success only indicates that the query operation is successful. The status and result of the task itself are subject to the Module field.
     shared_ptr<bool> success_ {};
+    // The synchronization processing identifier compatible with the existing result structure. It does not indicate that the image generation task synchronization is complete.
     shared_ptr<bool> synchro_ {};
   };
 
