@@ -75,15 +75,13 @@ namespace Models
 
 
   protected:
-    // The user ID in Quick BI, not your Alibaba Cloud account ID. You can call the QueryUserInfoByAccount operation to obtain the user ID.
+    // The user ID in Quick BI, which is not your Alibaba Cloud account ID. You can call the QueryUserInfoByAccount operation to obtain the user ID.
     shared_ptr<string> creatorId_ {};
     // The dataset name.
     shared_ptr<string> cubeName_ {};
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNo_ {};
-    // The number of rows per page for a paged query.
-    // 
-    // Default value: 10.
+    // The number of entries per page for paging in a paged query. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
     // The workspace ID.
     // 

@@ -84,7 +84,7 @@ namespace Models
       shared_ptr<string> cubeId_ {};
       // The name of the dataset.
       shared_ptr<string> cubeName_ {};
-      // Indicates whether the current user has permissions for Smart Q\\&A.
+      // Indicates whether the current user has permissions for Smart Q\&A.
       shared_ptr<bool> hasPerssion_ {};
     };
 

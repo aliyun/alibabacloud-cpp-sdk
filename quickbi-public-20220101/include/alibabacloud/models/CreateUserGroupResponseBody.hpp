@@ -59,7 +59,7 @@ namespace Models
   protected:
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The ID of the added user group is returned. An empty string \\"\\" is returned if the add fails.
+    // The ID of the added user group is returned. An empty string \"\" is returned if the add fails.
     shared_ptr<string> result_ {};
     // Indicates whether the request is successful. Valid values:
     // 

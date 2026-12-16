@@ -135,7 +135,7 @@ namespace Models
     // The nickname of the Alibaba Cloud account.
     // 
     // - Format check: The maximum length is 50 characters.
-    // - Special character validation: Chinese characters, English characters, digits, _ \\ / | () ] [
+    // - Special character validation: Chinese characters, English characters, digits, _ \ / | () ] [
     // 
     // This parameter is required.
     shared_ptr<string> nickName_ {};

@@ -462,7 +462,7 @@ namespace QuickbiPublic20220101
       Models::CreateTicketResponse createTicket(const Models::CreateTicketRequest &request);
 
       /**
-       * @summary Generates an AIPro Super Box embedding ticket.
+       * @summary Generates an embedding ticket for the AIPro Super Box.
        *
        * @param request CreateTicket4AiProRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -471,7 +471,7 @@ namespace QuickbiPublic20220101
       Models::CreateTicket4AiProResponse createTicket4AiProWithOptions(const Models::CreateTicket4AiProRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Generates an AIPro Super Box embedding ticket.
+       * @summary Generates an embedding ticket for the AIPro Super Box.
        *
        * @param request CreateTicket4AiProRequest
        * @return CreateTicket4AiProResponse
@@ -793,7 +793,7 @@ namespace QuickbiPublic20220101
       Models::GetDataSourceConnectionInfoResponse getDataSourceConnectionInfo(const Models::GetDataSourceConnectionInfoRequest &request);
 
       /**
-       * @summary Retrieves a list of tracking tasks. Note: If the caller\\"s AccessKey (AK) does not have permission to view tracking tasks of other users, this operation returns only the tasks that the caller is authorized to access.
+       * @summary Retrieves a list of subscription tasks. Note: If the AccessKey of the caller does not have the permissions to view the subscription tasks of other users, only the tasks that the caller has permissions to view are returned.
        *
        * @param request GetMailTaskListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -802,7 +802,7 @@ namespace QuickbiPublic20220101
       Models::GetMailTaskListResponse getMailTaskListWithOptions(const Models::GetMailTaskListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of tracking tasks. Note: If the caller\\"s AccessKey (AK) does not have permission to view tracking tasks of other users, this operation returns only the tasks that the caller is authorized to access.
+       * @summary Retrieves a list of subscription tasks. Note: If the AccessKey of the caller does not have the permissions to view the subscription tasks of other users, only the tasks that the caller has permissions to view are returned.
        *
        * @param request GetMailTaskListRequest
        * @return GetMailTaskListResponse
@@ -895,7 +895,7 @@ namespace QuickbiPublic20220101
       Models::IpWhiteListConfigResponse ipWhiteListConfig(const Models::IpWhiteListConfigRequest &request);
 
       /**
-       * @summary Retrieves acceleration engine task information from the management page of a workspace.
+       * @summary Retrieves task information from the acceleration engine management page in a workspace.
        *
        * @param request ListAccelerationOfWorkspaceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -904,7 +904,7 @@ namespace QuickbiPublic20220101
       Models::ListAccelerationOfWorkspaceResponse listAccelerationOfWorkspaceWithOptions(const Models::ListAccelerationOfWorkspaceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves acceleration engine task information from the management page of a workspace.
+       * @summary Retrieves task information from the acceleration engine management page in a workspace.
        *
        * @param request ListAccelerationOfWorkspaceRequest
        * @return ListAccelerationOfWorkspaceResponse
@@ -1504,14 +1504,14 @@ namespace QuickbiPublic20220101
       Models::QueryDashboardNl2sqlResponse queryDashboardNl2sql(const Models::QueryDashboardNl2sqlRequest &request);
 
       /**
-       * @summary Calls an API created in Data Service.
+       * @summary Calls an API that is created in Data Service.
        *
        * @description ### Before you begin
-       * You must first create an API in the Data Service of Quick BI. For more information, see [Data Service](https://help.aliyun.com/document_detail/144980.html).
+       * You must first create a Data Service API by using the Data Service feature of Quick BI. For more information, see [Data Service](https://help.aliyun.com/document_detail/144980.html).
        * ### Limits
        * * The Data Service feature is available only to Professional Edition users.
-       * * For Data Service API calls, the timeout period is 60 seconds, and the queries per second (QPS) limit for a single API is 10.
-       * * If row-level permissions are enabled for the dataset referenced by a Data Service API, the row-level access policy also intercepts the request when you make the API call.
+       * * For Data Service API calls, the API timeout period is 60s, and the queries per second (QPS) limit for a single API is 10.
+       * * If row-level permissions are enabled for the dataset referenced by a Data Service API, API calls are also intercepted by the row-level access policy.
        *
        * @param request QueryDataRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1520,14 +1520,14 @@ namespace QuickbiPublic20220101
       Models::QueryDataResponse queryDataWithOptions(const Models::QueryDataRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Calls an API created in Data Service.
+       * @summary Calls an API that is created in Data Service.
        *
        * @description ### Before you begin
-       * You must first create an API in the Data Service of Quick BI. For more information, see [Data Service](https://help.aliyun.com/document_detail/144980.html).
+       * You must first create a Data Service API by using the Data Service feature of Quick BI. For more information, see [Data Service](https://help.aliyun.com/document_detail/144980.html).
        * ### Limits
        * * The Data Service feature is available only to Professional Edition users.
-       * * For Data Service API calls, the timeout period is 60 seconds, and the queries per second (QPS) limit for a single API is 10.
-       * * If row-level permissions are enabled for the dataset referenced by a Data Service API, the row-level access policy also intercepts the request when you make the API call.
+       * * For Data Service API calls, the API timeout period is 60s, and the queries per second (QPS) limit for a single API is 10.
+       * * If row-level permissions are enabled for the dataset referenced by a Data Service API, API calls are also intercepted by the row-level access policy.
        *
        * @param request QueryDataRequest
        * @return QueryDataResponse
@@ -1937,6 +1937,23 @@ namespace QuickbiPublic20220101
       Models::QueryUserByMobileAccountResponse queryUserByMobileAccount(const Models::QueryUserByMobileAccountRequest &request);
 
       /**
+       * @summary Queries the credit usage of users.
+       *
+       * @param request QueryUserCreditUsageRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return QueryUserCreditUsageResponse
+       */
+      Models::QueryUserCreditUsageResponse queryUserCreditUsageWithOptions(const Models::QueryUserCreditUsageRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the credit usage of users.
+       *
+       * @param request QueryUserCreditUsageRequest
+       * @return QueryUserCreditUsageResponse
+       */
+      Models::QueryUserCreditUsageResponse queryUserCreditUsage(const Models::QueryUserCreditUsageRequest &request);
+
+      /**
        * @summary You can this operation to obtain information about child user groups under a specified parent user group.
        *
        * @param request QueryUserGroupListByParentIdRequest
@@ -2270,6 +2287,23 @@ namespace QuickbiPublic20220101
       Models::SetDataLevelPermissionWhiteListResponse setDataLevelPermissionWhiteList(const Models::SetDataLevelPermissionWhiteListRequest &request);
 
       /**
+       * @summary Sets the credit limit for users.
+       *
+       * @param request SetUserCreditLimitRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SetUserCreditLimitResponse
+       */
+      Models::SetUserCreditLimitResponse setUserCreditLimitWithOptions(const Models::SetUserCreditLimitRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Sets the credit limit for users.
+       *
+       * @param request SetUserCreditLimitRequest
+       * @return SetUserCreditLimitResponse
+       */
+      Models::SetUserCreditLimitResponse setUserCreditLimit(const Models::SetUserCreditLimitRequest &request);
+
+      /**
        * @summary Synchronize the question count permissions of a specified user to other users
        *
        * @param request SmartqAuthTransferRequest
@@ -2346,7 +2380,7 @@ namespace QuickbiPublic20220101
       Models::TransferUsergroupResponse transferUsergroup(const Models::TransferUsergroupRequest &request);
 
       /**
-       * @summary Modifies the permission attributes of resource collaborative authorization.
+       * @summary Modifies the permission attributes of collaborative resource authorization.
        *
        * @param request UpdateAuthorizationAttributesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2355,7 +2389,7 @@ namespace QuickbiPublic20220101
       Models::UpdateAuthorizationAttributesResponse updateAuthorizationAttributesWithOptions(const Models::UpdateAuthorizationAttributesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the permission attributes of resource collaborative authorization.
+       * @summary Modifies the permission attributes of collaborative resource authorization.
        *
        * @param request UpdateAuthorizationAttributesRequest
        * @return UpdateAuthorizationAttributesResponse

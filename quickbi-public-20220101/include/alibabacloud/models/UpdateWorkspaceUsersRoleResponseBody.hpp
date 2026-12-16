@@ -91,13 +91,13 @@ namespace Models
 
 
     protected:
-      // The number of users whose roles failed to be updated.
+      // The number of users whose role updates failed.
       shared_ptr<int32_t> failure_ {};
-      // The reasons for the update failures.
+      // The cause of the update failure.
       Darabonba::Json failureDetail_ {};
-      // The number of users whose roles were successfully updated.
+      // The number of users whose role updates succeeded.
       shared_ptr<int32_t> success_ {};
-      // The total number of users to be updated.
+      // The total number of users whose roles are updated.
       shared_ptr<int32_t> total_ {};
     };
 
@@ -133,8 +133,8 @@ namespace Models
     shared_ptr<UpdateWorkspaceUsersRoleResponseBody::Result> result_ {};
     // Indicates whether the request is successful. Valid values:
     // 
-    // - true: The request is successful. Some members may be updated successfully while others fail. For the failure reasons, refer to FailureDetail in the response.
-    // - false: The request fails and no data is persisted.
+    // - true: The request is successful. Some members may be updated successfully while others fail. For the cause of failure, refer to FailureDetail in the response.
+    // - false: The request fails. No data is persisted.
     shared_ptr<bool> success_ {};
   };
 

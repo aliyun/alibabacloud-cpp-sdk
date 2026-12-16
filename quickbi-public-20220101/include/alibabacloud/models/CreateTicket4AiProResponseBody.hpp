@@ -62,8 +62,8 @@ namespace Models
     // The embedding ticket.
     shared_ptr<string> result_ {};
     // Indicates whether the request is successful. Valid values:
-    // - true: Successful.
-    // - false: Failed.
+    // - true: The request is successful.
+    // - false: The request fails.
     shared_ptr<bool> success_ {};
   };
 

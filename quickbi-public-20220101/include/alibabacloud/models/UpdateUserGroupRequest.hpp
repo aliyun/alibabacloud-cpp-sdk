@@ -60,7 +60,7 @@ namespace Models
     // The description of the user group.
     // 
     // *   Format verification: Maximum length 255
-    // *   Special format verification: Chinese and English digits_ \\ / | () ] [
+    // *   Special format verification: Chinese and English digits_ \ / | () ] [
     shared_ptr<string> userGroupDescription_ {};
     // The ID of the user group.
     // 
@@ -69,7 +69,7 @@ namespace Models
     // The name of the user group.
     // 
     // *   Format verification: Maximum length 255
-    // *   Special format verification: Chinese and English digits_ \\ / | () ] [
+    // *   Special format verification: Chinese and English digits_ \ / | () ] [
     shared_ptr<string> userGroupName_ {};
   };
 

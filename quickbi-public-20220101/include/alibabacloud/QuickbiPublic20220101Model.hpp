@@ -324,6 +324,9 @@
 #include <alibabacloud/models/QueryUserByMobileAccountRequest.hpp>
 #include <alibabacloud/models/QueryUserByMobileAccountResponseBody.hpp>
 #include <alibabacloud/models/QueryUserByMobileAccountResponse.hpp>
+#include <alibabacloud/models/QueryUserCreditUsageRequest.hpp>
+#include <alibabacloud/models/QueryUserCreditUsageResponseBody.hpp>
+#include <alibabacloud/models/QueryUserCreditUsageResponse.hpp>
 #include <alibabacloud/models/QueryUserGroupListByParentIdRequest.hpp>
 #include <alibabacloud/models/QueryUserGroupListByParentIdResponseBody.hpp>
 #include <alibabacloud/models/QueryUserGroupListByParentIdResponse.hpp>
@@ -380,6 +383,9 @@
 #include <alibabacloud/models/SetDataLevelPermissionWhiteListRequest.hpp>
 #include <alibabacloud/models/SetDataLevelPermissionWhiteListResponseBody.hpp>
 #include <alibabacloud/models/SetDataLevelPermissionWhiteListResponse.hpp>
+#include <alibabacloud/models/SetUserCreditLimitRequest.hpp>
+#include <alibabacloud/models/SetUserCreditLimitResponseBody.hpp>
+#include <alibabacloud/models/SetUserCreditLimitResponse.hpp>
 #include <alibabacloud/models/SmartqAuthTransferRequest.hpp>
 #include <alibabacloud/models/SmartqAuthTransferResponseBody.hpp>
 #include <alibabacloud/models/SmartqAuthTransferResponse.hpp>

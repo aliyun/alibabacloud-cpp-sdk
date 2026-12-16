@@ -52,7 +52,7 @@ namespace Models
     shared_ptr<string> tagDescription_ {};
     // The tag name. Format requirements:
     // - The maximum length is 50 characters.
-    // - Only Chinese characters, English letters, digits, and the /\\|[]() symbols are allowed.
+    // - Only Chinese characters, English letters, digits, and the /\|[]() symbols are allowed.
     // 
     // This parameter is required.
     shared_ptr<string> tagName_ {};

@@ -84,7 +84,7 @@ namespace Models
       shared_ptr<string> icode_ {};
       // AK
       shared_ptr<string> icodeKey_ {};
-      // The AccessKey type. Currently, only the value 1 is supported, which indicates a personal AccessKey.
+      // The AK type. Currently, only the value 1 is supported, which indicates a personal AK.
       shared_ptr<int32_t> type_ {};
     };
 
@@ -116,7 +116,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The AccessKey model.
+    // The AK model.
     shared_ptr<GetPersonalICodeResponseBody::Result> result_ {};
     // Indicates whether the request is successful. Valid values:
     // 

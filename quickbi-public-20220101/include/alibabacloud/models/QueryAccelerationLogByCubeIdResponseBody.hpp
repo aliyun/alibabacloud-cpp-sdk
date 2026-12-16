@@ -139,7 +139,7 @@ namespace Models
 
 
       protected:
-        // The duration. Unit: seconds.
+        // The duration, in seconds.
         shared_ptr<string> duration_ {};
         // The task history ID.
         shared_ptr<string> jobHistoryId_ {};
@@ -149,12 +149,12 @@ namespace Models
         // 
         // - 0: pending
         // - 1: running
-        // - 2: succeeded
+        // - 2: completed
         // - 3: failed
         // - 4: canceled
         // - 5: warning
         shared_ptr<string> jobStatus_ {};
-        // The task start time. Format: yyyy/MM/dd HH:mm:ss. Time zone: UTC+8.
+        // The start time of the task. Format: yyyy/MM/dd HH:mm:ss. Time zone: UTC+8.
         shared_ptr<string> jonStartDate_ {};
         // The log.
         shared_ptr<string> log_ {};
@@ -217,13 +217,13 @@ namespace Models
     protected:
       // The array of acceleration task logs.
       shared_ptr<vector<Result::Data>> data_ {};
-      // The next page. A value of NULL or 0 indicates that no next page exists.
+      // The next page. A value of NULL or 0 indicates that there is no next page.
       shared_ptr<int32_t> next_ {};
       // The page number.
       shared_ptr<int32_t> pageNum_ {};
       // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The previous page. A value of NULL or 0 indicates that no previous page exists.
+      // The previous page. A value of NULL or 0 indicates that there is no previous page.
       shared_ptr<int32_t> pre_ {};
       // The total number of entries.
       shared_ptr<int32_t> totalNum_ {};
@@ -259,15 +259,15 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The execution result of the operation. Valid values:
+    // Indicates whether the operation is successful. Valid values:
     // 
-    // - true: The execution succeeded.
-    // - false: The execution failed.
+    // - true: The operation is successful.
+    // - false: The operation fails.
     shared_ptr<QueryAccelerationLogByCubeIdResponseBody::Result> result_ {};
     // Indicates whether the request is successful. Valid values:
     // 
-    // - true: The request succeeded.
-    // - false: The request failed.
+    // - true: The request is successful.
+    // - false: The request fails.
     shared_ptr<bool> success_ {};
   };
 

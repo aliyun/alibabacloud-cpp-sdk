@@ -129,7 +129,7 @@ namespace Models
     protected:
       // Quick BI user ID of the creator.
       shared_ptr<string> creatorId_ {};
-      // Owner\\"s nickname.
+      // Owner\"s nickname.
       shared_ptr<string> creatorName_ {};
       // Data source ID.
       shared_ptr<string> datasourceId_ {};

@@ -92,7 +92,7 @@ namespace Models
     protected:
       // The reason for the failure.
       shared_ptr<string> detailMessage_ {};
-      // The Q\\&A resource ID.
+      // The Q\&A resource ID.
       shared_ptr<string> llmCube_ {};
       // The analysis subject ID.
       shared_ptr<string> llmCubeTheme_ {};

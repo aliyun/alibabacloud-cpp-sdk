@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // Keyword for the user\\"s nickname.
+    // Keyword for the user\"s nickname.
     shared_ptr<string> keyword_ {};
     // Current page number for pagination:
     // 

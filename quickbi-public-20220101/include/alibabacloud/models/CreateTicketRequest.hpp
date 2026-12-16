@@ -117,7 +117,7 @@ namespace Models
     // - If the user is an Alibaba Cloud account **wangwu**, the format is **[primary account]**, for example, **wangwu**.
     // - If the user is a Resource Access Management (RAM) users account **zhangsan**@aliyun.cn**, the format is **[primary account:RAM user]**, for example, **wangwu:zhangsan**.
     // 
-    // > Specify either UserId or AccountName. If neither is specified, the report owner is attached by default, and the report is accessed under that user\\"s identity. To configure row-level permissions for data, see [Row-level permissions](https://help.aliyun.com/document_detail/322783.html).
+    // > Specify either UserId or AccountName. If neither is specified, the report owner is attached by default, and the report is accessed under that user\"s identity. To configure row-level permissions for data, see [Row-level permissions](https://help.aliyun.com/document_detail/322783.html).
     shared_ptr<string> accountName_ {};
     // The account type of the user. Valid values:
     // - 1: Alibaba Cloud account
@@ -145,7 +145,7 @@ namespace Models
     // The Quick BI user ID, not your Alibaba Cloud account ID.
     // You can call the [QueryUserInfoByAccount](https://next.api.aliyun.com/api/quickbi-public/2022-01-01/QueryUserInfoByAccount?spm=a2c4g.11186623.0.0.15615d7aWVvWAl&params={}&tab=DOC&sdkStyle=old) operation to obtain the user ID. Example: fe67f61a35a94b7da1a34ba174a7****.
     // 
-    // > Specify either UserId or AccountName. If neither is specified, the report owner is used by default, and the report is accessed under that user\\"s identity. To configure row-level permissions for data, see [Row-level permissions](https://help.aliyun.com/document_detail/322783.html).
+    // > Specify either UserId or AccountName. If neither is specified, the report owner is used by default, and the report is accessed under that user\"s identity. To configure row-level permissions for data, see [Row-level permissions](https://help.aliyun.com/document_detail/322783.html).
     shared_ptr<string> userId_ {};
     // The watermark parameter for the report.
     // - The value cannot exceed 50 characters.

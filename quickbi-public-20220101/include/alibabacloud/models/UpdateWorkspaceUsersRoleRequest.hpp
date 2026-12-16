@@ -57,17 +57,17 @@ namespace Models
 
 
   protected:
-    // The ID of the preset workspace role. Existing roles are overwritten. Valid values:
-    // - 25: workspace administrator
-    // - 26: workspace developer
-    // - 27: workspace analyst
-    // - 30: workspace viewer
+    // The ID of the preset workspace role. This operation will overwrite existing roles. Valid values:
+    // - 25: Storage management administrator
+    // - 26: Workspace developer
+    // - 27: Storage analysis analyst
+    // - 30: Workspace viewer
     // 
     // This parameter is required.
     shared_ptr<int64_t> roleId_ {};
-    // The user IDs. The IDs are Quick BI user IDs, not Alibaba Cloud UIDs.
+    // The user IDs. These are Quick BI user IDs, not Alibaba Cloud UIDs.
     // 
-    // - You can specify multiple user IDs separated by commas (,).
+    // - You can specify multiple user IDs. Separate multiple user IDs with commas (,).
     // 
     // This parameter is required.
     shared_ptr<string> userIds_ {};

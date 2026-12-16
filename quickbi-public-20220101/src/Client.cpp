@@ -1361,7 +1361,7 @@ CreateTicketResponse Client::createTicket(const CreateTicketRequest &request) {
 }
 
 /**
- * @summary Generates an AIPro Super Box embedding ticket.
+ * @summary Generates an embedding ticket for the AIPro Super Box.
  *
  * @param request CreateTicket4AiProRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1420,7 +1420,7 @@ CreateTicket4AiProResponse Client::createTicket4AiProWithOptions(const CreateTic
 }
 
 /**
- * @summary Generates an AIPro Super Box embedding ticket.
+ * @summary Generates an embedding ticket for the AIPro Super Box.
  *
  * @param request CreateTicket4AiProRequest
  * @return CreateTicket4AiProResponse
@@ -2311,7 +2311,7 @@ GetDataSourceConnectionInfoResponse Client::getDataSourceConnectionInfo(const Ge
 }
 
 /**
- * @summary Retrieves a list of tracking tasks. Note: If the caller\\"s AccessKey (AK) does not have permission to view tracking tasks of other users, this operation returns only the tasks that the caller is authorized to access.
+ * @summary Retrieves a list of subscription tasks. Note: If the AccessKey of the caller does not have the permissions to view the subscription tasks of other users, only the tasks that the caller has permissions to view are returned.
  *
  * @param request GetMailTaskListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2354,7 +2354,7 @@ GetMailTaskListResponse Client::getMailTaskListWithOptions(const GetMailTaskList
 }
 
 /**
- * @summary Retrieves a list of tracking tasks. Note: If the caller\\"s AccessKey (AK) does not have permission to view tracking tasks of other users, this operation returns only the tasks that the caller is authorized to access.
+ * @summary Retrieves a list of subscription tasks. Note: If the AccessKey of the caller does not have the permissions to view the subscription tasks of other users, only the tasks that the caller has permissions to view are returned.
  *
  * @param request GetMailTaskListRequest
  * @return GetMailTaskListResponse
@@ -2599,7 +2599,7 @@ IpWhiteListConfigResponse Client::ipWhiteListConfig(const IpWhiteListConfigReque
 }
 
 /**
- * @summary Retrieves acceleration engine task information from the management page of a workspace.
+ * @summary Retrieves task information from the acceleration engine management page in a workspace.
  *
  * @param request ListAccelerationOfWorkspaceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2646,7 +2646,7 @@ ListAccelerationOfWorkspaceResponse Client::listAccelerationOfWorkspaceWithOptio
 }
 
 /**
- * @summary Retrieves acceleration engine task information from the management page of a workspace.
+ * @summary Retrieves task information from the acceleration engine management page in a workspace.
  *
  * @param request ListAccelerationOfWorkspaceRequest
  * @return ListAccelerationOfWorkspaceResponse
@@ -4356,14 +4356,14 @@ QueryDashboardNl2sqlResponse Client::queryDashboardNl2sql(const QueryDashboardNl
 }
 
 /**
- * @summary Calls an API created in Data Service.
+ * @summary Calls an API that is created in Data Service.
  *
  * @description ### Before you begin
- * You must first create an API in the Data Service of Quick BI. For more information, see [Data Service](https://help.aliyun.com/document_detail/144980.html).
+ * You must first create a Data Service API by using the Data Service feature of Quick BI. For more information, see [Data Service](https://help.aliyun.com/document_detail/144980.html).
  * ### Limits
  * * The Data Service feature is available only to Professional Edition users.
- * * For Data Service API calls, the timeout period is 60 seconds, and the queries per second (QPS) limit for a single API is 10.
- * * If row-level permissions are enabled for the dataset referenced by a Data Service API, the row-level access policy also intercepts the request when you make the API call.
+ * * For Data Service API calls, the API timeout period is 60s, and the queries per second (QPS) limit for a single API is 10.
+ * * If row-level permissions are enabled for the dataset referenced by a Data Service API, API calls are also intercepted by the row-level access policy.
  *
  * @param request QueryDataRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4406,14 +4406,14 @@ QueryDataResponse Client::queryDataWithOptions(const QueryDataRequest &request, 
 }
 
 /**
- * @summary Calls an API created in Data Service.
+ * @summary Calls an API that is created in Data Service.
  *
  * @description ### Before you begin
- * You must first create an API in the Data Service of Quick BI. For more information, see [Data Service](https://help.aliyun.com/document_detail/144980.html).
+ * You must first create a Data Service API by using the Data Service feature of Quick BI. For more information, see [Data Service](https://help.aliyun.com/document_detail/144980.html).
  * ### Limits
  * * The Data Service feature is available only to Professional Edition users.
- * * For Data Service API calls, the timeout period is 60 seconds, and the queries per second (QPS) limit for a single API is 10.
- * * If row-level permissions are enabled for the dataset referenced by a Data Service API, the row-level access policy also intercepts the request when you make the API call.
+ * * For Data Service API calls, the API timeout period is 60s, and the queries per second (QPS) limit for a single API is 10.
+ * * If row-level permissions are enabled for the dataset referenced by a Data Service API, API calls are also intercepted by the row-level access policy.
  *
  * @param request QueryDataRequest
  * @return QueryDataResponse
@@ -5464,6 +5464,60 @@ QueryUserByMobileAccountResponse Client::queryUserByMobileAccount(const QueryUse
 }
 
 /**
+ * @summary Queries the credit usage of users.
+ *
+ * @param request QueryUserCreditUsageRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return QueryUserCreditUsageResponse
+ */
+QueryUserCreditUsageResponse Client::queryUserCreditUsageWithOptions(const QueryUserCreditUsageRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasPageNum()) {
+    query["PageNum"] = request.getPageNum();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasUserGroupIds()) {
+    query["UserGroupIds"] = request.getUserGroupIds();
+  }
+
+  if (!!request.hasUserIds()) {
+    query["UserIds"] = request.getUserIds();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "QueryUserCreditUsage"},
+    {"version" , "2022-01-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<QueryUserCreditUsageResponse>();
+}
+
+/**
+ * @summary Queries the credit usage of users.
+ *
+ * @param request QueryUserCreditUsageRequest
+ * @return QueryUserCreditUsageResponse
+ */
+QueryUserCreditUsageResponse Client::queryUserCreditUsage(const QueryUserCreditUsageRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return queryUserCreditUsageWithOptions(request, runtime);
+}
+
+/**
  * @summary You can this operation to obtain information about child user groups under a specified parent user group.
  *
  * @param request QueryUserGroupListByParentIdRequest
@@ -6336,6 +6390,56 @@ SetDataLevelPermissionWhiteListResponse Client::setDataLevelPermissionWhiteList(
 }
 
 /**
+ * @summary Sets the credit limit for users.
+ *
+ * @param request SetUserCreditLimitRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SetUserCreditLimitResponse
+ */
+SetUserCreditLimitResponse Client::setUserCreditLimitWithOptions(const SetUserCreditLimitRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCreditLimit()) {
+    query["CreditLimit"] = request.getCreditLimit();
+  }
+
+  if (!!request.hasUserGroupIds()) {
+    query["UserGroupIds"] = request.getUserGroupIds();
+  }
+
+  if (!!request.hasUserIds()) {
+    query["UserIds"] = request.getUserIds();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SetUserCreditLimit"},
+    {"version" , "2022-01-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SetUserCreditLimitResponse>();
+}
+
+/**
+ * @summary Sets the credit limit for users.
+ *
+ * @param request SetUserCreditLimitRequest
+ * @return SetUserCreditLimitResponse
+ */
+SetUserCreditLimitResponse Client::setUserCreditLimit(const SetUserCreditLimitRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return setUserCreditLimitWithOptions(request, runtime);
+}
+
+/**
  * @summary Synchronize the question count permissions of a specified user to other users
  *
  * @param request SmartqAuthTransferRequest
@@ -6552,7 +6656,7 @@ TransferUsergroupResponse Client::transferUsergroup(const TransferUsergroupReque
 }
 
 /**
- * @summary Modifies the permission attributes of resource collaborative authorization.
+ * @summary Modifies the permission attributes of collaborative resource authorization.
  *
  * @param request UpdateAuthorizationAttributesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6595,7 +6699,7 @@ UpdateAuthorizationAttributesResponse Client::updateAuthorizationAttributesWithO
 }
 
 /**
- * @summary Modifies the permission attributes of resource collaborative authorization.
+ * @summary Modifies the permission attributes of collaborative resource authorization.
  *
  * @param request UpdateAuthorizationAttributesRequest
  * @return UpdateAuthorizationAttributesResponse

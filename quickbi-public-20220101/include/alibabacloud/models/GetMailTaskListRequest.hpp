@@ -66,19 +66,16 @@ namespace Models
 
 
   protected:
-    // The page number.
-    // 
-    // - Starts from: 1
-    // 
+    // The current page number.
+    // - Starting value: 1
     // - Default value: 1
     shared_ptr<int32_t> pageNum_ {};
-    // The number of entries to return on each page.
-    // 
+    // The number of entries per page.
     // - Default value: 25
     shared_ptr<int32_t> pageSize_ {};
-    // Specifies whether the tracking task is paused.
+    // Specifies whether the subscription task is paused.
     shared_ptr<bool> paused_ {};
-    // The nickname of the user who owns the tracking task. If this parameter is not specified, all tasks are returned.
+    // The nickname of the subscription owner. If this parameter is not specified, all subscription tasks are queried.
     shared_ptr<string> userNick_ {};
   };
 

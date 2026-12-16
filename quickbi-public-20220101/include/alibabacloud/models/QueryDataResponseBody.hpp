@@ -129,7 +129,7 @@ namespace Models
           shared_ptr<string> l_ {};
           // The original value.
           shared_ptr<string> r_ {};
-          // The display value.
+          // The displayed value.
           shared_ptr<string> v_ {};
         };
 
@@ -233,39 +233,39 @@ namespace Models
 
       protected:
         // The aggregation operator. This field is available only for measure fields, such as SUM, AVG, and MAX. Valid values:
-        // - SUM: Sum.
-        // - MAX: Maximum value.
-        // - MIN: Minimum value.
-        // - AVG: Average value.
-        // - COUNT: Count.
-        // - COUNTD: Deduplicate count.
-        // - STDDEV_POP: Population standard deviation.
-        // - STDDEV_SAMP: Sample standard deviation.
-        // - VAR_POP: Population variance.
-        // - VAR_SAMP: Sample variance.
+        // - SUM: sum
+        // - MAX: maximum value
+        // - MIN: minimum value
+        // - AVG: average value
+        // - COUNT: count
+        // - COUNTD: deduplicate count
+        // - STDDEV_POP: population standard deviation
+        // - STDDEV_SAMP: sample standard deviation
+        // - VAR_POP: population variance
+        // - VAR_SAMP: sample variance
         shared_ptr<string> aggregator_ {};
-        // The name of the field, which corresponds to the field name in the physical table.
+        // The field name, which corresponds to the field name in the physical table.
         shared_ptr<string> column_ {};
         // The data type of the field. Valid values:
-        // - number: Numeric.
-        // - string: String.
-        // - date: Date.
-        // - time: Time.
-        // - datetime: Date and time.
+        // - number: numeric
+        // - string: string
+        // - date: date
+        // - time: time
+        // - datetime: date and time
         shared_ptr<string> dataType_ {};
-        // The granularity of the dimension field. This field is returned only when the requested field is a date dimension or a geographic dimension. Valid values:
+        // The granularity of the dimension field. This field is returned only when the requested field is a date dimension or geographic dimension field. Valid values:
         // 
         // - Date granularity: yearRegion (year), monthRegion (month), weekRegion (week), dayRegion (day), hourRegion (hour), minRegion (minute), and secRegion (second).
         // 
-        // - Geographic granularity: COUNTRY (country), PROVINCE (province), CITY (city), XIAN (district/county), and REGION (region).
+        // - Geographic granularity: COUNTRY (country level), PROVINCE (province level), CITY (city level), XIAN (district/county level), and REGION (region level).
         shared_ptr<string> granularity_ {};
-        // The alias of the field, which is the key of the map data row in the values result parameter.
+        // The alias of the field. It is used as the key of the map data row in the Values parameter.
         shared_ptr<string> label_ {};
         // The original name of the corresponding field in the dataset.
         shared_ptr<string> originalColumn_ {};
-        // The type of the field, which is used to distinguish whether the field is a dimension or a measure. Valid values:
-        // - Dimension: Dimension.
-        // - Measure: Measure.
+        // The field type, which is used to distinguish whether the field is a dimension or a measure. Valid values:
+        // - Dimension: dimension
+        // - Measure: measure
         shared_ptr<string> type_ {};
       };
 
@@ -309,7 +309,7 @@ namespace Models
       // The column headers.
       shared_ptr<vector<Result::Headers>> headers_ {};
       // The SQL statement of the query.
-      // > In addition to the parameter conditions of the current API, the filter conditions in the returned SQL statement also include the row-level and column-level permission configurations.
+      // > In addition to the parameter conditions passed in the current API, the filter conditions in the returned SQL statement also include the row-level and column-level permission configurations.
       shared_ptr<string> sql_ {};
       // The returned query results.
       shared_ptr<vector<Darabonba::Json>> values_ {};
@@ -343,7 +343,7 @@ namespace Models
 
 
   protected:
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The execution result of the API. Valid values:
     // 
