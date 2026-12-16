@@ -55,7 +55,7 @@ namespace Alikafka20190916
       Models::BatchDeleteTopicsResponse batchDeleteTopics(const Models::BatchDeleteTopicsRequest &request);
 
       /**
-       * @summary Transfers a resource to another resource group.
+       * @summary Transfers a resource to a different resource group.
        *
        * @param request ChangeResourceGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -64,7 +64,7 @@ namespace Alikafka20190916
       Models::ChangeResourceGroupResponse changeResourceGroupWithOptions(const Models::ChangeResourceGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Transfers a resource to another resource group.
+       * @summary Transfers a resource to a different resource group.
        *
        * @param request ChangeResourceGroupRequest
        * @return ChangeResourceGroupResponse
@@ -931,9 +931,9 @@ namespace Alikafka20190916
       Models::ReopenInstanceResponse reopenInstance(const Models::ReopenInstanceRequest &request);
 
       /**
-       * @summary You must purchase and deploy an ApsaraMQ for Kafka instance before you can send and receive messages. This topic describes how to deploy an instance by calling the StartInstance operation.
+       * @summary To send and receive messages by using ApsaraMQ for Kafka (MSMQ), you must purchase and complete the deployment of an instance. This topic describes how to invoke the StartInstance operation for the deployment of an instance.
        *
-       * @description > The request frequency is limited to 2 queries per second (QPS) for each user.
+       * @description > The rate limit per user is 2 QPS.
        *
        * @param request StartInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -942,9 +942,9 @@ namespace Alikafka20190916
       Models::StartInstanceResponse startInstanceWithOptions(const Models::StartInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary You must purchase and deploy an ApsaraMQ for Kafka instance before you can send and receive messages. This topic describes how to deploy an instance by calling the StartInstance operation.
+       * @summary To send and receive messages by using ApsaraMQ for Kafka (MSMQ), you must purchase and complete the deployment of an instance. This topic describes how to invoke the StartInstance operation for the deployment of an instance.
        *
-       * @description > The request frequency is limited to 2 queries per second (QPS) for each user.
+       * @description > The rate limit per user is 2 QPS.
        *
        * @param request StartInstanceRequest
        * @return StartInstanceResponse
@@ -1051,13 +1051,13 @@ namespace Alikafka20190916
       Models::UpdateConsumerOffsetResponse updateConsumerOffset(const Models::UpdateConsumerOffsetRequest &request);
 
       /**
-       * @summary After an instance is deployed, you can modify configurations such as enabling Access Control List (ACL) and SSL, the message retention period, and the maximum message size. This topic describes how to call the UpdateInstanceConfig operation to modify the configuration of an instance.
+       * @summary Updates the configuration of an instance. You can modify whether ACL and SSL are enabled, the message retention period, and the maximum message size. This topic describes how to call the UpdateInstanceConfig operation to update instance configurations.
        *
-       * @description ## **Permission information**
-       * RAM users must obtain authorization before they can call the **UpdateInstanceConfig** operation. For more information, see [RAM access policies](https://help.aliyun.com/document_detail/185815.html).
-       * | API                  | Action                   | Resource                      |
-       * | -------------------- | ------------------------ | ----------------------------- |
-       * | UpdateInstanceConfig | alikafka: UpdateInstance | acs:alikafka:*:*:{instanceId} |
+       * @description ## **Authorization**
+       * Resource Access Management (RAM) users must be authorized before they can invoke the **UpdateInstanceConfig** operation. For more information about authorization, see [RAM access policy](https://help.aliyun.com/document_detail/185815.html).
+       * | API         | Action           | Resource|
+       * | ------------- |------------   | ----- |
+       * |UpdateInstanceConfig|alikafka: UpdateInstance|acs:alikafka:*:*:{instanceId}|
        *
        * @param request UpdateInstanceConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1066,13 +1066,13 @@ namespace Alikafka20190916
       Models::UpdateInstanceConfigResponse updateInstanceConfigWithOptions(const Models::UpdateInstanceConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary After an instance is deployed, you can modify configurations such as enabling Access Control List (ACL) and SSL, the message retention period, and the maximum message size. This topic describes how to call the UpdateInstanceConfig operation to modify the configuration of an instance.
+       * @summary Updates the configuration of an instance. You can modify whether ACL and SSL are enabled, the message retention period, and the maximum message size. This topic describes how to call the UpdateInstanceConfig operation to update instance configurations.
        *
-       * @description ## **Permission information**
-       * RAM users must obtain authorization before they can call the **UpdateInstanceConfig** operation. For more information, see [RAM access policies](https://help.aliyun.com/document_detail/185815.html).
-       * | API                  | Action                   | Resource                      |
-       * | -------------------- | ------------------------ | ----------------------------- |
-       * | UpdateInstanceConfig | alikafka: UpdateInstance | acs:alikafka:*:*:{instanceId} |
+       * @description ## **Authorization**
+       * Resource Access Management (RAM) users must be authorized before they can invoke the **UpdateInstanceConfig** operation. For more information about authorization, see [RAM access policy](https://help.aliyun.com/document_detail/185815.html).
+       * | API         | Action           | Resource|
+       * | ------------- |------------   | ----- |
+       * |UpdateInstanceConfig|alikafka: UpdateInstance|acs:alikafka:*:*:{instanceId}|
        *
        * @param request UpdateInstanceConfigRequest
        * @return UpdateInstanceConfigResponse
@@ -1153,7 +1153,7 @@ namespace Alikafka20190916
       /**
        * @summary Upgrades a subscription instance.
        *
-       * @description Before you call this operation, make sure that you fully understand the billing method and pricing of subscription instances. For more information, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+       * @description Before you call this operation, make sure that you fully understand the billing methods and pricing of subscription instances. For more information, see [Billing](https://help.aliyun.com/document_detail/84737.html).
        *
        * @param tmpReq UpgradePrePayOrderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1164,7 +1164,7 @@ namespace Alikafka20190916
       /**
        * @summary Upgrades a subscription instance.
        *
-       * @description Before you call this operation, make sure that you fully understand the billing method and pricing of subscription instances. For more information, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+       * @description Before you call this operation, make sure that you fully understand the billing methods and pricing of subscription instances. For more information, see [Billing](https://help.aliyun.com/document_detail/84737.html).
        *
        * @param request UpgradePrePayOrderRequest
        * @return UpgradePrePayOrderResponse

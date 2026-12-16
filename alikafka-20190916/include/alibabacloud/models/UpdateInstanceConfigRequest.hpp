@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The configuration of ApsaraMQ for Kafka that needs to be updated. The configuration information must be a valid JSON string.
+    // The configuration of the ApsaraMQ for Kafka (MSMQ) instance to be updated. The configuration message must be a valid JSON character string.
     // 
     // This parameter is required.
     shared_ptr<string> config_ {};

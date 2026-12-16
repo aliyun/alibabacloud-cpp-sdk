@@ -66,11 +66,11 @@ namespace Models
 
 
   protected:
-    // The return code. A value of 200 indicates that the call was successful.
+    // The status code. A value of 200 indicates success.
     shared_ptr<int32_t> code_ {};
     // The returned message.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the call was successful.
     shared_ptr<bool> success_ {};

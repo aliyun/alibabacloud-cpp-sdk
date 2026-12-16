@@ -83,7 +83,7 @@ namespace Models
     shared_ptr<string> newResourceGroupId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the call was successful.
     shared_ptr<int64_t> success_ {};
   };
 

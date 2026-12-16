@@ -178,10 +178,15 @@ namespace Models
 
 
       protected:
+        // The number of CPU cores for the ksqlDB component.
         shared_ptr<int32_t> cu_ {};
+        // The internal ID of the ksqlDB component.
         shared_ptr<string> internalId_ {};
+        // The number of replicas for the ksqlDB component.
         shared_ptr<int32_t> replica_ {};
+        // The disk capacity of the ksqlDB component. Unit: GB.
         shared_ptr<int32_t> storage_ {};
+        // The type of the ksqlDB component.
         shared_ptr<string> type_ {};
       };
 
@@ -352,35 +357,39 @@ namespace Models
       shared_ptr<int32_t> connectCU_ {};
       // The number of replicas for the Connect component.
       shared_ptr<int32_t> connectReplica_ {};
-      // The number of CPU cores for the ControlCenter component.
+      // The number of CPU cores for the Control Center component.
       shared_ptr<int32_t> controlCenterCU_ {};
-      // The number of replicas for the ControlCenter component.
+      // The number of replicas for the Control Center component.
       shared_ptr<int32_t> controlCenterReplica_ {};
-      // The disk capacity of the ControlCenter component. Unit: GB.
+      // The disk capacity of the Control Center component. Unit: GB.
       shared_ptr<int32_t> controlCenterStorage_ {};
-      // The number of CPU cores for the Kafka Broker.
+      // The number of CPU cores for Kafka brokers.
       shared_ptr<int32_t> kafkaCU_ {};
-      // The number of replicas for the Kafka Broker.
+      // The number of replicas for Kafka brokers.
       shared_ptr<int32_t> kafkaReplica_ {};
-      // The number of CPU cores for the KafkaRestProxy component.
+      // The number of CPU cores for the Kafka REST Proxy component.
       shared_ptr<int32_t> kafkaRestProxyCU_ {};
-      // The number of replicas for the KafkaRestProxy component.
+      // The number of replicas for the Kafka REST Proxy component.
       shared_ptr<int32_t> kafkaRestProxyReplica_ {};
-      // The disk capacity of the Kafka Broker. Unit: GB.
+      // The disk capacity of Kafka brokers. Unit: GB.
       shared_ptr<int32_t> kafkaStorage_ {};
+      // The target number of CPU cores for each KRaft controller node in an existing KRaft mode instance. The value cannot be less than the current configuration and can be up to 20. When you change the specifications, you must retain the current metadata component mode of the instance.
       shared_ptr<int32_t> kraftControllerCU_ {};
+      // The number of replicas for the KRaft controller component.
       shared_ptr<int32_t> kraftControllerReplica_ {};
+      // The disk capacity of the KRaft controller component. Unit: GB.
       shared_ptr<int32_t> kraftControllerStorage_ {};
-      // The number of CPU cores for the KsqlDB component.
+      // The number of CPU cores for the ksqlDB component.
       shared_ptr<int32_t> ksqlCU_ {};
+      // The resource configuration list for the ksqlDB component.
       shared_ptr<vector<ConfluentConfig::KsqlList>> ksqlList_ {};
-      // The number of replicas for the KsqlDB component.
+      // The number of replicas for the ksqlDB component.
       shared_ptr<int32_t> ksqlReplica_ {};
-      // The disk capacity of the KsqlDB component. Unit: GB.
+      // The disk capacity of the ksqlDB component. Unit: GB.
       shared_ptr<int32_t> ksqlStorage_ {};
-      // The number of CPU cores for the SchemaRegistry component.
+      // The number of CPU cores for the Schema Registry component.
       shared_ptr<int32_t> schemaRegistryCU_ {};
-      // The number of replicas for the SchemaRegistry component.
+      // The number of replicas for the Schema Registry component.
       shared_ptr<int32_t> schemaRegistryReplica_ {};
       // The number of CPU cores for the ZooKeeper component.
       shared_ptr<int32_t> zooKeeperCU_ {};
@@ -481,32 +490,32 @@ namespace Models
 
 
   protected:
-    // The Confluent component configurations.
+    // The configurations of Confluent components.
     shared_ptr<UpgradePrePayOrderRequest::ConfluentConfig> confluentConfig_ {};
     // The disk capacity.
     // 
-    // - The disk capacity that you specify must be greater than or equal to the current disk capacity of the instance.
+    // - The specified disk capacity must be greater than or equal to the current disk capacity of the instance.
     // 
-    // - For valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+    // - For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
     // 
-    // > If you upgrade a Confluent instance, you do not need to specify this parameter. This parameter is required for subscription instances.
+    // > If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.
     shared_ptr<int32_t> diskSize_ {};
-    // The public network traffic.
+    // The Internet traffic.
     // 
-    // - The public network traffic that you specify must be greater than or equal to the current public network traffic of the instance.
+    // - The specified Internet traffic must be greater than or equal to the current Internet traffic of the instance.
     // 
-    // - For valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+    // - For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
     // 
-    // > - If **EipModel** is set to **true**, the value of **EipMax** must be greater than 0.
-    // > - If **EipModel** is set to **false**, the value of **EipMax** must be **0**.
+    // > - If **EipModel** is set to **true**, **EipMax** must be greater than 0.
+    // > - If **EipModel** is set to **false**, **EipMax** must be set to **0**.
     shared_ptr<int32_t> eipMax_ {};
-    // Specifies whether public network access is required. Valid values:
+    // Specifies whether to enable Internet access. Valid values:
     // 
-    // - true: Public network access is required.
+    // - true: Enable Internet access.
     // 
-    // - false: Public network access is not required.
+    // - false: Disable Internet access.
     // 
-    // > If you upgrade a Confluent instance, you do not need to specify this parameter. This parameter is required for subscription instances.
+    // > If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.
     shared_ptr<bool> eipModel_ {};
     // The instance ID.
     // 
@@ -514,69 +523,69 @@ namespace Models
     shared_ptr<string> instanceId_ {};
     // The peak traffic (not recommended).
     // 
-    // - The peak traffic that you specify must be greater than or equal to the current peak traffic of the instance.
+    // - The specified peak traffic must be greater than or equal to the current peak traffic of the instance.
     // 
-    // - You must specify one of peak traffic and traffic specification. If you specify both, the traffic specification takes precedence. Specify only the traffic specification.
+    // - You must specify either the peak traffic or the traffic specification. If you specify both, the traffic specification takes precedence. We recommend that you specify only the traffic specification.
     // 
-    // - For valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+    // - For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
     shared_ptr<int32_t> ioMax_ {};
     // The traffic specification (recommended).
     // 
-    // - The traffic specification that you specify must be greater than or equal to the current traffic specification of the instance.
+    // - The specified traffic specification must be greater than or equal to the current traffic specification of the instance.
     // 
-    // - You must specify one of peak traffic and traffic specification. If you specify both, the traffic specification takes precedence. Specify only the traffic specification.
+    // - You must specify either the peak traffic or the traffic specification. If you specify both, the traffic specification takes precedence. We recommend that you specify only the traffic specification.
     // 
-    // - For valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+    // - For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
     // 
-    // > If you upgrade a Confluent instance, you do not need to specify this parameter. This parameter is required for subscription instances.
+    // > If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.
     shared_ptr<string> ioMaxSpec_ {};
-    // The billing type. Valid values:
+    // The billing method. Valid values:
     // 
-    // - **0**: subscription.
+    // - **0**: Subscription
     // 
-    // - **4**: Confluent series subscription.
+    // - **4**: Subscription for Confluent series
     shared_ptr<int32_t> paidType_ {};
     // The number of partitions (recommended).
     // 
-    // * You must specify one of the number of partitions and the topic specification. Specify only the number of partitions.
+    // * You must specify either the number of partitions or the topic specification. We recommend that you specify only the number of partitions.
     // 
-    // * If you specify both the number of partitions and the topic specification, the system validates whether the number of partitions and the topic specification are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the purchase is made based on the number of partitions.
+    // * If you specify both the number of partitions and the topic specification, the system verifies whether they are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the purchase is based on the number of partitions.
     // 
-    // * For valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+    // * For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
     // 
-    // > If you upgrade a Confluent instance, you do not need to specify this parameter. This parameter is required for subscription instances.
+    // > If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.
     shared_ptr<int32_t> partitionNum_ {};
     // The region ID of the instance.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The specification type.
+    // The edition type.
     // 
     // Valid values for ApsaraMQ for Kafka instances:
     // 
-    // - **normal**: Standard Edition (shared throughput)
+    // - **normal**: Standard Edition (High Write)
     // 
-    // - **professional**: Professional Edition (shared throughput)
+    // - **professional**: Professional Edition (High Write)
     // 
-    // - **professionalForHighRead**: Professional Edition (shared read)
+    // - **professionalForHighRead**: Professional Edition (High Read)
     // 
     // Valid values for Confluent instances:
     // 
-    // - **professional**: Professional Edition.
+    // - **professional**: Professional Edition
     // 
-    // - **enterprise**: Enterprise Edition.
+    // - **enterprise**: Enterprise Edition
     // 
-    // Downgrading an instance from Professional Edition to Standard Edition is not supported. For more information about the specification types, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+    // You cannot downgrade an instance from Professional Edition to Standard Edition. For more information about the preceding edition types, see [Billing](https://help.aliyun.com/document_detail/84737.html).
     shared_ptr<string> specType_ {};
     // The number of topics (not recommended).
     // 
-    // - You must specify one of the number of partitions and the topic specification. Specify only the number of partitions.
+    // - You must specify either the number of partitions or the topic specification. We recommend that you specify only the number of partitions.
     // 
-    // - If you specify both the number of partitions and the topic specification, the system validates whether the number of partitions and the topic specification are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the purchase is made based on the number of partitions.
+    // - If you specify both the number of partitions and the topic specification, the system verifies whether they are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the purchase is based on the number of partitions.
     // 
-    // - The default value varies based on the traffic specification. Additional fees are charged if the value exceeds the default value.
+    // - The default value varies based on the traffic specification. If the number of topics exceeds the default value, you are charged extra fees.
     // 
-    // - For valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+    // - For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
     shared_ptr<int32_t> topicQuota_ {};
   };
 
