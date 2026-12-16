@@ -606,6 +606,23 @@ namespace Wyota20210420
       Models::ListVersionDistributionResponse listVersionDistribution(const Models::ListVersionDistributionRequest &request);
 
       /**
+       * @summary Modifies the P2P single-desktop egress mode.
+       *
+       * @param request ModifyP2pDesktopEgressModeRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ModifyP2pDesktopEgressModeResponse
+       */
+      Models::ModifyP2pDesktopEgressModeResponse modifyP2pDesktopEgressModeWithOptions(const Models::ModifyP2pDesktopEgressModeRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Modifies the P2P single-desktop egress mode.
+       *
+       * @param request ModifyP2pDesktopEgressModeRequest
+       * @return ModifyP2pDesktopEgressModeResponse
+       */
+      Models::ModifyP2pDesktopEgressModeResponse modifyP2pDesktopEgressMode(const Models::ModifyP2pDesktopEgressModeRequest &request);
+
+      /**
        * @summary Modifies the name of a virtual private line in a specified workspace.
        *
        * @param request ModifySdnNameRequest

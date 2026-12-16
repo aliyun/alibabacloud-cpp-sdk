@@ -101,6 +101,9 @@
 #include <alibabacloud/models/ListVersionDistributionRequest.hpp>
 #include <alibabacloud/models/ListVersionDistributionResponseBody.hpp>
 #include <alibabacloud/models/ListVersionDistributionResponse.hpp>
+#include <alibabacloud/models/ModifyP2pDesktopEgressModeRequest.hpp>
+#include <alibabacloud/models/ModifyP2pDesktopEgressModeResponseBody.hpp>
+#include <alibabacloud/models/ModifyP2pDesktopEgressModeResponse.hpp>
 #include <alibabacloud/models/ModifySdnNameRequest.hpp>
 #include <alibabacloud/models/ModifySdnNameResponseBody.hpp>
 #include <alibabacloud/models/ModifySdnNameResponse.hpp>

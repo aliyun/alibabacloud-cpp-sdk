@@ -1781,6 +1781,56 @@ ListVersionDistributionResponse Client::listVersionDistribution(const ListVersio
 }
 
 /**
+ * @summary Modifies the P2P single-desktop egress mode.
+ *
+ * @param request ModifyP2pDesktopEgressModeRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ModifyP2pDesktopEgressModeResponse
+ */
+ModifyP2pDesktopEgressModeResponse Client::modifyP2pDesktopEgressModeWithOptions(const ModifyP2pDesktopEgressModeRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasDesktopId()) {
+    body["DesktopId"] = request.getDesktopId();
+  }
+
+  if (!!request.hasEgressMode()) {
+    body["EgressMode"] = request.getEgressMode();
+  }
+
+  if (!!request.hasRegionId()) {
+    body["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ModifyP2pDesktopEgressMode"},
+    {"version" , "2021-04-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ModifyP2pDesktopEgressModeResponse>();
+}
+
+/**
+ * @summary Modifies the P2P single-desktop egress mode.
+ *
+ * @param request ModifyP2pDesktopEgressModeRequest
+ * @return ModifyP2pDesktopEgressModeResponse
+ */
+ModifyP2pDesktopEgressModeResponse Client::modifyP2pDesktopEgressMode(const ModifyP2pDesktopEgressModeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return modifyP2pDesktopEgressModeWithOptions(request, runtime);
+}
+
+/**
  * @summary Modifies the name of a virtual private line in a specified workspace.
  *
  * @param request ModifySdnNameRequest
