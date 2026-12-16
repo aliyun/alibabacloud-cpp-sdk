@@ -50,6 +50,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(CrossRegionLogBackupRetention, crossRegionLogBackupRetention_);
         DARABONBA_PTR_TO_JSON(DBInstanceName, DBInstanceName_);
         DARABONBA_PTR_TO_JSON(DestCrossRegion, destCrossRegion_);
+        DARABONBA_PTR_TO_JSON(EnableImmutableBackup, enableImmutableBackup_);
         DARABONBA_PTR_TO_JSON(ForceCleanOnHighSpaceUsage, forceCleanOnHighSpaceUsage_);
         DARABONBA_PTR_TO_JSON(IsCrossRegionDataBackupEnabled, isCrossRegionDataBackupEnabled_);
         DARABONBA_PTR_TO_JSON(IsCrossRegionLogBackupEnabled, isCrossRegionLogBackupEnabled_);
@@ -72,6 +73,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(CrossRegionLogBackupRetention, crossRegionLogBackupRetention_);
         DARABONBA_PTR_FROM_JSON(DBInstanceName, DBInstanceName_);
         DARABONBA_PTR_FROM_JSON(DestCrossRegion, destCrossRegion_);
+        DARABONBA_PTR_FROM_JSON(EnableImmutableBackup, enableImmutableBackup_);
         DARABONBA_PTR_FROM_JSON(ForceCleanOnHighSpaceUsage, forceCleanOnHighSpaceUsage_);
         DARABONBA_PTR_FROM_JSON(IsCrossRegionDataBackupEnabled, isCrossRegionDataBackupEnabled_);
         DARABONBA_PTR_FROM_JSON(IsCrossRegionLogBackupEnabled, isCrossRegionLogBackupEnabled_);
@@ -95,8 +97,8 @@ namespace Models
       virtual bool empty() const override { return this->backupPeriod_ == nullptr
         && this->backupPlanBegin_ == nullptr && this->backupSetRetention_ == nullptr && this->backupType_ == nullptr && this->backupWay_ == nullptr && this->coldDataBackupInterval_ == nullptr
         && this->coldDataBackupRetention_ == nullptr && this->crossRegionDataBackupRetention_ == nullptr && this->crossRegionFilterValue_ == nullptr && this->crossRegionLogBackupRetention_ == nullptr && this->DBInstanceName_ == nullptr
-        && this->destCrossRegion_ == nullptr && this->forceCleanOnHighSpaceUsage_ == nullptr && this->isCrossRegionDataBackupEnabled_ == nullptr && this->isCrossRegionLogBackupEnabled_ == nullptr && this->isEnabled_ == nullptr
-        && this->localLogRetention_ == nullptr && this->localLogRetentionNumber_ == nullptr && this->logLocalRetentionSpace_ == nullptr && this->removeLogRetention_ == nullptr; };
+        && this->destCrossRegion_ == nullptr && this->enableImmutableBackup_ == nullptr && this->forceCleanOnHighSpaceUsage_ == nullptr && this->isCrossRegionDataBackupEnabled_ == nullptr && this->isCrossRegionLogBackupEnabled_ == nullptr
+        && this->isEnabled_ == nullptr && this->localLogRetention_ == nullptr && this->localLogRetentionNumber_ == nullptr && this->logLocalRetentionSpace_ == nullptr && this->removeLogRetention_ == nullptr; };
       // backupPeriod Field Functions 
       bool hasBackupPeriod() const { return this->backupPeriod_ != nullptr;};
       void deleteBackupPeriod() { this->backupPeriod_ = nullptr;};
@@ -181,6 +183,13 @@ namespace Models
       inline Data& setDestCrossRegion(string destCrossRegion) { DARABONBA_PTR_SET_VALUE(destCrossRegion_, destCrossRegion) };
 
 
+      // enableImmutableBackup Field Functions 
+      bool hasEnableImmutableBackup() const { return this->enableImmutableBackup_ != nullptr;};
+      void deleteEnableImmutableBackup() { this->enableImmutableBackup_ = nullptr;};
+      inline bool getEnableImmutableBackup() const { DARABONBA_PTR_GET_DEFAULT(enableImmutableBackup_, false) };
+      inline Data& setEnableImmutableBackup(bool enableImmutableBackup) { DARABONBA_PTR_SET_VALUE(enableImmutableBackup_, enableImmutableBackup) };
+
+
       // forceCleanOnHighSpaceUsage Field Functions 
       bool hasForceCleanOnHighSpaceUsage() const { return this->forceCleanOnHighSpaceUsage_ != nullptr;};
       void deleteForceCleanOnHighSpaceUsage() { this->forceCleanOnHighSpaceUsage_ = nullptr;};
@@ -238,7 +247,7 @@ namespace Models
 
 
     protected:
-      // The backup cycle. You must specify at least 2 days. The value is a 7-digit string. Each digit from left to right indicates whether backup is enabled from Monday to Sunday. A value of 0 indicates that backup is disabled, and a value of 1 indicates that backup is enabled:
+      // The backup cycle. You must specify at least 2 days. The value is a 7-digit number. Each digit from left to right indicates whether backup is enabled from Monday to Sunday. A value of 0 indicates that backup is disabled, and a value of 1 indicates that backup is enabled:
       // 
       // - First digit: Monday
       // - Second digit: Tuesday
@@ -273,19 +282,21 @@ namespace Models
       shared_ptr<string> DBInstanceName_ {};
       // The destination region for cross-region backups.
       shared_ptr<string> destCrossRegion_ {};
-      // Indicates whether binary logs are forcibly cleared when the space usage of the instance is excessively high. A value of 1 indicates yes, and a value of 0 indicates no.
+      // Indicates whether immutable backup is enabled. A value of true indicates that immutable backup is enabled, and a value of false indicates that immutable backup is disabled. After immutable backup is enabled, it cannot be disabled.
+      shared_ptr<bool> enableImmutableBackup_ {};
+      // Indicates whether binary logs are forcibly cleared when the instance space usage is excessively high. A value of 1 indicates yes, and a value of 0 indicates no.
       shared_ptr<int32_t> forceCleanOnHighSpaceUsage_ {};
       // Indicates whether cross-region data backup is enabled. Default value: false.
       shared_ptr<bool> isCrossRegionDataBackupEnabled_ {};
       // Indicates whether cross-region log backup is enabled. Default value: false.
       shared_ptr<bool> isCrossRegionLogBackupEnabled_ {};
-      // Indicates whether backup is enabled. The value is fixed as 1, which indicates that backup is enabled.
+      // Indicates whether backup is enabled. The value is fixed to 1, which indicates that backup is enabled.
       shared_ptr<int32_t> isEnabled_ {};
-      // The retention period of local log backups, in hours. Valid values: 0 to 7 × 24. A value of 0 indicates that local log backups are not retained. Default value: 7.
+      // The retention period of local log backups, in hours. Valid values: 0 to 168 (7 × 24). A value of 0 indicates that log backups are not retained. Default value: 7.
       shared_ptr<int32_t> localLogRetention_ {};
       // The number of local binary logs to retain. Valid values: 6 to 100. Default value: 60.
       shared_ptr<int32_t> localLogRetentionNumber_ {};
-      // The maximum space usage of binary logs. The parameter value ranges from 0 to 50. This is a loop space. Default value: 30.
+      // The maximum space usage for binary logs. The parameter value ranges from 0 to 50. This is a loop space. Default value: 30.
       shared_ptr<int32_t> logLocalRetentionSpace_ {};
       // The retention period of remote log backups, in days. Valid values: 7 to 730. Default value: 7.
       shared_ptr<int32_t> removeLogRetention_ {};
@@ -326,7 +337,7 @@ namespace Models
   protected:
     // The response body.
     shared_ptr<DescribeBackupPolicyResponseBody::Data> data_ {};
-    // The message returned. If the request is successful, success is returned. If the request fails, the corresponding error code is returned.
+    // The returned message. If the request is successful, success is returned. If an error occurs, the corresponding error code is returned.
     shared_ptr<string> message_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
