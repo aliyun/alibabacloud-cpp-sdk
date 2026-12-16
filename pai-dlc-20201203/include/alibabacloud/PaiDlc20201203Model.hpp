@@ -3,6 +3,7 @@
 #define ALIBABACLOUD_PAIDLC20201203MODEL_HPP_
 #include <darabonba/Core.hpp>
 #include <alibabacloud/models/AIMasterMessage.hpp>
+#include <alibabacloud/models/AccessDeniedDetail.hpp>
 #include <alibabacloud/models/AgentSandboxInfo.hpp>
 #include <alibabacloud/models/AgentPlatformJob.hpp>
 #include <alibabacloud/models/AliyunAccounts.hpp>
@@ -66,6 +67,11 @@
 #include <alibabacloud/models/Member.hpp>
 #include <alibabacloud/models/Metric.hpp>
 #include <alibabacloud/models/NodeMetric.hpp>
+#include <alibabacloud/models/PaiDashboardImportMountSummary.hpp>
+#include <alibabacloud/models/PaiDashboardImportMount.hpp>
+#include <alibabacloud/models/PaiDashboardPodResources.hpp>
+#include <alibabacloud/models/PaiDashboard.hpp>
+#include <alibabacloud/models/PaiDashboardImportMountInput.hpp>
 #include <alibabacloud/models/PodMetric.hpp>
 #include <alibabacloud/models/QuotaConfig.hpp>
 #include <alibabacloud/models/QuotaDetail.hpp>

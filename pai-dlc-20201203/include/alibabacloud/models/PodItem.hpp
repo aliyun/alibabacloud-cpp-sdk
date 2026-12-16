@@ -167,7 +167,7 @@ namespace Models
   protected:
     // The time when the pod was created (UTC).
     shared_ptr<string> gmtCreateTime_ {};
-    // The time when the pod was completed (UTC).
+    // The time when the pod finished (UTC).
     shared_ptr<string> gmtFinishTime_ {};
     // The time when the pod was started (UTC).
     shared_ptr<string> gmtStartTime_ {};
@@ -181,17 +181,17 @@ namespace Models
     shared_ptr<string> podId_ {};
     // The IP address of the pod.
     shared_ptr<string> podIp_ {};
-    // The IP addresses of the pod. For Lingjun AI Computing Service: user VPC net0, management VPC net, and pod-to-pod communication ethx. For general-purpose computing: user VPC eth1 with dedicated gateway default route, management VPC eth0 with public gateway default route, and pod-to-pod communication net eRDMA.
+    // The IP addresses for Lingjun AI Computing: user VPC net0, management and control VPC net, and inter-pod communication ethx. And for general-purpose computing: user VPC eth1 with dedicated gateway default route, management and control VPC eth0 with public gateway default route, and inter-pod communication net eRDMA.
     shared_ptr<vector<PodNetworkInterface>> podIps_ {};
     // Pod Uid
     shared_ptr<string> podUid_ {};
-    // The status of the pod.
+    // The pod status.
     shared_ptr<string> status_ {};
     // The substatus of the pod.
     shared_ptr<string> subStatus_ {};
-    // The type of the pod.
+    // The pod type.
     shared_ptr<string> type_ {};
-    // The list of supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.
+    // The supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.
     shared_ptr<string> supportedProfilingTypes_ {};
   };
 

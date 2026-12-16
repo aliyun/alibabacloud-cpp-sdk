@@ -1,0 +1,104 @@
+// This file is auto-generated, don't edit it. Thanks.
+#ifndef ALIBABACLOUD_MODELS_PAIDASHBOARDIMPORTMOUNT_HPP_
+#define ALIBABACLOUD_MODELS_PAIDASHBOARDIMPORTMOUNT_HPP_
+#include <darabonba/Core.hpp>
+using namespace std;
+using json = nlohmann::json;
+namespace AlibabaCloud
+{
+namespace PaiDlc20201203
+{
+namespace Models
+{
+  class PaiDashboardImportMount : public Darabonba::Model {
+  public:
+    friend void to_json(Darabonba::Json& j, const PaiDashboardImportMount& obj) { 
+      DARABONBA_PTR_TO_JSON(DataSourceId, dataSourceId_);
+      DARABONBA_PTR_TO_JSON(DataSourceType, dataSourceType_);
+      DARABONBA_PTR_TO_JSON(DataSourceVersion, dataSourceVersion_);
+      DARABONBA_PTR_TO_JSON(Id, id_);
+      DARABONBA_PTR_TO_JSON(MountPath, mountPath_);
+      DARABONBA_PTR_TO_JSON(SourceSubPath, sourceSubPath_);
+    };
+    friend void from_json(const Darabonba::Json& j, PaiDashboardImportMount& obj) { 
+      DARABONBA_PTR_FROM_JSON(DataSourceId, dataSourceId_);
+      DARABONBA_PTR_FROM_JSON(DataSourceType, dataSourceType_);
+      DARABONBA_PTR_FROM_JSON(DataSourceVersion, dataSourceVersion_);
+      DARABONBA_PTR_FROM_JSON(Id, id_);
+      DARABONBA_PTR_FROM_JSON(MountPath, mountPath_);
+      DARABONBA_PTR_FROM_JSON(SourceSubPath, sourceSubPath_);
+    };
+    PaiDashboardImportMount() = default ;
+    PaiDashboardImportMount(const PaiDashboardImportMount &) = default ;
+    PaiDashboardImportMount(PaiDashboardImportMount &&) = default ;
+    PaiDashboardImportMount(const Darabonba::Json & obj) { from_json(obj, *this); };
+    virtual ~PaiDashboardImportMount() = default ;
+    PaiDashboardImportMount& operator=(const PaiDashboardImportMount &) = default ;
+    PaiDashboardImportMount& operator=(PaiDashboardImportMount &&) = default ;
+    virtual void validate() const override {
+    };
+    virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+    virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    virtual bool empty() const override { return this->dataSourceId_ == nullptr
+        && this->dataSourceType_ == nullptr && this->dataSourceVersion_ == nullptr && this->id_ == nullptr && this->mountPath_ == nullptr && this->sourceSubPath_ == nullptr; };
+    // dataSourceId Field Functions 
+    bool hasDataSourceId() const { return this->dataSourceId_ != nullptr;};
+    void deleteDataSourceId() { this->dataSourceId_ = nullptr;};
+    inline string getDataSourceId() const { DARABONBA_PTR_GET_DEFAULT(dataSourceId_, "") };
+    inline PaiDashboardImportMount& setDataSourceId(string dataSourceId) { DARABONBA_PTR_SET_VALUE(dataSourceId_, dataSourceId) };
+
+
+    // dataSourceType Field Functions 
+    bool hasDataSourceType() const { return this->dataSourceType_ != nullptr;};
+    void deleteDataSourceType() { this->dataSourceType_ = nullptr;};
+    inline string getDataSourceType() const { DARABONBA_PTR_GET_DEFAULT(dataSourceType_, "") };
+    inline PaiDashboardImportMount& setDataSourceType(string dataSourceType) { DARABONBA_PTR_SET_VALUE(dataSourceType_, dataSourceType) };
+
+
+    // dataSourceVersion Field Functions 
+    bool hasDataSourceVersion() const { return this->dataSourceVersion_ != nullptr;};
+    void deleteDataSourceVersion() { this->dataSourceVersion_ = nullptr;};
+    inline string getDataSourceVersion() const { DARABONBA_PTR_GET_DEFAULT(dataSourceVersion_, "") };
+    inline PaiDashboardImportMount& setDataSourceVersion(string dataSourceVersion) { DARABONBA_PTR_SET_VALUE(dataSourceVersion_, dataSourceVersion) };
+
+
+    // id Field Functions 
+    bool hasId() const { return this->id_ != nullptr;};
+    void deleteId() { this->id_ = nullptr;};
+    inline string getId() const { DARABONBA_PTR_GET_DEFAULT(id_, "") };
+    inline PaiDashboardImportMount& setId(string id) { DARABONBA_PTR_SET_VALUE(id_, id) };
+
+
+    // mountPath Field Functions 
+    bool hasMountPath() const { return this->mountPath_ != nullptr;};
+    void deleteMountPath() { this->mountPath_ = nullptr;};
+    inline string getMountPath() const { DARABONBA_PTR_GET_DEFAULT(mountPath_, "") };
+    inline PaiDashboardImportMount& setMountPath(string mountPath) { DARABONBA_PTR_SET_VALUE(mountPath_, mountPath) };
+
+
+    // sourceSubPath Field Functions 
+    bool hasSourceSubPath() const { return this->sourceSubPath_ != nullptr;};
+    void deleteSourceSubPath() { this->sourceSubPath_ = nullptr;};
+    inline string getSourceSubPath() const { DARABONBA_PTR_GET_DEFAULT(sourceSubPath_, "") };
+    inline PaiDashboardImportMount& setSourceSubPath(string sourceSubPath) { DARABONBA_PTR_SET_VALUE(sourceSubPath_, sourceSubPath) };
+
+
+  protected:
+    // The dataset ID of the current workspace.
+    shared_ptr<string> dataSourceId_ {};
+    // The dataset type.
+    shared_ptr<string> dataSourceType_ {};
+    // The dataset version.
+    shared_ptr<string> dataSourceVersion_ {};
+    // The container mount ID.
+    shared_ptr<string> id_ {};
+    // The platform-assigned read-only container path.
+    shared_ptr<string> mountPath_ {};
+    // The subdirectory relative to the dataset root directory.
+    shared_ptr<string> sourceSubPath_ {};
+  };
+
+  } // namespace Models
+} // namespace AlibabaCloud
+} // namespace PaiDlc20201203
+#endif

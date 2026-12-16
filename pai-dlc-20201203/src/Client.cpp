@@ -725,9 +725,9 @@ DeleteTensorboardResponse Client::deleteTensorboard(const string &TensorboardId,
 }
 
 /**
- * @summary Retrieves the dashboard URL of a DLC job if it exists.
+ * @summary Retrieves the dashboard URL of a DLC job, if it exists.
  *
- * @description Before using this API operation, ensure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+ * @description Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
  *
  * @param request GetDashboardRequest
  * @param headers map
@@ -764,9 +764,9 @@ GetDashboardResponse Client::getDashboardWithOptions(const string &jobId, const 
 }
 
 /**
- * @summary Retrieves the dashboard URL of a DLC job if it exists.
+ * @summary Retrieves the dashboard URL of a DLC job, if it exists.
  *
- * @description Before using this API operation, ensure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+ * @description Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
  *
  * @param request GetDashboardRequest
  * @return GetDashboardResponse
@@ -1015,7 +1015,7 @@ GetJobPagedEventsResponse Client::getJobPagedEvents(const string &JobId, const G
  * @summary Retrieves paginated task-level aggregated logs.
  *
  * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
- * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+ * >Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.
  *
  * @param request GetJobPagedLogsRequest
  * @param headers map
@@ -1091,7 +1091,7 @@ GetJobPagedLogsResponse Client::getJobPagedLogsWithOptions(const string &JobId, 
  * @summary Retrieves paginated task-level aggregated logs.
  *
  * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
- * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+ * >Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.
  *
  * @param request GetJobPagedLogsRequest
  * @return GetJobPagedLogsResponse
@@ -1611,7 +1611,7 @@ GetPodPagedEventsResponse Client::getPodPagedEvents(const string &JobId, const s
 }
 
 /**
- * @summary Retrieves a paginated segment of logs for a specified pod.
+ * @summary Retrieves paginated logs for a specified pod.
  *
  * @param request GetPodPagedLogsRequest
  * @param headers map
@@ -1684,7 +1684,7 @@ GetPodPagedLogsResponse Client::getPodPagedLogsWithOptions(const string &JobId, 
 }
 
 /**
- * @summary Retrieves a paginated segment of logs for a specified pod.
+ * @summary Retrieves paginated logs for a specified pod.
  *
  * @param request GetPodPagedLogsRequest
  * @return GetPodPagedLogsResponse

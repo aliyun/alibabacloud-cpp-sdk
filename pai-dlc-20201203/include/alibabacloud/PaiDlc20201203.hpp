@@ -207,9 +207,9 @@ namespace PaiDlc20201203
       Models::DeleteTensorboardResponse deleteTensorboard(const string &TensorboardId, const Models::DeleteTensorboardRequest &request);
 
       /**
-       * @summary Retrieves the dashboard URL of a DLC job if it exists.
+       * @summary Retrieves the dashboard URL of a DLC job, if it exists.
        *
-       * @description Before using this API operation, ensure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+       * @description Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
        *
        * @param request GetDashboardRequest
        * @param headers map
@@ -219,9 +219,9 @@ namespace PaiDlc20201203
       Models::GetDashboardResponse getDashboardWithOptions(const string &jobId, const Models::GetDashboardRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the dashboard URL of a DLC job if it exists.
+       * @summary Retrieves the dashboard URL of a DLC job, if it exists.
        *
-       * @description Before using this API operation, ensure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+       * @description Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
        *
        * @param request GetDashboardRequest
        * @return GetDashboardResponse
@@ -306,7 +306,7 @@ namespace PaiDlc20201203
        * @summary Retrieves paginated task-level aggregated logs.
        *
        * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-       * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+       * >Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request GetJobPagedLogsRequest
        * @param headers map
@@ -319,7 +319,7 @@ namespace PaiDlc20201203
        * @summary Retrieves paginated task-level aggregated logs.
        *
        * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-       * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+       * >Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request GetJobPagedLogsRequest
        * @return GetJobPagedLogsResponse
@@ -487,7 +487,7 @@ namespace PaiDlc20201203
       Models::GetPodPagedEventsResponse getPodPagedEvents(const string &JobId, const string &PodId, const Models::GetPodPagedEventsRequest &request);
 
       /**
-       * @summary Retrieves a paginated segment of logs for a specified pod.
+       * @summary Retrieves paginated logs for a specified pod.
        *
        * @param request GetPodPagedLogsRequest
        * @param headers map
@@ -497,7 +497,7 @@ namespace PaiDlc20201203
       Models::GetPodPagedLogsResponse getPodPagedLogsWithOptions(const string &JobId, const string &PodId, const Models::GetPodPagedLogsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a paginated segment of logs for a specified pod.
+       * @summary Retrieves paginated logs for a specified pod.
        *
        * @param request GetPodPagedLogsRequest
        * @return GetPodPagedLogsResponse

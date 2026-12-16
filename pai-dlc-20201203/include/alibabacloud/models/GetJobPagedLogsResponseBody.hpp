@@ -149,31 +149,31 @@ namespace Models
 
 
   protected:
-    // The container information associated with the node.
+    // The information about the containers that may be associated with the node.
     shared_ptr<ContainerInfo> containerInfo_ {};
     // The names of the containers whose logs are filtered. Separate multiple container names with commas (,).
     shared_ptr<string> containers_ {};
-    // The end time of the current log query. The time is in UTC.
+    // The end time of the log query. The time is in UTC.
     shared_ptr<string> endTime_ {};
     // The job ID.
     shared_ptr<string> jobId_ {};
-    // The offset of the last log entry in the current query.
+    // The offset of the last log entry in this query.
     shared_ptr<int32_t> latestLogOffset_ {};
     // The list of DLC job logs returned in this query.
     shared_ptr<vector<LogInfo>> logs_ {};
-    // The number of logs returned in the current query.
+    // The number of logs returned in this query.
     shared_ptr<int32_t> maxLines_ {};
     // The list of requested pod IDs.
     shared_ptr<vector<string>> pods_ {};
-    // The request ID, which is used for diagnostics and troubleshooting.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the logs are sorted in descending order. Valid values:
+    // Specifies whether the logs are sorted in descending order. Valid values:
     // - **true**: The logs are sorted in descending order.
     // - **false**: The logs are sorted in ascending order.
     shared_ptr<bool> reverse_ {};
     // The start time of the aggregated logs. The time is in UTC.
     shared_ptr<string> startTime_ {};
-    // The total number of aggregated log entries that match the current query.
+    // The total number of aggregated logs that match this query.
     shared_ptr<int32_t> totalLogsCount_ {};
   };
 

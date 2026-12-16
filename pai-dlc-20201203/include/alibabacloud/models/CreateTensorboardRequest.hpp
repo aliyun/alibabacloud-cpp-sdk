@@ -241,13 +241,13 @@ namespace Models
     shared_ptr<string> displayName_ {};
     // The job ID. For more information about how to obtain the job ID, see [ListJobs](https://help.aliyun.com/document_detail/459676.html).
     shared_ptr<string> jobId_ {};
-    // The maximum running duration in minutes.
+    // The maximum running duration. Unit: minutes.
     shared_ptr<int64_t> maxRunningTimeMinutes_ {};
-    // The memory size in GB.
+    // The memory size. Unit: GB.
     shared_ptr<int64_t> memory_ {};
-    // The extended fields of custom dataset in JSON format. Currently, the MountPath field is supported to specify the custom mount path for custom dataset.
+    // The extended fields of custom dataset in JSON format. MountPath is supported to specify a custom mount path for custom dataset.
     shared_ptr<string> options_ {};
-    // The priority of the job. Valid values: 1 to 9. Default value: 1.
+    // The priority of the job. This parameter is optional. Default value: 1. Valid values: 1 to 9.
     // - 1: the lowest priority.
     // - 9: the highest priority.
     shared_ptr<string> priority_ {};
@@ -259,9 +259,9 @@ namespace Models
     shared_ptr<string> sourceId_ {};
     // The source type.
     shared_ptr<string> sourceType_ {};
-    // The Summary directory.
+    // The summary directory.
     shared_ptr<string> summaryPath_ {};
-    // The relative path of the Summary directory.
+    // The relative path of the summary directory.
     shared_ptr<string> summaryRelativePath_ {};
     // The list of dataset configurations mounted to the TensorBoard job.
     shared_ptr<vector<TensorboardDataSourceSpec>> tensorboardDataSources_ {};

@@ -230,8 +230,8 @@ namespace Models
 
     protected:
       // The default routing. Valid values:
-      // - eth0: Uses the default network interface controller (NIC) to access the external network through the public gateway.
-      // - eth1: Uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.
+      // - eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.
+      // - eth1: Uses the user elastic network interfaces (ENIs) to access external networks through the private gateway.
       shared_ptr<string> defaultRoute_ {};
       // The extended CIDR blocks to connect.
       shared_ptr<vector<string>> extendedCidrs_ {};
@@ -847,7 +847,7 @@ namespace Models
     shared_ptr<CredentialConfig> credentialConfig_ {};
     // The list of all datasource configs used by the job.
     shared_ptr<vector<JobItem::DataSources>> dataSources_ {};
-    // The display name of the job.
+    // The job name.
     shared_ptr<string> displayName_ {};
     // The job runtime in seconds.
     shared_ptr<int64_t> duration_ {};
@@ -859,7 +859,7 @@ namespace Models
     shared_ptr<bool> enabledDebugger_ {};
     // The environment variables injected when the job runs.
     shared_ptr<map<string, string>> envs_ {};
-    // The time when the job was created, in UTC format.
+    // The time when the job was created, in UTC.
     shared_ptr<string> gmtCreateTime_ {};
     // The job failure time (UTC).
     shared_ptr<string> gmtFailedTime_ {};
@@ -867,13 +867,13 @@ namespace Models
     shared_ptr<string> gmtFinishTime_ {};
     // The job modification time (UTC).
     shared_ptr<string> gmtModifiedTime_ {};
-    // The time when the job started to run, in UTC format.
+    // The time when the job started to run, in UTC.
     shared_ptr<string> gmtRunningTime_ {};
     // The job stop time (UTC).
     shared_ptr<string> gmtStoppedTime_ {};
-    // The time when the job was submitted, in UTC format.
+    // The time when the job was submitted, in UTC.
     shared_ptr<string> gmtSubmittedTime_ {};
-    // The time when the job was successfully completed, in UTC format.
+    // The time when the job was successfully completed, in UTC.
     shared_ptr<string> gmtSuccessedTime_ {};
     // Indicates whether the job is deleted.
     shared_ptr<bool> isDeleted_ {};
@@ -922,7 +922,7 @@ namespace Models
     shared_ptr<string> resourceLevel_ {};
     // The name of the resource where the job runs.
     shared_ptr<string> resourceName_ {};
-    // The resource quota name.
+    // The name of the resource quota.
     shared_ptr<string> resourceQuotaName_ {};
     // The resource type. Valid values include ECS, Lingjun, and ACS.
     shared_ptr<string> resourceType_ {};
@@ -930,7 +930,7 @@ namespace Models
     shared_ptr<string> restartTimes_ {};
     // The number of retries configured for the job.
     shared_ptr<int32_t> retryCount_ {};
-    // The job scheduling strategy.
+    // The scheduling strategy for the job.
     shared_ptr<string> schedulingStrategy_ {};
     // The additional job parameters.
     shared_ptr<JobSettings> settings_ {};
@@ -938,9 +938,9 @@ namespace Models
     // - Succeeded
     // - Failed
     shared_ptr<string> status_ {};
-    // The job status transition information.
+    // The status history of the job.
     shared_ptr<vector<StatusTransitionItem>> statusHistory_ {};
-    // The job substatus, such as the preemption retry status.
+    // The sub-status of the job, such as the preemption retry status.
     shared_ptr<string> subStatus_ {};
     // The job success policy.
     shared_ptr<string> successPolicy_ {};
@@ -952,13 +952,13 @@ namespace Models
     shared_ptr<string> templateName_ {};
     // The tenant ID.
     shared_ptr<string> tenantId_ {};
-    // The directory where the requirements.txt file for third-party libraries is located.
+    // The directory where the requirements.txt file is located.
     shared_ptr<string> thirdpartyLibDir_ {};
     // The list of third-party Python libraries installed before the job runs.
     shared_ptr<vector<string>> thirdpartyLibs_ {};
-    // Specifies whether the job uses idle resources.
+    // Specifies whether the job uses oversold resources.
     shared_ptr<bool> useOversoldResource_ {};
-    // The startup command run by each node of the job.
+    // The startup command run on each node of the job.
     shared_ptr<string> userCommand_ {};
     // The UID of the user to whom the job belongs.
     shared_ptr<string> userId_ {};
@@ -966,7 +966,7 @@ namespace Models
     shared_ptr<string> userScript_ {};
     // The user VPC.
     shared_ptr<JobItem::UserVpc> userVpc_ {};
-    // The username of the user who submitted the job.
+    // The username of the job submitter.
     shared_ptr<string> username_ {};
     // The working directory.
     shared_ptr<string> workingDir_ {};

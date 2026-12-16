@@ -98,13 +98,13 @@ namespace Models
 
 
   protected:
-    // The field constraint rules. The key is a JSONPath expression, and the value is the constraint type: locked (locked and cannot be overridden), overridable (can be overridden), or required (required). This parameter must be provided together with Content and cannot be updated separately.
+    // The field constraint rules. The key is a JSONPath expression, and the value is the constraint type: locked (locked and cannot be overridden), overridable (can be overridden), or required (required). This parameter must be provided together with Content and cannot be updated independently.
     Darabonba::Json constraints_ {};
     // The configuration content of the task template. It supports all parameter fields of the CreateJob operation and must be passed in JSON format. A new version is created when this parameter is provided.
     shared_ptr<string> content_ {};
     // The description of the task template.
     shared_ptr<string> description_ {};
-    // The user-defined key-value metadata.
+    // The user-defined key-value pair metadata.
     Darabonba::Json metadata_ {};
     // Specifies whether to set the new version as the default version when a new version is created.
     shared_ptr<bool> setAsDefault_ {};

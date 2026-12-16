@@ -44,6 +44,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(QuotaId, quotaId_);
       DARABONBA_PTR_TO_JSON(ResourceConfig, resourceConfig_);
       DARABONBA_PTR_TO_JSON(RestartPolicy, restartPolicy_);
+      DARABONBA_PTR_TO_JSON(RestartScope, restartScope_);
       DARABONBA_PTR_TO_JSON(ServiceSpec, serviceSpec_);
       DARABONBA_PTR_TO_JSON(SpotSpec, spotSpec_);
       DARABONBA_PTR_TO_JSON(StartupDependencies, startupDependencies_);
@@ -71,6 +72,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(QuotaId, quotaId_);
       DARABONBA_PTR_FROM_JSON(ResourceConfig, resourceConfig_);
       DARABONBA_PTR_FROM_JSON(RestartPolicy, restartPolicy_);
+      DARABONBA_PTR_FROM_JSON(RestartScope, restartScope_);
       DARABONBA_PTR_FROM_JSON(ServiceSpec, serviceSpec_);
       DARABONBA_PTR_FROM_JSON(SpotSpec, spotSpec_);
       DARABONBA_PTR_FROM_JSON(StartupDependencies, startupDependencies_);
@@ -94,8 +96,8 @@ namespace Models
         && this->autoScalingSpec_ == nullptr && this->considerInSuccessPolicy_ == nullptr && this->driver_ == nullptr && this->ecsSpec_ == nullptr && this->elasticSpotSpecs_ == nullptr
         && this->extraPodSpec_ == nullptr && this->hyperNodeSchedulingConfig_ == nullptr && this->image_ == nullptr && this->imageConfig_ == nullptr && this->isCheif_ == nullptr
         && this->isChief_ == nullptr && this->localMountSpecs_ == nullptr && this->oversoldType_ == nullptr && this->podCount_ == nullptr && this->quotaId_ == nullptr
-        && this->resourceConfig_ == nullptr && this->restartPolicy_ == nullptr && this->serviceSpec_ == nullptr && this->spotSpec_ == nullptr && this->startupDependencies_ == nullptr
-        && this->systemDisk_ == nullptr && this->type_ == nullptr && this->useSpotInstance_ == nullptr && this->userCommand_ == nullptr; };
+        && this->resourceConfig_ == nullptr && this->restartPolicy_ == nullptr && this->restartScope_ == nullptr && this->serviceSpec_ == nullptr && this->spotSpec_ == nullptr
+        && this->startupDependencies_ == nullptr && this->systemDisk_ == nullptr && this->type_ == nullptr && this->useSpotInstance_ == nullptr && this->userCommand_ == nullptr; };
     // assignNodeSpec Field Functions 
     bool hasAssignNodeSpec() const { return this->assignNodeSpec_ != nullptr;};
     void deleteAssignNodeSpec() { this->assignNodeSpec_ = nullptr;};
@@ -238,6 +240,13 @@ namespace Models
     inline JobSpec& setRestartPolicy(string restartPolicy) { DARABONBA_PTR_SET_VALUE(restartPolicy_, restartPolicy) };
 
 
+    // restartScope Field Functions 
+    bool hasRestartScope() const { return this->restartScope_ != nullptr;};
+    void deleteRestartScope() { this->restartScope_ = nullptr;};
+    inline string getRestartScope() const { DARABONBA_PTR_GET_DEFAULT(restartScope_, "") };
+    inline JobSpec& setRestartScope(string restartScope) { DARABONBA_PTR_SET_VALUE(restartScope_, restartScope) };
+
+
     // serviceSpec Field Functions 
     bool hasServiceSpec() const { return this->serviceSpec_ != nullptr;};
     void deleteServiceSpec() { this->serviceSpec_ = nullptr;};
@@ -296,29 +305,29 @@ namespace Models
 
 
   protected:
-    // The specified node scheduling configuration.
+    // The designated node scheduling configuration.
     shared_ptr<AssignNodeSpec> assignNodeSpec_ {};
-    // The auto scaling configuration.
+    // The automatic scaling configuration.
     shared_ptr<AutoScalingSpec> autoScalingSpec_ {};
     // Specifies whether to consider this role when determining job success. This parameter takes effect only when the success policy is set to Partial.
     shared_ptr<bool> considerInSuccessPolicy_ {};
     // The GPU driver version used by the job.
     shared_ptr<string> driver_ {};
-    // The hardware specifications of the worker. For a detailed list of specifications, see [PAI-DLC billing overview](https://help.aliyun.com/document_detail/171758.html).>Notice: Prices vary by specification.
+    // The hardware specifications of the worker. For a detailed list of specifications, refer to [PAI-DLC billing](https://help.aliyun.com/document_detail/171758.html).>Notice: Prices vary by specification.
     shared_ptr<string> ecsSpec_ {};
-    // The list of candidate instance types for this role to participate in elastic spot bidding.
+    // The list of candidate instance specifications for elastic spot bidding for this role.
     shared_ptr<vector<ElasticSpotSpec>> elasticSpotSpecs_ {};
     // The additional pod configuration.
     shared_ptr<ExtraPodSpec> extraPodSpec_ {};
     // The hypernode scheduling configuration for this role.
     shared_ptr<HyperNodeSchedulingConfig> hyperNodeSchedulingConfig_ {};
-    // The runtime image URL for this type of worker. You can call [ListImages](https://help.aliyun.com/document_detail/449118.html) to obtain images provided by the PAI platform. You can also specify a public third-party image.
+    // The runtime image URL for this type of worker. You can call [ListImages](https://help.aliyun.com/document_detail/449118.html) to obtain images provided by the PAI platform. You can also specify a third-party public image.
     shared_ptr<string> image_ {};
     // The private image configuration.
     shared_ptr<ImageConfig> imageConfig_ {};
-    // **[Deprecated]** This field is misspelled and deprecated.
+    // **[Deprecated]** This field is deprecated due to a spelling error.
     shared_ptr<bool> isCheif_ {};
-    // Specifies whether this role is the chief role. Only one chief role is allowed.
+    // Specifies whether this role is the Chief role. Only one Chief role is allowed.
     shared_ptr<bool> isChief_ {};
     // The list of local mount configurations.
     shared_ptr<vector<LocalMountSpec>> localMountSpecs_ {};
@@ -332,6 +341,12 @@ namespace Models
     shared_ptr<ResourceConfig> resourceConfig_ {};
     // The restart policy. Valid values: Always, Never, OnFailure, and ExitCode.
     shared_ptr<string> restartPolicy_ {};
+    // Applies only to asynchronous CustomJobs. Valid values:
+    // - Pod: Rebuilds only the failed pod.
+    // - Role: Rebuilds all pods of the failed role.
+    // - Job: Rebuilds the entire job.
+    // If you do not specify this parameter, the job-level recovery behavior is used.
+    shared_ptr<string> restartScope_ {};
     // The service configuration.
     shared_ptr<ServiceSpec> serviceSpec_ {};
     // The spot instance configuration.
@@ -340,7 +355,7 @@ namespace Models
     shared_ptr<vector<StartupDependency>> startupDependencies_ {};
     // The system cloud disk configuration for the job replicas.
     shared_ptr<SystemDisk> systemDisk_ {};
-    // The type is closely related to the job type. Different job types support different worker types.
+    // The type. The type is closely related to the job type. Different job types support different worker types.
     // 
     // - **TFJob**: Supports Chief, PS, Worker, Evaluator, and GraphLearn.
     // 
@@ -351,7 +366,7 @@ namespace Models
     // - **ElasticBatch**: Supports Worker and Master.
     // - **RayJob**: Supports Head, Worker, and Worker[-xxx].
     // 
-    // The Master role in PyTorchJob, XGBoostJob, OneFlowJob, and ElasticBatch is optional. If not specified, the system automatically assigns the first worker node as the master.
+    // The Master role in PyTorchJob, XGBoostJob, OneFlowJob, and ElasticBatch is optional. If it is not specified, the system automatically assigns the first Worker node as the Master.
     shared_ptr<string> type_ {};
     // Specifies whether to use spot instances.
     shared_ptr<bool> useSpotInstance_ {};

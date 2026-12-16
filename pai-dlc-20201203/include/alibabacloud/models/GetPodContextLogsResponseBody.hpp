@@ -74,9 +74,9 @@ namespace Models
     shared_ptr<string> jobId_ {};
     // The list of DLC job logs returned by this query.
     shared_ptr<vector<LogInfo>> logs_ {};
-    // The ID of the node to which the log to be queried belongs.
+    // The ID of the task node to which the log to be queried belongs.
     shared_ptr<string> podId_ {};
-    // The ID of the request.
+    // The ID of the request, which is used for diagnostics and troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

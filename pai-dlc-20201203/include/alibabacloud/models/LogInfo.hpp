@@ -94,12 +94,19 @@ namespace Models
 
 
   protected:
+    // The text content of the log.
     shared_ptr<string> content_ {};
+    // The ID of the log, which is used to retrieve the related context.
     shared_ptr<string> id_ {};
+    // Indicates whether the log is truncated. A value of true indicates that the log is truncated. A value of false indicates that the log is not truncated.
     shared_ptr<bool> isTruncated_ {};
+    // The ID of the pod to which the log belongs.
     shared_ptr<string> podId_ {};
+    // The UID of the pod to which the log belongs.
     shared_ptr<string> podUid_ {};
+    // The source of the log.
     shared_ptr<string> source_ {};
+    // The timestamp of the log in UTC.
     shared_ptr<string> time_ {};
   };
 
